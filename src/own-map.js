@@ -8,8 +8,9 @@ import { painter } from './own-map-paint.js';
 // names need nearly every dot. Three for the view, because the habitat colours would hide tracks
 // and creeks: the ground goes under them, hill shape and detail over them. `far` is a rough
 // picture of the country around, seen past the edges while zooming out, and `world` the
-// coast of this side of the world, for zooming out faster than that.
-const PANES = [['world', 204, 1], ['far', 205, 1], ['ground', 210, 2], ['shade', 385, 1], ['detail', 390, 2.5]];
+// coast of this side of the world, for zooming out faster than that. `bush` is the habitat
+// colours of the rough picture, in place of the real ones while those don't fill the screen.
+const PANES = [['world', 204, 1], ['far', 205, 1], ['ground', 210, 2], ['bush', 379, 1], ['shade', 385, 1], ['detail', 390, 2.5]];
 const PINCHING = 1.4; // sharp enough while fingers move, and ready in a third of the time
 const PAD = 0.2; // drawn past each edge, as a share of the screen, so a small move shows no blank
 const FAR = 2; // zooms further out the rough picture is: four screens across
@@ -18,6 +19,8 @@ const FIRST_MS = 350; // with nothing on screen yet, what has come is drawn afte
 const PATIENCE_MS = 2500; // with an older picture on screen, a whole new one is worth waiting for
 const PINCH_STEP = 0.7; // zooms a pinch goes before the picture is made again under it
 const PAUSE_MS = 120;
+const PINCH_OUT = 0.35; // sooner the other way, because the edge of the picture comes into view
+const FADE = [0.09, 0.02]; // room left past the edge of the screen, as a share of it, over which a picture gives way to the rough one
 
 /** A numbered pin, a plain dot, the distance on the ring or the start point. Not the ring: a circle is a dot to Leaflet too. */
 const isPin = (l) => l instanceof L.Marker || (l instanceof L.CircleMarker && !(l instanceof L.Circle));
@@ -58,9 +61,10 @@ function painting(store) {
  * @param {L.Map} map
  * @param {object} o { store: from openStore(), style: () => ({ inks, on }), onGaps(there): called when the view
  *   starts or stops reaching past the country our map covers, onNoHills(): hill shape or height lines
- *   are wanted but could not be fetched }
+ *   are wanted but could not be fetched, habitat(): what the rough picture needs to show the habitat colours
+ *   too (own-map-paint.js), or null, real(): { pane, center, zoom, pad, whole } of the real habitat colours }
  */
-export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () => {} }) {
+export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () => {}, habitat = () => null, real = () => null }) {
   const canvas = {};
   for (const [name, z] of PANES) {
     const pane = map.getPane(`own-${name}`) || map.createPane(`own-${name}`);
@@ -73,14 +77,35 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   const drawn = {}; // name -> { origin, zoom, w, tall } of the picture on each canvas
   let [turn, shown, busy, gone] = [0, 0, false, false];
   let [pinsAt, asking] = ['', ''];
+  let coloured = ''; // the habitat on the rough picture
   let abroad = false; // zoomed in on a country with no map of ours
 
   /** Put every picture where the map is now, or is going. */
   function follow(zoom = map.getZoom(), corner = map.getPixelOrigin()) {
     canvas.world.hidden = zoom > WORLD.until || abroad;
+    const size = map.getSize();
+    const view = corner.subtract(map._getMapPanePos());
+    /** Least room between a side of the screen and that side of a picture, as a share of the screen. */
+    const room = ({ origin, zoom: at, w, tall }) => {
+      const scale = map.getZoomScale(zoom, at);
+      const [x, y] = [view.x - origin.x * scale, view.y - origin.y * scale];
+      return Math.min(x / size.x, y / size.y, (w * scale - x) / size.x - 1, (tall * scale - y) / size.y - 1);
+    };
+    const colours = real();
+    if (colours) {
+      const half = size.multiplyBy(0.5 + colours.pad);
+      const fills = !drawn.bush || (colours.whole && room({ origin: map.project(colours.center, colours.zoom).subtract(half), zoom: colours.zoom, w: half.x * 2, tall: half.y * 2 }) > 0);
+      colours.pane.style.opacity = fills ? '' : '0';
+      canvas.bush.hidden = fills;
+      canvas.bush.style.opacity = String(colours.opacity);
+    }
     for (const [name, d] of Object.entries(drawn)) {
       if (canvas[name].hidden) continue;
       const scale = map.getZoomScale(zoom, d.zoom);
+      if (['ground', 'shade', 'detail'].includes(name)) {
+        const out = drawn.far && !canvas.far.hidden && d.zoom - zoom > 0.1;
+        canvas[name].style.opacity = out ? String(Math.min(1, Math.max(0, (room(d) - FADE[1]) / (FADE[0] - FADE[1])))) : '';
+      }
       const to = map.project(map.unproject(d.origin, d.zoom), zoom).subtract(corner);
       L.DomUtil.setTransform(canvas[name], scale === 1 ? to.round() : to, scale);
     }
@@ -123,7 +148,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   async function draw({ again = false, center = map.getCenter(), zoom = map.getZoom() } = {}) {
     if (gone || !map._loaded) return;
     const dots = Math.min(map.touchZoom?._zooming ? PINCHING : 9, window.devicePixelRatio || 1);
-    const ratio = Object.fromEntries(PANES.slice(2).map(([name, , sharpest]) => [name, Math.min(sharpest, dots)]));
+    const ratio = Object.fromEntries(PANES.filter(([name]) => ['ground', 'shade', 'detail'].includes(name)).map(([name, , sharpest]) => [name, Math.min(sharpest, dots)]));
     const want = job('view', center, zoom, PAD, ratio);
     if (!want.on.shade) delete want.ratio.shade;
     want.pins = pins(L.point(want.origin), want.zoom);
@@ -162,20 +187,26 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     if (done && !gone) show({ world: done.pictures.ground }, want);
   }
 
-  /** The rough picture, made again only once the map nears its edge or has changed zoom. */
+  /** The rough picture, made again only once the map nears its edge, has changed zoom or shows other habitat. */
   async function drawFar(again = false) {
     const zoom = map.getZoom() - FAR;
     if (zoom < 3) return;
     const d = drawn.far;
-    if (d && !again && Math.abs(d.zoom - zoom) < 0.8) {
+    const colours = habitat();
+    const key = JSON.stringify({ ...colours, tiles: null });
+    if (d && !again && key === coloured && Math.abs(d.zoom - zoom) < 0.8) {
       const off = map.project(map.getCenter(), d.zoom).subtract(d.origin);
       if (Math.min(off.x / d.w, off.y / d.tall, 1 - off.x / d.w, 1 - off.y / d.tall) > 0.3) return;
     }
-    const want = { ...job('far', map.getCenter(), zoom, 0, { ground: 1 }), patience: 6000 };
+    coloured = key;
+    const want = { ...job('far', map.getCenter(), zoom, 0, { ground: 1 }), patience: 6000, habitat: colours };
     want.on = { ...want.on, lines: false, shade: false, tracks: false, gates: false, names: false };
     const done = await brush.paint(want).catch(() => null);
     await still();
-    if (done && !gone) show({ far: done.pictures.ground }, want);
+    if (!done || gone) return;
+    const { ground: far, bush } = done.pictures;
+    if (!bush) { delete drawn.bush; canvas.bush.hidden = true; }
+    show({ far, ...(bush && { bush }) }, want);
   }
 
   let asked = null;
@@ -193,7 +224,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     follow();
     if (!e.pinch) return;
     // A finger is on the screen: a fresh picture every so often, and when it rests.
-    if (brush.away && !busy && drawn.ground && Math.abs(map.getZoom() - drawn.ground.zoom) > PINCH_STEP) draw();
+    const by = map.getZoom() - (drawn.ground?.zoom ?? 0);
+    if (brush.away && !busy && drawn.ground && (by > PINCH_STEP || by < -PINCH_OUT)) draw();
     clearTimeout(pause);
     pause = setTimeout(moved, PAUSE_MS);
   }
@@ -209,7 +241,15 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     pinned = setTimeout(() => { if (!gone && pinKey() !== pinsAt) redraw(); }, 150);
   };
   const place = () => follow();
-  const events = { zoom: onZoom, zoomanim: animate, viewreset: place, 'moveend resize': moved, 'layeradd layerremove': onPin };
+  /** A long scroll is drawn again on the way, before the edge of the picture comes into view. */
+  function onMove() {
+    if (busy || !brush.away || !drawn.ground || map._animatingZoom || map.touchZoom?._zooming) return;
+    const { origin, zoom, w, tall } = drawn.ground;
+    if (zoom !== map.getZoom()) return;
+    const off = map.project(map.getCenter(), zoom).subtract(origin);
+    if (Math.abs(off.x / w - 0.5) > PAD / 2 || Math.abs(off.y / tall - 0.5) > PAD / 2) draw();
+  }
+  const events = { zoom: onZoom, zoomanim: animate, viewreset: place, move: onMove, 'moveend resize': moved, 'layeradd layerremove': onPin };
   for (const [name, run] of Object.entries(events)) map.on(name, run);
   window.addEventListener('online', afresh);
   if (!brush.away) document.fonts?.ready.then(afresh);
@@ -218,6 +258,9 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   return {
     /** Draw again, after a change of theme or layers. */
     redraw() { afresh(); if (drawn.far) drawFar(true); if (drawn.world) drawWorld(); },
+    place,
+    /** The habitat colours may have changed: the rough picture follows. */
+    recolour() { if (drawn.far) drawFar(); },
     remove() {
       gone = true;
       brush.onMore = null;
@@ -227,6 +270,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       for (const [name, run] of Object.entries(events)) map.off(name, run);
       window.removeEventListener('online', afresh);
       for (const [name] of PANES) canvas[name].remove();
+      const colours = real();
+      if (colours) colours.pane.style.opacity = '';
       box.classList.remove('own-ground');
       delete box.dataset.ownMap;
       delete box.dataset.ownMapParts;

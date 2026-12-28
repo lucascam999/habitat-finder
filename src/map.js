@@ -168,7 +168,7 @@ export function mountMap(el, options = {}) {
     setTiles(null);
     if (!ownStore) return; // drawn as soon as the list is read
     map.attributionControl.addAttribution(b.credit);
-    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? b : null); }, onNoHills });
+    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? b : null); }, onNoHills, habitat: habitatAround, real: habitatNow });
   }
   openStore().then((s) => { ownStore = s.empty ? null : s; }, () => { ownStore = null; }).then(drawBase);
   function setBasemap(key) {
@@ -209,6 +209,7 @@ export function mountMap(el, options = {}) {
   let ink = {};
   const zoneColour = {};
   let heat = null; // the target species' heatmap, once drawn
+  let thin = false; // the habitat colours at hand don't fill the screen yet
   let zoneFade = null; // set while a walk is on the map, so the trails show through
   function readTheme() {
     for (const k of Object.keys(ZONES)) zoneColour[k] = cssVar(`--zone-${k}`, '#3d6b4c');
@@ -252,7 +253,23 @@ export function mountMap(el, options = {}) {
   function setCanvasOpacity() {
     const c = habitatRenderer?._container;
     // The red heatmap needs the greens quieter, or the two turn to mud.
-    if (c) c.style.opacity = String(zoneFade ?? (heat && map.getZoom() < ZONE_MIN_ZOOM ? ink.zoneOpacity * 0.5 : ink.zoneOpacity));
+    if (c) c.style.opacity = String(zoneOpacity());
+    own?.recolour();
+  }
+  const zoneOpacity = () => zoneFade ?? (heat && map.getZoom() < ZONE_MIN_ZOOM ? ink.zoneOpacity * 0.5 : ink.zoneOpacity);
+  /** Where the real habitat colours are, for the rough ones to stand in when they don't fill the screen. */
+  function habitatNow() {
+    const { _center: center, _zoom: zoom, options: { padding: pad } } = habitatRenderer;
+    return center && habitatRenderer._map ? { pane: map.getPane('hf-habitat'), center, zoom, pad, whole: !thin, opacity: zoneOpacity() } : null;
+  }
+  /** The habitat for our own map's rough picture, so its colours never stop at an edge while zooming out. */
+  function habitatAround() {
+    if (rockOn || !index?.bushlandTiles) return null;
+    const { origin, radiusKm: km } = filter ?? {};
+    return {
+      dir: new URL(`${habitatDir}/bushland`, document.baseURI).href, tiles: index.bushlandTiles, level: index.bushlandZoom, gz: index.gz,
+      colours: { ...zoneColour }, ring: siteOn || !origin || !km ? null : { lat: origin.lat, lng: origin.lng, km }
+    };
   }
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
@@ -289,6 +306,7 @@ export function mountMap(el, options = {}) {
     return siteOn || !filter?.origin || L.latLng(filter.origin.lat, filter.origin.lng).distanceTo(latlng) <= filter.radiusKm * 1000;
   }
   function redrawHabitat() {
+    own?.recolour();
     if (!habitatRenderer._map) return;
     habitatRenderer._redrawBounds = null;
     habitatRenderer._redraw();
@@ -460,8 +478,7 @@ export function mountMap(el, options = {}) {
 
   async function loadVisibleZones() {
     if (!index || map.getZoom() < ZONE_MIN_ZOOM) return;
-    const want = visibleTiles().filter((k) => !loaded.has(k));
-    await Promise.all(want.map(async (k) => {
+    const load = (pad) => Promise.all(visibleTiles(pad).filter((k) => !loaded.has(k)).map(async (k) => {
       loaded.set(k, 'loading');
       try {
         const layer = L.geoJSON(await habitatTile(`${habitatDir}/zones/${k}.json`), {
@@ -480,10 +497,15 @@ export function mountMap(el, options = {}) {
         onIssue(`zone tile ${k} failed: ${err.message}`);
       }
     }));
-    pruneTiles();
+    await load(0);
+    if (map.getZoom() >= ZONE_MIN_ZOOM) load(0.4).then(pruneTiles); // the next ones over, so a scroll finds them there
   }
+  // A long scroll fetches them on the way, not only once it stops.
+  let scrolling = null;
+  map.on('move', () => { if (level === zones && !zooming) scrolling ??= setTimeout(() => { scrolling = null; if (level === zones && !zooming) loadVisibleZones(); }, 200); });
 
   let level = null; // the group of habitat shapes for this zoom
+  let wholeAt = 0; // the zoom they last filled the screen at
   function updateLayers() {
     const zoomedIn = map.getZoom() >= ZONE_MIN_ZOOM;
     el.dataset.zoneMode = zoomedIn ? 'zones' : 'bushland';
@@ -506,6 +528,9 @@ export function mountMap(el, options = {}) {
     now.addTo(map);
     // The level before stays until this one is there, so the colours never blink off.
     level = now;
+    const zoom = map.getZoom();
+    thin = zoom < wholeAt - 0.3; // zoomed out: the shapes at hand are only the middle
+    Promise.all(loads).then(() => { if (map.getZoom() === zoom) { thin = false; wholeAt = zoom; own?.place(); } });
     Promise.all(loads).then(() => { if (level === now && !coming) for (const g of [zones, overview, bushTiles, bushland]) if (g !== now) g.remove(); });
   }
 
@@ -518,6 +543,7 @@ export function mountMap(el, options = {}) {
     }
     layersReady = true; // so picking Rock hides the zones at once, not on the next pan
     updateLayers();
+    own?.recolour();
     el.dataset.mapReady = 'true';
   })();
   map.on('moveend', updateLayers); // every zoom ends with one too

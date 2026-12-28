@@ -1,6 +1,7 @@
 // Paints our own background map: tiles in, pictures out. No page and no Leaflet
 // here, because it runs in a worker (src/own-map-worker.js), so a big city never
 // holds up a finger on the screen. Without workers src/own-map.js runs it itself.
+import { fetchTile } from './habitat-tile.js';
 import { insideMap, levelFor, readTile, sliceOf } from './own-map-tile.js';
 import { styleFor } from './own-map-style.js';
 
@@ -67,6 +68,11 @@ function outside([west, south, east, north], { origin: [left, top], w, tall, zoo
   return lng(left) > east || lng(left + w) < west || lat(top) < south || lat(top + tall) > north;
 }
 
+const WORLD_UNITS = 2 ** 20; // a path in shares of the world would be rounded away
+const KEEP_BUSH = 24;
+/** Longitude and latitude as shares of the web map's square world, from its top left. */
+const toWorld = ([lng, lat]) => [(lng + 180) / 360, (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2];
+
 /**
  * @param {object} store  From openStore().
  * @param {() => void} onMore  Tiles that a picture had to go without have come.
@@ -99,6 +105,51 @@ export function painter(store, onMore = () => {}) {
     farOut = true;
     for (const level of [6, 4]) await store.slice('m', level, 0, 0).catch(() => { farOut = false; });
   }
+  const bush = new Map(); // address of a coarse habitat tile -> its shapes, the latest used last
+  function bushTile(url, gz) {
+    const t = bush.get(url) ?? fetchTile(url, gz).then((fc) => {
+      const by = new Map(); // zone -> one path, in degrees across and Mercator up, both 0 to 1 for the world
+      for (const { geometry, properties: { s, z } } of fc.features) {
+        if (s || !geometry) continue;
+        if (!by.has(z)) by.set(z, new Path2D());
+        for (const poly of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
+          for (const ring of poly) {
+            ring.forEach((p, i) => by.get(z)[i ? 'lineTo' : 'moveTo'](...toWorld(p).map((v) => v * WORLD_UNITS)));
+            by.get(z).closePath();
+          }
+        }
+      }
+      return by;
+    });
+    bush.delete(url);
+    bush.set(url, t);
+    t.catch(() => bush.delete(url)); // asked for again next time
+    if (bush.size > KEEP_BUSH) bush.delete(bush.keys().next().value);
+    return t;
+  }
+  /** The coarse habitat colours, kept inside the search ring like the real ones. Solid: the page makes them see-through. */
+  async function habitat({ origin: [left, top], w, tall, zoom, habitat: { dir, tiles, level, gz, colours, ring } }) {
+    const n = 256 * 2 ** zoom;
+    let [x0, y0, x1, y1] = [left / n, top / n, (left + w) / n, (top + tall) / n];
+    let circle = null;
+    if (ring) {
+      const [x, y] = toWorld([ring.lng, ring.lat]);
+      const r = y - toWorld([ring.lng, ring.lat + (ring.km * 1000) / 111320])[1];
+      circle = [x * n - left, y * n - top, r * n];
+      [x0, y0, x1, y1] = [Math.max(x0, x - r), Math.max(y0, y - r), Math.min(x1, x + r), Math.min(y1, y + r)];
+    }
+    const across = 2 ** level;
+    const wanted = tiles.filter((key) => { const [x, y] = key.split('_').map(Number); return (x + 1) / across > x0 && x / across < x1 && (y + 1) / across > y0 && y / across < y1; });
+    if (!wanted.length || wanted.length > KEEP_BUSH) return null;
+    const shapes = (await Promise.all(wanted.map((key) => bushTile(`${dir}/${key}.json`, gz).catch(() => null)))).filter(Boolean);
+    const g = makeCanvas(Math.round(w), Math.round(tall)).getContext('2d');
+    if (circle) { g.beginPath(); g.arc(...circle, 0, Math.PI * 2); g.clip(); }
+    const k = n / WORLD_UNITS;
+    g.setTransform(k, 0, 0, k, -left, -top);
+    g.lineWidth = 0.8 / k; // closes the cuts between tiles
+    for (const by of shapes) for (const [zone, path] of by) { g.fillStyle = g.strokeStyle = colours[zone]; g.fill(path, 'evenodd'); g.stroke(path); }
+    return g;
+  }
   /** Fetch what zooming in to the middle of the screen will need. */
   async function ahead({ origin, w, tall, zoom }) {
     const level = NEXT[levelFor(zoom)];
@@ -115,7 +166,8 @@ export function painter(store, onMore = () => {}) {
   /**
    * @param {object} job { sort: 'view', 'far' or 'world', origin: [x, y] of its corner in map dots at `zoom`, w, tall, zoom,
    *   inks, on: from readLayers(), ratio: dots to a pixel for each picture asked for, pins: [[x0, y0, x1, y1]] to
-   *   keep names clear of, patience: ms to wait before going without a tile }
+   *   keep names clear of, patience: ms to wait before going without a tile, habitat: { dir, tiles, level, gz, colours,
+   *   ring: { lat, lng, km } or null } for a picture of the habitat colours too }
    * @returns {Promise<object | null>} { pictures, level, gaps, parts, noHills }, or null when a newer job took over.
    */
   async function paint(job) {
@@ -145,6 +197,8 @@ export function painter(store, onMore = () => {}) {
       g[name].scale(dots, dots);
     }
     const place = ([x, y]) => [x * s - left, y * s - top];
+    const bushAt = job.habitat ? await habitat(job) : null;
+    if (latest[sort] !== job) return null;
 
     /** Runs the style's rules over some tiles, each kept inside its own square. */
     function draw(ctx, tiles, rules, under = false) {
@@ -208,6 +262,7 @@ export function painter(store, onMore = () => {}) {
       g.shade.imageSmoothingQuality = 'high';
       g.shade.drawImage(joined, ...place(at[0]), (joined.width * s) / 256, (joined.height * s) / 256);
     }
+    if (bushAt) g.bush = bushAt;
     const lines = g.detail ?? g.ground; // the rough picture is all one
     if (look.lines) draw(lines, c, look.lines);
     draw(lines, m, look.detail);

@@ -136,6 +136,13 @@ test('own map: a pinch moves and scales every picture on the map together', asyn
       expect(Math.abs(now[name].x - middle.x), name).toBeLessThan(3);
       expect(Math.abs(now[name].y - middle.y), name).toBeLessThan(3);
     }
+    // A picture that no longer fills the screen has given way to the rough one, so its edge never shows.
+    const [fills, seen] = await page.evaluate(() => {
+      const c = document.querySelector('.leaflet-own-ground-pane canvas');
+      const [r, v] = [c, document.querySelector('#map')].map((e) => e.getBoundingClientRect());
+      return [r.left <= v.left && r.right >= v.right && r.top <= v.top && r.bottom >= v.bottom, Number(c.style.opacity || 1)];
+    });
+    if (!fills) expect(seen).toBe(0);
     await touch('touchEnd');
     await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
   }
