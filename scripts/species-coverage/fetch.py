@@ -75,6 +75,8 @@ BOXES = [
     (-384, -382, 1446, 1448),  # Victoria: Point Nepean
     (-376, -374, 1480, 1482),  # Victoria: Buchan
     (-358, -342, 1380, 1394),  # South Australia: Fleurieu, Adelaide Hills and Barossa (28 Dec)
+    (-332, -322, 1378, 1386),  # South Australia: Telowie, Mount Remarkable and Quorn
+    (-318, -312, 1382, 1390),  # South Australia: Wilpena and Ikara-Flinders Ranges
 ]
 MIN_RECORDS = 2
 

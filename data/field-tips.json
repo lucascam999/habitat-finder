@@ -36723,6 +36723,761 @@
      ]
     }
    ]
+  },
+  {
+   "id": "southern-flinders-froglet",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Wet stones by the pool",
+     "text": "Scan the stones and gravel right at the edge of rocky creek pools.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-riparia",
+       "title": "FrogID: Southern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Slow, shallow runs",
+     "text": "Check where the creek slows between rocks. Eggs are laid there.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-riparia",
+       "title": "FrogID: Southern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Flat tadpoles holding on",
+     "text": "In clear pools look for dark tadpoles sitting on the bottom rocks.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-riparia",
+       "title": "FrogID: Southern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Late winter to December",
+     "text": "Calls from July to December, so spring nights suit it best.",
+     "about": "plan",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-riparia",
+       "title": "FrogID: Southern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its whole range is about 75 km long.",
+     "sources": [
+      {
+       "url": "https://www.mapress.com/zootaxa/2012/f/z03499p026f.pdf",
+       "title": "Donnellan and others 2012, Zootaxa 3499: the northern Flinders Ranges froglet described",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It was first described from Alligator Gorge.",
+     "sources": [
+      {
+       "url": "https://www.mapress.com/zootaxa/2012/f/z03499p026f.pdf",
+       "title": "Donnellan and others 2012, Zootaxa 3499: the northern Flinders Ranges froglet described",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "northern-flinders-froglet",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Wet stones by the pool",
+     "text": "Scan the stones and gravel right at the edge of rocky creek pools.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-flindersensis",
+       "title": "FrogID: Northern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Slow, shallow runs",
+     "text": "Check where the creek slows between rocks. Eggs are laid there.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-flindersensis",
+       "title": "FrogID: Northern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Flat tadpoles holding on",
+     "text": "In clear pools look for dark tadpoles sitting on the bottom rocks.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-flindersensis",
+       "title": "FrogID: Northern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Spring nights",
+     "text": "Calls from August to December.",
+     "about": "plan",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-flindersensis",
+       "title": "FrogID: Northern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It lives nowhere but the Flinders Ranges.",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/crinia-flindersensis",
+       "title": "FrogID: Northern Flinders Ranges Froglet",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flinders-ranges-rock-skink",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Rocky track edges",
+     "text": "Look well ahead at low rocks and gravel beside the track.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sunny side of the gorge",
+     "text": "Check rock slopes that get the morning sun.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "cool"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Liopholis&species=personata",
+       "title": "The Reptile Database: Liopholis personata",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Pale back, dark sides",
+     "text": "A pale band down the back against darker sides picks it out from other skinks.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Best in spring",
+     "text": "Records peak from September to November.",
+     "about": "plan",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.inaturalist.org/taxa/606502",
+       "title": "iNaturalist taxon: Liopholis personata",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It was first described from Wilpena Gorge in 1968.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Liopholis&species=personata",
+       "title": "The Reptile Database: Liopholis personata",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It gives birth to live young.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Liopholis&species=personata",
+       "title": "The Reptile Database: Liopholis personata",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "myall-slider",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Litter under shrubs",
+     "text": "Watch loose litter below shrubs and small trees at the track edge.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://museum.wa.gov.au/sites/default/files/FOUR%20NEW%20LERISTA%20(LACERTILIA%20SCINCIDAE)%20FROM%20WESTERN%20AND%20SOUTH%20AUSTRALIA.pdf",
+       "title": "Storr 1982, Records of the Western Australian Museum: four new Lerista",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sandy patches in low woodland",
+     "text": "Check soft soil at the base of trees in open woodland.",
+     "about": "look",
+     "if": [
+      "warm",
+      "dry"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://museum.wa.gov.au/sites/default/files/FOUR%20NEW%20LERISTA%20(LACERTILIA%20SCINCIDAE)%20FROM%20WESTERN%20AND%20SOUTH%20AUSTRALIA.pdf",
+       "title": "Storr 1982, Records of the Western Australian Museum: four new Lerista",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Two strong side stripes",
+     "text": "A black stripe down each side with a clean edge, on a body like a worm.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://museum.wa.gov.au/sites/default/files/FOUR%20NEW%20LERISTA%20(LACERTILIA%20SCINCIDAE)%20FROM%20WESTERN%20AND%20SOUTH%20AUSTRALIA.pdf",
+       "title": "Storr 1982, Records of the Western Australian Museum: four new Lerista",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It lays eggs.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Lerista_edwardsae",
+       "title": "Wikipedia: Lerista edwardsae (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It is named after Adrienne Edwards of the South Australian Museum.",
+     "sources": [
+      {
+       "url": "https://museum.wa.gov.au/sites/default/files/FOUR%20NEW%20LERISTA%20(LACERTILIA%20SCINCIDAE)%20FROM%20WESTERN%20AND%20SOUTH%20AUSTRALIA.pdf",
+       "title": "Storr 1982, Records of the Western Australian Museum: four new Lerista",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saltbush-slender-bluetongue",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Base of the saltbush",
+     "text": "Look at the shaded ground right under low shrubs.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Cyclodomorphus_venustus",
+       "title": "Wikipedia: Saltbush slender bluetongue (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Stony flats after a warm day",
+     "text": "At dusk watch open ground between shrubs.",
+     "about": "look",
+     "if": [
+      "warm"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Cyclodomorphus_venustus",
+       "title": "Wikipedia: Saltbush slender bluetongue (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Dark neck marks",
+     "text": "Look for black marks on the side of the neck.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It does poorly in drought, when the shrubs it hides under thin out.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Cyclodomorphus_venustus",
+       "title": "Wikipedia: Saltbush slender bluetongue (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "red-barred-dragon",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Tops of dark red rock",
+     "text": "Check the highest rocks in reddish brown outcrops.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=vadnappa",
+       "title": "The Reptile Database: Ctenophorus vadnappa",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Morning sun on the rocks",
+     "text": "Look on rocks facing the early sun, beside cracks it can duck into.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "cool"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://coolcompanions.squarespace.com/blog/red-barred-dragon",
+       "title": "Cool Companions: Red-barred Dragon (keeper notes)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Push-ups and a raised tail",
+     "text": "Males hold the tail high, do push-ups and bob the head.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://coolcompanions.squarespace.com/blog/red-barred-dragon",
+       "title": "Cool Companions: Red-barred Dragon (keeper notes)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Spring and autumn",
+     "text": "Records peak in April and October. Summer days here are often too hot for walking.",
+     "about": "plan",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.inaturalist.org/taxa/31219",
+       "title": "iNaturalist taxon: Ctenophorus vadnappa",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "In a good season a female can lay three clutches of two to five eggs.",
+     "sources": [
+      {
+       "url": "https://coolcompanions.squarespace.com/blog/red-barred-dragon",
+       "title": "Cool Companions: Red-barred Dragon (keeper notes)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "Its name comes from a local Aboriginal word for a painted boy.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=vadnappa",
+       "title": "The Reptile Database: Ctenophorus vadnappa",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gidgee-skink",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Cracks with droppings below",
+     "text": "Groups share one pile of droppings outside their crevice. Find the pile, then watch the crack.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Egernia_stokesii",
+       "title": "Wikipedia: Egernia stokesii (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Ledges in the sun",
+     "text": "Check ledges beside deep cracks when the sun first reaches them.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "cool"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Egernia_stokesii",
+       "title": "Wikipedia: Egernia stokesii (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Look for more than one",
+     "text": "Several often bask side by side, so check the whole ledge.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Egernia_stokesii",
+       "title": "Wikipedia: Egernia stokesii (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Spring is best",
+     "text": "Records peak in October and November.",
+     "about": "plan",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.inaturalist.org/taxa/38595",
+       "title": "iNaturalist taxon: Egernia stokesii",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Up to 17 close relatives can live together.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Egernia_stokesii",
+       "title": "Wikipedia: Egernia stokesii (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It can live for 10 to 25 years.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Egernia_stokesii",
+       "title": "Wikipedia: Egernia stokesii (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It cannot drop its tail.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Egernia_stokesii",
+       "title": "Wikipedia: Egernia stokesii (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "southern-desert-banded-snake",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Open sand between shrubs",
+     "text": "Scan bare, loose sand and its edges.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.cambridge.org/core/journals/journal-of-zoology/article/ecological-traits-and-conservation-biology-of-five-fossorial-sandswimming-snake-species-simoselaps-elapidae-in-southwestern-australia/B61838BAA108CF88A8C215F3DD23E577",
+       "title": "How and Shine 1999, Journal of Zoology 249: five sand-swimming snakes in Western Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sandy roads on a warm night",
+     "text": "Drive slowly and check anything like a short piece of striped cord.",
+     "about": "look",
+     "if": [
+      "warm",
+      "dry"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://www.cambridge.org/core/journals/journal-of-zoology/article/ecological-traits-and-conservation-biology-of-five-fossorial-sandswimming-snake-species-simoselaps-elapidae-in-southwestern-australia/B61838BAA108CF88A8C215F3DD23E577",
+       "title": "How and Shine 1999, Journal of Zoology 249: five sand-swimming snakes in Western Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Rings all the way round",
+     "text": "The black rings do not stop at the belly.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+       "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Spring and autumn",
+     "text": "It moves little in winter or the middle of summer.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://www.cambridge.org/core/journals/journal-of-zoology/article/ecological-traits-and-conservation-biology-of-five-fossorial-sandswimming-snake-species-simoselaps-elapidae-in-southwestern-australia/B61838BAA108CF88A8C215F3DD23E577",
+       "title": "How and Shine 1999, Journal of Zoology 249: five sand-swimming snakes in Western Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It lays about four eggs.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Simoselaps_bertholdi",
+       "title": "Wikipedia: Simoselaps bertholdi (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "desert-whipsnake",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Sunny gaps between shrubs",
+     "text": "Look 5 to 10 metres ahead on open ground.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://particle.scitech.org.au/earth/whip-it-new-aussie-snake-species-discovered",
+       "title": "Particle (Scitech): the desert whip snake",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Warm track edges",
+     "text": "Check the sunny edge of the track in the morning.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Desert_whip_snake",
+       "title": "Wikipedia: Desert whip snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Blue front, copper ends",
+     "text": "A blue-grey front half between a copper head and tail gives it away.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Desert_whip_snake",
+       "title": "Wikipedia: Desert whip snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its scientific name means blue gap.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Desert_whip_snake",
+       "title": "Wikipedia: Desert whip snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It was long mixed up with two other whipsnakes until DNA told them apart.",
+     "sources": [
+      {
+       "url": "https://particle.scitech.org.au/earth/whip-it-new-aussie-snake-species-discovered",
+       "title": "Particle (Scitech): the desert whip snake",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eyrean-beaked-gecko",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Bare ground between shrubs",
+     "text": "Scan open dirt and gravel, low and slow.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Eyre_Basin_beaked_gecko",
+       "title": "Wikipedia: Eyre Basin beaked gecko (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Quiet dirt roads",
+     "text": "On a warm night look on open dirt roads through saltbush.",
+     "about": "look",
+     "if": [
+      "warm",
+      "dry"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Eyre_Basin_beaked_gecko",
+       "title": "Wikipedia: Eyre Basin beaked gecko (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Small and pointy",
+     "text": "A thin little gecko with a beak-like nose.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzyllee",
+       "title": "South Australian Museum: Key to the geckos of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It was named as its own species in 2011.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Eyre_Basin_beaked_gecko",
+       "title": "Wikipedia: Eyre Basin beaked gecko (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

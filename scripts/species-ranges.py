@@ -70,6 +70,8 @@ BOXES = [
     (-38.0, -37.6001, 146.2, 146.5999),  # Baw Baw (28 Dec)
     (-38.6, -38.0001, 144.8, 145.5999),  # Mornington Peninsula and Western Port (28 Dec)
     (-35.8, -34.2001, 138.0, 139.3999),  # South Australia: Fleurieu, Adelaide Hills and Barossa (28 Dec)
+    (-33.4, -32.0001, 137.8, 138.5999),  # South Australia: Telowie, Mount Remarkable and Quorn (28 Dec)
+    (-31.8, -31.2001, 138.2, 138.9999),  # South Australia: Wilpena and Ikara-Flinders Ranges (28 Dec)
     (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
 ]
 CELL = 0.2
