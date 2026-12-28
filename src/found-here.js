@@ -2,12 +2,13 @@
 // up at this spot all year, on real records, apart from the scores for today.
 //
 // Kept apart on purpose:
-// - on record around the spot (iNaturalist, data/local-records.json), ranked;
+// - on record around the spot (iNaturalist and FrogID, src/frogid-records.js), ranked;
 // - on a published list for the park or reserve (data/park-species.json), which
 //   says somewhere in the park and never this walk;
 // - threatened species, area or reserve level only: no counts, no distance;
 // - expected from the habitat with no record yet, labelled an estimate.
 // Records follow people, so a short list is worded as unknown, never as empty.
+import { FROGID_SOURCE } from './frogid-records.js';
 import { targetMark } from './marks.js';
 import { levelOf, levelTag } from './status.js';
 import { photoUrl } from './species-photos.js';
@@ -43,7 +44,7 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
   const of = (id) => { const s = speciesById.get(id); return { id, name: s.commonName, night: s.activity !== 'diurnal', threatened: Boolean(s.threatened), level: levelOf(s) }; };
   const byName = (a, b) => a.name.localeCompare(b.name);
   const here = (record?.species ?? []).filter((r) => usable(r.id) && (r.allTime > 0 || r.visits > 0))
-    .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0 }));
+    .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0, ...(r.frogid ? { frogid: r.frogid } : {}) }));
   const seen = here.filter((r) => !r.threatened).sort((a, b) => b.records - a.records || b.visits - a.visits || byName(a, b));
 
   // The spot's own reserve first, then its park.
@@ -67,6 +68,7 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
     .sort((a, b) => LIKELY_ORDER[a.likelihood] - LIKELY_ORDER[b.likelihood] || byName(a, b));
   return {
     total: record ? record.herpTotal : null,
+    frogid: record?.frogidNights ?? 0,
     radiusKm: record?.radiusKm ?? null,
     night: seen.filter((r) => r.night),
     day: seen.filter((r) => !r.night),
@@ -79,17 +81,18 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
 /** How much looking the list rests on, in a sentence or two. */
 export function effortLine(f) {
   if (f.total === null) return 'Nearby records have not been looked up for this spot yet.';
-  if (!f.total) return `Nobody has logged a reptile or frog within ${f.radiusKm} km yet. That means unknown, not empty.`;
+  const calls = f.frogid ? ` Frog calls were also recorded with FrogID here on ${plural(f.frogid, 'night')}, 2017 to 2024.` : '';
+  if (!f.total) return f.frogid ? `Nobody has put a reptile or frog on iNaturalist within ${f.radiusKm} km yet.${calls}` : `Nobody has logged a reptile or frog within ${f.radiusKm} km yet. That means unknown, not empty.`;
   const count = `${plural(f.total, 'reptile and frog record')} within ${f.radiusKm} km, all years.`;
-  if (f.total < THIN) return `Only ${count} Few people have looked here, so plenty more could live here.`;
-  if (f.total < WELL) return `${count} A fair start, but animals missing from the list may still live here.`;
-  return `${count} Well looked at, so the top of the list is a good guide.`;
+  if (f.total < THIN) return `Only ${count} Few people have looked here, so plenty more could live here.${calls}`;
+  if (f.total < WELL) return `${count} A fair start, but animals missing from the list may still live here.${calls}`;
+  return `${count} Well looked at, so the top of the list is a good guide.${calls}`;
 }
 
 /** The small line under a species: how close and how lately. */
 export function closeLine(r, beside) {
   const parts = [];
-  if (r.visits) parts.push(`seen beside the ${beside} on ${plural(r.visits, 'visit')} in 5 years`);
+  if (r.visits) parts.push(`${r.frogid ? 'seen or heard' : 'seen'} beside the ${beside} on ${plural(r.visits, 'visit')} in 5 years`);
   if (r.last90) parts.push(`${r.last90} in the last 90 days`);
   const s = parts.join(', ');
   return s ? s[0].toUpperCase() + s.slice(1) : `None logged beside the ${beside} in 5 years`;
@@ -187,6 +190,7 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
       ].filter(Boolean)),
       failed ? el('div', { class: 'meta' }, 'No signal to load the park survey lists.') : null,
       el('div', { class: 'meta' }, 'People log most finds near houses, roads and trails, and animals that are easy to photograph get logged more. So the numbers show what turns up most, not exactly what is most common.'),
+      f.frogid ? el('div', { class: 'meta' }, 'Frog calls: ', el('a', { href: FROGID_SOURCE.url, target: '_blank', rel: 'noopener' }, FROGID_SOURCE.title), ', named by its experts.') : null,
       f.total ? el('a', { class: 'fh-inat', href: inat, target: '_blank', rel: 'noopener' }, 'See the records on iNaturalist') : null
     ].filter(Boolean));
   };

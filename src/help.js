@@ -67,6 +67,7 @@ function sections({ spotCount, speciesCount, warnings }) {
     ['data', 'Where the data comes from', () => [el('ul', { class: 'help-list' },
       el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
       el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist'), '. Photos in a downloaded state are smaller copies.'),
+      el('li', {}, el('b', {}, 'Frog calls'), ' ', link('https://doi.org/10.15468/wazqft', 'FrogID, Australian Museum'), ' (CC BY-NC 4.0), through the Atlas of Living Australia'),
       el('li', {}, el('b', {}, 'Habitat and rock'), ' NSW Government vegetation and geology maps'),
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. Not tracked in the ACT'),
       el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),
