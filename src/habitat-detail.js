@@ -67,7 +67,7 @@ export async function detailBlob(dir, kind, key, index, signal) {
       signal?.throwIfAborted();
       why = err;
       const now = await fetch(from(`${dir}/index.json`), { cache: 'no-cache', signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-      if (now?.parts) index.parts = now.parts;
+      if (now?.parts) Object.assign(index, { parts: now.parts, communities: now.communities }); // names go with their tiles
       if (part()?.[0] === tried) break;
     }
   }

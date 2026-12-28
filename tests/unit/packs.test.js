@@ -37,6 +37,7 @@ function site(v, app, own = {}, photos = {}) {
   };
   const all = (x) => Object.entries(x).map(([id, c]) => part(id, c));
   const list = { format: FORMAT, v, app: all(app), packs: { NSW: { name: 'NSW', spots: 1, parts: all(own), photos: all(photos) } } };
+  list.photos = Object.fromEntries(list.packs.NSW.photos.map((p) => [p.hash, p.files.map((f) => f.replace('photo/', ''))]));
   files.set('packs/index.json', Buffer.from(JSON.stringify(list)));
   return { files, list };
 }
@@ -338,4 +339,31 @@ test('told to slow down while the app opens, the phone keeps to one version of t
   assert.equal(await last('src/main.js?v=1', 'cors'), 'main 1');
   assert.equal(await last('src/main.js?v=2', 'cors'), null);
   assert.equal(await last('data/spots.json', 'cors'), '["a","b"]');
+});
+
+test('photos moved to other parts are put together on the phone, and only a new or changed one is fetched', async (t) => {
+  const [a, b, c] = ['frog', 'gecko', 'python'].map((x) => Buffer.from(`${x} \u0000\u00ff`, 'latin1'));
+  const w = setup(t, site('1', { app: { 'index.html': 'one' } }, {}, { one: { 'photo/1': a, 'photo/2': b }, two: { 'photo/3': c } }));
+  await w.install();
+  // Regrouped, as when an animal turns up in one more state: nothing to download.
+  w.live = site('2', { app: { 'index.html': 'one' } }, {}, { one: { 'photo/2': b }, two: { 'photo/1': a, 'photo/3': c } });
+  assert.equal(packs.plan(w.live.list, packs.readKept(), await packs.heldParts()).bytes, 0);
+  w.asked.length = 0;
+  await w.install();
+  assert.deepEqual(w.asked, ['packs/index.json']);
+  for (const { hash } of w.live.list.packs.NSW.photos) {
+    const kept = await (await (await w.caches.open(packs.PACK_CACHE)).match(packs.PART + hash)).arrayBuffer();
+    assert.deepEqual(Buffer.from(kept), w.live.files.get(`packs/${hash}.bin`));
+  }
+  assert.equal([...await packs.heldParts()].filter((x) => !x.startsWith('photo/')).length, 3, 'the old parts are cleared');
+  w.online = false;
+  assert.equal(await w.get('photo/1'), a.toString());
+  w.online = true;
+  // One new photo: only the part it is in. One redone under the same number: noticed, and fetched.
+  w.live = site('3', { app: { 'index.html': 'one' } }, {}, { one: { 'photo/2': b, 'photo/4': a }, two: { 'photo/1': c, 'photo/3': c } });
+  w.asked.length = 0;
+  await w.install();
+  assert.deepEqual(w.asked.slice(1).sort(), w.live.list.packs.NSW.photos.map((p) => `packs/${p.hash}.bin`).sort());
+  w.online = false;
+  assert.equal(await w.get('photo/1'), c.toString());
 });

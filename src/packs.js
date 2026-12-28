@@ -16,6 +16,7 @@ export const NET_KEY = 'hf-pack-net';
 export const FORMAT = 1;
 export const INSTALLED = 'https://pack.invalid/installed';
 export const PART = 'https://pack.invalid/part/';
+const PHOTO = 'photo/';
 const AT_ONCE = 5;
 const PART_TRIES = 3;
 // The website asks a phone to slow down (HTTP 429) after a lot of requests: a big
@@ -137,28 +138,66 @@ export function areasNear(areas, { first = [], from } = {}, room = AREAS_KEPT) {
  * The parts a choice needs, and what of that is still to download. Pure.
  * @param {object} list   From fetchList().
  * @param {{ packs: string[], photos?: boolean, shade?: boolean, lines?: boolean, near?: object }} choice  `near` is for areasNear().
- * @param {Set<string>} [held]  Names of the parts already on the phone.
+ * @param {Set<string>} [held]  From heldParts(): what is already on the phone.
  */
 export function plan(list, choice, held = new Set()) {
   const own = choice.packs.map((k) => list.packs[k]).filter(Boolean);
   const all = new Map();
   for (const p of [...list.app, ...areasNear(list.areas ?? [], choice.near).flatMap((a) => a.parts), ...own.flatMap((x) => x.parts), ...Object.keys(EXTRAS).filter((k) => choice[k]).flatMap((k) => own.flatMap((x) => x[k] ?? []))]) all.set(p.hash, p.size);
   const missing = [...all].filter(([hash]) => !held.has(hash));
+  // Photos change parts when an animal turns up in one more state. A part whose photos
+  // are all here already is put together on the phone, so it is nothing to download.
+  const [here, fetched] = [[], []];
+  for (const p of missing) (list.photos?.[p[0]]?.every((id) => held.has(PHOTO + id)) ? here : fetched).push(p);
   const sum = (xs) => xs.reduce((n, [, size]) => n + size, 0);
-  return { all, missing, bytes: sum(missing), total: sum([...all]) };
+  return { all, missing: fetched, here, bytes: sum(fetched), total: sum([...all]) };
 }
 
-/** Names of the parts on this phone, finished download or not. */
+/** Path -> name of the part it is in, for what the phone uses now. */
+const partOf = async (cache) => (await (await cache.match(INSTALLED))?.json())?.where ?? {};
+
+/** Names of the parts on this phone, finished download or not, and of the photos ("photo/123") in the ones it uses. */
 export async function heldParts() {
   if (typeof caches === 'undefined' || !(await caches.has(PACK_CACHE))) return new Set();
-  const keys = await (await caches.open(PACK_CACHE)).keys();
-  return new Set(keys.map((r) => r.url).filter((u) => u.startsWith(PART)).map((u) => u.slice(PART.length)));
+  const cache = await caches.open(PACK_CACHE);
+  const parts = (await cache.keys()).map((r) => r.url).filter((u) => u.startsWith(PART)).map((u) => u.slice(PART.length));
+  const held = new Set(parts);
+  for (const [path, hash] of Object.entries(await partOf(cache))) if (path.startsWith(PHOTO) && held.has(hash)) held.add(path);
+  return held;
 }
 
-/** The paths in a part, from the list at its front. */
-async function pathsIn(blob) {
-  const size = new DataView(await blob.slice(0, 4).arrayBuffer()).getUint32(0, true);
-  return JSON.parse(await blob.slice(4, 4 + size).text()).map(([path]) => path);
+/** What a part holds, from the list at its front: [path, how it is stored, first byte, bytes]. */
+async function listOf(blob) {
+  let at = 4 + new DataView(await blob.slice(0, 4).arrayBuffer()).getUint32(0, true);
+  return JSON.parse(await blob.slice(4, at).text()).map(([path, how, bytes]) => { at += bytes; return [path, how, at - bytes, bytes]; });
+}
+
+/**
+ * A part of photos put together from photos already on this phone, byte for byte as the
+ * website would send it (makePart in scripts/packs/format.mjs). Null when it can't be, or
+ * a photo has changed since: its name is worked out from the contents.
+ */
+async function photoPart(cache, hash, ids) {
+  const where = await partOf(cache);
+  const lists = new Map();
+  const found = [];
+  for (const id of ids) {
+    const from = where[PHOTO + id];
+    if (!lists.has(from)) {
+      const blob = await (await cache.match(PART + from))?.blob();
+      lists.set(from, blob && { blob, files: new Map((await listOf(blob)).map((f) => [f[0], f])) });
+    }
+    const [path, how, start, bytes] = lists.get(from)?.files.get(PHOTO + id) ?? [];
+    if (how !== 'raw') return null;
+    found.push({ path, bytes, body: lists.get(from).blob.slice(start, start + bytes) });
+  }
+  const named = new Blob([`format ${FORMAT}\n`, ...found.flatMap((f) => [`${f.path}\nraw\n${f.bytes}\n`, f.body])]);
+  const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', await named.arrayBuffer()));
+  if ([...sum].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, hash.length) !== hash) return null;
+  const front = new TextEncoder().encode(JSON.stringify(found.map((f) => [f.path, 'raw', f.bytes])));
+  const size = new DataView(new ArrayBuffer(4));
+  size.setUint32(0, front.length, true);
+  return new Blob([size, front, ...found.map((f) => f.body)]);
 }
 
 const tellWorker = () => navigator.serviceWorker?.controller?.postMessage('hf-pack-changed');
@@ -194,6 +233,11 @@ export async function download(list, choice, { signal, onProgress, onWait, retry
   const want = plan(list, choice, await heldParts());
   const cache = await caches.open(PACK_CACHE);
   const queue = [...want.missing];
+  for (const [hash, size] of want.here) {
+    signal?.throwIfAborted();
+    const made = await photoPart(cache, hash, list.photos[hash]).catch(() => null);
+    if (made?.size === size) await cache.put(PART + hash, new Response(made)); else { queue.push([hash, size]); want.bytes += size; }
+  }
   let got = 0;
   const pace = pacer({ signal, busyWait, onWait });
   const worker = async () => {
@@ -215,14 +259,14 @@ export async function download(list, choice, { signal, onProgress, onWait, retry
   for (const hash of want.all.keys()) {
     const hit = await cache.match(PART + hash);
     if (!hit) throw new Error('a file went missing'); // the phone cleared it, or another tab did
-    for (const path of await pathsIn(await hit.blob())) where[path] = hash;
+    for (const [path] of await listOf(await hit.blob())) where[path] = hash;
   }
   signal?.throwIfAborted();
   await cache.put(INSTALLED, new Response(JSON.stringify({ format: FORMAT, v: list.v, where })));
   const meta = { at: Date.now(), v: list.v, packs: choice.packs.filter((k) => list.packs[k]), ...extrasOf(choice), bytes: want.total };
   try { localStorage.setItem(PACK_KEY, JSON.stringify(meta)); } catch { /* private mode */ }
   tellWorker();
-  for (const hash of await heldParts()) if (!want.all.has(hash)) await cache.delete(PART + hash);
+  for (const hash of await heldParts()) if (!hash.startsWith(PHOTO) && !want.all.has(hash)) await cache.delete(PART + hash);
   return meta;
 }
 
