@@ -83,19 +83,8 @@ async function get(url) {
   throw new Error(`iNaturalist did not answer (${why})`);
 }
 
-async function main() {
-  const at = process.argv.indexOf('--out');
-  if (at < 0) throw new Error('Usage: new-sightings.mjs --out <file>');
-  sync();
-  const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
-  const spots = read('data/spots.json').spots;
-  const daily = read('data/sightings.json');
-  const species = read('data/species.json').species;
-  const byTaxon = taxonMap(species);
-  const threatened = new Set(species.filter((s) => s.threatened).map((s) => s.id));
-  const routes = new Map(read('data/routes.json').routes.map((r) => [r.id, r]));
-  const checkedAt = new Date().toISOString();
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+/** Every record added or changed since the daily read, sorted to spots. */
+export async function fetchNew(spots, daily, species, { routes, threatened, today }) {
   const all = [];
   for (let page = 1, last = 0; ; page++) {
     if (page > MAX_PAGES) throw new Error(`more than ${MAX_PAGES * PAGE} records: is the daily refresh stuck?`);
@@ -105,10 +94,25 @@ async function main() {
     last = results.at(-1).id;
     await new Promise((r) => setTimeout(r, 1100));
   }
-  const bySpot = newBySpot(all, spots, daily, byTaxon, { routes, threatened });
+  return { count: all.length, bySpot: newBySpot(all, spots, daily, taxonMap(species), { routes, threatened }) };
+}
+
+async function main() {
+  const at = process.argv.indexOf('--out');
+  if (at < 0) throw new Error('Usage: new-sightings.mjs --out <file>');
+  sync();
+  const read = (f) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
+  const spots = read('data/spots.json').spots;
+  const daily = read('data/sightings.json');
+  const species = read('data/species.json').species;
+  const threatened = new Set(species.filter((s) => s.threatened).map((s) => s.id));
+  const routes = new Map(read('data/routes.json').routes.map((r) => [r.id, r]));
+  const checkedAt = new Date().toISOString();
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+  const { count, bySpot } = await fetchNew(spots, daily, species, { routes, threatened, today });
   writeFileSync(process.argv[at + 1], `${JSON.stringify({ schemaVersion: 1, checkedAt, base: daily.checked, spots: bySpot })}\n`);
   const urls = new Set(Object.values(bySpot).flat().map((r) => r.url));
-  console.log(`${all.length} records added or changed since ${daily.checked}; ${urls.size} of them new near ${Object.keys(bySpot).length} spots`);
+  console.log(`${count} records added or changed since ${daily.checked}; ${urls.size} of them new near ${Object.keys(bySpot).length} spots`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

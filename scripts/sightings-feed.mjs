@@ -12,7 +12,9 @@
 import { createHash } from 'node:crypto';
 import { VISIT_M, nearWalk, taxonMap } from '../src/scoring/local.js';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fetchNew } from './new-sightings.mjs';
 import { sync } from './records/sync.mjs';
+import { readTurn } from './sightings-turn.mjs';
 
 sync();
 
@@ -103,6 +105,24 @@ export function feedFor(spot, resp, byTaxon, today, near = {}) {
   };
 }
 
+/** A spot whose turn it isn't: its last feed with the newer posts in it and what is now over 90 days old taken out. */
+export function keepUp(old, more = [], today) {
+  const since = daysBack(today, 90);
+  const byUrl = new Map(old.records.map((r) => [r.url, r]));
+  const added = more.filter((r) => !byUrl.has(r.url)).length;
+  for (const r of more) byUrl.set(r.url, r);
+  const all = [...byUrl.values()].sort((a, b) => (a.observed < b.observed ? 1 : a.observed > b.observed ? -1 : 0));
+  const inTime = all.filter((r) => r.observed >= since);
+  const week = daysBack(today, 7);
+  return {
+    ...old,
+    last90Days: Math.max(inTime.length, old.last90Days + added - (all.length - inTime.length)),
+    last7Days: inTime.filter((r) => r.observed >= week).length,
+    records: inTime.slice(0, KEEP),
+    source: { ...old.source, url: old.source.url.replace(/&d1=[\d-]+/, `&d1=${since}`), checked: today }
+  };
+}
+
 async function get(url) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     const res = await fetch(url, { headers: { 'User-Agent': 'herp-data/0.1' } });
@@ -120,8 +140,15 @@ async function main() {
   const threatened = new Set(species.filter((s) => s.threatened).map((s) => s.id));
   const routes = new Map(read('data/routes.json').routes.map((r) => [r.id, r]));
   const since = daysBack(today, 90);
+  const turn = readTurn(spots);
+  const daily = read('data/sightings.json');
+  const before = new Map(daily.spots.map((f) => [f.id, f]));
+  const rest = spots.filter((s) => !turn.has(s.id) && before.has(s.id));
+  const more = rest.length ? (await fetchNew(rest, daily, species, { routes, threatened, today })).bySpot : {};
+  console.log(`${spots.length - rest.length} spots read in full, ${rest.length} brought up to date`);
   const out = [];
   for (const spot of spots) {
+    if (!turn.has(spot.id) && before.has(spot.id)) { out.push(keepUp(before.get(spot.id), more[spot.id], today)); continue; }
     const params = new URLSearchParams({
       lat: spot.location.lat, lng: spot.location.lng, radius: spot.sightings?.radiusKm ?? 2,
       taxon_id: HERPS, quality_grade: 'research,needs_id', captive: 'false', verifiable: 'true',
