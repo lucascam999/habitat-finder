@@ -1,6 +1,7 @@
-// The question mark page: what the app does, where things are, what the
-// numbers mean and where the data comes from. Explanations live here so the
-// tabs stay clean. Safety and closing-time warnings stay on the spots.
+// The question mark page, written for someone who has never used the app
+// (Lucas, 28 Dec 2026): how to start, how the scores work, where things are.
+// Keep it short: a chart or button that needs a paragraph here should explain
+// itself where it is. Safety and closing-time warnings stay on the spots.
 // Keep it matching docs/research/scoring-model.md.
 import { canCheckFrogid } from './frogid-profile.js';
 
@@ -19,74 +20,62 @@ const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }
 function sections({ spotCount, speciesCount, warnings }) {
   return [
     ['start', 'Quick start', () => [steps(
-      'Set your home on Me. To start somewhere else, tap the place name at the top.',
-      'Open Today. The best spots are listed first. Tap the bubbles at the top for day or night, and for frogs, lizards or snakes.',
-      'Tap a spot, then Open spot for the route, parking and closing times.',
-      'Not a good day or night? Open Plan to find a better one this week.')]],
+      'Check the place name at the top. That is where your trips start and how far out the app looks. Tap it to change either.',
+      'Open Today. The best spots are at the top of the list. Tap Day or Night, or Frogs, Lizards or Snakes, to narrow it down.',
+      'Tap a spot, then Open spot, for the walk, where to park and closing times.',
+      'Not a good day? Plan shows which of the next 7 days is better.')]],
+    ['scoring', 'How does scoring work?', () => [
+      p('Every spot gets a score out of 10 for how good a trip there would be that day. 10 would be perfect. Four things go into it:'),
+      list([
+        ['What should live there.', 'The app looks at the kind of bush, water and rock along the walk, backed up by past sightings.'],
+        ['Season and weather.', 'Each animal has its own favourite conditions, so a warm wet night suits frogs and a sunny morning suits lizards.'],
+        ['How many good finds are likely.', 'A fair chance of something rare can count as much as a good chance of something common, and more kinds of animals means a higher score.'],
+        ['The trip.', 'A long drive or a hard track takes a little off.']]),
+      p('Day and night get their own scores, because different animals are out. If the weather looks unsafe (storms, strong gusts, very heavy rain or extreme heat), the score is 0.'),
+      el('h3', {}, 'What you will see'),
+      list([
+        ['Percentages', 'are the chance of finding at least one in about 2 hours of looking. Frogs 40% means about 4 trips in 10 would find a frog.'],
+        ['Good, Fair or Poor', 'on Today and Plan is about the day or night across your whole area, not one spot. It compares it with past years.'],
+        ['Colours', 'go from red (don\u2019t bother) to green (go). They look at how good the day is and how the spot compares with others in its region, so a middling score can still be green.']]),
+      p('To see why a spot scored what it did, open it and tap any of its scores. They are all estimates, never a guarantee.')]],
     ['tabs', 'What each tab does', () => [list([
-      ['Map', 'The best spots near you, numbered. Tap green bush to see the habitat.'],
-      ['Today', 'Every spot ranked for today, by day or after dark, and the best hours to be out.'],
-      ['Plan', 'How good each of the next 7 days and nights is, for everything or one animal.'],
-      ['Explore', 'Regions worth a trip, with photos, the best months, what lives there and the walks to do.'],
-      ['Me', 'Your saved spots, walk log, targets and life list.'],
-      ['Intel', `A guide to ${speciesCount} local species, with photos, lookalikes and how to find each one. Field tips at the top is a checklist for any trip.`]])]],
+      ['Map', 'The best spots near you, numbered. Tap the coloured bush to see what grows there.'],
+      ['Today', 'Every spot near you ranked for today, and the best time to go. Some are walks. Others are road cruises: a slow drive at night or on a warm day, looking for animals on the road.'],
+      ['Plan', 'The same for each of the next 7 days.'],
+      ['Explore', 'Places further away that are worth a trip, when to go and what lives there.'],
+      ['Me', 'Your saved spots, your walks, your targets (animals you most want to find) and your life list (every kind you have found).'],
+      ['Intel', `A guide to ${speciesCount} kinds of frogs, snakes, lizards and turtles: photos, lookalikes and how to find each one.`]])]],
     ['find', 'How do I...', () => [list([
-      ['Chase one animal?', 'Map, then Target. Everything re-ranks for it.'],
-      ['Show only saved spots, frogs, snakes, easy walks or drives?', 'Map, then Filter.'],
-      ['Stay out as late as I like?', 'Pick Late night. It shows only spots where no gate should lock your car in or out. If that could not be checked, the spot is left out. A park can still have a closing time, so read the spot page.'],
-      ['Save a spot?', 'Open it and tap the star.'],
-      ['See more of the map on a spot?', 'Drag the small bar under the map up or down.'],
-      ['Pick targets?', 'Tap the target symbol beside a species in Intel.'],
-      ['Record a walk?', 'Log in on the Me tab, then open a spot and tap Log a walk. When you finish, tick what it was like out there, or skip it.'],
-      ['Add someone to a walk?', 'Me, then Log. Tap Review on the walk and pick who was with you. New people get a link first.'],
-      ['Log in or out?', 'Top of the Me tab. You stay logged in until you log out.'],
-      ['Get back a deleted walk?', 'Me, then Settings.'],
-      ['Use it with no signal?', 'Tap the cloud at the top and download the state while you have Wi-Fi. It stays on your phone and only changes are fetched after that. Leave Topo map near me on, and set your start point to where you are going before you leave.'],
-      ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then tap Refresh my data on Me. Your frogs and reptiles go on the walks they are from. Everything else waits under Pending observations, at the top of Log.'],
-      ['Add my FrogID frogs?', canCheckFrogid() ? 'Me, then Settings. Paste your FrogID profile link once. Herp Finder then checks it by itself and puts confirmed frogs on the walks they are from. Or load the file FrogID emails you. Nothing is counted twice.' : 'Ask FrogID to email you your captures, then open or share that file with Herp Finder. Or pick it in Me, then Settings. Only confirmed frogs count, and a newer file never doubles them up.']])]],
-    ['numbers', 'What the numbers and colours mean', () => [list([
-      ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
-      ['Scores on a spot page', 'Day beside night, for all animals and for frogs, lizards and snakes. Tap a box to see why, the most likely species, and the weather beside what those animals like best.'],
-      ['Usually found here', 'On each spot page: the animals people have recorded around that spot over the years, most often first. It does not change with the weather or the time of day.'],
-      ['Percent', 'The chance of finding that animal, or any in that group, in about 2 hours of looking.'],
-      ['Words and colours', 'Good, Fair and so on rate a day or a night. Red means don\u2019t bother, green means go. It compares today with 10 years of Sydney days or nights, and the spot with others nearby. A rare snake can be green at 5%.'],
-      ['Species names', 'Tap a species name on Today, Plan or a spot to open its page in Intel. Back takes you to where you were.'],
-      ['Best times chart', 'The best time to go today: the average of all the spots in your range, from sunrise until late. It uses the forecast and when animals are usually out. Day reptiles until dusk, night animals after. It follows the bubbles above it.'],
-      ['Lizards and Snakes', 'Every kind, day and night: Lizards is geckos after dark and skinks, dragons and monitors by day. Pick Day or Night to count only those. Turtles are under All.'],
-      ['How close to ideal weather', 'The dashed lines cross at the forecast. The nearer a bubble, the better it suits that animal. The side of the chart changes with the animals: rain for frogs, sun for day reptiles, rain falling while you are out for night snakes, wind for geckos. On Plan, tap a day and the lines move to that day.'],
-      ['Red on the map', 'Pick a Target and red shows where people report that animal, out past your circle. Darker means it makes up more of all the frogs, or all the reptiles, reported there, so busy places don\u2019t win just for being busy. It is not a count of how many live there, and no red can mean nobody has looked. Threatened and rarely seen animals show as broad areas only. It does not change any score.'],
-      ['Bars in Intel', 'The months a species is easiest to find. Brightest is its best.'],
-      ['Likely, possible, occasional', 'How well the habitat suits a species.']]),
-      p('These are estimates, never a guarantee.')]],
-    ['how', 'How it works them out', () => [list([
-      ['1. Habitat', 'Which species should live in this kind of bush. This decides most.'],
-      ['2. Season and weather', 'Temperature, rain, humidity, wind and moon from 8 to 11pm, or the warmth, sun and rain of the best 3 hours by day, set for each kind of animal from published studies and past records.'],
-      ['3. Sightings', 'They back up the habitat. Few sightings means unknown, not empty.'],
-      ['4. The trip', 'Driving time and how hard the walk is.'],
-      ['Safety', 'Likely storms (at least 2 of 3 forecasts agree), gusts over 40 km/h or very heavy rain set the score to 0.']])]],
-    ['data', 'Where the data comes from', () => [el('ul', { class: 'help-list' },
-      el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
-      el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist'), '. Photos in a downloaded state are smaller copies.'),
-      el('li', {}, el('b', {}, 'Frog calls'), ' ', link('https://doi.org/10.15468/wazqft', 'FrogID, Australian Museum'), ' (CC BY-NC 4.0), through the Atlas of Living Australia'),
-      el('li', {}, el('b', {}, 'Habitat and rock'), ' NSW Government vegetation and geology maps'),
-      el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. Not tracked in the ACT'),
-      el('li', {}, el('b', {}, 'Map and tracks'), ' OpenStreetMap and NSW Government'),
-      el('li', {}, el('b', {}, 'Species facts'), ' Museums and published papers, linked on each Intel page')),
-      p(`${spotCount} spots so far, in NSW, the ACT, Victoria and Queensland. Most were checked from maps and official pages, not on foot, so always follow the signs.`)]],
-    ['safe', 'Before you head out', () => [el('ul', { class: 'help-list' },
-      el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Several here are deadly, and most of those are out by day.'),
-      el('li', {}, 'Wear closed shoes and carry a torch, a spare light, water and a charged phone.'),
-      el('li', {}, 'Tell someone where you are going, or go with a mate.'),
+      ['Look for one animal?', 'On Map, tap Target and pick it. Spots are ranked for that animal, and red shows where people have reported it.'],
+      ['Save a spot?', 'Open it and tap the star. It is then on Me.'],
+      ['Stay out late?', 'Tap Late night on Today or Plan. It shows only spots where no gate should lock your car in. The park itself may still close, so read the spot page.'],
+      ['Record a walk?', 'Log in on Me, then open a spot and tap Log a walk.'],
+      ['Add a friend to a walk?', 'On Me, tap Log, then Review on the walk, and pick who was with you.'],
+      ['Get back a deleted walk?', 'On Me, tap Settings.'],
+      ['Use it with no signal?', 'While you have Wi-Fi, tap the cloud at the top and download your state.'],
+      ['Add my iNaturalist finds?', 'On Me, tap Settings and type your username. After a new walk, tap Refresh my data on Me. Finds it can\u2019t match to a walk wait at the top of Log.'],
+      ['Add my FrogID frogs?', canCheckFrogid() ? 'On Me, tap Settings and paste your FrogID profile link, or load the file FrogID emails you. Only frogs FrogID has confirmed are added.' : 'Ask FrogID to email you your captures, then on Me, tap Settings and pick that file. Only frogs FrogID has confirmed are added.']])]],
+    ['safe', 'Staying safe', () => [el('ul', { class: 'help-list' },
+      el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Some are deadly.'),
+      el('li', {}, 'Wear closed shoes. Take a torch, a spare light, water and a charged phone.'),
+      el('li', {}, 'Go with someone, or tell someone where you are going.'),
       el('li', {}, 'Check ', link(warnings(), 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
-      el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.'))]],
-    ['disclaimer', 'Estimates and your safety', () => [
-      p('Scores and species chances are estimates, not guarantees. Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person.'),
-      p('Tracks, gates, parking, closures and weather can change, so check conditions and signs before you go. You go at your own risk.'),
-      p('Don\u2019t touch or handle wildlife, and call 000 in an emergency.')]],
-    ['privacy', 'Your information', () => [
-      p('You can look around without an account. Your home stays on this phone until you log in, then it goes with your account.'),
-      p('Recording walks needs an account. Your walks, photos, targets, saved spots and home go with it. Logging out clears them from the phone. Other users cannot see them, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
+      el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.')),
+      p('Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person. Tracks, gates, parking and weather can change, so check conditions and follow the signs. You go at your own risk.')]],
+    ['data', 'Where the information comes from', () => [el('ul', { class: 'help-list' },
+      el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
+      el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
+      el('li', {}, el('b', {}, 'Frog calls'), ' ', link('https://doi.org/10.15468/wazqft', 'FrogID, Australian Museum'), ' (CC BY-NC 4.0), through the Atlas of Living Australia'),
+      el('li', {}, el('b', {}, 'Bush and rock'), ' Government vegetation and geology maps'),
+      el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
+      el('li', {}, el('b', {}, 'Maps and tracks'), ' OpenStreetMap and NSW Government'),
+      el('li', {}, el('b', {}, 'Animal facts'), ' Museums and published studies, linked on each animal\u2019s page in Intel')),
+      p(`${spotCount} spots so far, in NSW, the ACT, Victoria and Queensland.`)]],
+    ['privacy', 'Your privacy', () => [
+      p('You can look around without an account. Your home stays on this phone until you log in.'),
+      p('Recording walks needs an account. Your walks, photos, targets, saved spots and home are kept with it, and logging out clears them from the phone.'),
+      p('Other users cannot see any of it, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
   ];
 }
 
@@ -97,7 +86,7 @@ export function openHelp(info) {
   const box = el('div', { id: 'help', class: 'help', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'How the app works' },
     el('div', { class: 'help-top' }, el('h2', {}, 'How it works'), close),
     el('div', { class: 'help-body' },
-      p('This app tells you when to go looking for wild frogs, snakes and lizards, by day or after dark, and where to look.'),
+      p('Herp Finder tells you when and where to look for wild frogs, snakes and lizards, by day or after dark. \u201cHerp\u201d is short for herpetofauna: reptiles and amphibians.'),
       ...sections(info).map(([id, title, body], i) => el('details', { class: 'card help-part', 'data-help': id, open: i === 0 }, el('summary', {}, title), ...body()))));
   const shut = () => { box.remove(); document.removeEventListener('keydown', onKey); from?.focus?.(); };
   const onKey = (e) => {
