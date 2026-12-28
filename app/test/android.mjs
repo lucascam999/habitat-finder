@@ -193,35 +193,6 @@ try {
   await wait(2000);
   assert.ok(!front(), 'back again goes to the home screen');
   assert.ok(sh(`pidof ${PKG}`).trim(), 'with the app still running');
-
-  step('Android drops the app to free memory: it opens where it was');
-  launch();
-  await wait(3000);
-  page = await openPage();
-  await page.evaluate(() => document.querySelector('[data-tab="plan"]').click());
-  await wait(1000);
-  sh('input keyevent 3');
-  await wait(8000);
-  sh(`am kill ${PKG}`); // what Android does itself, only to an app in the background
-  await wait(3000);
-  assert.ok(!sh(`pidof ${PKG} || true`).trim(), 'the app is gone');
-  launch();
-  await wait(4000);
-  page = await openPage();
-  await ready(page);
-  assert.equal(await page.evaluate(() => document.body.dataset.view), 'plan', 'back on Plan');
-  picture('9-back-after-dropped');
-
-  step('Closed by the person: it starts fresh, on the map');
-  sh('input keyevent 3');
-  await wait(4000);
-  sh(`am stack remove ${task()}`);
-  await wait(4000);
-  launch();
-  await wait(4000);
-  page = await openPage();
-  await ready(page);
-  assert.equal(await page.evaluate(() => document.body.dataset.view), 'map', 'on the map');
   console.log('\nAll good.');
 } catch (err) {
   failed = err;

@@ -150,7 +150,7 @@ test('opening the app fresh starts on the map', async ({ page }) => {
 });
 
 test('an app the phone dropped comes back where it was, unless that was long ago', async ({ page, context, baseURL }) => {
-  // What the Android app does (MainActivity.java): the window is gone, and a cookie says why.
+  // What the Android app is to do (src/reopen.js): the window is gone, and a cookie says why.
   const dropped = async (minutes) => {
     await leaving(page, () => page.goto('about:blank'));
     await context.addCookies([{ name: 'hf-back', value: '1', url: baseURL }]);

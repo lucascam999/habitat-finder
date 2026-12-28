@@ -9,7 +9,7 @@
 import { LONG_AWAY_MS } from './away.js';
 
 const KEY = 'hf-place';
-/** Left by the Android app (MainActivity.java) when Android dropped it, not the person. */
+/** For the Android app to leave when Android dropped it, not the person. It does not yet: its half is in commit 692770da and failed in the emulator. */
 const DROPPED = 'hf-back';
 
 /** 'refresh', 'dropped' or null for a fresh start. */
