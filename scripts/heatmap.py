@@ -37,17 +37,20 @@ spec = importlib.util.spec_from_file_location('ranges', ROOT / 'scripts' / 'spec
 ranges = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ranges)
 
-SOUTH, NORTH, WEST, EAST = -37.8, -15.2, 144.2, 153.8
+SOUTH, NORTH, WEST, EAST = -44.0, -10.0, 112.8, 154.0  # all of Australia; only BOXES are asked for
 CELL = 0.04
 H, W = round((NORTH - SOUTH) / CELL), round((EAST - WEST) / CELL)
 BROAD = 5  # squares across a 0.2 degree pool
-# Split where some names start to mean another animal (species-ranges.py): about Taree on the coast, 30 S, the Queensland border, west of the ranges, in lowland Victoria, 23 S, where the far-north species start, and 18.5 S, where carpet pythons change.
-BOXES = [(SOUTH, -37.2001, WEST, 148.2999), (SOUTH, -37.2001, 148.3, EAST - 0.0001),
-         (-37.2, -32.0001, 149.5, EAST - 0.0001), (-37.2, -32.0001, WEST, 149.4999),
-         (-32.0, -30.0001, WEST, 151.5999), (-32.0, -30.0001, 151.6, EAST - 0.0001),
-         (-30.0, -29.0001, WEST, 151.5999), (-30.0, -29.0001, 151.6, EAST - 0.0001),
-         (-29.0, -23.0001, WEST, 147.9999), (-29.0, -23.0001, 148.0, EAST - 0.0001),
-         (-23.0, -18.5001, WEST, EAST - 0.0001), (-18.5, NORTH - 0.0001, WEST, EAST - 0.0001)]
+# Split where some names start to mean another animal (species-ranges.py): the South Australian border, the Otways, lowland Victoria, the Mallee, about Taree on the coast, 30 S, the Queensland border, west of the ranges, 23 S, where the far-north species start, and 18.5 S, where carpet pythons change.
+BOXES = [(-38.2, -26.0001, 129.0, 140.9999),
+         (-39.2, -38.2001, 141.0, 142.9999), (-39.2, -38.2001, 143.0, 144.3999), (-39.2, -38.2001, 144.4, 148.2999),
+         (-38.2, -37.2001, 141.0, 148.2999), (-38.2, -37.2001, 148.3, 153.7999),
+         (-37.2, -34.2001, 141.0, 143.4999), (-37.2, -34.2001, 143.5, 145.1999), (-34.2, -32.0001, 141.0, 145.1999),
+         (-37.2, -32.0001, 145.2, 149.4999), (-37.2, -32.0001, 149.5, 153.7999),
+         (-32.0, -30.0001, 141.0, 151.5999), (-32.0, -30.0001, 151.6, 153.7999),
+         (-30.0, -29.0001, 141.0, 151.5999), (-30.0, -29.0001, 151.6, 153.7999),
+         (-29.0, -23.0001, 141.0, 147.9999), (-29.0, -23.0001, 148.0, 153.7999),
+         (-23.0, -18.5001, 141.0, 153.7999), (-18.5, -15.2001, 141.0, 153.7999)]
 # Judgement calls: they set how smooth the picture is, never a score.
 THIN = 30
 BLUR = 1.3  # squares, about 5 km
@@ -179,8 +182,9 @@ def main():
     want = set(sys.argv[1:])
     todo = [s for s in species if not s.get('escapee') and (not want or s['id'] in want)]
     OUT.mkdir(exist_ok=True)
-    box = ' OR '.join(f'(decimalLatitude:[{s} TO {n}] AND decimalLongitude:[{w} TO {e}])' for s, n, w, e in BOXES)
-    effort = {'frog': grid(f'class:Amphibia AND ({box})'), 'reptile': grid(f'class:Reptilia AND ({box})')}
+    # One box at a time: the Atlas can't count every frog in the country in one go.
+    every = lambda kind: sum(grid(f'class:{kind} AND decimalLatitude:[{s} TO {n}] AND decimalLongitude:[{w} TO {e}]') for s, n, w, e in BOXES)
+    effort = {'frog': every('Amphibia'), 'reptile': every('Reptilia')}
     print({k: int(v.sum()) for k, v in effort.items()})
     mask = land()
     with concurrent.futures.ThreadPoolExecutor(2) as jobs:

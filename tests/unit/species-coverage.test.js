@@ -9,7 +9,7 @@ const species = readJson('data/species.json').species;
 const spots = readJson('data/spots.json').spots;
 const profiles = new Map(readJson('data/species-profiles.json').profiles.map((p) => [p.id, p]));
 const squares = readJson('scripts/species-coverage/recorded.json').squares;
-const { alias, leftOut, north, middle, mallee, lowlands, otways, tropics } = readJson('scripts/species-coverage/names.json');
+const { alias, leftOut, north, middle, mallee, lowlands, otways, tropics, southAustralia } = readJson('scripts/species-coverage/names.json');
 const HELP = 'see scripts/species-coverage/README.md';
 
 const byName = new Map(species.map((s) => [s.scientificName, s.id]));
@@ -43,7 +43,7 @@ test('names.json points at real species and gives reasons', () => {
   for (const [n, id] of Object.entries(alias)) assert.ok(ids.has(id), `${n}: ${id}`);
   for (const id of [...Object.values(north.alias), ...north.species, ...Object.values(middle.alias)]) assert.ok(ids.has(id), id);
   for (const id of [...tropics.species, ...tropics.notHere]) assert.ok(ids.has(id), id);
-  for (const id of [...Object.values(mallee.alias), ...mallee.notHere, ...Object.values(lowlands.alias), ...Object.values(otways.alias)]) assert.ok(ids.has(id), id);
+  for (const id of [...Object.values(mallee.alias), ...mallee.notHere, ...Object.values(lowlands.alias), ...Object.values(otways.alias), ...Object.values(southAustralia.alias), ...southAustralia.species, ...southAustralia.notHere]) assert.ok(ids.has(id), id);
   for (const id of middle.species) assert.ok(north.species.includes(id), id);
   for (const [n, why] of Object.entries(leftOut)) assert.ok(why.length > 15 && !byName.has(n), n);
 });
@@ -79,6 +79,13 @@ test('a far-north species is not claimed in the south, and is known up there', (
   for (const id of tropics.species) assert.ok((rows.get(id) || []).every(([lat]) => lat >= tropics.south), id);
   for (const id of tropics.notHere) assert.ok(rows.get(id).every(([lat]) => lat < tropics.south), id);
   assert.ok(rows.get('saltwater-crocodile').length && rows.get('white-lipped-tree-frog').length);
+});
+
+test('names that mean another animal in South Australia are kept apart there', () => {
+  const rows = new Map(readJson('data/species-ranges.json').ranges.map((r) => [r.id, r.squares]));
+  const west = ([, lng]) => lng < southAustralia.west;
+  for (const id of southAustralia.species) assert.ok(rows.get(id).length && rows.get(id).every(west), id);
+  for (const id of southAustralia.notHere) assert.ok(!(rows.get(id) || []).some(west), id);
 });
 
 test('the mallee dragon north of the Murray is not claimed in the Victorian Mallee', () => {

@@ -1,0 +1,184 @@
+{
+  "id": "kaiserstuhl-stringybark",
+  "name": "Stringybark Hike",
+  "subareaId": "barossa-ranges",
+  "location": {
+    "lat": -34.584,
+    "lng": 139.017,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tanunda Creek Road, Kaiserstuhl",
+    "lat": -34.5823,
+    "lng": 139.0249,
+    "note": "No car park. Park along the road outside the park, clear of the gate.",
+    "nightGate": {
+      "status": "none",
+      "why": "You park beside a public road outside the park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kaiserstuhl-conservation-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Stringybark Hike",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/kaiserstuhl-conservation-park",
+      "title": "National Parks and Wildlife Service SA: Kaiserstuhl: Stringybark Hike, 1 hour loop",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.584&lng=139.017&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 54,
+    "last90Days": 3,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Stringybark forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "south-australian-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tawny-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Granite outcrops",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "little-whip-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bougainvilles-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "swift-rock-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.7,
+    "ascentM": 18,
+    "surface": "Easy bush track"
+  },
+  "howTo": [
+    "Look into rock cracks and along ledges from the track by headlamp. Look only.",
+    "Scan trunks and flat rocks for geckos by headlamp. Marbled geckos show up well.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Root-rot fungus kills the bush here: clean boots, stay on the track",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/kaiserstuhl-conservation-park",
+        "title": "National Parks and Wildlife Service SA: Kaiserstuhl: Stringybark Hike, 1 hour loop",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.584&lng=139.017&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Flaxman Valley",
+  "state": "SA"
+}

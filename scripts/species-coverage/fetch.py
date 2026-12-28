@@ -74,6 +74,7 @@ BOXES = [
     (-386, -380, 1408, 1420),  # South-west Victoria: Nelson, Cape Nelson and Budj Bim
     (-384, -382, 1446, 1448),  # Victoria: Point Nepean
     (-376, -374, 1480, 1482),  # Victoria: Buchan
+    (-358, -342, 1380, 1394),  # South Australia: Fleurieu, Adelaide Hills and Barossa (28 Dec)
 ]
 MIN_RECORDS = 2
 
