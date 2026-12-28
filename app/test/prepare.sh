@@ -5,8 +5,6 @@
 set -eu
 scripts/build.sh _site apptest
 echo "export const BACKUP = { projectId: '', apiKey: '' };" > _site/src/backup-config.js
-# The app keeps itself on the phone from this list, so it opens with no signal (scripts/packs/).
-node scripts/packs/build.mjs _site apptest --sample
 cp app/test/iphone-page.js _site/iphone-page.js
 # A made-up FrogID, so the real one is never asked. Names are sent gzipped, as FrogID does.
 mkdir -p _site/made-up-frogid
@@ -15,6 +13,9 @@ echo '[{"id":41,"latin_name":"Crinia signifera"},{"id":67,"latin_name":"Limnodyn
 sed -i.bak "s|https://www.frogid.net.au/api/user/captures/embed/user/' *|http://localhost:4173/made-up-frogid/'|; s|get(CAPTURES_URL + user)|get(CAPTURES_URL + user + '.json')|; s|https://d2pifd398unoeq.cloudfront.net/|http://localhost:4173/made-up-frogid/|" _site/src/frogid-profile.js
 rm _site/src/frogid-profile.js.bak
 [ "$(grep -c 'localhost:4173/made-up-frogid/' _site/src/frogid-profile.js)" = 2 ]
+# The app keeps itself on the phone from this list, so it opens with no signal (scripts/packs/).
+# After every change to the files above: the phone is given the copies in here.
+node scripts/packs/build.mjs _site apptest --sample
 node -e '
 const fs = require("fs");
 const c = JSON.parse(fs.readFileSync("app/capacitor.config.json"));

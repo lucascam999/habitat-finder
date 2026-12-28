@@ -226,6 +226,9 @@ try {
     { id: 12, user_id: 7, captured_at: new Date(mid[2]).toISOString(), lat: mid[0], lng: mid[1], validated_frog_ids: [], geoprivacy: 'open', validated_status: 'pending', validated_type: 'unidentified' }]));
   await page.reload();
   await page.locator('body[data-ready="true"]').waitFor();
+  // Never the real FrogID: the page on the phone must be the changed copy before anything is asked.
+  const asks = await page.evaluate(async () => (await fetch(performance.getEntriesByType('resource').find((r) => r.name.includes('/src/frogid-profile.js')).name)).text());
+  assert.ok(asks.includes('localhost:4173/made-up-frogid/') && !asks.includes('www.frogid.net.au/api') && !asks.includes('cloudfront.net'), 'the made-up FrogID is in place');
   await page.locator('[data-tab="me"]').click();
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByLabel('FrogID profile link').fill('https://www.frogid.net.au/p/made-up-7/');
