@@ -95,3 +95,13 @@ Next species by Sydney night record count (scripts/fit-species-ratios.py; caches
 - **Common Scaly-foot:** a day reptile here, so its night share is not a fair test. Left on the day curves.
 - Night bands refitted (`scripts/fit-night-bands.mjs`) after 27 Dec's new curves: 10-day rain for toadlets and froglet, blind snakes, Marsh Snake.
 - Next: Burton's Legless Lizard and Dainty Tree Frog have about 30 records each; recheck the small-count curves as records grow.
+
+## 29 Dec 2026 (overnight run)
+Next species by Sydney night record count (scripts/fit-species-ratios.py, caches to 2026). A species gets its own curve only with 20 or more timed records that agree with a source; none did this time, so no curve changed and the night bands stand.
+- **Brown Tree Snake (41 of 745 snake records):** flat for temperature, humidity, rain and wind. Snake group curve kept.
+- **Dainty Tree Frog (11):** 7 of its 11 records came after 5 mm or more in the past day, and 5 after 15 mm (7 times its share), the heavy rain pattern of the Screaming Tree Frog. Too few records to set a curve; tree frog guild kept. Recheck as records grow.
+- **Red-naped Snake (17):** no records below 20 C, against about 6 expected from the group. Its relative the Orange-naped Snake showed no temperature link on the road ([McDonald et al. 2013](https://doi.org/10.1071/ZO13003)), and 17 records is under the limit, so the group curve stays.
+- **Tiger Snake (14), Small-eyed Snake (12), Spotted Marsh Frog (13), Smooth Toadlet (12):** too few, bins jump with no steady direction (Smooth Toadlet's cool-night share follows its season). Group or guild curves kept.
+- **Ornate Burrowing Frog (29):** no rain or temperature pattern beyond the burrowing frog guild it is in. Guild kept.
+- **Burton's Legless Lizard (28 of 992 gecko-cache records):** warmer, drier evenings and none in rain. It is scored as a day reptile, whose temperature curve already rises to 26 C. The dry-air share rests on 13 records, too few to add, so nothing changed.
+- Next: recheck Dainty Tree Frog and Red-naped Snake once they pass 20 records.
