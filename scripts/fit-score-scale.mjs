@@ -170,12 +170,18 @@ function bestTimes(values, at, nDays, wx, part) {
   return { nights: months.reduce((a, b) => a + b, 0), months, temp: middle(w.temp), rain72: middle(w.rain72), rh: middle(w.rh), wind: middle(w.wind) };
 }
 
+/** A data file's records, by the key its schema names: some files hold a second list (atlas-records has its sources first). */
+export function readRecords(name) {
+  const at = (path) => JSON.parse(readFileSync(new URL(path, ROOT)));
+  return at(`data/${name}.json`)[at(`schemas/${name}.schema.json`).file.key];
+}
+
 async function main() {
   sync();
   const read = (f) => JSON.parse(readFileSync(new URL(`data/${f}.json`, ROOT)));
   const base = {};
   for (const f of DATASETS) {
-    try { const d = read(f); base[f] = d[Object.keys(d).find((k) => Array.isArray(d[k]))]; } catch { /* optional file */ }
+    if (existsSync(new URL(`data/${f}.json`, ROOT))) base[f] = readRecords(f);
   }
   const regions = base['regional-profiles'];
   const ref = regions.find((r) => r.reference) ?? regions[0];
