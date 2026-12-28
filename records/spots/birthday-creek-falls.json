@@ -1,0 +1,259 @@
+{
+  "id": "birthday-creek-falls",
+  "name": "Birthday Creek Falls, Paluma",
+  "subareaId": "paluma",
+  "location": {
+    "lat": -18.976,
+    "lng": 146.159,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Birthday Creek Falls car park",
+    "lat": -18.97652,
+    "lng": 146.1606,
+    "note": "Small car park 7 km along Lake Paluma Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says Paluma Range National Park is open 24 hours a day and lists no gate at this car park."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/paluma-range/visiting-safely",
+        "title": "Queensland Parks: visiting Paluma Range safely (open 24 hours a day)",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "paluma-range-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Birthday Creek Falls track",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/paluma-range/things-to-do",
+      "title": "Queensland Parks: Birthday Creek Falls, 1 km return",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-18.976&lng=146.159&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 140,
+    "last90Days": 20,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "High rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mottled-barred-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-ornate-nursery-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "waterfall-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-whistling-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-leaf-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boyds-forest-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-lipped-shadeskink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-red-throated-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Birthday Creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "saw-shelled-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-tree-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 0.8,
+    "ascentM": 23,
+    "surface": "Formed track, steep at the end"
+  },
+  "howTo": [
+    "After rain, listen at gullies and small creek crossings before you look. Search from the track.",
+    "Scan big trunks and buttress roots for the Northern Leaf-tailed Gecko. Hold the light to one side so its outline throws a shadow.",
+    "Look along thin branches and saplings for sleeping Boyd's Forest Dragons and tree snakes.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Do not walk on the rocks above the falls",
+    "Stinging trees beside the track: never touch the big heart-shaped leaves, even dead ones",
+    "Leeches, and mites that cause scrub itch: use repellent and do not sit on the ground",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/paluma-range/things-to-do",
+        "title": "Queensland Parks: Birthday Creek Falls, 1 km return",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/paluma-range/visiting-safely",
+        "title": "Queensland Parks: visiting Paluma Range safely (open 24 hours a day)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-18.976&lng=146.159&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Crystal Creek"
+}

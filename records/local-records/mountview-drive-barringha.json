@@ -1,0 +1,40 @@
+{
+  "id": "mountview-drive-barringha",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 9,
+  "species": [
+    {
+      "id": "brown-tree-snake",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lined-rainbow-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-19.568&lng=146.903&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

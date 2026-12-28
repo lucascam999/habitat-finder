@@ -1,0 +1,39 @@
+{
+  "id": "mount-amos-road-cooktown",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 7,
+  "species": [
+    {
+      "id": "australian-scrub-python",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "black-mountain-rock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "brown-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "northern-death-adder",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "spotted-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "wood-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-15.641&lng=145.27&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
