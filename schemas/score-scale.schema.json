@@ -1,0 +1,24 @@
+{
+  "$id": "score-scale",
+  "title": "Score scale",
+  "description": "What a 10 means in each region (Lucas, 28 Dec 2026: 10 is as good as it really gets). Built by scripts/fit-score-scale.mjs: the live scorer run on real past nights at every spot in the region; each value is the 98th percentile of the nightly best. night and day: the site value of the region's top spot (no drive). groups and species: the chance at the best spot for them, by id. src/scoring/scale.js turns them into scores out of 10.",
+  "file": { "key": "regions" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "spots", "nights", "night", "day", "groups", "species", "years", "updated"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "spots": { "type": "integer", "minimum": 1 },
+        "nights": { "type": "integer", "minimum": 1 },
+        "night": { "type": "number", "minimum": 0, "maximum": 1 },
+        "day": { "type": "number", "minimum": 0, "maximum": 1 },
+        "groups": { "type": "object" },
+        "species": { "type": "object" },
+        "years": { "type": "string" },
+        "updated": { "type": "string" }
+      }
+    }
+  }
+}

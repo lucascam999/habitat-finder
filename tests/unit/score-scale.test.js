@@ -1,0 +1,40 @@
+// Scores out of 100 against the best real nights in each region.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readJson } from './helpers.js';
+import { goForTen, hundred, makeScale, tenOf } from '../../src/scoring/scale.js';
+
+test('a score reaches 100 at the reference and never passes it', () => {
+  assert.equal(tenOf(0.5, 0.5), 10);
+  assert.equal(tenOf(0.9, 0.5), 10);
+  assert.equal(tenOf(0.25, 0.5), 5);
+  assert.equal(tenOf(0, 0.5), 0);
+  assert.equal(tenOf(0.3, 0), 0);
+  assert.equal(hundred(9.3), 93);
+});
+
+test('the go word always follows the score', () => {
+  const words = [[95, 'Definitely go'], [80, 'Definitely go'], [79, 'Good'], [60, 'Good'], [45, 'Fair'], [25, 'Poor'], [10, "Don't bother"]];
+  for (const [n, word] of words) assert.equal(goForTen(n / 10).word, word, `${n}`);
+  assert.equal(goForTen(9.5, { vetoed: true }).word, "Don't bother");
+});
+
+test('regions without their own scale, and species never fitted there, fall back', () => {
+  const scale = makeScale([
+    { id: 'made-up-a', night: 0.4, day: 0.6, groups: { frogs: 0.8, snakes: 0.2 }, species: { 'made-up-frog': 0.3 } },
+    { id: 'made-up-b', night: 0.5, day: 0.5, groups: { frogs: 0.7 }, species: { 'made-up-snake': 0.05 } }
+  ], 'made-up-a');
+  assert.equal(scale.site('nowhere'), 0.4);
+  assert.equal(scale.site('made-up-b', 'day'), 0.5);
+  assert.equal(scale.chance('made-up-a', { speciesId: 'made-up-snake', group: 'snakes' }), 0.05);
+  assert.equal(scale.chance('made-up-b', { speciesId: 'made-up-other', group: 'frogs' }), 0.7);
+});
+
+test('every fitted region has a night and day scale from real nights', () => {
+  const file = readJson('data/score-scale.json');
+  assert.ok(file.regions.some((r) => r.id === file.reference), 'the reference region is fitted');
+  for (const r of file.regions) {
+    assert.ok(r.night > 0 && r.day > 0, r.id);
+    assert.ok(r.nights >= 300, `${r.id}: ${r.nights} nights`);
+  }
+});
