@@ -78655,6 +78655,988 @@
           "checked": "2026-12-28"
         }
       ]
+    },
+    {
+      "id": "south-coast-stone-gecko",
+      "summary": "Small ground gecko of limestone and coastal sand around the Great Australian Bight.",
+      "when": {
+        "text": "Its share of reptile sightings is highest in autumn and spring (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          4
+        ]
+      },
+      "triggers": {
+        "text": "No threshold was found for it. Warm, still nights suit its close relatives.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Cool, dry country, usually on limestone or limy coastal sand (The Reptile Database). On Eyre Peninsula found most in mallee, and in paperbark near the coast (Eyre Peninsula survey).",
+        "microhabitat": "Open ground between shrubs.",
+        "zones": [
+          "mallee-woodland",
+          "heath-rock",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly with a headlamp held at eye level and look for small eyeshine on open ground. Leave rocks and logs where they are."
+      },
+      "identification": {
+        "features": "Mottled brown with broken, uneven pale blotches. The pale Y on the back of the head has ragged edges (South Australian Museum key).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Ranges Stone Gecko",
+            "howToTell": "Has a crisp, straight-edged Y on the head and a cleaner zigzag stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Its close relatives eat small insects.",
+      "conservation": "Not listed. Common in suitable habitat (South Australian Museum checklist).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Not studied in the sources read. Treated like its close relative the Eastern Stone Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=calcicolus",
+              "title": "The Reptile Database: Diplodactylus calcicolus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzyllee",
+          "title": "South Australian Museum: Key to the geckos of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=calcicolus",
+          "title": "The Reptile Database: Diplodactylus calcicolus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/99343",
+          "title": "iNaturalist taxon: Diplodactylus calcicolus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "mulga-snake",
+      "summary": "Big, heavy snake of dry country, also called the King Brown. Dangerously venomous.",
+      "when": {
+        "text": "Its share of reptile sightings is highest in spring and early summer (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "Mostly out around dusk, less at midday and from midnight to dawn (work cited by Wikipedia). No temperature figure was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Woodland, spinifex, saltbush, stony plains and sandy desert. In very dry country it keeps closer to creek lines (work cited by Wikipedia).",
+        "microhabitat": "Old burrows, soil cracks and cover under rocks or logs.",
+        "zones": [
+          "saltbush-mulga",
+          "mallee-woodland",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Drive quiet roads slowly around dusk, and watch the edges. Never handle, and stay well back."
+      },
+      "identification": {
+        "features": "Broad head and heavy body. Each scale is pale at the base and dark at the tip, which looks like fishnet. Cream, yellow or salmon belly (South Australian Museum key).",
+        "size": "Usually 2 to 2.5 m; longest confirmed 3.3 m (work cited by Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Brown Snake",
+            "howToTell": "Slimmer, with a narrower head and no fishnet look."
+          },
+          {
+            "name": "Red-bellied Black Snake",
+            "howToTell": "Glossy black with red along the lower sides."
+          }
+        ]
+      },
+      "diet": "Frogs, lizards, other snakes, birds, small mammals and roadkill (work cited by Wikipedia).",
+      "conservation": "Not listed. IUCN Least Concern. Venom can cause severe illness, and people have died, though not since 1969 (work cited by Wikipedia).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "species",
+        "summary": "Not studied in the sources read. Treated like its relative the Red-bellied Black Snake: an estimate. It is bigger, so it may move further.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays 4 to 19 eggs, about 10 on average.",
+            "source": {
+              "url": "https://en.wikipedia.org/wiki/Mulga_snake",
+              "title": "Wikipedia: Mulga snake (used only for statements it cites to a named source)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "diet-and-prey",
+            "text": "Eats almost any small animal, plus roadkill.",
+            "source": {
+              "url": "https://en.wikipedia.org/wiki/Mulga_snake",
+              "title": "Wikipedia: Mulga snake (used only for statements it cites to a named source)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+          "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Mulga_snake",
+          "title": "Wikipedia: Mulga snake (used only for statements it cites to a named source)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/35161",
+          "title": "iNaturalist taxon: Pseudechis australis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "bull-skink",
+      "summary": "Chunky burrowing skink of sandy heath and mallee. Lives in burrow systems with several doors.",
+      "when": {
+        "text": "Its share of reptile sightings is highest in spring and autumn (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          5
+        ]
+      },
+      "triggers": {
+        "text": "No figure was found. Mild, sunny weather suits its close relatives.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sandy heath, low woodland, dunes and rocky ground in the south. In Victoria only on the tops and upper north-facing slopes of big dunes (Victorian Government).",
+        "microhabitat": "Burrow entrances at the base of small shrubs (work cited by Wikipedia).",
+        "zones": [
+          "mallee-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand well back from burrow entrances under shrubs and wait. Stay on the track: burrows collapse underfoot."
+      },
+      "identification": {
+        "features": "Sandy to reddish brown, sometimes with two black stripes full of small pale spots. Dark upright bars on the lips (South Australian Museum key).",
+        "size": "8 to 9.5 cm snout to vent (work cited by Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "White's Skink",
+            "howToTell": "Has plain lips or a pale stripe along them, not dark upright bars."
+          }
+        ]
+      },
+      "diet": "Mainly ants, beetles and spiders (work cited by Wikipedia).",
+      "conservation": "Critically Endangered in Victoria, where only four groups are known. Not listed in South Australia. Foxes, cats and wildfire are the main threats (Victorian Government assessment, 2021).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "related-species",
+        "summary": "Not studied in the sources read. Treated like its close relative White's Skink. The Victorian assessment says it does not spread far.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Has 1 to 3 live young a year and is slow to grow up.",
+            "source": {
+              "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Liopholis_multiscutata_12420.pdf",
+              "title": "Victorian Government: Bull Skink (Heath Skink) threatened species assessment, 2021",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "fire-and-clearing",
+            "text": "A 2014 wildfire wiped out one Victorian group and cut another.",
+            "source": {
+              "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Liopholis_multiscutata_12420.pdf",
+              "title": "Victorian Government: Bull Skink (Heath Skink) threatened species assessment, 2021",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+          "title": "South Australian Museum: Key to the skinks of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Liopholis_multiscutata_12420.pdf",
+          "title": "Victorian Government: Bull Skink (Heath Skink) threatened species assessment, 2021",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Bull_skink",
+          "title": "Wikipedia: Bull skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38613",
+          "title": "iNaturalist taxon: Liopholis multiscutata",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "masters-snake",
+      "summary": "Tiny grey-brown snake with an orange-yellow collar. Lives in mallee and coastal heath and eats skinks. Venomous.",
+      "when": {
+        "text": "Most sightings are in spring, but there are too few to be sure (iNaturalist, by month).",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "No figure was found. It hides from very hot ground, so mild, sunny days are the likely window: an estimate.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Mallee and heath, usually with spinifex (porcupine grass), and thick heath on coastal dunes and limestone (Victorian Government).",
+        "microhabitat": "Living shrubs, spinifex clumps and leaf litter. It does not burrow.",
+        "zones": [
+          "mallee-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a mild, sunny day scan the sunny edge of heath and spinifex from the track. Never handle."
+      },
+      "identification": {
+        "features": "Grey-brown with a darker head and a broken yellow or orange collar (Victorian Government; South Australian Museum key).",
+        "size": "Up to 33 to 40 cm (Victorian Government assessment)",
+        "lookAlikes": [
+          {
+            "name": "White-lipped Snake",
+            "howToTell": "Has a white stripe on the lip and no collar. The two do not live in the same places."
+          }
+        ]
+      },
+      "diet": "Skinks only, in the four stomachs checked (Victorian Government assessment).",
+      "conservation": "Critically Endangered in Victoria, where frequent fire has removed its cover. Not listed in South Australia.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like its close relative the White-lipped Snake: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Has two or three live young.",
+            "source": {
+              "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+              "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "fire-and-clearing",
+            "text": "Needs old, thick plants for shelter, so frequent fire hits it hard.",
+            "source": {
+              "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+              "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+          "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+          "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/99621",
+          "title": "iNaturalist taxon: Drysdalia mastersii",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "kangaroo-island-tree-frog",
+      "summary": "Small tree frog found only on Kangaroo Island. It was named as its own species in 2024.",
+      "when": {
+        "text": "Heard from January to November, most from March to May (FrogID).",
+        "peakMonths": [
+          3,
+          4,
+          5
+        ]
+      },
+      "triggers": {
+        "text": "Breeds in ponds, dams and stream pools, so nights after rain are the best bet: an estimate.",
+        "basis": "group",
+        "rain": "After rain."
+      },
+      "where": {
+        "text": "Forest, heath, farmland and town edges, on Kangaroo Island only (FrogID).",
+        "microhabitat": "Low plants at the edge of still water.",
+        "zones": [
+          "wetland-creek",
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Listen beside ponds and creek pools, then scan reeds and low plants at the edge."
+      },
+      "identification": {
+        "features": "Silver-grey to copper, with a wide dark stripe that starts between the eyes and forks down the back. Dark stripe through the eye, often a white one below it. Thighs are orange-pink with dark spots (FrogID).",
+        "size": "Up to 4.3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "South Australian Tree Frog",
+            "howToTell": "Told apart by place: that one lives on the mainland."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects.",
+      "conservation": "Not listed. The IUCN has not assessed it yet (FrogID).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like its close relative the South Australian Tree Frog: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Thought to stick its eggs to plants under still water.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-sibilus",
+              "title": "FrogID: Kangaroo Island Tree Frog",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/litoria-sibilus",
+          "title": "FrogID: Kangaroo Island Tree Frog",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1658297",
+          "title": "iNaturalist taxon: Rawlinsonia sibilus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "peninsula-brown-snake",
+      "summary": "The brown snake of southern Yorke and Eyre Peninsulas, with a dark grey belly. Dangerously venomous.",
+      "when": {
+        "text": "Its share of reptile sightings is highest in spring, with almost none in winter (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12,
+          1
+        ]
+      },
+      "triggers": {
+        "text": "No figure was found. Warm, sunny days suit the other brown snakes.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Southern Yorke and southern Eyre Peninsulas, with a separate group out near the Nullarbor. On Eyre Peninsula found more on gentle slopes (Eyre Peninsula survey).",
+        "microhabitat": "Open ground near low cover.",
+        "zones": [
+          "mallee-woodland",
+          "heath-rock",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch well ahead along open tracks on warm days. Never handle, and give it plenty of room."
+      },
+      "identification": {
+        "features": "Any shade of brown with messy darker and lighter spots. Whole belly dark grey, or spotted grey on southern Yorke Peninsula. A few have strong black bands (South Australian Museum key).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Eastern Brown Snake",
+            "howToTell": "Has a pale belly with orange or brown spots, not solid grey."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Other brown snakes eat small mammals and lizards.",
+      "conservation": "Not listed. Common in suitable habitat (South Australian Museum checklist). All brown snakes have very dangerous venom.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "species",
+        "summary": "Not studied in the sources read. Treated like its close relative the Eastern Brown Snake: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "range-and-climate",
+            "text": "Three separate groups: southern Yorke, southern Eyre and near Nullarbor Station.",
+            "source": {
+              "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+              "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Pseudonaja&species=inframacula",
+              "title": "The Reptile Database: Pseudonaja inframacula",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+          "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Pseudonaja&species=inframacula",
+          "title": "The Reptile Database: Pseudonaja inframacula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/111068",
+          "title": "iNaturalist taxon: Pseudonaja inframacula",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "nullarbor-heath-dragon",
+      "summary": "Small, very spiny dragon of coastal heath and mallee around the Great Australian Bight.",
+      "when": {
+        "text": "Its share of reptile sightings is highest in late spring and summer (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1
+        ]
+      },
+      "triggers": {
+        "text": "No figure was found. Warm, sunny days suit all small dragons.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Coastal mallee, tea-tree scrub and paperbark, on sandy soil. In the Eyre Peninsula survey about two thirds of the sites were in mallee.",
+        "microhabitat": "Open sand at the foot of low shrubs.",
+        "zones": [
+          "mallee-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a warm day and watch the bare sand beside low shrubs."
+      },
+      "identification": {
+        "features": "Rough, spiny scales all over the back, and a row of upright spines on each side of the tail base (South Australian Museum key).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Eastern Mallee Dragon",
+            "howToTell": "Much smoother, with stripes and no spines beside the tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Small dragons eat mostly ants and other insects.",
+      "conservation": "Not listed. Common in suitable habitat (South Australian Museum checklist).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Eastern Mallee Dragon: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "shelter",
+            "text": "Listed as a burrowing dragon.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=chapmani",
+              "title": "The Reptile Database: Ctenophorus chapmani",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodycvb",
+          "title": "South Australian Museum: Key to the dragon lizards of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=chapmani",
+          "title": "The Reptile Database: Ctenophorus chapmani",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/318665",
+          "title": "iNaturalist taxon: Ctenophorus chapmani",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "peninsula-dragon",
+      "summary": "Flat rock dragon found only on Eyre Peninsula and the country just north. Males put on a push-up show.",
+      "when": {
+        "text": "Mates from about August to October (2021 study). Its share of reptile sightings is highest in spring (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "No figure was found. Sunny weather with warm rock suits all rock dragons.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rock outcrops, sea cliffs and rocky creek beds (2021 study).",
+        "microhabitat": "Exposed boulders and slabs with cracks to hide in.",
+        "zones": [
+          "heath-rock",
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stop well short of an outcrop and scan the tops of boulders, best with binoculars."
+      },
+      "identification": {
+        "features": "Flat body. Males are dark above with pale spots and orange to yellow patches around the ears, and the look changes from place to place. Females are brown or grey (South Australian Museum key).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Tawny Dragon",
+            "howToTell": "Lives east of Spencer Gulf. Rock dragons on Eyre Peninsula are this one."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Its close relatives eat ants and other insects.",
+      "conservation": "Not listed. Common in suitable habitat (South Australian Museum checklist).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Males hold a territory (2021 study). Distances treated like its close relative the Tawny Dragon: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "other",
+            "text": "Territorial. Gawler Ranges males displayed more than those at two other sites.",
+            "source": {
+              "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+              "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "density",
+            "text": "An earlier estimate was about 27 in a hectare.",
+            "source": {
+              "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+              "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodycvb",
+          "title": "South Australian Museum: Key to the dragon lizards of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+          "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/31244",
+          "title": "iNaturalist taxon: Ctenophorus fionni",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "crested-dragon",
+      "summary": "Fast ground dragon with a toothed crest and black and white ringed tail. It can sprint on its back legs.",
+      "when": {
+        "text": "Its share of reptile sightings is highest in spring and summer, with none in June and July (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          9,
+          10,
+          11,
+          12,
+          1
+        ]
+      },
+      "triggers": {
+        "text": "No figure for this one. Most desert dragons like a body temperature in the mid 30s, so sunny, warm days are best (Landscope).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry mallee and low saltbush in the north and west of Eyre Peninsula and on into Western Australia (Eyre Peninsula survey).",
+        "microhabitat": "Open ground near shrubs and fallen wood.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Scan open ground and low perches well ahead. It bolts early."
+      },
+      "identification": {
+        "features": "Toothed crest from the neck along the back and onto the tail. Black wavy marks on the head and shoulders, and a tail with bold blackish bands. Young ones are drab but still have the banded tail (South Australian Museum key).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Eastern Mallee Dragon",
+            "howToTell": "Smaller and striped, with no crest and no banded tail."
+          }
+        ]
+      },
+      "diet": "Ants make up about 30 to 50% of it (study cited by The Reptile Database).",
+      "conservation": "Not listed. Common in suitable habitat (South Australian Museum checklist).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Eastern Mallee Dragon: an estimate. It is bigger, so it may move further.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "diet-and-prey",
+            "text": "About 30 to 50% ants.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=cristatus",
+              "title": "The Reptile Database: Ctenophorus cristatus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=cristatus",
+              "title": "The Reptile Database: Ctenophorus cristatus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodycvb",
+          "title": "South Australian Museum: Key to the dragon lizards of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=cristatus",
+          "title": "The Reptile Database: Ctenophorus cristatus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://library.dbca.wa.gov.au/static/Journals/080052/080052-06.063.pdf",
+          "title": "Landscope (Western Australia): Dragons of the desert",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/31241",
+          "title": "iNaturalist taxon: Ctenophorus cristatus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "western-three-lined-skink",
+      "summary": "Sleek skink of damp places in the south-west, with a small, cut-off group on the southern tip of Eyre Peninsula.",
+      "when": {
+        "text": "Its share of reptile sightings is highest in winter and spring, including Western Australian records (iNaturalist, by month): an estimate.",
+        "peakMonths": [
+          9,
+          10,
+          11
+        ]
+      },
+      "triggers": {
+        "text": "No figure was found. Mild, sunny days suit its close relative.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "In South Australia only the southern tip of Eyre Peninsula: coastal dunes, and she-oak or mallee over thick heath on limestone and sand (Eyre Peninsula survey). In the west it likes damp ground near swamps.",
+        "microhabitat": "Edges of thick low plants.",
+        "zones": [
+          "heath-rock",
+          "mallee-woodland",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch sunny gaps along the edge of thick heath from the track."
+      },
+      "identification": {
+        "features": "Brown with a weak pale stripe or none along the upper side, and sometimes fine dark lines or dashes down the back (South Australian Museum key).",
+        "size": "Not given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Eastern Three-lined Skink",
+            "howToTell": "Has clearer stripes and lives further east."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat small insects.",
+      "conservation": "Rare on the South Australian list, with 13 places recorded by the Eyre Peninsula survey.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like its close relative the Eastern Three-lined Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Acritoscincus&species=trilineatus",
+              "title": "The Reptile Database: Acritoscincus trilineatus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "fire-and-clearing",
+            "text": "Not found again at one Eyre Peninsula site two years after a very hot fire.",
+            "source": {
+              "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+              "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+          "title": "South Australian Museum: Key to the skinks of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Acritoscincus&species=trilineatus",
+          "title": "The Reptile Database: Acritoscincus trilineatus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/966816",
+          "title": "iNaturalist taxon: Acritoscincus trilineatus",
+          "checked": "2026-12-28"
+        }
+      ]
     }
   ]
 }

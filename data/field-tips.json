@@ -37478,6 +37478,722 @@
      ]
     }
    ]
+  },
+  {
+   "id": "south-coast-stone-gecko",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Bare limestone and sand",
+     "text": "Scan open, stony or sandy ground between shrubs, low and slow.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=calcicolus",
+       "title": "The Reptile Database: Diplodactylus calcicolus",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Mallee edges on a warm night",
+     "text": "Check bare ground beside mallee trunks and leaf litter.",
+     "about": "look",
+     "if": [
+      "warm",
+      "dry"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Ragged Y on the head",
+     "text": "A messy pale Y behind the eyes, not a crisp one.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzyllee",
+       "title": "South Australian Museum: Key to the geckos of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its scientific name means lime dweller.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=calcicolus",
+       "title": "The Reptile Database: Diplodactylus calcicolus",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It was named as its own species in 2009.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=calcicolus",
+       "title": "The Reptile Database: Diplodactylus calcicolus",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mulga-snake",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Quiet road edges at dusk",
+     "text": "Scan the edge of the road in the last light and the first hours after dark.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Mulga_snake",
+       "title": "Wikipedia: Mulga snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Creek lines in dry country",
+     "text": "In very dry places check the dry creek beds and the taller trees along them.",
+     "about": "look",
+     "if": [
+      "dry",
+      "hot"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Mulga_snake",
+       "title": "Wikipedia: Mulga snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Fishnet scales",
+     "text": "Pale scales with dark tips, on a thick body.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+       "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It eats other snakes, including venomous ones.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Mulga_snake",
+       "title": "Wikipedia: Mulga snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "Despite the name King Brown, bites are treated with black snake antivenom.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Mulga_snake",
+       "title": "Wikipedia: Mulga snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bull-skink",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Doorways under shrubs",
+     "text": "Look for burrow entrances in sand at the base of small shrubs beside the track.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Bull_skink",
+       "title": "Wikipedia: Bull skink (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Dune tops facing north",
+     "text": "Check sunny upper slopes of sand dunes from the track.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Liopholis_multiscutata_12420.pdf",
+       "title": "Victorian Government: Bull Skink (Heath Skink) threatened species assessment, 2021",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Barred lips",
+     "text": "Dark upright bars on pale lips settle it.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its burrows often have several ways out.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Bull_skink",
+       "title": "Wikipedia: Bull skink (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It has only one to three young a year.",
+     "sources": [
+      {
+       "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Liopholis_multiscutata_12420.pdf",
+       "title": "Victorian Government: Bull Skink (Heath Skink) threatened species assessment, 2021",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "masters-snake",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Edges of spinifex clumps",
+     "text": "Scan the sunny side of spinifex and low heath beside the track.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+       "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Coastal dune heath",
+     "text": "Near the sea check gaps in thick heath on dunes and limestone.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+       "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Orange collar",
+     "text": "A broken orange-yellow band behind a dark head.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+       "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+       "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Look for long unburnt bush",
+     "text": "Old, thick mallee gives it the cover it needs.",
+     "about": "plan",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+       "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It was once the most often seen snake in a Big Desert survey, then not found there at all in three later seasons.",
+     "sources": [
+      {
+       "url": "https://bio-prd-naturekit-public-data.s3.ap-southeast-2.amazonaws.com/species_assessments/Drysdalia_mastersii_12666.pdf",
+       "title": "Victorian Government: Masters' Snake threatened species assessment, 2021",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kangaroo-island-tree-frog",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Reeds at the water edge",
+     "text": "Check stems and low plants beside ponds, dams and slow creek pools.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-sibilus",
+       "title": "FrogID: Kangaroo Island Tree Frog",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Fresh pools after rain",
+     "text": "Look around temporary pools too. It is thought to breed in them.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-sibilus",
+       "title": "FrogID: Kangaroo Island Tree Frog",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Dark fork on the back",
+     "text": "One wide dark stripe that splits in two.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-sibilus",
+       "title": "FrogID: Kangaroo Island Tree Frog",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Autumn is best",
+     "text": "Calling peaks from March to May.",
+     "about": "plan",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-sibilus",
+       "title": "FrogID: Kangaroo Island Tree Frog",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Recordings sent in by people using FrogID helped show it was a separate species.",
+     "sources": [
+      {
+       "url": "https://www.frogid.net.au/frogs/litoria-sibilus",
+       "title": "FrogID: Kangaroo Island Tree Frog",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peninsula-brown-snake",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Open track edges",
+     "text": "Scan the sunny edge of the track 10 metres ahead.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sunny slopes",
+     "text": "On warm days check open, gently sloping ground from the track.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Dark grey belly",
+     "text": "A grey belly points to this one, but never get close to check.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+       "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It lives nowhere but South Australia.",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "Its scientific name points to the dark spots underneath.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Pseudonaja&species=inframacula",
+       "title": "The Reptile Database: Pseudonaja inframacula",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nullarbor-heath-dragon",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Sand beside low shrubs",
+     "text": "Check bare sand within a step or two of low, thick shrubs.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Warm coastal mallee",
+     "text": "On a sunny day look along open gaps in mallee close to the coast.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Spines by the tail",
+     "text": "A spiky row on each side of the tail base.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodycvb",
+       "title": "South Australian Museum: Key to the dragon lizards of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It is named after Andrew Chapman of the Western Australian Museum.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=chapmani",
+       "title": "The Reptile Database: Ctenophorus chapmani",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peninsula-dragon",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Tops of boulders",
+     "text": "Scan the highest rocks of an outcrop, where males sit to watch.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+       "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Rocky creek beds",
+     "text": "Check slabs and boulders along dry creeks in the sun.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+       "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Arm waves and push-ups",
+     "text": "A male waves a leg, does push-ups with his tail coiled, then bobs his head.",
+     "about": "spot",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+       "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "August to October",
+     "text": "Males show off most in the mating season.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+       "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its display has three acts in order: arm waves, push-ups, head bobs.",
+     "sources": [
+      {
+       "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+       "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "Males from different places look and act differently.",
+     "sources": [
+      {
+       "url": "https://connectsci.au/zo/article/68/2/85/44368/Intraspecific-variation-in-behaviour-and-ecology",
+       "title": "Australian Journal of Zoology 2021: behaviour and ecology of the Peninsula Dragon at three sites",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crested-dragon",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Fallen wood in mallee",
+     "text": "Check open ground around fallen branches and the low branches themselves.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Low saltbush plains",
+     "text": "On a sunny day scan the gaps between saltbush, well ahead of you.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Ringed tail on the run",
+     "text": "Watch for a banded tail and a lizard up on two legs.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodycvb",
+       "title": "South Australian Museum: Key to the dragon lizards of South Australia",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://library.dbca.wa.gov.au/static/Journals/080052/080052-06.063.pdf",
+       "title": "Landscope (Western Australia): Dragons of the desert",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its other name, Bicycle Dragon, comes from the way it runs on its back legs.",
+     "sources": [
+      {
+       "url": "https://library.dbca.wa.gov.au/static/Journals/080052/080052-06.063.pdf",
+       "title": "Landscope (Western Australia): Dragons of the desert",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "Ants are up to half of what it eats.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=cristatus",
+       "title": "The Reptile Database: Ctenophorus cristatus",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "western-three-lined-skink",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Edges of thick heath",
+     "text": "Scan the sunny edge where heath meets sand or track.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Dune slopes by the coast",
+     "text": "On a mild, sunny day check low plants on the back of coastal dunes.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Nearly plain back",
+     "text": "Look for a plain brown skink with only faint lines, despite its name.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "The Eyre Peninsula animals are cut off from the rest, which live in Western Australia.",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
