@@ -341,6 +341,7 @@ export function mountMap(el, options = {}) {
     coming++;
     try {
       const fc = await detailTile(habitatDir, kind, key, index);
+      sameBuild();
       while (zooming) await new Promise((r) => { map.once('zoomend', r); });
       return fc;
     } finally { coming--; }
@@ -361,8 +362,30 @@ export function mountMap(el, options = {}) {
   async function communityAt(tile, latlng) {
     if (!communityTiles.has(tile)) communityTiles.set(tile, detailTile(habitatDir, 'communities', tile, index).catch(() => null));
     const fc = await communityTiles.get(tile);
+    if (!sameBuild()) return communityAt(tile, latlng);
     const f = fc?.features.find((ft) => containsPoint(ft.geometry, latlng.lng, latlng.lat));
     return f ? index?.communities?.[f.properties.c] ?? null : null;
+  }
+
+  let build = null; // the parts the habitat on the map came from
+  /**
+   * A new habitat map can go live while the app is open. Its numbers for shapes and community names are its own, so
+   * pieces of the two must not meet: a tapped zone was cut off in a straight line and heath was named as a wet forest
+   * (Lucas, 29 Dec 2026). False when everything has just been dropped, to be read again.
+   */
+  function sameBuild() {
+    if (build === index.parts) return true;
+    const first = build === null;
+    build = index.parts;
+    if (first) return true;
+    communityTiles.clear();
+    for (const k of [...loaded.keys()]) if (loaded.get(k) !== 'loading') loaded.delete(k);
+    zones.clearLayers();
+    const at = selected && tapped;
+    select(null);
+    selected = null;
+    loadVisibleZones().then(() => { const zone = at && !selected && zoneAt(at); if (zone) openZone(zone, at); });
+    return false;
   }
 
   // A tapped zone lights up as one shape across tiles: a brighter fill, no outline,
@@ -387,15 +410,18 @@ export function mountMap(el, options = {}) {
     if (el.dataset.tool) return; // the route drawer wants the tap (walk-map.js)
     L.DomEvent.stopPropagation(e);
     taps++; // an earlier one still waiting is dropped
+    if (selected && e.layer.feature.properties.g === selectedGroup) { closeZone(); return; } // the same one again (Lucas, 29 Dec 2026)
     openZone(e.layer, e.latlng);
   });
+  function closeZone() {
+    select(null);
+    selected = null;
+    onZoneTap(null);
+  }
+  let tapped = null; // where the open zone was touched
   async function openZone(layer, latlng) {
-    if (!insideRadius(latlng)) {
-      select(null);
-      selected = null;
-      onZoneTap(null);
-      return;
-    }
+    if (!insideRadius(latlng)) { closeZone(); return; }
+    tapped = latlng;
     select(layer.feature.properties.g);
     selected = layer;
     const p = layer.feature.properties;
@@ -417,15 +443,20 @@ export function mountMap(el, options = {}) {
     const [key] = tilesFor({ west: lng, east: lng, north: lat, south: lat });
     if (!arriving.has(key)) return null; // here already: Leaflet has looked
     await arriving.get(key);
-    const tile = loaded.get(key);
+    return zoneAt({ lat, lng });
+  }
+  function zoneAt({ lat, lng }) {
+    const tile = loaded.get(tilesFor({ west: lng, east: lng, north: lat, south: lat })[0]);
     return tile && tile !== 'loading' ? tile.getLayers().find((l) => !l.feature.properties.s && containsPoint(l.feature.geometry, lng, lat)) ?? null : null;
   }
   map.on('click', async (e) => {
+    const was = selected && selectedGroup;
     select(null);
     selected = null;
     const tap = ++taps;
     const zone = el.dataset.tool ? null : await zoneSoon(e.latlng);
     if (tap !== taps) return;
+    if (zone && was !== null && zone.feature.properties.g === was) { closeZone(); return; }
     if (zone) { openZone(zone, e.latlng); return; }
     // With the Rock map on, a tap off the habitat names the rock there.
     const rock = rockOn ? rockAt(await loadRock(geologyUrl), e.latlng.lng, e.latlng.lat) : null;
@@ -1018,6 +1049,8 @@ export function mountMap(el, options = {}) {
 
   return {
     refreshTheme,
+    /** Its card is gone, so the zone is no longer lit up, and a touch opens it again. */
+    dropZone() { if (selected) { taps++; select(null); selected = null; } },
     showSite,
     clearSite,
     focusStop,

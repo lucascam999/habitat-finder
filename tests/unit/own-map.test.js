@@ -26,7 +26,7 @@ test('each switch takes its own things off the map, and every colour is in both 
   const css = readFileSync('src/themes.css', 'utf8');
   const asked = new Set();
   const look = (off) => styleFor((name) => { asked.add(name); return name; }, Object.fromEntries(LAYERS.map(([n]) => [n, !off.includes(n)])));
-  const drawn = (s) => JSON.stringify([s.detail.map((r) => r.keys), Object.keys(s.points), Object.keys(s.along), Boolean(s.shade), Boolean(s.lines), s.names]);
+  const drawn = (s) => JSON.stringify([[...s.detail, ...s.roads, ...s.trails].map((r) => r.keys), Object.keys(s.points), Object.keys(s.along), Boolean(s.shade), Boolean(s.lines), s.names]);
   const all = drawn(look([]));
   for (const [name] of LAYERS) assert.notEqual(drawn(look([name])), all, name);
   assert.ok(!drawn(look(['roads'])).includes('road.minor'));
@@ -37,7 +37,7 @@ test('each switch takes its own things off the map, and every colour is in both 
 
 test('every trail has the same line, and only the ones closed to the public differ', () => {
   const look = styleFor((name) => name, Object.fromEntries(LAYERS.map(([n]) => [n, true])));
-  const rules = (key) => [...look.far, ...look.detail].filter((r) => r.keys.includes(key));
+  const rules = (key) => [...look.far, ...look.trails].filter((r) => r.keys.includes(key));
   assert.ok(rules('road.track').length > 1);
   assert.deepEqual(rules('road.track'), rules('road.path'));
   assert.deepEqual(look.along['road.track'], look.along['road.path']);

@@ -1,7 +1,7 @@
 // Coming back to the app (src/away.js) and the place it opens at (src/reopen.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LONG_AWAY_MS, onReturn } from '../../src/away.js';
+import { LONG_AWAY_MS, newerVersion, onReturn } from '../../src/away.js';
 import { howOpened, lastPlace } from '../../src/reopen.js';
 import { follow, PULL_PX } from '../../src/pull.js';
 
@@ -17,6 +17,21 @@ test('only an hour or more out of sight counts as a long time away', () => {
   away(LONG_AWAY_MS);
   away(1000);
   assert.deepEqual(got, [false, false, true, false]);
+});
+
+test('a newer version is noticed once, and never without an answer', async () => {
+  const kept = new Map();
+  const store = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, v) };
+  const page = (src) => ({ querySelector: () => (src ? { getAttribute: () => src } : null) });
+  const says = (v, ok = true) => async () => ({ ok, json: async () => ({ v }) });
+  const ask = (src, fetcher) => newerVersion({ doc: page(src), fetcher, store });
+  assert.equal(await ask('src/main.js?v=aaa', says('aaa')), false);
+  assert.equal(await ask('src/main.js?v=aaa', says('bbb', false)), false);
+  assert.equal(await ask('src/main.js?v=aaa', async () => { throw new Error('no signal'); }), false);
+  assert.equal(await ask(null, says('bbb')), false, 'not a built site');
+  assert.equal(await ask('src/main.js?v=aaa', says('bbb')), true);
+  assert.equal(await ask('src/main.js?v=aaa', says('bbb')), false, 'the same one again');
+  assert.equal(await ask('src/main.js?v=aaa', says('ccc')), true);
 });
 
 const box = (v) => { const m = new Map(v ? [['hf-place', JSON.stringify(v)]] : []); return { getItem: (k) => m.get(k) ?? null, removeItem: (k) => m.delete(k) }; };
