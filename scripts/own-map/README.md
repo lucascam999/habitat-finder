@@ -81,3 +81,7 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 | Creeks near walks | NSW Spatial Services, State of Victoria (Vicmap), State of Queensland, Government of South Australia | CC BY |
 | Tracks, trails and bush roads OpenStreetMap lacks | NSW Spatial Services, NSW National Parks and Wildlife Service, ACT Government, State of Victoria (Vicmap), State of Queensland, Government of South Australia, the LIST (State of Tasmania). Addresses: `CREDITS` in `official.py` | CC BY |
 | Hill shape and height lines | [Geoscience Australia 1 second DEM-S](https://pid.geoscience.gov.au/dataset/ga/72759) | CC BY 4.0 |
+
+## When the site refuses
+
+GitHub Pages answers 429 for a while when a phone asks for a lot at once (opening the app while a state downloads). After one, `src/easy-does-it.js` asks for nothing until a pause has passed. Habitat pieces that have not come are painted from the rougher shapes of the level above, never as a small picture stretched over the gap (`rougher` in `src/own-map-paint.js`). Habitat colours are never painted ahead further out than zoom 8: one such square needs the shapes of half the country.
