@@ -7,6 +7,7 @@
 // brings the place back too (Lucas, 28 Dec), for as long as src/away.js counts
 // as a quick look. Closing the app yourself is still a fresh start.
 import { LONG_AWAY_MS } from './away.js';
+import { onAppLeft } from './native.js';
 
 export const PLACE_KEY = 'hf-place';
 const KEY = PLACE_KEY;
@@ -28,6 +29,7 @@ export function keepPlace(read, stores = [globalThis.sessionStorage, globalThis.
   addEventListener('pagehide', keep);
   // A dropped page gets no pagehide.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') keep(); });
+  onAppLeft(keep);
 }
 /** The place kept before this refresh, or {}. */
 export function lastPlace(how = howOpened(), { store = globalThis.sessionStorage, phone = globalThis.localStorage, now = Date.now() } = {}) {

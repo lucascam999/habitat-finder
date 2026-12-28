@@ -182,6 +182,11 @@ export function appOpenedLink(callback) {
   onOpened((url) => { const hash = linkHash(url); if (hash) callback(hash); });
 }
 
+/** Calls back when another app, or the home screen, comes to the front: the phone says so itself. */
+export function onAppLeft(callback) {
+  if (inApp() && has('App')) cap().addListener('App', 'pause', callback);
+}
+
 // ---- A second copy on the phone ------------------------------------------------
 
 /** Android's own files for src/phone-copy.js (KeptPlugin.java), or null. */

@@ -166,3 +166,17 @@ test('what opened the app reaches both the file and the link reader, though the 
   await settle();
   assert.deepEqual(got, ['id,user']);
 });
+
+test('the app keeps the place when the phone says it was left', async () => {
+  const { keepPlace } = await import('../../src/reopen.js');
+  const on = {};
+  const kept = {};
+  globalThis.addEventListener = () => {};
+  Capacitor.PluginHeaders = [{ name: 'App' }];
+  Capacitor.addListener = (_, name, f) => { on[name] = f; };
+  try {
+    keepPlace(() => ({ view: 'plan' }), [{ setItem: (k, v) => { kept[k] = JSON.parse(v); } }], () => 5);
+    on.pause();
+  } finally { delete globalThis.addEventListener; }
+  assert.deepEqual(kept, { 'hf-place': { view: 'plan', at: 5 } });
+});
