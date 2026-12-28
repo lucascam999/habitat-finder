@@ -12,6 +12,10 @@ on:
         description: Make hill shape and height lines again (after a new state)
         type: boolean
         default: false
+      far:
+        description: Only make the hill shape and tracks for further out again, on the map that is live
+        type: boolean
+        default: false
       photos:
         description: Minutes to spend looking for tracks in aerial photos (what is looked at is kept)
         default: '25'
@@ -35,6 +39,7 @@ jobs:
         with:
           node-version: 22
       - uses: actions/setup-java@v5
+        if: ${{ !inputs.far }}
         with:
           distribution: temurin
           java-version: '25'
@@ -43,31 +48,46 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install rasterio geopandas pyarrow pyogrio shapely contourpy numpy pillow scipy requests
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+        if: ${{ !inputs.far }}
       - name: Fetch the heights made before
         if: ${{ !inputs.heights }}
         run: |
           mkdir -p /tmp/work
           if gh release download own-map -p heights.tar -D /tmp/old; then tar -xf /tmp/old/heights.tar -C /tmp/work && rm -r /tmp/old; fi
       - name: Fetch the official tracks read last time, for any map that is down today
+        if: ${{ !inputs.far }}
         run: |
           mkdir -p /tmp/work
           if gh release download own-map -p official.tar -D /tmp/old; then tar -xf /tmp/old/official.tar -C /tmp/work && rm -r /tmp/old; fi
       - name: Fetch the South Australian map files (made by sa-maps.yml)
+        if: ${{ !inputs.far }}
         run: mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
       - name: Fetch the OpenStreetMap files for the states read from it (made by osm-maps.yml)
+        if: ${{ !inputs.far }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: mkdir -p /tmp/osm-maps && gh release download habitat-data -p osm-maps.tar -O - | tar -xf - -C /tmp/osm-maps
       - name: Fetch the habitat map, to tell bush tracks from suburban paths
+        if: ${{ !inputs.far }}
         run: mkdir -p /tmp/habitat && gh release download habitat-data -p habitat.tar.gz -O - | tar -xzf - -C /tmp/habitat
       - name: Make the map
+        if: ${{ !inputs.far }}
         env:
           SA_MAPS: /tmp/sa-maps
           PHOTO_MINUTES: ${{ inputs.photos || 25 }}
         run: |
           node scripts/records/sync.mjs
           scripts/own-map/build.sh /tmp/work /tmp/map /tmp/habitat
+      - name: Only hill shape and tracks for further out
+        if: ${{ inputs.far }}
+        run: |
+          mkdir -p /tmp/map && gh release download own-map -p map.tar -O - | tar -xf - -C /tmp/map
+          python3 -I scripts/own-map/far-hills.py /tmp/work
+          node scripts/own-map/far.mjs /tmp/work /tmp/map
+          tar -cf map.tar -C /tmp/map .
+          gh release upload own-map map.tar --clobber
       - name: Save it
+        if: ${{ !inputs.far }}
         run: |
           tar -cf map.tar -C /tmp/map .
           tar -cf heights.tar -C /tmp/work lines.mbtiles shade
