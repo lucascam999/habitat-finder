@@ -1,0 +1,270 @@
+{
+  "id": "warrungunha-trail-millstream",
+  "name": "Warrungunha Trail",
+  "subareaId": "wa-millstream",
+  "location": {
+    "lat": -21.584,
+    "lng": 117.071,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Millstream Homestead car park",
+    "lat": -21.58911,
+    "lng": 117.07204,
+    "note": "The car park at the old homestead.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://exploreparks.dbca.wa.gov.au/media/2080/download",
+        "title": "Parks and Wildlife Service WA: Millstream Chichester National Park visitor guide",
+        "checked": "2026-12-28"
+      },
+      "dirtKm": 7
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "millstream-chichester-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Warrungunha Trail",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/site/millstream-homestead",
+      "title": "Parks and Wildlife Service WA: Millstream Homestead",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-21.584&lng=117.071&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 22,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Springs and paperbarks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "western-desert-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pilbara-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "olive-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-spotted-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "buchanans-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Spinifex on red stone",
+      "habitat": "spinifex",
+      "targets": [
+        {
+          "speciesId": "mulga-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-tree-dtella",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-pilbara-beak-faced-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-cryptic-gehyra",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pilbara-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-rock-gehyra",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perentie",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ridge-tailed-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shaded-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "desert-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-pilbara-lined-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "grand-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "clay-soil-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "rock-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spinifex-slender-bluetongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pilbara-flame-tailed-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "powerful-three-toed-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-dwarf-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-dwarf-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-pebble-mimic-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.8,
+    "ascentM": 20,
+    "surface": "Dirt and stone path"
+  },
+  "howTo": [
+    "Listen for frogs and check the ground beside the wetland and the creek.",
+    "Look for small geckos on open stony ground between the spinifex.",
+    "Look beside spinifex clumps for death adders and pygmy pythons, from the middle of the track.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Turn back before Cliff Lookout, which has a drop",
+    "Creeks here can flood fast in the wet season: turn back if rain is about",
+    "Mulga Snakes, brown snakes and death adders live here: watch where you put your feet and keep well back",
+    "Dangerously hot from September to April, often above 40 degrees: go at night or at first light, and carry at least 4 litres of water each",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/site/millstream-homestead",
+        "title": "Parks and Wildlife Service WA: Millstream Homestead",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-21.584&lng=117.071&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Millstream",
+  "state": "WA"
+}
