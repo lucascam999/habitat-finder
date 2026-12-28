@@ -19,6 +19,7 @@
   const keyOf = (hash) => `https://pack.invalid/part/${hash}`;
   const LIST_WAIT_MS = 4000; // weak signal: use the phone's copy after this
   const PART_WAIT_MS = 20000;
+  const REFUSED_MS = 15000; // the website said to slow down: no part is asked for in this time
   const ASK_AGAIN_MS = 60000; // no answer: how long before the list is asked for again
   const TYPES = {
     html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8',
@@ -27,6 +28,7 @@
   const PHOTO = /^https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/(\d+)\/(square|small|medium|large)\./;
 
   let installed; // undefined until read; null when there is no pack
+  let refusedUntil = 0;
   let live = null; // { list: Promise<object|null>, at }
   const parts = new Map(); // hash -> Promise<{ blob, files }>, the parts used so far
 
@@ -133,8 +135,9 @@
         const cache = await caches.open(CACHE);
         let hit = await cache.match(keyOf(hash));
         if (!hit) {
-          if (!get) return null;
+          if (!get || Date.now() < refusedUntil) return null;
           const res = await within(fetch(new URL(`packs/${hash}.bin`, SCOPE).href), PART_WAIT_MS);
+          if (res.status === 429) refusedUntil = Date.now() + REFUSED_MS;
           if (!res.ok) return null;
           const blob = await within(res.blob(), PART_WAIT_MS);
           const files = await filesIn(blob);
@@ -203,10 +206,16 @@
     return null;
   }
 
-  /** The phone's copy even if it is out of date: for when the network has failed. */
-  async function lastResort(req) {
-    const path = pathOf(req, new URL(req.url));
+  /**
+   * The phone's copy even if it is out of date: for when the network has failed.
+   * With `oneVersion`, never a script of another version of the app than the page asked for.
+   */
+  async function lastResort(req, oneVersion = false) {
+    const url = new URL(req.url);
+    const path = pathOf(req, url);
     const mine = path !== null && installed?.where[path];
+    const v = url.searchParams.get('v');
+    if (oneVersion && v !== null && req.mode !== 'navigate' && v !== installed?.v) return null;
     return mine ? fromPart(mine, path) : null;
   }
 

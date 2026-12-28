@@ -7,8 +7,11 @@
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 cd "$1"
+NUMBERS=$(mktemp)
+trap 'rm -f "$NUMBERS"' EXIT
+node "$HERE/steady.mjs" . "$NUMBERS"
 for d in zones communities private overview bushland; do
-  [ -d "$d" ] && find "$d" -name '*.json' -print0 | xargs -0 -r -P 4 -n 400 node "$HERE/pack-tiles.mjs"
+  [ -d "$d" ] && find "$d" -name '*.json' -print0 | xargs -0 -r -P 4 -n 400 node "$HERE/pack-tiles.mjs" "$NUMBERS"
 done
 node -e '
 const fs = require("fs");

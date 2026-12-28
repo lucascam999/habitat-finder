@@ -94,6 +94,11 @@
 .pv-slide figcaption { padding: 10px 16px calc(env(safe-area-inset-bottom) + 14px); font-size: 0.8rem; color: var(--muted); }
 .pv-slide figcaption b { display: block; font-size: 1rem; color: var(--text); }
 .pv-slide a { color: var(--accent); }
+/* Whose photo it is: only the name, with its licence behind a tap (src/photo-credit.js). */
+.by summary { display: inline-block; padding: 4px 10px 4px 0; color: var(--muted); cursor: pointer; list-style: none; }
+.by summary::-webkit-details-marker { display: none; }
+.by span { display: block; padding-bottom: 4px; }
+.by a { color: var(--accent); }
 .in-hero.none { aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 800; color: var(--thumb-ink); }
 .in-title { margin: 0 4px 6px; }
 .in-title h2 { margin: 0; font-size: 1.3rem; }
@@ -216,10 +221,10 @@
 
 /* Lookalikes: side-by-side photos, then one feature per row. */
 .lk { border-top: 1px solid var(--line); }
-.lk summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; list-style: none; }
-.lk summary::-webkit-details-marker { display: none; }
-.lk summary::after { content: '+'; margin-left: auto; font-size: 1.2rem; color: var(--muted); }
-.lk[open] summary::after { content: '\2212'; }
+.lk > summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; list-style: none; }
+.lk > summary::-webkit-details-marker { display: none; }
+.lk > summary::after { content: '+'; margin-left: auto; font-size: 1.2rem; color: var(--muted); }
+.lk[open] > summary::after { content: '\2212'; }
 .lk-name { font-weight: 600; }
 .lk-hard { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
 .lk-tell { margin: 0 0 10px; }

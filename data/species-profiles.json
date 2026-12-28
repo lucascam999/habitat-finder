@@ -52937,11 +52937,12 @@
         "basis": "group"
       },
       "where": {
-        "text": "Dry interior from the Blue Mountains region of NSW west to Western Australia (Cogger 2018, via Wikipedia). Under rocks, logs and leaf litter in forest, woodland and shrubland; in cool sunny weather it lies in exposed leaf litter, and in hot weather in shade at the base of low plants (Wilson and Swan 2017, via Wikipedia).",
+        "text": "Dry interior from the Blue Mountains region of NSW west to Western Australia (Cogger 2018, via Wikipedia). Under rocks, logs and leaf litter in forest, woodland and shrubland; in cool sunny weather it lies in exposed leaf litter, and in hot weather in shade at the base of low plants (Wilson and Swan 2017, via Wikipedia). In the Pilbara it prefers mulga (Doughty and others 2011).",
         "microhabitat": "Loose soil and leaf litter; under logs and rocks.",
         "zones": [
           "woodland-ridge",
-          "grassy-woodland"
+          "grassy-woodland",
+          "saltbush-mulga"
         ]
       },
       "how": {
@@ -52977,6 +52978,11 @@
           "url": "https://doi.org/10.15560/7.1.25",
           "title": "Reptilia, Murray catchment, New South Wales, south-eastern Australia, Check List 7 (2011)",
           "checked": "2026-12-26"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
         }
       ],
       "movement": {
@@ -58475,14 +58481,15 @@
         "basis": "group"
       },
       "where": {
-        "text": "Heath, desert, woodland, grassland and towns over most of inland Australia (via Wikipedia).",
+        "text": "Heath, desert, woodland, grassland and towns over most of inland Australia (via Wikipedia). In the Pilbara it is one of the most widespread small skinks (Doughty and others 2011).",
         "microhabitat": "Leaf litter and the edges of logs.",
         "zones": [
           "woodland-ridge",
           "grassy-woodland",
           "heath-rock",
           "mallee-woodland",
-          "saltbush-mulga"
+          "saltbush-mulga",
+          "spinifex"
         ]
       },
       "how": {
@@ -58524,6 +58531,11 @@
           "url": "https://www.inaturalist.org/taxa/37948",
           "title": "iNaturalist taxon: Menetia greyii",
           "checked": "2026-12-27"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
         }
       ]
     },
@@ -97022,6 +97034,3555 @@
         {
           "url": "https://www.inaturalist.org/taxa/33192",
           "title": "iNaturalist taxon: Lucasium wombeyi",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "red-backed-sand-dragon",
+      "summary": "Small, fast red dragon of the soft sand dunes where Queensland, New South Wales and South Australia meet.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Inland soft sand dunes with sparse plants, mostly sandhill canegrass, in north-west New South Wales, south-west Queensland and east-central South Australia (via Wikipedia).",
+        "microhabitat": "Bare sand between clumps of canegrass.",
+        "zones": [
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, watch bare sand between the clumps for a small lizard that sprints from one to the next."
+      },
+      "identification": {
+        "features": "Sandy-red back with pale stripes over blackish blotches along each side. The stripes are yellowish on males and whiter on females. White belly, long tail and long legs (via Wikipedia).",
+        "size": "Up to 5.4 cm snout to vent, about 7.6 cm in all (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Painted Dragon",
+            "howToTell": "Stockier, with dark bars across the back, and males turn blue on the throat."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. Common within its range (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small lizards default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenophorus_kartiwarru",
+          "title": "Wikipedia: Ctenophorus kartiwarru (used only for statements it cites to a named source)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=kartiwarru",
+          "title": "Reptile Database: Ctenophorus kartiwarru",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1475347",
+          "title": "iNaturalist taxon: Ctenophorus kartiwarru",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "western-desert-tree-frog",
+      "summary": "Common small tree frog of Pilbara waterholes and buildings.",
+      "when": {
+        "text": "Calls most from November to February, and may call in any month (FrogID).",
+        "peakMonths": [
+          1,
+          2,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "It calls most in the summer wet season (FrogID).",
+        "basis": "species",
+        "rain": "Warm, wet nights: an estimate."
+      },
+      "where": {
+        "text": "Dry country from the Pilbara south to Geraldton (FrogID).",
+        "microhabitat": "Beside waterholes and creeks, on rocks and branches, and around taps and toilets (photos checked for this app).",
+        "zones": [
+          "wetland-creek",
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly around the edge of a pool after dark with a headlamp and listen."
+      },
+      "identification": {
+        "features": "Red-brown, brown, cream or pale grey, with a dark stripe from the snout to the groin. Pale groin with a yellow to red tint (FrogID).",
+        "size": "Up to 4 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Gorge Toadlet",
+            "howToTell": "Is warty, with no finger discs."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and other small animals.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Ruddy Tree Frog: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/colleeneremia-larisonans",
+          "title": "FrogID: Western Desert Tree Frog",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1658276",
+          "title": "iNaturalist taxon: Colleeneremia larisonans",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-toadlet",
+      "summary": "Small warty toadlet that calls from rocky Pilbara creeks.",
+      "when": {
+        "text": "Heard from January to September, and possibly in the other months (FrogID).",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "triggers": {
+        "text": "Judged like other toadlets, which call after rain: an estimate.",
+        "basis": "species",
+        "rain": "Warm nights after rain: an estimate."
+      },
+      "where": {
+        "text": "The Pilbara and nowhere else (FrogID; Doughty and others 2011).",
+        "microhabitat": "Rocky creek beds and pools (photos checked for this app).",
+        "zones": [
+          "wetland-creek",
+          "spinifex",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Stand still near water after dark and listen, then look on the ground at the water edge."
+      },
+      "identification": {
+        "features": "Grey or brown with darker patches and a faint orange stripe down the middle of the back. White belly with tiny brown specks (FrogID).",
+        "size": "Up to nearly 4 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Glandular Toadlet",
+            "howToTell": "Smaller and darker, with bright orange-red thighs."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and other small animals.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Mimic Toadlet: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-saxatilis",
+          "title": "FrogID: Pilbara Toadlet",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/199802",
+          "title": "iNaturalist taxon: Uperoleia saxatilis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "glandular-toadlet",
+      "summary": "Very small dark toadlet of the northern Pilbara.",
+      "when": {
+        "text": "Calls in January and February, and possibly from March to May (FrogID).",
+        "peakMonths": [
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "It calls in the summer wet season (FrogID).",
+        "basis": "species",
+        "rain": "Warm nights after summer rain: an estimate."
+      },
+      "where": {
+        "text": "The north of the Pilbara (FrogID), mostly the coastal plain (Doughty and others 2011).",
+        "microhabitat": "Bare ground near shallow, temporary water: an estimate from its close relatives.",
+        "zones": [
+          "wetland-creek",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "Stand still near water after dark and listen, then look on the ground at the water edge."
+      },
+      "identification": {
+        "features": "Dark brown with black spots and big pale glands along the side. The groin and backs of the thighs are bright orange-red (FrogID).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Pilbara Toadlet",
+            "howToTell": "Bigger, with an orange back stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and other small animals.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Mimic Toadlet: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/uperoleia-glandulosa",
+          "title": "FrogID: Glandular Toadlet",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25279",
+          "title": "iNaturalist taxon: Uperoleia glandulosa",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "olive-python",
+      "summary": "Very large plain brown python. In the Pilbara it lives in gorges and beside waterholes.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in April, May, June and July (iNaturalist, 127 records by month).",
+        "peakMonths": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern Australia. The Pilbara has its own form, found from there to the northern Ashburton (Pearson 2021), as far east as the Oakover River (Pearson and others).",
+        "microhabitat": "Rock outcrops and gorges, above all near waterholes (Pearson 2021). It hunts in and beside pools.",
+        "zones": [
+          "heath-rock",
+          "wetland-creek",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Walk gorge tracks slowly after dark and check pool edges and ledges."
+      },
+      "identification": {
+        "features": "Olive-green to red-brown with no pattern, a creamy white belly and a broad head (Pearson 2021).",
+        "size": "Not given in the sources read. Pearson (2021) says it often grows very long.",
+        "lookAlikes": [
+          {
+            "name": "Mulga Snake",
+            "howToTell": "Has a shorter, thicker shape and big, glossy scales on the head. Dangerously venomous."
+          }
+        ]
+      },
+      "diet": "Birds, reptiles and mammals (Pearson 2021).",
+      "conservation": "The Pilbara form is Vulnerable nationally and in Western Australia (Pearson and others). Area level only. No rock flipping, no handling.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Water Python: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Liasis&species=olivaceus",
+              "title": "The Reptile Database: Liasis olivaceus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://library.dbca.wa.gov.au/FullTextFiles/631899.pdf",
+          "title": "Pearson, Snakes of Western Australia (Bush Book), WA Department of Biodiversity, Conservation and Attractions, 2021",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Liasis&species=olivaceus",
+          "title": "The Reptile Database: Liasis olivaceus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/32194",
+          "title": "iNaturalist taxon: Liasis olivaceus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://library.dbca.wa.gov.au/FullTextFiles/071985.pdf",
+          "title": "Pearson, Spencer, Hillyer and How, Genetic survey of the Pilbara Olive Python, WA Department of Parks and Wildlife",
+          "checked": "2026-12-28"
+        }
+      ],
+      "venom": {
+        "level": "none",
+        "bite": "No venom, but it is a very big snake and can still bite.",
+        "basis": "species",
+        "sources": [
+          {
+            "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Liasis/olivaceus/",
+            "title": "Australian Reptile Online Database: Olive Python",
+            "checked": "2026-12-29"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pilbara-bandy-bandy",
+      "summary": "Black and white ringed burrowing snake of the north-west.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern Western Australia (Reptile Database).",
+        "microhabitat": "Under the ground. It comes up at night.",
+        "zones": [
+          "spinifex",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Most are seen crossing a road or track on a warm night. Venomous: watch, never touch."
+      },
+      "identification": {
+        "features": "Smooth and thin with wide black and white rings all the way along (Reptile Database; photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "North-western Shovel-nosed Snake",
+            "howToTell": "Has thin pale rings on brown and a sharp, flat snout."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. The Bandy-bandy of the east eats blind snakes.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Bandy-bandy: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Vermicella&species=snelli",
+              "title": "The Reptile Database: Vermicella snelli",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Vermicella&species=snelli",
+          "title": "The Reptile Database: Vermicella snelli",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/35069",
+          "title": "iNaturalist taxon: Vermicella snelli",
+          "checked": "2026-12-28"
+        }
+      ],
+      "venom": {
+        "level": "weak",
+        "bite": "Probably close to harmless to people. We found no written-up bites by this species.",
+        "basis": "species",
+        "sources": [
+          {
+            "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Vermicella/snelli/",
+            "title": "Australian Reptile Online Database: Pilbara Bandy-bandy",
+            "checked": "2026-12-29"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pilbara-hooded-snake",
+      "summary": "Small night snake of the north-west.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, above all the Hamersley Range (Reptile Database).",
+        "microhabitat": "Heavy, often stony soil: stony plains with spinifex, mulga, rocky slopes and creek lines (Maryan and others 2020, quoted in the Reptile Database).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Most are seen crossing a road or track on a warm night. Venomous: watch, never touch."
+      },
+      "identification": {
+        "features": "Red-brown body and a dark hood over the head (photos checked for this app).",
+        "size": "Up to 46 cm (Maryan and others 2020, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Little Spotted Snake",
+            "howToTell": "Has dark blotches on an orange head, not one hood."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat small lizards.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Rosen's Snake: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Suta&species=gaikhorstorum",
+          "title": "The Reptile Database: Suta gaikhorstorum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://library.dbca.wa.gov.au/FullTextFiles/631899.pdf",
+          "title": "Pearson, Snakes of Western Australia (Bush Book), WA Department of Biodiversity, Conservation and Attractions, 2021",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1126045",
+          "title": "iNaturalist taxon: Suta gaikhorstorum",
+          "checked": "2026-12-28"
+        }
+      ],
+      "venom": {
+        "level": "moderate",
+        "bite": "We found no written-up bites by this species, so nobody can say how bad one would be. Its relatives can cause serious illness.",
+        "basis": "related-species",
+        "sources": [
+          {
+            "url": "https://vapaguide.info/biomedanimal/AUSPI-TER-AUS-45",
+            "title": "VAPAGuide: risk from the smaller Australian front-fanged snakes",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    },
+    {
+      "id": "little-spotted-snake",
+      "summary": "Small orange-brown night snake with a blotched head.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in May and June (iNaturalist, 32 records by month).",
+        "peakMonths": [
+          5,
+          6
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern Western Australia, the Northern Territory and Queensland (Reptile Database).",
+        "microhabitat": "Dry open ground (photos checked for this app).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Most are seen crossing a road or track on a warm night. Venomous: watch, never touch."
+      },
+      "identification": {
+        "features": "Orange-brown with dark blotches on the head and small dark flecks on the scales (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Pilbara Hooded Snake",
+            "howToTell": "Has one dark hood over the head."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat small lizards.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Rosen's Snake: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Suta&species=punctata",
+          "title": "The Reptile Database: Suta punctata",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://library.dbca.wa.gov.au/FullTextFiles/631899.pdf",
+          "title": "Pearson, Snakes of Western Australia (Bush Book), WA Department of Biodiversity, Conservation and Attractions, 2021",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/35106",
+          "title": "iNaturalist taxon: Suta punctata",
+          "checked": "2026-12-28"
+        }
+      ],
+      "venom": {
+        "level": "moderate",
+        "bite": "Venomous. We found no written-up bites by this species. Its relatives can cause serious illness.",
+        "basis": "related-species",
+        "sources": [
+          {
+            "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Suta/punctata/",
+            "title": "Australian Reptile Online Database: Little Spotted Snake",
+            "checked": "2026-12-29"
+          },
+          {
+            "url": "https://vapaguide.info/biomedanimal/AUSPI-TER-AUS-45",
+            "title": "VAPAGuide: risk from the smaller Australian front-fanged snakes",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pilbara-sand-blind-snake",
+      "summary": "Worm-like burrowing snake of the Pilbara.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara (Atlas of Living Australia records).",
+        "microhabitat": "Under the soil, logs, litter and termite mounds. Comes up only at night.",
+        "zones": [
+          "spinifex",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "A chance find while walking or driving slowly on a warm, damp night."
+      },
+      "identification": {
+        "features": "Pinkish brown, thin and even from end to end, with tiny dark eye spots (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Pale-headed Blind Snake",
+            "howToTell": "Lives further south."
+          }
+        ]
+      },
+      "diet": "Ant eggs and larvae, and termites (Pearson 2021, for all blind snakes).",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Dark-spined Blind Snake: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/details/biostor-206702",
+          "title": "Storr 1981: the genus Ramphotyphlops (blind snakes) in Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://library.dbca.wa.gov.au/FullTextFiles/631899.pdf",
+          "title": "Pearson, Snakes of Western Australia (Bush Book), WA Department of Biodiversity, Conservation and Attractions, 2021",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://library.dbca.wa.gov.au/static/Journals/080073/080073-13.010.pdf",
+          "title": "Storr and Johnstone 1983: Snakes of the Perth Metropolitan Area (Swans)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539263",
+          "title": "iNaturalist taxon: Anilios ammodytes",
+          "checked": "2026-12-28"
+        }
+      ],
+      "venom": {
+        "level": "none",
+        "bite": "Harmless. Blind snakes cannot bite people.",
+        "basis": "related-species",
+        "sources": [
+          {
+            "url": "https://environment.qld.gov.au/wildlife/animals/living-with/snakes/near-you/townsville-region",
+            "title": "Queensland Government: Snakes of the Townsville region",
+            "checked": "2026-12-28"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pilbara-delma",
+      "summary": "Long legless lizard with bold black and yellow bands on the head.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, first found at Mount Herbert (Kluge 1974, quoted in the Reptile Database).",
+        "microhabitat": "Spinifex, stones and dead grass (photos checked for this app).",
+        "zones": [
+          "spinifex",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "A chance find. Watch the edge of leaf litter beside the track. Do not rake litter or lift logs."
+      },
+      "identification": {
+        "features": "Plain brown body with yellow-edged black bands across the head and neck, and a very long tail (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Pilbara Hooded Snake",
+            "howToTell": "A snake, with one dark hood, a forked tongue and no ear holes."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Excitable Delma: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Delma&species=elegans",
+              "title": "The Reptile Database: Delma elegans",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Delma&species=elegans",
+          "title": "The Reptile Database: Delma elegans",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/36938",
+          "title": "iNaturalist taxon: Delma elegans",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "southern-pilbara-rock-goanna",
+      "summary": "Slim red rock goanna of the Karijini gorges.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in April, May, June and August (iNaturalist, 61 records by month).",
+        "peakMonths": [
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only the Hamersley Range (Maryan and others 2014, quoted in the Reptile Database).",
+        "microhabitat": "Ironstone rock faces and gorges. Shelters in overhangs and cracks (Maryan and others 2014, quoted in the Reptile Database).",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand still well back from the rock or tree and scan it with binoculars."
+      },
+      "identification": {
+        "features": "Reddish with a long, slim tail, long toes and small dark spots on the head (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Ridge-tailed Monitor",
+            "howToTell": "Stockier, with a thick, spiny tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Ridge-tailed Monitor: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=hamersleyensis",
+          "title": "The Reptile Database: Varanus hamersleyensis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/540313",
+          "title": "iNaturalist taxon: Varanus hamersleyensis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "northern-pilbara-rock-goanna",
+      "summary": "Slim red rock goanna of the northern Pilbara.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara north of the Hamersley Range (Storr 1980; Maryan and others 2014, quoted in the Reptile Database).",
+        "microhabitat": "Cliffs, gorges and boulder piles (Doughty and others 2011).",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand still well back from the rock or tree and scan it with binoculars."
+      },
+      "identification": {
+        "features": "Reddish brown with a banded, slim tail and a long neck (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Ridge-tailed Monitor",
+            "howToTell": "Stockier, with a thick, spiny tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Ridge-tailed Monitor: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/details/biostor-207699",
+          "title": "Storr 1980: the monitor lizards of Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=hamersleyensis",
+          "title": "The Reptile Database: Varanus hamersleyensis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/39443",
+          "title": "iNaturalist taxon: Varanus pilbarensis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "short-tailed-pygmy-monitor",
+      "summary": "Tiny goanna with stumpy legs that lives in spinifex.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Deserts of Western Australia, the Northern Territory, South Australia and Queensland (Reptile Database).",
+        "microhabitat": "Sandy ground with spinifex.",
+        "zones": [
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand still well back from the rock or tree and scan it with binoculars."
+      },
+      "identification": {
+        "features": "Pale brown with fine whitish spots, short legs and a thick tail no longer than its body (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Ridge-tailed Monitor",
+            "howToTell": "Bigger, with a spiny tail and a striped neck."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Storr's Monitor: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=brevicauda",
+          "title": "The Reptile Database: Varanus brevicauda",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/797774",
+          "title": "iNaturalist taxon: Varanus brevicauda",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-mulga-goanna",
+      "summary": "Small grey goanna that lives in mulga trees.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only the Pilbara (Aplin and others 2006, quoted in the Reptile Database).",
+        "microhabitat": "Mulga woodland, often on trunks and dead branches (Aplin and others 2006, quoted in the Reptile Database).",
+        "zones": [
+          "saltbush-mulga",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand still well back from the rock or tree and scan it with binoculars."
+      },
+      "identification": {
+        "features": "Grey with fine dark marks and a tail that is spotted near the body and striped at the end (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Banded Tree Monitor",
+            "howToTell": "Has clear bands, and lives further east."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Stripe-tailed Monitor: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=bushi",
+          "title": "The Reptile Database: Varanus bushi",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/114881",
+          "title": "iNaturalist taxon: Varanus bushi",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "southern-pilbara-tree-dragon",
+      "summary": "Slim grey-green dragon that sits on burnt sticks above the spinifex.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The southern Pilbara, around the Hamersley Range (Reptile Database).",
+        "microhabitat": "Wattle stands and spinifex (Reptile Database).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk or drive slowly on a sunny morning and scan the open ground ahead."
+      },
+      "identification": {
+        "features": "Pale grey to greenish with long faint stripes, a long tail and long back legs (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Mulga Dragon",
+            "howToTell": "Thicker, with a low crest and bark-like marks."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat ants and other insects.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Northern Two-lined Dragon: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=valens",
+              "title": "The Reptile Database: Diporiphora valens",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=valens",
+          "title": "The Reptile Database: Diporiphora valens",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/31114",
+          "title": "iNaturalist taxon: Diporiphora valens",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "mulga-dragon",
+      "summary": "Dragon that looks just like the bark of a mulga tree.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Inland and north-western Western Australia (Reptile Database).",
+        "microhabitat": "Mulga trunks and fallen branches. Partly lives in trees (Reptile Database).",
+        "zones": [
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk or drive slowly on a sunny morning and scan the open ground ahead."
+      },
+      "identification": {
+        "features": "Grey-brown with long dark streaks like bark, a low crest and short legs (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Southern Pilbara Tree Dragon",
+            "howToTell": "Slimmer and plainer, with no crest."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat ants and other insects.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Northern Two-lined Dragon: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=amphiboluroides",
+              "title": "The Reptile Database: Diporiphora amphiboluroides",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=amphiboluroides",
+          "title": "The Reptile Database: Diporiphora amphiboluroides",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/200370",
+          "title": "iNaturalist taxon: Diporiphora amphiboluroides",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "coastal-pebble-mimic-dragon",
+      "summary": "Tiny round dragon that looks like a stone.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Coast and near inland of north-west Western Australia (Atlas of Living Australia records).",
+        "microhabitat": "Stony plains with small pebbles (photos checked for this app).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk or drive slowly on a sunny morning and scan the open ground ahead."
+      },
+      "identification": {
+        "features": "Short round head and body with rough scales, a thin banded tail and no ear hole to see (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Fortescue Pebble-mimic Dragon",
+            "howToTell": "Lives only along the Fortescue country, and its snout scales are smoother."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat ants and other insects.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Smooth-snouted Earless Dragon: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=cephalus",
+              "title": "The Reptile Database: Tympanocryptis cephalus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=cephalus",
+          "title": "The Reptile Database: Tympanocryptis cephalus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/31352",
+          "title": "iNaturalist taxon: Tympanocryptis cephalus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "fortescue-pebble-mimic-dragon",
+      "summary": "Small red dragon that mimics pebbles, found only in Fortescue River country.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Around the Fortescue River basin and marsh (Doughty and others 2015, quoted in the Reptile Database).",
+        "microhabitat": "Stony ground with small rocks (photos checked for this app).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk or drive slowly on a sunny morning and scan the open ground ahead."
+      },
+      "identification": {
+        "features": "Orange-red with rows of raised spiny scales across the back and no long stripes (Doughty and others 2015, quoted in the Reptile Database).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Coastal Pebble-mimic Dragon",
+            "howToTell": "Lives nearer the coast, with rougher scales on the snout."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat ants and other insects.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Smooth-snouted Earless Dragon: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=fortescuensis",
+          "title": "The Reptile Database: Tympanocryptis fortescuensis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/540279",
+          "title": "iNaturalist taxon: Tympanocryptis fortescuensis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "northern-banded-knob-tailed-gecko",
+      "summary": "Big-headed pink gecko with dark bands and a knob on its tail.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in January, February, March and April (iNaturalist, 34 records by month).",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, from the De Grey River to the Hamersley Range (Storr 1963).",
+        "microhabitat": "Stony ground near rock outcrops. Walks about at night over rubble (Reptile Database).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk stony tracks slowly after dark, or drive slowly past rocky hills."
+      },
+      "identification": {
+        "features": "Pinkish with wide dark red-brown bands, a very big head and a flat tail that ends in a knob (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Southern Banded Knob-tailed Gecko",
+            "howToTell": "Its bands break into blotches, and it lives further south."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Smooth Knob-tailed Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Nephrurus&species=cinctus",
+              "title": "The Reptile Database: Nephrurus cinctus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Nephrurus&species=cinctus",
+          "title": "The Reptile Database: Nephrurus cinctus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-181773",
+          "title": "Storr 1963: the gecko genus Nephrurus in Western Australia (Journal of the Royal Society of Western Australia)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1119911",
+          "title": "iNaturalist taxon: Nephrurus cinctus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "southern-banded-knob-tailed-gecko",
+      "summary": "Big-headed knob-tailed gecko of the stony Murchison.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in February and March (iNaturalist, 27 records by month).",
+        "peakMonths": [
+          2,
+          3
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Murchison and upper Gascoyne (Reptile Database).",
+        "microhabitat": "Stony ground near rock outcrops and breakaways (Reptile Database).",
+        "zones": [
+          "heath-rock",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk stony tracks slowly after dark, or drive slowly past rocky hills."
+      },
+      "identification": {
+        "features": "Pinkish with broken red-brown bands, big dark eyes, rough skin and a flat tail with a knob (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Northern Banded Knob-tailed Gecko",
+            "howToTell": "Has clean, wide bands, and three dark bands on the head and neck."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Smooth Knob-tailed Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Nephrurus&species=wheeleri",
+              "title": "The Reptile Database: Nephrurus wheeleri",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Nephrurus&species=wheeleri",
+          "title": "The Reptile Database: Nephrurus wheeleri",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-181773",
+          "title": "Storr 1963: the gecko genus Nephrurus in Western Australia (Journal of the Royal Society of Western Australia)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1120215",
+          "title": "iNaturalist taxon: Nephrurus wheeleri",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-barking-gecko",
+      "summary": "Rare cousin of the Barking Gecko, found only in rocky Pilbara hills.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, first found in the Packsaddle Range (Doughty and Oliver 2011, quoted in the Reptile Database).",
+        "microhabitat": "Rocky slopes and gorges with spinifex (photos checked for this app).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Dark brown to reddish with small pale spots and a thick, carrot-shaped dark tail with pale spots (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Northern Banded Knob-tailed Gecko",
+            "howToTell": "Pink with wide bands, and a round knob on the tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Thick-tailed Barking Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Underwoodisaurus&species=seorsus",
+              "title": "The Reptile Database: Underwoodisaurus seorsus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Underwoodisaurus&species=seorsus",
+          "title": "The Reptile Database: Underwoodisaurus seorsus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/146529",
+          "title": "iNaturalist taxon: Underwoodisaurus seorsus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "western-marbled-velvet-gecko",
+      "summary": "Large, handsome banded gecko of Pilbara cliffs.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in January, February, March and April (iNaturalist, 75 records by month).",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara and the Kennedy Range (Oliver and Doughty 2016, quoted in the Reptile Database).",
+        "microhabitat": "Cliffs, gorges, caves and big boulders, and now and then trees (Oliver and Doughty 2016, quoted in the Reptile Database).",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Dark with yellowish bands when young, breaking into marbling with age. Wide fringed toe pads (Oliver and Doughty 2016, quoted in the Reptile Database).",
+        "size": "Up to 10.4 cm snout to vent (Oliver and Doughty 2016, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Pilbara Cave Gecko",
+            "howToTell": "Smaller and thinner, with rough skin and bird-like toes."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Inland Velvet Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Oedura&species=fimbria",
+              "title": "The Reptile Database: Oedura fimbria",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Oedura&species=fimbria",
+          "title": "The Reptile Database: Oedura fimbria",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/566225",
+          "title": "iNaturalist taxon: Oedura fimbria",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "western-shield-spiny-tailed-gecko",
+      "summary": "Large grey gecko with long spines above the eyes and along the tail.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in January, February and December (iNaturalist, 30 records by month).",
+        "peakMonths": [
+          1,
+          2,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry western inland of Western Australia (Reptile Database).",
+        "microhabitat": "Mulga and other shrubs (Doughty and others 2011).",
+        "zones": [
+          "saltbush-mulga",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Grey with two neat rows of orange or brown spines down the back and tail, and long spines above the eyes (Storr 1988, quoted in the Reptile Database).",
+        "size": "Up to 14.5 cm in all (Storr 1988, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Western Spiny-tailed Gecko",
+            "howToTell": "Has shorter spines and none above the eye."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Spiny-tailed Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=wellingtonae",
+              "title": "The Reptile Database: Strophurus wellingtonae",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=wellingtonae",
+          "title": "The Reptile Database: Strophurus wellingtonae",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/113321",
+          "title": "iNaturalist taxon: Strophurus wellingtonae",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "southern-phasmid-gecko",
+      "summary": "Thin striped gecko that looks like a blade of dry spinifex.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern Western Australia and the Northern Territory (Reptile Database).",
+        "microhabitat": "Inside and on top of spinifex clumps (photos checked for this app).",
+        "zones": [
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Very slim, with yellow-brown and grey stripes from head to tail (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Western Shield Spiny-tailed Gecko",
+            "howToTell": "Much bigger, grey and spiny."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Robust Striped Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=jeanae",
+              "title": "The Reptile Database: Strophurus jeanae",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=jeanae",
+          "title": "The Reptile Database: Strophurus jeanae",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33195",
+          "title": "iNaturalist taxon: Strophurus jeanae",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-stone-gecko",
+      "summary": "Large, pale-striped ground gecko of the Pilbara.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara and North West Cape country (Reptile Database).",
+        "microhabitat": "Stony and mulga country (Doughty and others 2011).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Brown with a wide pale back stripe with wavy edges and a plump tail (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Yellow-spotted Pilbara Gecko",
+            "howToTell": "Has yellow spots in rows, not a stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Speckled Stone Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=mitchelli",
+              "title": "The Reptile Database: Diplodactylus mitchelli",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=mitchelli",
+          "title": "The Reptile Database: Diplodactylus mitchelli",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-254343",
+          "title": "Doughty and others 2008: stone geckos of north-western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33202",
+          "title": "iNaturalist taxon: Diplodactylus mitchelli",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "yellow-spotted-pilbara-gecko",
+      "summary": "Small spotted ground gecko of stony Pilbara hills.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara and Ashburton (Reptile Database).",
+        "microhabitat": "Stony ground and rock surfaces (Doughty and others 2011).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Dark reddish brown with heavy yellow spots that form rows across the back (Doughty and others 2010, quoted in the Reptile Database).",
+        "size": "About 4 to 4.6 cm snout to vent on average (Doughty and others 2010, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Northern Pilbara Beak-faced Gecko",
+            "howToTell": "Has fine, scattered spots that make no rows."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Fat-tailed Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=savagei",
+              "title": "The Reptile Database: Diplodactylus savagei",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=savagei",
+          "title": "The Reptile Database: Diplodactylus savagei",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33198",
+          "title": "iNaturalist taxon: Diplodactylus savagei",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "northern-pilbara-beak-faced-gecko",
+      "summary": "Small spotted ground gecko of stony Pilbara hills.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, mostly north of the Hamersley Range (Atlas of Living Australia records).",
+        "microhabitat": "Stony ground and rock surfaces (Doughty and others 2011).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Reddish brown with fine, scattered pale spots and a thin tail (Doughty and others 2010, quoted in the Reptile Database).",
+        "size": "About 4 to 4.6 cm snout to vent on average (Doughty and others 2010, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Yellow-spotted Pilbara Gecko",
+            "howToTell": "Has bigger yellow spots in rows."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Fat-tailed Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=galaxias",
+              "title": "The Reptile Database: Diplodactylus galaxias",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=galaxias",
+          "title": "The Reptile Database: Diplodactylus galaxias",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/99346",
+          "title": "iNaturalist taxon: Diplodactylus galaxias",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-cave-gecko",
+      "summary": "Slim gecko with bold dark bands that lives in caves and gorges.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in April, May, November and December (iNaturalist, 38 records by month).",
+        "peakMonths": [
+          4,
+          5,
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara south to the Hamersley Range, and the Kennedy Range (Reptile Database).",
+        "microhabitat": "Caves, cliffs and gorge walls (Doughty and others 2011).",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Pale with bold, straight-edged dark bands from neck to tail tip, rough skin and thin clawed toes (Storr 1989, quoted in the Reptile Database; photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Bynoe's Gecko",
+            "howToTell": "Has broken, uneven bands and lives on open ground."
+          },
+          {
+            "name": "Western Marbled Velvet Gecko",
+            "howToTell": "Bigger, with soft skin and wide toe pads."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Bynoe's Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Heteronotia&species=spelea",
+              "title": "The Reptile Database: Heteronotia spelea",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Heteronotia&species=spelea",
+          "title": "The Reptile Database: Heteronotia spelea",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/34418",
+          "title": "iNaturalist taxon: Heteronotia spelea",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "black-pilbara-gecko",
+      "summary": "Nearly black gecko that lives on black boulder piles.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The north-western Pilbara (Pepper and others 2013, quoted in the Reptile Database).",
+        "microhabitat": "Bare black boulder slopes with a little spinifex (Pepper and others 2013, quoted in the Reptile Database).",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Dark brown to black with a long head, long thin legs and rough skin (Pepper and others 2013, quoted in the Reptile Database).",
+        "size": "Up to 6.3 cm snout to vent (Pepper and others 2013, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Bynoe's Gecko",
+            "howToTell": "Paler, with uneven bands, and not on bare boulders."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Bynoe's Gecko: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Heteronotia&species=atra",
+          "title": "The Reptile Database: Heteronotia atra",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539831",
+          "title": "iNaturalist taxon: Heteronotia atra",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "small-pilbara-spotted-rock-gehyra",
+      "summary": "Very small spotted rock gecko.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Most of the Pilbara, but not the central and western Hamersley Range (Doughty and others 2018, quoted in the Reptile Database).",
+        "microhabitat": "Rocks and stony ground (photos checked for this app).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Pinkish brown with small dark and pale spots and round toe pads (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Spotted Rock Gehyra",
+            "howToTell": "Bigger and flatter, with large spots in rows."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Tree Dtella: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Gehyra&species=micra",
+          "title": "The Reptile Database: Gehyra micra",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/797674",
+          "title": "iNaturalist taxon: Gehyra micra",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "medium-pilbara-spotted-rock-gehyra",
+      "summary": "Middle-sized spotted rock gecko.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara (Doughty and others 2018, quoted in the Reptile Database).",
+        "microhabitat": "Small rocks near roads, granite, rocky creek lines and stony spinifex plains (Doughty and others 2018, quoted in the Reptile Database).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Reddish brown with fine dark and pale spots (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Spotted Rock Gehyra",
+            "howToTell": "Bigger, with large spots in rows."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Tree Dtella: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Gehyra&species=media",
+          "title": "The Reptile Database: Gehyra media",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/797673",
+          "title": "iNaturalist taxon: Gehyra media",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "western-cryptic-gehyra",
+      "summary": "Plain climbing gecko that is very hard to tell from its relatives.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Inland Western Australia from the Pilbara south (Kealley and others 2018; Atlas of Living Australia records).",
+        "microhabitat": "Rocks, trees and buildings (photos checked for this app).",
+        "zones": [
+          "saltbush-mulga",
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Grey to brown with dark bars and pale spots. Experts need close scale checks to be sure (Kealley and others 2018).",
+        "size": "Up to 5.7 cm snout to vent (Kealley and others 2018)",
+        "lookAlikes": [
+          {
+            "name": "Western Tree Dtella",
+            "howToTell": "So alike that a photo may not settle it."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Tree Dtella: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Gehyra&species=crypta",
+          "title": "The Reptile Database: Gehyra crypta",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.7717/peerj.5334",
+          "title": "Kealley and others 2018: five new Gehyra geckos from Western Australia (PeerJ)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/797668",
+          "title": "iNaturalist taxon: Gehyra crypta",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "northern-pilbara-cryptic-gehyra",
+      "summary": "Little-known gecko of the northern Pilbara.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, mostly near the coast (Kealley and others 2018).",
+        "microhabitat": "Probably trees and shrubs (Kealley and others 2018).",
+        "zones": [
+          "spinifex",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark with a headlamp held at eye level and look for eye shine."
+      },
+      "identification": {
+        "features": "Brown with dark and pale marks. One of the hardest geckos in its group to tell apart (Kealley and others 2018).",
+        "size": "Up to 5.2 cm snout to vent (Kealley and others 2018)",
+        "lookAlikes": [
+          {
+            "name": "Western Cryptic Gehyra",
+            "howToTell": "So alike that a photo may not settle it."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Tree Dtella: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Gehyra&species=incognita",
+          "title": "The Reptile Database: Gehyra incognita",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://doi.org/10.7717/peerj.5334",
+          "title": "Kealley and others 2018: five new Gehyra geckos from Western Australia (PeerJ)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/797671",
+          "title": "iNaturalist taxon: Gehyra incognita",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "clay-soil-ctenotus",
+      "summary": "Large plain skink of spinifex plains.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Inland Western Australia, the Northern Territory and South Australia (Reptile Database).",
+        "microhabitat": "Spinifex plains (photos checked for this app).",
+        "zones": [
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Greenish to olive-brown with little or no pattern (Storr 1975).",
+        "size": "4.2 to 10.1 cm snout to vent (Storr 1975)",
+        "lookAlikes": [
+          {
+            "name": "Rock Ctenotus",
+            "howToTell": "Has a black, white-edged back stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Leonhardi's Ctenotus: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=helenae",
+              "title": "The Reptile Database: Ctenotus helenae",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=helenae",
+          "title": "The Reptile Database: Ctenotus helenae",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-206905",
+          "title": "Storr 1975: the genus Ctenotus in the Kimberley and North-West of Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1250236",
+          "title": "iNaturalist taxon: Ctenotus helenae",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "western-pilbara-lined-ctenotus",
+      "summary": "Small, neatly striped skink of the western Pilbara.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The western Pilbara and North West Cape (Reptile Database).",
+        "microhabitat": "Many kinds of ground, from spinifex sand plains and mulga to the lower slopes of rocky ridges (Reptile Database).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Dark with clean pale stripes and spots behind the ear hole (Reptile Database; photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Eastern Pilbara Lined Ctenotus",
+            "howToTell": "So alike that where it lives is the best clue."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Leopard Ctenotus: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=pallasotus",
+          "title": "The Reptile Database: Ctenotus pallasotus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/606463",
+          "title": "iNaturalist taxon: Ctenotus pallasotus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "eastern-pilbara-lined-ctenotus",
+      "summary": "Small, neatly striped skink of hard Pilbara ground.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara coast and the country behind it (Reptile Database).",
+        "microhabitat": "Hard, stony ground with spinifex.",
+        "zones": [
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Dark with thin, clean pale stripes from head to tail (photos checked for this app).",
+        "size": "Up to 5.9 cm snout to vent (Rabosky and others 2017, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Western Pilbara Lined Ctenotus",
+            "howToTell": "So alike that where it lives is the best clue."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Leopard Ctenotus: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=duricola",
+          "title": "The Reptile Database: Ctenotus duricola",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-206905",
+          "title": "Storr 1975: the genus Ctenotus in the Kimberley and North-West of Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539512",
+          "title": "iNaturalist taxon: Ctenotus duricola",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "rusty-shouldered-ctenotus",
+      "summary": "Small striped skink with rusty red shoulders.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Hamersley Range and nearby Pilbara (Atlas of Living Australia records).",
+        "microhabitat": "Rocky slopes (Doughty and others 2011).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Dark back with pale stripes, and rusty red over the head, shoulders and sides (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Ruddy Ctenotus",
+            "howToTell": "Plain red-brown with no stripes."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Leopard Ctenotus: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=rutilans",
+              "title": "The Reptile Database: Ctenotus rutilans",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=rutilans",
+          "title": "The Reptile Database: Ctenotus rutilans",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37057",
+          "title": "iNaturalist taxon: Ctenotus rutilans",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "ruddy-ctenotus",
+      "summary": "Plain red skink that matches the red rock it lives on.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, first found at Mount Herbert (Reptile Database).",
+        "microhabitat": "Rock surfaces and rubble with spinifex (Doughty and others 2011).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Plain reddish brown with few marks (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Rock Ctenotus",
+            "howToTell": "Has a black back stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Leonhardi's Ctenotus: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=rubicundus",
+              "title": "The Reptile Database: Ctenotus rubicundus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=rubicundus",
+          "title": "The Reptile Database: Ctenotus rubicundus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37055",
+          "title": "iNaturalist taxon: Ctenotus rubicundus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "goldfields-crevice-skink",
+      "summary": "Smooth, reddish skink that lives in rock cracks.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in April and May (iNaturalist, 44 records by month).",
+        "peakMonths": [
+          4,
+          5
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry inland Western Australia from the Pilbara south nearly to Norseman (Storr 1978).",
+        "microhabitat": "Cracks in rock and hollow wood (photos checked for this app).",
+        "zones": [
+          "heath-rock",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Reddish to dark brown with small dark spots, a wide pale stripe along each side of the back and white marks on the lips (Storr 1978, quoted in the Reptile Database).",
+        "size": "5.7 to 9.6 cm snout to vent (Storr 1978)",
+        "lookAlikes": [
+          {
+            "name": "Pilbara Crevice Skink",
+            "howToTell": "Bigger and plainer, with no spots."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the South-western Crevice Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Gives birth to live young.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=formosa",
+              "title": "The Reptile Database: Egernia formosa",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=formosa",
+          "title": "The Reptile Database: Egernia formosa",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-207758",
+          "title": "Storr 1978: the genus Egernia in Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38627",
+          "title": "iNaturalist taxon: Egernia formosa",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-crevice-skink",
+      "summary": "Big, plain red-brown skink of Pilbara cliffs.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only the Pilbara (Storr 1978).",
+        "microhabitat": "Cliffs and gorges with deep cracks (Doughty and others 2011).",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Plain, smooth red-brown with a paler throat (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Goldfields Crevice-skink",
+            "howToTell": "Smaller, with dark spots and pale side stripes."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the South-western Crevice Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Gives birth to live young.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=pilbarensis",
+              "title": "The Reptile Database: Egernia pilbarensis",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=pilbarensis",
+          "title": "The Reptile Database: Egernia pilbarensis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-207758",
+          "title": "Storr 1978: the genus Egernia in Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38608",
+          "title": "iNaturalist taxon: Egernia pilbarensis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pygmy-spiny-tailed-skink",
+      "summary": "Small, very spiny skink that wedges itself into cracks and hollows.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in January, February, March and April (iNaturalist, 74 records by month).",
+        "peakMonths": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry Western Australia (Reptile Database).",
+        "microhabitat": "Hollow mulga logs, dead trees and rock cracks (photos checked for this app).",
+        "zones": [
+          "saltbush-mulga",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Brown and cream blotches, sharp spines all over the back and a flat, spiny tail (photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Gidgee Skink",
+            "howToTell": "Bigger, with a longer tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Hosmer's Spiny-tailed Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Gives birth to live young.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=depressa",
+              "title": "The Reptile Database: Egernia depressa",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=depressa",
+          "title": "The Reptile Database: Egernia depressa",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-207758",
+          "title": "Storr 1978: the genus Egernia in Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38628",
+          "title": "iNaturalist taxon: Egernia depressa",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "russet-snake-eyed-skink",
+      "summary": "Tiny, flat, reddish skink that runs over rock walls.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in April, June, July and August (iNaturalist, 66 records by month).",
+        "peakMonths": [
+          4,
+          6,
+          7,
+          8
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, first found near Newman (Horner 2007, quoted in the Reptile Database).",
+        "microhabitat": "Rock faces and big boulders (photos checked for this app).",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Russet red-brown down the middle of the back with darker flecks, and very flat (photos checked for this app; Horner 2007, quoted in the Reptile Database).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Buchanan's Snake-eyed Skink",
+            "howToTell": "Greyer, and mostly on trees."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Buchanan's Snake-eyed Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Cryptoblepharus&species=ustulatus",
+              "title": "The Reptile Database: Cryptoblepharus ustulatus",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cryptoblepharus&species=ustulatus",
+          "title": "The Reptile Database: Cryptoblepharus ustulatus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/98721",
+          "title": "iNaturalist taxon: Cryptoblepharus ustulatus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "desert-rainbow-skink",
+      "summary": "Small skink. Breeding males have a red-orange body and a blue-grey head.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Western Australia, the Northern Territory and South Australia (Reptile Database).",
+        "microhabitat": "Leaf litter and grass among rocks (photos checked for this app).",
+        "zones": [
+          "heath-rock",
+          "spinifex",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Brown with three sharp ridges on each back scale. Breeding males are orange-red with a blue-grey head (Reptile Database; photos checked for this app).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Shaded-litter Rainbow-skink",
+            "howToTell": "Has a clear white stripe on the side."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Shaded-litter Rainbow Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=triacantha",
+              "title": "The Reptile Database: Carlia triacantha",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Carlia&species=triacantha",
+          "title": "The Reptile Database: Carlia triacantha",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37250",
+          "title": "iNaturalist taxon: Carlia triacantha",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "lined-soil-crevice-skink",
+      "summary": "Small skink with bold black and white stripes.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The north-western Pilbara (Atlas of Living Australia records).",
+        "microhabitat": "Stony ground near rock (Doughty and others 2011).",
+        "zones": [
+          "spinifex",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Bold dark and pale stripes the whole length of the body (Storr 1979, quoted in the Reptile Database).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Western Pilbara Lined Ctenotus",
+            "howToTell": "Bigger, with longer legs and toes."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Ornate Soil-crevice Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Notoscincus&species=butleri",
+              "title": "The Reptile Database: Notoscincus butleri",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Notoscincus&species=butleri",
+          "title": "The Reptile Database: Notoscincus butleri",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37888",
+          "title": "iNaturalist taxon: Notoscincus butleri",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "rusty-skink",
+      "summary": "Glossy rust-red skink of Pilbara gorges.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Pilbara, first found at Dales Gorge (Mecke and Doughty 2018, quoted in the Reptile Database).",
+        "microhabitat": "Gorges, rocky gullies, creek beds and caves, in leaf litter and under ledges (Mecke and Doughty 2018, quoted in the Reptile Database).",
+        "zones": [
+          "heath-rock",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly after dark along the foot of a gorge wall."
+      },
+      "identification": {
+        "features": "Smooth, glossy rust-red with faint darker bands (photos checked for this app).",
+        "size": "6 to 8.2 cm snout to vent (Mecke and Doughty 2018, quoted in the Reptile Database)",
+        "lookAlikes": [
+          {
+            "name": "Broad-banded Sand-swimmer",
+            "howToTell": "Has bold bands, and lives on sand."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Broad-banded Sand-swimmer: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": []
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Eremiascincus&species=rubiginosus",
+          "title": "The Reptile Database: Eremiascincus rubiginosus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/738097",
+          "title": "iNaturalist taxon: Eremiascincus rubiginosus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-blue-tailed-slider",
+      "summary": "Slim brown slider with a blue-grey tail.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Hamersley Range and nearby Pilbara (Atlas of Living Australia records).",
+        "microhabitat": "Leaf litter beside rocks and creeks (photos checked for this app).",
+        "zones": [
+          "heath-rock",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "A chance find. Watch the edge of leaf litter beside the track. Do not rake litter or lift logs."
+      },
+      "identification": {
+        "features": "Brown and slim, with four fingers, four toes and a grey to bluish tail (Storr 1985, quoted in the Reptile Database).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Pilbara Flame-tailed Slider",
+            "howToTell": "Has an orange-red tail and a strong dark side stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Southern Four-toed Slider: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=chalybura",
+              "title": "The Reptile Database: Lerista chalybura",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=chalybura",
+          "title": "The Reptile Database: Lerista chalybura",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38231",
+          "title": "iNaturalist taxon: Lerista chalybura",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "pilbara-flame-tailed-slider",
+      "summary": "Slim slider with a bright orange-red tail.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Hamersley Range, first found at Marandoo (Storr 1985, quoted in the Reptile Database).",
+        "microhabitat": "Leaf litter and loose soil near spinifex and mulga.",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "A chance find. Watch the edge of leaf litter beside the track. Do not rake litter or lift logs."
+      },
+      "identification": {
+        "features": "Pale brown with a wide dark side stripe, four fingers, four toes and an orange-red tail (Storr 1985, quoted in the Reptile Database).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Pilbara Blue-tailed Slider",
+            "howToTell": "Has a grey to bluish tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Southern Four-toed Slider: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=flammicauda",
+              "title": "The Reptile Database: Lerista flammicauda",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=flammicauda",
+          "title": "The Reptile Database: Lerista flammicauda",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38215",
+          "title": "iNaturalist taxon: Lerista flammicauda",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "powerful-three-toed-slider",
+      "summary": "Stout little slider of stony Pilbara hills.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Stony hills of the western Pilbara (Smith and Adams 2007).",
+        "microhabitat": "Leaf litter near rock outcrops, and clay soils (Doughty and others 2011).",
+        "zones": [
+          "spinifex",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "A chance find. Watch the edge of leaf litter beside the track. Do not rake litter or lift logs."
+      },
+      "identification": {
+        "features": "Brown and thickset for a slider, with three fingers and three toes (Smith and Adams 2007).",
+        "size": "About 4.8 cm snout to vent for the first one described (Smith and Adams 2007)",
+        "lookAlikes": [
+          {
+            "name": "Sharp-blazed Three-toed Slider",
+            "howToTell": "Slimmer, with a sharp dark side stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Micro Three-toed Slider: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=verhmens",
+              "title": "The Reptile Database: Lerista verhmens",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=verhmens",
+          "title": "The Reptile Database: Lerista verhmens",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/REVISION%20OF%20THE%20LERISTA%20MUELLERI%20SPECIES-GROUP%20(LACERTILIA%20SCINCIDAE)%20IN%20WESTERN%20AUSTRALIA.pdf",
+          "title": "Smith and Adams 2007: the Lerista muelleri group in Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
+          "title": "Doughty and others 2011: frogs and reptiles of the Pilbara, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/104414",
+          "title": "iNaturalist taxon: Lerista verhmens",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "spinifex-slender-bluetongue",
+      "summary": "Small, slim, short-legged bluetongue that hides in spinifex.",
+      "when": {
+        "text": "Its share of reptile sightings in Western Australia is highest in January, April, May and December (iNaturalist, 28 records by month).",
+        "peakMonths": [
+          1,
+          4,
+          5,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "No temperature or weather figure was found for it. Judged like its close relatives: an estimate.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry Western Australia from the Kimberley south to the Norseman district, and the inland (Storr 1976; Reptile Database).",
+        "microhabitat": "Inside and beside spinifex clumps (Storr 1976).",
+        "zones": [
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning, stop often and look a few metres ahead."
+      },
+      "identification": {
+        "features": "Pale olive-grey to dark olive-brown, often with fine dark dots or dashes, and short legs. Whitish underneath. Young ones are red-brown with pale dots (Storr 1976).",
+        "size": "Up to 13 cm snout to vent (Storr 1976, who counted it with its close relatives)",
+        "lookAlikes": [
+          {
+            "name": "Western Slender Bluetongue",
+            "howToTell": "Lives nearer the west coast. Very hard to tell apart where they meet."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat insects and spiders.",
+      "conservation": "Not on the Western Australian, national or IUCN threatened lists checked for this app.",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the Western Slender Bluetongue: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Gives birth to live young.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Cyclodomorphus&species=melanops",
+              "title": "The Reptile Database: Cyclodomorphus melanops",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Cyclodomorphus&species=melanops",
+          "title": "The Reptile Database: Cyclodomorphus melanops",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-207732",
+          "title": "Storr 1976: the genus Omolepida in Western Australia, Western Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37016",
+          "title": "iNaturalist taxon: Cyclodomorphus melanops",
           "checked": "2026-12-28"
         }
       ]

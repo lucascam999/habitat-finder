@@ -7,7 +7,8 @@ import { MONTHS, REACHES, SEASONS, SORTS, bestMonths, noticesFor, placeOf, place
 import { buildRegionIndex, regionsNear, samePlace, searchRegions } from './explore-search.js';
 import { kmBetween } from './data.js';
 import { savedMark, targetMark } from './marks.js';
-import { credit, photoUrl } from './species-photos.js';
+import { creditLine, keepTrying } from './photo-credit.js';
+import { photoUrl } from './species-photos.js';
 import { roadInNote } from './road-in.js';
 import { goLevel } from './scoring/go.js';
 import { pct } from './scoring/view.js';
@@ -81,7 +82,7 @@ export function renderExplore(root, data, ctx) {
   const names = (region) => region.notable.map((id) => species.get(id)?.commonName).filter(Boolean).join(', ');
 
   function picture(photo, attrs = {}) {
-    return el('img', { src: `${PHOTOS}/${photo.file}`, alt: photo.caption, loading: 'lazy', decoding: 'async', ...attrs });
+    return keepTrying(el('img', { src: `${PHOTOS}/${photo.file}`, alt: photo.caption, loading: 'lazy', decoding: 'async', ...attrs }));
   }
 
   /** Twelve month cells, this month outlined. The words carry the same meaning for screen readers. */
@@ -99,7 +100,7 @@ export function renderExplore(root, data, ctx) {
     const now = seasonOf(region.season[ctx.month()]);
     const spots = open(region);
     return button({ class: 'ex-card', 'data-region': region.id }, () => show(region.id),
-      el('span', { class: 'ex-pic' }, picture(region.photos[0]), el('small', { class: 'ex-credit' }, `${region.photos[0].by}, ${region.photos[0].licence}`)),
+      el('span', { class: 'ex-pic' }, picture(region.photos[0]), el('small', { class: 'ex-credit' }, region.photos[0].by)),
       el('span', { class: 'ex-body' },
         el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: `ex-now go-${now.go}` }, now.now)),
         el('span', { class: 'ex-sub' }, `${placeOf(region)}, ${kmText(region)}`),
@@ -211,7 +212,7 @@ export function renderExplore(root, data, ctx) {
     if (!sp) return null;
     const photo = photosOf.get(id)?.[0];
     return button({ class: 'ex-species', 'data-species': id }, () => ctx.openSpecies(id),
-      photo ? el('img', { src: photoUrl(photo, 'small'), alt: '', loading: 'lazy', title: credit(photo) }) : el('span', { class: 'ex-nophoto' }),
+      photo ? el('img', { src: photoUrl(photo, 'small'), alt: '', loading: 'lazy', title: photo.by }) : el('span', { class: 'ex-nophoto' }),
       el('span', {}, ...[targetMark(id)].filter(Boolean), el('b', {}, sp.commonName), el('i', {}, sp.scientificName)));
   }
   function spotRow(spot) {
@@ -306,7 +307,7 @@ export function renderExplore(root, data, ctx) {
     const finds = headline(region, trip);
     const photo = region.photos[0];
     return button({ class: 'ex-card ex-trip', 'data-trip': region.id }, () => show(region.id, { trip: time.id }),
-      el('span', { class: 'ex-pic' }, picture(photo), el('small', { class: 'ex-credit' }, `${photo.by}, ${photo.licence}`)),
+      el('span', { class: 'ex-pic' }, picture(photo), el('small', { class: 'ex-credit' }, photo.by)),
       el('span', { class: 'ex-body' },
         el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: `ex-now go-${v.go}` }, v.word)),
         el('span', { class: 'ex-nums' }, el('b', {}, tripDates(time, trip))),
@@ -342,7 +343,7 @@ export function renderExplore(root, data, ctx) {
       el('h2', {}, region.name),
       el('p', { class: 'ex-lead' }, `${tripDates(time, trip)}. ${kmText(region)}, near ${listOf(region.towns)}.`),
       el('div', { class: 'ex-photos', tabindex: '0', role: 'group', 'aria-label': 'Photos' }, el('figure', {}, picture(region.photos[0]),
-        el('figcaption', {}, region.photos[0].caption, el('small', {}, link(region.photos[0].page, `${region.photos[0].by}, ${region.photos[0].licence}`))))),
+        el('figcaption', {}, region.photos[0].caption, creditLine(region.photos[0])))),
       el('h3', {}, 'Why then'),
       el('p', { class: 'ex-why' }, el('b', { class: `ex-now go-${v.go}` }, `${v.word}.`), ` ${whyThen(time, trip)}`),
       el('p', { class: 'meta' }, BASIS[time.basis]),
@@ -390,7 +391,7 @@ export function renderExplore(root, data, ctx) {
       el('h2', {}, region.name),
       el('p', { class: 'ex-lead' }, `${placeOf(region)}, ${kmText(region)}. Near ${listOf(region.towns)}.`),
       el('div', { class: 'ex-photos', tabindex: '0', role: 'group', 'aria-label': 'Photos' }, ...region.photos.map((p) => el('figure', {}, picture(p),
-        el('figcaption', {}, p.caption, el('small', {}, link(p.page, `${p.by}, ${p.licence}`)))))),
+        el('figcaption', {}, p.caption, creditLine(p))))),
       el('p', {}, region.summary),
       el('div', { class: 'ex-stats' }, stat(counts.total, 'species recorded'), stat(walks.length, walks.length === 1 ? 'walk' : 'walks'), stat(drives.length, drives.length === 1 ? 'night cruise' : 'night cruises')),
       el('div', { class: 'meta' }, `${[count(counts.frogs, 'frog'), count(counts.lizards, 'lizard'), count(counts.snakes, 'snake'), counts.turtles ? count(counts.turtles, 'turtle') : null].filter(Boolean).join(', ')}.`),

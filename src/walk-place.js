@@ -159,8 +159,8 @@ const share = (xs, n) => {
 };
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
-/** Raise when a lookup learns something new, so older walks are looked up again. */
-export const PLACE_V = 2;
+/** Raise when a lookup learns something new, so older walks are looked up again. 3: plant names could be wrong on 28 Dec 2026 (scripts/habitat/steady.mjs). */
+export const PLACE_V = 3;
 
 /** Which positions a lookup was for, so a redrawn route is looked up again. */
 export function placeKey(log) {
