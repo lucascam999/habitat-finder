@@ -1,0 +1,194 @@
+{
+  "id": "platypus-waterholes-walk",
+  "name": "Platypus Waterholes Walk",
+  "subareaId": "sa-kangaroo-island",
+  "location": {
+    "lat": -35.938,
+    "lng": 136.73,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Rocky River day-use area",
+    "lat": -35.95244,
+    "lng": 136.73721,
+    "note": "Car park at the Rocky River day-use area.",
+    "nightGate": {
+      "status": "none",
+      "why": "National Parks says open daily, with no closing time or night gate listed for this car park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "flinders-chase-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Platypus Waterholes Walk",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/flinders-chase-national-park",
+      "title": "National Parks and Wildlife Service SA: Flinders Chase: Platypus Waterholes walk",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.938&lng=136.73&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 82,
+    "last90Days": 8,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Sugar gum woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lowlands-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tawny-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bougainvilles-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Swamp gum creek flats",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "kangaroo-island-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "painted-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pygmy-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 5.3,
+    "ascentM": 22,
+    "surface": "Formed track and boardwalk"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at the creek and pools.",
+    "Scan trunks, peeling bark and stumps for geckos by headlamp. Look only.",
+    "On sunny days watch the sandy track edges for dragons and skinks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Tell someone your plans, as phone signal is poor on this end of the island",
+    "The 2020 fire burnt this area: dead trees and limbs can fall",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/flinders-chase-national-park",
+        "title": "National Parks and Wildlife Service SA: Flinders Chase: Platypus Waterholes walk",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.938&lng=136.73&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Flinders Chase",
+  "state": "SA"
+}

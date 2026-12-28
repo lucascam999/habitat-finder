@@ -1,0 +1,172 @@
+{
+  "id": "ravine-des-casoars-hike",
+  "name": "Ravine des Casoars Hike",
+  "subareaId": "sa-kangaroo-island",
+  "location": {
+    "lat": -35.796,
+    "lng": 136.595,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Ravine des Casoars car park",
+    "lat": -35.79895,
+    "lng": 136.61232,
+    "note": "Clearing at the start of the hike on Ravine Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "National Parks says open daily, with no night gate listed. Rain can close the roads out here."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.parks.sa.gov.au/parks/flinders-chase-national-park",
+        "title": "National Parks and Wildlife Service SA: Ravine Hike, 4WD recommended on Ravine Road",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 33
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "ravine-des-casoars-wilderness-protection-area",
+  "route": {
+    "kind": "walking-track",
+    "name": "Ravine des Casoars Hike",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/ravine-des-casoars-wilderness-protection-area",
+      "title": "National Parks and Wildlife Service SA: Flinders Chase: Ravine Hike, 7 km",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.796&lng=136.595&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 16,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Sugar gum woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pygmy-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Coastal mallee",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Coastal scrub",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "lowlands-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bull-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 7,
+    "ascentM": 95,
+    "surface": "Dirt track, steep at the start"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at the creek and pools.",
+    "Scan trunks, peeling bark and stumps for geckos by headlamp. Look only.",
+    "On sunny days watch the sandy track edges for dragons and skinks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Keep off the beach and rocks in big seas or after dark",
+    "Tell someone your plans, as phone signal is poor on this end of the island",
+    "The 2020 fire burnt this area: dead trees and limbs can fall",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/ravine-des-casoars-wilderness-protection-area",
+        "title": "National Parks and Wildlife Service SA: Flinders Chase: Ravine Hike, 7 km",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.796&lng=136.595&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Flinders Chase",
+  "state": "SA"
+}

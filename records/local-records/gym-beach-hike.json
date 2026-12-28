@@ -1,0 +1,48 @@
+{
+  "id": "gym-beach-hike",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 34,
+  "species": [
+    {
+      "id": "heath-monitor",
+      "allTime": 4,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "marbled-gecko",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "painted-dragon",
+      "allTime": 12,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "shingleback",
+      "allTime": 6,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "shrubland-morethia",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "thick-tailed-gecko",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.181&lng=136.913&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

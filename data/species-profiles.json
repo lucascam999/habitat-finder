@@ -79637,6 +79637,461 @@
           "checked": "2026-12-28"
         }
       ]
+    },
+    {
+      "id": "bight-coast-ctenotus",
+      "summary": "Small striped skink of coastal sand around the Great Australian Bight. Quick, and out in full sun.",
+      "when": {
+        "text": "Too few sightings to show a season. Most are from October to April (iNaturalist, by month).",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1,
+          3,
+          4
+        ]
+      },
+      "triggers": {
+        "text": "Active ones at Eucla averaged 33 degrees body heat when the air was about 24 (Pianka).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Coastal dunes and sandplains, mostly on firm sand with open mallee and low shrubs, and on low white dunes beside the sea (Western Australian Museum, 1981).",
+        "microhabitat": "Sunny sand close to low bushes.",
+        "zones": [
+          "mallee-woodland",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Walk slowly on a sunny morning and watch the sand beside low bushes, a few metres ahead."
+      },
+      "identification": {
+        "features": "A well-marked dark stripe on the upper side, usually unbroken, with few or no pale spots in it (South Australian Museum key).",
+        "size": "About 4.6 cm snout to vent on average (Pianka)",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Much bigger, with pale spots along the dark side stripe."
+          }
+        ]
+      },
+      "diet": "Mostly ants, about half of the food in 27 stomachs, plus spiders and other insects (Pianka).",
+      "conservation": "Not listed. IUCN Least Concern.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like its close relative the Oriental Ctenotus: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "diet-and-prey",
+            "text": "Ants were about half of the food by volume in 27 stomachs.",
+            "source": {
+              "url": "https://archive.org/details/biostor-253508",
+              "title": "Pianka: Notes on a collection of lizards from the Eucla sand dunes in Western Australia",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=euclae",
+              "title": "The Reptile Database: Ctenotus euclae",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "size-and-growth",
+            "text": "Females averaged 5 cm snout to vent, males 4.6 cm.",
+            "source": {
+              "url": "https://archive.org/details/biostor-253508",
+              "title": "Pianka: Notes on a collection of lizards from the Eucla sand dunes in Western Australia",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+          "title": "South Australian Museum: Key to the skinks of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-253508",
+          "title": "Pianka: Notes on a collection of lizards from the Eucla sand dunes in Western Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-206689",
+          "title": "Western Australian Museum 1981: Herpetofauna of the shores and hinterland of the Great Australian Bight",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=euclae",
+          "title": "The Reptile Database: Ctenotus euclae",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/euclae",
+          "title": "Australian Reptile Online Database: Eucla ctenotus",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/539513",
+          "title": "iNaturalist taxon: Ctenotus euclae",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "bight-coast-skink",
+      "summary": "Rarely seen striped skink of the coast around the Great Australian Bight. Lincoln National Park is its eastern end.",
+      "when": {
+        "text": "Too few sightings to show a season.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "No figure was found. Mild, sunny days suit its close relatives.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "From clifftop heath on sand to a coastal swamp thick with sedges and rushes. Also found on islands off the west coast (Eyre Peninsula survey).",
+        "microhabitat": "Under and beside thick low plants on sandy ground.",
+        "zones": [
+          "heath-rock",
+          "wetland-creek",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch sunny gaps in low coastal heath from the track. Leave seaweed, wood and plants where they are."
+      },
+      "identification": {
+        "features": "Striped skink with a clean, straight-edged pale line along the middle of the side (South Australian Museum key).",
+        "size": "About 5.3 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Southern Grass Skink",
+            "howToTell": "Lives further east. No other skink of its kind lives on the Bight coast."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat small insects.",
+      "conservation": "Rare on the South Australian list.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like its close relative the Southern Grass Skink: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Has live young.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Pseudemoia&species=baudini",
+              "title": "The Reptile Database: Pseudemoia baudini",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "range-and-climate",
+            "text": "Only a handful of mainland places are known in South Australia, from Lincoln National Park to near Streaky Bay.",
+            "source": {
+              "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+              "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+          "title": "South Australian Museum: Key to the skinks of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Pseudemoia&species=baudini",
+          "title": "The Reptile Database: Pseudemoia baudini",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Pseudemoia/baudini",
+          "title": "Australian Reptile Online Database: Bight Coast skink",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37749",
+          "title": "iNaturalist taxon: Pseudemoia baudini",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "south-western-slider",
+      "summary": "Slim burrowing skink of coastal sand. On beaches it is so pale it is almost plain.",
+      "when": {
+        "text": "Too few sightings to be sure. Most are from August to October and in April (iNaturalist, by month).",
+        "peakMonths": [
+          8,
+          9,
+          10,
+          4
+        ]
+      },
+      "triggers": {
+        "text": "No figure was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Coastal dunes around the Bight. On Eyre Peninsula found behind the front dunes in coastal spinifex, and along the high tide line (Eyre Peninsula survey).",
+        "microhabitat": "Leaf litter on pale sand, and sandy hillocks beside the beach.",
+        "zones": [
+          "heath-rock",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "A chance find. Watch litter and loose sand at the edge of low dune plants. Do not rake or dig."
+      },
+      "identification": {
+        "features": "Five fingers and five toes, unlike most sliders. Two black side stripes, the upper one running onto the tail. Beach animals are very pale with only a weak stripe (South Australian Museum key).",
+        "size": "About 6 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Bougainville's Skink",
+            "howToTell": "Has one strong side stripe that breaks up on the tail, and no thin lower stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read. Close relatives eat small insects.",
+      "conservation": "Rare on the South Australian list. IUCN Least Concern.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated like the other sliders, which stay in one patch: an estimate.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Has live young (The Reptile Database). Another database says it lays eggs, so this is not settled.",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=microtis",
+              "title": "The Reptile Database: Lerista microtis",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "shelter",
+            "text": "Found under washed-up seaweed and driftwood between the high tide mark and the front dunes.",
+            "source": {
+              "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+              "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+          "title": "South Australian Museum: Key to the skinks of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://archive.org/details/biostor-206689",
+          "title": "Western Australian Museum 1981: Herpetofauna of the shores and hinterland of the Great Australian Bight",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=microtis",
+          "title": "The Reptile Database: Lerista microtis",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lerista/microtis",
+          "title": "Australian Reptile Online Database: South-western slider",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38154",
+          "title": "iNaturalist taxon: Lerista microtis",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "south-western-carpet-python",
+      "summary": "The carpet python of the south-west, reaching Eyre Peninsula. Not venomous, and rarely seen there.",
+      "when": {
+        "text": "Most sightings are from September to April, nearly all in Western Australia (iNaturalist, by month).",
+        "peakMonths": [
+          10,
+          11,
+          12,
+          1
+        ]
+      },
+      "triggers": {
+        "text": "Body heat peaked near 30 degrees through most of the year in radio-tracked snakes (Pearson, Shine and Williams 2003). Warm nights are the likely best: an estimate.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Woodland, heath and coast (work cited by Wikipedia). On Eyre Peninsula known from granite outcrops in the north and a few places in the west (Eyre Peninsula survey).",
+        "microhabitat": "Limestone cracks, granite holes, thick heath, hollow logs and burrows.",
+        "zones": [
+          "heath-rock",
+          "mallee-woodland",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Check rock cracks and low branches by headlamp on warm nights, and drive park roads slowly. Look only."
+      },
+      "identification": {
+        "features": "Heavy, blotched python with small scales on top of the head. Told from the Inland Carpet Python by place: this one lives west of Spencer Gulf (South Australian Museum key).",
+        "size": "Up to about 2.3 m; bigger ones have been reported (work cited by Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Inland Carpet Python",
+            "howToTell": "Lives east of Spencer Gulf."
+          }
+        ]
+      },
+      "diet": "Mice, birds, geckos and small marsupials (work cited by Wikipedia).",
+      "conservation": "Rare on the South Australian list.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "91 snakes were followed by radio in Western Australia for up to 4 years. Home areas averaged about 15 to 20 hectares, and they came back to the same shelters (Pearson, Shine and Williams 2005).",
+        "unknown": "No tracking study from South Australia was found, 28 Dec 2026."
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Females guard and warm the eggs for about eight weeks.",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/thermal-biology-of-large-snakes-in-cool-climates-a-radio-telemetr/",
+              "title": "Pearson, Shine and Williams 2003: thermal biology of this python (abstract)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          },
+          {
+            "topic": "shelter",
+            "text": "Relied on hollow logs at one Western Australian site and dense shrubs at another.",
+            "source": {
+              "url": "https://researchers.mq.edu.au/en/publications/spatial-ecology-of-a-threatened-python-imorelia-spilota-imbricata/",
+              "title": "Pearson, Shine and Williams 2005: spatial ecology of this python (abstract)",
+              "checked": "2026-12-28"
+            },
+            "read": "full"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylwxe",
+          "title": "South Australian Museum: Key to the snakes and blind snakes of South Australia",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+          "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Morelia_imbricata",
+          "title": "Wikipedia: Morelia imbricata (used only for statements it cites to a named source)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/spatial-ecology-of-a-threatened-python-imorelia-spilota-imbricata/",
+          "title": "Pearson, Shine and Williams 2005: spatial ecology of this python (abstract)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://researchers.mq.edu.au/en/publications/thermal-biology-of-large-snakes-in-cool-climates-a-radio-telemetr/",
+          "title": "Pearson, Shine and Williams 2003: thermal biology of this python (abstract)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Morelia&species=imbricata",
+          "title": "The Reptile Database: Morelia imbricata",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzylfkn",
+          "title": "South Australian Museum: Checklist of the Reptiles and Frogs of South Australia (June 2026)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/1224418",
+          "title": "iNaturalist taxon: Morelia imbricata",
+          "checked": "2026-12-28"
+        }
+      ]
     }
   ]
 }
