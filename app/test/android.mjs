@@ -235,6 +235,15 @@ try {
   assert.deepEqual(await kinds(), ['common-eastern-froglet']);
   picture('9b-frogid-linked');
 
+  step('A link to the site opens in the app, and the phone can show a notification later');
+  assert.ok(sh('cmd package query-activities --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://lucascam999.github.io/habitat-finder/').includes(PKG), 'offered for links');
+  sh(`am start -W -a android.intent.action.VIEW -d 'https://lucascam999.github.io/habitat-finder/#species=common-eastern-froglet' -n ${PKG}/.MainActivity`);
+  await page.waitForFunction(() => location.hash === '#species=common-eastern-froglet' && document.body.dataset.view === 'intel');
+  picture('9c-link');
+  await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'schedule', { notifications: [{ id: 5, title: 'Made-up notice', body: 'Test', schedule: { at: new Date(Date.now() + 3000).toISOString(), allowWhileIdle: true } }] }));
+  for (let i = 0; i < 40 && !sh('dumpsys notification --noredact').includes('Made-up notice'); i++) await wait(3000);
+  assert.ok(sh('dumpsys notification --noredact').includes('Made-up notice'), 'notification shown');
+
   step('A file goes to the share sheet, and back leaves the app open');
   await page.evaluate(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['test'], { type: 'text/plain' })); a.download = 'walk.txt'; document.body.append(a); a.click(); a.remove(); });
   await wait(4000);

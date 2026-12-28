@@ -12,6 +12,9 @@
     "limitsNavigationsToAppBoundDomains": true
   },
   "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_walk"
+    },
     "SystemBars": {
       "insetsHandling": "native",
       "initialViewportFitValueHint": "cover"

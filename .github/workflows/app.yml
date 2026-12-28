@@ -25,7 +25,6 @@ concurrency:
 
 jobs:
   android:
-    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -39,25 +38,29 @@ jobs:
       - run: npm ci && npm ci --prefix app
       - name: Build the app to install
         env:
-          KEY: ${{ secrets.APP_KEYSTORE }}
-          HF_KEYSTORE_PASSWORD: ${{ secrets.APP_KEYSTORE_PASSWORD }}
+          APP_SIGNING_TEXT: ${{ secrets.APP_SIGNING_TEXT }}
         run: |
           export JAVA_HOME=$JAVA_HOME_21_X64
-          export HF_KEYSTORE="$RUNNER_TEMP/app.jks"
-          if [ -n "$KEY" ]; then
-            echo "$KEY" | base64 -d > "$HF_KEYSTORE"
+          export HF_KEYSTORE="$RUNNER_TEMP/app.p12"
+          export HF_KEYSTORE_PASSWORD="$(openssl rand -hex 24)" # for this run's file only
+          mkdir -p to-install
+          if [ -n "$APP_SIGNING_TEXT" ]; then
+            node app/signing-key.mjs "$HF_KEYSTORE" app/signing-cert.pem
+            cp app/signing-cert.pem to-install/
           else
-            echo "::notice::No signing key saved, so this build has a one-off key: an earlier app must be removed before installing it."
-            export HF_KEYSTORE_PASSWORD="$(openssl rand -hex 24)"
-            keytool -genkeypair -keystore "$HF_KEYSTORE" -storepass:env HF_KEYSTORE_PASSWORD -alias herpfinder -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Herp Finder test build' 2> /dev/null
+            echo "::notice::No signing text saved, so this build has a one-off key: an earlier app must be removed before installing it."
+            keytool -genkeypair -keystore "$HF_KEYSTORE" -storetype PKCS12 -storepass:env HF_KEYSTORE_PASSWORD -alias herpfinder -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Herp Finder test build' 2> /dev/null
           fi
+          unset APP_SIGNING_TEXT
           (cd app && npx cap sync android)
           (cd app/android && ./gradlew --no-daemon assembleRelease -PappVersion="$APP_VERSION")
-          rm -f "$RUNNER_TEMP/app.jks"
+          rm -f "$HF_KEYSTORE"
+          cp app/android/app/build/outputs/apk/release/*.apk to-install/
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs to-install/*.apk
       - uses: actions/upload-artifact@v7
         with:
           name: android-app
-          path: app/android/app/build/outputs/apk/release/*.apk
+          path: to-install
           retention-days: 30
       - name: Build the copy to test
         run: |

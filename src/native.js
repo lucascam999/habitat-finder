@@ -164,6 +164,15 @@ export function appOpenedFile(callback) {
   });
 }
 
+/** The part after # of a link to the site, or null for any other address. */
+export const linkHash = (url) => String(url || '').match(/^https:\/\/lucascam999\.github\.io\/habitat-finder\/?(?:\?[^#]*)?(#.+)$/)?.[1] || null;
+
+/** Calls back with each link to the site that the phone opened in the app. */
+export function appOpenedLink(callback) {
+  if (!inApp() || !has('App')) return;
+  cap().addListener('App', 'appUrlOpen', ({ url }) => { const hash = linkHash(url); if (hash) callback(hash); });
+}
+
 // ---- A second copy on the phone ------------------------------------------------
 
 /** Android's own files for src/phone-copy.js (KeptPlugin.java), or null. */

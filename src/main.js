@@ -1,4 +1,4 @@
-import { inApp, onAppBack, setUpApp } from './native.js';
+import { appOpenedLink, inApp, onAppBack, setUpApp } from './native.js';
 import { onOpenedFile } from './open-file.js';
 import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
@@ -2354,6 +2354,10 @@ async function start() {
   });
   checkFrogid();
   onReturn((long) => { if (long) checkFrogid(); });
+  appOpenedLink((hash) => {
+    const [, kind, id] = hash.match(/^#(species|spot)=([a-z0-9-]+)$/) || [];
+    if (kind === 'species') { if (data.species.some((s) => s.id === id)) openSpecies(id); } else if (kind === 'spot') { if (data.spots.some((s) => s.id === id)) openSpot(id); } else if (REGION_HASH.test(hash)) { history.pushState(null, '', hash); openRegionLink(); } else location.hash = hash;
+  });
   onOpenedFile((file) => { showTab('me'); meApi?.openFile(file); });
   if (backup) {
     watchBackup(backup);
