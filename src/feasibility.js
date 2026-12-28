@@ -14,8 +14,8 @@ export const LIMITS = {
   onNamedTrackPct: 25, // the main walk must follow the track it is named after
   housesPct: 33, // share of the walk with houses close by, or squeezed between them
   bushStartM: 300, // from the start to the first unbroken stretch of real bush
-  unprovenM: 60, // inside property lots no open map shows as public: someone looks them up and says what they found
-  driveUnprovenM: 100, // the same on the drive in, where a mapped road can wander off its reserve
+  unprovenM: 50, // inside property lots no open map shows as public: someone looks them up and says what they found
+  driveUnprovenM: 80, // the same on the drive in, where a mapped road can wander off its reserve
   lengthRatio: 1.3 // stated distance against the mapped line
 };
 
