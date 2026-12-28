@@ -288,3 +288,28 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .pull svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(var(--turn)); }
 .pull.going svg { animation: hf-spin 0.9s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .pull.going svg { animation-duration: 3s; } }
+
+/* Day or night: one switch, on the map under Filter and at the top of Today (Lucas, 28 Dec 2026).
+   The thumb is sun yellow by day and night blue after dark, so a glance says which. */
+.day-night { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); }
+.day-night::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--day); transition: transform 0.18s ease, background 0.18s ease; }
+.day-night[data-on="night"]::before { transform: translateX(100%); background: var(--night); }
+.day-night button, .plan-chips .day-night button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.day-night svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.day-night [data-when="day"][aria-pressed="true"], .plan-chips [data-when="day"][aria-pressed="true"] { background: none; color: var(--on-day); }
+.day-night [data-when="night"][aria-pressed="true"], .plan-chips [data-when="night"][aria-pressed="true"] { background: none; color: var(--on-night); }
+#day-night { position: fixed; z-index: 3; display: none; top: calc(var(--topbar-h) + 70px + env(safe-area-inset-top)); left: 12px; background: var(--float); }
+body[data-view="map"] #day-night { display: inline-grid; }
+.only-chips #late-only { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .day-night::before { transition: none; } }
+
+/* Back to my location: beside the place name in the top bar (Lucas, 28 Dec 2026). */
+.gps-btn { flex: none; display: grid; place-items: center; width: 38px; height: 38px; margin-left: -4px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2); color: var(--accent); cursor: pointer; }
+.gps-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.gps-btn .dot { fill: none; stroke: none; }
+.gps-btn.on .dot { fill: currentColor; }
+.gps-btn[aria-busy="true"] svg { animation: gps-look 0.9s ease-in-out infinite alternate; }
+@keyframes gps-look { to { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .gps-btn[aria-busy="true"] svg { animation: none; opacity: 0.5; } }
+/* Narrow phones: smaller round buttons, so the place name still fits beside three of them. */
+@media (max-width: 389px) { .topbar { gap: 5px; padding-left: 11px; } .topbar h1 { font-size: 0.92rem; } .topbar > button:not(.place) { width: 34px; height: 34px; } .topbar .place { padding: 4px 2px; } }

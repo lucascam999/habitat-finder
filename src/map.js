@@ -57,8 +57,8 @@ export const BASEMAPS = {
   }
 };
 
-// Keep the ring clear of the floating toggles and the sheet.
-const FIT = { paddingTopLeft: [8, 110], paddingBottomRight: [8, 250] };
+// Keep the ring clear of the floating toggles and the sheet, and its distance label on screen.
+const FIT = { paddingTopLeft: [28, 110], paddingBottomRight: [28, 250] };
 function radiusBounds(f) {
   const dLat = f.radiusKm / 111.2;
   const dLng = f.radiusKm / (111.32 * Math.cos((f.origin.lat * Math.PI) / 180));
@@ -136,7 +136,7 @@ export function mountMap(el, options = {}) {
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
 
-  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.5 });
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1 }); // fine steps, so any radius fills the screen
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
   const v = options.view; // where the map was before a refresh
@@ -524,32 +524,43 @@ export function mountMap(el, options = {}) {
     const o = L.latLng(filter.origin.lat, filter.origin.lng);
     ring.setLatLng(o).setRadius(filter.radiusKm * 1000);
     originDot.setLatLng(o);
-    // Handle sits on the ring due east of the start point.
-    handle.setLatLng([o.lat, o.lng + filter.radiusKm / (111.32 * Math.cos((o.lat * Math.PI) / 180))]);
+    placeHandle(filter.radiusKm);
     handleText();
     redrawHabitat();
   }
+  // Handle sits on the ring due east of the start point.
+  function placeHandle(km) {
+    const { lat, lng } = filter.origin;
+    handle.setLatLng([lat, lng + km / (111.32 * Math.cos((lat * Math.PI) / 180))]);
+  }
   const handleKm = () => snapRadius(map.distance([filter.origin.lat, filter.origin.lng], handle.getLatLng()) / 1000);
   // Show a distance while it is still being dragged, before spots are ranked on it.
-  function previewRadius(km) {
+  // With `fit` the map zooms along, so the ring always fills the screen.
+  let fitting = 0;
+  function previewRadius(km, { fit = false } = {}) {
     ring.setRadius(km * 1000);
+    if (fit && !siteOn) {
+      placeHandle(km);
+      cancelAnimationFrame(fitting);
+      fitting = requestAnimationFrame(() => showWhole({ ...filter, radiusKm: km }, { animate: false }));
+    }
     if (km !== dragKm) { dragKm = km; redrawHabitat(); }
     const n = handle.getElement()?.querySelector('span');
     if (n) n.textContent = `${km} km`;
   }
   handle.on('drag', () => previewRadius(handleKm()));
   handle.on('dragend', () => {
-    setFilter({ radiusKm: handleKm() });
+    setFilter({ radiusKm: handleKm() }, { fit: true });
   });
 
   // The view to start from: the search radius, plus any saved spots past it.
-  function wholeView() {
-    const b = L.latLngBounds(radiusBounds(filter));
-    if (filter.savedOnly) for (const s of candidates(spots, filter)) b.extend([s.location.lat, s.location.lng]);
+  function wholeView(f) {
+    const b = L.latLngBounds(radiusBounds(f));
+    if (f.savedOnly) for (const s of candidates(spots, f)) b.extend([s.location.lat, s.location.lng]);
     return b;
   }
   // Saved spots sit right on the edge, so they need more room under the buttons than the ring does.
-  const showWhole = () => map.fitBounds(wholeView(), filter.savedOnly ? { ...FIT, paddingTopLeft: [24, 145], paddingBottomRight: [24, 250] } : FIT);
+  const showWhole = (f = filter, how = {}) => map.fitBounds(wholeView(f), { ...FIT, ...(f.savedOnly ? { paddingTopLeft: [28, 145] } : {}), ...how });
 
   // Rank with tonight's scores once every candidate is scored; until then
   // (or with no scorer) rank on habitat, and say which in data-ranking.
@@ -694,7 +705,7 @@ export function mountMap(el, options = {}) {
 
   function setFilter(patch, { fit = false } = {}) {
     const before = filter.origin;
-    if (patch.radiusKm) dragKm = null; // the real distance takes over from the preview
+    if (patch.radiusKm) { dragKm = null; cancelAnimationFrame(fitting); } // the real distance takes over from the preview
     filter = { ...filter, ...patch };
     if (patch.origin) options.scorer?.setPlace?.(filter.origin);
     placeRing();
@@ -878,7 +889,7 @@ export function mountMap(el, options = {}) {
     setBasemap,
     getBasemap: () => el.dataset.basemap,
     setZoneFade,
-    /** Move the ring only, while the distance slider is being dragged. */
+    /** Show a distance before it is set, while the slider is dragged or the number typed. */
     previewRadius,
     setFilter,
     retryHeat: updateHeat,
