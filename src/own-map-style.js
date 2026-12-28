@@ -1,14 +1,16 @@
 // How our own map looks: what is drawn, from which zoom, how wide. Colours are
 // in src/themes.css (--om-...). Lucas picked the clean look, A of
-// mockups/own-map/, with switches for the rest (28 Dec 2026).
+// mockups/own-map/, with switches for the rest (28 Dec 2026), then
+// smaller, lighter names and no gates or parking to start with (later that day).
 import { readStore, writeStore } from './log-core.js';
 
 const KEY = 'hf.mapLayers.v1';
 /** The switches in the layers menu: [name, label, on to start with]. */
 export const LAYERS = [
   ['shade', 'Hill shape', false], ['lines', 'Height lines', false], ['creeks', 'Creeks', true], ['tracks', 'Tracks', true],
-  ['roads', 'Roads', true], ['places', 'Gates and parking', true], ['names', 'Names', true]
+  ['roads', 'Roads', true], ['gates', 'Gates and parking', false], ['names', 'Names', true]
 ];
+// `gates` was called `places` while it started on, so nobody keeps it on without choosing it.
 export function readLayers() {
   const kept = readStore(globalThis.localStorage, KEY, {}) || {};
   return Object.fromEntries(LAYERS.map(([name, , on]) => [name, typeof kept[name] === 'boolean' ? kept[name] : on]));
@@ -31,6 +33,9 @@ const ROAD = {
 };
 const edge = (kind) => (z) => ROAD[kind](z) + (z < 13 ? 0.7 : 1.6);
 const road = (...kinds) => kinds.map((k) => `road.${k}`);
+
+/** Every colour the drawing needs, as { name: colour }. `css(name)` reads one. */
+export const inksFor = (css) => Object.fromEntries(INKS.map((n) => [`--om-${n}`, css(`--om-${n}`)]));
 
 /** Everything the drawing needs. `css(name)` reads a colour, `on` is from readLayers(). */
 export function styleFor(css, on) {
@@ -60,6 +65,7 @@ export function styleFor(css, on) {
 
   return {
     land: c.land, halo: c.halo,
+    room: grow([7, 26], [9, 18], [11, 10], [13, 4]),
     shade: on.shade ? grow([13, 0.85], [14.5, 0.8], [16.5, 0.4]) : null,
     // Under the habitat colours.
     ground: [
@@ -95,11 +101,11 @@ export function styleFor(css, on) {
     names: on.names,
     // Lowest rank is placed first and keeps its room.
     points: {
-      'place.city': text(0, 4, 15, 700, 'text', { max: 13 }), 'place.town': text(1, 8, 13.5, 700, 'text', { max: 15 }),
-      'place.village': text(2, 10, 12.5, 600, 'text'), 'place.hamlet': text(5, 12, 11.5, 600, 'text-soft'), 'place.suburb': text(6, 11.5, 12, 600, 'text-soft', { max: 16 }), 'place.locality': text(9, 13, 11, 500, 'text-soft'),
-      ...(on.creeks ? { 'place.water': text(7, 12.5, 11.5, 500, 'text-water', { slant: 'italic' }) } : {}),
-      'place.park': text(8, 10.5, 11.5, 600, 'text-park', { max: 14 }),
-      ...(on.places ? {
+      'place.city': text(0, 4, 12.5, 600, 'text', { max: 13 }), 'place.town': text(1, 8.3, 11, 500, 'text', { max: 15 }),
+      'place.village': text(2, 10.5, 10.5, 500, 'text'), 'place.hamlet': text(5, 12.5, 10.5, 500, 'text-soft'), 'place.suburb': text(6, 12, 10.5, 500, 'text-soft', { max: 16 }), 'place.locality': text(9, 14, 10, 500, 'text-soft'),
+      ...(on.creeks ? { 'place.water': text(7, 13, 10.5, 500, 'text-water', { slant: 'italic' }) } : {}),
+      'place.park': text(8, 11.5, 10.5, 500, 'text-park', { max: 14 }),
+      ...(on.gates ? {
         'poi.gate': { rank: 3, min: 14, icon: gate }, 'poi.parking': { rank: 4, min: 13.5, icon: badge(c.parking, 'P') },
         'poi.peak': text(5, 12.5, 11, 600, 'text-track', { icon: peak, textMin: 13 }), 'poi.lookout': text(6, 13.5, 11, 500, 'text-track', { icon: lookout, textMin: 14.5 }),
         'poi.falls': text(6, 13.5, 11, 600, 'text-water', { slant: 'italic' }), 'poi.camp': text(7, 13.5, 11, 500, 'text', { icon: badge(c.camp, 'C'), textMin: 14.5 }), 'poi.toilets': { rank: 8, min: 15, icon: badge(c.toilets, 'T', 6) }
@@ -107,9 +113,9 @@ export function styleFor(css, on) {
     },
     // Along the line they name.
     along: {
-      ...(on.tracks ? { 'road.track': text(0, 13, 11.5, 600, 'text-track'), 'road.path': text(1, 13.5, 11.5, 600, 'text-track') } : {}),
-      ...(on.creeks ? { 'stream.river': text(1, 11, 12, 600, 'text-water', { slant: 'italic' }), 'stream.creek': text(2, 13, 11.5, 600, 'text-water', { slant: 'italic' }) } : {}),
-      ...(on.roads ? { 'road.major': text(3, 12.5, 11.5, 600, 'text', { every: 420 }), 'road.mid': text(3, 13, 11.5, 600, 'text', { every: 420 }), 'road.minor': text(5, 14.5, 10.5, 500, 'text-soft') } : {}),
+      ...(on.tracks ? { 'road.track': text(0, 13.5, 10.5, 500, 'text-track'), 'road.path': text(1, 14, 10.5, 500, 'text-track') } : {}),
+      ...(on.creeks ? { 'stream.river': text(1, 12, 10.5, 500, 'text-water', { slant: 'italic' }), 'stream.creek': text(2, 13.5, 10.5, 500, 'text-water', { slant: 'italic' }) } : {}),
+      ...(on.roads ? { 'road.major': text(3, 13.5, 10.5, 500, 'text', { every: 420 }), 'road.mid': text(3, 14, 10.5, 500, 'text', { every: 420 }), 'road.minor': text(5, 15, 10, 500, 'text-soft') } : {}),
       ...(on.lines ? { 'contour.h': text(9, 13, 9.5, 600, 'line', { every: 260 }) } : {})
     }
   };

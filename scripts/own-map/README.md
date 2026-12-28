@@ -31,8 +31,12 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 
 - `src/own-map-store.js` finds a piece: a downloaded state, then the copy saved near
   the start point, then the live site.
-- `src/own-map.js` draws it. The ground goes under the habitat colours; tracks, creeks
-  and names go over them.
+- `src/own-map-paint.js` paints it, in a worker (`src/own-map-worker.js`) so a big city
+  never freezes the screen. It also fetches what the next zoom in will need.
+- `src/own-map.js` shows the finished pictures: the ground goes under the habitat
+  colours; tracks, creeks and names go over them. Until a new picture is whole, the last
+  one stays and moves and scales with everything else. Anything drawn on the map must
+  follow Leaflet's `zoom` event as well as `zoomanim`, or it stands still during a pinch.
 - `src/own-map-style.js` holds the switches and the style. Colours are in
   `src/themes.css` (`--om-...`).
 

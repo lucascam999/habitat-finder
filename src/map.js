@@ -10,7 +10,7 @@ import { optionBounds } from './route-lines.js';
 import { heatBounds, heatOpacity, heatPixels } from './heat.js';
 import { ownMap } from './own-map.js';
 import { openStore } from './own-map-store.js';
-import { readLayers, styleFor } from './own-map-style.js';
+import { inksFor, readLayers } from './own-map-style.js';
 
 export { tilesFor };
 
@@ -18,6 +18,7 @@ export { tilesFor };
 export const ZONE_MIN_ZOOM = 13;
 // Other spots in view show as plain dots from this zoom (about 15 km across on a phone).
 export const SPOT_DOTS_MIN_ZOOM = 12;
+const SPOT_NAMES_MIN_ZOOM = 14.5; // and with their names from this one
 // Hanging swamps and soaks on sandstone, matched by vegetation community name.
 // The research file (data/habitat-zones.json) ties upland heath swamps and soaks
 // to Giant Burrowing Frog breeding seeps. Outlined from zoom 13.
@@ -152,7 +153,7 @@ export function mountMap(el, options = {}) {
   let ownStore; // undefined until its list is read, null when there is none
   let layersOn = readLayers();
   let look = null;
-  const ownStyle = () => (look ??= styleFor((name) => cssVar(name, '#888'), layersOn));
+  const ownStyle = () => (look ??= { inks: inksFor((name) => cssVar(name, '#888')), on: layersOn });
   function setTiles(b) {
     base?.remove();
     base = b && L.tileLayer(b.url, b.options).addTo(map);
@@ -292,6 +293,20 @@ export function mountMap(el, options = {}) {
     habitatRenderer._redrawBounds = null;
     habitatRenderer._redraw();
   }
+  // Shapes that arrive halfway through a zoom wait for its end: until then the
+  // canvas is only stretched, and they would land in the wrong place on it.
+  let zooming = false;
+  map.on('zoomstart', () => { zooming = true; });
+  map.on('zoomend', () => { zooming = false; });
+  let coming = 0; // tiles on their way
+  async function habitatTile(url) {
+    coming++;
+    try {
+      const fc = await fetchTile(url, index?.gz);
+      while (zooming) await new Promise((r) => { map.once('zoomend', r); });
+      return fc;
+    } finally { coming--; }
+  }
   const bushland = L.geoJSON(null, { style: zoneStyle, interactive: false, renderer: habitatRenderer });
   // Habitat zones, loaded tile by tile from zoom 13.
   // One layer per zone tile, so tiles far from view can be dropped again and a
@@ -377,7 +392,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       privLoaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await fetchTile(`${habitatDir}/private/${k}.json`, index?.gz), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
+        const layer = L.geoJSON(await habitatTile(`${habitatDir}/private/${k}.json`), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
         if (privLoaded.get(k) !== 'loading') return;
         privLoaded.set(k, layer);
         zones.addLayer(layer);
@@ -418,7 +433,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       bushLoaded.add(k);
       try {
-        bushTiles.addLayer(L.geoJSON(await fetchTile(`${habitatDir}/bushland/${k}.json`, index?.gz), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        bushTiles.addLayer(L.geoJSON(await habitatTile(`${habitatDir}/bushland/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
       } catch (err) {
         bushLoaded.delete(k);
         onIssue(`bushland tile ${k} failed: ${err.message}`);
@@ -435,7 +450,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       overviewLoaded.add(k);
       try {
-        overview.addLayer(L.geoJSON(await fetchTile(`${habitatDir}/overview/${k}.json`, index?.gz), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        overview.addLayer(L.geoJSON(await habitatTile(`${habitatDir}/overview/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
       } catch (err) {
         overviewLoaded.delete(k);
         onIssue(`overview tile ${k} failed: ${err.message}`);
@@ -449,7 +464,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       loaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await fetchTile(`${habitatDir}/zones/${k}.json`, index?.gz), {
+        const layer = L.geoJSON(await habitatTile(`${habitatDir}/zones/${k}.json`), {
           renderer: habitatRenderer,
           style: (f) => (selectedGroup !== null && f.properties.g === selectedGroup ? selectedStyle(f) : zoneStyle(f)),
           onEachFeature: (f, l) => {
@@ -468,10 +483,12 @@ export function mountMap(el, options = {}) {
     pruneTiles();
   }
 
+  let level = null; // the group of habitat shapes for this zoom
   function updateLayers() {
     const zoomedIn = map.getZoom() >= ZONE_MIN_ZOOM;
     el.dataset.zoneMode = zoomedIn ? 'zones' : 'bushland';
     if (rockOn) {
+      level = null;
       if (selected) onZoneTap(null);
       select(null);
       selected = null;
@@ -485,31 +502,11 @@ export function mountMap(el, options = {}) {
     // and 12, one coarse bushland.json further out.
     const middle = !zoomedIn && index?.overviewTiles && map.getZoom() > 10;
     const tiledBush = Boolean(index?.bushlandTiles);
-    if (zoomedIn) {
-      bushland.remove();
-      bushTiles.remove();
-      overview.remove();
-      zones.addTo(map);
-      loadVisibleZones();
-      loadVisiblePrivate();
-    } else if (middle) {
-      zones.remove();
-      bushland.remove();
-      bushTiles.remove();
-      overview.addTo(map);
-      loadOverview();
-    } else if (tiledBush) {
-      zones.remove();
-      overview.remove();
-      bushland.remove();
-      bushTiles.addTo(map);
-      loadBushTiles();
-    } else {
-      zones.remove();
-      overview.remove();
-      bushTiles.remove();
-      bushland.addTo(map);
-    }
+    const [now, loads] = zoomedIn ? [zones, [loadVisibleZones(), loadVisiblePrivate()]] : middle ? [overview, [loadOverview()]] : tiledBush ? [bushTiles, [loadBushTiles()]] : [bushland, []];
+    now.addTo(map);
+    // The level before stays until this one is there, so the colours never blink off.
+    level = now;
+    Promise.all(loads).then(() => { if (level === now && !coming) for (const g of [zones, overview, bushTiles, bushland]) if (g !== now) g.remove(); });
   }
 
   const ready = (async () => {
@@ -523,7 +520,7 @@ export function mountMap(el, options = {}) {
     updateLayers();
     el.dataset.mapReady = 'true';
   })();
-  map.on('moveend zoomend', updateLayers);
+  map.on('moveend', updateLayers); // every zoom ends with one too
 
   // Only the best few spots get a pin (Lucas: never hundreds). Coordinates
   // are area level only (checked in src/data.js).
@@ -531,13 +528,21 @@ export function mountMap(el, options = {}) {
   let filter = { ...DEFAULT_FILTER, ...(options.filter || {}) };
   let picked = [];
 
+  // The ring and the start dot are redrawn at every step of a pinch, so they stay
+  // thin and sharp. Everything else on a canvas is scaled until the fingers lift.
+  const LiveCanvas = L.Canvas.extend({
+    _onZoom() { this._onZoomEnd(); this._update(); }
+  });
+  map.createPane('hf-ring').style.zIndex = 400;
+  map.getPane('hf-ring').style.pointerEvents = 'none';
+  const ringRenderer = new LiveCanvas({ padding: 0.5, pane: 'hf-ring' });
   // Search radius: a dashed ring with a handle you drag to resize it.
   const ring = L.circle([filter.origin.lat, filter.origin.lng], {
     radius: filter.radiusKm * 1000, color: ink.accent, weight: 1.5, dashArray: '6 6',
-    fill: false, interactive: false
+    fill: false, interactive: false, renderer: ringRenderer
   }).addTo(map);
   const originDot = L.circleMarker([filter.origin.lat, filter.origin.lng], {
-    radius: 6, color: ink.text, weight: 2, fillColor: ink.accent, fillOpacity: 1, interactive: false
+    radius: 6, color: ink.text, weight: 2, fillColor: ink.accent, fillOpacity: 1, interactive: false, renderer: ringRenderer
   }).addTo(map);
   const handle = L.marker([0, 0], {
     draggable: true, keyboard: false, zIndexOffset: 500,
@@ -649,6 +654,7 @@ export function mountMap(el, options = {}) {
   const extras = L.layerGroup().addTo(map);
   function drawExtras() {
     extras.clearLayers();
+    el.toggleAttribute('data-close', map.getZoom() >= SPOT_NAMES_MIN_ZOOM);
     if (map.getZoom() < SPOT_DOTS_MIN_ZOOM) { el.dataset.extraCount = '0'; return; }
     const shown = new Set(picked.map((p) => p.spot.id));
     const view = map.getBounds().pad(0.2);
@@ -672,7 +678,7 @@ export function mountMap(el, options = {}) {
     }
     el.dataset.extraCount = String(n);
   }
-  map.on('moveend zoomend', () => drawExtras());
+  map.on('moveend', () => drawExtras());
 
   // Where the target species is reported, in red, past the radius ring too
   // (Lucas, 27 Dec 2026). Under the pins, over the habitat, and never tappable.
