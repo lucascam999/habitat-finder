@@ -16,16 +16,11 @@ What the app adds, all of it doing nothing in a browser (`src/native.js`):
 - The share sheet, saved files, the back button and the colour of the status bar.
 - Opening the captures file FrogID emails: "Open with" and Share on Android, the
   share sheet on iPhone (`src/open-file.js`).
-<<<<<<< ours
 - A second copy of the walks and settings (`KeptPlugin.java`, `src/phone-copy.js`),
   as Android can close the app before the web view has them on disk. It also brings
   the app back where it was after Android dropped it to free memory.
-=======
 - Checking the FrogID profile a person has linked (`src/frogid-profile.js`): FrogID
   answers phone apps but not other websites, so the link field shows only here.
-- Coming back where you were after Android dropped the app to free memory
-  (`MainActivity.java`, `src/reopen.js`).
->>>>>>> theirs
 - `web/index.html`: what shows with no signal and no saved copy of the site.
 
 The app shares the site's address, so logins, the offline copy (`sw.js`) and
