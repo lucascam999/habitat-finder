@@ -21,7 +21,7 @@ const HILLS_FROM = 10.7;
 const AT_ONCE = 3; // squares asked for together: few, so what the screen needs now is never behind what it needed before
 const AROUND = 0.35; // of a screen, painted past each edge of it once all of it is there
 const PATIENCE_MS = 1200; // wait for hill shape and height lines this long before showing a square without them
-const AGAIN_MS = [300, 1000, 2000, 4000, 8000, 15000]; // between tries for what has not come
+const AGAIN_MS = [300, 1000, 2000, 4000, 4000, 4000, 8000, 15000]; // between tries for what has not come
 const PLAN_MS = 60; // while moving, how often what to paint is worked out again
 const NAMES_MS = 140; // names are placed once the map has rested this long
 const NAMES_PAD = 120; // dots past each edge of the screen that names are placed in
@@ -241,11 +241,12 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   // --- Painting -------------------------------------------------------------
 
   const madeNow = (sort) => (sort === 'bush' ? bushMade : made);
+  let soonest = Infinity; // when the first square of the last plan that was just tried may be tried again
   const due = (sort, { z, x, y }, sharp) => {
     const name = nameOf(sort, z, x, y);
     const q = squares.get(name);
     if (going.get(name) === madeNow(sort)) return false;
-    if (q?.tried === madeNow(sort) && q.next > performance.now()) return false; // just tried
+    if (q?.tried === madeNow(sort) && q.next > performance.now()) { soonest = Math.min(soonest, q.next); return false; } // just tried
     return !q || q.made !== madeNow(sort) || (sharp && !q.sharp) || q.late;
   };
   const moving = () => map._animatingZoom || map.touchZoom?._zooming || map.dragging?.moving() || map._panAnim?._inProgress;
@@ -253,6 +254,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   /** Works out what to paint, in the order it is needed. */
   function plan() {
     pause = null;
+    clearTimeout(retry);
+    soonest = Infinity;
     if (gone || !map._loaded) return;
     const view = flat(viewNow());
     look(view);
@@ -287,6 +290,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     }
     if (!moving() && !queue.map.length && !going.size) rest(view);
     ready(seen, bushes);
+    // One clock for all of them: each used to set its own over the last, and a square could wait for a touch that never came.
+    if (soonest < Infinity) retry = setTimeout(plan, soonest - performance.now() + 5);
     run();
   }
   const planSoon = (ms = PLAN_MS) => { pause ??= setTimeout(plan, ms); };
@@ -353,7 +358,6 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const got = sort === 'bush' ? done.pictures.bush || !done.late : done.pictures.under;
     const tries = done.late ? (was?.tried === now ? was.tries : 0) + 1 : 0;
     const next = done.late ? performance.now() + AGAIN_MS[Math.min(tries, AGAIN_MS.length) - 1] : 0;
-    if (done.late) { clearTimeout(retry); retry = setTimeout(plan, next - performance.now() + 5); }
     // A new square that lacks something never takes the place of a whole one.
     if (!got || (was?.pictures && was.made === now && !was.late && done.late)) { squares.set(name, { ...was, made: was?.pictures ? was.made : now, late: true, tried: now, tries, next, used: clock, parts: was?.parts ?? [], mb: was?.mb ?? 0 }); return; }
     if (was?.pictures) for (const p of Object.values(was.pictures)) p.close?.();
