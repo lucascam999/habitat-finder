@@ -26,7 +26,15 @@ const species = JSON.parse(readFileSync(new URL('../data/species.json', import.m
 const routes = new Map(JSON.parse(readFileSync(new URL('../data/routes.json', import.meta.url))).routes.map((r) => [r.id, r]));
 const visitsSince = `${Number(today.slice(0, 4)) - VISIT_YEARS}${today.slice(4)}`;
 const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT)) : { spots: [] };
-const frogidDays = new Map(JSON.parse(readFileSync(new URL('../data/frogid-visits.json', import.meta.url))).spots.map((s) => [s.id, s.days]));
+// Days a frog is already counted beside a walk, from FrogID and the wildlife atlases.
+const countedDays = new Map();
+for (const file of ['frogid-visits', 'atlas-visits']) {
+  for (const s of JSON.parse(readFileSync(new URL(`../data/${file}.json`, import.meta.url))).spots) {
+    const days = countedDays.get(s.id) ?? {};
+    for (const [id, list] of Object.entries(s.days)) days[id] = [...(days[id] ?? []), ...list];
+    countedDays.set(s.id, days);
+  }
+}
 const oldById = new Map(old.spots.map((r) => [r.id, r]));
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -67,7 +75,7 @@ for (const spot of spots) {
     continue;
   }
   const { local, herpTotal } = parseLocal({ allTime, recent, total }, species, spot.location.lat, spot.location.lng);
-  const visits = countVisits(rows, species, spot, routes.get(spot.id), frogidDays.get(spot.id));
+  const visits = countVisits(rows, species, spot, routes.get(spot.id), countedDays.get(spot.id));
   out.push({
     id: spot.id,
     asOf: today,

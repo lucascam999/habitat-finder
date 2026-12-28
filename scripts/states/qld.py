@@ -213,6 +213,8 @@ COUNCIL_PARKS = [
     ((152.66, -27.77, 153.47, -27.02), 'https://services2.arcgis.com/dEKgZETqwmDAh1rP/arcgis/rest/services/Park_Locations/FeatureServer/0', '1=1'),  # Brisbane City Council, Park locations, CC BY 4.0
     # Fraser Park on Mount Archer's summit: Rockhampton council says it manages the park and it is open 24/7 (rockhamptonregion.qld.gov.au, Mount Archer and Fraser Park).
     ((150.56, -23.36, 150.60, -23.32), LAND, "cover_typ='Base' AND lotplan='10SP246217'"),
+    # Lake Broadwater's lakeside recreation area: Queensland Parks says Western Downs Regional Council manages it for visitors (parks.qld.gov.au/parks/lake-broadwater/things-to-do).
+    ((151.07, -27.37, 151.11, -27.33), LAND, "cover_typ='Base' AND lotplan='67SP139357'"),
 ]
 
 

@@ -31,13 +31,13 @@ def fetch(bbox):
     f = (pc.field('bbox', 'xmin') < e) & (pc.field('bbox', 'xmax') > w) & (pc.field('bbox', 'ymin') < n) & (pc.field('bbox', 'ymax') > s)
     def rows(path, cols, extra):
         return ds.dataset(f'overturemaps-us-west-2/release/{RELEASE}/{path}/', filesystem=fs, format='parquet').to_table(filter=f & extra, columns=cols).to_pylist()
-    return (rows('theme=transportation/type=segment', ['class', 'geometry'], (pc.field('subtype') == 'road') & ~pc.field('class').isin(list(NOT_ROADS))),
+    return (rows('theme=transportation/type=segment', ['class', 'geometry', 'road_surface'], (pc.field('subtype') == 'road') & ~pc.field('class').isin(list(NOT_ROADS))),
             rows('theme=base/type=infrastructure', ['source_tags', 'geometry'], pc.field('class').isin(['gate', 'lift_gate', 'swing_gate'])))
 
 
 class Roads:
     def __init__(self, segments, gates):
-        self.next, self.big, self.tracks = {}, set(), set()
+        self.next, self.big, self.tracks, self.unsealed = {}, set(), set(), set()
         for r in segments:
             line = [(round(x, 7), round(y, 7)) for x, y in wkb.loads(r['geometry']).coords]
             for a, b in zip(line, line[1:]):
@@ -45,6 +45,7 @@ class Roads:
                 self.next.setdefault(b, []).append(a)
             if r['class'] in BIG: self.big.update(line)
             if r['class'] == 'track': self.tracks.update(frozenset(e) for e in zip(line, line[1:]))
+            elif any(x['value'] in ('unpaved', 'gravel', 'dirt') for x in r.get('road_surface') or []): self.unsealed.update(frozenset(e) for e in zip(line, line[1:]))
         self.nodes = list(self.next)
         self.tree = STRtree([Point(p) for p in self.nodes])
         self.gates = {}
@@ -73,15 +74,16 @@ class Roads:
                     best = (d, ((q.x / k, q.y), a, b))
         return best[1]
 
-    def way_out(self, lat, lng, gate=GATE, track=1):
+    def way_out(self, lat, lng, gate=GATE, track=1, unsealed=1):
         """The cheapest drive from the pin to a big road, as points, or None when no road out is mapped.
 
-        gate is what passing a gate costs in metres, track how many times longer a track counts than a road.
+        gate is what passing a gate costs in metres, track and unsealed how many times longer a track or
+        an unsealed road counts than a sealed road.
         """
         found = self.start(lat, lng)
         if not found: return None
         here, a, b = found
-        def cost_of(p, q, r): return self.metres(p, q) * (track if r in self.tracks else 1) + (gate if q in self.gates else 0)
+        def cost_of(p, q, r): return self.metres(p, q) * (track if r in self.tracks else unsealed if r in self.unsealed else 1) + (gate if q in self.gates else 0)
         cost, back, queue = {}, {}, []
         for n in (a, b):
             c = cost_of(here, n, frozenset((a, b)))

@@ -4,7 +4,7 @@ Usage: python3 -I scripts/feasibility/dirt.py [<spotId> ...] [--save]
 (no ids = every spot). check.py runs it too. Needs pyarrow and shapely.
 
 It takes the likely drive from gates.py (keeping off tracks and locked gates
-where a road does the job) and reads the surface of each 50 m of it from the
+where a road does the job, and on the sealed road unless it is twice as long) and reads the surface of each 50 m of it from the
 NSW Government road map, which marks roads sealed, unsealed or unsealed 4WD.
 dirtOnDriveM is the unsealed length in metres, null when no road out is mapped.
 A spot with 1 km or more must say so in parking.roadIn: tests/unit/road-in.test.js.
@@ -19,8 +19,11 @@ ROOT = Path(__file__).resolve().parents[2]
 ROADS = 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5'
 UNSEALED = {2, 3, 4}
 STEP, NEAR = 50, 25  # metres
+SIDE = 15  # a sealed road this close is the one being driven, not the fire trail beside it
 # Marked unsealed on the road map, but the land manager says the road is sealed. Name: its page, read on the date.
 SEALED = {'BALD ROCK ACCESS': 'https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/bungoona-walk/visitor-info (27 Dec 2026)'}
+# The other way round: marked sealed on the road map, but the land manager says it is dirt.
+DIRT = {'AUBURN FALLS': 'https://parks.qld.gov.au/parks/auburn-river/visiting-safely (28 Dec 2026)'}
 CELL = 0.1  # degrees: roads are fetched in squares this size
 spec = importlib.util.spec_from_file_location('states', ROOT / 'scripts' / 'states' / 'states.py')
 states = importlib.util.module_from_spec(spec)
@@ -41,7 +44,7 @@ def lines_in(features):
     for f in features:
         g = f['geometry']
         for line in [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']:
-            if len(line) > 1: out.append((1 if f['properties'].get('roadnamebase') in SEALED else f['properties']['surface'], LineString([flat(p[0], p[1]) for p in line])))
+            if len(line) > 1: out.append((1 if (n := f['properties'].get('roadnamebase')) in SEALED else 2 if n in DIRT else f['properties']['surface'], LineString([flat(p[0], p[1]) for p in line])))
     return out
 
 
@@ -77,6 +80,7 @@ def surfaces(points, where):
         at = Point(flat(*p))
         near = [(found[i][1].distance(at), found[i][0]) for i in tree.query(at.buffer(NEAR))]
         near = [n for n in near if n[0] <= NEAR]
+        if any(d <= SIDE and s not in UNSEALED for d, s in near): out.append(1); continue
         out.append(min(near)[1] if near else None)
     return out
 
@@ -100,7 +104,7 @@ def measure_all(spots, roads):
 
 
 def measure_band(spots, roads):
-    ways = {s['id']: roads.way_out(s['parking']['lat'], s['parking']['lng'], gate=3000, track=3) for s in spots}
+    ways = {s['id']: roads.way_out(s['parking']['lat'], s['parking']['lng'], gate=3000, track=3, unsealed=2) for s in spots}
     cut = {i: along(w) for i, w in ways.items() if w}
     def dirt(ids, where):
         points = [p for i in ids for p in cut[i][0]]
