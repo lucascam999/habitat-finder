@@ -1,0 +1,39 @@
+{
+  "$id": "species-life",
+  "title": "How it lives",
+  "description": "Plain wording for the How it lives section of a species page, one group of short bullets per heading. The facts and their sources stay in species-profiles; of is the stamp of the facts a group was written from (src/species-life.js), and a group whose stamp no longer matches is not shown.",
+  "file": {
+    "key": "records"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "groups"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["about", "points", "of"],
+            "additionalProperties": false,
+            "properties": {
+              "about": {
+                "description": "The heading it sits under (GROUPS in src/species-life.js).",
+                "enum": ["food", "breeding", "growth", "shelter", "moves", "year", "range", "behaviour", "enemies", "seen", "fire", "estimate"]
+              },
+              "points": {
+                "description": "The bullets. Empty when the facts are already told under another heading, or say nothing a reader needs.",
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "of": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
