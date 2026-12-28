@@ -211,6 +211,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .ss-under { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .ss-under h3 { margin: 0; font-size: 0.95rem; }
 .ss-under .ss-best { margin: 1px 0 6px; }
+.ss-under .ss-best-go { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: 6px 0 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel-2); color: var(--accent); font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+.ss-best-go::after { content: '\203A'; font-size: 1.1rem; line-height: 1; }
 .ss-ideal { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 .ss-ideal th { text-align: left; font-weight: 400; }
 .ss-ideal thead th { padding-bottom: 4px; font-size: 0.74rem; color: var(--muted); }
@@ -279,6 +281,27 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .fh-fold .fh-fold > summary b { font-size: 0.9rem; }
 .fh-fold .fh-fold .fh-pic { background: var(--panel); }
 .fh-body a { color: var(--accent); }
+
+/* The best potential score screen (src/best-screen.js), over the app like the help page. */
+.bs h3 { margin: 20px 0 8px; font-size: 0.95rem; }
+.bs-part { display: flex; }
+.bs-part button { flex: 1; min-height: 40px; font-size: 0.86rem; }
+.bs-hero { display: flex; align-items: center; gap: 14px; margin: 14px 0; }
+.bs-hero > b { flex: none; font-size: 2.6rem; line-height: 1; color: var(--go, var(--accent)); }
+.bs-hero small { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+.bs-hero p { margin: 0; font-size: 0.9rem; line-height: 1.4; }
+.bs-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.bs-kinds .chip { min-height: 40px; font: inherit; font-size: 0.84rem; cursor: pointer; }
+.bs-months-word { margin: 0 0 8px; font-weight: 700; color: var(--accent); }
+.bs-months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; font-size: 0.72rem; text-align: center; color: var(--muted); }
+.bs-months i { display: block; height: 22px; margin-bottom: 3px; border-radius: 5px; background: var(--panel-2); }
+.bs-months .on { background: var(--accent); }
+.bs-weather { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.bs-weather div { display: flex; flex-direction: column-reverse; padding: 9px 12px; border-radius: 12px; background: var(--panel-2); }
+.bs-weather dt { font-size: 0.76rem; color: var(--muted); }
+.bs-weather dd { margin: 0; font-weight: 600; }
+.bs .why-row { row-gap: 14px; }
+.bs .sc-more .why-row { margin-top: 12px; }
 
 /* A photo opened inside the Android or iPhone app (src/native.js). */
 .app-photo { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); }
