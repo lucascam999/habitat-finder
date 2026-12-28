@@ -1108,7 +1108,7 @@ function scoresFor(spot, full, site, species) {
   const kindId = target ? KINDS.find((k) => k.taxon === target.taxon)?.id : currentFilter.group;
   if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
   return {
-    score, sites, taxonOf, start: spotBox,
+    score, sites, taxonOf, bestOf: (table) => scorer.bestChance(spot, table), start: spotBox,
     onPick: (box) => { spotBox = { id: spot.id, ...box }; },
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
     whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { group: kind, parts: [part] } })

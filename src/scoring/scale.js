@@ -51,6 +51,12 @@ export function makeScale(records = [], referenceId = 'sydney') {
     of,
     /** Reference site value for a night or day out. */
     site: (regionId, part = 'night') => of(regionId)?.[part === 'day' ? 'day' : 'night'] ?? null,
+    /** A spot's own best (value for night or day, or chance by group table), on its own best nights; null until its region is fitted. */
+    spotBest: (regionId, spotId, key = 'night') => {
+      const b = byId.get(regionId)?.best?.[spotId];
+      if (!b) return null;
+      return key === 'night' || key === 'day' ? b[key] ?? null : b.groups?.[key] ?? null;
+    },
     /** Reference chance for a group or species. */
     chance: (regionId, { group = null, speciesId = null } = {}) => {
       const r = of(regionId);
