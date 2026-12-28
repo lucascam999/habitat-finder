@@ -158,7 +158,7 @@ def fill(work, dots, open_bush, any_bush, shut_land, osm):
         link = (long < LINK_M) & np.isin(key, key[by_bush]).any(1)
         pick = by_bush | link
         some = d[pick]
-        WAYS += zip([rank] * len(some), lines[pick], [src] * len(some), *(some[c].tolist() for c in ('id', 'kind', 'name', 'public', 'cars', 'date')))
+        WAYS += zip([rank] * len(some), lines[pick], [src] * len(some), *(some[c].tolist() for c in ('id', 'kind', 'name', 'public', 'cars', 'date', 'sure')))
         print(f'{src}: {len(d)} lines, {by_bush.sum()} by bush, about {seen[src]:.0f} km of them in it', flush=True)
 
     squares = defaultdict(list)
@@ -174,19 +174,19 @@ def fill(work, dots, open_bush, any_bush, shut_land, osm):
     rows, shapes, count = [], [], defaultdict(lambda: defaultdict(float))
     parts = defaultdict(int)
     for i, g in found:
-        _, _, src, sid, kind, name, public, cars, date = WAYS[i]
+        _, _, src, sid, kind, name, public, cars, date, sure = WAYS[i]
         places, t, _ = sample(g, float(metres(g.coords[0][1])))
         in_bush = bool((any_bush if kind == 'road' or public == 'yes' else open_bush).near(places).mean() >= BUSH)
         if shut_land.near(places).mean() >= 0.5: public = cars = 'no'
         title, url, licence = official.CREDITS[src]
         parts[src, sid] += 1
-        rows.append((f'{src}-{sid}' + (f'-{parts[src, sid]}' if parts[src, sid] > 1 else ''), name, kind, public, cars, in_bush, title, url, licence, day(date), src))
+        rows.append((f'{src}-{sid}' + (f'-{parts[src, sid]}' if parts[src, sid] > 1 else ''), name, kind, public, cars, in_bush, title, url, licence, day(date), bool(sure), src))
         shapes.append(g)
         if in_bush: count[src]['closed' if public == 'no' else kind] += t[-1] / 1000
     report = {src: {'inBushKm': round(km), **{k: round(v) for k, v in count[src].items()}} for src, km in seen.items()}
     print(json.dumps(report, indent=1), flush=True)
     (work / 'extra.json').write_text(json.dumps(report))
-    return gpd.GeoDataFrame(rows, columns=['id', 'name', 'type', 'public', 'cars', 'inBush', 'source', 'sourceUrl', 'licence', 'sourceDate', 'src'], geometry=shapes)
+    return gpd.GeoDataFrame(rows, columns=['id', 'name', 'type', 'public', 'cars', 'inBush', 'source', 'sourceUrl', 'licence', 'sourceDate', 'sure', 'src'], geometry=shapes)
 
 
 def save(work, d):

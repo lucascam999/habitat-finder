@@ -20,7 +20,7 @@ page. By hand on a computer: `scripts/own-map/build.sh <work-dir> <out-dir> <hab
    suburban footpaths, are left out (Lucas, 28 Dec 2026). A walk's own track always stays.
    Then `missing.py` finds the pieces of the official tracks that OpenStreetMap lacks: no
    line within 25 m, or within 60 m running alongside, for 100 m or more. `photos.py` looks
-   along each NSW one in the aerial photos to see if it is still there (`photo` and `trust`).
+   along each NSW and Queensland one in the aerial photos to see if it is still there (`photo` and `trust`).
    They go on the map, and into `trails-<STATE>.parquet` on the release `habitat-data` for
    the spot finder.
 5. `heights.py`: hill shape and a height line every 20 m. Heights don't change, so
@@ -59,7 +59,7 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 - Faint means don't rely on it: tracks that are private, inside a no-entry area or on
   defence land, and official ones we could not trust (`trust: low`). Of 59 NSW fire trails
   missing from OpenStreetMap that were looked at by eye on 28 Dec 2026, only about half
-  showed in aerial photos. Other states' photos are not openly licensed or not checked yet:
+  showed in aerial photos. Other states' photos are not open:
   there a track without a name of its own, not from the park service, counts as low.
 - Never Google Maps or AllTrails: their terms don't allow their lines to be copied, by
   tracing or any other way.

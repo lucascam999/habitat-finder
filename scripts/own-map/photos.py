@@ -9,7 +9,7 @@ and to the right, where no track is known: bush looks a little like a track ever
 is how much better the strip on the line is than those two.
 
 Tried on 59 Sydney fire trails that were looked at by eye on 28 Dec 2026: 14 of the 16 clear ones
-score SEEN or more, and 26 of the 30 with nothing to see score less. Trees can hide a real track,
+score SEEN or more, and 26 of the 29 with nothing to see score less. Trees can hide a real track,
 so a low score means "not seen", never "gone".
 
 It fills in `photo` (seen, part, not seen, or empty when not looked at) and `trust` in
@@ -30,8 +30,12 @@ import shapely
 from PIL import Image
 from scipy.ndimage import map_coordinates, uniform_filter1d
 
-# NSW imagery is CC BY. Victoria's photos need a paid licence, so they are never read.
-PHOTOS = {'NSW': 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/{z}/{y}/{x}'}
+# NSW's photos are CC BY and Queensland's public ones are open once three years old. Victoria's need a paid licence and
+# Tasmania's may not be reworked, so neither is read.
+PHOTOS = {
+    'NSW': 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/{z}/{y}/{x}',
+    'QLD': 'https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer/tile/{z}/{y}/{x}',
+}
 AGENT = {'User-Agent': 'herp-data/0.1'}
 ZOOM = 17  # about 1 m a dot
 WORLD = 2 ** ZOOM * 256
@@ -39,7 +43,7 @@ STEP = 4  # metres between the places looked at
 ASIDE = 45  # metres to each side for the comparison
 REACH = 14  # metres the line may be out by
 SEEN, PART = 0.5, 0.2
-SURE = 'nsw-parks', 'act', 'qld-parks', 'qld-park-roads'  # the managers' own tracks: trusted without a photo
+SHARP = 0.1  # less than this and it is a satellite picture, too coarse to show a track
 
 
 class Photos:
@@ -110,7 +114,7 @@ def best(a):
 
 def score(photos, line):
     p = photos.across(line)
-    if p is None: return None
+    if p is None or np.abs(np.diff(p, n=2, axis=1)).mean() < SHARP * (p.std() + 1e-3): return None
     a = strip(p)
     on, left, right = (best(a[:, 75 + o - REACH:75 + o + REACH + 1]) for o in (0, -ASIDE, ASIDE))
     return float(on - (left + right) / 2)
@@ -121,42 +125,48 @@ def name_of(line):
     return ' '.join(f'{x:.4f},{y:.4f}' for x, y in shapely.get_coordinates(shapely.line_interpolate_point(line, [0, 0.5, 1], normalized=True)))
 
 
-def look(d, url, scores, minutes):
-    photos, stop = Photos(url), time.time() + minutes * 60
-    todo = d[d.inBush & (d.public != 'no') & ~d.src.isin(SURE) & ~d.key.isin(scores)]
+def look(state, d, scores, minutes, save):
+    photos, stop = Photos(PHOTOS[state]), time.time() + minutes * 60
+    todo = d[d.inBush & (d.public != 'no') & ~(d.sure & (d['type'] == 'path')) & ~d.key.isin(scores)]
     # Neighbours together, so tiles are read once. Fire trails first.
     todo = todo.assign(late=~todo.src.str.contains('fire'), a=(todo.xmin * 20).round(), b=(todo.ymin * 20).round()).sort_values(['late', 'a', 'b'])
-    print(f'{len(todo)} to look at, {len(scores)} known', flush=True)
+    print(f'{state}: {len(todo)} to look at', flush=True)
 
     def one(row):
-        if time.time() < stop: return row[0], score(photos, row[1])
-        return row[0], None
+        return (row[0], score(photos, row[1])) if time.time() < stop else (None, None)
 
     with ThreadPoolExecutor(8) as pool:
         for n, (key, s) in enumerate(pool.map(one, zip(todo.key, todo.geometry)), 1):
-            if s is not None: scores[key] = round(s, 2)
-            if n % 2000 == 0: print(f'{n} looked at', flush=True)
+            if key: scores[key] = None if s is None else round(s, 2)  # None: no photo good enough
+            if n % 2000 == 0 and key:
+                print(f'{state}: {n} looked at', flush=True)
+                save()
 
 
 def judge(d):
     """trust: high, a track is there. medium, likely. low, only on an older map."""
     named = d.name.notna()
     checked = d.photo != ''
-    return np.select([d.src.isin(SURE), d.photo == 'seen', checked & (d.photo == 'part') & (named | d.src.str.contains('fire')), checked, named], ['high', 'high', 'medium', 'low', 'medium'], 'low')
+    managed = d.sure | d.src.str.contains('fire')
+    return np.select([d.sure & (d['type'] == 'path'), d.photo == 'seen', d.sure, (d.photo == 'part') & (named | managed), checked, named], ['high', 'high', 'medium', 'medium', 'low', 'medium'], 'low')
 
 
 def main(work, minutes):
     kept = work / 'official' / 'photos.json'
     scores = json.loads(kept.read_text()) if kept.exists() else {}
-    drawn = []
+    lock = Lock()
+
+    def save():
+        with lock: kept.write_text(json.dumps(dict(scores)))
+
+    drawn, states = [], {}
     for file in sorted((work / 'trails').glob('trails-*.parquet')):
-        state = file.stem.split('-')[1]
-        d = gpd.read_parquet(file)
+        d = states[file.stem.split('-')[1]] = gpd.read_parquet(file)
         d['src'] = d.id.str.replace(r'-\d+(-\d+)?$', '', regex=True)
         d['key'] = [name_of(g) for g in d.geometry]
-        if state in PHOTOS:
-            look(d, PHOTOS[state], scores, minutes)
-            kept.write_text(json.dumps(scores))
+    with ThreadPoolExecutor() as pool: list(pool.map(lambda s: look(s, states[s], scores, minutes, save), states.keys() & PHOTOS.keys()))
+    save()
+    for state, d in states.items():
         s = d.key.map(scores).astype(float)
         d['photo'] = np.select([s.isna(), s >= SEEN, s >= PART], ['', 'seen', 'part'], 'not seen')
         d['trust'] = judge(d)
@@ -165,7 +175,7 @@ def main(work, minutes):
         print(state, json.dumps({k: round(v) for k, v in km.groupby(some.src + ' ' + some.trust + ' ' + some.photo).sum().items()}), flush=True)
         # Faint: closed to the public, or not to be relied on.
         drawn.append(gpd.GeoDataFrame({'kind': some['type'], 'n': some['name'], 'a': ((some.public == 'no') | (some.trust == 'low')).astype(int)}, geometry=some.geometry, crs=4326))
-        d.drop(columns=['src', 'key']).to_parquet(file, index=False)
+        d.drop(columns=['src', 'key']).to_parquet(work / 'trails' / f'trails-{state}.parquet', index=False)
     pd.concat(drawn, ignore_index=True).to_file(work / 'extra.gpkg', layer='extra', driver='GPKG', engine='pyogrio')
 
 
