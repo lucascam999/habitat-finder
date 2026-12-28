@@ -22,6 +22,7 @@ import { microExport, microOf, sinceSunset } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { walkRecorder } from './native.js';
 import { frogMatcher, placeCaptures, readFrogid, writeFrogid } from './frogid.js';
+import { FROGID_ERRORS, frogidLine, getFrogidUser, lastFrogidCheck, syncFrogid } from './frogid-profile.js';
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
 import { conditionsChart } from './intel.js';
@@ -648,13 +649,27 @@ export function renderLog(root, data, ctx = {}) {
   // FrogID's confirmed frogs go on the walk they were recorded on (src/frogid.js).
   const waiting = () => Object.values(readFrogid(storage)).some((c) => !c.walk || c.was);
   const frogOf = frogMatcher(data.species);
+  // FrogID may move the public place of these, so only the time says which walk it was.
+  const placeHidden = (c) => Boolean(c.hidden) || (c.acc === null && c.names.some((n) => species.get(frogOf(n))?.threatened));
+  let frogChanges = []; // walks changed since "Refresh my data" was tapped, for its list and Undo
   function placeFrogid() {
     needLines();
     if (!linesIn || !waiting()) return;
     const mine = allLogs().filter((l) => l.origin !== 'joined').map(placeOf);
-    const walkFor = (c) => (c.lat === null || c.lng === null ? null : walkOf({ at: c.at, lat: c.lat, lng: c.lng, acc: c.acc, hidden: false }, mine)?.id ?? null);
+    const timed = mine.filter((w) => w.log.startedAt && w.log.endedAt);
+    const walkFor = (c) => {
+      const hidden = placeHidden(c);
+      if (!hidden && (c.lat === null || c.lng === null)) return null;
+      return walkOf({ at: c.at, lat: c.lat, lng: c.lng, acc: c.acc, hidden }, hidden ? timed : mine)?.id ?? null;
+    };
     const placed = placeCaptures(readFrogid(storage), walkFor, (id) => getLog(id)?.found, frogOf);
-    for (const [id, found] of placed.walks) if (!patchWalk(id, { found })) return;
+    for (const [id, found] of placed.walks) {
+      const log = getLog(id);
+      const wasLocal = localLogs().some((l) => l.id === id);
+      if (!patchWalk(id, { found })) return;
+      const kinds = found.filter((f) => !log.found.some((x) => x.speciesId === f.speciesId && !x.guess)).map((f) => speciesName(f.speciesId));
+      frogChanges.push({ id, wasLocal, before: log.found, n: placed.on.get(id), text: `${whereName(log)}, ${longDate(log.date)}: ${kinds.join(', ') || 'FrogID changed its answer'}` });
+    }
     try { writeFrogid(placed.saved, storage); } catch { /* full: tried again next time, and a frog already there is not added twice */ }
     if (placed.on.size) ctx.onFrogsPlaced?.([...placed.on].map(([id, n]) => ({ name: whereName(getLog(id)), when: longDate(getLog(id).date), added: n })));
   }
@@ -680,54 +695,75 @@ export function renderLog(root, data, ctx = {}) {
     asked = true;
     refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force }).then((c) => { if (c && (view === 'review' || (view === 'home' && !active()))) draw(); });
   }
-  // "Update" beside iNaturalist on Me (Lucas, 28 Dec 2026): looks now and puts
-  // every reptile and frog on the walk it is from. The rest wait in "Pending observations".
+  // "Refresh my data" on Me (Lucas, 28 Dec 2026): asks iNaturalist and
+  // FrogID now, and puts every reptile and frog on the walk it is from. The rest wait in "Pending observations".
   const RECENT_MS = 14 * 86400000; // why a sighting was left off is only said for new ones
-  const inatNode = el('section', { class: 'card me-inat', 'aria-label': 'iNaturalist' });
+  const inatNode = el('section', { class: 'card me-inat', 'aria-label': 'Your sightings' });
   let inatState = {};
-  async function updateFromInat() {
+  async function refreshMine() {
     if (inatState.busy) return;
+    frogChanges = [];
     inatState = { busy: true };
     fillInat();
     const began = Date.now();
     const done = (state) => { inatState = state; if (!active() && (view === 'home' || view === 'review')) draw(); ctx.onInat?.(); fillInat(); };
     try {
-      const [cache, life] = await Promise.all([refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force: true }), refreshInatLife({ store: storage, force: true })]);
-      if (!(life?.fetchedAt >= began) || (allLogs().length && !(cache?.fetchedAt >= began))) { done({ text: 'Could not reach iNaturalist. Nothing was changed. Try again with a connection.' }); return; }
-      globalThis.dispatchEvent?.(new Event('hf-inat-update')); // weather and spots of the new ones
-      if (!allLogs().length) { done({ text: 'Your life list is up to date. You have no walks yet to put sightings on.' }); return; }
-      // The new sightings may need more tracks than were here before.
-      for (let i = 0; i < 2; i++) { needLines(); await fetching; }
-      needLines();
-      if (!linesIn) { done({ text: 'Could not load the tracks needed to match your sightings. No walk was changed. Try again with a connection.' }); return; }
-      const added = [];
-      const off = [];
-      for (const { id } of allLogs()) {
-        const log = getLog(id);
-        const s = sightingsFor(log);
-        const rows = s.toAdd.filter((x) => !x.wait);
-        off.push(...s.unnamed.map((x) => ({ at: x.at, text: `${x.name} (${x.exact ? 'not in the app\u2019s list' : 'no exact species yet'})` })),
-          ...s.toAdd.filter((x) => x.wait).map((x) => ({ at: x.at, text: `${speciesName(x.speciesId)} (a sound nobody on iNaturalist has agreed on yet)` })));
-        if (!rows.length) continue;
-        const wasLocal = localLogs().some((l) => l.id === id);
-        if (!patchWalk(id, { found: addFromInat(log.found, rows) })) { done({ text: 'Could not save on this phone. Storage may be full or blocked.', added }); return; }
-        const count = new Map();
-        for (const x of rows) count.set(x.speciesId, (count.get(x.speciesId) || 0) + 1);
-        added.push({ id, wasLocal, before: log.found, after: JSON.stringify(getLog(id).found), n: rows.length,
-          text: `${whereName(log)}, ${longDate(log.date)}: ${[...count].map(([sp, c]) => `${speciesName(sp)}${c > 1 ? ` x${c}` : ''}`).join(', ')}` });
+      const frog = await syncFrogid({ store: storage, force: true });
+      if (frog?.changed) { ctx.onFrogid?.(); placeFrogid(); await fetching; placeFrogid(); }
+      const inat = getInatUser(storage) ? await updateFromInat(began) : {};
+      // One line for each walk, with what it held before either was added.
+      const walks = new Map();
+      for (const w of [...frogChanges, ...(inat.added || [])]) {
+        const had = walks.get(w.id);
+        walks.set(w.id, had ? { ...had, n: had.n + w.n, text: `${had.text}, ${w.text.slice(w.text.lastIndexOf(': ') + 2)}` } : w);
       }
-      const fresh = [...new Set(off.filter((x) => began - Date.parse(x.at) < RECENT_MS).map((x) => x.text))];
-      const n = added.reduce((t, w) => t + w.n, 0);
-      done({
-        added,
-        text: n ? `Added ${n} sighting${n === 1 ? '' : 's'} to ${added.length === 1 ? 'a walk' : `${added.length} walks`}.` : 'No new frogs or reptiles for your walks. If you only just uploaded, give iNaturalist a little while and try again.',
-        off: fresh.length ? `Not on a walk: ${fresh.join(', ')}.` : null
-      });
+      const added = [...walks.values()].map((w) => ({ ...w, after: JSON.stringify(getLog(w.id)?.found) }));
+      const n = frogChanges.reduce((t, w) => t + w.n, 0);
+      const said = [
+        frog?.error ? FROGID_ERRORS[frog.error] : n ? `FrogID: ${n} frog${n === 1 ? '' : 's'} added or updated.` : null,
+        n && inat.none ? null : inat.text || (frog && !frog.error && !n ? 'No new frogs for your walks.' : null)
+      ].filter(Boolean).join(' ');
+      done({ added, text: said, off: inat.off });
       for (const w of added) await enrich(w.id); // the ground, water and plants at the new pins
     } catch (err) {
-      console.warn('[habitat-finder] iNaturalist update failed', err);
+      console.warn('[habitat-finder] refresh failed', err);
       done({ text: 'Something went wrong. Try again in a moment.' });
     }
+  }
+  /** The iNaturalist half: { text, added, off }. */
+  async function updateFromInat(began) {
+    const [cache, life] = await Promise.all([refreshWalkObs(allLogs(), { store: storage, home: startPoint(), force: true }), refreshInatLife({ store: storage, force: true })]);
+    if (!(life?.fetchedAt >= began) || (allLogs().length && !(cache?.fetchedAt >= began))) return { text: 'Could not reach iNaturalist. Nothing was changed. Try again with a connection.' };
+    globalThis.dispatchEvent?.(new Event('hf-inat-update')); // weather and spots of the new ones
+    if (!allLogs().length) return { text: 'Your life list is up to date. You have no walks yet to put sightings on.' };
+    // The new sightings may need more tracks than were here before.
+    for (let i = 0; i < 2; i++) { needLines(); await fetching; }
+    needLines();
+    if (!linesIn) return { text: 'Could not load the tracks needed to match your sightings. No walk was changed. Try again with a connection.' };
+    const added = [];
+    const off = [];
+    for (const { id } of allLogs()) {
+      const log = getLog(id);
+      const s = sightingsFor(log);
+      const rows = s.toAdd.filter((x) => !x.wait);
+      off.push(...s.unnamed.map((x) => ({ at: x.at, text: `${x.name} (${x.exact ? 'not in the app\u2019s list' : 'no exact species yet'})` })),
+        ...s.toAdd.filter((x) => x.wait).map((x) => ({ at: x.at, text: `${speciesName(x.speciesId)} (a sound nobody on iNaturalist has agreed on yet)` })));
+      if (!rows.length) continue;
+      const wasLocal = localLogs().some((l) => l.id === id);
+      if (!patchWalk(id, { found: addFromInat(log.found, rows) })) return { text: 'Could not save on this phone. Storage may be full or blocked.', added };
+      const count = new Map();
+      for (const x of rows) count.set(x.speciesId, (count.get(x.speciesId) || 0) + 1);
+      added.push({ id, wasLocal, before: log.found, n: rows.length,
+        text: `${whereName(log)}, ${longDate(log.date)}: ${[...count].map(([sp, c]) => `${speciesName(sp)}${c > 1 ? ` x${c}` : ''}`).join(', ')}` });
+    }
+    const fresh = [...new Set(off.filter((x) => began - Date.parse(x.at) < RECENT_MS).map((x) => x.text))];
+    const n = added.reduce((t, w) => t + w.n, 0);
+    return {
+      added,
+      none: !n,
+      text: n ? `Added ${n} sighting${n === 1 ? '' : 's'} to ${added.length === 1 ? 'a walk' : `${added.length} walks`}.` : 'No new frogs or reptiles for your walks. If you only just uploaded, give iNaturalist a little while and try again.',
+      off: fresh.length ? `Not on a walk: ${fresh.join(', ')}.` : null
+    };
   }
   function undoInat() {
     inatState.added.forEach(restoreWalk);
@@ -738,17 +774,19 @@ export function renderLog(root, data, ctx = {}) {
   }
   function fillInat() {
     const st = inatState;
-    const at = cachedWalkObs(storage)?.fetchedAt;
-    const when = at ? `Checked ${localDate(undefined, new Date(at)) === localDate() ? '' : `${longDate(localDate(undefined, new Date(at)))}, `}${clockText(new Date(at).toISOString())}` : `@${getInatUser(storage)}`;
-    const go = el('button', { type: 'button', class: 'btn pri', 'data-inat-update': '', 'aria-label': 'Update from iNaturalist', disabled: Boolean(st.busy) }, st.busy ? 'Checking...' : 'Update');
-    go.addEventListener('click', updateFromInat);
+    const [inat, frog] = [getInatUser(storage), getFrogidUser(storage)];
+    const at = inat ? cachedWalkObs(storage)?.fetchedAt : lastFrogidCheck(storage)?.at;
+    const when = at ? `Checked ${localDate(undefined, new Date(at)) === localDate() ? '' : `${longDate(localDate(undefined, new Date(at)))}, `}${clockText(new Date(at).toISOString())}` : inat ? `@${inat}` : '';
+    const go = el('button', { type: 'button', class: 'btn pri', 'data-refresh-mine': '', disabled: Boolean(st.busy) }, st.busy ? 'Checking...' : 'Refresh my data');
+    go.addEventListener('click', refreshMine);
     const link = (text, attrs, fn) => { const b = el('button', { type: 'button', class: 'linkish', ...attrs }, text); b.addEventListener('click', fn); return b; };
     const added = st.added || [];
     const undo = added.length && added.every((w) => JSON.stringify(getLog(w.id)?.found) === w.after) ? link('Undo', { 'data-inat-undo': '' }, undoInat) : null;
     const waiting = st.text && !st.busy && linesIn ? pendingWalks().reduce((n, w) => n + w.rows.length, 0) + assignRows().length : 0;
     const pick = waiting ? link(`${waiting} pending`, { 'data-inat-assign': '' }, () => { if (!active()) { view = 'home'; draw(); } ctx.openLog?.(); root.querySelector('[data-assign-card]')?.scrollIntoView({ block: 'center' }); }) : null;
     inatNode.replaceChildren(...[
-      el('div', { class: 'me-home-row' }, el('div', {}, el('b', {}, 'iNaturalist'), el('span', { class: 'meta' }, when)), go),
+      el('div', { class: 'me-home-row' }, el('div', {}, el('b', {}, [inat && 'iNaturalist', frog && 'FrogID'].filter(Boolean).join(' and ')), el('span', { class: 'meta' }, when)), go),
+      frog ? el('p', { class: 'meta', 'data-frogid-line': '' }, frogidLine(storage)) : null,
       el('div', { role: 'status' }, st.text ? el('p', { class: 'meta' }, st.text) : null,
         added.length ? el('ul', { class: 'me-inat-list' }, ...added.slice(0, 5).map((w) => el('li', {}, w.text)), added.length > 5 ? el('li', {}, `and ${added.length - 5} more walks`) : null) : null,
         st.off ? el('p', { class: 'meta' }, st.off) : null),
@@ -1255,8 +1293,8 @@ export function renderLog(root, data, ctx = {}) {
   placeFrogid();
   return {
     redraw: draw,
-    /** The iNaturalist card for the top of Me, or null with no username. */
-    inatCard() { if (!getInatUser(storage)) return null; fillInat(); return inatNode; },
+    /** The iNaturalist and FrogID card for the top of Me, or null with neither linked. */
+    inatCard() { if (!getInatUser(storage) && !getFrogidUser(storage)) return null; fillInat(); return inatNode; },
     /** The map is ready: a walk in progress goes straight back to it. */
     resume() {
       const w = active();

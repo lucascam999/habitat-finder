@@ -416,7 +416,7 @@ test('Pending observations: a sighting that fits two walks waits until he picks'
   await expect(page.locator('[data-assign-card]')).toHaveCount(0);
 });
 
-test('Update on Me puts every new sighting on the walk it is from, with undo, and leaves off what I take off', async ({ page }) => {
+test('Refresh my data puts every new sighting on the walk it is from, with undo, and leaves off what I take off', async ({ page }) => {
   const date = yesterday();
   const earlier = new Date(Date.parse(date) - 3 * 86400000).toISOString().slice(0, 10);
   await page.addInitScript(([k, d, e]) => {
@@ -435,7 +435,7 @@ test('Update on Me puts every new sighting on the walk it is from, with undo, an
   await openLog(page);
   await page.locator('[data-me-pane="saved"]').click(); // it is there whatever list is open
   const card = page.locator('.me-inat');
-  const go = card.locator('[data-inat-update]');
+  const go = card.locator('[data-refresh-mine]');
   await go.click();
   await expect(card).toContainText('No new frogs or reptiles');
   expect(urls.filter((u) => u.includes('d1=')).at(-1)).toContain('ttl=-1');

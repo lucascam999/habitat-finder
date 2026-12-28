@@ -113,6 +113,8 @@ export function mergeFrogid(saved, { user, captures }) {
 }
 
 // "phyllochroa" and "phyllochrous" are one frog under two genera.
+// Frogs FrogID still lists under an older genus, where the ending alone fits two of ours.
+const OLD_NAMES = { 'litoria peronii': 'pengilleyia peronii', 'litoria tyleri': 'pengilleyia tyleri', 'litoria littlejohni': 'rawlinsonia littlejohni', 'lechriodus fletcheri': 'platyplectrum fletcheri' };
 const cleanStem = (name) => (name.toLowerCase().split(' ')[1] || '').replace(/(?:ous|us|um|is|oa|a|e)$/, '');
 
 /**
@@ -124,7 +126,7 @@ export function frogMatcher(species) {
   const exact = new Map(frogs.map((s) => [s.scientificName.toLowerCase(), s.id]));
   const byStem = new Map();
   for (const s of frogs) { const k = cleanStem(s.scientificName); byStem.set(k, byStem.has(k) ? null : s.id); }
-  return (name) => exact.get(name.toLowerCase()) ?? byStem.get(cleanStem(name)) ?? null;
+  return (name) => exact.get(name.toLowerCase()) ?? exact.get(OLD_NAMES[name.toLowerCase()]) ?? byStem.get(cleanStem(name)) ?? null;
 }
 
 /**

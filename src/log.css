@@ -280,6 +280,7 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .me-edit p .linkish { display: inline; margin: 0; }
 .me-edit .me-row { align-items: center; justify-content: space-between; }
 .me-edit .me-row .btn { margin-top: 0; }
+[data-frogid-consent] { margin: 6px 0 12px; }
 
 /* Night review: each species' ideal weather against the night (24 Dec 2026). */
 .wf-row, .wf-row > summary { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 2.9rem) 2.5rem; gap: 4px; align-items: center; }
