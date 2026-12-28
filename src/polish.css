@@ -336,7 +336,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .day-night [data-when="night"][aria-pressed="true"], .plan-chips [data-when="night"][aria-pressed="true"] { background: none; color: var(--on-night); }
 #day-night { position: fixed; z-index: 3; display: none; top: calc(var(--topbar-h) + 70px + env(safe-area-inset-top)); left: 12px; background: var(--float); }
 body[data-view="map"] #day-night { display: inline-grid; }
-.only-chips #late-only { grid-column: 1 / -1; }
 @media (prefers-reduced-motion: reduce) { .day-night::before { transition: none; } }
 
 /* Back to my location: beside the place name in the top bar (Lucas, 28 Dec 2026). */
