@@ -1,4 +1,4 @@
-// "Usually found here": what is on record around each spot, all year.
+// "Species expected at this site": what is on record around each spot, all year.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';

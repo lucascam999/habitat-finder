@@ -1173,17 +1173,17 @@ test('spot scores: a grid of day and night by animal, each box with its reasons,
   // It opens on what the filter shows: all animals, on the better outing.
   await expect(card.locator('.ss-box[aria-pressed="true"]')).toHaveAttribute('data-box', /-all$/);
   await expect(under.locator('h3')).toContainText('All animals');
-  await expect(under.locator('.ss-best')).toHaveText(/^Best (day|night) \d{1,3}\/100$/);
+  await expect(under.locator('.ss-best')).toHaveText(/^Best potential score \d{1,3}\/100$/);
   await expect(card.locator('[aria-label="No frogs by day"]')).toBeVisible();
   // Day snakes: only day snakes, each a real chance, and the weather beside the ideal.
   await card.locator('[data-box="day-snakes"]').click();
   await expect(under.locator('h3')).toHaveText('Snakes by day');
-  await expect(under.locator('.ss-best')).toHaveText(/^Best day \d+%$/);
+  await expect(under.locator('.ss-best')).toHaveText(/^Best potential score \d+%$/);
   await expect(under.locator('[data-notable="red-bellied-black-snake"]')).toBeVisible();
   await expect(under.locator('[data-ideal="tempWindow"]')).toContainText('\u00b0C');
   await card.locator('[data-box="night-frogs"]').click();
   await expect(under.locator('h3')).toHaveText('Frogs after dark');
-  await expect(under.locator('.ss-best')).toHaveText(/^Best night \d+%$/);
+  await expect(under.locator('.ss-best')).toHaveText(/^Best potential score \d+%$/);
   await expect(under.locator('[data-notable="red-bellied-black-snake"]')).toHaveCount(0);
   await expect(card.locator('.ss-box[aria-pressed="true"]')).toHaveCount(1);
   // A redraw of the same spot keeps the box; closing and opening it again starts fresh.

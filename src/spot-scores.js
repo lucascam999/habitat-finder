@@ -114,7 +114,7 @@ export function spotScores({ score, sites, taxonOf, start, onPick, whyOf, specie
     under.dataset.under = `${b.part}-${b.kind}`;
     under.replaceChildren(...[
       el('h3', {}, `${nameOf(b)} ${WORD[b.part]}`),
-      el('p', { class: 'meta ss-best', title: 'In perfect weather, at the best time of year' }, `Best ${b.part} ${b.best}`), // Lucas, 27 Dec
+      el('p', { class: 'meta ss-best', title: 'In perfect weather, at the best time of year' }, `Best potential score ${b.best}`), // Lucas, 28 Dec
       reasons.length ? whyList({ reasons }) : null,
       pics.length ? el('div', { class: 'why-notable' }, el('div', { class: 'why-sub' }, kind ? `Most likely${safe}` : why.notableTitle, kind ? estimate : null), speciesPics(pics, { photosOf, onOpenSpecies })) : null,
       !kind && why?.notableNote ? el('p', { class: 'meta' }, why.notableNote) : null,

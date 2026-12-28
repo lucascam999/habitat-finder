@@ -1,4 +1,4 @@
-// "Usually found here" on a spot page (Lucas, 27 Dec 2026): which species turn
+// "Species expected at this site" on a spot page (Lucas, 27 and 28 Dec 2026): which species turn
 // up at this spot all year, on real records, apart from the scores for today.
 //
 // Kept apart on purpose:
@@ -204,5 +204,5 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
     draw(null);
     got.then((d) => draw(d, !d));
   } else draw(got);
-  return el('div', { class: 'card sd-section', 'data-found-here': '' }, el('div', { class: 'label' }, 'Usually found here'), body);
+  return el('div', { class: 'card sd-section', 'data-found-here': '' }, el('div', { class: 'label' }, 'Species expected at this site'), body);
 }
