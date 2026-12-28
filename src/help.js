@@ -26,18 +26,18 @@ function sections({ spotCount, speciesCount, warnings }) {
       'Tap a spot, then Open spot, for the walk, where to park and closing times.',
       'Not a good day? Plan shows which of the next 7 days is better.')]],
     ['scoring', 'How does scoring work?', () => [
-      p('Every spot gets a score out of 10 for how good a trip there would be that day. 10 would be perfect. Four things go into it:'),
+      p('Every spot gets a score out of 100 for how good it is that day. 100 means as good as it really gets: about the best few nights of the year at the best spots around there. It is not a percentage; the chances of finding each animal are shown separately with a % sign. Four things go into it:'),
       list([
         ['What should live there.', 'The app looks at the kind of bush, water and rock along the walk, backed up by past sightings.'],
         ['Season and weather.', 'Each animal has its own favourite conditions, so a warm wet night suits frogs and a sunny morning suits lizards.'],
         ['How many good finds are likely.', 'A fair chance of something rare can count as much as a good chance of something common, and more kinds of animals means a higher score.'],
-        ['The trip.', 'A long drive or a hard track takes a little off.']]),
+        ['The walk.', 'A hard track or a long walk in past a locked gate takes a little off. How far it is from you does not change the score.']]),
       p('Day and night get their own scores, because different animals are out. If the weather looks unsafe (storms, strong gusts, very heavy rain or extreme heat), the score is 0.'),
       el('h3', {}, 'What you will see'),
       list([
         ['Percentages', 'are the chance of finding at least one in about 2 hours of looking. Frogs 40% means about 4 trips in 10 would find a frog.'],
         ['Good, Fair or Poor', 'on Today and Plan is about the day or night across your whole area, not one spot. It compares it with past years.'],
-        ['Colours', 'go from red (don\u2019t bother) to green (go). They look at how good the day is and how the spot compares with others in its region, so a middling score can still be green.']]),
+        ['Colours', 'go from red (don\u2019t bother) to green (go) and follow the score: 80 or more is Definitely go, 60 Good, 40 Fair, 20 Poor. Pick one animal and it gets its own score out of 100, with its chance beside it.']]),
       p('To see why a spot scored what it did, open it and tap any of its scores. They are all estimates, never a guarantee.')]],
     ['tabs', 'What each tab does', () => [list([
       ['Map', 'The best spots near you, numbered. Tap the coloured bush to see what grows there.'],

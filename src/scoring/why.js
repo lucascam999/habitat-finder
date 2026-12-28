@@ -6,12 +6,12 @@
 //   usually likes), and the site score's Place part against the region's spots;
 // - weather and season: the multipliers of the species that carry the score
 //   (what helps) and of those losing the most to them (what holds it back);
-// - trip: search time left after the drive, the walk in and the track.
+// - trip: search time left after a walk in past a locked gate (the drive from home does not count).
 // Each is sized in points out of 10, so the biggest ones win. With a species
 // or a Frogs, Lizards or Snakes filter on, only those animals are looked at.
 // Pure functions, no DOM. docs/research/scoring-model.md, "Why this spot".
 import { kindOf, kindWho } from '../animals.js';
-import { DAY_SCALE, PARTS, SCALE, TRIP, novelty, worthOf } from './site.js';
+import { DAY_SCALE, PARTS, SCALE, novelty, worthOf } from './site.js';
 import { DAY_GROUP, PART_GROUPS, partChance, partOfGroup, partVetoes } from './day.js';
 import { goFor, siteGo } from './go.js';
 import { pct } from './view.js';
@@ -183,12 +183,14 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
     return { s, sp, profile, group: id, adds: worth * s.today, could: worth * s.bestDay, loss: worth * (s.bestDay - s.today) };
   }));
 
-  // Points out of 10 a change in interest is worth in the site score.
+  // Points out of 10 (shown out of 100) a change in interest is worth in the site score.
   const scale = part === 'day' ? DAY_SCALE : SCALE;
   const trip = PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip;
   const tonight = (x) => 1 - Math.exp(-x / scale);
   const adds = sum(picks.map((p) => p.adds));
-  const points = (more) => 10 * PARTS.tonight * trip * (tonight(adds + more) - tonight(adds));
+  // Against the region's best real nights, as the score is (src/scoring/scale.js).
+  const per = site.ref ? 1 / site.ref : 1;
+  const points = (more) => 10 * per * PARTS.tonight * trip * (tonight(adds + more) - tonight(adds));
 
   const go = kind === 'species' ? goFor(picks[0]?.s.today ?? 0, { speciesId: filter.speciesId, spotBest: picks[0]?.s.bestDay ?? null }, score.night)
     : kind === 'group' ? goFor(partChance(score, part, focus.test), { ...kindWho(kindOf(filter.group), part), spotBest: partChance(score, part, focus.test, 'bestDay') }, score.night)
@@ -255,19 +257,12 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
     }
   }
 
-  // The trip only counts in the overall score, never for one animal or kind.
-  if (kind === 'all' && km !== null) {
+  // A walk in past a locked gate cuts search time at the spot, so it costs
+  // points in the overall score. The drive from home does not (28 Dec 2026).
+  if (kind === 'all' && site.gateWalk) {
     const place = PARTS.tonight * site.parts.tonight + PARTS.place * site.parts.place;
-    const cost = 10 * place * (1 - PARTS.tripFloor) * (1 - site.parts.trip);
-    const away = `${Math.max(1, Math.round(km))} km away`;
-    const level = spot.difficulty?.level;
-    if (site.parts.trip >= 0.85 && km <= 10) good.push({ id: 'trip', points: 0.3, text: `Only ${away}${level === 'easy' ? ' and easy going' : ''}, so more time to search` });
-    else if (cost >= WHY.minPoints) {
-      const byWalk = site.gateWalk && site.gateWalk.hours > site.drive;
-      bad.push({ id: 'trip', points: cost, text: byWalk
-        ? `${site.gateWalk.km} km walk in each way once the gate locks, which leaves about ${hoursText(site.hours)} to search`
-        : `${away}, which leaves about ${hoursText(site.hours)} to search in a ${TRIP.eveningHours}-hour outing` });
-    }
+    const cost = 10 * per * place * (1 - PARTS.tripFloor) * (1 - site.parts.trip);
+    if (cost >= WHY.minPoints) bad.push({ id: 'trip', points: cost, text: `${site.gateWalk.km} km walk in each way once the gate locks, which leaves about ${hoursText(site.hours)} to search` });
   }
 
   good.sort((a, b) => b.points - a.points);

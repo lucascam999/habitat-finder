@@ -643,7 +643,7 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   const rows = page.locator('#tab-tonight details.q-item');
   await expect(rows.first()).toBeVisible();
   const first = rows.first();
-  await expect(first.locator('.q-pct')).toContainText('/10');
+  await expect(first.locator('.q-pct')).toContainText('/100');
   await expect(first.locator('.q-g').first()).toContainText('%');
   await expect(first.locator('.q-km')).toContainText(' km');
   await expect(first.locator('.q-body')).toBeHidden();
@@ -655,7 +655,7 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   expect(await times.evaluate((n) => Boolean(n.compareDocumentPosition(document.querySelector('#tab-tonight [data-forecast-fit]')) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await expect(times.locator('[data-bt-read]')).toContainText(/best|quiet/i);
   await expect(times.locator('.bt-head')).toContainText(/Average of \d+ spots within 30 km/);
-  await expect(times).not.toContainText('/10');
+  await expect(times).not.toContainText('/100');
   const slide = times.locator('.bt-slide');
   await expect(page.locator('#tab-tonight .as-of')).not.toContainText('null');
   await slide.press('Home');
@@ -669,10 +669,10 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   await bubble('snakes').click();
   await expect(bubble('snakes')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-toggle="group"] [data-value="snakes"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(first.locator('.q-pct')).toContainText(/% snakes/);
+  await expect(first.locator('.q-pct')).toContainText(/\/100 \d+% chance snakes/);
   await expect(times.locator('.bt-val')).toContainText('%');
   await bubble('all').click();
-  await expect(first.locator('.q-pct')).toContainText('/10');
+  await expect(first.locator('.q-pct')).toContainText('/100');
   await expect(times.locator('[data-bt-row]').first()).toBeHidden();
   await times.locator('[data-bt-species] > summary').click();
   await expect(times.locator('[data-bt-row]').first()).toContainText('season');
@@ -719,7 +719,7 @@ test('today: quick rows open a drop-down overview and tap again to close @site',
   await first.locator('.q-open').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
   await expect(page.locator('#tab-spot .ss-under .sc-row').first()).toContainText('%');
-  await expect(page.locator('#tab-spot .ss-box').first()).toContainText('/10');
+  await expect(page.locator('#tab-spot .ss-box').first()).toContainText('/100');
 });
 
 test('today: Day, Night and All each score their own animals, and the map follows @site', async ({ page }) => {
@@ -733,7 +733,7 @@ test('today: Day, Night and All each score their own animals, and the map follow
   // All first: both outings in the verdict, each row says which one its score is for.
   await expect(tab.locator('.nv-top')).toHaveText([/^By day/, /^After dark/]);
   await expect(tab.locator('.go-legend')).toBeVisible();
-  await expect(tab.locator('.q-pct').first()).toContainText(/\/10 (day|night)/);
+  await expect(tab.locator('.q-pct').first()).toContainText(/\/100 (day|night)/);
   // The chart runs through the day and on after dark.
   await expect(tab.locator('[data-best-times] .bt-dark')).toHaveCount(1);
   await tab.locator('.tool-fold > summary').click();
@@ -938,8 +938,8 @@ test('audit: one score everywhere, and filters survive a refresh @site', async (
   // The map card, Today and the spot page show the same number.
   const card = page.locator('.spot-card').first();
   const id = await card.getAttribute('data-card');
-  const ten = (await card.locator('.pct').innerText()).replace(/\/10.*/s, '');
-  expect(ten).toMatch(/^\d+\.\d$/);
+  const ten = (await card.locator('.pct').innerText()).replace(/\/100.*/s, '');
+  expect(ten).toMatch(/^\d{1,3}$/);
   await page.getByRole('tab', { name: 'Today' }).click();
   await expect(page.locator(`#tab-tonight [data-score-id="${id}"] .q-pct`)).toContainText(ten);
   await expect(page.locator('#tab-tonight .evening')).toContainText('8 to 11pm');
@@ -982,7 +982,7 @@ test('the Today icon stays plain with no forecast', async ({ page }) => {
 
 test('audit: a spot opened straight from a link gets its score @site', async ({ page }) => {
   await page.goto('/index.html#spot=darri-track');
-  await expect(page.locator('#tab-spot .ss-box').first()).toContainText('/10', { timeout: 15000 });
+  await expect(page.locator('#tab-spot .ss-box').first()).toContainText('/100', { timeout: 15000 });
   await page.waitForLoadState('networkidle');
 });
 
@@ -1067,9 +1067,9 @@ test('audit: a gusty day and night never look like a go, and say why @site', asy
   await expect(page.locator('#map-cards [data-rough]')).toContainText('gusts of 60 km/h');
   await expect(page.locator('#map-cards [data-rough] a')).toHaveAttribute('href', /bom\.gov\.au/);
   const card = page.locator('#map-cards .spot-card').first();
-  await expect(card.locator('.pct.go-0')).toHaveText(/^0\.0\/10 (day|night)$/);
-  await expect(card.locator('[data-unsafe]')).toHaveText(/^Unsafe: gusts to 60 km\/h\. \d\.\d\/10 if it eases\.$/);
-  const order = await page.locator('#map-cards .spot-card').evaluateAll((c) => c.map((x) => Number(/([\d.]+)\/10 if/.exec(x.textContent)[1])));
+  await expect(card.locator('.pct.go-0')).toHaveText(/^0\/100 (day|night)$/);
+  await expect(card.locator('[data-unsafe]')).toHaveText(/^Unsafe: gusts to 60 km\/h\. \d{1,3}\/100 if it eases\.$/);
+  const order = await page.locator('#map-cards .spot-card').evaluateAll((c) => c.map((x) => Number(/(\d+)\/100 if/.exec(x.textContent)[1])));
   expect(order).toEqual([...order].sort((a, b) => b - a));
   if (process.env.SHOTS) {
     await page.screenshot({ path: `${process.env.SHOTS}/map.png` });
@@ -1079,7 +1079,7 @@ test('audit: a gusty day and night never look like a go, and say why @site', asy
     await page.emulateMedia({ colorScheme: 'light' });
   }
   await page.evaluate(() => window.__hfMap.setFilter({ group: 'snakes' }));
-  await expect(card.locator('.pct.go-0')).toHaveText('0%');
+  await expect(card.locator('.pct.go-0')).toHaveText('0/100 0% chance');
   await expect(card.locator('[data-unsafe]')).toContainText('% if it eases');
   await page.evaluate(() => window.__hfMap.setFilter({ group: 'all' }));
   // Intel's wind strip marks gusts too, so it agrees with the map.
@@ -1173,7 +1173,7 @@ test('spot scores: a grid of day and night by animal, each box with its reasons,
   // It opens on what the filter shows: all animals, on the better outing.
   await expect(card.locator('.ss-box[aria-pressed="true"]')).toHaveAttribute('data-box', /-all$/);
   await expect(under.locator('h3')).toContainText('All animals');
-  await expect(under.locator('.ss-best')).toHaveText(/^Best (day|night) \d+\.\d\/10$/);
+  await expect(under.locator('.ss-best')).toHaveText(/^Best (day|night) \d{1,3}\/100$/);
   await expect(card.locator('[aria-label="No frogs by day"]')).toBeVisible();
   // Day snakes: only day snakes, each a real chance, and the weather beside the ideal.
   await card.locator('[data-box="day-snakes"]').click();

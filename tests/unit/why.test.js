@@ -110,12 +110,10 @@ test('a species that lives nowhere at the spot says so', () => {
   assert.match(textOf(w), /does not suit the Land Mullet/);
 });
 
-test('a far spot can lose points for the drive, a near one never does', () => {
+test('the drive from home never costs points; a walk in past a locked gate can (28 Dec 2026)', () => {
   const trips = (km) => ids.map((id) => whyAt(warmDry, id, 'night', {}, km).reasons.find((r) => r.id === 'trip')).filter(Boolean);
-  // Deep inside a locked gate the walk in costs more than the drive, and says so.
-  assert.ok(trips(60).length && trips(60).every((r) => !r.good && /^60 km away|^\d+(\.\d)? km walk in each way once the gate locks/.test(r.text)));
-  assert.ok(trips(60).some((r) => /^60 km away/.test(r.text)));
-  assert.ok(trips(3).every((r) => r.good || /walk in/.test(r.text)));
+  assert.ok(trips(60).every((r) => !r.good && /^\d+(\.\d)? km walk in each way once the gate locks/.test(r.text)));
+  assert.deepEqual(trips(60).map((r) => r.text), trips(3).map((r) => r.text));
 });
 
 test('notable means exciting, not everyday', () => {

@@ -74,10 +74,11 @@ test('green needs a good night and a good spot', () => {
   assert.equal(goFor(0.03, { speciesId: 'rare-snake', spotBest: 0.06 }, n).word, 'Definitely go');
   // Same night, its weakest spot: not green.
   assert.equal(goFor(0.005, { speciesId: 'rare-snake', spotBest: 0.01 }, n).word, "Don't bother");
-  // A weak site on a great night is red; a top site is green.
-  assert.equal(siteGo({ night: n, parts: { place: 0.1 } }).word, "Don't bother");
-  assert.equal(siteGo({ night: n, parts: { place: 1 } }).word, 'Definitely go');
-  assert.match(siteGo({ night: n, parts: { place: 0.5 } }).why, /^Night: .*Spot: better than 5 in 10 spots in range$/);
+  // A site's word follows its score out of 100 (28 Dec 2026): a weak site is red, a top one green.
+  assert.equal(siteGo({ night: n, ten: 1.2, parts: { place: 0.1 } }).word, "Don't bother");
+  assert.equal(siteGo({ night: n, ten: 9.3, parts: { place: 1 } }).word, 'Definitely go');
+  assert.match(siteGo({ night: n, ten: 5, parts: { place: 0.5 } }).why, /^50 out of 100/);
+  assert.equal(siteGo({ night: n, ten: 9.3, vetoed: true, parts: { place: 1 } }).word, "Don't bother");
   // A poor night caps even the best spot.
   const poor = nightOf(score({ snakes: [cond(0.25), [sp('rare-snake', 0.01, 0.06, 1, 0.25)]] }));
   assert.equal(goFor(0.01, { speciesId: 'rare-snake', spotBest: 0.06 }, poor).word, 'Poor');
@@ -108,11 +109,10 @@ test('same number, same colour: on a scored date the colour follows the number o
     chances: () => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     site: () => ({ cap, tens: [1, 1.5, 2, 2.5, 3, 3.2, 3.4, 3.6, 4.2, 4.2] })
   }));
-  // Two spots at 4.2: different nights, different best-night potential, same colour.
+  // Two spots at 42: different nights, different best-night potential, same colour, from the score.
   const at = (activity, place) => siteGo({ date: '2026-12-15', ten: 4.2, part: 'day', outings: ['day', 'night'], night: nightOf(score({ snakes: [cond(activity), [sp('s', 0.03, 0.06, 1, activity)]] })), parts: { place } });
   assert.equal(at(0.9, 0.9).level, at(0.2, 0.1).level);
-  assert.equal(at(0.9, 0.9).word, 'Good', 'never greener than the day itself');
-  assert.match(at(0.9, 0.9).why, /^The day rates good: better than 7 in 10 days\. This score is one of the best spots in the region today$/);
+  assert.equal(at(0.9, 0.9).word, 'Fair');
   // The same chance of the same animal, on a better and a worse night at the spot.
   const chance = (activity, spotBest) => goFor(0.05, { group: 'snakes', spotBest }, nightOf(score({ snakes: [cond(activity), [sp('s', 0.05, 0.06, 1, activity)]] }))).level;
   assert.equal(chance(0.9, 0.9), chance(0.3, 0.1));

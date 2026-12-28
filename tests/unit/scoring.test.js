@@ -308,7 +308,7 @@ test('site score: each species counts by its chance against how findable it is; 
   assert.equal(siteScore(both, opts).value, snakeGood.value, 'day animals never lift a night score');
   assert.deepEqual(siteScore(both, { ...opts, part: 'day' }).top.map((x) => x.speciesId), ['shy-frog'], 'night animals never lift a day score');
   const far = siteScore(mk({ snakes: [sp('snake', 0.06)] }), { ...opts, km: 30 });
-  assert.ok(far.value < snakeGood.value, 'a long drive leaves less search time');
+  assert.equal(far.value, snakeGood.value, 'the drive from home does not change the score (28 Dec 2026)');
   assert.ok(searchHours(0, 'hard').hours < searchHours(0, 'easy').hours);
   assert.equal(night({}).value, 0, 'no chance, no score');
   assert.ok(night({ snakes: [sp('snake', 0.08)] }).ten < 10, '10 is out of reach for one species');

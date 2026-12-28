@@ -14,6 +14,7 @@ import { anyOf, seasonOn } from './model.js';
 import { worthOf } from './site.js';
 import { DAY_GROUP } from './day.js';
 import { pct as shownPct } from './view.js';
+import { goForTen } from './scale.js';
 
 export const BANDS = [
   { fromPercentile: 0, word: "Don't bother" },
@@ -233,17 +234,17 @@ export function goFor(_chance, { group, speciesId, part = 'night', table = group
   return { ...combine(g, rankIn(scale.chances({ speciesId, table }), shownPct(_chance)), `spots in the region ${byDay ? 'today' : 'tonight'}`), placePct };
 }
 
-/** Band for a site score: the night for its species, and the spot itself. */
+/**
+ * Band for a site score. The word follows the score out of 100 (Lucas, 28 Dec
+ * 2026: a score and its go word never disagree), and the score already says
+ * how tonight compares with the best real nights at the best spots around
+ * here (src/scoring/scale.js). placePct: the spot's best-night potential among
+ * spots in range, kept for its page.
+ */
 export function siteGo(site) {
   const part = site?.part ?? 'night';
-  if (site?.vetoed) return goLevel(0, true, part);
   const placePct = spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place);
-  const { cap, tens } = scaleFor(site?.date)?.site(site.outings) ?? {};
-  if (cap) {
-    const g = combine(cap, site.ten > 0 ? rankIn(tens, site.ten) : 0, 'spots in the region today');
-    return { ...g, placePct, why: `The ${cap.unit} rates ${cap.word.toLowerCase()}: ${cap.why.charAt(0).toLowerCase()}${cap.why.slice(1)}. This score is ${g.why.split('. Spot: ')[1]}` };
-  }
-  return { ...combine(goFor(null, { part }, site?.night ?? currentNight), placePct), placePct };
+  return { ...goForTen(site?.ten ?? 0, { vetoed: Boolean(site?.vetoed), unit: part }), placePct };
 }
 
 /**

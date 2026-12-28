@@ -1,0 +1,61 @@
+// Scores out of 10 against the best that really happens (Lucas, 28 Dec 2026:
+// "10 should just be perfect conditions (as good as it can get)", and a
+// Definitely go night should read high whatever the actual chance). Each
+// region's references come from real past nights (data/score-scale.json,
+// scripts/fit-score-scale.mjs): about the best 7 nights a year at its best
+// spots score 10. Spots still differ on the same night, a poor spot stays
+// below a good one, and a safety veto still makes 0. The percentages beside
+// the scores stay real chances.
+//
+// The go word follows the score, so the two never disagree: 8 or more is
+// Definitely go, 6 Good, 4 Fair, 2 Poor, below 2 Don't bother (judgement
+// calls, the same steps as the go colours).
+/** The go words, the same as BANDS in go.js (kept here so the two files do not import each other). */
+const WORDS = ["Don't bother", 'Poor', 'Fair', 'Good', 'Definitely go'];
+
+/** Score steps for each go word, lowest first (index = go level). */
+export const TEN_STEPS = [0, 2, 4, 6, 8];
+
+/** A score out of 10 (one decimal) as the whole number out of 100 the app shows. */
+export const hundred = (ten) => Math.round(ten * 10);
+
+/** A 0 to 10 score with one decimal for a value against its reference; 10 at or above it. */
+export function tenOf(value, ref) {
+  if (!(ref > 0) || !Number.isFinite(value)) return 0;
+  return Math.min(10, Math.floor((100 * Math.max(0, value)) / ref + 1e-9) / 10);
+}
+
+/** The go word for a score out of 10. */
+export function goForTen(ten, { vetoed = false, unit = 'night' } = {}) {
+  const t = vetoed ? 0 : ten;
+  const level = TEN_STEPS.filter((s) => t >= s).length - 1;
+  const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or flood rain)`
+    : t >= 10 ? `As good as it gets here: one of the best ${unit}s of the year`
+      : `${hundred(t)} out of 100, where 100 is about the best ${unit}s of the year at the best spots around here`;
+  return { level, word: WORDS[level], fill: t / 10, pct: t * 10, why, unit };
+}
+
+/**
+ * References for each region. Regions not fitted (too few spots) and spots
+ * outside every region use the reference region's. A species never seen at
+ * a region's spots on its fitted nights takes its best reference in any
+ * region, then its group's here.
+ */
+export function makeScale(records = [], referenceId = 'sydney') {
+  const byId = new Map(records.map((r) => [r.id, r]));
+  const fallback = byId.get(referenceId) ?? records[0] ?? null;
+  const anySpecies = new Map();
+  for (const r of records) for (const [id, v] of Object.entries(r.species ?? {})) anySpecies.set(id, Math.max(anySpecies.get(id) ?? 0, v));
+  const of = (regionId) => byId.get(regionId) ?? fallback;
+  return {
+    of,
+    /** Reference site value for a night or day out. */
+    site: (regionId, part = 'night') => of(regionId)?.[part === 'day' ? 'day' : 'night'] ?? null,
+    /** Reference chance for a group or species. */
+    chance: (regionId, { group = null, speciesId = null } = {}) => {
+      const r = of(regionId);
+      if (speciesId) return r?.species?.[speciesId] ?? anySpecies.get(speciesId) ?? (group ? r?.groups?.[group] : null) ?? null;
+      return group ? r?.groups?.[group] ?? null : null;
+    }
+  };
+}
