@@ -17,9 +17,9 @@ export const GREAT = 9;
  */
 export function alertIssue({ date, rating, great, best }, { owner, test = false }) {
   if (!great) return null;
-  const ten = (n) => Number(n).toFixed(1);
+  const ten = (n) => Math.round(Number(n) * 10);
   const spots = best.map((r) => [
-    `### [${r.name}](${APP_URL}#spot=${r.id}): ${ten(r.score)}/10`,
+    `### [${r.name}](${APP_URL}#spot=${r.id}): ${ten(r.score)}/100`,
     `- About ${Math.round(r.km)} km away in a straight line`,
     `- Estimated chance tonight: snakes ${r.snakes}%, frogs ${r.frogs}%, geckos ${r.geckos}%`,
     `- Most likely: ${r.likely.join(', ')}`,

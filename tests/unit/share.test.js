@@ -11,7 +11,7 @@ test('night card: date, window, top chances, parking, forecast, directions', () 
     weather: { tempWindow: 20.6, rainDuring: 0, rain72: 0, gustMax: 14.6 }
   });
   assert.equal(c.when, 'Sat 19 Dec, 8 to 11pm');
-  assert.equal(c.score, '7.8');
+  assert.equal(c.score, '78');
   assert.deepEqual(c.targets, ['Test Frog 64%', 'Test Gecko 22%']);
   assert.equal(c.forecast, '21\u00b0C, dry, gusts 15 km/h');
   assert.match(c.directions, /destination=-33.7,151.1/);

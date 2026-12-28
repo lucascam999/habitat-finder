@@ -17,7 +17,7 @@ All from the Queensland Government's open map services (CC BY 4.0) unless noted:
 - licences: Environmental Authority locations. Queensland publishes no map of
   contaminated or PFAS sites, so those are never listed here.
 """
-import json, re, time, urllib.parse, urllib.request
+import json, math, re, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -59,10 +59,10 @@ CREDITS = [
 ]
 
 
-def get(url, data=None, raw=False, tries=5):
+def get(url, data=None, raw=False, tries=5, wait=120):
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=AGENT), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=AGENT), timeout=wait) as r:
                 out = r.read() if raw else json.load(r)
             if not raw and 'error' in out: raise OSError(out['error'])
             return out
@@ -71,15 +71,15 @@ def get(url, data=None, raw=False, tries=5):
             time.sleep(2 ** attempt)
 
 
-def query(layer, box=None, where='1=1', fields='*', **more):
+def query(layer, box=None, where='1=1', fields='*', quick=False, **more):
     """Every feature of a layer in a box. Stops the run on a failure: a gap must never read as nothing there."""
     out = []
     while True:
         q = {'where': where, 'outFields': fields, 'outSR': 4326, 'geometryPrecision': 6, 'orderByFields': 'objectid', 'resultOffset': len(out), 'f': 'geojson', **more}
         if box: q.update({'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'spatialRel': 'esriSpatialRelIntersects'})
-        big = box and max(box[2] - box[0], box[3] - box[1]) > 0.01
+        big = not quick and box and max(box[2] - box[0], box[3] - box[1]) > 0.01
         try:
-            page = get(f'{layer}/query', urllib.parse.urlencode(q).encode(), tries=2 if big else 5)
+            page = get(f'{layer}/query', urllib.parse.urlencode(q).encode(), tries=1 if quick else 2 if big else 5, wait=30 if quick else 120)
         except OSError:  # too heavy for the server in one go: ask for the box in quarters
             if not big: raise
             x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
@@ -145,9 +145,26 @@ def fine_covers(fine, coarse, box):
     return len(set(near.query(points, predicate='dwithin', distance=0.001)[0].tolist())) >= 0.95 * len(points)
 
 
+def fine_contours(box):
+    """The fine lines, asked for in small squares, or [] if the server can't draw one of them in 30 seconds."""
+    nx, ny = (max(1, math.ceil((box[i + 2] - box[i]) / 0.01)) for i in (0, 1))
+    w, h = (box[2] - box[0]) / nx, (box[3] - box[1]) / ny
+    squares = [(box[0] + x * w, box[1] + y * h, box[0] + (x + 1) * w, box[1] + (y + 1) * h) for x in range(nx) for y in range(ny)]
+    ask = lambda b: query(f'{CONTOURS}/30', b, 'MOD(elevation_m,2)=0', 'elevation_m', quick=True)
+    with ThreadPoolExecutor(3) as pool:
+        jobs = [pool.submit(ask, b) for b in squares]
+        try:
+            found = {json.dumps(f, sort_keys=True): f for job in jobs for f in job.result()}
+        except OSError:
+            pool.shutdown(wait=False, cancel_futures=True)
+            return []
+    return list(found.values())
+
+
 def contours(box):
     # The fine lines stop part way across some areas (Barron Gorge). There the 10 m lines, which cover everything, are used.
-    fine = query(f'{CONTOURS}/30', box, 'MOD(elevation_m,2)=0', 'elevation_m')
+    # So are they where the server can't draw the fine ones in time (the high dunes of North Stradbroke).
+    fine = fine_contours(box)
     coarse = query(f'{CONTOURS}/10', box, fields='elevation_m')
     lines = fine if fine and fine_covers(fine, coarse, box) else coarse
     return [feature(f, elevation=f['properties']['elevation_m']) for f in lines]

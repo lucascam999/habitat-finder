@@ -1,6 +1,7 @@
 // Walk review and patterns pages in the Log (scorecard, layout A,
 // mockups/walk-tracking, 24 Dec 2026). Draws what walk-core.js and
 // walk-patterns.js work out; log.js owns the data.
+import { hundred } from './scoring/scale.js';
 import { speciesLink, speciesLinks } from './species-link.js';
 import { clockText, coveredKm, forecastMisses, gapCount, groupRows, hourText, lessons, localTime, scoreFromTargets, surprises } from './walk-core.js';
 import { TAPS, microOf, tagText, tap } from './microhabitat.js';
@@ -139,9 +140,9 @@ export function reviewNodes(o) {
     const { unlikely, missed } = surprises(score, log.found);
     const src = [];
     const ten = log.before?.ten;
-    if (typeof ten === 'number' && typeof log.after?.ten === 'number') src.push(`Site score ${ten.toFixed(1)} ${log.before.kind === 'start' ? 'when you set out' : 'when you logged it'}, ${log.after.ten.toFixed(1)} on the weather as it turned out.`);
-    else if (typeof ten === 'number') src.push(`Site score ${ten.toFixed(1)} ${log.before.kind === 'start' ? 'when you set out' : 'when you logged it'}.`);
-    else if (typeof log.after?.ten === 'number') src.push(`Site score ${log.after.ten.toFixed(1)}, worked out afterwards from the weather as it turned out. No score out of 10 was saved on the night.`);
+    if (typeof ten === 'number' && typeof log.after?.ten === 'number') src.push(`Site score ${hundred(ten)} ${log.before.kind === 'start' ? 'when you set out' : 'when you logged it'}, ${hundred(log.after.ten)} on the weather as it turned out.`);
+    else if (typeof ten === 'number') src.push(`Site score ${hundred(ten)} ${log.before.kind === 'start' ? 'when you set out' : 'when you logged it'}.`);
+    else if (typeof log.after?.ten === 'number') src.push(`Site score ${hundred(log.after.ten)}, worked out afterwards from the weather as it turned out. No score out of 100 was saved on the night.`);
     if (after) {
       src.push(`Chances are worked out afterwards for the ${after.hours < 1 ? `${Math.round(after.hours * 60)} minutes` : `${Math.round(after.hours * 10) / 10} hours`} you were out after dark, using today's sighting records.`);
       if (log.before) src.push(`The ones at the time were for a usual ${log.before.hours}-hour walk.`);

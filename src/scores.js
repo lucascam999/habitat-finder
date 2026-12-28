@@ -22,6 +22,7 @@ import { withoutVeto } from './planner.js';
 import { pct } from './scoring/view.js';
 import { evening } from './scoring/times.js';
 import { siteScore, gateWalkInKm } from './scoring/site.js';
+import { makeScale, tenOf } from './scoring/scale.js';
 import { regionalPriors, regionsOf, notFieldTargets, profileZones, profileNeeds } from './scoring/habitat-prior.js';
 import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
@@ -295,7 +296,7 @@ export function createScorer(data, opts = {}) {
     // A road that is only open by day has no night out.
     const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
     const one = (part) => {
-      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part });
+      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part) });
       const s = of(score);
       // Over a safety limit the score is 0; ifCalm is what it would be without it.
       return { ...s, night: score.night, date: full.date, outings, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
@@ -310,6 +311,13 @@ export function createScorer(data, opts = {}) {
   }
   const regions = data['regional-profiles'] || [];
   const region = regionsOf(allSpots, regions);
+  // What 100 means in each region: its best real nights (src/scoring/scale.js).
+  const scale = makeScale(data['score-scale'] || [], regions.find((r) => r.reference)?.id ?? 'sydney');
+  /** A chance as a score out of 10 against the best real nights for it in the spot's region (null: no reference). */
+  const chanceTen = (spot, chance, { group = null, speciesId = null } = {}) => {
+    const ref = scale.chance(region.get(spot.id), { group: group ?? (speciesId ? speciesGroup.get(speciesId) : null), speciesId });
+    return ref ? tenOf(chance, ref) : null;
+  };
   let area = null; // region compared, null: every spot
   const inArea = (spot) => area === null || region.get(spot.id) === area;
   // Spots that set the colours. A road behind a gate is scored on what is left of its day, so it
@@ -564,5 +572,5 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { chanceTen, date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

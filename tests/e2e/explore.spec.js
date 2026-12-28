@@ -154,7 +154,7 @@ test('trips: pick a time, a range of places, each named once, and a plan behind 
   expect(new Set(names).size).toBe(names.length);
   await expect(tab(page)).toContainText('An estimate');
   // A day is never a number out of 10.
-  expect(await tab(page).innerText()).not.toMatch(/\/10|out of 10/);
+  expect(await tab(page).innerText()).not.toMatch(/\/100?\b|out of 100?\b/);
   await tab(page).locator('.ex-more-trips').click();
   await expect(cards).toHaveCount(30);
   expect(await page.evaluate(() => document.getElementById('sheet').scrollWidth <= innerWidth)).toBe(true);

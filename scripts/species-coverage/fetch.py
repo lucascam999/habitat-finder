@@ -62,7 +62,9 @@ BOXES = [
     (-260, -254, 1518, 1524),  # Mount Walsh
     (-278, -270, 1508, 1514),  # Lake Broadwater
     (-260, -254, 1508, 1514),  # Auburn River
+    (-188, -182, 1454, 1460),  # Wallaman Falls
     (-174, -170, 1442, 1448),  # Chillagoe
+    (-278, -272, 1514, 1524),  # Toowoomba
     (-392, -382, 1430, 1444),  # Otways: Anglesea to Moonlight Head (28 Dec)
     (-392, -388, 1460, 1466),  # Victoria: Wilsons Promontory
     (-386, -382, 1464, 1468),  # Victoria: Tarra-Bulga
