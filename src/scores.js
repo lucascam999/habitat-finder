@@ -296,7 +296,7 @@ export function createScorer(data, opts = {}) {
     // A road that is only open by day has no night out.
     const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
     const one = (part) => {
-      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part) });
+      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part), best: scale.spotBest(region.get(spot.id), spot.id, part) });
       const s = of(score);
       // Over a safety limit the score is 0; ifCalm is what it would be without it.
       return { ...s, night: score.night, date: full.date, outings, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
@@ -572,5 +572,7 @@ export function createScorer(data, opts = {}) {
   /** When the forecast was fetched (ISO), whether it is an older fallback, and the records date. */
   const status = () => ({ forecastAsOf: snap?.asOf ?? null, forecastSource: snap?.source ?? 'Open-Meteo', forecastNote: snap?.note ?? null, forecastStale: Boolean(snap?.stale), recordsAsOf: [...fileRecords.values()].map((r) => r.asOf).sort().pop() ?? null });
 
-  return { chanceTen, date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
+  const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
+  return { bestChance, chanceTen, date, rows, unscored, profilesAt, status, whenAll, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }
