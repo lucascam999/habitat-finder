@@ -13,12 +13,14 @@ import java.util.*;
  *
  * --what=base: roads, tracks, creeks, gates, parking and names from OpenStreetMap, sea from
  * osmdata.openstreetmap.de, and the state governments' creeks near walks (creeks.py).
+ * --what=world: only the sea, for the whole world at the far zooms, so the map has no edge.
  * --what=lines: height lines (heights.py).
  *
  * Zoom 12 is the closest made: it is accurate to about 2 m, so the app enlarges it.
  */
 public class HerpMap implements Profile {
   static int MAX;
+  static boolean WORLD;
   static final Map<String, Object[]> ROADS = new HashMap<>();
   static {
     for (String s : List.of("motorway", "trunk")) ROADS.put(s, new Object[]{"major", 5});
@@ -34,7 +36,7 @@ public class HerpMap implements Profile {
 
   @Override public void processFeature(SourceFeature f, FeatureCollector out) {
     String src = f.getSource();
-    if (src.equals("ocean")) { if (f.canBePolygon()) out.polygon("water").setZoomRange(0, MAX).setAttr("k", "sea").setBufferPixels(2); return; }
+    if (src.equals("ocean")) { if (f.canBePolygon()) out.polygon(WORLD ? "sea" : "water").setZoomRange(WORLD ? 0 : 7, MAX).setAttr("k", "sea").setBufferPixels(2); return; }
     if (src.equals("creeks")) {
       if (!f.canBeLine()) return;
       out.line("official").setZoomRange(12, MAX).setAttr("k", f.getTag("k")).setAttr("i", "1".equals(String.valueOf(f.getTag("dry"))) ? 1 : null)
@@ -99,7 +101,7 @@ public class HerpMap implements Profile {
     }
     if (f.isPoint() && f.hasTag("name") && f.hasTag("place")) {
       Integer z = switch (f.getString("place")) { case "city" -> 4; case "town" -> 7; case "suburb" -> 10; case "village" -> 9; case "hamlet", "locality" -> 11; default -> null; };
-      if (z != null) out.point("place").setZoomRange(z, MAX).setAttr("k", f.getString("place")).setAttr("n", f.getTag("name")).setBufferPixels(24)
+      if (z != null) out.point("place").setZoomRange(z, MAX).setAttr("k", f.hasTag("capital", "yes", "4") && z == 4 ? "capital" : f.getString("place")).setAttr("n", f.getTag("name")).setBufferPixels(24)
         .setSortKey(z);
     }
   }
@@ -109,7 +111,7 @@ public class HerpMap implements Profile {
     return switch (layer) {
       case "road", "stream", "official", "cliff", "contour" -> FeatureMerge.mergeLineStrings(items, zoom == MAX ? 0 : 0.5, tol, 4, true);
       case "town", "park", "wet", "rock", "sand" -> FeatureMerge.mergeOverlappingPolygons(items, zoom == MAX ? 0.3 : 1);
-      case "water" -> FeatureMerge.mergeOverlappingPolygons(items, zoom == MAX ? 0.05 : 0.5);
+      case "water", "sea" -> FeatureMerge.mergeOverlappingPolygons(items, zoom == MAX ? 0.05 : 0.5);
       default -> items;
     };
   }
@@ -132,7 +134,10 @@ public class HerpMap implements Profile {
     CTOL = a.getDouble("ctol", "contour tolerance px at max zoom", 0.3);
     Path work = Path.of(a.getString("work", "folder with the downloads", "."));
     var p = Planetiler.create(a).setProfile(new HerpMap());
-    if (a.getString("what", "base or lines", "base").equals("base")) {
+    String what = a.getString("what", "base, world or lines", "base");
+    WORLD = what.equals("world");
+    if (WORLD) p.addShapefileSource("ocean", work.resolve("sea.zip"));
+    else if (what.equals("base")) {
       for (String s : Files.readString(work.resolve("creeks-done.json")).split("[^0-9_]+")) OFFICIAL.add(s);
       p.addShapefileSource("ocean", work.resolve("sea.zip")).addOsmSource("osm", work.resolve("osm.pbf")).addGeoPackageSource("creeks", work.resolve("creeks.gpkg"), null);
     } else p.addGeoPackageSource("contours", work.resolve("contours.gpkg"), null);

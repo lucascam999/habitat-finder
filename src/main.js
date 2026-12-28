@@ -14,7 +14,7 @@ import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
 import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
-import { LAYERS, readLayers, saveLayers } from './own-map-style.js';
+import { LAYERS, readLayers, readStyle, saveLayers, saveStyle } from './own-map-style.js';
 import { onReturn } from './away.js';
 import { mountPull } from './pull.js';
 import { ROCK_COLOURS } from './rock.js';
@@ -2031,15 +2031,14 @@ const RENDERERS = {
       el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'));
     const bases = el('div', { id: 'basemap-panel', class: 'basemap-panel card', role: 'group', 'aria-label': 'Map style and layers', hidden: '' });
     const styles = el('div', { class: 'map-styles' });
+    const style = BASEMAPS[readStyle()] ? readStyle() : 'dark'; // as last picked
     for (const [key, b] of Object.entries(BASEMAPS)) {
-      const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === 'dark') }, b.label);
+      const btn = el('button', { type: 'button', 'data-basemap': key, 'aria-pressed': String(key === style) }, b.label);
       btn.addEventListener('click', () => {
         pressOne(styles, btn);
         mapCtl?.setBasemap(key);
-        // The rock map hides the habitat zones, so the legend swaps its key too.
-        rockKey.hidden = !b.rock;
-        zoneKey.hidden = Boolean(b.rock);
-        switches.hidden = !b.credit;
+        saveStyle(key);
+        fitStyle(key);
         closeBasemaps();
       });
       styles.append(btn);
@@ -2058,6 +2057,13 @@ const RENDERERS = {
       });
       switches.append(btn);
     }
+    // The rock map hides the habitat zones, so the legend swaps its key too.
+    function fitStyle(key) {
+      rockKey.hidden = !BASEMAPS[key].rock;
+      zoneKey.hidden = Boolean(BASEMAPS[key].rock);
+      switches.hidden = !BASEMAPS[key].credit;
+    }
+    fitStyle(style);
     bases.append(styles, switches);
     // Layout A (Lucas, 19 Dec 2026): spot cards float over the map; the sheet stays
     // out of the way on the Map view. The zone key sits behind Legend, and the map
@@ -2404,6 +2410,7 @@ async function start() {
       // Closed spots never reach the map, so they drop out of Today and Plan too.
       spots: data.spots.filter((s) => !isClosed(s.id)),
       filter: currentFilter,
+      basemap: BASEMAPS[readStyle()] ? readStyle() : 'dark',
       heatDir: dataDir() === 'data' ? 'data/heat' : null,
       onHeat: (state, grid = null) => {
         heatState = state;
