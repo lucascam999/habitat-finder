@@ -5,7 +5,7 @@
 // enlarged: it is accurate to about 2 m. Tiles travel in slices of up to 16 beside
 // each other, and slices in parts of up to 16, so a phone asks for few files.
 // data/map/index.json names every part and where each slice is inside it:
-//   { format, built, parts: [[kind + zoom, X, Y, hash, size, start, [n, length, ...]]] }
+//   { format, built, bounds: [west, south, east, north], parts: [[kind + zoom, X, Y, hash, size, start, [n, length, ...]]] }
 // X, Y is the part's square; n (0 to 15) is the slice's place in it, row by row.
 export const FORMAT = 1;
 export const LEVELS = [4, 6, 8, 10, 12];
@@ -23,6 +23,13 @@ export const partOf = (level, sx, sy) => { const u = partUp(level); return [sx >
 /** A slice's name inside a downloaded state (scripts/packs/). */
 export const slicePath = (kind, level, sx, sy) => `map/${kind}${level}/${sx}_${sy}`;
 
+/** Whether a tile is wholly inside some bounds. */
+export function insideMap([west, south, east, north], level, x, y) {
+  const n = 2 ** level;
+  const lat = (row) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * row) / n))) * 180) / Math.PI;
+  return (x / n) * 360 - 180 >= west && ((x + 1) / n) * 360 - 180 <= east && lat(y + 1) >= south && lat(y) <= north;
+}
+
 /** The list as a lookup: get(kind, level, sx, sy) gives { hash, size, start, length } or null. */
 export function readIndex(list) {
   const slices = new Map();
@@ -37,7 +44,7 @@ export function readIndex(list) {
       }
     }
   }
-  return { empty: !slices.size, get: (kind, level, sx, sy) => slices.get(`${kind}${level}/${sx}_${sy}`) ?? null };
+  return { empty: !slices.size, bounds: list?.bounds ?? null, get: (kind, level, sx, sy) => slices.get(`${kind}${level}/${sx}_${sy}`) ?? null };
 }
 
 /** The tiles in a slice, unzipped: "x_y" -> bytes. */

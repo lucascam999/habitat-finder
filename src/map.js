@@ -38,7 +38,7 @@ const OWN_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">Ope
 export const BASEMAPS = {
   dark: {
     label: 'Plain',
-    // Our own map (src/own-map.js) where it reaches: `credit` is for it. Past that,
+    // Our own map (src/own-map.js): `credit` is for it. Zoomed in on another country,
     // OpenStreetMap's own tiles, toned to the light or dark theme in CSS (.hf-plain-tiles). Carto's dark tiles
     // now need an API key and showed a watermark on the live site (Lucas, 19 Dec 2026).
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
@@ -140,7 +140,7 @@ export function mountMap(el, options = {}) {
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
 
-  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1, maxZoom: 19 }); // fine steps, so any radius fills the screen
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1, minZoom: 3.4, maxZoom: 19, bounceAtZoomLimits: false }); // the whole country, and fine steps, so any radius fills the screen
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
   const v = options.view; // where the map was before a refresh

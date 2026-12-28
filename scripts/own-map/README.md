@@ -13,12 +13,12 @@ needs Java 25, Node 22, `osmium-tool` and the Python packages in the workflow.
 1. `near.mjs`: the map squares near our walks.
 2. `creeks.py`: the official creeks in those squares. OpenStreetMap has only about
    a third of them.
-3. `cover.py`: which tiles are inside a state marked `filled` in `src/states.js`.
-4. `heights.py`: hill shape and a height line every 20 m. Heights don't change, so
+3. `heights.py`: hill shape and a height line every 20 m. Heights don't change, so
    they are kept from the last run. Run the workflow with `heights` ticked after
-   marking a new state `filled`, and add the state's file to `build.sh`.
-5. `HerpMap.java`: everything else, cut into tiles by Planetiler.
-6. `bundle.mjs`: tiles into parts. `src/own-map-tile.js` says how they are laid out.
+   marking a new state `filled`.
+4. `HerpMap.java`: everything else, for all of Australia whatever is `filled`, cut into
+   tiles by Planetiler, and the coast of the whole world for the far zooms.
+5. `bundle.mjs`: tiles into parts. `src/own-map-tile.js` says how they are laid out.
 
 The result is `map.tar` in the release `own-map`. The deploy (`ci.yml`) unpacks it
 and `scripts/packs/build.mjs --map` puts the parts in `packs/`: the live map reads

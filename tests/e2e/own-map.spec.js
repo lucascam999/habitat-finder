@@ -56,9 +56,15 @@ test('own map: drawn from small pieces, each layer has its switch, and past its 
   }, pane);
   await page.locator('#basemap-btn').click();
   const layer = (name) => page.locator(`#basemap-panel [data-layer="${name}"]`);
-  // Clean to start with: hills, gates and parking are off, the rest is on.
-  await expect(page.locator('#basemap-panel [data-layer][aria-checked="true"]')).toHaveCount(4);
-  for (const name of ['shade', 'lines', 'gates']) await expect(layer(name)).toHaveAttribute('aria-checked', 'false');
+  // Every switch is off to start with, and then nothing is drawn over the habitat (Lucas, 28 Dec 2026).
+  await expect(page.locator('#basemap-panel [data-layer]')).toHaveCount(7);
+  await expect(page.locator('#basemap-panel [data-layer][aria-checked="true"]')).toHaveCount(0);
+  expect(await painted('detail')).toBe(0);
+  for (const name of ['creeks', 'tracks', 'roads', 'names']) {
+    const before = await painted('detail');
+    await layer(name).click();
+    await expect.poll(() => painted('detail'), { message: name }).toBeGreaterThan(before);
+  }
   await expect(box).toHaveAttribute('data-own-map-parts', '');
   await layer('lines').click();
   await expect(box).toHaveAttribute('data-own-map-parts', 'lines');
@@ -84,6 +90,10 @@ test('own map: drawn from small pieces, each layer has its switch, and past its 
   await page.locator('#basemap-btn').click();
   await expect(layer('tracks')).toBeHidden();
   await expect(box).not.toHaveAttribute('data-own-map');
+  await page.reload(); // and that is kept too
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(box).toHaveAttribute('data-basemap', 'satellite');
+  await page.locator('#basemap-btn').click();
   await page.locator('[data-basemap="rock"]').click();
   await expect(box).toHaveAttribute('data-own-map', '12');
   expect(osm).toEqual([]);
@@ -130,5 +140,44 @@ test('own map: a pinch moves and scales every picture on the map together', asyn
     await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
   }
   await expect(box).toHaveAttribute('data-own-map', '12');
+  expect(errors).toEqual([]);
+});
+
+test('own map: a touch on a habitat zone opens its card, at every zoom that shows zones and straight after a pinch', async ({ page }) => {
+  const { box, errors } = await openMap(page);
+  const card = page.locator('#map-cards .zone-card');
+  // The middle of the biggest patch of colour, away from the pins and the buttons.
+  const zone = () => page.evaluate(() => {
+    const c = document.querySelector('.leaflet-hf-habitat-pane canvas');
+    const r = c.getBoundingClientRect();
+    const g = c.getContext('2d');
+    const full = (x, y) => g.getImageData(Math.round(((x - r.x) * c.width) / r.width), Math.round(((y - r.y) * c.height) / r.height), 1, 1).data[3] > 200;
+    for (let y = 260; y < 520; y += 8) {
+      for (let x = 40; x < 370; x += 8) {
+        if ([[0, 0], [-7, 0], [7, 0], [0, -7], [0, 7]].every(([a, b]) => full(x + a, y + b)) && document.elementFromPoint(x, y)?.closest('#map') && !document.elementFromPoint(x, y).closest('.leaflet-marker-icon')) return { x, y };
+      }
+    }
+    return null;
+  });
+  for (const zoom of [13, 14, 15.5]) {
+    await page.evaluate((z) => { window.__hfMap.map.setView([-33.72, 151.15], z, { animate: false }); }, zoom);
+    await expect.poll(zone, { message: `a zone at zoom ${zoom}` }).not.toBeNull();
+    const at = await zone();
+    await page.touchscreen.tap(at.x, at.y);
+    await expect(card, `zoom ${zoom}`).toBeVisible();
+    await page.evaluate(() => { window.__hfMap.map.fire('click', { latlng: { lat: 0, lng: 0 } }); });
+    await expect(card).toHaveCount(0);
+  }
+  const finger = await page.context().newCDPSession(page);
+  const touch = (type, d) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: d ? [{ x: 150 - d, y: 330 - d, id: 0 }, { x: 170 + d, y: 370 + d, id: 1 }] : [] });
+  await touch('touchStart', 60);
+  for (let d = 60; d >= 40; d -= 4) await touch('touchMove', d);
+  await touch('touchEnd');
+  await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
+  await expect(box).toHaveAttribute('data-zone-mode', 'zones');
+  await expect.poll(zone).not.toBeNull();
+  const at = await zone();
+  await page.touchscreen.tap(at.x, at.y);
+  await expect(card).toBeVisible();
   expect(errors).toEqual([]);
 });
