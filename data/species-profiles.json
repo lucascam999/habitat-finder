@@ -5432,94 +5432,6 @@
       }
     },
     {
-      "id": "broad-shelled-turtle",
-      "summary": "Inland river turtle; one record within 30 km, likely a released pet (judgement call).",
-      "when": {
-        "text": "Seasonal pattern from local records only. Only 1 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
-        "peakMonths": []
-      },
-      "triggers": {
-        "text": "Not assessed: not a field target.",
-        "basis": "group"
-      },
-      "where": {
-        "text": "Recorded near northern Sydney (iNaturalist), but not part of the local wild fauna.",
-        "zones": [
-          "wetland-creek"
-        ]
-      },
-      "how": {
-        "methods": [
-          "not-a-field-target"
-        ],
-        "text": "Not a field target: not a local wild species."
-      },
-      "sources": [
-        {
-          "url": "https://www.inaturalist.org/observations?taxon_id=39599&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
-          "title": "iNaturalist research-grade records within 50 km of northern Sydney: broad-shelled-turtle",
-          "checked": "2026-12-19"
-        },
-        {
-          "url": "https://doi.org/10.1071/wr9830169",
-          "title": "Chessman 1983, Observations on the diet of the broad-shelled turtle, Wildlife Research",
-          "checked": "2026-12-26"
-        },
-        {
-          "url": "https://doi.org/10.1071/zo17061",
-          "title": "Petrov et al. 2018, Nesting habitat of the broad-shelled turtle, Australian Journal of Zoology",
-          "checked": "2026-12-26"
-        }
-      ],
-      "movement": {
-        "fidelity": "low",
-        "basis": "group-default",
-        "summary": "Not studied. Turtles default to low fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
-      },
-      "ecology": {
-        "facts": [
-          {
-            "topic": "diet-and-prey",
-            "text": "Of 32 stomachs from the Murray River system, the diet was wholly carnivorous: mainly yabbies and shrimps, water bugs and small fish.",
-            "source": {
-              "url": "https://doi.org/10.1071/wr9830169",
-              "title": "Chessman 1983, Observations on the diet of the broad-shelled turtle, Wildlife Research",
-              "checked": "2026-12-26"
-            },
-            "read": "abstract",
-            "region": "Murray River"
-          },
-          {
-            "topic": "breeding",
-            "text": "On the Murray, females nested about 50 m from shore and about 4 m above the water in open, sparsely vegetated ground, and seem to reuse the same nesting beaches; foxes take nests and nesting adults.",
-            "source": {
-              "url": "https://doi.org/10.1071/zo17061",
-              "title": "Petrov et al. 2018, Nesting habitat of the broad-shelled turtle, Australian Journal of Zoology",
-              "checked": "2026-12-26"
-            },
-            "read": "abstract",
-            "region": "Murray River"
-          }
-        ],
-        "unknown": "Fire: not relevant. A Sydney record is taken as a released pet."
-      },
-      "claimChecks": [
-        {
-          "field": "ecology",
-          "claim": "Life history facts and insights set fresh",
-          "status": "abstract",
-          "changed": true,
-          "note": "New field; each fact is tied to the source read.",
-          "source": {
-            "url": "https://doi.org/10.1071/wr9830169",
-            "title": "Chessman 1983, Observations on the diet of the broad-shelled turtle, Wildlife Research",
-            "checked": "2026-12-26"
-          }
-        }
-      ]
-    },
-    {
       "id": "broad-tailed-gecko",
       "needs": {
         "ground": "sandstone",
@@ -7599,94 +7511,6 @@
           "source": {
             "url": "https://www.frogid.net.au/frogs/rhinella-marina",
             "title": "FrogID: Cane Toad",
-            "checked": "2026-12-26"
-          }
-        }
-      ]
-    },
-    {
-      "id": "childrens-python",
-      "summary": "Northern python; one record within 50 km, likely an escaped pet (judgement call).",
-      "when": {
-        "text": "Seasonal pattern from local records only. Only 1 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
-        "peakMonths": []
-      },
-      "triggers": {
-        "text": "Not assessed: not a field target.",
-        "basis": "group"
-      },
-      "where": {
-        "text": "Recorded near northern Sydney (iNaturalist), but not part of the local wild fauna.",
-        "zones": [
-          "woodland-ridge"
-        ]
-      },
-      "how": {
-        "methods": [
-          "not-a-field-target"
-        ],
-        "text": "Not a field target: not a local wild species."
-      },
-      "conservation": "Not native to Sydney.",
-      "sources": [
-        {
-          "url": "https://www.inaturalist.org/observations?taxon_id=94205&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
-          "title": "iNaturalist research-grade records within 50 km of northern Sydney: childrens-python",
-          "checked": "2026-12-19"
-        },
-        {
-          "url": "https://doi.org/10.1242/jeb.016071",
-          "title": "Alternating egg-brooding behaviors in Children's pythons, Journal of Experimental Biology 2008",
-          "checked": "2026-12-26"
-        },
-        {
-          "url": "https://doi.org/10.1071/az26039",
-          "title": "A new record of the Children's Python for the Paroo-Darling National Park, Australian Zoologist 2026",
-          "checked": "2026-12-26"
-        }
-      ],
-      "movement": {
-        "fidelity": "low",
-        "basis": "group-default",
-        "summary": "Not studied. Snakes default to low fidelity: the studied Australian snakes use home ranges of several to over 100 ha.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
-      },
-      "ecology": {
-        "facts": [
-          {
-            "topic": "breeding",
-            "text": "Females coil around their eggs and alternate brooding behaviours, which changes oxygen levels around the clutch.",
-            "source": {
-              "url": "https://doi.org/10.1242/jeb.016071",
-              "title": "Alternating egg-brooding behaviors in Children's pythons, Journal of Experimental Biology 2008",
-              "checked": "2026-12-26"
-            },
-            "read": "abstract"
-          },
-          {
-            "topic": "range-and-climate",
-            "text": "Widespread in inland Australia, but in NSW largely restricted to the far north-west, where it is listed as vulnerable and rarely recorded.",
-            "source": {
-              "url": "https://doi.org/10.1071/az26039",
-              "title": "A new record of the Children's Python for the Paroo-Darling National Park, Australian Zoologist 2026",
-              "checked": "2026-12-26"
-            },
-            "read": "abstract",
-            "region": "North-western NSW"
-          }
-        ],
-        "unknown": "Fire: not relevant to a likely escaped pet near Sydney."
-      },
-      "claimChecks": [
-        {
-          "field": "ecology",
-          "claim": "Life history facts and insights set fresh",
-          "status": "abstract",
-          "changed": true,
-          "note": "New field; each fact is tied to the source read.",
-          "source": {
-            "url": "https://doi.org/10.1242/jeb.016071",
-            "title": "Alternating egg-brooding behaviors in Children's pythons, Journal of Experimental Biology 2008",
             "checked": "2026-12-26"
           }
         }
@@ -25789,104 +25613,6 @@
         ],
         "unknown": "No nightly field study of this species against temperature, rain, humidity, wind or moon; the figures above come from the Ngabi."
       }
-    },
-    {
-      "id": "mary-river-turtle",
-      "summary": "Queensland turtle; 3 records within 30 km are released pets (judgement call).",
-      "when": {
-        "text": "Seasonal pattern from local records only. Only 3 research-grade iNaturalist records within 50 km, too few for a local seasonal pattern.",
-        "peakMonths": []
-      },
-      "triggers": {
-        "text": "Not assessed: not a field target.",
-        "basis": "group"
-      },
-      "where": {
-        "text": "Recorded near northern Sydney (iNaturalist), but not part of the local wild fauna.",
-        "zones": [
-          "wetland-creek"
-        ]
-      },
-      "how": {
-        "methods": [
-          "not-a-field-target"
-        ],
-        "text": "Not a field target: not a local wild species."
-      },
-      "conservation": "Not native to Sydney.",
-      "sources": [
-        {
-          "url": "https://www.inaturalist.org/observations?taxon_id=39648&lat=-33.716&lng=151.117&radius=50&quality_grade=research",
-          "title": "iNaturalist research-grade records within 50 km of northern Sydney: mary-river-turtle",
-          "checked": "2026-12-19"
-        },
-        {
-          "url": "https://doi.org/10.14264/106227",
-          "title": "Flakus 2003, University of Queensland thesis",
-          "checked": "2026-12-26"
-        },
-        {
-          "url": "https://doi.org/10.1002/aqc.2851",
-          "title": "Schmidt et al. 2017, Conservation genetics of the Mary River turtle, Aquatic Conservation",
-          "checked": "2026-12-26"
-        }
-      ],
-      "movement": {
-        "fidelity": "low",
-        "basis": "group-default",
-        "summary": "Not studied. Turtles default to low fidelity.",
-        "unknown": "No movement or home-range study on this species was found in searches on 26 Dec 2026."
-      },
-      "ecology": {
-        "facts": [
-          {
-            "topic": "breeding",
-            "text": "Breeds in spring and summer; nesting females may travel up to 2 km to preferred sandy banks. The breeding population fell by 95% since 1974, with goannas, foxes and past egg harvest for the pet trade blamed.",
-            "source": {
-              "url": "https://doi.org/10.14264/106227",
-              "title": "Flakus 2003, Ecology of the Mary River Turtle, University of Queensland thesis",
-              "checked": "2026-12-26"
-            },
-            "read": "abstract",
-            "region": "Mary River, Queensland"
-          },
-          {
-            "topic": "diet-and-prey",
-            "text": "Juveniles are mainly carnivorous and shift to a more plant-based diet as adults.",
-            "source": {
-              "url": "https://doi.org/10.14264/106227",
-              "title": "Flakus 2003, University of Queensland thesis",
-              "checked": "2026-12-26"
-            },
-            "read": "abstract"
-          },
-          {
-            "topic": "genetics",
-            "text": "Wild turtles are genetically one population across most of the Mary River, except Tinana Creek; captive pet-trade turtles hold similar diversity to the wild ones.",
-            "source": {
-              "url": "https://doi.org/10.1002/aqc.2851",
-              "title": "Schmidt et al. 2017, Conservation genetics of the Mary River turtle, Aquatic Conservation",
-              "checked": "2026-12-26"
-            },
-            "read": "abstract"
-          }
-        ],
-        "unknown": "Fire: not relevant. Sydney records are released pets, likely from pet-trade stock."
-      },
-      "claimChecks": [
-        {
-          "field": "ecology",
-          "claim": "Life history facts and insights set fresh",
-          "status": "abstract",
-          "changed": true,
-          "note": "New field; each fact is tied to the source read.",
-          "source": {
-            "url": "https://doi.org/10.14264/106227",
-            "title": "Flakus 2003, Ecology of the Mary River Turtle, University of Queensland thesis",
-            "checked": "2026-12-26"
-          }
-        }
-      ]
     },
     {
       "id": "mccoys-skink",
@@ -59060,7 +58786,7 @@
         ]
       },
       "diet": "Small insects and other small animals (Ecolinc).",
-      "conservation": "Not listed in NSW or nationally; IUCN Data Deficient (via Wikipedia).",
+      "conservation": "Vulnerable nationally and Endangered in Victoria, but not listed in NSW. IUCN Data Deficient (via Wikipedia).",
       "movement": {
         "fidelity": "high",
         "basis": "group-default",
@@ -74486,7 +74212,7 @@
         ]
       },
       "diet": "Small invertebrates.",
-      "conservation": "Proposed for the national list as Endangered. Threats are a warming climate that dries the bogs, more frequent fire, deer, horses and pigs in the bogs, and ski resort works.",
+      "conservation": "Endangered nationally. Threats are a warming climate that dries the bogs, more frequent fire, deer, horses and pigs in the bogs, and ski resort works.",
       "movement": {
         "fidelity": "high",
         "basis": "group-default",
@@ -74787,6 +74513,1812 @@
         {
           "url": "https://www.inaturalist.org/taxa/1304680",
           "title": "iNaturalist taxon: Praeteropus brevicollis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "bauhinia-dragon",
+      "summary": "A small dragon found only on the sandstone ranges of central Queensland.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Wetter eucalypt forest in two places: Blackdown Tableland, and Carnarvon Gorge to the Bigge Range (Edwards and Melville 2011).",
+        "microhabitat": "Leaf litter, low rocks and fallen branches in sun.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, watch logs, rocks and the track edge ahead of you. It often freezes before it runs."
+      },
+      "identification": {
+        "features": "Dark above with a pale stripe down each side of the back and rows of small spines (read from the photos here). The lips are white against a darker head. Males have a black throat and a red flush at the base of the tail (Edwards and Melville 2011).",
+        "size": "About 6 to 7 cm snout to vent (Edwards and Melville 2011)",
+        "lookAlikes": [
+          {
+            "name": "Nobbi Dragon",
+            "howToTell": "Almost the same shape and size. This one has more spines and a black throat in males, and the two are not known to live in the same place."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://escholarship.org/content/qt7kn5x6cg/qt7kn5x6cg.pdf",
+          "title": "Edwards and Melville 2011: a review of the nobbi dragons, with this species named as new",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Diporiphora&species=phaeospinosa",
+          "title": "Reptile Database: Diporiphora phaeospinosa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Diporiphora/phaeospinosa",
+          "title": "Australian Reptile Online Database: Bauhinia Two-lined Dragon",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/146092",
+          "title": "iNaturalist taxon: Diporiphora phaeospinosa",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "chain-backed-dtella",
+      "summary": "A small grey tree gecko with a chain pattern down its back.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Brigalow, gidgee and casuarina country, from west of Mackay to Barcaldine and south to Mitchell (Low 1979).",
+        "microhabitat": "Under loose bark on dead trees by day, on the trunks at night.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, walk slowly and scan trunks and branches with a headlamp, looking for a still shape or a faint eye shine."
+      },
+      "identification": {
+        "features": "Pale to dark grey. Two dark wavy lines run from the snout down the back and join up in places, like the links of a chain (Low 1979).",
+        "size": "4.3 to 5.9 cm snout to vent (Low 1979)",
+        "lookAlikes": [
+          {
+            "name": "Dubious Dtella",
+            "howToTell": "Bigger, with 9 or more pads under the longest toe. This one has 7 or 8."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/download/biostor-109520/biostor-109520.pdf",
+          "title": "Low 1979: A new species of gecko, genus Gehyra, from Queensland (The Victorian Naturalist 96)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Gehyra/catenata",
+          "title": "Australian Reptile Online Database: Chain-backed Dtella",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Gehyra&species=catenata",
+          "title": "Reptile Database: Gehyra catenata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/34639",
+          "title": "iNaturalist taxon: Gehyra catenata",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "brigalow-scaly-foot",
+      "summary": "A legless lizard that climbs wattle trees at night to lick the sap.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Open forest across the Brigalow Belt, from near Gladstone and Carnarvon south to Inglewood and west past Charleville (Tremul 2000).",
+        "microhabitat": "Wattle trunks, leaf litter and the ground nearby.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "On a warm night, scan rough wattle trunks for a dark, thin shape near oozing sap, then the ground below."
+      },
+      "identification": {
+        "features": "Long and lead grey to grey-brown, with a dark head and neck and a pale blotch on the nape. It has only small flaps where back legs would be (Australian Reptile Online Database, Tremul 2000).",
+        "size": "About 20 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Common Scaly-foot",
+            "howToTell": "Also legless with back flaps, but without the plain dark head and pale nape."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/download/biostor-239825/biostor-239825.pdf",
+          "title": "Tremul 2000: Breeding, feeding and climbing in Paradelma orientalis (Memoirs of the Queensland Museum 45)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Paradelma/orientalis",
+          "title": "Australian Reptile Online Database: Brigalow Scaly-foot",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Paradelma&species=orientalis",
+          "title": "Reptile Database: Paradelma orientalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/36973",
+          "title": "iNaturalist taxon: Paradelma orientalis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "rough-throated-leaf-tailed-gecko",
+      "summary": "One of the biggest geckos in Australia, flat and perfectly camouflaged on sandstone.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sandstone and granite ranges of central Queensland, from Blackdown Tableland to Injune, Cania, Monto and Bulburin, in heath, open forest and rainforest (Couper and others 1993).",
+        "microhabitat": "Rock faces, overhangs, cave walls and big trunks.",
+        "zones": [
+          "heath-rock",
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, scan rock faces and overhangs slowly from the track, with the light held to one side. Look for the outline, not the colour. It hides in cracks that break easily, so never pull at rock."
+      },
+      "identification": {
+        "features": "Large and flat, brown or olive with paler patches, a wide leaf-shaped tail and small spines, including all over the throat (Couper and others 1993, via Wikipedia).",
+        "size": "Up to about 14 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Ringed Thin-tailed Gecko",
+            "howToTell": "Much smaller, with a narrow tail ringed in white."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/download/biostor-205370/biostor-205370.pdf",
+          "title": "Couper, Covacevich and Moritz 1993: A review of the leaf-tailed geckos (Memoirs of the Queensland Museum 34)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Saltuarius_salebrosus",
+          "title": "Wikipedia: Saltuarius salebrosus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saltuarius&species=salebrosus",
+          "title": "Reptile Database: Saltuarius salebrosus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33839",
+          "title": "iNaturalist taxon: Saltuarius salebrosus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "golden-tailed-gecko",
+      "summary": "A grey gecko with dark spots and a bright gold stripe down its tail.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry woodland with cypress, ironbark or brigalow, from inland of Rockhampton south into northern New South Wales (Brown and others 2012, via Wikipedia).",
+        "microhabitat": "Twigs, shrubs and trunks, a metre or two up.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, scan the outer branches of small trees and shrubs beside the track. Look for a pale shape lying along a twig."
+      },
+      "identification": {
+        "features": "Pale grey with small black spots all over, and one or more gold to orange stripes down the tail. Eyes run from white to orange-red by region (Brown and others 2012, and read from the photos here).",
+        "size": "5.2 to 6.9 cm snout to vent in the northern form (Brown and others 2012)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Spiny-tailed Gecko",
+            "howToTell": "Has soft spines along the tail and no gold stripe."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://treatment.plazi.org/id/039187B8-FFFD-146F-FF72-FA81FF79FB16",
+          "title": "Brown, Worthington Wilmer and Macdonald 2012: the northern Golden-tailed Gecko (Zootaxa 3243)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://publish.csiro.au/WR/WR20115",
+          "title": "The golden-tailed gecko: a disturbance-tolerant species in a fragmenting environment (Wildlife Research)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Strophurus_taenicauda",
+          "title": "Wikipedia: Strophurus taenicauda",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=taenicauda",
+          "title": "Reptile Database: Strophurus taenicauda",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/33194",
+          "title": "iNaturalist taxon: Strophurus taenicauda",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ornamental-snake",
+      "summary": "A short, stout snake of brigalow country that comes out to hunt frogs after rain.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the night snake group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group night snake evidence applies: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Brigalow country with clay soil in central Queensland (Fitzroy Basin Association).",
+        "microhabitat": "Damp ground and grass near frog pools.",
+        "zones": [
+          "grassy-woodland",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "On a warm, wet night, scan the ground near calling frogs from the track or road edge. Keep your distance: it is venomous."
+      },
+      "identification": {
+        "features": "Brown to grey with darker spots and bands, and barred lips (Fitzroy Basin Association, and read from the photos here).",
+        "size": "50 to 70 cm long (Fitzroy Basin Association)",
+        "lookAlikes": [
+          {
+            "name": "De Vis' Banded Snake",
+            "howToTell": "Has clear dark bands across the back. This one is mostly plain or spotted."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Vulnerable nationally and in Queensland. Clearing of brigalow is the main threat (Fitzroy Basin Association).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Large snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://fba.org.au/wp-content/uploads/2024/09/FBA259-RDP_BrigalowSpecies_Ornamental-snakes-on-brigalow_FACT-SHEET_FINAL.pdf",
+          "title": "Fitzroy Basin Association fact sheet: Ornamental snakes on brigalow",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Denisonia&species=maculata",
+          "title": "Reptile Database: Denisonia maculata",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/35028",
+          "title": "iNaturalist taxon: Denisonia maculata",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "fitzroy-river-turtle",
+      "summary": "A river turtle that takes in oxygen from the water through its back end.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only the Fitzroy River and the rivers that feed it, in central Queensland (Turtles of the World).",
+        "microhabitat": "Fast, shallow runs over sand and gravel, beside sunken logs.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "It rarely comes up to bask or breathe, so it is hard to see. Look from a bridge or lookout in crocodile country, never from the bank."
+      },
+      "identification": {
+        "features": "A brown shell with a smooth, rounded edge in adults, a warty neck and a white ring in the eye (Turtles of the World).",
+        "size": "Shell up to about 26 cm (Turtles of the World)",
+        "lookAlikes": [
+          {
+            "name": "Saw-shelled Turtle",
+            "howToTell": "Has a rough or toothed back edge to the shell and no white eye."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered nationally and in Queensland. Dams, silt and loss of flowing water are its threats (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://turtles.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=7946",
+          "title": "Turtles of the World: Rheodytes leukops",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Fitzroy_River_turtle",
+          "title": "Wikipedia: Fitzroy River turtle",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Rheodytes&species=leukops",
+          "title": "Reptile Database: Rheodytes leukops",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/39605",
+          "title": "iNaturalist taxon: Rheodytes leukops",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "short-footed-ctenotus",
+      "summary": "A small striped skink of the dry country inland from the Gulf.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "North Queensland, from near Croydon east towards Chillagoe (Reptile Database, and the records on this map).",
+        "microhabitat": "Open ground and grass clumps.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, watch bare ground between grass clumps a few metres ahead."
+      },
+      "identification": {
+        "features": "A clear pale stripe along the middle of each side and a plain back, with little or no dark line down the spine (Reptile Database).",
+        "size": "About 6 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Bigger, with a dark stripe edged in white down the middle of the back."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=brevipes",
+          "title": "Reptile Database: Ctenotus brevipes",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/brevipes",
+          "title": "Australian Reptile Online Database: Short-footed Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/brevipes",
+          "title": "Australian Reptile Online Database: Short-footed Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37112",
+          "title": "iNaturalist taxon: Ctenotus brevipes",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "gravelly-soil-ctenotus",
+      "summary": "A fairly large striped skink of dry, stony country.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Inland Queensland, first found near Mount Isa (Reptile Database), with a few records near Chillagoe.",
+        "microhabitat": "Stony ground and grass clumps.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, watch stony ground and grass clumps ahead of you."
+      },
+      "identification": {
+        "features": "Striped, with a broad pale stripe high on each side where many relatives have spots (Reptile Database).",
+        "size": "About 8.5 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Has a dark stripe edged in white down the middle of the back."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=lateralis",
+          "title": "Reptile Database: Ctenotus lateralis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/lateralis",
+          "title": "Australian Reptile Online Database: Gravelly-soil Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/lateralis",
+          "title": "Australian Reptile Online Database: Gravelly-soil Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37087",
+          "title": "iNaturalist taxon: Ctenotus lateralis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "nullum-ctenotus",
+      "summary": "A striped skink from around Cooktown, often with red spots on its sides.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Cape York from near Laura to Cooktown, Black Mountain and Shiptons Flat (Ingram and Czechura 1990).",
+        "microhabitat": "Open ground in sandstone and granite country.",
+        "zones": [
+          "woodland-ridge",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny day, watch open ground, track edges and low rock for a fast striped skink."
+      },
+      "identification": {
+        "features": "Olive to reddish brown, with a narrow black line edged in white down the back and pale or red squarish spots along the sides (Ingram and Czechura 1990).",
+        "size": "4.5 to 7.9 cm snout to vent (Ingram and Czechura 1990)",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Has a wider dark stripe and rounder pale spots."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/download/biostor-260113/biostor-260113.pdf",
+          "title": "Ingram and Czechura 1990: Four new species of striped skinks from Queensland (Memoirs of the Queensland Museum 29)",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=nullum",
+          "title": "Reptile Database: Ctenotus nullum",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/nullum",
+          "title": "Australian Reptile Online Database: Nullum Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/nullum",
+          "title": "Australian Reptile Online Database: Nullum Ctenotus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37077",
+          "title": "iNaturalist taxon: Ctenotus nullum",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "greater-black-whipsnake",
+      "summary": "A long, slim and very fast day snake of the tropical north.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Tropical woodland from the Kimberley to Cape York and inland north-east Queensland (Australian Reptile Online Database).",
+        "microhabitat": "Open ground, grass and fallen timber.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, watch the track well ahead. It is venomous and quick to flee, so stand still and let it go."
+      },
+      "identification": {
+        "features": "Large and slender. Dark grey, brown or black above, often redder towards the tail, with a tan head (Australian Reptile Online Database).",
+        "size": "About 130 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Lesser Black Whipsnake",
+            "howToTell": "Looks almost the same. It has 197 or fewer belly scales, this one 198 or more, so a photo rarely settles it."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Large snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Demansia/papuensis",
+          "title": "Australian Reptile Online Database: Greater Black Whipsnake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Demansia&species=papuensis",
+          "title": "Reptile Database: Demansia papuensis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Demansia/papuensis",
+          "title": "Australian Reptile Online Database: Greater Black Whipsnake",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/99176",
+          "title": "iNaturalist taxon: Demansia papuensis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "hosmers-spiny-tailed-skink",
+      "summary": "A big, spiny-tailed skink that lives in cracks in rock outcrops.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry, rocky parts of Queensland and the Northern Territory (via Wikipedia).",
+        "microhabitat": "Rock cracks, ledges and piles of boulders.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning or late afternoon, stand back from an outcrop and scan ledges beside deep cracks. It ducks in quickly, so use binoculars."
+      },
+      "identification": {
+        "features": "Reddish brown with paler and darker spots, a darker head and a round, spiny tail (via Wikipedia).",
+        "size": "About 18 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Major Skink",
+            "howToTell": "Smooth and glossy, with no spines on the tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Hosmer%27s_spiny-tailed_skink",
+          "title": "Wikipedia: Hosmer's spiny-tailed skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Egernia&species=hosmeri",
+          "title": "Reptile Database: Egernia hosmeri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Egernia/hosmeri",
+          "title": "Australian Reptile Online Database: Hosmer's Spiny-tailed Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Egernia/hosmeri",
+          "title": "Australian Reptile Online Database: Hosmer's Spiny-tailed Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38625",
+          "title": "iNaturalist taxon: Egernia hosmeri",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "lowlands-bar-lipped-skink",
+      "summary": "A little-seen skink of leaf litter in north Queensland.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "North Queensland, with records from Chillagoe to Cooktown.",
+        "microhabitat": "Under leaf litter and fallen timber.",
+        "zones": [
+          "woodland-ridge",
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside sunny leaf litter and wait. Small skinks come back out within a minute or two."
+      },
+      "identification": {
+        "features": "Long-bodied and smooth, with a spotted pattern that gave it its name (Reptile Database).",
+        "size": "About 7 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Closed-litter Rainbow Skink",
+            "howToTell": "Shorter, with long legs, and out in the open far more often."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Eremiascincus&species=pardalis",
+          "title": "Reptile Database: Eremiascincus pardalis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Eremiascincus/pardalis",
+          "title": "Australian Reptile Online Database: Lowlands Bar-lipped Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Eremiascincus/pardalis",
+          "title": "Australian Reptile Online Database: Lowlands Bar-lipped Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37480",
+          "title": "iNaturalist taxon: Eremiascincus pardalis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "chillagoe-fine-lined-slider",
+      "summary": "A tiny, almost legless skink known only from around Chillagoe and Almaden.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Chillagoe and Almaden area (Reptile Database).",
+        "microhabitat": "Loose soil under logs and debris.",
+        "zones": [
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "It lives under the surface, so there is little chance of seeing it from a track. Never dig or roll logs to look."
+      },
+      "identification": {
+        "features": "No front legs at all, and back legs with a single claw (Reptile Database).",
+        "size": "Not given in the sources read.",
+        "lookAlikes": [
+          {
+            "name": "Mount Surprise Slider",
+            "howToTell": "The one it was split from. It lives further south."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Endangered on the IUCN Red List. It is not on the Queensland or national threatened lists. Its known range is very small.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=parameles",
+          "title": "Reptile Database: Lerista parameles",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lerista/parameles",
+          "title": "Australian Reptile Online Database: Chillagoe Fine-lined Slider",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lerista/parameles",
+          "title": "Australian Reptile Online Database: Chillagoe Fine-lined Slider",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/889745",
+          "title": "iNaturalist taxon: Lerista parameles",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-mountain-rock-skink",
+      "summary": "A slender skink found only on the black boulders near Cooktown.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only Black Mountain (Kalkajaka), near Cooktown (Queensland Parks).",
+        "microhabitat": "Bare granite boulders.",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "From the lookout, scan the nearest boulders in sun with binoculars. The rest of Black Mountain is closed to visitors, so look only from the signed lookout (Queensland Parks)."
+      },
+      "identification": {
+        "features": "Black in shade and green in sun, with a gold stripe down the back, long legs and a flat, duck-like snout (Queensland Parks).",
+        "size": "About 6.5 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Tuberculated Ring-tailed Gecko",
+            "howToTell": "Shares the boulders but comes out at night and has bold bands."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Queensland moved it from Vulnerable to Least concern in April 2022. It still lives on just one mountain.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://parks.qld.gov.au/parks/kalkajaka/about/culture",
+          "title": "Queensland Parks: Kalkajaka (Black Mountain) nature, culture and history",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://parks.qld.gov.au/parks/kalkajaka/things-to-do",
+          "title": "Queensland Parks: Kalkajaka, things to do",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/classes/conservation-status/changes-categories-april-2022",
+          "title": "Queensland Government: Changes made to wildlife categories on 8 April 2022",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Liburnascincus&species=scirtetis",
+          "title": "Reptile Database: Liburnascincus scirtetis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Liburnascincus/scirtetis",
+          "title": "Australian Reptile Online Database: Black Mountain Rock Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Liburnascincus/scirtetis",
+          "title": "Australian Reptile Online Database: Black Mountain Rock Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37251",
+          "title": "iNaturalist taxon: Liburnascincus scirtetis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "translucent-litter-skink",
+      "summary": "A tiny brown litter skink of far north Queensland.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Cape York and the Torres Strait islands, and New Guinea (Reptile Database).",
+        "microhabitat": "Leaf litter in shade.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside sunny leaf litter and wait. Small skinks come back out within a minute or two."
+      },
+      "identification": {
+        "features": "Small, smooth and brown, with pointed scales along the edge of the ear (Reptile Database).",
+        "size": "About 3.6 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Endeavour River Litter Skink",
+            "howToTell": "Nearly the same. That one has flat scales or none along the ear edge, so a photo rarely settles it."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=macfarlani",
+          "title": "Reptile Database: Lygisaurus macfarlani",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/macfarlani",
+          "title": "Australian Reptile Online Database: Translucent Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/macfarlani",
+          "title": "Australian Reptile Online Database: Translucent Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/104901",
+          "title": "iNaturalist taxon: Lygisaurus macfarlani",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "chillagoe-litter-skink",
+      "summary": "A small brown skink that lives around the rocks of Chillagoe.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Around Chillagoe (Reptile Database).",
+        "microhabitat": "Leaf litter around rock.",
+        "zones": [
+          "woodland-ridge",
+          "wet-forest-gully",
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside litter at the foot of an outcrop and watch. It comes back out within a minute or two."
+      },
+      "identification": {
+        "features": "Small, sturdy and brown, with a clear disc in the lower eyelid (Reptile Database).",
+        "size": "About 3.9 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Shaded-litter Rainbow Skink",
+            "howToTell": "Has four fingers and brighter breeding males."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=rococo",
+          "title": "Reptile Database: Lygisaurus rococo",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/rococo",
+          "title": "Australian Reptile Online Database: Chillagoe Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/rococo",
+          "title": "Australian Reptile Online Database: Chillagoe Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38244",
+          "title": "iNaturalist taxon: Lygisaurus rococo",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "endeavour-river-litter-skink",
+      "summary": "A tiny brown skink known only from around Cooktown and Hope Vale.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "The Cooktown and Hope Vale area (Reptile Database, and the records on this map).",
+        "microhabitat": "Leaf litter, often near creeks.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, stop beside sunny leaf litter and wait. Small skinks come back out within a minute or two."
+      },
+      "identification": {
+        "features": "Small, sturdy and brown, with flat scales or none along the edge of the ear (Reptile Database).",
+        "size": "About 3.7 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Translucent Litter Skink",
+            "howToTell": "Has large blunt scales along the ear edge."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Near threatened in Queensland since September 2024, when it was moved down from Vulnerable. It has a very small range.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=tanneri",
+          "title": "Reptile Database: Lygisaurus tanneri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/tanneri",
+          "title": "Australian Reptile Online Database: Endeavour River Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/classes/conservation-status/category-changes-september-2024",
+          "title": "Queensland Government: Changes made to wildlife categories on 1 September 2024",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lygisaurus/tanneri",
+          "title": "Australian Reptile Online Database: Endeavour River Litter Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/38246",
+          "title": "iNaturalist taxon: Lygisaurus tanneri",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-mountain-gecko",
+      "summary": "A small, quick gecko found only on the black boulders near Cooktown.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the gecko group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only Black Mountain (Kalkajaka), near Cooktown (Queensland Parks).",
+        "microhabitat": "Boulders and the gaps between them.",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "After dark, scan the closest boulders from the lookout with a headlamp. The rest of Black Mountain is closed to visitors, so look only from the signed lookout (Queensland Parks)."
+      },
+      "identification": {
+        "features": "Mottled purplish brown with big eyes and thin legs (Queensland Parks).",
+        "size": "About 5 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Tuberculated Ring-tailed Gecko",
+            "howToTell": "Much bigger, with bold light and dark bands."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Queensland moved it from Vulnerable to Least concern in April 2022. It still lives on just one mountain.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same trees, logs or rocks.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://parks.qld.gov.au/parks/kalkajaka/about/culture",
+          "title": "Queensland Parks: Kalkajaka (Black Mountain) nature, culture and history",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://parks.qld.gov.au/parks/kalkajaka/things-to-do",
+          "title": "Queensland Parks: Kalkajaka, things to do",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/classes/conservation-status/changes-categories-april-2022",
+          "title": "Queensland Government: Changes made to wildlife categories on 8 April 2022",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Nactus&species=galgajuga",
+          "title": "Reptile Database: Nactus galgajuga",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Nactus/galgajuga",
+          "title": "Australian Reptile Online Database: Black Mountain Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Gekkonidae/Nactus/galgajuga",
+          "title": "Australian Reptile Online Database: Black Mountain Gecko",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/34217",
+          "title": "iNaturalist taxon: Nactus galgajuga",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "ornate-soil-crevice-skink",
+      "summary": "A tiny, quick skink of dry open country across the north.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern and central Australia, from the west coast to north Queensland (Reptile Database).",
+        "microhabitat": "Grass clumps, litter and cracks in the soil.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm morning, watch bare soil between grass clumps for a tiny skink that darts and stops."
+      },
+      "identification": {
+        "features": "Very small, with dark spots or blotches along the back and sides (read from the photos here).",
+        "size": "About 3.9 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Northern Soil-crevice Skink",
+            "howToTell": "Even slimmer, and plainer above."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Notoscincus&species=ornatus",
+          "title": "Reptile Database: Notoscincus ornatus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Notoscincus/ornatus",
+          "title": "Australian Reptile Online Database: Ornate Soil-crevice Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Notoscincus/ornatus",
+          "title": "Australian Reptile Online Database: Ornate Soil-crevice Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37885",
+          "title": "iNaturalist taxon: Notoscincus ornatus",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "northern-soil-crevice-skink",
+      "summary": "One of the smallest skinks in Australia, thin as a pencil lead.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern Australia from Broome to north Queensland (Reptile Database).",
+        "microhabitat": "Litter, grass and cracks in the soil.",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a warm day, watch litter and cracked soil beside the track. It is so small that movement is all you will notice."
+      },
+      "identification": {
+        "features": "Tiny and slender, brown above (Reptile Database, and read from the photos here).",
+        "size": "About 3.2 cm snout to vent (Australian Reptile Online Database)",
+        "lookAlikes": [
+          {
+            "name": "Ornate Soil-crevice Skink",
+            "howToTell": "A little bigger, with dark spots."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Proablepharus&species=tenuis",
+          "title": "Reptile Database: Proablepharus tenuis",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Proablepharus/tenuis",
+          "title": "Australian Reptile Online Database: Northern Soil-crevice Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Proablepharus/tenuis",
+          "title": "Australian Reptile Online Database: Northern Soil-crevice Skink",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/110393",
+          "title": "iNaturalist taxon: Proablepharus tenuis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "storrs-monitor",
+      "summary": "A small, spiny-tailed goanna of rocky ground.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry, rocky country in north Queensland from Charters Towers west (via Wikipedia).",
+        "microhabitat": "Burrows under rocks and spinifex.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "In the morning or late afternoon, scan low rocks and stony ground from a distance. It dives into a burrow when it sees you."
+      },
+      "identification": {
+        "features": "A small reddish-brown goanna with a spiny tail (read from the photos here).",
+        "size": "Just over 40 cm in total (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Ridge-tailed Monitor",
+            "howToTell": "Bigger, with pale rings or spots down the back."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Varanus_storri",
+          "title": "Wikipedia: Varanus storri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Varanus&species=storri",
+          "title": "Reptile Database: Varanus storri",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Varanidae/Varanus/storri",
+          "title": "Australian Reptile Online Database: Storr's Monitor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Varanidae/Varanus/storri",
+          "title": "Australian Reptile Online Database: Storr's Monitor",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/39397",
+          "title": "iNaturalist taxon: Varanus storri",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "shrill-whistling-frog",
+      "summary": "Tiny whistling frog of Cape York with bright orange in its armpits and groin.",
+      "when": {
+        "text": "Calls from November to April, with a peak in December (FrogID).",
+        "peakMonths": [
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Breeds on land in spring and summer, in the wet season (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Rainforest and open dry forest on Cape York (FrogID).",
+        "microhabitat": "Damp leaf litter on the rainforest floor.",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "After rain, stand still and listen for whistles from the leaf litter, then look at the litter from the track. It stays well hidden, so expect to hear it more than see it."
+      },
+      "needs": {
+        "water": "none",
+        "why": "FrogID: eggs are laid in moist leaf litter on land, and the young never swim in water."
+      },
+      "identification": {
+        "features": "Grey, brown or orange-brown with small dark or orange spots, often a thin pale line down the middle of the back and a dark stripe from snout to arm. The armpits, groin and backs of the thighs are bright orange (FrogID).",
+        "size": "Up to 2 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Rain Whistling Frog",
+            "howToTell": "Has a white line over each eye and lives further south. (FrogID)."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described by FrogID.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/austrochaperina-gracilipes",
+          "title": "FrogID: Shrill Whistling Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25028",
+          "title": "iNaturalist taxon: Austrochaperina gracilipes",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "black-mountain-boulder-frog",
+      "summary": "A big, bright boulder frog that lives on one mountain near Cooktown.",
+      "when": {
+        "text": "Calls from October to March, with a peak in November and December (FrogID).",
+        "peakMonths": [
+          11,
+          12
+        ]
+      },
+      "triggers": {
+        "text": "Breeds on land in the warmer, wetter months, after rain (FrogID). No rain threshold was found.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Only the boulder fields of Black Mountain (Kalkajaka), near Cooktown (FrogID).",
+        "microhabitat": "Under rocks and litter among boulders.",
+        "zones": [
+          "heath-rock"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen",
+          "spotlight-walk"
+        ],
+        "text": "After rain, stand still in the forest and listen. The call comes from the ground or low down close by, but the frog is tiny and hard to see. Look only."
+      },
+      "needs": {
+        "water": "none",
+        "why": "FrogID: eggs are laid on damp ground and the young never swim in water."
+      },
+      "identification": {
+        "features": "Males are grey or pale yellow with dark mottling and a dark W on the upper back. Females are plain bright yellow. Both have orange in the groin and big discs on the fingers and toes (FrogID).",
+        "size": "Up to 5 cm (FrogID)",
+        "lookAlikes": []
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Queensland moved it from Vulnerable to Least concern in December 2023. It still lives on just one mountain.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.frogid.net.au/frogs/cophixalus-saxatilis",
+          "title": "FrogID: Black Mountain Boulder Frog",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/24769",
+          "title": "iNaturalist taxon: Cophixalus saxatilis",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "childrens-python",
+      "summary": "A small, gentle-looking python of the dry inland and the far north that hunts at night.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the night snake group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group night snake evidence applies: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Northern Queensland and much of the dry inland. The banded inland form was called Stimson's Python (via Wikipedia).",
+        "microhabitat": "Rock ledges, cave mouths and open ground, sometimes up in trees.",
+        "zones": [
+          "heath-rock",
+          "grassy-woodland",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "On a warm night scan rock ledges and cave mouths from the track, and watch the road edges."
+      },
+      "identification": {
+        "features": "Reddish-brown with many darker blotches, a dark streak through each eye and a pale belly (via Wikipedia).",
+        "size": "1 to 1.5 m long (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Spotted Python",
+            "howToTell": "Very alike and often lives in the same places in northern Queensland."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Listed as Vulnerable in New South Wales, where only the banded inland form lives. Not listed in Queensland.",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Large snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Children%27s_python",
+          "title": "Wikipedia: Children's python",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Antaresia&species=childreni",
+          "title": "Reptile Database: Antaresia childreni",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/94205",
+          "title": "iNaturalist taxon: Antaresia childreni",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "broad-shelled-turtle",
+      "summary": "The largest long-necked turtle, with a neck that can be longer than its shell.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Rivers of the Murray-Darling basin and of coastal and central Queensland (via Wikipedia).",
+        "microhabitat": "Deep, still or slow water with sunken logs and roots.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch deep pools from the bank for a long neck and a flat head at the surface."
+      },
+      "identification": {
+        "features": "A broad, flat, brown to blackish-brown shell, a pale belly and a very long neck (via Wikipedia).",
+        "size": "Shell up to about 50 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Snake-necked Turtle",
+            "howToTell": "Much smaller, with a narrower shell."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Chelodina_expansa",
+          "title": "Wikipedia: Broad-shelled turtle",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Chelodina&species=expansa",
+          "title": "Reptile Database: Chelodina expansa",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/39599",
+          "title": "iNaturalist taxon: Chelodina expansa",
+          "checked": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "mary-river-turtle",
+      "summary": "A big river turtle with a huge tail, found in one river system.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows the day reptile group.",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Group day reptile evidence applies: warm, sunny days.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Only the Mary River system in south-east Queensland, from about Gympie to Maryborough (via Wikipedia).",
+        "microhabitat": "Clear, flowing stretches where shallows run into deeper pools.",
+        "zones": [
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "It is rarely seen. Look down into clear water from a bridge or the bank, and leave any nest alone."
+      },
+      "identification": {
+        "features": "A rusty red, brown or almost black shell, long feelers under the chin, a small head and, in males, a very thick, long tail (via Wikipedia).",
+        "size": "Shell to over 50 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Saw-shelled Turtle",
+            "howToTell": "Has no huge tail, and a rough or toothed back edge to the shell."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Critically Endangered in Queensland. Dogs, foxes and goannas digging up its nests are the main threat (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 27 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mary_River_turtle",
+          "title": "Wikipedia: Mary River turtle",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Elusor&species=macrurus",
+          "title": "Reptile Database: Elusor macrurus",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/39648",
+          "title": "iNaturalist taxon: Elusor macrurus",
           "checked": "2026-12-27"
         }
       ]

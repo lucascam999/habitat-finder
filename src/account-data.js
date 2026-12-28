@@ -7,6 +7,7 @@
 // "guest" for things made with no login.
 import { ACTIVE_KEY, LOGS_KEY } from './log-core.js';
 import { FROGID_KEY } from './frogid.js';
+import { FROGID_CHECK_KEY, FROGID_USER_KEY } from './frogid-profile.js';
 import { mergeStores } from './recce-core.js';
 
 export const GUEST = 'guest';
@@ -20,9 +21,9 @@ const FILTER_KEY = 'hf.mapFilter.v1';
 const PHONE = new Set(['hf.theme.v1', 'hf.tipTicks.v1', 'hf.phone.v1', 'hf-place', 'hf-offline', 'hf-offline-mode', 'hf-offline-v1', 'hf-pack', 'hf-pack-net', 'hf.forecast.v2',
   'hf.inatLocalCounts.v1', 'hf-tonight-sort', 'hf.walkMap.v1', 'hf.spotEdits.v1', FILTER_KEY, ACCOUNT_KEY]);
 /** Personal, but not worth a warning: fetched again, or only the last places searched. */
-const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', 'hf.startPlaces.v1', 'hf.joinedWalks.v1', 'hf.sharing.v1', STATE_KEY]);
+const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', 'hf.startPlaces.v1', 'hf.joinedWalks.v1', 'hf.sharing.v1', FROGID_CHECK_KEY, STATE_KEY]);
 /** Personal settings saved online with the account, beside the walks. */
-export const PROFILE_KEYS = ['hf.home.v1', 'hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', 'hf.walkLearning.v1', 'hf.shareName.v1', FROGID_KEY];
+export const PROFILE_KEYS = ['hf.home.v1', 'hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', 'hf.walkLearning.v1', 'hf.shareName.v1', FROGID_USER_KEY, FROGID_KEY];
 
 const keysOf = (store) => Array.from({ length: store.length }, (_, i) => store.key(i));
 const personal = (store) => keysOf(store).filter((k) => /^hf[.-]/.test(k) && !PHONE.has(k) && !k.startsWith(PREFIX));

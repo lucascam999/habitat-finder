@@ -1,5 +1,6 @@
 // Loading a FrogID captures file in Me. Every capture here is made up.
 import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { fakeForecastBody } from './fake-forecast.js';
 
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
@@ -61,6 +62,72 @@ test('FrogID: confirmed frogs reach the life list and their walk, and a newer fi
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   expect(await found()).toEqual(['striped-marsh-frog', 'common-eastern-froglet']);
+});
+
+const WALK = { id: '2026-12-01-darri-track', date: '2026-12-01', spotId: 'darri-track', hours: 2, method: 'walk', startedAt: '2026-12-01T10:00:00Z', endedAt: '2026-12-01T12:00:00Z', targets: [], found: [],
+  track: [[-33.7193, 151.1501, '2026-12-01T10:05:00Z'], [-33.7203, 151.1511, '2026-12-01T10:40:00Z']] };
+const rec = (id, at, ids) => ({ id, user_id: 7, captured_at: at, lat: -33.7193, lng: 151.1501, validated_frog_ids: ids, geoprivacy: 'open', validated_status: ids.length ? 'published' : 'pending', validated_type: ids.length ? 'frogs' : 'unidentified' });
+/** The site with a relay set (src/frogid-relay.js), and a made-up FrogID behind it. */
+async function withRelay(page, first) {
+  const fake = { list: first, asked: [], status: 200 };
+  await page.route(/src\/frogid-relay\.js/, async (r) => r.fulfill({ contentType: 'text/javascript', body: readFileSync('src/frogid-relay.js', 'utf8').replace(/RELAY = '[^']*'/, "RELAY = 'https://relay.example'") }));
+  await page.route('https://relay.example/', (r) => {
+    fake.asked.push(r.request().postData());
+    return r.fulfill({ status: fake.status, headers: OPEN, contentType: 'application/json', body: JSON.stringify({ captures: fake.list, frogs: { 41: 'Crinia signifera', 67: 'Limnodynastes peronii' } }) });
+  });
+  await page.addInitScript((w) => { if (!localStorage.getItem('hf.walkLogs.v1')) { localStorage.setItem('hf.inatUser.v1', ''); localStorage.setItem('hf.walkLogs.v1', JSON.stringify([w])); } }, WALK);
+  return fake;
+}
+const openSettings = async (page) => {
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+};
+const link = async (page) => {
+  await page.getByLabel('FrogID profile link').fill('https://www.frogid.net.au/p/made-up-7/');
+  await page.locator('.me-frogid button[type="submit"]').click();
+};
+
+test('FrogID link: asks first, then frogs come in by themselves, with a refresh and Undo', async ({ page }) => {
+  const fake = await withRelay(page, [rec(1, '2026-12-01T10:30:00.5Z', [67]), rec(2, '2026-12-01T10:40:00Z', [])]);
+  const found = () => page.evaluate(() => JSON.parse(localStorage.getItem('hf.walkLogs.v1'))[0].found.map((f) => f.speciesId));
+  await openSettings(page);
+  await page.getByLabel('FrogID profile link').fill('nobody');
+  await page.locator('.me-frogid button[type="submit"]').click();
+  await expect(page.locator('.me-frogid')).toContainText('does not look like');
+  await link(page);
+  await expect(page.locator('[data-frogid-consent]')).toContainText('may be used to help other people');
+  expect(fake.asked, 'nothing before a yes').toEqual([]);
+  expect(await page.evaluate(() => localStorage.getItem('hf.frogidUser.v1'))).toBe(null);
+  await page.locator('[data-frogid-accept]').click();
+  await expect.poll(found).toEqual(['striped-marsh-frog']);
+  await expect(page.locator('[data-frogid-line]')).toHaveText('FrogID: 1 confirmed, 1 still waiting for an answer.');
+
+  // Opened again soon after: not asked again. The button asks straight away.
+  expect(fake.asked).toEqual(['7']);
+  fake.list = [rec(1, '2026-12-01T10:30:00.5Z', [67]), rec(2, '2026-12-01T10:40:00Z', [41])];
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  expect(fake.asked).toEqual(['7']);
+  const card = page.locator('.me-inat');
+  await card.getByRole('button', { name: 'Refresh my data' }).click();
+  await expect(card).toContainText('FrogID: 1 frog added or updated.');
+  await expect(card.locator('li')).toHaveText([/^Darri Track.*Common Eastern Froglet$/]);
+  expect(await found()).toEqual(['striped-marsh-frog', 'common-eastern-froglet']);
+  await card.getByRole('button', { name: 'Undo' }).click();
+  expect(await found()).toEqual(['striped-marsh-frog']);
+  await card.getByRole('button', { name: 'Refresh my data' }).click();
+  await expect(card).toContainText('No new frogs for your walks.');
+  expect(await found(), 'taken off by hand stays off').toEqual(['striped-marsh-frog']);
+});
+
+test('FrogID link: with no relay it does not show, and nothing is asked', async ({ page }) => {
+  await page.route(/src\/frogid-relay\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: "export const RELAY = ''; export const askRelay = null;" }));
+  await openSettings(page);
+  await expect(page.getByText('Load FrogID file')).toBeVisible();
+  await expect(page.getByLabel('FrogID profile link')).toHaveCount(0);
 });
 
 test.describe('shared from another app', () => {

@@ -37,15 +37,16 @@ spec = importlib.util.spec_from_file_location('ranges', ROOT / 'scripts' / 'spec
 ranges = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ranges)
 
-SOUTH, NORTH, WEST, EAST = -37.8, -15.8, 145.0, 153.8
+SOUTH, NORTH, WEST, EAST = -37.8, -15.2, 144.2, 153.8
 CELL = 0.04
 H, W = round((NORTH - SOUTH) / CELL), round((EAST - WEST) / CELL)
 BROAD = 5  # squares across a 0.2 degree pool
-# Split where some names start to mean another animal (species-ranges.py): about Taree on the coast, 30 S, west of the ranges, in lowland Victoria, 23 S, where the far-north species start, and 18.5 S, where carpet pythons change.
+# Split where some names start to mean another animal (species-ranges.py): about Taree on the coast, 30 S, the Queensland border, west of the ranges, in lowland Victoria, 23 S, where the far-north species start, and 18.5 S, where carpet pythons change.
 BOXES = [(SOUTH, -37.2001, WEST, 148.2999), (SOUTH, -37.2001, 148.3, EAST - 0.0001),
          (-37.2, -32.0001, 149.5, EAST - 0.0001), (-37.2, -32.0001, WEST, 149.4999),
          (-32.0, -30.0001, WEST, 151.5999), (-32.0, -30.0001, 151.6, EAST - 0.0001),
-         (-30.0, -23.0001, WEST, 151.5999), (-30.0, -23.0001, 151.6, EAST - 0.0001),
+         (-30.0, -29.0001, WEST, 151.5999), (-30.0, -29.0001, 151.6, EAST - 0.0001),
+         (-29.0, -23.0001, WEST, 147.9999), (-29.0, -23.0001, 148.0, EAST - 0.0001),
          (-23.0, -18.5001, WEST, EAST - 0.0001), (-18.5, NORTH - 0.0001, WEST, EAST - 0.0001)]
 # Judgement calls: they set how smooth the picture is, never a score.
 THIN = 30
@@ -161,6 +162,8 @@ def build(sp, effort, mask):
     share = np.where(a > 1e-4, (a + PRIOR * mean / 8) / (e + PRIOR / 8), 0)  # blurred counts are per square, about 8 squares wide
     share = np.clip(share - mean * 0.15, 0, None) * np.clip(e / (ENOUGH / 8), 0, 1)
     share *= np.clip(a / ONE, 0, 1)  # fades out at the edges
+    if broad:
+        share = blur(share, BLUR)  # few reports of anything nearby can still leave a steep edge
     title = f'Atlas of Living Australia: {records} records of {sp["scientificName"]} since 1980, against all {"frogs" if sp["taxon"] == "frog" else "reptiles"} reported in the same place'
     up, right, across, rows = trim(levels(share if 'sea-' in sp['id'] else share * mask) if a.any() else [])
     row = {'schemaVersion': 1, 'id': sp['id'], 'records': records, 'broad': broad,

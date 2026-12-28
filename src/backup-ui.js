@@ -17,14 +17,18 @@ const NOTE_KEY = 'hf.accountNote';
 export const leaveNote = (text) => { try { sessionStorage.setItem(NOTE_KEY, text); } catch { /* private mode */ } };
 const takeNote = () => { try { const t = sessionStorage.getItem(NOTE_KEY) || ''; sessionStorage.removeItem(NOTE_KEY); return t; } catch { return ''; } };
 
+/** True once, on the page an account was just made on: Me opens Settings for the iNaturalist and FrogID details. */
+const NEW_KEY = 'hf.accountNew';
+export const takeNewAccount = () => { try { const n = sessionStorage.getItem(NEW_KEY); sessionStorage.removeItem(NEW_KEY); return n !== null; } catch { return false; } };
+
 /**
  * @param {object} backup createBackup() result
  * @param {(id: string) => string} walkName
- * @param {{ setup?: () => boolean, copyRules?: () => Promise<string> }} o setup: show the app owner's own
+ * @param {{ setup?: () => boolean, copyRules?: () => Promise<string>, onNew?: () => void }} o onNew: an account was just made. setup: show the app owner's own
  *   setup tools (copyRules copies the database rules). Nothing in the app links to them.
  * @returns {{ node: HTMLElement, older: HTMLElement, draw: () => void }} older: deleted walks, for Settings
  */
-export function accountCard(backup, walkName = (id) => id, { setup = () => false, copyRules = null } = {}) {
+export function accountCard(backup, walkName = (id) => id, { setup = () => false, copyRules = null, onNew = () => {} } = {}) {
   const older = el('div', { class: 'me-older' });
   const box = el('section', { class: 'card me-edit me-account', 'aria-label': 'Account', 'data-backup': '' });
   let note = takeNote();
@@ -57,12 +61,14 @@ export function accountCard(backup, walkName = (id) => id, { setup = () => false
     if (how === 'signUp' && pass.length < 10) { note = 'Use a password of at least 10 characters.'; return; }
     if (how === 'signIn' && !options && backup.guestWalks()) { ask = 'walks'; return; }
     leaveNote(how === 'signUp' ? 'Account made. You are logged in.' : 'You are logged in.');
+    if (how === 'signUp') try { sessionStorage.setItem(NEW_KEY, '1'); } catch { /* private mode */ }
     try {
       const out = await switching(how === 'signUp' ? 'Making your account...' : 'Logging in and getting your walks...', () => backup[how](email, pass, options));
       open = false;
       typed = { email: '', pass: '' };
       note = out?.switched ? note : takeNote(); // after a switch the page starts again and shows it
-    } catch (err) { note = ''; takeNote(); throw err; } finally { ask = null; }
+      if (!out?.switched && takeNewAccount()) onNew();
+    } catch (err) { note = ''; takeNote(); takeNewAccount(); throw err; } finally { ask = null; }
   }
 
   function loggedOut(s) {

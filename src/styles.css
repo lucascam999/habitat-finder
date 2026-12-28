@@ -690,7 +690,7 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
    iPhone app. Zero height in a normal browser tab. */
 body::before { content: ""; position: fixed; z-index: 8; top: 0; left: 0; right: 0; height: env(safe-area-inset-top); background: var(--status-bg); pointer-events: none; }
 .me-theme, .me-frogid { margin-top: 12px; }
-.me-frogid .btn { display: inline-flex; align-items: center; margin: 8px 0; }
+.me-frogid label.btn { display: inline-flex; align-items: center; margin: 8px 0; }
 /* Saved and target marks left of names (Lucas, 22 Dec). */
 .mk { display: inline-flex; align-items: center; justify-content: center; vertical-align: -0.1em; margin-right: 5px; flex: none; line-height: 1; }
 .mk-saved { color: var(--accent); font-size: 0.95em; }
