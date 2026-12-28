@@ -1,0 +1,49 @@
+{
+  "id": "daniels-point-trail-jilliby",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 11,
+  "species": [
+    {
+      "id": "broad-tailed-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "land-mullet",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-eyed-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tylers-tree-frog",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.227&lng=151.332&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
