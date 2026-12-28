@@ -1,0 +1,209 @@
+{
+  "id": "hamersley-drive-cruise",
+  "name": "Hamersley Drive cruise",
+  "subareaId": "wa-fitzgerald",
+  "location": {
+    "lat": -33.935,
+    "lng": 120.116,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Hamersley Drive, eastern end",
+    "lat": -33.93701,
+    "lng": 120.12705,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no night gate for this road, and none is mapped."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 5
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "fitzgerald-river-national-park",
+  "route": {
+    "kind": "public-road",
+    "name": "Hamersley Drive",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/fitzgerald-river-national-park",
+      "title": "Parks and Wildlife Service WA: Fitzgerald River National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.935&lng=120.116&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 50,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Mallee and heath",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "bardick",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-western-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dugite",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-three-lined-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shrubland-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lowlands-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "nullarbor-heath-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jewelled-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-western-orange-tailed-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-four-toed-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-western-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-dwarf-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 28.1,
+    "ascentM": 279,
+    "surface": "Sealed and dirt"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain has dried. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Watch for kangaroos and other wildlife",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/park/fitzgerald-river-national-park",
+        "title": "Parks and Wildlife Service WA: Fitzgerald River National Park",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.935&lng=120.116&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road through the bush, with no gate listed.",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/fitzgerald-river-national-park",
+      "title": "Parks and Wildlife Service WA: Fitzgerald River National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "suburb": "Hopetoun",
+  "state": "WA"
+}

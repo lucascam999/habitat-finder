@@ -1,0 +1,41 @@
+{
+  "id": "rocks-walk-shannon",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 13,
+  "species": [
+    {
+      "id": "kings-skink",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 3
+    },
+    {
+      "id": "lowlands-earless-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "moaning-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "motorbike-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "quacking-froglet",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-legged-ctenotus",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.582&lng=116.407&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -60,7 +60,7 @@ def estuary(box):
 
 # The state's vegetation types by number, as the NSW formations the habitat map has colours for.
 FORM = {**dict.fromkeys((1,), 'Wet Sclerophyll Forests'), **dict.fromkeys((2, 3, 7), 'Dry Sclerophyll Forests'),
-        **dict.fromkeys((4, 5, 23, 24, 25, 26, 27, 28, 29, 31, 101, 113), 'Grassy Woodlands'), **dict.fromkeys((11, 17, 18, 19, 107, 108, 109), 'Heathlands'),
+        **dict.fromkeys((4, 5, 23, 24, 25, 26, 27, 28, 29, 31, 101, 113), 'Grassy Woodlands'), **dict.fromkeys((11, 17, 18, 19, 54, 107, 108, 109), 'Heathlands'),
         **dict.fromkeys((9, 12, 13, 14, 15, 16, 102, 103, 106), 'Semi-arid Woodlands'), **dict.fromkeys((6, 8, 20, 21, 22, 42, 43, 44, 45, 46, 47, 48, 49, 50, 111, 119, 120), 'Arid Shrublands'),
         **dict.fromkeys((30, 34, 35, 36, 37, 38, 39, 40, 41, 104, 105, 110, 112, 114, 115, 116, 117, 118), 'Hummock Grasslands'), **dict.fromkeys((32, 33, 52), 'Freshwater Wetlands'), 10: 'Saline Wetlands', 53: 'Saline Wetlands'}
 PLANTS = [(r'banksia|jarrah|marri|tuart|peppermint', (7, 9, 12, 101), 'Dry Sclerophyll Forests'), (r'rainforest|tropical forest|vine', (6,), 'Rainforests')]

@@ -81,13 +81,15 @@ BOXES = [
     (-31.8, -31.2001, 138.2, 138.9999),  # South Australia: Wilpena and Ikara-Flinders Ranges (28 Dec)
     (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
     (-33.2, -31.4001, 115.6, 117.3999),  # Western Australia: Perth Hills, Dryandra and Dwellingup (28 Dec)
+    (-35.4, -33.2001, 114.8, 120.7999),  # Western Australia: Margaret River to Fitzgerald River (28 Dec)
+    (-34.4, -33.4001, 120.8, 123.9999),  # Western Australia: Esperance to Cape Arid (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
 ASK = 25  # boxes in one question: the Atlas refuses a longer address
 # Names the Atlas still files some of our species under.
 ALSO = {
-    'diamond-python': ['Morelia spilota'], 'whites-skink': ['Liopholis whitii'],
+    'spotted-thighed-frog': ['Litoria cyclorhyncha'], 'diamond-python': ['Morelia spilota'], 'whites-skink': ['Liopholis whitii'],
     'southern-stuttering-frog': ['Mixophyes balbus'], 'three-toed-earless-skink': ['Hemiergis decresiensis'],
     'screaming-tree-frog': ['Litoria dentata'], 'snake-eyed-skink': ['Cryptoblepharus virgatus'],
     'sudells-frog': ['Neobatrachus sudellae'],

@@ -1,0 +1,47 @@
+{
+  "id": "caldyanup-trail-mount-frankland",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 13,
+  "species": [
+    {
+      "id": "heath-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "kings-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "red-legged-ctenotus",
+      "allTime": 4,
+      "last90": 1,
+      "visits": 4
+    },
+    {
+      "id": "south-western-crevice-skink",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "walpole-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "western-mourning-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.825&lng=116.789&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

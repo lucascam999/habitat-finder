@@ -1,0 +1,148 @@
+{
+  "id": "bolganup-heritage-trail",
+  "name": "Bolganup Heritage Trail",
+  "subareaId": "wa-stirling-porongurup",
+  "location": {
+    "lat": -34.674,
+    "lng": 117.87,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tree in the Rock picnic area",
+    "lat": -34.67553,
+    "lng": 117.87131,
+    "note": "The picnic area car park on Bolganup Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "porongurup-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Bolganup Heritage Trail",
+    "source": {
+      "url": "https://trailswa.com.au/trails/bolganup-heritage-trail-porongurup-np",
+      "title": "Trails WA: Bolganup Heritage Trail",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.674&lng=117.87&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 101,
+    "last90Days": 5,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Karri and marri forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "quacking-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ticking-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dugite",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "kings-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-legged-ctenotus",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "south-western-crevice-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 0.7,
+    "ascentM": 19,
+    "surface": "Dirt track"
+  },
+  "howTo": [
+    "Frogs of these forests are small and hide in leaf litter and mud: stand still by wet ground and listen.",
+    "From autumn to spring, stand still near the creek and listen: many frogs here call in the wet months.",
+    "Check the tops and ends of fallen logs from the track by headlamp. Look only.",
+    "Scan trunks and flat rocks for geckos by headlamp. ",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Tall trees drop limbs, above all in wind",
+    "Tiger Snakes and Dugites live here: watch where you put your feet and keep well back",
+    "Ticks are common in the heath: check yourself after",
+    "Dieback, a root-rot fungus, kills the bush here: clean boots, stay on the track",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://trailswa.com.au/trails/bolganup-heritage-trail-porongurup-np",
+        "title": "Trails WA: Bolganup Heritage Trail",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.674&lng=117.87&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Porongurup",
+  "state": "WA"
+}
