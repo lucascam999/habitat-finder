@@ -2121,6 +2121,7 @@ const RENDERERS = {
       closures: () => closures,
       today: localDate,
       trips: () => fetchJson(TRIPS_URL).then((file) => readTrips(file, localDate()), () => null),
+      findPlace: placesNamed,
       openSpot: (id) => openSpot(id),
       openSpecies,
       scroller: document.getElementById('sheet'),
