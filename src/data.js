@@ -53,7 +53,8 @@ export function checkDataset(name, file, schema) {
 /**
  * Rules that span files. Runs after each dataset passes its own schema.
  * Drops spots that break a hard rule and reports why.
- * @param {{species: object[], access: object[], subareas: object[], spots: object[]}} data
+ * @param {{species: object[], access: object[], subareas: object[], spots: object[], everySpot?: object[]}} data
+ *   everySpot: the app's whole list, when `spots` is one area's (src/areas.js).
  * @returns {{data: object, issues: object[]}}
  */
 export function checkCrossRules(data) {
@@ -96,7 +97,7 @@ export function checkCrossRules(data) {
     }
     const backup = spot.openHoursOnly?.backupSpotId;
     if (backup) {
-      const b = data.spots.find((x) => x.id === backup);
+      const b = (data.everySpot || data.spots).find((x) => x.id === backup);
       if (!b) problems.push(`openHoursOnly.backupSpotId "${backup}" not found`);
       else if (b.openHoursOnly) problems.push(`backup spot "${backup}" is itself open hours only`);
     }
@@ -189,16 +190,19 @@ export function checkCrossRules(data) {
  * Check every dataset, then the cross-file rules.
  * @param {Record<string, unknown>} files  Parsed JSON per dataset (null if it failed to load).
  * @param {Record<string, object>} schemas Built schemas per dataset.
+ * @param {Record<string, object[]>} [start]  Lists that come by area (startLists() in areas.js), checked as each area joins.
  */
-export function checkAll(files, schemas) {
+export function checkAll(files, schemas, start = null) {
   const data = {};
   let issues = [];
   for (const name of DATASETS) {
+    if (start?.[name]) continue;
     const result = checkDataset(name, files[name], schemas[name]);
     data[name] = result.records;
     issues = issues.concat(result.issues);
   }
-  const cross = checkCrossRules(data);
+  const cross = checkCrossRules(start ? { ...data, access: [], subareas: [], spots: [], routes: [] } : data);
+  if (start) Object.assign(cross.data, start);
   return { data: cross.data, issues: issues.concat(cross.issues) };
 }
 

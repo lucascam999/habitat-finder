@@ -1,0 +1,236 @@
+{
+  "id": "bloomfield-road-ayton-drive",
+  "name": "Bloomfield Road from Ayton",
+  "subareaId": "bloomfield-rossville",
+  "location": {
+    "lat": -15.902,
+    "lng": 145.342,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Ayton, Bloomfield Road",
+    "lat": -15.908936,
+    "lng": 145.349385,
+    "note": "Where the drive starts, at Ayton. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Public council road. The council names no gate on it."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+        "title": "Cook Shire Council: road conditions, Bloomfield Road (4WD not required)",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "fine"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "bloomfield-road",
+  "route": {
+    "kind": "public-road",
+    "name": "Bloomfield Road",
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, Bloomfield Road (4WD not required)",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Cook Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, Bloomfield Road (4WD not required)",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-15.902&lng=145.342&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 52,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Lowland rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "australian-lace-lid",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jungle-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "slaty-grey-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-headed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "closed-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-tree-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creeks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-laughing-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "black-tailed-bar-lipped-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 25.1,
+    "ascentM": 183,
+    "surface": "Part unsealed, steep"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for snakes, geckos, dragons and frogs crossing.",
+    "On warm, wet nights stop where there is room and listen for frogs at each creek.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Roadworks and slips: expect one lane in places",
+    "Creeks can cover the road after rain: never drive through moving water",
+    "Cassowaries live here and can be dangerous: stay well away, never feed one and slow down on the drive in",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+        "title": "Cook Shire Council: road conditions, Bloomfield Road (4WD not required)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-15.902&lng=145.342&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road. No gate is named on it.",
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, Bloomfield Road (4WD not required)",
+      "checked": "2026-12-28"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Bloomfield",
+  "crocodiles": {
+    "where": "Every creek crossing on the way. The sea and the Bloomfield River are close to the start.",
+    "source": {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+      "title": "Queensland Government: Be Crocwise top tips",
+      "checked": "2026-12-28"
+    }
+  }
+}

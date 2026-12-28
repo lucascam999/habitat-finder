@@ -1,7 +1,8 @@
 // Map tab: basemaps, public bushland, the 4 habitat zones and spot markers.
 // The shell mounts it with mountMap(element, options) and decides where the
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
-import { fetchTile } from './habitat-tile.js';
+import { isLight } from './areas.js';
+import { detailTile } from './habitat-detail.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
 import { DEFAULT_FILTER, pickSpots, candidates, snapRadius } from './spot-filter.js';
@@ -9,6 +10,7 @@ import { TILE_ZOOM, tilesFor } from './tiles.js';
 import { optionBounds } from './route-lines.js';
 import { heatBounds, heatOpacity, heatPixels } from './heat.js';
 import { ownMap } from './own-map.js';
+import { readPacked } from './packed.js';
 import { openStore } from './own-map-store.js';
 import { inksFor, readLayers } from './own-map-style.js';
 
@@ -122,7 +124,8 @@ function fetchEarly(url) {
  * options: spots (verified spot records), habitatDir (default data/habitat),
  * onZoneTap(info | null), onSpotTap(spot), onPicked(list, filter),
  * onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js),
- * scorer (from createScorer in scores.js; without it spots rank on habitat).
+ * scorer (from createScorer in scores.js; without it spots rank on habitat),
+ * bring (filter -> a promise while spots in reach are still loading, else null: src/areas.js).
  * Returns a small controller.
  */
 export function mountMap(el, options = {}) {
@@ -295,6 +298,10 @@ export function mountMap(el, options = {}) {
   let dragKm = null;
   // An open spot shows its colours wherever it is: the ring is hidden then.
   let siteOn = false;
+  let browse = null; // where the map was when a spot was opened: closing it goes back there (Lucas, 28 Dec 2026)
+  // Leaflet ignores a move asked for while a zoom is still easing, so end that zoom first.
+  const settle = () => map._onZoomTransitionEnd();
+  const viewNow = () => ({ lat: map.getCenter().lat, lng: map.getCenter().lng, zoom: map.getZoom() });
   function clipCircle() {
     if (siteOn || !filter?.origin || !filter.radiusKm) return null;
     const o = L.latLng(filter.origin.lat, filter.origin.lng);
@@ -318,10 +325,10 @@ export function mountMap(el, options = {}) {
   map.on('zoomstart', () => { zooming = true; });
   map.on('zoomend', () => { zooming = false; });
   let coming = 0; // tiles on their way
-  async function habitatTile(url) {
+  async function habitatTile(kind, key) {
     coming++;
     try {
-      const fc = await fetchTile(url, index?.gz);
+      const fc = await detailTile(habitatDir, kind, key, index);
       while (zooming) await new Promise((r) => { map.once('zoomend', r); });
       return fc;
     } finally { coming--; }
@@ -340,7 +347,7 @@ export function mountMap(el, options = {}) {
   // only when a zone is tapped.
   const communityTiles = new Map();
   async function communityAt(tile, latlng) {
-    if (!communityTiles.has(tile)) communityTiles.set(tile, fetchTile(`${habitatDir}/communities/${tile}.json`, index?.gz).catch(() => null));
+    if (!communityTiles.has(tile)) communityTiles.set(tile, detailTile(habitatDir, 'communities', tile, index).catch(() => null));
     const fc = await communityTiles.get(tile);
     const f = fc?.features.find((ft) => containsPoint(ft.geometry, latlng.lng, latlng.lat));
     return f ? index?.communities?.[f.properties.c] ?? null : null;
@@ -411,7 +418,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       privLoaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await habitatTile(`${habitatDir}/private/${k}.json`), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
+        const layer = L.geoJSON(await habitatTile('private', k), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
         if (privLoaded.get(k) !== 'loading') return;
         privLoaded.set(k, layer);
         zones.addLayer(layer);
@@ -482,7 +489,7 @@ export function mountMap(el, options = {}) {
     const load = (pad) => Promise.all(visibleTiles(pad).filter((k) => !loaded.has(k)).map(async (k) => {
       loaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await habitatTile(`${habitatDir}/zones/${k}.json`), {
+        const layer = L.geoJSON(await habitatTile('zones', k), {
           renderer: habitatRenderer,
           style: (f) => (selectedGroup !== null && f.properties.g === selectedGroup ? selectedStyle(f) : zoneStyle(f)),
           onEachFeature: (f, l) => {
@@ -632,22 +639,31 @@ export function mountMap(el, options = {}) {
   let ranking = 'habitat';
   function rankNow() {
     const scorer = options.scorer;
-    if (!scorer) return pickSpots(spots, filter);
-    const cands = candidates(spots, filter);
+    const f = filter;
+    // Spots in reach whose area is still on its way (src/areas.js): no ranking without them.
+    const coming = options.bring?.(filter);
+    if (coming) {
+      coming.then(() => { if (f === filter) drawSpots(); });
+      ranking = 'loading';
+      return [];
+    }
+    // One that could not be fetched (no signal) can't be ranked.
+    const here = spots.filter((s) => !isLight(s));
+    if (!scorer) return pickSpots(here, filter);
+    const cands = candidates(here, filter);
     const values = scorer.values(cands, filter);
     if (!values) {
       // Not every candidate is scored yet: show no ranking rather than a
       // different one (Lucas, 22 Dec). If none could be scored (no forecast),
       // fall back to habitat and say so.
-      const f = filter;
-      if (scorer.resolved()) { ranking = 'habitat'; return pickSpots(spots, filter); }
+      if (scorer.resolved()) { ranking = 'habitat'; return pickSpots(here, filter); }
       scorer.whenAll().then(() => { if (f === filter) drawSpots(); });
       ranking = 'loading';
       return [];
     }
     ranking = 'tonight';
     const backups = scorer.backups(cands, filter);
-    return pickSpots(spots, filter, (s) => values.get(s.id) ?? 0, (s) => backups.get(s.id) ?? 0);
+    return pickSpots(here, filter, (s) => values.get(s.id) ?? 0, (s) => backups.get(s.id) ?? 0);
   }
 
   function drawSpots() {
@@ -694,9 +710,10 @@ export function mountMap(el, options = {}) {
     const shown = new Set(picked.map((p) => p.spot.id));
     const view = map.getBounds().pad(0.2);
     let n = 0;
-    const fits = new Set(candidates(spots, { ...filter, radiusKm: Infinity }).map((s) => s.id));
-    for (const s of spots) {
-      if (shown.has(s.id) || !view.contains([s.location.lat, s.location.lng])) continue;
+    const near = spots.filter((s) => view.contains([s.location.lat, s.location.lng]));
+    const fits = new Set(candidates(near, { ...filter, radiusKm: Infinity }).map((s) => s.id));
+    for (const s of near) {
+      if (shown.has(s.id)) continue;
       const faint = fits.has(s.id) ? '' : ' hf-spot-faint';
       const icon = L.divIcon({ className: `hf-spot hf-spot-extra${faint}`, html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
       const m = L.marker([s.location.lat, s.location.lng], { icon, title: s.name, keyboard: true });
@@ -754,7 +771,7 @@ export function mountMap(el, options = {}) {
       if (wait) await new Promise((r) => setTimeout(r, wait));
       if (heatFor !== id) return;
       try {
-        const grid = await fetchJson(`${heatDir}/${id}.json`);
+        const grid = await readPacked(`${heatDir}/${id}.json`);
         if (heatFor !== id) return;
         drawHeat(grid);
         onHeat(heat ? 'shown' : 'none', heat && grid);
@@ -777,9 +794,9 @@ export function mountMap(el, options = {}) {
     placeRing();
     drawSpots();
     updateHeat();
-    if ((patch.origin && patch.origin !== before) || (fit && !siteOn)) {
-      showWhole();
-    }
+    const moved = patch.origin && patch.origin !== before;
+    if (moved || fit) browse = null; // a new start point or distance: the old view no longer fits it
+    if (moved || (fit && !siteOn)) showWhole();
   }
   placeRing();
   drawSpots();
@@ -892,6 +909,8 @@ export function mountMap(el, options = {}) {
       bounds.extend(L.latLng(spot.location.lat, spot.location.lng).toBounds(900));
     }
     if (!siteOn) {
+      settle();
+      browse = viewNow();
       heat?.layer.remove(); // a walk is looked at on its own ground
       markers.remove(); extras.remove(); ring.remove(); originDot.remove(); handle.remove();
       site.addTo(map);
@@ -916,7 +935,11 @@ export function mountMap(el, options = {}) {
     framed = null;
     delete el.dataset.site;
     delete el.dataset.siteRoute;
-    showWhole();
+    settle();
+    // Straight there, no glide: a spot tapped mid-glide would keep a half way view.
+    if (browse) map.setView([browse.lat, browse.lng], browse.zoom, { animate: false });
+    else showWhole();
+    browse = null;
   }
 
   /** Fade the habitat colours to this opacity, or null for normal. */
@@ -952,6 +975,8 @@ export function mountMap(el, options = {}) {
     focusStop,
     showAfterGate,
     setSplit,
+    /** Where the main map is, or will be once the open spot is closed. Null for the whole radius. */
+    browseView: () => (siteOn ? browse : viewNow()),
     map,
     ready,
     setBasemap,
@@ -966,13 +991,13 @@ export function mountMap(el, options = {}) {
     getFilter: () => filter,
     picked: () => picked,
     // Spot cards (layout A): light up one pin and bring it into view.
-    focusSpot(id) {
+    focusSpot(id, pan = true) {
       for (const n of el.querySelectorAll('.hf-spot.hl')) n.classList.remove('hl');
       const p = picked.find((x) => x.spot.id === id);
       if (!p) return;
       markers.eachLayer((m) => { if (m.getElement()?.dataset.mapSpot === id) m.getElement().classList.add('hl'); });
       const ll = L.latLng(p.spot.location.lat, p.spot.location.lng);
-      if (!map.getBounds().pad(-0.15).contains(ll)) map.panTo(ll);
+      if (pan && !map.getBounds().pad(-0.15).contains(ll)) map.panTo(ll);
     },
     // Nearest verified spot to a point, for the tapped-zone tile.
     nearestSpot(latlng) {

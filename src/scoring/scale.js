@@ -37,27 +37,22 @@ export function goForTen(ten, { vetoed = false, unit = 'night' } = {}) {
   return { level, word: WORDS[level], fill: t / 10, pct: t * 10, why, unit };
 }
 
+/** Each species' best reference in any region. */
+export function bestAnywhere(records) {
+  const out = {};
+  for (const r of records) for (const [id, v] of Object.entries(r.species ?? {})) out[id] = Math.max(out[id] ?? 0, v);
+  return out;
+}
 /** How far away a fitted region can be and still stand in for one with too few spots, km (a judgement call). */
-const NEAR_KM = 300;
+export const NEAR_KM = 300;
 
-/**
- * References for each region. A region not fitted (too few spots) uses the
- * nearest fitted one within NEAR_KM, whose animals and climate are the most
- * alike: against Sydney's, any wet night in the tropics read 100 out of 100.
- * With none that close, and for spots outside every region, it is the
- * reference region's. A species never seen at
- * a region's spots on its fitted nights takes its best reference in any
- * region, then its group's here.
- */
-export function makeScale(records = [], referenceId = 'sydney', regions = []) {
-  const byId = new Map(records.map((r) => [r.id, r]));
-  const fallback = byId.get(referenceId) ?? records[0] ?? null;
-  const anySpecies = new Map();
-  for (const r of records) for (const [id, v] of Object.entries(r.species ?? {})) anySpecies.set(id, Math.max(anySpecies.get(id) ?? 0, v));
+/** The fitted region each unfitted one borrows from: region id to record. */
+export function standIns(records, regions) {
+  const fitted = new Set(records.map((r) => r.id));
   const centres = new Map(regions.map((r) => [r.id, r.centre]));
   const nearest = new Map();
   for (const [id, at] of centres) {
-    if (byId.has(id) || !at) continue;
+    if (fitted.has(id) || !at) continue;
     let best = null;
     for (const r of records) {
       const c = centres.get(r.id);
@@ -66,6 +61,23 @@ export function makeScale(records = [], referenceId = 'sydney', regions = []) {
     }
     if (best) nearest.set(id, best.r);
   }
+  return nearest;
+}
+
+/**
+ * References for each region. A region not fitted (too few spots) uses the
+ * nearest fitted one within NEAR_KM, whose animals and climate are the most
+ * alike: against Sydney's, any wet night in the tropics read 100 out of 100.
+ * With none that close, and for spots outside every region, it is the
+ * reference region's. A species never seen at
+ * a region's spots on its fitted nights takes its best reference in any
+ * region, then its group's here (`best`: worked out before, when only some regions are loaded).
+ */
+export function makeScale(records = [], referenceId = 'sydney', regions = [], best = null) {
+  const byId = new Map(records.map((r) => [r.id, r]));
+  const fallback = byId.get(referenceId) ?? records[0] ?? null;
+  const anySpecies = new Map(Object.entries(best ?? bestAnywhere(records)));
+  const nearest = standIns(records, regions);
   const of = (regionId) => byId.get(regionId) ?? nearest.get(regionId) ?? fallback;
   return {
     of,

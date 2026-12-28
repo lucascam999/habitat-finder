@@ -2,9 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packGeo, makePart, FORMAT } from '../../scripts/packs/format.mjs';
 import { loadReader } from '../../scripts/packs/reader.mjs';
-import { EXTRA, spotTiles, stateSpecies, touches } from '../../scripts/packs/build.mjs';
+import { EXTRA, WHOLE, spotTiles, stateSpecies, touches } from '../../scripts/packs/build.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
-import { DATASETS } from '../../src/data.js';
 import * as packs from '../../src/packs.js';
 
 const SITE = 'http://localhost/';
@@ -112,6 +111,7 @@ test('a downloaded state: opening the app asks only for the list', async (t) => 
   assert.equal(await w.get('src/main.js?v=1'), 'main 1');
   assert.equal(await w.get('data/spots.json'), '["a","b"]');
   assert.equal(await w.get('data/habitat/zones/1_1.json.gz'), 'zone');
+  assert.equal(await w.get('data/spots.json.gz'), '["a","b"]', 'zipped files on the live site (src/packed.js)');
   const photo = await w.worker.respond({ url: 'https://inaturalist-open-data.s3.amazonaws.com/photos/55/medium.jpg', mode: 'no-cors' });
   assert.equal(photo.headers.get('content-type'), 'image/jpeg');
   assert.deepEqual(w.asked, ['packs/index.json']);
@@ -209,7 +209,7 @@ test('every data file the app names is in the download, so it works with no sign
   const src = new URL('../../src/', import.meta.url);
   const named = new Set(readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.js')).flatMap((f) => [...readFileSync(new URL(f, src), 'utf8').matchAll(/['"`](data\/[a-z0-9/-]+\.json)['"`]/g)].map((m) => m[1])));
   // data/routes.json is only for the topo map copy: a download holds each route's own file.
-  const held = new Set([...EXTRA, ...DATASETS.map((d) => `data/${d}.json`)]);
+  const held = new Set([...EXTRA, ...WHOLE, 'data/routes.json']);
   assert.deepEqual([...named].filter((f) => !held.has(f)), [], 'add it to EXTRA in scripts/packs/build.mjs');
 });
 

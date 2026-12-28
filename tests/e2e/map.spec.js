@@ -592,6 +592,68 @@ test('map: spot cards sit over the map, tap one to open the spot', async ({ page
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
 });
 
+// Lucas, 28 Dec 2026: closing a spot goes back to the map as it was left, not to the whole radius.
+const mapAt = (page) => page.evaluate(() => { const m = window.__hfMap.map; const c = m.getCenter(); return [c.lat.toFixed(3), c.lng.toFixed(3), m.getZoom()]; });
+const leaveMapAt = (page, lat, lng, zoom) => page.evaluate(([a, b, z]) => { window.__hfMap.map.setView([a, b], z, { animate: false }); }, [lat, lng, zoom]);
+
+test('map: closing a spot goes back to where the map was', async ({ page }) => {
+  await openMap(page, '?data=tests/fixtures/good');
+  await leaveMapAt(page, -33.705, 151.09, 12.4);
+  const left = await mapAt(page);
+  const pin = page.locator('#map [data-map-spot="test-gully-walk"]');
+  const close = page.locator('#tab-spot .sd-back');
+  await pin.click();
+  await expect(page.locator('#map')).toHaveAttribute('data-site', 'test-gully-walk');
+  await expect.poll(() => mapAt(page)).not.toEqual(left);
+  // Another route moves the map again, but not where closing goes.
+  await page.locator('#tab-spot [data-route="short"]').click();
+  await close.click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  expect(await mapAt(page)).toEqual(left);
+
+  // The phone's own back does the same.
+  await pin.click();
+  await expect(page.locator('#map')).toHaveAttribute('data-site', 'test-gully-walk');
+  await page.goBack();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  expect(await mapAt(page)).toEqual(left);
+
+  // So does closing it after a refresh.
+  await pin.click();
+  await expect(page.locator('#map')).toHaveAttribute('data-site', 'test-gully-walk');
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('#map')).toHaveAttribute('data-site', 'test-gully-walk');
+  await close.click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  expect(await mapAt(page)).toEqual(left);
+
+  // A new distance set while it is open shows the whole of it instead.
+  await pin.click();
+  await expect(page.locator('#map')).toHaveAttribute('data-site', 'test-gully-walk');
+  await page.evaluate(() => window.__hfMap.setFilter({ radiusKm: 60 }, { fit: true }));
+  await close.click();
+  await expect.poll(async () => (await mapAt(page))[2]).toBeLessThan(11);
+});
+
+test('map: cards swiped earlier do not drag the map away when a spot is closed @site', async ({ page }) => {
+  await openMap(page);
+  await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 40000 });
+  const hot = page.locator('#map .hf-spot.hl');
+  await page.locator('.spot-cards').evaluate((s) => { s.scrollLeft = s.children[3].offsetLeft; });
+  await expect(hot).toHaveCount(1);
+  // Far from that card's pin, then a spot opened and closed.
+  await leaveMapAt(page, -33.2, 151.4, 12);
+  const left = await mapAt(page);
+  await page.locator('.spot-cards .spot-card').nth(3).click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
+  await page.locator('#tab-spot .sd-back').first().click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  await expect(hot).toHaveCount(1); // the cards are back and have had their say
+  await page.waitForTimeout(500);
+  expect(await mapAt(page)).toEqual(left);
+});
+
 test('map: search a place to start from', async ({ page }) => {
   await page.route(/geocoding-api\.open-meteo\.com/, (route) => route.fulfill({
     contentType: 'application/json',
@@ -1009,7 +1071,9 @@ test('audit: one score everywhere, and filters survive a refresh @site', async (
   await expect(page.locator(`#tab-tonight [data-score-id="${id}"] .q-pct`)).toContainText(ten);
   await expect(page.locator('#tab-tonight .evening')).toContainText('8 to 11pm');
   // Radius and animal filter are still on after a refresh, with the same spots.
+  // Going further out brings in more spots, and there is no list until they are scored.
   await page.evaluate(() => window.__hfMap.setFilter({ group: 'snakes', radiusKm: 50 }));
+  await expect(map).toHaveAttribute('data-ranking', 'tonight');
   const list = () => page.evaluate(() => window.__hfMap.picked().map((p) => p.spot.id));
   const before = await list();
   await expect(page.locator('#tab-tonight .q-pct').first()).toContainText('snakes');
@@ -1363,7 +1427,7 @@ test('an open spot past the search distance still shows its habitat colours @sit
   await page.evaluate(() => { location.hash = ''; });
   await page.locator('[data-tab="map"]').click();
   await expect(page.locator('#map')).not.toHaveAttribute('data-site', /./);
-  // Look again each time: closing a spot eases the map back to the whole ring, which can land after this move.
+  // Look again each time: the colours are painted a moment after the move.
   await expect.poll(async () => {
     await page.evaluate(() => { window.__hfMap.map.setView([-33.7193, 151.1501], 14, { animate: false }); });
     return painted();

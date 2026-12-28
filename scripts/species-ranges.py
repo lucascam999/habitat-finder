@@ -81,6 +81,11 @@ BOXES = [
     (-31.8, -31.2001, 138.2, 138.9999),  # South Australia: Wilpena and Ikara-Flinders Ranges (28 Dec)
     (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
     (-33.2, -31.4001, 115.6, 117.3999),  # Western Australia: Perth Hills, Dryandra and Dwellingup (28 Dec)
+    (-16.0, -15.8001, 145.0, 145.5999),  # Bloomfield (28 Dec)
+    (-15.8, -15.2001, 144.6, 144.9999),  # Battlecamp Road (28 Dec)
+    (-16.8, -16.2001, 144.8, 144.9999),  # Hurricane Road, Mount Carbine (28 Dec)
+    (-19.4, -18.0001, 145.4, 145.7999),  # Mount Fox and Kirrama (28 Dec)
+    (-20.0, -19.6001, 146.6, 147.1999),  # South of Townsville (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2

@@ -34,18 +34,42 @@ export const SHARED_URL = 'https://raw.githubusercontent.com/lucascam999/habitat
 /** The live app's shared forecast; null for tests and local runs, which ask Open-Meteo. */
 export const liveSharedUrl = () => (globalThis.location?.hostname?.endsWith('github.io') ? SHARED_URL : null);
 // It is the biggest file the app reads, so it starts downloading with the app, not once the spots are in.
-let early = null;
-export function prefetchShared(url = liveSharedUrl()) {
-  if (!url || early) return;
-  early = { url, res: fetch(url, { priority: 'low' }) };
-  early.res.catch(() => {}); // dealt with where it is used
+const early = new Map(); // url -> the download under way, null once handed over
+export function prefetchShared(url = liveSharedUrl(), areas = null) {
+  if (!url) return;
+  for (const u of areas ? areas.map((id) => areaUrl(url, id)) : [url]) {
+    if (early.has(u)) continue;
+    early.set(u, fetch(u, { priority: 'low' }));
+    early.get(u).catch(() => {}); // dealt with where it is used
+  }
 }
 /** fetch(), handing over the download already under way (once: asking again asks anew). */
 export function fetchEarly(url) {
-  if (early?.url !== url) return fetch(url);
-  const { res } = early;
-  early = { url: null };
+  const res = early.get(url);
+  if (!res) return fetch(url);
+  early.set(url, null);
   return res;
+}
+/** One area's part of the shared forecast (src/areas.js), beside the whole of it. */
+export const areaUrl = (url, id) => url.replace(/[^/]+$/, `areas/${id}.json`);
+/** Parts of one forecast put together, dated by the oldest. */
+export function joinFeeds(parts) {
+  if (!parts.length || !parts.every(Boolean)) return null;
+  const oldest = parts.reduce((a, b) => (Date.parse(b.asOf) < Date.parse(a.asOf) ? b : a));
+  return { ...oldest, byKey: Object.assign({}, ...parts.map((p) => p.byKey)) };
+}
+/** The shared forecast: only these areas of it, or all of it. Null when it can't be had. */
+async function readShared(url, areas, fetcher) {
+  let whole = !areas;
+  const one = async (u) => {
+    const res = await fetcher(u);
+    if (res.status === 404) whole = true; // an area new since the last run: the whole one has the rest
+    return res.ok ? unpackFeed(await res.json()) : null;
+  };
+  try {
+    const parts = areas ? await Promise.all(areas.map((id) => one(areaUrl(url, id)))) : [];
+    return whole ? await one(url) : joinFeeds(parts);
+  } catch { return null; }
 }
 /** A shared forecast is used while younger than its refresh interval plus this (GitHub starts jobs late). */
 export const SHARED_SLACK_H = 3;
@@ -103,7 +127,7 @@ async function writeStore(storage, snap) {
   try { await storage?.setItem(KEY, await packKept(snap)); } catch { /* full or private mode: keep it in memory */ }
 }
 /** Keep a new forecast. On the phone the scores don't wait for it (forecast-store.js `later`). */
-const keep = (storage, snap) => (storage?.later ? void writeStore(storage, snap) : writeStore(storage, snap));
+export const keepSnapshot = (storage, snap) => (storage?.later ? void writeStore(storage, snap) : writeStore(storage, snap));
 
 /**
  * The kept copy as text, a place at a time so hundreds of spots never freeze the
@@ -136,10 +160,11 @@ export function unpackKept(kept) {
 }
 
 /**
- * The forecast snapshot for these places.
+ * The forecast snapshot for these places. areas: which parts of the shared
+ * forecast hold them, when it is not wanted whole.
  * @returns {Promise<{ asOf: string, stale: boolean, byKey: Record<string, object> } | null>}
  */
-export async function getSnapshot({ places, fetcher = fetch, storage = null, now = () => Date.now(), timezone = 'Australia/Sydney', sharedUrl = null }) {
+export async function getSnapshot({ places, fetcher = fetch, storage = null, now = () => Date.now(), timezone = 'Australia/Sydney', sharedUrl = null, areas = null }) {
   const need = new Set(places.map((p) => gridKey(p.lat, p.lng)));
   const kept = await readStore(storage);
   const covers = (s) => s && [...need].every((k) => s.byKey?.[k]);
@@ -151,10 +176,7 @@ export async function getSnapshot({ places, fetcher = fetch, storage = null, now
   let shared = null;
   let late = null; // the shared forecast when its next run is overdue
   if (sharedUrl) {
-    try {
-      const res = await fetcher(sharedUrl);
-      if (res.ok) shared = unpackFeed(await res.json());
-    } catch { /* ask Open-Meteo below */ }
+    shared = await readShared(sharedUrl, areas, fetcher); // null: ask Open-Meteo below
     if (shared && now() - Date.parse(shared.asOf) >= sharedMaxH(shared) * 3600000) { late = shared; shared = null; }
     // A kept copy at least as new as the feed gives the same numbers with no change.
     if (shared && covers(kept) && Date.parse(kept.asOf) >= Date.parse(shared.asOf)) return { ...kept, stale: false };
@@ -169,13 +191,13 @@ export async function getSnapshot({ places, fetcher = fetch, storage = null, now
     // No answer for the new ones: everywhere else still has its forecast, and those few wait for the next run.
     else if (some(shared)) fresh = shared;
   }
-  if (fresh) { await keep(storage, fresh); return { ...fresh, stale: false }; }
+  if (fresh) { await keepSnapshot(storage, fresh); return { ...fresh, stale: false }; }
   // Open-Meteo failed. Backup: MET Norway refreshes the hours ahead inside the
   // last good Open-Meteo forecast (it has no past weather of its own).
   const base = kept?.base ?? kept;
   if (some(base) && now() - Date.parse(base.asOf) < BACKUP_BASE_H * 3600000) {
     const backup = await metnoSnapshot(base, [...need].filter((k) => base.byKey[k]), fetcher, now, timezone);
-    if (backup) { await keep(storage, backup); return { ...backup, stale: false }; }
+    if (backup) { await keepSnapshot(storage, backup); return { ...backup, stale: false }; }
   }
   // Refresh failed: the newest good snapshot from the last 12 hours, kept here or shared.
   const last = [late, kept].filter((s) => some(s) && young(s)).sort((a, b) => Date.parse(b.asOf) - Date.parse(a.asOf))[0];

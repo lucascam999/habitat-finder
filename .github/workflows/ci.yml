@@ -78,6 +78,7 @@ jobs:
           scripts/build.sh _site "${GITHUB_SHA::8}"
           scripts/habitat/pack.sh _site/data/habitat
           node scripts/packs/build.mjs _site "${GITHUB_SHA::8}" --sample
+          node scripts/slim.mjs _site
           SITE_DIR=_site npx playwright test --grep @site
         env:
           CI: true
@@ -145,6 +146,9 @@ jobs:
             echo "No own-map release yet: the app shows OpenStreetMap's own tiles until own-map.yml has run."
           fi
           node scripts/packs/build.mjs _site "${GITHUB_SHA::8}" --photos /tmp/photos $map
+          # GitHub Pages allows 1 GB: zip the small files, drop lists the app reads by area.
+          node scripts/slim.mjs _site
+          mb=$(du -sm _site | cut -f1); if [ "$mb" -gt 850 ]; then echo "::warning::The site is $mb MB of the 1,000 GitHub Pages allows"; fi
           du -sh _site
 
       # The deploy step sometimes looks before the upload is visible (GitHub bug,
