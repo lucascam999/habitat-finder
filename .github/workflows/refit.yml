@@ -20,7 +20,7 @@ concurrency:
 jobs:
   refit:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -31,7 +31,7 @@ jobs:
       - name: Rebuild activity profiles from iNaturalist
         run: node scripts/refit-profiles.mjs --cache "$RUNNER_TEMP/inat-cache.json"
       - name: Regional rarity and best months (fair in any climate)
-        run: node scripts/fit-regions.mjs --cache "$RUNNER_TEMP/regions-cache.json"
+        run: node scripts/fit-regions.mjs --cache "$RUNNER_TEMP/regions-cache.json" --minutes 45
       - name: Check weather curves against history
         run: node scripts/fit-weather.mjs --cache "$RUNNER_TEMP/inat-cache.json" --out docs/research/weather-fit.json
       - name: Unit and data tests
