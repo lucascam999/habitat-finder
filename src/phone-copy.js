@@ -12,7 +12,7 @@ import { PLACE_KEY } from './reopen.js';
 
 const COUNT_KEY = 'hf-kept';
 const KEYS = new Set([LOGS_KEY, ACTIVE_KEY, STATE_KEY, ACCOUNT_KEY, PLACE_KEY, ...PROFILE_KEYS]);
-const WAIT_MS = 1000;
+const WAIT_MS = 250;
 
 const who = (text) => { try { return JSON.parse(text)?.uid ?? null; } catch { return null; } };
 

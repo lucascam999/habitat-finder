@@ -25,6 +25,7 @@ What the app adds, all of it doing nothing in a browser (`src/native.js`):
   settings for the app (Open by default). Android only.
 - Notifications the phone shows by itself at a set time (Capacitor's
   LocalNotifications). Built in so the site can use it later; nothing does yet.
+  Always send `isExactNotification: false`, or Android opens a settings page first.
 - `web/index.html`: what shows with no signal and no saved copy of the site.
 
 The app shares the site's address, so logins, the offline copy (`sw.js`) and

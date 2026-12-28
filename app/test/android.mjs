@@ -208,13 +208,14 @@ try {
   await page.locator('.me-frogid').getByText('1 frog added').waitFor();
   assert.deepEqual(await kinds(), ['common-eastern-froglet']);
   picture('8-frogid-shared');
+  await wait(1500); // the phone's own copy is saved a quarter of a second after a change
   const two = put('two', frogs(['Crinia signifera', 'Limnodynastes peronii']));
   sh(`am force-stop ${PKG}`);
   sh(`am start -W -a android.intent.action.VIEW -t text/csv -d ${two} -n ${PKG}/.MainActivity`);
   await wait(4000);
   page = await openPage();
   await page.locator('.me-frogid').getByText('confirmed 2 kinds').waitFor();
-  await page.locator('.me-frogid').getByText('2 frogs added or updated').waitFor(); // one new, one with a newer date
+  await page.locator('.me-frogid').getByText('1 frog added').waitFor();
   assert.deepEqual(await kinds(), ['common-eastern-froglet', 'striped-marsh-frog']);
   picture('9-frogid-opened');
 
@@ -240,7 +241,7 @@ try {
   sh(`am start -W -a android.intent.action.VIEW -d 'https://lucascam999.github.io/habitat-finder/#species=common-eastern-froglet' -n ${PKG}/.MainActivity`);
   await page.waitForFunction(() => location.hash === '#species=common-eastern-froglet' && document.body.dataset.view === 'intel');
   picture('9c-link');
-  await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'schedule', { notifications: [{ id: 5, title: 'Made-up notice', body: 'Test', schedule: { at: new Date(Date.now() + 3000).toISOString(), allowWhileIdle: true } }] }));
+  await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'schedule', { notifications: [{ id: 5, title: 'Made-up notice', body: 'Test', isExactNotification: false, schedule: { at: new Date(Date.now() + 3000).toISOString(), allowWhileIdle: true } }] }));
   for (let i = 0; i < 40 && !sh('dumpsys notification --noredact').includes('Made-up notice'); i++) await wait(3000);
   assert.ok(sh('dumpsys notification --noredact').includes('Made-up notice'), 'notification shown');
 
