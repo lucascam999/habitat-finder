@@ -235,8 +235,8 @@ def land(box, kinds, offset_deg=None):
     return made(shapes(PUBLIC_LAND, box, '1=1', 'name,labelshort,mmgt_ongrd,mng_group', 'objectid', offset_deg), lambda p: p if keep(p) else None)
 
 
-# Parks renamed since the land map was drawn, by the name Parks Victoria uses now.
-RENAMED = {'LERDERDERG STATE PARK': 'WOMBAT-LERDERDERG NATIONAL PARK'}
+# Parks renamed since the land map was drawn, or named another way there, by the name Parks Victoria uses now.
+RENAMED = {'LERDERDERG STATE PARK': 'WOMBAT-LERDERDERG NATIONAL PARK', 'BUCHAN (AT) CAVE RESERVE': 'BUCHAN CAVES RESERVE'}
 
 
 def park_name(name):
