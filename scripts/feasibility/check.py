@@ -19,7 +19,8 @@ houses.py measures how much of each walk runs beside houses, and how far from
 the car the real bush starts. protected.py tests every line and parking pin
 against no-entry water catchments and declared Aboriginal Places. gates.py finds
 the gates between the car and the main road (gatesOnDrive), dirt.py how much of
-that drive is unsealed (dirtOnDriveM).
+that drive is unsealed (dirtOnDriveM). lots.py finds the parts of the walk, the parking and
+the drive inside property lots no open map shows as public (unprovenM, driveUnprovenM).
 
 Results go to data/feasibility.json. tests/unit/feasibility.test.js applies
 the limits and fails when a route or parking pin changed after its last check,
@@ -181,11 +182,15 @@ def check_band(todo, spots, routes, old):
     roads = sibling('gates').roads_round([spots[i] for i in todo])
     gates = sibling('gates').measure_all([spots[i] for i in todo], roads)
     dirt = sibling('dirt').measure_all([spots[i] for i in todo], roads)
+    land = sibling('lots').measure_all([spots[i] for i in todo], routes, roads)
     for i in todo:
         rec = check(m, spots[i], routes.get(i, {}))
         for o in rec['options']: o.update({**homes.get(i, {}).get(o['id'], {}), **shut.get(i, {}).get(o['id'], {})})
         rec['gatesOnDrive'] = gates[i]
         rec['dirtOnDriveM'] = dirt[i]
+        if i in land:
+            for o in rec['options']: o.update(land[i]['options'].get(o['id'], {}))
+            rec.update({k: land[i][k] for k in ('parkingUnproven', 'driveUnprovenM', 'driveLots')})
         was = old.get(i, {})
         if was.get('reviewed'):
             if [o['sig'] for o in was['options']] == [o['sig'] for o in rec['options']]: rec['reviewed'] = was['reviewed']
