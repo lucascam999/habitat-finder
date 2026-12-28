@@ -91,6 +91,8 @@ test('spot detail: a spot with no route says so and still shows species and acce
   await detail.locator('[data-open-all]').click();
   // Park with closing hours: red warning first thing on the page.
   await expect(detail.locator('.gate-warn[data-gate="whole-park"][data-level="warn"]')).toContainText('Whole park closed');
+  // The species parts start closed; what suits each habitat is the last of them.
+  await detail.locator('[data-found="zones"] > summary').click();
   await expect(detail.locator('.sd-zone').first()).toBeVisible();
   await expect(detail).toContainText('Access, parking and hazards');
 });
