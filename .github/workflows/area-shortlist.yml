@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with: { python-version: '3.12' }
-      - run: python -m pip install 'shapely==2.*' numpy
+      - run: python -m pip install 'shapely==2.*' numpy pyarrow
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
       - name: Fetch the map files Victoria and South Australia have no live service for

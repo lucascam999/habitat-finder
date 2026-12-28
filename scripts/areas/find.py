@@ -427,7 +427,8 @@ class Area:
             roads = [ways[owner[k]] for _, k in drive[street]]
             lot = [i for i in self.lot_tree.query(Point(self.xy[n]), predicate='dwithin', distance=L['lotM'])] if lots else []
             # In towns a secondary road with a town speed limit has kerb parking or a side street beside it.
-            if any(r['class'] in ('trunk', 'primary') or (r['class'] == 'secondary' and not (self.shortlist and 0 < r['speed'] <= 60)) or (r['speed'] >= 80 and not self.shortlist) for r in roads) and not lot:
+            main = any(r['class'] in ('trunk', 'primary') or (r['class'] == 'secondary' and not (self.shortlist and 0 < r['speed'] <= 60)) or (r['speed'] >= 80 and not self.shortlist) for r in roads) and not lot
+            if main and not self.shortlist:
                 self.why['trail starts on a main road with no mapped car park'] += 1
                 continue
             road = next((r['name'] for r in roads if r['name']), '')
@@ -436,7 +437,7 @@ class Area:
                 c = self.lots[lot[0]].centroid
                 if c.distance(Point(pin)) <= L['lotM']:
                     pin = np.array([c.x, c.y])
-            self.heads[n] = {'lot': bool(lot), 'road': road, 'pin': pin, 'gate': street not in clear}
+            self.heads[n] = {'lot': bool(lot), 'road': road, 'pin': pin, 'gate': street not in clear, 'main': main}
 
     def beside_houses(self, pts):
         """Quick form of feasibility/houses.py, for every track at once: two or more homes within 50 m, or homes on
@@ -514,9 +515,16 @@ class Area:
         return bool(self.cliffs) and len(self.cliff_tree.query(Point(xy), predicate='dwithin', distance=r)) > 0
 
     def walks(self):
-        used, out, queue = set(), [], []
-        cache = {}
-        for h in self.heads:
+        # Starts on a main road with no mapped car park come last: they only add walks no better start gives.
+        # A missing car park never leaves a place out (Lucas), but someone has to find where to stop.
+        used, out = set(), []
+        for main in (False, True):
+            self.walks_from([h for h, v in self.heads.items() if v['main'] == main], used, out)
+        return out
+
+    def walks_from(self, heads, used, out):
+        queue, cache = [], {}
+        for h in heads:
             b = self.best_from(h, used)
             if b:
                 heapq.heappush(queue, (-b[0], int(h), 0))
@@ -543,7 +551,6 @@ class Area:
             else:
                 self.why[why] += 1
                 self.failed.append((why, shapely.points([self.xy[n] for n in cache[h][1]])))
-        return out
 
     def walk_record(self, head, nodes, ks, used):
         es = [self.edges[k] for k in ks]
@@ -585,7 +592,7 @@ class Area:
         score = 10 * sum(v / total * CFG['zoneWeight'][z] for z, v in zones.items())
         return {
             'id': spot['id'], 'kind': 'walk', 'name': name, 'road': info['road'], 'location': dict(zip(('lat', 'lng'), centre)),
-            'parking': {**spot['parking'], 'mappedCarPark': info['lot'], 'gateOnTheWay': info['gate']}, 'distanceKm': spot['difficulty']['distanceKm'],
+            'parking': {**spot['parking'], 'mappedCarPark': info['lot'], 'gateOnTheWay': info['gate'], 'mainRoad': info['main']}, 'distanceKm': spot['difficulty']['distanceKm'],
             'habitatMix': mix, 'habitatScore': round(score, 1), 'habitats': len([z for z in zones if z != 'none' and zones[z] / total > 0.05]),
             'creekPct': round(100 * share(lambda e: e['creek'])), 'land': place, 'site': next((p['site'] for g, p in self.reserves if p['name'] == place[0] and p['site']), None),
             'twoMapsPct': round(100 * gov), 'namedPct': round(100 * named[0] / total), 'nearCliffM': round(sum(e['len'] for e in es if e['cliff'])),
@@ -650,6 +657,7 @@ class Area:
             if w['name'] and quiet and not w['noCars'] and not w['noFoot'] and w['g'].geom_type == 'LineString':
                 by_name[w['name']].append(w)
         out, step = [], 200
+        self.patchy = []
         for name, ws in by_name.items():
             for g in shapely.get_parts(shapely.line_merge(shapely.union_all([w['g'] for w in ws]))):
                 if g.length < L['cruiseMinM']:
@@ -669,6 +677,8 @@ class Area:
                 stretches = best_stretches(sides, reach, L['cruiseMinM'] // step, L['cruiseMinBothSides'], L['cruiseMaxM'] // step)
                 if not stretches:
                     self.why['road without enough bush beside it' if reach.mean() > 0.5 else 'road behind a gate or in a no-entry area'] += 1
+                    if reach.mean() > 0.5 and (sides > 0).mean() >= CFG['patchyBushMin']:
+                        self.patchy.append({'name': name, 'at': self.ll(p[len(p) // 2]), 'km': round(g.length / 1000, 1), 'bushPct': round(100 * float((sides > 0).mean())), 'bothSidesPct': round(100 * float((sides == 2).mean()))})
                 for start, end in stretches:
                     pts = p[start:end + 1]
                     part = LineString(pts)
@@ -828,9 +838,9 @@ def main():
     doc = {'schemaVersion': 1, 'built': date.today().isoformat(), 'centre': [a.lat, a.lng], 'radiusKm': a.km, 'tier': 'unchecked',
            'seconds': {**area.took, 'total': round(time.time() - t0)}, 'missingHabitatTiles': area.missing_tiles, 'leftOut': dict(area.why.most_common()), 'spots': kept}
     if a.reserves: doc['places'], doc['trails'] = coverage(area, kept), trails(area, kept)
-    doc['bushTrack'] = bush_track(area)
+    doc['bushTrack'], doc['patchyRoads'] = bush_track(area), area.patchy
     Path(a.out).write_text(json.dumps(doc, separators=(',', ':'), default=lambda x: x.item()))
-    print(json.dumps({**{k: v for k, v in doc.items() if k not in ('spots', 'places', 'trails', 'bushTrack')}, 'walks': sum(r['kind'] == 'walk' for r in kept), 'cruises': sum(r['kind'] == 'cruise' for r in kept),
+    print(json.dumps({**{k: v for k, v in doc.items() if k not in ('spots', 'places', 'trails', 'bushTrack', 'patchyRoads')}, 'walks': sum(r['kind'] == 'walk' for r in kept), 'cruises': sum(r['kind'] == 'cruise' for r in kept),
                       'strong': sum(r.get('confidence') == 'strong' for r in kept)}, indent=1))
 
 
