@@ -110,6 +110,9 @@ jobs:
       - name: Fetch the map files some states have no live service for
         env: { GH_TOKEN: '${{ github.token }}' }
         run: bash scripts/areas/state-maps.sh "$RADIUS" $CENTRES
+      - name: Fetch the trails OpenStreetMap lacks
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: bash scripts/trails/get.sh
       - name: Search each square
         run: |
           mkdir results
