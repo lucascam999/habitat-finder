@@ -1,0 +1,172 @@
+{
+  "id": "wulyibidi-yaninyina-monkey-mia",
+  "name": "Wulyibidi Yaninyina Trail",
+  "subareaId": "wa-shark-bay",
+  "location": {
+    "lat": -25.797,
+    "lng": 113.72,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Monkey Mia car park",
+    "lat": -25.7946,
+    "lng": 113.71964,
+    "note": "The car park near the start of the trail.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "monkey-mia-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "Wulyibidi Yaninyina Trail",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/monkey-mia-conservation-park",
+      "title": "Parks and Wildlife Service WA: Monkey Mia Conservation Park and the Wulyibidi Yaninyina Trail",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-25.797&lng=113.72&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 154,
+    "last90Days": 10,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Red sand and acacia scrub",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "southern-desert-banded-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "fine-faced-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-knob-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-tree-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lozenge-marked-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-sand-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "unpatterned-robust-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-netted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.1,
+    "ascentM": 8,
+    "surface": "Sand track"
+  },
+  "howTo": [
+    "Look for geckos on bare sand between the shrubs.",
+    "Shine low shrubs and grass clumps: spiny-tailed geckos sit out on the twigs at night.",
+    "Scan trunks and flat rocks for geckos by headlamp. ",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Stay on the track: it is easy to lose among the dunes at night",
+    "Dugites and Western Brown Snakes live here: watch where you put your feet and keep well back",
+    "Very hot from October to April: walk at night or early, and carry more water than you think you need",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/park/monkey-mia-conservation-park",
+        "title": "Parks and Wildlife Service WA: Monkey Mia Conservation Park and the Wulyibidi Yaninyina Trail",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-25.797&lng=113.72&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Monkey Mia",
+  "state": "WA"
+}

@@ -8,7 +8,8 @@ habitatMix says "none" all the way. Run this once the map is out (unpack
 habitat.tar.gz from the habitat-data release into habitatDir). With no ids it
 does every route whose mix is empty. Sampling matches build.py: every 20 m,
 a zone within 10 m counts. A night drive whose road reserve is too wide for
-that takes the nearest zone within 40 m: the bush on the verge.
+that takes the nearest zone within 40 m, or 60 m beside an outback highway:
+the bush on the verge.
 """
 import json, math, sys
 from pathlib import Path
@@ -66,7 +67,8 @@ def main():
         for o in r['options']:
             if (r['id'] not in only) if only else (o.get('habitatMix') != {'none': 100}): continue
             mix = mix_of(o['path'], index['tiles'], index['tileZoom'])
-            if mix.get('none', 0) >= 95 and o['mode'] == 'cruise': mix = mix_of(o['path'], index['tiles'], index['tileZoom'], 40)
+            for reach in (40, 60):
+                if mix.get('none', 0) >= 80 and o['mode'] == 'cruise': mix = mix_of(o['path'], index['tiles'], index['tileZoom'], reach)
             print(r['id'], o['id'], mix)
             if mix != o.get('habitatMix'):
                 o['habitatMix'] = mix
