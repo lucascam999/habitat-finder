@@ -140,7 +140,7 @@ export function mountMap(el, options = {}) {
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
 
-  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1, minZoom: 3.4, maxZoom: 19, bounceAtZoomLimits: false }); // the whole country, and fine steps, so any radius fills the screen
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1, minZoom: 3.4, maxZoom: 19, bounceAtZoomLimits: false, inertiaMaxSpeed: 1600 }); // a hard flick goes about two screens, not Leaflet's seventeen; the whole country, and fine steps, so any radius fills the screen
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
   const v = options.view; // where the map was before a refresh
@@ -499,8 +499,16 @@ export function mountMap(el, options = {}) {
       }
     }));
     await load(0);
-    if (map.getZoom() >= ZONE_MIN_ZOOM) load(0.4).then(pruneTiles); // the next ones over, so a scroll finds them there
+    if (map.getZoom() >= ZONE_MIN_ZOOM) load(0.6).then(pruneTiles); // the next ones over, so a scroll finds them there
   }
+  // Leaflet paints shapes again only once a scroll stops. A long one ran past them (Lucas,
+  // 28 Dec 2026), so they are painted again on the way too.
+  map.on('move', () => {
+    if (zooming || map._animatingZoom || !habitatRenderer._map || !habitatRenderer._center || habitatRenderer._zoom !== map.getZoom()) return;
+    const gone = map.latLngToLayerPoint(map.getCenter()).subtract(map.latLngToLayerPoint(habitatRenderer._center));
+    const { x, y } = map.getSize();
+    if (Math.abs(gone.x) > x * 0.2 || Math.abs(gone.y) > y * 0.2) habitatRenderer._update();
+  });
   // A long scroll fetches them on the way, not only once it stops.
   let scrolling = null;
   map.on('move', () => { if (level === zones && !zooming) scrolling ??= setTimeout(() => { scrolling = null; if (level === zones && !zooming) loadVisibleZones(); }, 200); });

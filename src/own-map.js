@@ -13,7 +13,11 @@ import { painter } from './own-map-paint.js';
 // colours of the rough picture, in place of the real ones while those don't fill the screen.
 const PANES = [['world', 203, 1], ['wide', 204, 1], ['far', 205, 1], ['ground', 210, 2], ['bush', 379, 1], ['shade', 385, 1], ['detail', 390, 2.5]];
 const PINCHING = 1.4; // sharp enough while fingers move, and ready in a third of the time
-const PAD = 0.2; // drawn past each edge, as a share of the screen, so a small move shows no blank
+// Drawn past each edge of the screen, in its own dots: a little at first, so a new zoom is sharp
+// soon, then at once a lot more, so a scroll never comes to the end of any layer.
+const PAD = 90;
+const ROOMY = 280;
+const FAST = 500; // dots a second: quicker than this nobody sees a softer picture, and it is ready sooner
 const FAR = { far: 2, wide: 4 }; // zooms further out the rough pictures are: four and sixteen screens across
 const WORLD = { zoom: 4.4, from: [18, 88], to: [-62, 192], until: 8.5 }; // what it shows, and the zoom it is hidden from
 const FIRST_MS = 350; // with nothing on screen yet, what has come is drawn after this
@@ -79,6 +83,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   let [turn, shown, busy, gone] = [0, 0, false, false];
   let [pinsAt, asking] = ['', ''];
   let coloured = ''; // the habitat on the rough picture
+  let took = 300; // ms the last pictures needed, so a scroll is drawn where it will be by then
   let abroad = false; // zoomed in on a country with no map of ours
 
   /** Put every picture where the map is now, or is going. */
@@ -118,7 +123,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       Object.assign(el.style, { width: `${w}px`, height: `${tall}px` });
       if (typeof ImageBitmap !== 'undefined' && picture instanceof ImageBitmap) el.getContext('bitmaprenderer').transferFromImageBitmap(picture);
       else { const g = el.getContext('2d'); g.clearRect(0, 0, el.width, el.height); g.drawImage(picture, 0, 0); }
-      drawn[name] = { origin: L.point(origin), zoom, w, tall };
+      drawn[name] = { origin: L.point(origin), zoom, w, tall, dots: picture.width / w };
     }
     follow();
   }
@@ -139,18 +144,21 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
   const pinKey = () => { const at = []; map.eachLayer((l) => { if (isPin(l)) { const p = l.getLatLng(); at.push(`${p.lat.toFixed(4)},${p.lng.toFixed(4)}`); } }); return at.sort().join(' '); };
 
-  function job(sort, center, zoom, pad, ratio) {
-    const half = map.getSize().multiplyBy(0.5 + pad).round();
-    const origin = map.project(center, zoom).subtract(half).round();
+  function job(sort, center, zoom, pad, ratio, lead = [0, 0]) {
+    const half = map.getSize().divideBy(2).add([pad, pad]).round();
+    const origin = map.project(center, zoom).subtract(half).add(lead).round();
     return { sort, origin: [origin.x, origin.y], w: half.x * 2, tall: half.y * 2, zoom, ...style(), ratio };
   }
 
   /** Without `again`, a picture that has been asked for already is not asked for twice. */
-  async function draw({ again = false, center = map.getCenter(), zoom = map.getZoom() } = {}) {
+  async function draw({ again = false, center = map.getCenter(), zoom = map.getZoom(), lead } = {}) {
     if (gone || !map._loaded) return;
-    const dots = Math.min(map.touchZoom?._zooming ? PINCHING : 9, window.devicePixelRatio || 1);
+    const fast = lead && Math.hypot(...going(1000)) > FAST;
+    const dots = Math.min(map.touchZoom?._zooming || fast ? PINCHING : 9, window.devicePixelRatio || 1);
     const ratio = Object.fromEntries(PANES.filter(([name]) => ['ground', 'shade', 'detail'].includes(name)).map(([name, , sharpest]) => [name, Math.min(sharpest, dots)]));
-    const want = job('view', center, zoom, PAD, ratio);
+    // Without a worker the page itself paints, so it stays with the small picture.
+    const roomy = brush.away && !map.touchZoom?._zooming && drawn.ground?.zoom === zoom;
+    const want = job('view', center, zoom, roomy ? ROOMY : PAD, ratio, lead);
     if (!want.on.shade) delete want.ratio.shade;
     want.pins = pins(L.point(want.origin), want.zoom);
     pinsAt = pinKey();
@@ -160,11 +168,12 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const mine = ++turn;
     want.patience = drawn.ground ? PATIENCE_MS : FIRST_MS;
     busy = true;
+    const began = performance.now();
     const done = await brush.paint(want).catch((err) => { asking = ''; console.warn(`background map: ${err.message}`); return null; });
     if (mine === turn) busy = false;
+    if (done && roomy) took = Math.min(700, took * 0.5 + (performance.now() - began) * 0.5);
     if (!done) return;
     await still();
-    if (gone || mine < shown) return;
     shown = mine;
     canvas.shade.hidden = !done.pictures.shade;
     abroad = canvas.far.hidden = canvas.wide.hidden = done.gaps; // they would cover the online map
@@ -174,9 +183,13 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     onGaps(done.gaps);
     box.dataset.ownMap = `${done.level}`;
     box.dataset.ownMapParts = done.parts;
-    if (mine === turn && !done.gaps) drawFar().then(() => drawFar('wide'));
+    if (mine === turn && !roomy && brush.away && !map.touchZoom?._zooming) draw();
+    if (mine === turn && !done.gaps) drawAround();
     if (!drawn.world) drawWorld();
   }
+
+  /** The rough pictures wait until a scroll has stopped, so they never hold up the real one. */
+  const drawAround = () => { if (!map._panAnim?._inProgress && !map.dragging?.moving()) drawFar().then(() => drawFar('wide')); };
 
   /** Drawn once, and again for a new theme. */
   async function drawWorld() {
@@ -212,6 +225,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
 
   let asked = null;
+  let pause = null;
   let force = false;
   function redraw(again = false) {
     force ||= again;
@@ -219,9 +233,22 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     cancelAnimationFrame(asked);
     asked = requestAnimationFrame(() => { if (!map._animatingZoom) { draw({ again: force }); force = false; } }); // the end of a zoom asks again
   }
-  const moved = () => redraw();
+  /** How many dots of the picture are left past the nearest edge of the screen. */
+  function spare(ahead = [0, 0]) {
+    const { origin, zoom, w, tall } = drawn.ground ?? {};
+    if (zoom !== map.getZoom()) return -1;
+    const off = map.project(map.getCenter(), zoom).add(ahead).subtract(origin);
+    const half = map.getSize().divideBy(2);
+    return Math.min(off.x - half.x, off.y - half.y, w - off.x - half.x, tall - off.y - half.y);
+  }
+  const sharp = () => (drawn.detail?.dots ?? 0) > Math.min(PINCHING, (window.devicePixelRatio || 1) - 0.1);
+  function moved() {
+    clearTimeout(pause);
+    if (spare() >= ROOMY * 0.8 && sharp()) drawAround();
+    else if (brush.away && spare() > 0) pause = setTimeout(() => redraw(), PAUSE_MS * 1.5); // the next flick often follows at once
+    else redraw();
+  }
   const afresh = () => redraw(true);
-  let pause = null;
   function onZoom(e) {
     follow();
     if (!e.pinch) return;
@@ -243,15 +270,30 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     pinned = setTimeout(() => { if (!gone && pinKey() !== pinsAt) redraw(); }, 150);
   };
   const place = () => follow();
-  /** A long scroll is drawn again on the way, before the edge of the picture comes into view. */
-  function onMove() {
-    if (busy || !brush.away || !drawn.ground || map._animatingZoom || map.touchZoom?._zooming) return;
-    const { origin, zoom, w, tall } = drawn.ground;
-    if (zoom !== map.getZoom()) return;
-    const off = map.project(map.getCenter(), zoom).subtract(origin);
-    if (Math.abs(off.x / w - 0.5) > PAD / 2 || Math.abs(off.y / tall - 0.5) > PAD / 2) draw();
+  let trail = []; // where the middle of the map was in the last moment, for how fast it goes
+  /** How far the map will have gone in `ms`, for a finger that keeps its speed or a flick that slows down. */
+  function going(ms) {
+    const flick = map._panAnim;
+    if (flick?._inProgress) {
+      const left = map._getMapPanePos().subtract(flick._newPos);
+      const [now, then] = [0, ms].map((more) => Math.max(0, 1 - ((Date.now() - flick._startTime + more) / (flick._duration * 1000))) ** flick._easeOutPower);
+      return [left.x, left.y].map((all) => all * (now ? 1 - then / now : 1));
+    }
+    const [from, to] = [trail[0], trail.at(-1)];
+    return ['x', 'y'].map((k) => ((to[k] - from[k]) / Math.max(16, to.t - from.t)) * ms);
   }
-  const events = { zoom: onZoom, zoomanim: animate, viewreset: place, move: onMove, 'moveend resize': moved, 'layeradd layerremove': onPin };
+  /** A scroll is drawn again on the way and ahead of itself, long before the edge of the picture comes into view. */
+  function onMove() {
+    if (!brush.away || !drawn.ground || map._animatingZoom || map.touchZoom?._zooming) return;
+    clearTimeout(pause);
+    trail = [...trail.filter(({ t }) => performance.now() - t < 150), { ...map.project(map.getCenter()), t: performance.now() }];
+    follow();
+    if (busy || spare(going(took)) > ROOMY * 0.6) return;
+    // In the middle of it when the picture comes, with most of the room on the side it is going to.
+    const [soon, later] = [going(took), going(took * 3)];
+    draw({ lead: soon.map((d, i) => d + Math.max(-0.7 * ROOMY, Math.min(0.7 * ROOMY, later[i] - d))) });
+  }
+  const events = { zoom: onZoom, zoomanim: animate, viewreset: place, move: onMove, moveend: moved, resize: afresh, 'layeradd layerremove': onPin };
   for (const [name, run] of Object.entries(events)) map.on(name, run);
   window.addEventListener('online', afresh);
   if (!brush.away) document.fonts?.ready.then(afresh);

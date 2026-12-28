@@ -70,6 +70,7 @@ function outside([west, south, east, north], { origin: [left, top], w, tall, zoo
 
 const WORLD_UNITS = 2 ** 20; // a path in shares of the world would be rounded away
 const KEEP_BUSH = 24;
+const SOFT = 40; // dots over which hills and lines fade out at the edge of a picture
 /** Longitude and latitude as shares of the web map's square world, from its top left. */
 const toWorld = ([lng, lat]) => [(lng + 180) / 360, (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2];
 
@@ -267,6 +268,7 @@ export function painter(store, onMore = () => {}) {
     if (look.lines) draw(lines, c, look.lines);
     draw(lines, m, look.detail);
     if (g.detail && (look.names || Object.values(look.points).some((p) => p.icon))) label(g.detail, look, zoom, [...m, ...c].map((t, i) => [t.value, place(at[i % at.length])]), s, w, tall, job.pins ?? []);
+    for (const ctx of [g.shade, g.detail]) if (ctx) soften(ctx, w, tall);
     return {
       pictures: Object.fromEntries(Object.entries(g).map(([name, { canvas }]) => [name, canvas.transferToImageBitmap?.() ?? canvas])),
       level,
@@ -276,6 +278,19 @@ export function painter(store, onMore = () => {}) {
     };
   }
   return { paint };
+}
+
+/** Fades a picture out towards its edges, so if one is ever seen it is no hard line. */
+function soften(ctx, w, tall) {
+  ctx.globalCompositeOperation = 'destination-out';
+  for (const [x0, y0, x1, y1] of [[0, 0, SOFT, 0], [w, 0, w - SOFT, 0], [0, 0, 0, SOFT], [0, tall, 0, tall - SOFT]]) {
+    const fade = ctx.createLinearGradient(x0, y0, x1, y1);
+    fade.addColorStop(0, '#000');
+    fade.addColorStop(1, 'transparent');
+    ctx.fillStyle = fade;
+    ctx.fillRect(Math.min(x0, x1), Math.min(y0, y1), x0 === x1 ? w : SOFT, y0 === y1 ? tall : SOFT);
+  }
+  ctx.globalCompositeOperation = 'source-over';
 }
 
 /** Icons and names, the most useful first, never on top of each other. */
