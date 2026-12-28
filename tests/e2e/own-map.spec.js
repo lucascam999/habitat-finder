@@ -174,21 +174,47 @@ test('own map: zoomed out, hill shape and tracks stay, and the map never jumps a
     await expect(box).toHaveAttribute('data-own-map-whole', 'true');
     expect(await seen(page), `zoom ${zoom}`).toEqual({ bare: 0, fits: true });
   }
-  // How far the picture is stretched on the first frame of a zoom that follows another one: it once started from where the last had ended.
+  // How far the picture is stretched as a zoom that follows another one sets off: it once started from where the last had ended.
   const starts = await page.evaluate(async () => {
     const { map } = window.__hfMap;
     const out = [];
     for (const zoom of [11.2, 10.4]) {
       const over = new Promise((r) => { map.once('zoomend', r); });
-      map.once('zoomanim', () => requestAnimationFrame(() => out.push(document.querySelector('.own-probe').getBoundingClientRect().width / 1024)));
+      map.once('zoomanim', () => out.push(document.querySelector('.own-probe').getBoundingClientRect().width / 1024));
       map.setZoom(zoom, { animate: true });
       await over;
     }
     return out;
   });
   expect(starts).toHaveLength(2);
-  expect(starts[1]).toBeGreaterThan(0.75);
-  expect(starts[1]).toBeLessThan(1.05);
+  for (const start of starts) expect(Math.abs(start - 1)).toBeLessThan(0.05);
+  expect(errors).toEqual([]);
+});
+
+/** The middle of a patch of habitat colour, away from the pins and the buttons. */
+const patch = (page) => page.evaluate(() => {
+  const c = document.querySelector('.leaflet-own-bush-pane canvas');
+  const r = c.getBoundingClientRect();
+  const g = c.getContext('2d');
+  const full = (x, y) => g.getImageData(Math.round(((x - r.x) * c.width) / r.width), Math.round(((y - r.y) * c.height) / r.height), 1, 1).data[3] > 200;
+  for (let y = 260; y < 520; y += 8) {
+    for (let x = 40; x < 370; x += 8) {
+      if ([[0, 0], [-7, 0], [7, 0], [0, -7], [0, 7]].every(([a, b]) => full(x + a, y + b)) && document.elementFromPoint(x, y)?.closest('#map') && !document.elementFromPoint(x, y).closest('.leaflet-marker-icon')) return { x, y };
+    }
+  }
+  return null;
+});
+
+test('own map: a touch on colours whose shapes are still coming opens the card once they are here', async ({ page }) => {
+  const { errors } = await openMap(page);
+  await page.route(/\/data\/habitat\/zones\//, async (r) => { await new Promise((go) => { setTimeout(go, 1500); }); return r.fallback(); });
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.72, 151.15], 10.5, { animate: false }); });
+  await expect(page.locator('#map')).toHaveAttribute('data-own-map-whole', 'true');
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.62, 151.2], 13, { animate: false }); });
+  const at = await patch(page);
+  expect(at).not.toBeNull();
+  await page.touchscreen.tap(at.x, at.y);
+  await expect(page.locator('#map-cards .zone-card')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -212,19 +238,7 @@ test('own map: after quick moves every layer comes by itself, also when the sign
 test('own map: a touch on a habitat zone opens its card, at every zoom that shows zones and straight after a pinch', async ({ page }) => {
   const { box, errors } = await openMap(page);
   const card = page.locator('#map-cards .zone-card');
-  // The middle of the biggest patch of colour, away from the pins and the buttons.
-  const zone = () => page.evaluate(() => {
-    const c = document.querySelector('.leaflet-own-bush-pane canvas');
-    const r = c.getBoundingClientRect();
-    const g = c.getContext('2d');
-    const full = (x, y) => g.getImageData(Math.round(((x - r.x) * c.width) / r.width), Math.round(((y - r.y) * c.height) / r.height), 1, 1).data[3] > 200;
-    for (let y = 260; y < 520; y += 8) {
-      for (let x = 40; x < 370; x += 8) {
-        if ([[0, 0], [-7, 0], [7, 0], [0, -7], [0, 7]].every(([a, b]) => full(x + a, y + b)) && document.elementFromPoint(x, y)?.closest('#map') && !document.elementFromPoint(x, y).closest('.leaflet-marker-icon')) return { x, y };
-      }
-    }
-    return null;
-  });
+  const zone = () => patch(page);
   for (const zoom of [13, 14, 15.5]) {
     await page.evaluate((z) => { window.__hfMap.map.setView([-33.72, 151.15], z, { animate: false }); }, zoom);
     await expect.poll(zone, { message: `a zone at zoom ${zoom}` }).not.toBeNull();
