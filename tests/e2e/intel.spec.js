@@ -369,10 +369,17 @@ test('ID photos: swipe between views, full screen, back closes it', async ({ pag
   const strip = page.locator('#tab-intel .ph-dot');
   expect(await strip.count()).toBeGreaterThanOrEqual(3);
   await page.getByRole('button', { name: /^Head, photo 2 of/ }).click();
-  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Head.*Photo: .+, CC.*via iNaturalist/);
+  await expect(page.locator('#tab-intel .in-hero figcaption')).toHaveText(/^Head\w/);
+  await expect(page.locator('#tab-intel .in-hero figcaption')).not.toContainText(/CC|iNaturalist/);
   await page.locator('#tab-intel .ph-open').nth(1).click();
   const viewer = page.getByRole('dialog', { name: 'Bandy-bandy photos' });
   await expect(viewer).toContainText('2 of');
+  // Only the name shows; its licence and iNaturalist's page are behind a tap on it.
+  const by = viewer.locator('.pv-slide').nth(1).locator('.by');
+  await expect(by.locator('a').first()).toBeHidden();
+  await by.locator('summary').click();
+  await expect(by.locator('a').first()).toHaveAttribute('href', /creativecommons\.org/);
+  await expect(by.locator('a').nth(1)).toHaveAttribute('href', /inaturalist\.org/);
   await page.keyboard.press('ArrowRight');
   await expect(viewer).toContainText('3 of');
   await page.goBack();
@@ -394,7 +401,7 @@ test('ID photos: a feature photo says what to look for and zooms in on it', asyn
   await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: svg }));
   await openIntel(page, '#species=giant-burrowing-frog');
   await page.locator('#tab-intel').getByRole('button', { name: /^Look for: .+, photo 4 of/ }).click();
-  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Look for: .+Photo: .+, CC/);
+  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Look for: .+/);
   const shot = page.locator('#tab-intel .ph-open').nth(3);
   await expect(shot).toHaveClass(/zoomed/);
   const [frame, img, first] = await Promise.all([shot.boundingBox(), shot.locator('img').boundingBox(), page.locator('#tab-intel .ph-open').first().boundingBox()]);
