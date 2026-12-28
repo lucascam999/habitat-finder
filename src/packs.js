@@ -23,7 +23,8 @@ const PART_TRIES = 3;
 // request waits this long, more each time it is still refused, about 5 minutes in all.
 const BUSY_MS = [5000, 10000, 20000, 40000, 60000, 60000, 60000];
 const BUSY_MOST_MS = 120000; // the longest wait taken from the website's own answer
-const GAP_MS = 250; // and from then on requests start at least this far apart
+const GAP_MS = 250; // and from then on requests start at least this far apart,
+const GAP_LEAST_MS = 100; // closer again after each 25 that arrive
 // Judgement call: an update up to this size runs by itself on mobile data too.
 // A rebuilt habitat map is bigger, so it waits for Wi-Fi or a tap.
 export const SMALL_UPDATE = 8e6;
@@ -71,6 +72,7 @@ function pacer({ signal, busyWait = BUSY_MS, onWait }) {
   let until = 0;
   let gap = 0;
   let refused = 0; // in a row
+  let arrived = 0;
   let since = 0; // the latest refusal: answers to anything asked before it say nothing new
   return {
     async turn() {
@@ -81,7 +83,10 @@ function pacer({ signal, busyWait = BUSY_MS, onWait }) {
       }
       if (gap) until = Date.now() + gap;
     },
-    fine(asked) { if (refused && asked > since) { refused = 0; onWait?.(false); } },
+    fine(asked) {
+      if (gap && ++arrived % 25 === 0) gap = Math.min(gap, Math.max(GAP_LEAST_MS, gap / 2));
+      if (refused && asked > since) { refused = 0; onWait?.(false); }
+    },
     slow(res, asked) {
       if (refused && asked <= since) return;
       if (refused >= busyWait.length) throw refusal(res);
