@@ -89277,6 +89277,71 @@
           "checked": "2026-12-28"
         }
       ]
+    },
+    {
+      "id": "kroombit-tinker-frog",
+      "summary": "Tiny, critically endangered frog found only in rainforest gullies at Kroombit Tops. Fewer than 150 are thought to be left in the wild.",
+      "when": {
+        "text": "Can call at any time of year (Queensland Government). Breeds in spring and summer (FrogID).",
+        "peakMonths": []
+      },
+      "triggers": {
+        "text": "Very hot or cold nights, heavy rain and long dry spells all cut its calling (Queensland Government). Mild, damp nights suit it.",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Small patches of gully rainforest on the eastern edge of Kroombit Tops, and nowhere else (Queensland Government).",
+        "microhabitat": "Under rocks and in leaf litter in rainforest gullies. It does not seem to need water on the surface (Queensland Government).",
+        "zones": [
+          "wet-forest-gully"
+        ]
+      },
+      "how": {
+        "methods": [
+          "listen"
+        ],
+        "text": "Listen from the road or track only. Never leave the track, lift rocks or play calls: there are very few left. Clean and dry your boots and tyres before you come, because a frog disease is a main threat."
+      },
+      "identification": {
+        "features": "Grey, blue-grey or brown back with a darker X on it, a wide dark brown stripe from the snout to the groin, and a dark bar between the eyes (FrogID). Call: a run of sharp, metallic tinks (Queensland Government).",
+        "size": "Up to 3 cm (FrogID)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Stony Creek Frog",
+            "howToTell": "Much bigger, with wide toe discs, and sits in the open on creek banks."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Critically Endangered nationally (FrogID). Frog disease (chytrid fungus), pigs, horses, cattle and fire are the main threats. Captive-born frogs have been released since 2023 (Queensland Government).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Frogs default to high fidelity: most stay near their breeding water.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/kroombit-tinker-frog",
+          "title": "Queensland Government: Kroombit tinker frog",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.frogid.net.au/frogs/taudactylus-pleione",
+          "title": "FrogID: Kroombit Tops Tinker Frog",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.edgeofexistence.org/species/kroombit-tinker-frog",
+          "title": "EDGE of Existence: Kroombit Tinker Frog",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/25292",
+          "title": "iNaturalist taxon: Taudactylus pleione",
+          "checked": "2026-12-28"
+        }
+      ]
     }
   ]
 }
