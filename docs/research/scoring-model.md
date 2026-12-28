@@ -190,15 +190,25 @@ Record share measures how often people meet and photograph a species, not true a
 
 ### Why this spot (Lucas, 26 Dec 2026)
 
-Each spot page gives two or three reasons for its score and, under All animals, up to three notable species. Since 27 Dec 2026 they sit under the grid of scores described below. `src/scoring/why.js` works them out from the score on screen every time; nothing is stored, so a change to the scores changes the words.
+Each spot page gives two or three reasons for its score. Since 27 Dec 2026 they sit under the grid of scores described below. `src/scoring/why.js` works them out from the score on screen every time; nothing is stored, so a change to the scores changes the words.
 
 - **Habitat**: what is mapped along the spot's own main route and measured beside it (habitat share, creek crossings, rock walls, sandstone), how many kinds of the leading group are likely or possible there, and where its best-night potential sits among the region's spots. Better than 60% of them is a plus, below 40% a minus.
 - **Weather that helps**: for the group adding most to the score, the factor furthest above its own worst value. **Weather that hurts**: each group's lowest multiplier (0.7 or less), sized by the points out of 10 that group loses to season and weather, and shown from 0.3 points. A factor only one species uses counts as no effect for the rest of its group.
 - **Trip**: only when it costs 0.3 points or more, or the spot is within 10 km.
 - A species or Snakes / Frogs filter looks at those animals alone. A night over a safety limit leads with the limit.
-- **Notable species**: snakes (not blind snakes), monitors, dragons, native geckos that are not house geckos, blue-tongues and other very large skinks, frogs with a novelty of 0.5 or more, and starred targets. They need a 3% chance or better today and must be under 10% of all records (that leaves out the Water Dragon). Best chance first, with a place kept for a second group. When none qualifies, the card says so.
 
 All these cut-offs are judgement calls about what is worth saying. None of them changes a score.
+
+### Species photos on a spot page (Lucas, 29 Dec 2026)
+
+Under the reasons are three notable species, then the three most likely, then a drop-down with the rest. No species is in both rows. `src/scoring/notable.js` picks the notable ones:
+
+- **Notable** means snakes (not blind snakes), monitors, dragons, native geckos that are not house geckos, blue-tongues and other very large skinks, frogs with a novelty of 0.5 or more, all under 10% of the region's records, and starred targets.
+- **Order**: chance on screen x novelty (how rarely it is recorded) x the square root of how hard it is to find even where it lives. A starred target counts 1.5 times. One snake, one frog and one lizard get a place when each has at least a third of the best one's interest.
+- **Life list**: a species already on it is left out while there are new ones. Always three: next come new everyday species, then ones already found. Cane toads and escapees go last.
+- Chances are the real ones, so rare animals show small numbers, and under 1% is said as that.
+
+These are judgement calls too, and change no score.
 
 ### Scores on a spot page (Lucas, 27 Dec 2026)
 

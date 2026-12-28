@@ -44,6 +44,7 @@ import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, pa
 import { localDate } from './scoring/live.js';
 import { betterRating, dayRating, ratingWhy, SAFE_SHARE } from './scoring/day-rating.js';
 import { whySpot } from './scoring/why.js';
+import { pickNotable } from './scoring/notable.js';
 import { whyList } from './why-card.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor, trackingOf } from './closures.js';
@@ -510,7 +511,7 @@ function siteWorking(site, km, species, view, night) {
 }
 
 function whyFor(spot, score, site, km, species) {
-  return whySpot({ spot, score: scoreShown(spot, score), site, speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData?.['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { speciesId: currentFilter.speciesId, group: currentFilter.group, parts: partsNow() } });
+  return whySpot({ spot, score: scoreShown(spot, score), site, speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData?.['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { speciesId: currentFilter.speciesId, group: currentFilter.group, parts: partsNow() } });
 }
 
 function overview(spot, view, site, km, species, score) {
@@ -1155,10 +1156,12 @@ function scoresFor(spot, full, site, species) {
   if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
   return {
     score, sites, taxonOf, bestOf: (table) => scorer.bestChance(spot, table), start: spotBox,
-    onPick: (box) => { spotBox = { id: spot.id, ...box }; },
+    onPick: (box) => { spotBox = { id: spot.id, ...box, only: spotBox.only }; },
     onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
-    whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { group: kind, parts: [part] } })
+    // Life list as it is now: everything found, seen or heard.
+    notableOf: (items) => pickNotable(items, { speciesById: species, profiles: scorer.profilesAt(spot), life: new Set((intelApi?.getLife?.() ?? new Map()).keys()), targets: new Set(starred) }),
+    whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { group: kind, parts: [part] } })
   };
 }
 
