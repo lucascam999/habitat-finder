@@ -94,9 +94,9 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   await expect(page.locator('#tab-intel')).toContainText('How to find it');
   await expect(page.locator('#tab-intel')).toContainText('Best months');
   // Studied facts kept apart from our estimates, and fire response where a study gives one.
-  await expect(page.locator('#tab-intel')).toContainText('Life history');
-  await expect(page.locator('#tab-intel')).toContainText('What this suggests (our estimates)');
-  await expect(page.locator('#tab-intel')).toContainText('Studies found no clear preference for time since fire.');
+  const lives = page.locator('#tab-intel .in-sec', { has: page.getByRole('heading', { name: 'How it lives', includeHidden: true }) });
+  await expect(lives.locator('h4')).toHaveText(['Food', 'Breeding', 'Shelter', 'Getting around', 'After a fire', 'What this suggests our estimate']);
+  await expect(page.locator('#tab-intel')).not.toContainText('abstract');
   await expect(page.locator('#tab-intel')).toContainText('Sources');
   expect(page.url()).toContain('#species=red-crowned-toadlet');
   await page.goBack();

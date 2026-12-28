@@ -12,6 +12,7 @@ import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { FIRST_AID, allSources, venomNote } from './venom.js';
+import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear } from './species-range.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
@@ -345,6 +346,7 @@ function thumb(sp, photo) {
  */
 export function renderIntel(root, data, ctx = {}) {
   const profiles = new Map((data['species-profiles'] || []).map((p) => [p.id, p]));
+  const lifeText = new Map((data['species-life'] || []).map((r) => [r.id, r]));
   const photosFor = new Map((data['species-photos'] || []).map((r) => [r.id, r.photos]));
   const groupModels = new Map((data['scoring-model'] || []).map((g) => [g.id, g]));
   // Escaped or released pets are hidden (Lucas, 19 Dec): no wild population here.
@@ -632,32 +634,11 @@ export function renderIntel(root, data, ctx = {}) {
     ];
   }
 
-  const FIRE_TEXT = {
-    recent: 'Studies found it more often in recently burnt country.',
-    mid: 'Studies found it most often some years after a fire.',
-    'long-unburnt': 'Studies found it more often in country long unburnt.',
-    none: 'Studies found no clear preference for time since fire.'
-  };
-  const TOPIC = {
-    breeding: 'Breeding', 'diet-and-prey': 'Diet and prey', shelter: 'Shelter', 'size-and-growth': 'Size and growth', lifespan: 'Lifespan',
-    density: 'Numbers', genetics: 'Genetics', 'range-and-climate': 'Range and climate', detection: 'Finding it', 'roadkill-and-trapping': 'Roads and surveys',
-    'fire-and-clearing': 'Fire and clearing', predators: 'Predators', 'seasonal-activity': 'Seasons', other: 'Other'
-  };
-  const STRENGTH = { strong: 'strong evidence', moderate: 'moderate evidence', weak: 'weak evidence' };
-  /** Studied facts, then our estimates from them, each labelled as an estimate. */
-  function lifeHistory(p) {
-    const e = p.ecology;
-    const out = [p.movement?.summary ? el('p', {}, `Movement: ${p.movement.summary}`) : null];
-    if (!e) return out;
-    if (e.facts.length) {
-      out.push(el('ul', { class: 'in-facts' }, ...e.facts.map((f) => el('li', {}, `${TOPIC[f.topic]}: ${f.text}`,
-        f.studied || f.read === 'abstract' ? el('span', { class: 'meta' }, ` (${[f.studied ? `studied in ${f.studied}` : null, f.read === 'abstract' ? 'abstract only' : null].filter(Boolean).join(', ')})`) : null))));
-    }
-    if (e.insights?.length) {
-      out.push(el('div', { class: 'label in-sub' }, 'What this suggests (our estimates)'));
-      out.push(el('ul', { class: 'in-facts' }, ...e.insights.map((i) => el('li', {}, i.text, el('span', { class: 'meta' }, ` (estimate, ${STRENGTH[i.strength]})`)))));
-    }
-    return out;
+  /** Small headings with short bullets; our own estimates come last, set apart and labelled. */
+  function howItLives(id, p) {
+    return lifeGroups(p, lifeText.get(id)).map(({ key, title, points }) => el('div', { class: `in-life-group${key === 'estimate' ? ' est' : ''}` },
+      el('h4', {}, title, key === 'estimate' ? el('span', { class: 'meta' }, ' our estimate') : null),
+      points.length > 1 ? el('ul', {}, ...points.map((t) => el('li', {}, t))) : el('p', {}, points[0])));
   }
 
   function section(title, ...body) {
@@ -780,7 +761,7 @@ export function renderIntel(root, data, ctx = {}) {
     const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
-    const sources = el('ul', { class: 'in-sources' }, ...allSources(p, sp).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
+    const sources = el('ul', { class: 'in-sources' }, ...lifeSources(p, allSources(p, sp)).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
     const isTarget = targets.has(id);
     const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, targetIcon(), isTarget ? ' Target' : ' Make it a target');
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
@@ -806,9 +787,7 @@ export function renderIntel(root, data, ctx = {}) {
       ['about', 'About', [
         facts.childElementCount ? facts : null,
         section('Good to know', tips?.facts),
-        section('Diet', para(p.diet)),
-        section('Life history', ...lifeHistory(p)),
-        p.fire ? section('Fire', para(FIRE_TEXT[p.fire.prefers] + (p.fire.yearsBest ? ` Best about ${p.fire.yearsBest[0]} to ${p.fire.yearsBest[1]} years after a fire.` : '') + (p.fire.avoidsSevere ? ' Severe fire hits it harder.' : '')), el('p', { class: 'meta' }, p.fire.why), p.fire.basis === 'related-species' ? el('p', { class: 'meta' }, 'Based on a related species.') : null) : null,
+        section('How it lives', ...howItLives(id, p)),
         section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
         section('Notes', para(p.notes || sp.notes)),
         section('Sources', sources),
