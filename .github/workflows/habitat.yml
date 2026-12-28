@@ -86,9 +86,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download habitat-data -p vic-evc.parquet -D /tmp
+      - name: Fetch the South Australian map files (made by sa-maps.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
       - name: Build tiles
         env:
           VIC_VEG: /tmp/vic-evc.parquet
+          SA_MAPS: /tmp/sa-maps
         run: python -I scripts/habitat/region.py build data/habitat-zones.json out ${{ matrix.tiles }}
       - name: Name the shard
         id: name
