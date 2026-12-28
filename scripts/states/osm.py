@@ -41,6 +41,11 @@ LOT_M = 27  # a 27 m square is about 730 square metres, an ordinary suburban lot
 VERGE_M = 9  # half a street with its verges, taken out before housing is cut into lots
 
 
+def joined(shapes):
+    """One shape from many, ground only: a line or a point left in the mix breaks taking one shape from another."""
+    return shapely.union_all([p for g in shapes for p in shapely.get_parts(national.sound(g)) if p.geom_type == 'Polygon'] or [shapely.Polygon()])
+
+
 class OSM:
     def __init__(self, state, ids):
         self.folder, self.ids, self.state = FOLDER / state, ids, state
@@ -164,7 +169,7 @@ class OSM:
                 bush.append(g)
             elif p['leisure'] == 'park':
                 parks.append(g)
-        return shapely.union_all([shapely.union_all(plain), shapely.union_all(parks).difference(shapely.union_all(bush))])
+        return joined([joined(plain), joined(parks).difference(joined(bush))])
 
     def bush(self, box):
         """Everything drawn as trees, scrub, heath, grassland, swamp or a nature reserve."""
