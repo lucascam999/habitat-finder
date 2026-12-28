@@ -13,8 +13,7 @@ export const snapRadius = (km) => Math.min(RADIUS_MAX, Math.max(RADIUS_MIN, Math
 
 export const DEFAULT_FILTER = Object.freeze({
   mode: 'all', // all | walk | cruise
-  time: 'night', // day | night on Map and Today; Plan and an opened spot also take all, the better of the two
-  late: false, // with night: only spots where no gate can shut the car in or out
+  time: 'night', // day | night on Map, Today and Plan; an opened spot also takes all, the better of the two
   effort: 'any', // any (labelled All) | easy | hard
   top: 10, // 10 | 20
   group: 'all', // all | frogs | lizards | snakes (animals.js)
@@ -69,13 +68,6 @@ export function matchesTime(spot, time, group = 'all') {
   return spot.zones.some((z) => z.targets.some((t) => targetFits(t, time, group)));
 }
 
-/** Can the car stay all night? Only when a check says no gate locks: unknown is not enough (Lucas, 26 Dec 2026). */
-export const staysOpen = (spot) => spot.parking.nightGate?.status === 'none' && !spot.parking.insideGate && !spot.openHoursOnly;
-
-/** When, as one word: Late night is the night with staysOpen on top. */
-export const whenOf = (f) => (f.late && f.time === 'night' ? 'late' : f.time);
-export const whenPatch = (value) => (value === 'late' ? { time: 'night', late: true } : { time: value, late: false });
-
 export function matchesEffort(spot, effort) {
   return effort === 'any' || spot.difficulty.level === effort;
 }
@@ -103,7 +95,7 @@ export function habitatScore(spot, time, speciesId = null, group = 'all') {
 export function candidates(spots, filter = DEFAULT_FILTER) {
   const f = { ...DEFAULT_FILTER, ...filter };
   // A gated road locked around dark is a day cruise only.
-  return spots.filter((s) => matchesMode(s, f.mode) && !(s.openHoursOnly && f.time === 'night') && (whenOf(f) !== 'late' || staysOpen(s)) && (f.speciesId || matchesTime(s, f.time, f.group)) &&
+  return spots.filter((s) => matchesMode(s, f.mode) && !(s.openHoursOnly && f.time === 'night') && (f.speciesId || matchesTime(s, f.time, f.group)) &&
     matchesEffort(s, f.effort) && hasTarget(s, f.speciesId) && !(f.newOnly && walked.has(s.id)) &&
     (f.savedOnly ? saved.has(s.id) : kmBetween(f.origin, s.location) <= f.radiusKm));
 }
