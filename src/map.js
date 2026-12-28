@@ -382,33 +382,51 @@ export function mountMap(el, options = {}) {
     zones.eachLayer((tile) => tile.eachLayer(restyle));
   }
 
-  zones.on('click', async (e) => {
+  let taps = 0;
+  zones.on('click', (e) => {
     if (el.dataset.tool) return; // the route drawer wants the tap (walk-map.js)
     L.DomEvent.stopPropagation(e);
-    if (!insideRadius(e.latlng)) {
+    taps++; // an earlier one still waiting is dropped
+    openZone(e.layer, e.latlng);
+  });
+  async function openZone(layer, latlng) {
+    if (!insideRadius(latlng)) {
       select(null);
       selected = null;
       onZoneTap(null);
       return;
     }
-    const layer = e.layer;
     select(layer.feature.properties.g);
     selected = layer;
     const p = layer.feature.properties;
-    const [name, rocks] = await Promise.all([communityAt(layer.hfTile, e.latlng), loadRock(geologyUrl)]);
+    const [name, rocks] = await Promise.all([communityAt(layer.hfTile, latlng), loadRock(geologyUrl)]);
     if (selected !== layer) return;
     onZoneTap({
       zone: p.z,
       zoneLabel: ZONES[p.z],
       community: name ?? 'Mixed vegetation communities',
       swamp: SWAMP_COMMUNITY.test(name || ''),
-      rock: rockAt(rocks, e.latlng.lng, e.latlng.lat),
-      latlng: e.latlng
+      rock: rockAt(rocks, latlng.lng, latlng.lat),
+      latlng
     });
-  });
+  }
+  const arriving = new Map(); // zone tile -> its promise
+  /** The zone at a place, once its shapes are here: our own map can show the colours sooner. */
+  async function zoneSoon({ lat, lng }) {
+    if (!ownPaints() || rockOn || map.getZoom() < ZONE_MIN_ZOOM) return null;
+    const [key] = tilesFor({ west: lng, east: lng, north: lat, south: lat });
+    if (!arriving.has(key)) return null; // here already: Leaflet has looked
+    await arriving.get(key);
+    const tile = loaded.get(key);
+    return tile && tile !== 'loading' ? tile.getLayers().find((l) => !l.feature.properties.s && containsPoint(l.feature.geometry, lng, lat)) ?? null : null;
+  }
   map.on('click', async (e) => {
     select(null);
     selected = null;
+    const tap = ++taps;
+    const zone = el.dataset.tool ? null : await zoneSoon(e.latlng);
+    if (tap !== taps) return;
+    if (zone) { openZone(zone, e.latlng); return; }
     // With the Rock map on, a tap off the habitat names the rock there.
     const rock = rockOn ? rockAt(await loadRock(geologyUrl), e.latlng.lng, e.latlng.lat) : null;
     if (selected) return;
@@ -504,7 +522,12 @@ export function mountMap(el, options = {}) {
 
   async function loadVisibleZones() {
     if (!index || map.getZoom() < ZONE_MIN_ZOOM) return;
-    const load = (pad) => Promise.all(visibleTiles(pad).filter((k) => !loaded.has(k)).map(async (k) => {
+    const load = (pad) => Promise.all(visibleTiles(pad).filter((k) => !loaded.has(k)).map((k) => {
+      const here = fetchZones(k).finally(() => arriving.delete(k));
+      arriving.set(k, here);
+      return here;
+    }));
+    async function fetchZones(k) {
       loaded.set(k, 'loading');
       try {
         const layer = L.geoJSON(await habitatTile('zones', k), {
@@ -523,7 +546,7 @@ export function mountMap(el, options = {}) {
         loaded.delete(k);
         onIssue(`zone tile ${k} failed: ${err.message}`);
       }
-    }));
+    }
     await load(0);
     if (map.getZoom() >= ZONE_MIN_ZOOM) load(0.6).then(pruneTiles); // the next ones over, so a scroll finds them there
   }
