@@ -137,7 +137,7 @@ export function mountOffline(o) {
         toggle(key, title, extras[key], (on) => { extras = { ...extras, [key]: on }; if (have) startPack(pack.packs, code); else drawPage(); }, busy)));
     }
     if (mine) {
-      parts.push(bars(job.share), el('div', { class: 'meta', role: 'status' }, 'Keep the app open until it finishes.'),
+      parts.push(bars(job.share), el('div', { class: 'meta', role: 'status' }, job.waiting ? 'The website is busy, so this is waiting a moment. It carries on by itself.' : 'Keep the app open until it finishes.'),
         button({ class: 'off-second', 'data-pack-cancel': '' }, 'Cancel download', cancelPack));
     } else {
       if (jobError) parts.push(el('p', { class: 'meta warn', role: 'status' }, `The download stopped: ${jobError}. ${held.size ? 'It carries on from where it was.' : ''}`));
@@ -157,7 +157,7 @@ export function mountOffline(o) {
     const pack = readPack();
     const box = el('div', { class: 'off-map' });
     const what = (code) => (pack?.packs.includes(code) ? 'saved' : list?.packs[code] ? 'ready' : STATES[code] ? 'soon' : 'none');
-    const words = { saved: 'on your phone', ready: 'ready to download', soon: 'still being filled in', none: 'no spots yet' };
+    const words = { saved: 'on your phone', ready: 'ready to download', soon: 'not available yet', none: 'not available yet' };
     // The picked state goes over its neighbours.
     const layer = (code) => Number(code === chosen);
     const shapes = Object.entries(OUTLINES).sort(([a], [b]) => layer(a) - layer(b)).map(([code, d]) => `<g role="button" tabindex="0" data-state-tap="${code}" data-kind="${what(code)}" aria-pressed="${chosen === code}" aria-label="${nameOf(code)}, ${words[what(code)]}"><path d="${d}"/>${LABELS[code] ? `<text x="${LABELS[code][0]}" y="${LABELS[code][1]}">${code}</text>` : ''}</g>`);
@@ -173,7 +173,7 @@ export function mountOffline(o) {
     box.addEventListener('click', pick);
     box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') pick(e); });
     const kinds = new Set(Object.keys(OUTLINES).map(what));
-    const key = [['saved', 'On your phone'], ['ready', 'Ready'], ['soon', 'Being filled in']].filter(([k]) => kinds.has(k)).map(([k, label]) => el('span', {}, el('i', { 'data-kind': k }), label));
+    const key = [['saved', 'On your phone'], ['ready', 'Ready'], ['soon', 'Not available yet']].filter(([k]) => kinds.has(k)).map(([k, label]) => el('span', {}, el('i', { 'data-kind': k }), label));
     return el('div', {}, el('p', { class: 'meta off-hint' }, 'Tap a state to keep it on your phone.'), box, el('div', { class: 'meta off-key' }, ...key));
   }
 
@@ -204,8 +204,8 @@ export function mountOffline(o) {
     const focus = document.activeElement?.closest?.('#offline-page') ? [...document.activeElement.attributes].find((a) => a.name.startsWith('data-')) : null;
     let below;
     if (list?.packs[chosen] || pack?.packs.includes(chosen)) below = stateCard(chosen);
-    else if (list) below = el('section', { class: 'card', 'data-pack': chosen }, row(nameOf(chosen), STATES[chosen] ? 'Still being filled in, so there is no download yet. Its spots work with signal for now.' : 'No spots here yet.'));
-    else below = el('p', { class: 'meta', role: 'status' }, listError ? 'Downloading a state needs signal.' : 'Looking for downloads...');
+    else if (list) below = el('section', { class: 'card', 'data-pack': chosen }, row(nameOf(chosen), STATES[chosen] ? 'Not available yet. Its spots work with signal for now.' : 'Not available yet.'));
+    else below = el('p', { class: 'meta', role: 'status' }, listError ? 'Could not reach the website. Downloading a state needs signal.' : 'Looking for downloads...');
     page.querySelector('.help-body').replaceChildren(stateMap(), below, nearCard());
     if (focus) page.querySelector(`[${focus.name}="${focus.value}"]`)?.focus();
   }
@@ -226,12 +226,12 @@ export function mountOffline(o) {
       const { bytes } = plan(list, choice, held);
       const { quota, usage } = await navigator.storage?.estimate?.() ?? {};
       if (quota && quota - usage < bytes * 1.1) throw new Error(`your phone needs ${mb(bytes)} free`);
-      list = await downloadLatest(list, choice, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
+      list = await downloadLatest(list, choice, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); }, onWait: (waiting) => { mine.waiting = waiting; if (!quiet) drawPage(); } });
     } catch (err) {
       if (mine.ctl.signal.aborted) { if (!readKept()) await removePacks(); }
       else {
         console.info('[habitat-finder] state download', err.message);
-        if (!quiet) jobError = navigator.onLine === false || err.name === 'TypeError' ? 'no signal' : err.name === 'QuotaExceededError' ? 'your phone is full' : err.message;
+        if (!quiet) jobError = navigator.onLine === false || err.name === 'TypeError' ? 'no signal' : err.name === 'QuotaExceededError' ? 'your phone is full' : err.busy ? 'the website is too busy right now, so try again in a few minutes' : /^HTTP/.test(err.message) ? 'the website had a problem' : err.message;
       }
     }
     held = await heldParts();

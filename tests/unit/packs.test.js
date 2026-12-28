@@ -290,3 +290,52 @@ test('an area is kept by a phone near it, answered from there, and its new spots
   assert.equal(await w.get('data/areas/far.json'), null);
   assert.deepEqual(w.asked, [`packs/${w.live.list.areas[0].parts[0].hash}.bin`]);
 });
+
+/** The live site refuses `n` requests for parts, as GitHub Pages does after too many (HTTP 429). */
+function refuse(w, n) {
+  const real = globalThis.fetch;
+  const seen = { asked: 0, refused: 0 };
+  globalThis.fetch = async (input) => {
+    if (!String(input.url ?? input).split('?')[0].endsWith('.bin')) return real(input);
+    seen.asked++;
+    if (seen.refused >= n) return real(input);
+    seen.refused++;
+    return new Response('', { status: 429 });
+  };
+  return seen;
+}
+
+test('told to slow down, a download waits and finishes by itself', async (t) => {
+  const w = setup(t, first());
+  const seen = refuse(w, 6);
+  const waits = [];
+  const began = Date.now();
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [30, 30, 30], onWait: (on) => waits.push(on) });
+  assert.deepEqual(packs.readPack().packs, ['NSW']);
+  assert.equal(seen.refused, 6);
+  assert.ok(Date.now() - began >= 30);
+  assert.equal(waits[0], true);
+  assert.equal(waits.at(-1), false);
+  // Refused for good, it ends, says why, and can still be cancelled while it waits.
+  await packs.removePacks();
+  refuse(w, Infinity);
+  await assert.rejects(packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [5, 5] }), (err) => err.busy === true);
+  const ctl = new AbortController();
+  setTimeout(() => ctl.abort(), 20);
+  await assert.rejects(packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [60000], signal: ctl.signal }), { name: 'AbortError' });
+});
+
+test('told to slow down while the app opens, the phone keeps to one version of the app', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.live = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
+  const seen = refuse(w, Infinity);
+  assert.equal(await w.open(), null);
+  assert.equal(await w.get('data/spots.json'), null);
+  assert.equal(seen.asked, 1, 'once refused, it stops asking for a while');
+  const last = async (path, mode) => (await w.worker.lastResort({ url: SITE + path, mode }, true))?.text() ?? null;
+  assert.equal(await last('', 'navigate'), 'page 1');
+  assert.equal(await last('src/main.js?v=1', 'cors'), 'main 1');
+  assert.equal(await last('src/main.js?v=2', 'cors'), null);
+  assert.equal(await last('data/spots.json', 'cors'), '["a","b"]');
+});
