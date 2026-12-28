@@ -34,14 +34,16 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 - `src/own-map-store.js` finds a piece: a downloaded state, then the copy saved near
   the start point, then the live site.
 - `src/own-map-paint.js` paints it, in a worker (`src/own-map-worker.js`) so a big city
-  never freezes the screen. It also fetches what the next zoom in will need.
-- `src/own-map.js` shows the finished pictures: the ground goes under the habitat
-  colours; tracks, creeks and names go over them. Until a new picture is whole, the last
-  one stays and moves and scales with everything else. Anything drawn on the map must
-  follow Leaflet's `zoom` event as well as `zoomanim`, or it stands still during a pinch.
-  A scroll is drawn again on the way, about 280 dots past each edge, with a softer copy
-  620 past. Leaflet's own canvas layers are only painted again once a scroll stops, so
-  `src/map.js` asks for the habitat sooner. The browser test drags with every switch on.
+  never freezes the screen: in squares of 512 dots at whole zooms, each a picture of the
+  ground and one of what goes over the habitat colours. Names are one picture for the
+  whole view, or they would be cut and doubled at the edges.
+- `src/own-map.js` keeps the squares and lays them out again on every move, on canvases
+  that stay put on the screen. What the screen needs is asked for first, then a little
+  past its edges, then the zooms further out. Until a square is there, the same place
+  from another zoom stands in for it. What fails to come is asked for again by itself:
+  nothing may wait for the next touch.
+- The habitat colours are Leaflet's own shapes (`src/map.js`). Where they have not come
+  yet, coarse ones are laid out in their place, square by square (`habitatNow`).
 - `src/own-map-style.js` holds the switches and the style. Colours are in
   `src/themes.css` (`--om-...`).
 

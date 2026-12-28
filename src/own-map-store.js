@@ -6,7 +6,8 @@ import { fromSavedCopy, spotBox, tileXY } from './offline.js';
 
 export const INDEX = 'data/map/index.json';
 const SITE = new URL('../', import.meta.url).href; // a worker counts its paths from its own file
-const KEEP = 32; // slices held ready: a few screens' worth
+const KEEP = 64; // slices held ready: a few screens' worth
+const STUCK_MS = 15000; // a request that hangs is given up, and asked for again
 /** What a slice is called in the copy saved near the start point. */
 export const savedKey = (at) => `https://saved.invalid/map/${at.hash}/${at.start}`;
 
@@ -62,7 +63,7 @@ export async function openStore(list) {
     const cache = await packCache();
     const mine = await cache?.match(PART + at.hash);
     const blob = mine ? (await mine.blob()).slice(at.start, at.start + at.length)
-      : await fromSavedCopy(savedKey(at)) ?? await fetchSlice(at).catch(async (err) => {
+      : await fromSavedCopy(savedKey(at)) ?? await fetchSlice(at, AbortSignal.timeout?.(STUCK_MS)).catch(async (err) => {
         const old = await older(cache, slicePath(kind, level, sx, sy));
         if (!old) throw err;
         return old;

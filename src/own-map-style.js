@@ -98,7 +98,7 @@ export function styleFor(css, on) {
         { keys: ['road.track.private', 'road.path.private'], min: 13.5, line: c.track, w: 1, dash: [3, 4], alpha: 0.5 }, // no public access: kept faint
         { keys: road('track', 'path'), min: 12.5, line: c.case, w: grow([12, 2], [14, 4], [16, 6]) },
         { keys: road('track'), min: 11.75, line: c.track, w: grow([12, 1], [14, 2.1], [16, 3.2]), dash: [10, 3] },
-        { keys: road('path'), min: 12.5, line: c.track, w: grow([12, 0.8], [14, 1.6], [16, 2.4]), dash: [2.5, 2.5] }
+        { keys: road('path'), min: 11.75, line: c.track, w: grow([12, 0.8], [14, 1.6], [16, 2.4]), dash: [2.5, 2.5] }
       ] : [])
     ],
     names: on.names,
