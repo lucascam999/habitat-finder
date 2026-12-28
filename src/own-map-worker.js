@@ -9,7 +9,7 @@ const lettering = font.load().catch(() => {}); // without it names use the phone
 let brush = null;
 self.onmessage = async ({ data: { list, id, job } }) => {
   if (list) {
-    brush = Promise.all([openStore(list), lettering]).then(([store]) => painter(store, (sort) => postMessage({ more: sort })));
+    brush = Promise.all([openStore(list), lettering]).then(([store]) => painter(store));
     postMessage({ ready: true });
     return;
   }

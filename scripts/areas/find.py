@@ -367,7 +367,8 @@ class Area:
         for k in idx:
             w = ways[owner[k]]
             self.edges[k] = {'len': float(length[k]), 'zone': zone[k], 'houses': bool(houses[k]), 'cliff': bool(near_cliff[k]), 'gov': bool(gov[k]), 'creek': bool(creek[k]),
-                             'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k]), 'proven': bool(proven[k])}
+                             'name': w['name'], 'class': w['class'], 'way': int(owner[k]), 'reserve': bool(pub[k]), 'open': bool(open_land[k]), 'proven': bool(proven[k]),
+                             'unseen': bool(w['extra']) and w['extra']['public'] != 'yes'}  # on a fire trail map only: about half still show on photos
             self.adj[a[k]].append((b[k], k)); self.adj[b[k]].append((a[k], k))
         # Roads a car can reach from the main network without passing a gate.
         # A gate tagged open to everyone does not stop a car; any other gate might be locked at night.
@@ -469,7 +470,7 @@ class Area:
 
     def value(self, k, used):
         e = self.edges[k]
-        return e['len'] * CFG['zoneWeight'][e['zone']] * (0.15 if e['way'] in used else 1) * (CFG['houses']['worth'] if e['houses'] else 1)
+        return e['len'] * CFG['zoneWeight'][e['zone']] * (0.15 if e['way'] in used else 1) * (CFG['houses']['worth'] if e['houses'] else 1) * (CFG['unseenTrailWorth'] if e['unseen'] else 1)
 
     def best_from(self, head, used):
         """Best there-and-back from one start: most good habitat per outing, on shortest paths up to maxOneWayM.

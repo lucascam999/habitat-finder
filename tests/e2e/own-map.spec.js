@@ -61,23 +61,33 @@ test('own map: drawn from small pieces, each layer has its switch, and past its 
   await expect(page.locator('#basemap-panel [data-layer]')).toHaveCount(7);
   await expect(page.locator('#basemap-panel [data-layer][aria-checked="true"]')).toHaveCount(0);
   expect(await painted('detail')).toBe(0);
-  for (const name of ['creeks', 'tracks', 'roads', 'names']) {
+  for (const name of ['creeks', 'tracks', 'roads']) {
     const before = await painted('detail');
     await layer(name).click();
     await expect.poll(() => painted('detail'), { message: name }).toBeGreaterThan(before);
   }
+  await expect(page.locator('.leaflet-own-names-pane canvas')).toBeHidden();
+  await layer('names').click();
+  await expect(page.locator('.leaflet-own-names-pane canvas')).toBeVisible();
+  await expect.poll(() => painted('names')).toBeGreaterThan(0);
   await expect(box).toHaveAttribute('data-own-map-parts', '');
   await layer('lines').click();
   await expect(box).toHaveAttribute('data-own-map-parts', 'lines');
   await layer('shade').click();
   await expect(box).toHaveAttribute('data-own-map-parts', 'lines shade');
   await expect(page.locator('#basemap-panel')).toBeVisible(); // it stays open while he picks
-  for (const name of ['lines', 'names', 'creeks', 'roads', 'tracks']) {
+  await layer('names').click();
+  await expect(page.locator('.leaflet-own-names-pane canvas')).toBeHidden();
+  await layer('shade').click();
+  await expect(box).toHaveAttribute('data-own-map-parts', 'lines');
+  for (const name of ['lines', 'creeks', 'roads', 'tracks']) {
     const before = await painted('detail');
     await layer(name).click();
     await expect.poll(() => painted('detail'), { message: name }).toBeLessThan(before);
   }
   expect(await painted('detail')).toBe(0);
+  await layer('shade').click();
+  await expect(box).toHaveAttribute('data-own-map-parts', 'shade');
 
   // Kept for next time.
   await page.reload();
@@ -107,76 +117,67 @@ test('own map: drawn from small pieces, each layer has its switch, and past its 
   expect(errors).toEqual([]);
 });
 
-test('own map: a pinch moves and scales every picture on the map together', async ({ page }) => {
+/** Where the made-up track crosses the middle of the screen, top to bottom, and how much of the screen a layer covers. Read off the canvases as they are. */
+const seen = (page) => page.evaluate(() => {
+  const view = document.querySelector('#map').getBoundingClientRect();
+  const c = document.querySelector('.leaflet-own-detail-pane canvas');
+  const r = c.getBoundingClientRect();
+  const copy = Object.assign(document.createElement('canvas'), { width: Math.round(r.width), height: Math.round(r.height) });
+  const g = copy.getContext('2d');
+  g.drawImage(c, 0, 0, copy.width, copy.height);
+  const a = g.getImageData(0, 0, copy.width, copy.height).data;
+  let bare = 0; // squares of 40 dots with nothing in them: hill shape is on, so there are none
+  for (let y = 0; y + 40 <= copy.height; y += 40) for (let x = 0; x + 40 <= copy.width; x += 40) if (![5, 20, 35].some((d) => a[((y + d) * copy.width + x + d) * 4 + 3])) bare++;
+  return { bare, fits: Math.abs(r.x - view.x) < 1 && Math.abs(r.y - view.y) < 1 && Math.abs(r.width - view.width) < 1 && Math.abs(r.height - view.height) < 1 };
+});
+const everything = { shade: true, lines: true, creeks: true, tracks: true, roads: true, gates: true, names: true };
+
+test('own map: whatever the fingers do, every layer stays on all of the screen', async ({ page }) => {
+  test.slow();
   const { box, errors } = await openMap(page);
-  await expect(page.locator('.leaflet-own-far-pane canvas')).toHaveAttribute('style', /scale/);
-  // Where the middle of the start view is on each picture, and how far each is stretched.
-  const pictures = () => page.evaluate(() => Object.fromEntries(['own-ground', 'own-detail', 'hf-habitat'].map((name) => {
-    const r = document.querySelector(`.leaflet-${name}-pane canvas, .${name}-pane canvas`).getBoundingClientRect();
-    return [name, { x: r.x + r.width / 2, y: r.y + r.height / 2, width: r.width }];
-  })));
-  // No fresh picture during the pinch, so what is there has to be stretched.
+  await page.evaluate((on) => { window.__hfMap.setLayers(on); }, everything);
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  await page.waitForTimeout(1500); // the zooms around it
+  // Nothing new is painted from here on: what is kept has to do.
   await page.evaluate(() => { Worker.prototype.postMessage = () => {}; });
-  const before = await pictures();
   const finger = await page.context().newCDPSession(page);
-  const touch = (type, d) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: d ? [{ x: 150 - d, y: 330 - d, id: 0 }, { x: 170 + d, y: 370 + d, id: 1 }] : [] });
-  for (const [from, to] of [[30, 90], [90, 25]]) {
-    await touch('touchStart', from);
-    for (let i = 1; i <= 5; i++) await touch('touchMove', from + ((to - from) * i) / 5);
-    await expect.poll(() => page.evaluate(() => window.__hfMap.map.getZoom())).not.toBe(14);
-    const now = await pictures();
-    const [zoom, middle] = await page.evaluate(() => {
-      const { map } = window.__hfMap;
-      const r = map.getContainer().getBoundingClientRect();
-      const p = map.latLngToContainerPoint([-33.72, 151.15]);
-      return [map.getZoom(), { x: r.x + p.x, y: r.y + p.y }];
-    });
-    for (const name of ['own-ground', 'own-detail', 'hf-habitat']) {
-      if (name === 'hf-habitat' && from > to) continue; // drawn afresh after the first pinch, so its middle moved
-      expect(Math.abs(now[name].width / before[name].width - 2 ** (zoom - 14)), name).toBeLessThan(0.02);
-      expect(Math.abs(now[name].x - middle.x), name).toBeLessThan(3);
-      expect(Math.abs(now[name].y - middle.y), name).toBeLessThan(3);
+  const touch = (type, ...at) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y], id) => ({ x, y, id })) });
+  const pair = (d) => [[150 - d, 330 - d], [170 + d, 370 + d]];
+  for (const [from, to] of [[30, 90], [90, 30]]) {
+    await touch('touchStart', ...pair(from));
+    for (let i = 1; i <= 6; i++) {
+      await touch('touchMove', ...pair(from + ((to - from) * i) / 6));
+      await page.waitForTimeout(30);
+      expect(await seen(page), `pinch ${from} to ${to}, step ${i}`).toEqual({ bare: 0, fits: true });
     }
-    // A picture that no longer fills the screen has given way to the rough one, so its edge never shows.
-    const [fills, seen] = await page.evaluate(() => {
-      const c = document.querySelector('.leaflet-own-ground-pane canvas');
-      const [r, v] = [c, document.querySelector('#map')].map((e) => e.getBoundingClientRect());
-      return [r.left <= v.left && r.right >= v.right && r.top <= v.top && r.bottom >= v.bottom, Number(c.style.opacity || 1)];
-    });
-    if (!fills) expect(seen).toBe(0);
     await touch('touchEnd');
     await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
+    expect(await seen(page)).toEqual({ bare: 0, fits: true });
   }
-  await expect(box).toHaveAttribute('data-own-map', '12');
+  await touch('touchStart', [60, 350]);
+  for (let i = 1; i <= 25; i++) {
+    await touch('touchMove', [60 + i * 10, 350]);
+    if (i % 5 === 0) expect(await seen(page), `drag, step ${i}`).toEqual({ bare: 0, fits: true });
+  }
+  await touch('touchEnd');
   expect(errors).toEqual([]);
 });
 
-test('own map: a long drag never comes to the end of any layer, with every switch on', async ({ page }) => {
+test('own map: after quick moves every layer comes by itself, also when the signal fails for a moment', async ({ page }) => {
+  test.slow();
   const { box, errors } = await openMap(page);
-  await page.evaluate(() => window.__hfMap.setLayers({ shade: true, lines: true, creeks: true, tracks: true, roads: true, gates: true, names: true }));
-  await expect(box).toHaveAttribute('data-own-map-parts', /lines shade/);
-  await expect(page.locator('.leaflet-own-near-ground-pane canvas')).toHaveAttribute('style', /width/); // the last picture made once it rests
-  await page.evaluate(() => {
-    window.__bare = [];
-    const view = document.querySelector('#map').getBoundingClientRect();
-    const look = () => {
-      for (const name of ['own-ground', 'own-shade', 'own-detail', 'hf-habitat']) {
-        const r = document.querySelector(`.leaflet-${name}-pane canvas, .${name}-pane canvas`).getBoundingClientRect();
-        if (r.left > view.left + 1 || r.top > view.top + 1 || r.right < view.right - 1 || r.bottom < view.bottom - 1) window.__bare.push(name);
-      }
-      requestAnimationFrame(look);
-    };
-    look();
-  });
-  const finger = await page.context().newCDPSession(page);
-  const touch = (type, x) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y: 350 }] });
-  for (let n = 0; n < 3; n++) { // three slow drags, near two screens in all
-    await touch('touchStart', 60);
-    for (let i = 1; i <= 50; i++) { await touch('touchMove', 60 + i * 5); await page.waitForTimeout(20); }
-    await touch('touchEnd');
-  }
-  expect(await page.evaluate(() => window.__bare)).toEqual([]);
-  expect(errors).toEqual([]);
+  let down = true;
+  let refused = 0;
+  await page.route(/\/packs\/\w+\.bin/, (r) => { if (down) { refused++; return r.abort(); } return r.fallback(); });
+  await page.evaluate((on) => { window.__hfMap.setLayers(on); }, everything);
+  await expect.poll(() => refused).toBeGreaterThan(0);
+  await page.evaluate(() => { const { map } = window.__hfMap; for (const [lat, z] of [[-33.9, 12.4], [-33.5, 11.2], [-33.7, 13.3]]) map.setView([lat, 151.1], z, { animate: false }); });
+  await expect(box).not.toHaveAttribute('data-own-map-whole', 'true');
+  down = false; // and nobody touches the map
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  await expect(box).toHaveAttribute('data-own-map-parts', 'lines shade');
+  expect((await seen(page)).bare).toBe(0);
+  expect(errors.filter((e) => !/Failed to load resource/.test(e))).toEqual([]);
 });
 
 test('own map: a touch on a habitat zone opens its card, at every zoom that shows zones and straight after a pinch', async ({ page }) => {

@@ -213,7 +213,6 @@ export function mountMap(el, options = {}) {
   let ink = {};
   const zoneColour = {};
   let heat = null; // the target species' heatmap, once drawn
-  let thin = false; // the habitat colours at hand don't fill the screen yet
   let zoneFade = null; // set while a walk is on the map, so the trails show through
   function readTheme() {
     for (const k of Object.keys(ZONES)) zoneColour[k] = cssVar(`--zone-${k}`, '#3d6b4c');
@@ -261,19 +260,30 @@ export function mountMap(el, options = {}) {
     own?.recolour();
   }
   const zoneOpacity = () => zoneFade ?? (heat && map.getZoom() < ZONE_MIN_ZOOM ? ink.zoneOpacity * 0.5 : ink.zoneOpacity);
-  /** Where the real habitat colours are, for the rough ones to stand in when they don't fill the screen. */
+  /** Where the real habitat colours are, for the coarse ones to stand in for the rest (src/own-map.js). */
   function habitatNow() {
-    const { _center: center, _zoom: zoom, options: { padding: pad } } = habitatRenderer;
-    return center && habitatRenderer._map ? { pane: map.getPane('hf-habitat'), center, zoom, pad, whole: !thin, opacity: zoneOpacity() } : null;
+    const { _center: center, _zoom: zoom, _map: on, options: { padding: pad } } = habitatRenderer;
+    if (rockOn || !index?.bushlandTiles) return null;
+    const { origin, radiusKm } = filter ?? {};
+    const km = dragKm ?? radiusKm;
+    const opacity = zoneOpacity();
+    const ring = siteOn || !origin || !km ? null : { lat: origin.lat, lng: origin.lng, km };
+    if (!center || !on) return { center: map.getCenter(), zoom: map.getZoom(), pad: 0, opacity, ring, groups: [] };
+    // A square with nothing in it to fetch counts as there.
+    const group = (layer, z, all, there) => map.hasLayer(layer) && { zoom: z, has: (x, y) => !all.has(`${x}_${y}`) || there(`${x}_${y}`) };
+    const sets = tileSets();
+    return { center, zoom, pad, opacity, ring, groups: [
+      group(zones, index.tileZoom ?? 12, sets.zones, (k) => loaded.has(k) && loaded.get(k) !== 'loading'),
+      group(overview, index.overviewZoom, sets.overview, (k) => overviewThere.has(k)),
+      group(bushTiles, index.bushlandZoom, sets.bush, (k) => bushThere.has(k))
+    ].filter(Boolean) };
   }
-  /** The habitat for our own map's rough picture, so its colours never stop at an edge while zooming out. */
+  let sets_ = null;
+  const tileSets = () => (sets_ ??= { zones: new Set(index.tiles), overview: new Set(index.overviewTiles), bush: new Set(index.bushlandTiles) });
+  /** The coarse habitat, for our own map to show where the real colours have not come yet. */
   function habitatAround() {
     if (rockOn || !index?.bushlandTiles) return null;
-    const { origin, radiusKm: km } = filter ?? {};
-    return {
-      dir: new URL(`${habitatDir}/bushland`, document.baseURI).href, tiles: index.bushlandTiles, level: index.bushlandZoom, gz: index.gz,
-      colours: { ...zoneColour }, ring: siteOn || !origin || !km ? null : { lat: origin.lat, lng: origin.lng, km }
-    };
+    return { dir: new URL(`${habitatDir}/bushland`, document.baseURI).href, tiles: index.bushlandTiles, level: index.bushlandZoom, gz: index.gz, colours: { ...zoneColour } };
   }
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
@@ -452,6 +462,7 @@ export function mountMap(el, options = {}) {
   // loads only the part in view however far the map reaches.
   const bushTiles = L.featureGroup();
   const bushLoaded = new Set();
+  const bushThere = new Set(); // on the map by now
   async function loadBushTiles() {
     const b = map.getBounds().pad(0.3);
     const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() }, index.bushlandZoom)
@@ -460,6 +471,8 @@ export function mountMap(el, options = {}) {
       bushLoaded.add(k);
       try {
         bushTiles.addLayer(L.geoJSON(await habitatTile('bushland', k), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        bushThere.add(k);
+        own?.place();
       } catch (err) {
         bushLoaded.delete(k);
         onIssue(`bushland tile ${k} failed: ${err.message}`);
@@ -469,6 +482,7 @@ export function mountMap(el, options = {}) {
 
   const overview = L.featureGroup();
   const overviewLoaded = new Set();
+  const overviewThere = new Set();
   async function loadOverview() {
     const b = map.getBounds().pad(0.3);
     const want = tilesFor({ west: b.getWest(), east: b.getEast(), north: b.getNorth(), south: b.getSouth() }, index.overviewZoom)
@@ -477,6 +491,8 @@ export function mountMap(el, options = {}) {
       overviewLoaded.add(k);
       try {
         overview.addLayer(L.geoJSON(await habitatTile('overview', k), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        overviewThere.add(k);
+        own?.place();
       } catch (err) {
         overviewLoaded.delete(k);
         onIssue(`overview tile ${k} failed: ${err.message}`);
@@ -500,6 +516,7 @@ export function mountMap(el, options = {}) {
         if (loaded.get(k) !== 'loading') return;
         loaded.set(k, layer);
         zones.addLayer(layer);
+        own?.place();
       } catch (err) {
         loaded.delete(k);
         onIssue(`zone tile ${k} failed: ${err.message}`);
@@ -521,7 +538,6 @@ export function mountMap(el, options = {}) {
   map.on('move', () => { if (level === zones && !zooming) scrolling ??= setTimeout(() => { scrolling = null; if (level === zones && !zooming) loadVisibleZones(); }, 200); });
 
   let level = null; // the group of habitat shapes for this zoom
-  let wholeAt = 0; // the zoom they last filled the screen at
   function updateLayers() {
     const zoomedIn = map.getZoom() >= ZONE_MIN_ZOOM;
     el.dataset.zoneMode = zoomedIn ? 'zones' : 'bushland';
@@ -544,9 +560,6 @@ export function mountMap(el, options = {}) {
     now.addTo(map);
     // The level before stays until this one is there, so the colours never blink off.
     level = now;
-    const zoom = map.getZoom();
-    thin = zoom < wholeAt - 0.3; // zoomed out: the shapes at hand are only the middle
-    Promise.all(loads).then(() => { if (map.getZoom() === zoom) { thin = false; wholeAt = zoom; own?.place(); } });
     Promise.all(loads).then(() => { if (level === now && !coming) for (const g of [zones, overview, bushTiles, bushland]) if (g !== now) g.remove(); });
   }
 
