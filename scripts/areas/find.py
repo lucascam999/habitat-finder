@@ -182,6 +182,9 @@ def park_name(name):
     return name.title().replace("'S", "'s") if name and name.isupper() else name
 
 
+def park_road(w, beyond_nsw): return beyond_nsw and w['class'] == 'track' and bool(re.search(r'\b(road|rd|drive)$', w['name'] or '', re.I))
+
+
 def no_foot(restrictions):
     """Signed private or closed to walkers."""
     for r in restrictions or []:
@@ -201,6 +204,7 @@ class Area:
         feas.KX, feas.KY = map(float, self.K)
         d = np.array([km * 1000, km * 1000]) / self.K
         self.box = (lng - d[0], lat - d[1], lng + d[0], lat + d[1])
+        self.beyond_nsw = bool(states.beyond(self.box))
         self.took = {}
         t = time.time()
         with ThreadPoolExecutor(5) as pool:
@@ -394,10 +398,11 @@ class Area:
         seen, drive = reached(ok & ~stops)
         ok &= ~stops
         # Where a cruise can drive: from the main road network or the edge of the search box, never past a gate.
-        # Tracks count only in State Forests, where forest roads are open to cars unless signed.
+        # Tracks count in State Forests, where forest roads are open to cars unless signed, and outside NSW where the name
+        # says road: park roads there are often mapped as tracks (Mount Lewis Road). A person settles whether cars are allowed.
         forest = shapely.union_all([g for g, _ in self.forests])
         shapely.prepare(forest)
-        track = np.array([ways[i]['class'] == 'track' and bool(ways[i]['name']) and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner], bool) & shapely.contains_xy(forest, mid[:, 0], mid[:, 1])
+        track = np.array([ways[i]['class'] == 'track' and bool(ways[i]['name']) and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner], bool) & (shapely.contains_xy(forest, mid[:, 0], mid[:, 1]) | np.array([park_road(ways[i], self.beyond_nsw) for i in owner], bool))
         ok |= track & ~stops & ~shut
         w, s, e, n = self.box
         (x0, y0), (x1, y1) = np.array([w, s]) * self.K, np.array([e, n]) * self.K
@@ -653,7 +658,7 @@ class Area:
         """Quiet public roads through habitat, one spot for each good stretch. Reasons are in README.md."""
         by_name = defaultdict(list)
         for w in self.map.ways:
-            quiet = (w['class'] in ('secondary', 'tertiary', 'unclassified', 'residential') and w['speed'] < L['cruiseTooFast']) or (w['class'] == 'track' and any(f.intersects(w['g']) for f, _ in self.forests))
+            quiet = (w['class'] in ('secondary', 'tertiary', 'unclassified', 'residential') and w['speed'] < L['cruiseTooFast']) or (w['class'] == 'track' and (park_road(w, self.beyond_nsw) or any(f.intersects(w['g']) for f, _ in self.forests)))
             if w['name'] and quiet and not w['noCars'] and not w['noFoot'] and w['g'].geom_type == 'LineString':
                 by_name[w['name']].append(w)
         out, step = [], 200
