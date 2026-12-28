@@ -1,10 +1,10 @@
-// The Late night filter: only spots where no gate can lock the car in or out.
+// Gates that can lock the car in or out overnight, and what the spot page says.
 // Every spot has to say so in parking.nightGate, and the mapped gates between
 // the car and the main road (scripts/feasibility/gates.py) must agree.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
-import { candidates, staysOpen, whenOf, whenPatch, DEFAULT_FILTER } from '../../src/spot-filter.js';
+import { accessLine, gateUnknown, gateWarning } from '../../src/spot-detail.js';
 
 const spots = readJson('data/spots.json').spots;
 const checks = new Map(readJson('data/feasibility.json').checks.map((c) => [c.id, c]));
@@ -23,20 +23,17 @@ test('every spot says whether a gate can lock the car in or out', () => {
   assert.deepEqual(bad, []);
 });
 
-test('Late night keeps only spots known to stay open, and other choices are unchanged', () => {
-  const spot = (id, parking = {}, more = {}) => ({
-    id, methods: ['trail'], difficulty: { level: 'easy' }, location: { lat: -33.87, lng: 151.21 }, parking,
-    zones: [{ targets: [{ speciesId: 'a', group: 'frogs', likelihood: 'likely' }, { speciesId: 'b', group: 'dusk', likelihood: 'likely' }] }], ...more
-  });
-  const none = { nightGate: { status: 'none' } };
-  const all = [spot('open', none), spot('locks', { nightGate: { status: 'locks' } }), spot('unknown', { nightGate: { status: 'unknown' } }), spot('unsaid'),
-    spot('inside', { ...none, insideGate: true }), spot('road', none, { openHoursOnly: { reason: 'x' } })];
-  const ids = (patch) => candidates(all, { ...DEFAULT_FILTER, ...patch }).map((s) => s.id);
-  assert.deepEqual(ids(whenPatch('late')), ['open']);
-  assert.deepEqual(ids(whenPatch('night')), ['open', 'locks', 'unknown', 'unsaid', 'inside']);
-  assert.equal(ids(whenPatch('all')).length, 6);
-  // A day animal picked while on Late night is looked for by day, everywhere.
-  assert.equal(ids({ ...whenPatch('late'), time: 'day' }).length, 6);
-  assert.equal(staysOpen(all[3]), false);
-  for (const v of ['all', 'day', 'night', 'late']) assert.equal(whenOf({ ...DEFAULT_FILTER, late: true, ...whenPatch(v) }), v);
+test('every gate that locks is a warning on the spot page, and every unknown one is said there', () => {
+  const access = new Map(readJson('data/access.json').access.map((a) => [a.id, a]));
+  const bad = [];
+  for (const s of spots) {
+    const { status, why } = s.parking.nightGate;
+    const summer = gateWarning(s, access.get(s.accessId), new Date('2027-01-10T08:00:00Z'));
+    const winter = gateWarning(s, access.get(s.accessId), new Date('2027-07-10T08:00:00Z'));
+    if (status === 'locks') for (const g of [summer, winter]) if (!g || !/\d ?[ap]m/.test(`${g.title} ${g.text}`)) bad.push(`${s.id}: the page does not say when the gate locks`);
+    if (status === 'unknown' && !gateUnknown(s)?.includes(why)) bad.push(`${s.id}: the page does not say the gate is unknown`);
+    if (status !== 'none' && /No closing time/.test(accessLine(s, access.get(s.accessId)))) bad.push(`${s.id}: says there is no closing time`);
+    if (status !== 'unknown' && gateUnknown(s)) bad.push(`${s.id}: says unknown but it is ${status}`);
+  }
+  assert.deepEqual(bad, []);
 });

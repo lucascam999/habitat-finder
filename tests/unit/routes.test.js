@@ -185,12 +185,13 @@ test('gate warning: vehicle gate vs whole park, right time for the season', () =
   assert.equal(wg.level, 'note');
   assert.match(wg.title, /Vehicle gate locks at 8:30pm/);
   assert.match(wg.text, /Walking in is legal: after that, park outside the gate/);
-  const park = gateWarning(walk, { closure: 'whole-park', hours, roadCruiseLegal: false }, summer);
+  const park = gateWarning(walk, { closure: 'whole-park', npwsPark: 'Made-up National Park', hours, roadCruiseLegal: false }, summer);
   assert.equal(park.kind, 'whole-park');
   assert.equal(park.level, 'note');
   assert.match(park.text, /NPWS says entering after close is an offence/);
   assert.equal(gateWarning(cruise, { closure: 'whole-park', hours, roadCruiseLegal: false }, summer).level, 'warn');
   assert.equal(gateWarning(walk, { closure: 'none', hours: { daylightSaving: null, standard: null } }, summer), null);
+  assert.doesNotMatch(gateWarning(walk, { closure: 'whole-park', hours }, summer).text, /NPWS/, 'a council reserve is not National Parks');
   const only = gateWarning({ ...cruise, openHoursOnly: { reason: 'vehicle-gate', outByMinutes: 15 } }, gate, summer);
   assert.match(only.text, /be out by 8:15pm/);
 });
