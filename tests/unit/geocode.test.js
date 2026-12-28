@@ -22,10 +22,10 @@ test('a place only found overseas never comes up', async () => {
 });
 
 test('a town with no spot in reach says so, until a spot opens near it', async () => {
-  world.push(place('Awayville', 'Queensland', 'AU', -20, 146));
-  assert.deepEqual(await search('Awayville'), { places: [], note: 'No spots near Awayville, Queensland yet.' });
-  const grown = await search('Awayville', [...spots, { state: 'QLD', location: { lat: -20.1, lng: 146.1 } }]);
-  assert.deepEqual([grown.places.map((p) => p.name), grown.note], [['Awayville, Queensland'], null]);
+  world.push(place('Awayville', 'Western Australia', 'AU', -30, 118));
+  assert.deepEqual(await search('Awayville'), { places: [], note: 'No spots near Awayville, Western Australia yet.' });
+  const grown = await search('Awayville', [...spots, { state: 'WA', location: { lat: -30.1, lng: 118.1 } }]);
+  assert.deepEqual([grown.places.map((p) => p.name), grown.note], [['Awayville, Western Australia'], null]);
 });
 
 test('any town in NSW comes up, and says how far the nearest spot is when none is in reach', async () => {
