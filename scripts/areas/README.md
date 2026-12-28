@@ -23,6 +23,8 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    Trails and bush roads that only government, park or fire trail maps have are
    joined on (`scripts/trails/extra.py`, fetched by `scripts/trails/get.sh`). A walk
    that uses one says so in `notOnOsm`, with the map it came from.
+   Those only on a fire trail map count half when walks are picked: on aerial photos
+   about half of 59 near Sydney still showed (28 Dec 2026), so a person looks first.
 2. **Public land**: NPWS land, State Forests, land zoned RE1, Crown land that is
    not leased, licensed or fenced in, and road reserves. More than 60 m in total
    on anything else drops the walk. Council bushland zoned C2 but not Crown is
