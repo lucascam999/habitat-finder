@@ -304,14 +304,14 @@ export function mountOffline(o) {
         await before;
         let zoneKeys = [];
         let zoneZoom = 12;
-        let zoneExt = 'json';
+        let zoneIndex = null;
         try {
           const idx = await (await fetch(`${o.habitatDir}/index.json`, { signal: ctl.signal })).json();
           zoneKeys = idx.tiles || [];
           zoneZoom = idx.tileZoom || 12;
-          if (idx.gz) zoneExt = 'json.gz';
+          zoneIndex = idx;
         } catch { /* save without habitat tiles */ }
-        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneExt, habitatDir: o.habitatDir, files: o.files, map: await mapNear(spots, o.routesById, readLayers()).catch(() => []), have: await packHolds(), signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl && !job) setLabel(`Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`); } });
+        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneIndex, habitatDir: o.habitatDir, files: o.files, map: await mapNear(spots, o.routesById, readLayers()).catch(() => []), have: await packHolds(), signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl && !job) setLabel(`Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`); } });
       } catch (err) {
         if (ctl.signal.aborted) return;
         lastError = err.message;

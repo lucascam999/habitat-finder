@@ -4,6 +4,8 @@
 //
 //   node scripts/slim.mjs <site-dir>
 //
+// - habitat tiles that are inside a downloadable part (packs/habitat.json) lose their
+//   own file: the map reads them out of the part (src/habitat-detail.js)
 // - the many small files (areas, route lines, heatmaps, trails) are zipped, and
 //   the page says so for src/packed.js
 // - lists the app no longer asks for whole (they come by area) are taken out
@@ -25,6 +27,18 @@ export async function slim(site) {
   if (/<html[^>]* data-packed=/.test(html)) throw new Error(`${site} is already slim`);
   if (!html.includes('<html ')) throw new Error(`${page} has no <html> tag to mark`);
   let saved = 0;
+  const habitat = JSON.parse(await readFile(join(site, 'packs/habitat.json'), 'utf8'));
+  for (const [hash, front] of Object.values(habitat.parts)) {
+    const part = await readFile(join(site, 'packs', `${hash}.bin`));
+    for (const [path] of JSON.parse(part.subarray(4, front).toString())) {
+      if (!/^data\/habitat\/(zones|communities|private)\/\d+_\d+\.json$/.test(path)) throw new Error(`${path} in a habitat part`);
+      const file = join(site, habitat.gz ? `${path}.gz` : path);
+      saved += (await stat(file)).size;
+      await rm(file);
+    }
+  }
+  await writeFile(join(site, 'data/habitat/index.json'), JSON.stringify(habitat));
+  await rm(join(site, 'packs/habitat.json'));
   for (const dir of ZIPPED) {
     const files = (await readdir(join(site, dir))).filter((f) => f.endsWith('.json'));
     if (!files.length) throw new Error(`${dir} is empty`);

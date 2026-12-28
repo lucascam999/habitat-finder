@@ -2,7 +2,7 @@
 // The shell mounts it with mountMap(element, options) and decides where the
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
 import { isLight } from './areas.js';
-import { fetchTile } from './habitat-tile.js';
+import { detailTile } from './habitat-detail.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
 import { DEFAULT_FILTER, pickSpots, candidates, snapRadius } from './spot-filter.js';
@@ -321,10 +321,10 @@ export function mountMap(el, options = {}) {
   map.on('zoomstart', () => { zooming = true; });
   map.on('zoomend', () => { zooming = false; });
   let coming = 0; // tiles on their way
-  async function habitatTile(url) {
+  async function habitatTile(kind, key) {
     coming++;
     try {
-      const fc = await fetchTile(url, index?.gz);
+      const fc = await detailTile(habitatDir, kind, key, index);
       while (zooming) await new Promise((r) => { map.once('zoomend', r); });
       return fc;
     } finally { coming--; }
@@ -343,7 +343,7 @@ export function mountMap(el, options = {}) {
   // only when a zone is tapped.
   const communityTiles = new Map();
   async function communityAt(tile, latlng) {
-    if (!communityTiles.has(tile)) communityTiles.set(tile, fetchTile(`${habitatDir}/communities/${tile}.json`, index?.gz).catch(() => null));
+    if (!communityTiles.has(tile)) communityTiles.set(tile, detailTile(habitatDir, 'communities', tile, index).catch(() => null));
     const fc = await communityTiles.get(tile);
     const f = fc?.features.find((ft) => containsPoint(ft.geometry, latlng.lng, latlng.lat));
     return f ? index?.communities?.[f.properties.c] ?? null : null;
@@ -414,7 +414,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       privLoaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await habitatTile(`${habitatDir}/private/${k}.json`), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
+        const layer = L.geoJSON(await habitatTile('private', k), { renderer: habitatRenderer, style: privateStyle, interactive: false, onEachFeature: (f, l) => { l.hfPrivate = true; } });
         if (privLoaded.get(k) !== 'loading') return;
         privLoaded.set(k, layer);
         zones.addLayer(layer);
@@ -485,7 +485,7 @@ export function mountMap(el, options = {}) {
     const load = (pad) => Promise.all(visibleTiles(pad).filter((k) => !loaded.has(k)).map(async (k) => {
       loaded.set(k, 'loading');
       try {
-        const layer = L.geoJSON(await habitatTile(`${habitatDir}/zones/${k}.json`), {
+        const layer = L.geoJSON(await habitatTile('zones', k), {
           renderer: habitatRenderer,
           style: (f) => (selectedGroup !== null && f.properties.g === selectedGroup ? selectedStyle(f) : zoneStyle(f)),
           onEachFeature: (f, l) => {

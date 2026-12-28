@@ -28,12 +28,12 @@ import { optionBounds } from '../../src/route-lines.js';
 import { SEARCH_FILE } from '../../src/spot-search.js';
 import { STATES } from '../../src/states.js';
 import { tilesFor } from '../../src/tiles.js';
+import { squareOf } from '../../src/habitat-detail.js';
 import { isPacked } from '../../src/habitat-tile.js';
 import { readIndex } from '../../src/own-map-tile.js';
 import { FORMAT, makePart, packGeo } from './format.mjs';
 
 const PAD = 0.01; // about 1 km of detailed habitat past each walk: a judgement call
-const AREA_ZOOM = 9; // detailed tiles travel in squares this size, so a new spot changes one
 const ROUTE_GROUPS = 16;
 const PHOTO_GROUPS = 8; // for each set of states that share species, so a change fetches a few again, not all
 const AREA_GROUPS = 48; // files, however many areas there are
@@ -103,8 +103,6 @@ export function spotTiles(spot, route) {
   return new Set(boxes.flatMap(([[s, w], [n, e]]) => tilesFor({ west: w - PAD, east: e + PAD, north: n + PAD, south: s - PAD })));
 }
 
-const areaOf = (key) => key.split('_').map((v) => v >> (12 - AREA_ZOOM)).join('_');
-
 /** Species of a state: anything recorded in it, and the lookalikes shown beside them. */
 export function stateSpecies(shape, ranges, lookalikes, step = 0.2) {
   const seen = new Map(); // many species share a square, and a border has thousands of corners
@@ -148,7 +146,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
     if (!good.length) return null;
     const { hash, bytes } = makePart(good);
     await writeFile(join(out, `${hash}.bin`), bytes);
-    return { id, hash, size: bytes.length, files: good.map((f) => f.path) };
+    return { id, hash, size: bytes.length, front: 4 + bytes.readUInt32LE(0), files: good.map((f) => f.path) };
   }
   const slim = ({ hash, size }) => ({ hash, size });
   const loadAll = (paths, geo) => Promise.all(paths.map((p) => load(p, geo)));
@@ -168,12 +166,36 @@ export async function build({ site, version, photos, map, states, out = join(sit
     await writeFile(at('data/map/index.json'), JSON.stringify(list));
   }
 
+  const { spots } = await json(at('data/spots.json'));
+  const routes = new Map((await json(at('data/routes-light.json'))).routes.map((r) => [r.id, r]));
+  const habitat = await json(at('data/habitat/index.json'));
+  const inPack = ([k, state]) => !state.packWith && (states ? states.includes(k) : state.filled);
+  // A state that comes with another (`packWith`: the ACT with NSW) is part of it.
+  const codesOf = (k) => [k, ...Object.keys(STATES).filter((c) => STATES[c].packWith === k)];
+  const spotsOf = (k) => { const codes = codesOf(k); return spots.filter((x) => codes.includes(x.state ?? 'NSW')); };
+
+  // Every habitat detail around spots, one part for each square. The live map reads
+  // its tiles out of the same parts (src/habitat-detail.js), so the site holds each
+  // tile once: scripts/slim.mjs takes out the single files.
+  const detail = new Map(); // square -> its part
+  const have = { zones: new Set(habitat.tiles), communities: new Set(habitat.tiles), private: new Set(habitat.privateTiles) };
+  const tilesOf = (k) => new Set(spotsOf(k).flatMap((s) => [...spotTiles(s, routes.get(s.id))]));
+  const bySquare = new Map();
+  for (const k of [...new Set(Object.entries(STATES).filter(inPack).flatMap(([k]) => [...tilesOf(k)]))].sort()) {
+    const files = Object.keys(have).filter((kind) => have[kind].has(k)).map((kind) => `data/habitat/${kind}/${k}.json`);
+    if (files.length) bySquare.set(squareOf(k), [...(bySquare.get(squareOf(k)) || []), ...files]);
+  }
+  for (const [square, files] of bySquare) detail.set(square, await part(`habitat-${square}`, await loadAll(files, true)));
+  const HABITAT = 'data/habitat/index.json';
+  const habitatIndex = { ...habitat, parts: Object.fromEntries([...detail].filter(([, p]) => p).map(([square, p]) => [square, [p.hash, p.front]])) };
+  await writeFile(join(out, 'habitat.json'), JSON.stringify(habitatIndex));
+
   // The app and everything it starts with.
   const app = [];
   const code = [];
   for (const p of APP) code.push(...(/\./.test(p) ? [p] : (await walk(at(p))).map((f) => relative(site, f))));
   app.push(await part('app', await loadAll(code)));
-  for (const p of [...WHOLE, ...EXTRA]) app.push(await part(p, [await load(p)]));
+  for (const p of [...WHOLE, ...EXTRA]) app.push(await part(p, [p === HABITAT ? { path: p, body: Buffer.from(JSON.stringify(habitatIndex)), how: 'gz' } : await load(p)]));
   // Every area's spots, so any spot page opens with no signal.
   const areaFiles = (await walk(at('data/areas'))).map((f) => relative(site, f)).filter((f) => !/\/\./.test(f));
   for (let g = 0; g < AREA_GROUPS; g++) app.push(await part(`areas-${g}`, await loadAll(areaFiles.filter((f) => groupOf(f, AREA_GROUPS) === g))));
@@ -189,9 +211,6 @@ export async function build({ site, version, photos, map, states, out = join(sit
   for (let g = 0; g < ROUTE_GROUPS; g++) app.push(await part(`routes-${g}`, await loadAll(routeFiles.filter((f) => groupOf(f, ROUTE_GROUPS) === g))));
 
   // Each state's own.
-  const { spots } = await json(at('data/spots.json'));
-  const routes = new Map((await json(at('data/routes-light.json'))).routes.map((r) => [r.id, r]));
-  const habitat = await json(at('data/habitat/index.json'));
   const trails = await json(at('data/trails/index.json'));
   const ranges = (await json(at('data/species-ranges.json'))).ranges;
   const lookalikes = (await json(at('data/lookalikes.json'))).pairs;
@@ -200,17 +219,15 @@ export async function build({ site, version, photos, map, states, out = join(sit
   const borders = (await json(new URL('../states/borders.json', import.meta.url))).states;
   // An animal's photos are in one part however many states it lives in, so the site
   // holds them once and a second state fetches only what is new to the phone.
-  const codesOf = (k) => [k, ...Object.keys(STATES).filter((c) => STATES[c].packWith === k)];
   const livesIn = new Map(); // species id -> the states with it, whether or not they are filled yet
   if (photos) for (const k of Object.keys(STATES)) if (!STATES[k].packWith) for (const id of codesOf(k).flatMap((c) => [...stateSpecies(borders[c], ranges, lookalikes)])) livesIn.set(id, (livesIn.get(id) ?? new Set()).add(k));
   const photoParts = new Map(); // made once, by name
   const packs = {};
   for (const [code_, state] of Object.entries(STATES)) {
-    if (state.packWith || !(states ? states.includes(code_) : state.filled)) continue;
-    // A state that comes with this one (`packWith`: the ACT with NSW) is part of it.
+    if (!inPack([code_, state])) continue;
     const codes = codesOf(code_);
     const covers = (x) => codes.includes(x.state ?? 'NSW');
-    const mine = spots.filter(covers);
+    const mine = spotsOf(code_);
     const shapes = codes.map((k) => borders[k]);
     const inState = (keys, zoom) => (keys || []).filter((k) => shapes.some((shape) => touches(shape, tileBox(k, zoom))));
     const parts = [heat, best];
@@ -226,14 +243,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
     for (const [square, files] of [...wide].sort()) parts.push(await part(`overview-${square}`, await loadAll(files, true)));
 
     // Every detail around its spots.
-    const near = new Set(mine.flatMap((s) => [...spotTiles(s, routes.get(s.id))]));
-    const have = { zones: new Set(habitat.tiles), communities: new Set(habitat.tiles), private: new Set(habitat.privateTiles) };
-    const areas = new Map();
-    for (const k of [...near].sort()) {
-      const files = Object.keys(have).filter((kind) => have[kind].has(k)).map((kind) => `data/habitat/${kind}/${k}.json`);
-      if (files.length) areas.set(areaOf(k), [...(areas.get(areaOf(k)) || []), ...files]);
-    }
-    for (const [area, files] of areas) parts.push(await part(`habitat-${area}`, await loadAll(files, true)));
+    for (const square of new Set([...tilesOf(code_)].map((k) => squareOf(k)))) parts.push(detail.get(square) ?? null);
     parts.push(await part('trails', await loadAll(inState(trails.tiles, 12).map((k) => `data/trails/${k}.json`))));
 
     // Photos, if the small copies were made (scripts/packs/photos.py).
