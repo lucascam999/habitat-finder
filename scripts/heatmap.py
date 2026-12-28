@@ -149,7 +149,7 @@ def trim(rows):
 
 
 def build(sp, effort, mask):
-    raw = grid(ranges.where(sp, BOXES))
+    raw = grid(' OR '.join(ranges.where(sp, BOXES)))
     records = int(raw.sum())
     broad = bool(sp.get('threatened')) or records < THIN
     kind = effort['frog' if sp['taxon'] == 'frog' else 'reptile']

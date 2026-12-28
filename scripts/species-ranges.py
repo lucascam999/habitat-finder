@@ -84,6 +84,7 @@ BOXES = [
 ]
 CELL = 0.2
 MIN_RECORDS = 2
+ASK = 25  # boxes in one question: the Atlas refuses a longer address
 # Names the Atlas still files some of our species under.
 ALSO = {
     'diamond-python': ['Morelia spilota'], 'whites-skink': ['Liopholis whitii'],
@@ -189,11 +190,11 @@ def where(sp, boxes):
             use += [n for n, i in OTWAYS.items() if i == sp['id']]
         listed = ' OR '.join(f'"{n}"' for n in use)
         parts.append(f'(species:({listed}) AND decimalLatitude:[{south} TO {north}] AND decimalLongitude:[{west} TO {east}])')
-    return ' OR '.join(parts)
+    return parts
 
 
-def cells(sp):
-    params = [('q', where(sp, BOXES)), ('fq', 'year:[1980 TO *]'),
+def ask(sp, parts):
+    params = [('q', ' OR '.join(parts)), ('fq', 'year:[1980 TO *]'),
               ('pageSize', 0), ('facets', 'point-0.1'), ('flimit', 10000)]
     url = 'https://api.ala.org.au/occurrences/occurrences/search?' + urllib.parse.urlencode(params)
     for attempt in range(5):
@@ -207,8 +208,13 @@ def cells(sp):
                 raise SystemExit(f'{sp["id"]}: {err}')
             # 429 is the Atlas asking us to slow down: give it a proper rest.
             time.sleep((60 if getattr(err, 'code', 0) == 429 else 5) * (attempt + 1))
+    return found
+
+
+def cells(sp):
+    parts = where(sp, BOXES)
     counts = {}
-    for facet in found.get('facetResults') or []:
+    for facet in (f for i in range(0, len(parts), ASK) for f in ask(sp, parts[i:i + ASK]).get('facetResults') or []):
         for f in facet['fieldResult']:
             try:
                 lat, lng = (float(x) for x in f['label'].split(','))

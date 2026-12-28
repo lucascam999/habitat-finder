@@ -4029,6 +4029,14 @@
             "checked": "2026-12-28"
           }
         },
+        "wa": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr2201",
+            "title": "Western Australian threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
         "nsw": {
           "level": "V",
           "source": {
@@ -4079,6 +4087,14 @@
           "source": {
             "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
             "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "wa": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr2201",
+            "title": "Western Australian threatened list, copy in the Atlas of Living Australia",
             "checked": "2026-12-28"
           }
         },
@@ -4151,6 +4167,14 @@
             "checked": "2026-12-28"
           }
         },
+        "wa": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr2201",
+            "title": "Western Australian threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
         "nsw": {
           "level": "E",
           "source": {
@@ -4212,6 +4236,14 @@
             "checked": "2026-12-28"
           }
         },
+        "wa": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr2201",
+            "title": "Western Australian threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
         "nsw": {
           "level": "E",
           "source": {
@@ -4265,6 +4297,14 @@
             "checked": "2026-12-28"
           }
         },
+        "wa": {
+          "level": "E",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr2201",
+            "title": "Western Australian threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
         "nsw": {
           "level": "NL",
           "source": {
@@ -4315,6 +4355,14 @@
           "source": {
             "url": "https://lists.ala.org.au/speciesListItem/list/dr652",
             "title": "Queensland threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "wa": {
+          "level": "V",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr2201",
+            "title": "Western Australian threatened list, copy in the Atlas of Living Australia",
             "checked": "2026-12-28"
           }
         },
@@ -22114,6 +22162,16 @@
       "family": "Elapidae",
       "activity": "nocturnal",
       "threatened": false,
+      "status": {
+        "redList": {
+          "level": "NT",
+          "source": {
+            "url": "https://www.gbif.org/species/2450027",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 1403108,
       "notes": "Nocturnal (Storr and Johnstone 1983).",
       "sources": [
@@ -22259,6 +22317,16 @@
       "family": "Chelidae",
       "activity": "diurnal",
       "threatened": false,
+      "status": {
+        "redList": {
+          "level": "NT",
+          "source": {
+            "url": "https://www.gbif.org/species/2441974",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 1304684,
       "notes": "Kept with the day reptiles, like the Eastern Snake-necked Turtle.",
       "sources": [
@@ -22316,7 +22384,33 @@
       "taxon": "turtle",
       "family": "Chelidae",
       "activity": "diurnal",
-      "threatened": false,
+      "threatened": true,
+      "status": {
+        "wa": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr2201",
+            "title": "Western Australian threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "national": {
+          "level": "CE",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr656",
+            "title": "National (EPBC Act) threatened list, copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "CE",
+          "source": {
+            "url": "https://www.gbif.org/species/2442033",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 39607,
       "notes": "Never a target. No sites are shown.",
       "sources": [
@@ -22461,7 +22555,17 @@
       "taxon": "lizard",
       "family": "Diplodactylidae",
       "activity": "nocturnal",
-      "threatened": false,
+      "threatened": true,
+      "status": {
+        "redList": {
+          "level": "V",
+          "source": {
+            "url": "https://www.gbif.org/species/5959758",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 99348,
       "notes": "Kept with the night geckos, like its close relatives.",
       "sources": [
@@ -22491,6 +22595,24 @@
       "family": "Diplodactylidae",
       "activity": "nocturnal",
       "threatened": false,
+      "status": {
+        "sa": {
+          "level": "NT",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr653",
+            "title": "South Australian threatened list (listed as Rare), copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/5959771",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 33201,
       "notes": "Kept with the night geckos, like its close relatives.",
       "sources": [
@@ -22828,7 +22950,7 @@
     {
       "id": "two-toed-earless-skink",
       "commonName": "Two-toed Earless Skink",
-      "scientificName": "Hemiergis quadrilineatus",
+      "scientificName": "Hemiergis quadrilineata",
       "group": "dusk",
       "taxon": "lizard",
       "family": "Scincidae",
@@ -23037,6 +23159,24 @@
       "family": "Scincidae",
       "activity": "crepuscular",
       "threatened": false,
+      "status": {
+        "sa": {
+          "level": "NT",
+          "source": {
+            "url": "https://lists.ala.org.au/speciesListItem/list/dr653",
+            "title": "South Australian threatened list (listed as Rare), copy in the Atlas of Living Australia",
+            "checked": "2026-12-28"
+          }
+        },
+        "redList": {
+          "level": "LC",
+          "source": {
+            "url": "https://www.gbif.org/species/2464647",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 38225,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
       "sources": [
@@ -23094,7 +23234,17 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
-      "threatened": false,
+      "threatened": true,
+      "status": {
+        "redList": {
+          "level": "E",
+          "source": {
+            "url": "https://www.gbif.org/species/2464617",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 38201,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
       "sources": [
@@ -23181,7 +23331,17 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
-      "threatened": false,
+      "threatened": true,
+      "status": {
+        "redList": {
+          "level": "V",
+          "source": {
+            "url": "https://www.gbif.org/species/2464726",
+            "title": "IUCN Red List, through GBIF",
+            "checked": "2026-12-28"
+          }
+        }
+      },
       "inatTaxonId": 38232,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
       "sources": [

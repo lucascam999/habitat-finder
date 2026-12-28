@@ -157,6 +157,15 @@ def pollution_sources():
     return national.pollution_sources('WA', 500)
 
 
+def public(box):
+    """Land anyone may walk on, for the area finder."""
+    return [f for f in lands(box) if not shut(f['properties'])] + [feature(g, {}) for g in MAP.reserves(box) if not g.is_empty]
+
+
+def forests(box):
+    return made([f for f in lands(box) if f['properties']['leg_category'] == 'State Forest'], lambda p: {'stateforestname': (p['leg_name'] or 'STATE FOREST').upper()})
+
+
 BUILT = ('R2', 'E4')
 
 
@@ -164,9 +173,8 @@ def ground(box):
     """Public land, private land and vegetation for the habitat map."""
     geom = lambda f: national.sound(shape(f['geometry']))
     zone = {f: z['id'] for z in json.loads(ZONE_FILE.read_text())['zones'] for f in z['formations']}
-    public = [geom(f) for f in lands(box) if not shut(f['properties'])]
     veg = [(geom(f), zone.get(f['properties']['formation']), f['properties']['name'], f['properties']['formation'] or 'Not classified') for f in vegetation(box)]
-    return {'public': public + [g for g in MAP.reserves(box) if not g.is_empty], 'private': [geom(f) for f in zoning(box) if f['properties']['SYM_CODE'] in BUILT],
+    return {'public': [geom(f) for f in public(box)], 'private': [geom(f) for f in zoning(box) if f['properties']['SYM_CODE'] in BUILT],
             'lots': [geom(f) for f in lots(box)], 'veg': veg}
 
 

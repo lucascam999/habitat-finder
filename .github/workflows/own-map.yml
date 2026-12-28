@@ -47,6 +47,10 @@ jobs:
           if gh release download own-map -p heights.tar -D /tmp/old; then tar -xf /tmp/old/heights.tar -C /tmp/work && rm -r /tmp/old; fi
       - name: Fetch the South Australian map files (made by sa-maps.yml)
         run: mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
+      - name: Fetch the OpenStreetMap files for the states read from it (made by osm-maps.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p /tmp/osm-maps && gh release download habitat-data -p osm-maps.tar -O - | tar -xf - -C /tmp/osm-maps
       - name: Make the map
         env:
           SA_MAPS: /tmp/sa-maps

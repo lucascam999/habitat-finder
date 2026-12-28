@@ -36,6 +36,7 @@
             "vic": { "$ref": "#/$defs/listing", "description": "Flora and Fauna Guarantee Act 1988 (Victoria). Only when it is on that list." },
             "qld": { "$ref": "#/$defs/listing", "description": "Nature Conservation Act 1992 (Queensland), which also lists near threatened. Only when it is on that list." },
             "sa": { "$ref": "#/$defs/listing", "description": "National Parks and Wildlife Act 1972 (South Australia). What it calls Rare is saved as NT. Only when it is on that list." },
+            "wa": { "$ref": "#/$defs/listing", "description": "Biodiversity Conservation Act 2016 (Western Australia). Its priority species are not on this list. Only when it is on that list." },
             "national": { "$ref": "#/$defs/listing", "description": "Environment Protection and Biodiversity Conservation Act 1999." },
             "redList": { "$ref": "#/$defs/listing", "description": "IUCN Red List, worldwide. The only one of the three with near threatened, and it gives no legal protection." }
           }
