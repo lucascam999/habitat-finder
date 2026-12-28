@@ -60,7 +60,15 @@ def verge_zones(path):
     near = line.buffer(0.0008)
     with ThreadPoolExecutor(3) as pool:
         found = pool.map(lambda c: veg((c[0] * CELL, c[1] * CELL, (c[0] + 1) * CELL, (c[1] + 1) * CELL)), sorted(cells))
-        return [(g.intersection(near), z) for part in found for g, z, *_ in part if z and g.intersects(near)]
+        return [(g.intersection(near), z) for part in found for g, z in map(shape_and_zone, part) if z and g.intersects(near)]
+
+
+def shape_and_zone(patch):
+    """Queensland's list names the habitat itself. The other states give a map feature with its formation."""
+    if not isinstance(patch, dict): return patch[0], patch[1]
+    zones = json.loads((ROOT / 'data' / 'habitat-zones.json').read_text())['zones']
+    form = patch['properties'].get('formation')
+    return shape(patch['geometry']), next((z['id'] for z in zones if form in z['formations']), None)
 
 
 def mix_of(path, tiles, zoom, reach=10, extra=None):

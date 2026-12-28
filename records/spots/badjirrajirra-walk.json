@@ -1,0 +1,159 @@
+{
+  "id": "badjirrajirra-walk",
+  "name": "Badjirrajirra Walk",
+  "subareaId": "wa-cape-range",
+  "location": {
+    "lat": -22.076,
+    "lng": 114.016,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Thomas Carter Lookout car park",
+    "lat": -22.09084,
+    "lng": 114.00993,
+    "note": "The car park at the lookout on Charles Knife Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 5
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "cape-range-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Badjirrajirra Walk",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/site/charles-knife-canyon",
+      "title": "Parks and Wildlife Service WA: Charles Knife Canyon and the Badjirrajirra Walk",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-22.076&lng=114.016&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 19,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Spinifex on limestone",
+      "habitat": "spinifex",
+      "targets": [
+        {
+          "speciesId": "pilbara-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "north-west-cape-gehyra",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ridge-tailed-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "rock-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shaded-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 6.8,
+    "ascentM": 75,
+    "surface": "Rough limestone track"
+  },
+  "howTo": [
+    "Look for tiny geckos on the outer stems of spinifex and the stones beside it.",
+    "Look beside spinifex clumps for death adders and pygmy pythons, from the middle of the track.",
+    "Shine limestone ledges and boulders for geckos. Look only.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Sharp, uneven limestone and steep gullies: best for people who know rough tracks",
+    "The road up runs along narrow ridges with steep sides: drive it slowly and before dark",
+    "Mulga Snakes, brown snakes and death adders live here: watch where you put your feet and keep well back",
+    "Dangerously hot from October to April, often above 40 degrees: go at night or at first light, and carry at least 4 litres of water each",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/site/charles-knife-canyon",
+        "title": "Parks and Wildlife Service WA: Charles Knife Canyon and the Badjirrajirra Walk",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-22.076&lng=114.016&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Cape Range National Park",
+  "state": "WA"
+}
