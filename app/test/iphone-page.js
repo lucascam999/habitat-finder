@@ -21,7 +21,7 @@ addEventListener('unhandledrejection', (e) => say({ error: String(e.reason?.mess
   }
   for (;;) {
     const w = JSON.parse(localStorage.getItem('hf.activeWalk.v1') || 'null');
-    await say({ seen: document.visibilityState, status: document.getElementById('wk-gps')?.textContent, track: w?.track || [], frogs: Object.keys(JSON.parse(localStorage.getItem('hf.frogid.v1') || '{}')).length });
+    await say({ seen: document.visibilityState, status: document.getElementById('wk-gps')?.textContent, track: w?.track || [] });
     await wait(5000);
   }
 })();

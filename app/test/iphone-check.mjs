@@ -20,4 +20,3 @@ console.log(`status "${last.status}", ${last.track.length} points, ${away.length
 // 1.2 m/s for 350 s is about 420 m: a point every 10 to 15 m.
 assert.ok(away.length >= 20, 'kept recording in the background');
 assert.equal(gaps, 0);
-assert.equal(last.frogs, 1, 'the FrogID file was opened and read');

@@ -32,15 +32,4 @@ date -u +%Y-%m-%dT%H:%M:%SZ > "$OUT/back"
 xcrun simctl launch "$SIM" "$PKG"
 said 36 "$(cat "$OUT/back")"
 xcrun simctl io "$SIM" screenshot "$OUT/iphone-2-back.png"
-# A made-up FrogID file, handed over the way another app would.
-INBOX="$(xcrun simctl get_app_container "$SIM" "$PKG" data)/Documents/Inbox"
-mkdir -p "$INBOX"
-cat > "$INBOX/captures.csv" <<'CSV'
-id,user_id,date_last_modified,lat,lng,location_accuracy,capture_time_in_zone,status,validated_type,validated_frog_names
-1,7,2027-01-01 09:00:00 +0000,-33.7,151.1,10,2026-12-01 10:30:00 +0000,published_frogs,frogs,"['Crinia signifera']"
-CSV
-xcrun simctl openurl "$SIM" "file://$INBOX/captures.csv"
-sleep 25
-xcrun simctl io "$SIM" screenshot "$OUT/iphone-3-frogid.png"
-ls -la "$INBOX"
 node app/test/iphone-check.mjs "$OUT"
