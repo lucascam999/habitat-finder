@@ -10,13 +10,13 @@ WORK=$(cd "$1" && pwd); OUT=$(cd "$2" && pwd)
 
 OSM=https://download.openstreetmap.fr/extracts/oceania/australia
 JAR="$WORK/planetiler-0.12.0.jar"
-BOUNDS=129,-40,155.2,-9 # the mainland and its sea, not Lord Howe Island (heights.py has the same)
+BOUNDS=$(node -e "import('$HERE/bundle.mjs').then((m) => console.log(m.BOUNDS.join()))") # Australia and the sea around it
 get() { [ -f "$2" ] || { curl -sSfL --retry 5 --retry-all-errors -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
 
 get https://github.com/onthegomap/planetiler/releases/download/v0.12.0/planetiler.jar "$JAR"
 get https://osmdata.openstreetmap.de/download/water-polygons-split-4326.zip "$WORK/sea.zip"
 if [ ! -f "$WORK/osm.pbf" ]; then
-  for s in new_south_wales australian_capital_territory victoria queensland south_australia; do get "$OSM/$s-latest.osm.pbf" "$WORK/$s.osm.pbf"; done
+  for s in new_south_wales australian_capital_territory victoria queensland south_australia western_australia northern_territory tasmania; do get "$OSM/$s-latest.osm.pbf" "$WORK/$s.osm.pbf"; done
   osmium merge "$WORK"/*.osm.pbf -o "$WORK/merged.pbf" --overwrite
   # The states are saved minutes apart: keep the newest copy of anything on a border.
   osmium time-filter "$WORK/merged.pbf" -f pbf -o "$WORK/osm.pbf" --overwrite
@@ -25,13 +25,13 @@ fi
 
 node "$HERE/near.mjs" "$WORK/near.json"
 python3 -I "$HERE/creeks.py" "$WORK"
-python3 -I "$HERE/cover.py" "$WORK"
 [ -f "$WORK/lines.mbtiles" ] && [ -d "$WORK/shade" ] || python3 -I "$HERE/heights.py" "$WORK"
 
 mkdir -p "$WORK/classes" "$WORK/none"
 javac -proc:none -implicit:none -sourcepath "$WORK/none" -cp "$JAR" -d "$WORK/classes" "$HERE/HerpMap.java"
-for what in base lines; do
+for what in base world lines; do
   [ "$what" = lines ] && [ -f "$WORK/lines.mbtiles" ] && continue
-  java -Xmx7g -cp "$JAR:$WORK/classes" HerpMap --what=$what --work="$WORK" --output="$WORK/$what.mbtiles" --bounds=$BOUNDS --tmpdir="$WORK/tmp" --force
+  around="--bounds=$BOUNDS"; [ "$what" = world ] && around="--bounds=-180,-85,180,85 --maxzoom=6"
+  java -Xmx7g -cp "$JAR:$WORK/classes" HerpMap --what=$what --work="$WORK" --output="$WORK/$what.mbtiles" $around --tmpdir="$WORK/tmp" --force
 done
 node "$HERE/bundle.mjs" "$WORK" "$OUT"

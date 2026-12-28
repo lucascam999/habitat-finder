@@ -8,7 +8,7 @@ const SHADE = Buffer.from('UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAgA0JaQAA3AA/
 
 /** Writes it to `dir`, the way scripts/own-map/bundle.mjs does. */
 export function madeUpMap(dir) {
-  const { add, saveAll, finish } = partsWriter(dir);
+  const { add, saveAll, finish } = partsWriter(dir, [150, -34.5, 152, -33]);
   const line = (k, at, n) => ({ props: { k, n }, rings: [[0, at, 2000, at + 300, 4096, at]] });
   const base = Buffer.concat([writeLines('road', 4096, [line('track', 1000, 'Made Up Trail'), line('major', 3000, 'Made Up Road')]), writeLines('stream', 4096, [line('creek', 2000, 'Made Up Creek')])]);
   const heights = writeLines('contour', 1024, [{ props: { h: 100 }, rings: [[0, 100, 1024, 160]] }, { props: { h: 120 }, rings: [[0, 200, 1024, 260]] }]);
