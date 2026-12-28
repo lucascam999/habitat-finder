@@ -3,8 +3,8 @@
   "name": "Mount Spec Road, lower end",
   "subareaId": "paluma",
   "location": {
-    "lat": -19.001,
-    "lng": 146.282,
+    "lat": -19,
+    "lng": 146.284,
     "precision": "area"
   },
   "parking": {
@@ -41,7 +41,7 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-19.001&lng=146.282&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-19.0&lng=146.284&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-28"
     },
@@ -56,6 +56,11 @@
       "habitat": "woodland-ridge",
       "targets": [
         {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
           "speciesId": "striped-rocket-frog",
           "group": "frogs",
           "likelihood": "possible"
@@ -67,11 +72,6 @@
         },
         {
           "speciesId": "ornate-burrowing-frog",
-          "group": "frogs",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "ruddy-tree-frog",
           "group": "frogs",
           "likelihood": "possible"
         },
@@ -131,6 +131,11 @@
           "likelihood": "likely"
         },
         {
+          "speciesId": "coastal-taipan",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
           "speciesId": "frilled-lizard",
           "group": "dusk",
           "likelihood": "possible"
@@ -157,11 +162,6 @@
         },
         {
           "speciesId": "yellow-faced-whipsnake",
-          "group": "dusk",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "coastal-taipan",
           "group": "dusk",
           "likelihood": "possible"
         },
@@ -201,17 +201,17 @@
           "likelihood": "possible"
         },
         {
-          "speciesId": "tree-base-litter-skink",
-          "group": "dusk",
-          "likelihood": "possible"
-        },
-        {
           "speciesId": "burtons-legless-lizard",
           "group": "dusk",
           "likelihood": "occasional"
         },
         {
           "speciesId": "tommy-roundhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-base-litter-skink",
           "group": "dusk",
           "likelihood": "occasional"
         }
@@ -238,11 +238,6 @@
         },
         {
           "speciesId": "orange-thighed-tree-frog",
-          "group": "frogs",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "mottled-barred-frog",
           "group": "frogs",
           "likelihood": "possible"
         },
@@ -347,7 +342,7 @@
         "checked": "2026-12-27"
       },
       {
-        "url": "https://www.inaturalist.org/observations?lat=-19.001&lng=146.282&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "url": "https://www.inaturalist.org/observations?lat=-19.0&lng=146.284&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
         "title": "iNaturalist: research-grade herp records within 3000 m",
         "checked": "2026-12-28"
       }

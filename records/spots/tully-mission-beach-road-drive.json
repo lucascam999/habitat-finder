@@ -3,8 +3,8 @@
   "name": "Tully to Mission Beach Road",
   "subareaId": "mission-beach",
   "location": {
-    "lat": -17.922,
-    "lng": 146.068,
+    "lat": -17.911,
+    "lng": 146.076,
     "precision": "area"
   },
   "parking": {
@@ -41,7 +41,7 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-17.922&lng=146.068&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-17.911&lng=146.076&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-28"
     },
@@ -56,17 +56,17 @@
       "habitat": "wet-forest-gully",
       "targets": [
         {
-          "speciesId": "dainty-tree-frog",
+          "speciesId": "northern-stony-creek-frog",
           "group": "frogs",
-          "likelihood": "possible"
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-ornate-nursery-frog",
+          "group": "frogs",
+          "likelihood": "likely"
         },
         {
           "speciesId": "white-lipped-tree-frog",
-          "group": "frogs",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "northern-stony-creek-frog",
           "group": "frogs",
           "likelihood": "possible"
         },
@@ -76,9 +76,14 @@
           "likelihood": "possible"
         },
         {
-          "speciesId": "southern-ornate-nursery-frog",
+          "speciesId": "dainty-tree-frog",
           "group": "frogs",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "likely"
         },
         {
           "speciesId": "brown-tree-snake",
@@ -86,7 +91,7 @@
           "likelihood": "possible"
         },
         {
-          "speciesId": "australian-scrub-python",
+          "speciesId": "northern-dwarf-crowned-snake",
           "group": "snakes",
           "likelihood": "possible"
         },
@@ -96,12 +101,42 @@
           "likelihood": "possible"
         },
         {
-          "speciesId": "lace-monitor",
+          "speciesId": "boyds-forest-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-lipped-shadeskink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-red-throated-rainbow-skink",
           "group": "dusk",
           "likelihood": "likely"
         },
         {
           "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "closed-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
           "group": "dusk",
           "likelihood": "possible"
         },
@@ -111,22 +146,12 @@
           "likelihood": "possible"
         },
         {
-          "speciesId": "boyds-forest-dragon",
+          "speciesId": "keelback",
           "group": "dusk",
           "likelihood": "possible"
         },
         {
-          "speciesId": "pale-lipped-shadeskink",
-          "group": "dusk",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "closed-litter-rainbow-skink",
-          "group": "dusk",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "southern-red-throated-rainbow-skink",
+          "speciesId": "fine-spotted-mulch-skink",
           "group": "dusk",
           "likelihood": "occasional"
         }
@@ -139,17 +164,12 @@
         {
           "speciesId": "green-tree-frog",
           "group": "frogs",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "striped-marsh-frog",
-          "group": "frogs",
-          "likelihood": "possible"
+          "likelihood": "likely"
         },
         {
           "speciesId": "ruddy-tree-frog",
           "group": "frogs",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "eastern-dwarf-tree-frog",
@@ -157,7 +177,12 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "northern-laughing-tree-frog",
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-frog",
           "group": "frogs",
           "likelihood": "occasional"
         },
@@ -167,19 +192,14 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "red-bellied-black-snake",
+          "speciesId": "saw-shelled-turtle",
           "group": "dusk",
-          "likelihood": "possible"
-        },
-        {
-          "speciesId": "eastern-water-skink",
-          "group": "dusk",
-          "likelihood": "occasional"
+          "likelihood": "likely"
         },
         {
           "speciesId": "yellow-spotted-monitor",
           "group": "dusk",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         }
       ]
     }
@@ -232,7 +252,7 @@
         "checked": "2026-12-27"
       },
       {
-        "url": "https://www.inaturalist.org/observations?lat=-17.922&lng=146.068&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "url": "https://www.inaturalist.org/observations?lat=-17.911&lng=146.076&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
         "title": "iNaturalist: research-grade herp records within 3000 m",
         "checked": "2026-12-28"
       }

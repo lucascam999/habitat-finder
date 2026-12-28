@@ -2,7 +2,7 @@
   "id": "mount-spec-road-lower",
   "asOf": "2026-12-28",
   "radiusKm": 3,
-  "herpTotal": 114,
+  "herpTotal": 116,
   "species": [
     {
       "id": "australian-scrub-python",
@@ -149,6 +149,11 @@
       "last90": 0
     },
     {
+      "id": "ruddy-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "small-eyed-snake",
       "allTime": 1,
       "last90": 0,
@@ -167,7 +172,7 @@
     },
     {
       "id": "spotted-python",
-      "allTime": 3,
+      "allTime": 4,
       "last90": 0,
       "visits": 1
     },
@@ -194,5 +199,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-19.001&lng=146.282&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-19&lng=146.284&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

@@ -2,8 +2,13 @@
   "id": "mountview-drive-barringha",
   "asOf": "2026-12-28",
   "radiusKm": 3,
-  "herpTotal": 9,
+  "herpTotal": 11,
   "species": [
+    {
+      "id": "black-striped-snake",
+      "allTime": 1,
+      "last90": 0
+    },
     {
       "id": "brown-tree-snake",
       "allTime": 2,
@@ -17,11 +22,16 @@
     },
     {
       "id": "common-tree-snake",
-      "allTime": 2,
+      "allTime": 1,
       "last90": 0
     },
     {
       "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-dwarf-tree-frog",
       "allTime": 1,
       "last90": 0
     },
@@ -34,7 +44,12 @@
       "id": "lined-rainbow-skink",
       "allTime": 1,
       "last90": 0
+    },
+    {
+      "id": "red-naped-snake",
+      "allTime": 1,
+      "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-19.568&lng=146.903&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-19.558&lng=146.896&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
