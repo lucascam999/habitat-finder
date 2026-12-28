@@ -57,6 +57,11 @@ BOXES = [
     (-240, -234, 1488, 1494),  # Blackdown Tableland
     (-236, -230, 1502, 1510),  # Rockhampton
     (-158, -152, 1450, 1456),  # Cooktown
+    (-256, -248, 1524, 1532),  # Woodgate and Hervey Bay
+    (-206, -200, 1440, 1448),  # Porcupine Gorge
+    (-260, -254, 1518, 1524),  # Mount Walsh
+    (-278, -270, 1508, 1514),  # Lake Broadwater
+    (-260, -254, 1508, 1514),  # Auburn River
     (-174, -170, 1442, 1448),  # Chillagoe
     (-392, -382, 1430, 1444),  # Otways: Anglesea to Moonlight Head (28 Dec)
     (-392, -388, 1460, 1466),  # Victoria: Wilsons Promontory

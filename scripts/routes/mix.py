@@ -7,7 +7,8 @@ Routes in a new area are often built before the area's habitat map, so their
 habitatMix says "none" all the way. Run this once the map is out (unpack
 habitat.tar.gz from the habitat-data release into habitatDir). With no ids it
 does every route whose mix is empty. Sampling matches build.py: every 20 m,
-a zone within 10 m counts.
+a zone within 10 m counts. A night drive whose road reserve is too wide for
+that takes the nearest zone within 40 m: the bush on the verge.
 """
 import json, math, sys
 from pathlib import Path
@@ -37,7 +38,7 @@ def bounds(t, zoom):
     return x / n * 360 - 180, lat(y + 1), (x + 1) / n * 360 - 180, lat(y)
 
 
-def mix_of(path, tiles, zoom):
+def mix_of(path, tiles, zoom, reach=10):
     kx = 111320 * math.cos(math.radians(path[0][0]))
     line = LineString([(lng * kx, lat * KY) for lat, lng in path])
     lats, lngs = [p[0] for p in path], [p[1] for p in path]
@@ -48,7 +49,8 @@ def mix_of(path, tiles, zoom):
     d = 0.0
     while d <= line.length:
         p = line.interpolate(d)
-        hit = next((zones[i][1] for i in tree.query(p.buffer(10)) if zones[i][0].distance(p) <= 10), 'none')
+        near_p = [(zones[i][0].distance(p), zones[i][1]) for i in tree.query(p.buffer(reach))]
+        hit = next((z for d_, z in (near_p if reach == 10 else sorted(near_p)) if d_ <= reach), 'none')
         mix[hit] = mix.get(hit, 0) + 1
         n += 1
         d += 20
@@ -64,6 +66,7 @@ def main():
         for o in r['options']:
             if (r['id'] not in only) if only else (o.get('habitatMix') != {'none': 100}): continue
             mix = mix_of(o['path'], index['tiles'], index['tileZoom'])
+            if mix == {'none': 100} and o['mode'] == 'cruise': mix = mix_of(o['path'], index['tiles'], index['tileZoom'], 40)
             print(r['id'], o['id'], mix)
             if mix != o.get('habitatMix'):
                 o['habitatMix'] = mix
