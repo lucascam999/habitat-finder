@@ -29,7 +29,8 @@ export function creditLine({ by, licence, page, from = 'original photo' }) {
     el('span', {}, link(licenceUrl(licence), licence), ', ', link(page, from)));
 }
 
-const TRIES = [2000, 6000, 15000];
+// The later ones are for when the website turns a phone away for asking too much, which can last minutes.
+const TRIES = [2000, 6000, 15000, 45000, 120000];
 
 /**
  * A photo that failed to load is asked for again a few times, and when the
