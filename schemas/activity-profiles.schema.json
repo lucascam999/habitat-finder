@@ -12,6 +12,8 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "season": { "description": "Jan to Dec, 1 = the species' best month. Records per month divided by all-taxa records per month (target-group effort correction), smoothed, blended with the group curve when records are few, and with calling records for frogs where available.", "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/unit" } },
+        "seasonBase": { "description": "Frogs only: the season before FrogID's calendar was averaged in (scripts/frogid/seasons.mjs). The app never reads it.", "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/unit" } },
+        "afterSunsetBase": { "description": "As seasonBase, for afterSunset.", "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/unit" } },
         "hour": { "description": "Local hour 0 to 23, 1 = the species' best hour, effort corrected the same way.", "type": "array", "minItems": 24, "maxItems": 24, "items": { "$ref": "#/$defs/unit" } },
         "afterSunset": { "description": "By hour after that day's sunset: 12 one-hour bins from 2 hours before sunset, 1 = the best of them, effort corrected the same way. Optional: without it the best times chart leaves the species' time of night flat.", "type": "array", "minItems": 12, "maxItems": 12, "items": { "$ref": "#/$defs/unit" } },
         "share": { "description": "Share of all herp records in the region that are this species.", "$ref": "#/$defs/unit" },

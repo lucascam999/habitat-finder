@@ -3005,6 +3005,48 @@
           "checked": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "frogid-sydney-weather-fit",
+      "citation": "Herp Finder analysis (scripts/frogid/fit-weather.py) of the FrogID dataset 7.0: Australian Museum (2026), FrogID, occurrence dataset, doi.org/10.15468/wazqft, through the Atlas of Living Australia, CC BY-NC 4.0. Sydney records, Nov 2017 to Nov 2024, one per person, evening and 2 km square, matched to Open-Meteo historical weather at 33.75 S 151.1 E. Written up in docs/research/frogid-data.md.",
+      "kind": "reference",
+      "status": "full-text",
+      "region": "Greater Sydney",
+      "findings": [
+        {
+          "text": "Peron’s, Green, Leaf Green and Verreaux’s Tree Frogs and the Striped Marsh Frog each got their own temperature and rain curves. Built on nights to 2022 and checked on iNaturalist finds from 2023 on, all five did better than the curves used before.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "rain"
+          ]
+        },
+        {
+          "text": "For the Common Eastern Froglet, Eastern Dwarf Tree Frog, Screaming Tree Frog and Red-crowned Toadlet the curves already used matched the finds better, so they were kept.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "FrogID records calling, so a silent frog is missed. The gains on finds are small. The curves say how a frog differs from other frogs, laid over the group curve. The five were picked on the same finds they were checked on, which flatters them a little. One weather point stands for all of Sydney.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.15468/wazqft",
+          "title": "FrogID dataset, Australian Museum",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://open-meteo.com/en/docs/historical-weather-api",
+          "title": "Open-Meteo historical weather",
+          "checked": "2026-12-28"
+        }
+      ]
     }
   ]
 }

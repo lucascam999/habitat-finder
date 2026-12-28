@@ -12,7 +12,7 @@ import { inatLifeRows } from '../../src/inat-life.js';
 const HEAD = 'id,user_id,date_last_modified,lat,lng,location_accuracy,capture_time_in_zone,call_audio,state,status,validated_type,not_a_frog_type,validated_frog_names,date_validated,note,validator_comment,null_record,is_bam';
 const row = ({ id, user = '7', changed = '2026-02-01 09:00:00 +1100', lat = '-30.00000', at = '2026-01-02 21:30:00 +1100', status = 'published_frogs', type = 'frogs', names = "['Aus bus']", comment = '' }) => `${id},${user},${changed},${lat},140.00000,12.5,${at},https://example.org/a.aac,NSW,${status},${type},,"${names}",,,"${comment}",False,False`;
 const csv = (...rows) => ['"A note, with a comma, about the data."', HEAD, ...rows.map(row)].join('\n');
-const species = [{ id: 'a', group: 'frogs', scientificName: 'Aus bus' }, { id: 'b', group: 'frogs', scientificName: 'Cus dochrous' }, { id: 'p1', group: 'frogs', scientificName: 'Dus peronii' }, { id: 'p2', group: 'frogs', scientificName: 'Eus peronii' }, { id: 's', group: 'snakes', scientificName: 'Fus gus' }];
+const species = [{ id: 'a', group: 'frogs', scientificName: 'Aus bus' }, { id: 'b', group: 'frogs', scientificName: 'Cus dochrous', family: 'Pelodryadidae' }, { id: 'p1', group: 'frogs', scientificName: 'Dus peronii' }, { id: 'p2', group: 'frogs', scientificName: 'Eus peronii' }, { id: 's', group: 'snakes', scientificName: 'Fus gus' }];
 const match = frogMatcher(species);
 
 test('CSV: quotes, commas, doubled quotes and new lines inside a cell', () => {
@@ -55,7 +55,9 @@ test('a newer file updates the same captures and never doubles them', () => {
 
 test('frog names: exact, or one clear match under another genus', () => {
   assert.equal(match('Aus bus'), 'a');
-  assert.equal(match('Oldus dochroa'), 'b');
+  assert.equal(match('Cus dochroa'), 'b', 'another ending');
+  assert.equal(match('Litoria dochroa'), 'b', 'a tree frog FrogID still keeps in Litoria');
+  assert.equal(match('Oldus dochroa'), null, 'the same ending in another genus is another animal');
   assert.equal(match('Oldus peronii'), null);
   assert.equal(match('Fus gus'), null);
 });

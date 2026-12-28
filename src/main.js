@@ -7,6 +7,7 @@ import { loadAll, dataDir, fetchJson } from './load.js';
 import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
 import { ALL_ROUTES, createRouteLines } from './route-lines.js';
 import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
+import { localRecords } from './frogid-records.js';
 import { kmBetween } from './data.js';
 import { createScorer } from './scores.js';
 import { LEARN_KEY } from './scoring/learn.js';
@@ -1081,7 +1082,7 @@ function openSpot(id, optionId, fit = true) {
     rockTypes: appData['rock-types'] || [],
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
-    localRecord: (appData['local-records'] || []).find((r) => r.id === id) || null,
+    localRecord: localRecords(appData).get(id) || null,
     parkSpecies: dataDir() === 'data' ? loadParkSpecies : null,
     suited: row ? Object.values(row.score.groups).flatMap((g) => g.species) : null,
     night: row?.score.night,

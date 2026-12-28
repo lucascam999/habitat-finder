@@ -584,9 +584,8 @@
         },
         {
           "id": "ground-frogs",
-          "label": "Froglets and marsh frogs",
+          "label": "Marsh frogs",
           "species": [
-            "striped-marsh-frog",
             "spotted-marsh-frog"
           ],
           "why": "Ground-calling pond frogs rose more with rain than frogs as a whole in the Sydney fit (share 1.9 times higher after 5 to 15 mm in 3 days, 2.2 times after 30 mm or more).",
@@ -682,13 +681,9 @@
           "id": "tree-frogs",
           "label": "Tree frogs",
           "species": [
-            "perons-tree-frog",
-            "leaf-green-tree-frog",
-            "green-tree-frog",
-            "verreauxs-tree-frog",
             "blue-mountains-tree-frog"
           ],
-          "why": "Common tree frogs barely change with recent rain: their share of night frog records fell as rain rose, almost cancelling the frog group's rise, so warm nights matter more than wet ones for them. Blue Mountains Tree Frog (added 25 Dec 2026) shows the same: in the mountains its share of evening frog records did not rise with 3-day rain and fell after 30 mm or more, as its breeding streams flood.",
+          "why": "Some tree frogs barely change with recent rain: their share of night frog records fell as rain rose, almost cancelling the frog group's rise, so warm nights matter more than wet ones for them. Blue Mountains Tree Frog (added 25 Dec 2026) shows the same: in the mountains its share of evening frog records did not rise with 3-day rain and fell after 30 mm or more, as its breeding streams flood.",
           "evidence": [
             "lemckert-penman-mahony-2013",
             "inat-sydney-guild-fit",
@@ -767,6 +762,451 @@
               "evidence": [
                 "inat-sydney-target-fit",
                 "frogid-species-pages"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "striped-marsh-frog",
+          "label": "Striped Marsh Frog",
+          "species": [
+            "striped-marsh-frog"
+          ],
+          "why": "Its own temperature and rain curves from 21,618 FrogID nights, named by FrogID's experts. Built on nights to 2022, they matched iNaturalist finds from 2023 on better than the curves used before.",
+          "evidence": [
+            "frogid-sydney-weather-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Evening temperature",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.09
+                ],
+                [
+                  13,
+                  0.24
+                ],
+                [
+                  16,
+                  0.45
+                ],
+                [
+                  19,
+                  0.56
+                ],
+                [
+                  22,
+                  0.68
+                ],
+                [
+                  25,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (21,618 nights it was recorded): its share of all frogs recorded, by evening temperature, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.46
+                ],
+                [
+                  5,
+                  0.66
+                ],
+                [
+                  15,
+                  0.76
+                ],
+                [
+                  35,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (21,618 nights it was recorded): its share of all frogs recorded, by rain in the last 3 days, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "rain240",
+              "label": "Rain in the last 10 days",
+              "input": "rain240",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.86
+                ],
+                [
+                  20,
+                  0.93
+                ],
+                [
+                  60,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (21,618 nights it was recorded): its share of all frogs recorded, by rain in the last 10 days, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "perons-tree-frog",
+          "label": "Peron’s Tree Frog",
+          "species": [
+            "perons-tree-frog"
+          ],
+          "why": "Its own temperature and rain curves from 16,470 FrogID nights, named by FrogID's experts. Built on nights to 2022, they matched iNaturalist finds from 2023 on better than the curves used before.",
+          "evidence": [
+            "frogid-sydney-weather-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Evening temperature",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.06
+                ],
+                [
+                  13,
+                  0.16
+                ],
+                [
+                  16,
+                  0.44
+                ],
+                [
+                  19,
+                  0.56
+                ],
+                [
+                  22,
+                  0.7
+                ],
+                [
+                  25,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (16,470 nights it was recorded): its share of all frogs recorded, by evening temperature, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.64
+                ],
+                [
+                  5,
+                  0.91
+                ],
+                [
+                  15,
+                  0.95
+                ],
+                [
+                  35,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (16,470 nights it was recorded): its share of all frogs recorded, by rain in the last 3 days, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leaf-green-tree-frog",
+          "label": "Leaf Green Tree Frog",
+          "species": [
+            "leaf-green-tree-frog"
+          ],
+          "why": "Its own temperature and rain curves from 1,951 FrogID nights, named by FrogID's experts. Built on nights to 2022, they matched iNaturalist finds from 2023 on better than the curves used before.",
+          "evidence": [
+            "frogid-sydney-weather-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Evening temperature",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.11
+                ],
+                [
+                  13,
+                  0.29
+                ],
+                [
+                  16,
+                  0.5
+                ],
+                [
+                  19,
+                  0.59
+                ],
+                [
+                  22,
+                  0.56
+                ],
+                [
+                  25,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (1,951 nights it was recorded): its share of all frogs recorded, by evening temperature, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.75
+                ],
+                [
+                  5,
+                  0.89
+                ],
+                [
+                  15,
+                  0.97
+                ],
+                [
+                  35,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (1,951 nights it was recorded): its share of all frogs recorded, by rain in the last 3 days, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "green-tree-frog",
+          "label": "Green Tree Frog",
+          "species": [
+            "green-tree-frog"
+          ],
+          "why": "Its own temperature and rain curves from 747 FrogID nights, named by FrogID's experts. Built on nights to 2022, they matched iNaturalist finds from 2023 on better than the curves used before.",
+          "evidence": [
+            "frogid-sydney-weather-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Evening temperature",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.17
+                ],
+                [
+                  13,
+                  0.16
+                ],
+                [
+                  16,
+                  0.4
+                ],
+                [
+                  19,
+                  0.68
+                ],
+                [
+                  22,
+                  0.76
+                ],
+                [
+                  25,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (747 nights it was recorded): its share of all frogs recorded, by evening temperature, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.26
+                ],
+                [
+                  5,
+                  0.48
+                ],
+                [
+                  15,
+                  0.76
+                ],
+                [
+                  35,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (747 nights it was recorded): its share of all frogs recorded, by rain in the last 3 days, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "rain240",
+              "label": "Rain in the last 10 days",
+              "input": "rain240",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.8
+                ],
+                [
+                  20,
+                  0.96
+                ],
+                [
+                  60,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (747 nights it was recorded): its share of all frogs recorded, by rain in the last 10 days, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verreauxs-tree-frog",
+          "label": "Verreaux’s Tree Frog",
+          "species": [
+            "verreauxs-tree-frog"
+          ],
+          "why": "Its own temperature and rain curves from 1,699 FrogID nights, named by FrogID's experts. Built on nights to 2022, they matched iNaturalist finds from 2023 on better than the curves used before.",
+          "evidence": [
+            "frogid-sydney-weather-fit"
+          ],
+          "factors": [
+            {
+              "key": "temp",
+              "label": "Evening temperature",
+              "input": "tempWindow",
+              "affects": "activity",
+              "points": [
+                [
+                  10,
+                  0.27
+                ],
+                [
+                  13,
+                  0.38
+                ],
+                [
+                  16,
+                  0.55
+                ],
+                [
+                  19,
+                  0.67
+                ],
+                [
+                  22,
+                  0.63
+                ],
+                [
+                  25,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (1,699 nights it was recorded): its share of all frogs recorded, by evening temperature, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
+              ]
+            },
+            {
+              "key": "rain72",
+              "label": "Rain in the last 3 days",
+              "input": "rain72",
+              "affects": "activity",
+              "points": [
+                [
+                  0,
+                  0.45
+                ],
+                [
+                  5,
+                  0.69
+                ],
+                [
+                  15,
+                  0.8
+                ],
+                [
+                  35,
+                  1.0
+                ]
+              ],
+              "judgementCall": false,
+              "why": "FrogID, Sydney, Nov 2017 to Nov 2024 (1,699 nights it was recorded): its share of all frogs recorded, by rain in the last 3 days, within season. Halved, then laid over the frog group's own curve and scaled so the best is 1.",
+              "evidence": [
+                "frogid-sydney-weather-fit"
               ]
             }
           ]
