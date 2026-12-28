@@ -1,0 +1,244 @@
+{
+  "id": "mandu-mandu-gorge",
+  "name": "Mandu Mandu Gorge",
+  "subareaId": "wa-cape-range",
+  "location": {
+    "lat": -22.151,
+    "lng": 113.888,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mandu Mandu Gorge car park",
+    "lat": -22.1499,
+    "lng": 113.88214,
+    "note": "The car park at the mouth of the gorge.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 1
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "cape-range-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mandu Mandu Gorge Track",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/site/mandu-mandu-gorge",
+      "title": "Parks and Wildlife Service WA: Mandu Mandu Gorge",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-22.151&lng=113.888&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 53,
+    "last90Days": 4,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Spinifex on limestone",
+      "habitat": "spinifex",
+      "targets": [
+        {
+          "speciesId": "childrens-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mulga-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pilbara-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "black-headed-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pygmy-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cape-range-clawless-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-fat-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-tree-dtella",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "north-west-cape-gehyra",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pilbara-ground-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "smooth-knob-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perentie",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ridge-tailed-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-netted-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "excitable-delma",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leopard-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "rock-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shaded-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cape-range-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.5,
+    "ascentM": 27,
+    "surface": "Loose river stones"
+  },
+  "howTo": [
+    "Shine limestone ledges and boulders for geckos. Look only.",
+    "Look beside spinifex clumps for death adders and pygmy pythons, from the middle of the track.",
+    "Look for tiny geckos on the outer stems of spinifex and the stones beside it.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Turn back where the track starts to climb: the rest of the loop runs along the cliff top",
+    "Loose stones the whole way, so wear solid boots",
+    "Mulga Snakes, brown snakes and death adders live here: watch where you put your feet and keep well back",
+    "Dangerously hot from October to April, often above 40 degrees: go at night or at first light, and carry at least 4 litres of water each",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/site/mandu-mandu-gorge",
+        "title": "Parks and Wildlife Service WA: Mandu Mandu Gorge",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-22.151&lng=113.888&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Cape Range National Park",
+  "state": "WA"
+}
