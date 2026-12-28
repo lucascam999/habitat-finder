@@ -26,6 +26,7 @@ const PLAN_MS = 60; // while moving, how often what to paint is worked out again
 const NAMES_MS = 140; // names are placed once the map has rested this long
 const NAMES_PAD = 120; // dots past each edge of the screen that names are placed in
 const LACKING = 2; // after so many tries a square that lacks something is shown as it is, rather than one from another zoom
+const FLOOR = 8; // squares this far out are few and always kept, with a wide edge: whatever else is still coming, there is something to show
 const KEEP_MB = (globalThis.navigator?.deviceMemory ?? 8) >= 6 ? 300 : 150;
 
 /** A numbered pin, a plain dot, the distance on the ring or the start point. Not the ring: a circle is a dot to Leaflet too. */
@@ -270,17 +271,19 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     for (const [sort, on_] of [['map', seen], ['bush', bushes]]) {
       const at = on_[0]?.z;
       if (!at) continue;
-      if (at > 6 && bare(sort, on_)) add(sort, cover(view, at - 2), false);
+      if (at > 6 && bare(sort, on_)) add(sort, cover(view, sort === 'bush' ? Math.max(at - 2, Math.min(at, FLOOR)) : at - 2), false);
+      if (at > FLOOR) add(sort, cover(view, FLOOR, sort === 'bush' ? 0 : 0.5), false);
       add(sort, on_);
       if (sort === 'map' && top !== z) add('map', cover(view, top), false);
       if (!moving()) {
         // Ready before the fingers are: what zooming in shows first, then the same country from further and further away.
         if (sort === 'map' && !store.far && top < HILLS && view.zoom > HILLS_FROM - 1) add('map', cover(view, HILLS, -0.2), false);
-        for (const up of [1, 2]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
+        for (const up of [1, 2]) if (at - up >= (sort === 'bush' ? Math.min(at, FLOOR) : 4)) add(sort, cover(view, at - up, 0.5), false);
         if (at < (sort === 'bush' ? BUSH_ZOOM : 19)) add(sort, cover(view, at + 1, -0.15), false);
       }
       add(sort, cover(view, at, AROUND));
-      if (!moving()) for (const up of [4, 6]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
+      // Not the habitat colours: one square that far out needs the shapes of half the country (116 files on opening, 28 Dec 2026).
+      if (!moving() && sort === 'map') for (const up of [4, 6]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
     }
     if (!moving() && !queue.map.length && !going.size) rest(view);
     ready(seen, bushes);
@@ -347,7 +350,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
 
   function keep(name, sort, done, { now, sharp }) {
     const was = squares.get(name);
-    const got = sort === 'bush' ? !done.late : done.pictures.under;
+    const got = sort === 'bush' ? done.pictures.bush || !done.late : done.pictures.under;
     const tries = done.late ? (was?.tried === now ? was.tries : 0) + 1 : 0;
     const next = done.late ? performance.now() + AGAIN_MS[Math.min(tries, AGAIN_MS.length) - 1] : 0;
     if (done.late) { clearTimeout(retry); retry = setTimeout(plan, next - performance.now() + 5); }
@@ -369,7 +372,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const wanted = new Set(Object.values(queue).flat().map(({ sort, z, x, y }) => nameOf(sort, z, x, y)));
     for (const [name, q] of [...squares].sort(([a, p], [b, q]) => p.used - q.used || (Number(b.split('/')[1]) - Number(a.split('/')[1])))) {
       if (all < KEEP_MB * 0.85) return;
-      if (q.used >= clock || wanted.has(name)) continue;
+      if (q.used >= clock || wanted.has(name) || (Number(name.split('/')[1]) === FLOOR && clock - q.used < 5000)) continue;
       for (const p of Object.values(q.pictures ?? {})) p.close?.();
       squares.delete(name);
       all -= q.mb;

@@ -70,6 +70,7 @@ export function outside([west, south, east, north], { left, top, w, tall, zoom }
 
 const HABITAT_UNITS = 4096; // across a habitat tile: its shapes are kept in these, from its own corner
 const KEEP_HABITAT = 60;
+const ROUGH_MS = 1200; // wait for habitat shapes this long before drawing rougher ones in their place
 /** Side of the squares the map is painted in, in dots at their own zoom. */
 export const SQUARE = 512;
 /** Longitude and latitude as shares of the web map's square world, from its top left. */
@@ -147,6 +148,25 @@ export function painter(store) {
     if (zoom >= 13) return [['zones', index.tileZoom ?? 12, index.tiles], ['private', index.tileZoom ?? 12, index.privateTiles]];
     return zoom >= 10 && index.overviewTiles ? [['overview', index.overviewZoom, index.overviewTiles]] : [['bushland', index.bushlandZoom, index.bushlandTiles]];
   }
+  /** A tile that has not come, from the rougher shapes there are for the same ground: never a small picture stretched over the gap (Lucas, 28 Dec 2026). */
+  async function rougher({ kind, level, a, b }) {
+    const { index } = habitat;
+    if (kind === 'private') return null; // a faint hatch: nothing stands in for it
+    for (const [next, there, z] of [['overview', index.overviewTiles, index.overviewZoom], ['bushland', index.bushlandTiles, index.bushlandZoom]]) {
+      if (!there || z >= level) continue;
+      const at = { kind: next, level: z, a: a >> (level - z), b: b >> (level - z) };
+      const key = `${at.a}_${at.b}`;
+      if (!there.has(key)) continue;
+      const by = await soonOr(habitatTile(next, z, key));
+      if (by) return { ...at, by, only: { level, a, b } };
+    }
+    return undefined;
+  }
+  /** What a promise gives, or null when it fails or takes longer than a person should look at a gap. */
+  const soonOr = (promise) => new Promise((resolve) => {
+    const t = setTimeout(resolve, ROUGH_MS, null);
+    promise.then(resolve, () => resolve(null)).finally(() => clearTimeout(t));
+  });
   /** The habitat colours of one square. Solid: the page makes them see-through. No picture while part of it is missing. */
   async function habitatSquare({ zoom, x, y, ratio }) {
     if (!habitat) return { pictures: {} };
@@ -158,18 +178,35 @@ export function painter(store) {
       return out;
     });
     if (!wanted.length) return { pictures: {} };
-    const got = await Promise.all(wanted.map(({ kind, level, key }) => habitatTile(kind, level, key).catch(() => null)));
-    if (got.includes(null)) return { pictures: {}, late: true };
+    let late = false;
+    const got = await Promise.all(wanted.map(async (at) => {
+      const by = await soonOr(habitatTile(at.kind, at.level, at.key));
+      if (by) return { ...at, by };
+      late = true;
+      return rougher(at);
+    }));
+    if (got.includes(undefined)) return { pictures: {}, late };
     const { colours } = habitat;
     const g = blank(Math.round(SQUARE * ratio));
-    const each = (draw) => got.forEach((by, i) => {
-      const { level, a, b } = wanted[i];
+    const each = (draw) => got.forEach((one) => {
+      if (!one) return;
+      const { level, a, b, by, only } = one;
+      g.save();
+      if (only) { // just the ground of the missing tile
+        const wide = 256 * 2 ** (zoom - only.level);
+        const [left, top, right, foot] = [only.a * wide - x * SQUARE, only.b * wide - y * SQUARE, (only.a + 1) * wide - x * SQUARE, (only.b + 1) * wide - y * SQUARE].map((v) => Math.round(v * ratio));
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.beginPath();
+        g.rect(left, top, right - left, foot - top);
+        g.clip();
+      }
       const side = 256 * 2 ** (zoom - level);
       const k = (side / HABITAT_UNITS) * ratio;
       for (const [what, path] of by) {
         g.setTransform(k, 0, 0, k, (a * side - x * SQUARE) * ratio, (b * side - y * SQUARE) * ratio);
         draw(what, path, ratio / k);
       }
+      g.restore();
     });
     each((what, path, dot) => {
       if (what === 'swamp') return;
@@ -195,7 +232,7 @@ export function painter(store) {
       g.stroke(path);
       g.setLineDash([]);
     });
-    return { pictures: { bush: take(g) } };
+    return { pictures: { bush: take(g) }, late };
   }
   function hatch(colour) {
     const c = makeCanvas(8, 8);

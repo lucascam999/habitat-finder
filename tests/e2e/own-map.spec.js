@@ -261,3 +261,47 @@ test('own map: a touch on a habitat zone opens its card, at every zoom that show
   await expect(card).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('own map: habitat pieces the site refuses are drawn from rougher shapes with clean edges, and not asked for over and over', async ({ page }) => {
+  let refused = 0;
+  await page.route(/\/data\/habitat\/(zones|overview|private)\//, (r) => { refused++; return r.fulfill({ status: 429, body: '' }); });
+  await openMap(page);
+  await page.waitForTimeout(4000); // long enough for several tries
+  /** Of all the habitat colour on screen, the share that is a smeared edge. A far-out picture stretched over the gap is mostly that (Lucas, 28 Dec 2026). */
+  const smeared = () => page.evaluate(() => {
+    const c = document.querySelector('.leaflet-own-bush-pane canvas');
+    const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let [any, half] = [0, 0];
+    for (let i = 3; i < a.length; i += 4) if (a[i]) { any++; if (a[i] < 250) half++; }
+    return any > 1000 ? half / any : 1;
+  });
+  expect(await smeared()).toBeLessThan(0.15); // 0.05 is the smoothing along clean edges, 0.42 the stretched picture
+  expect(refused).toBeLessThan(60); // the page and the worker each ask once for what is in view, then wait
+});
+
+test('loading line: creeps forward once while the app opens, and moving the map never sets it off', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.hfLine = [];
+    const look = () => {
+      const line = document.getElementById('loading-line');
+      if (line) window.hfLine.push(line.classList.contains('on') ? parseFloat(line.firstElementChild.style.width) : -1);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  const { box } = await openMap(page);
+  await expect(page.locator('#loading-line')).toHaveAttribute('data-busy', 'false');
+  const { x, y, width, height } = await box.boundingBox();
+  await page.waitForTimeout(1500);
+  const before = await page.evaluate(() => window.hfLine.length);
+  for (const way of [-1, 1, -1]) {
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width / 2 + way * 140, y + height / 2 + 90, { steps: 6 });
+    await page.mouse.up();
+    await page.waitForTimeout(400);
+  }
+  const line = await page.evaluate(() => window.hfLine);
+  expect(line.slice(before).filter((w) => w >= 0)).toEqual([]);
+  expect(line.filter((w, i) => w >= 0 && line[i - 1] > w)).toEqual([]);
+});

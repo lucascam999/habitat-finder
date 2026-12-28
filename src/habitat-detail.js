@@ -3,6 +3,7 @@
 // the live site holds them only there: `parts` in data/habitat/index.json names
 // each part by square, with the size of its list. A tile is read out of its part
 // without fetching the rest. Every other tile is a file of its own.
+import { siteFetch } from './easy-does-it.js';
 import { readTile } from './habitat-tile.js';
 import { fetchSlice } from './own-map-store.js';
 import { PACK_CACHE, PART } from './packs.js';
@@ -40,7 +41,7 @@ async function fromPart(path, [hash, front], signal) {
 }
 
 async function fromFile(url, gz, signal) {
-  const res = await fetch(gz ? `${url}.gz` : url, { signal });
+  const res = await siteFetch(gz ? `${url}.gz` : url, { signal });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.blob();
 }
@@ -66,7 +67,7 @@ export async function detailBlob(dir, kind, key, index, signal) {
     } catch (err) {
       signal?.throwIfAborted();
       why = err;
-      const now = await fetch(from(`${dir}/index.json`), { cache: 'no-cache', signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const now = await siteFetch(from(`${dir}/index.json`), { cache: 'no-cache', signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (now?.parts) index.parts = now.parts;
       if (part()?.[0] === tried) break;
     }
