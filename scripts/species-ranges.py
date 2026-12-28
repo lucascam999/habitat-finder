@@ -36,6 +36,7 @@ BOXES = [
     (-27.4, -26.4001, 151.2, 152.1999),  # Bunya Mountains (28 Dec)
     (-26.0, -25.6001, 152.8, 153.3999),  # Cooloola and Rainbow Beach (28 Dec)
     (-25.0, -24.4001, 150.6, 151.3999),  # Cania Gorge (28 Dec)
+    (-24.4, -24.0001, 150.6, 151.3999),  # Kroombit Tops (28 Dec)
     (-25.2, -24.8001, 148.0, 148.3999),  # Carnarvon Gorge (28 Dec)
     (-24.0, -23.4001, 148.8, 149.3999),  # Blackdown Tableland (28 Dec)
     (-23.6, -23.0001, 150.2, 150.9999),  # Rockhampton (28 Dec)
