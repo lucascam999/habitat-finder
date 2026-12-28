@@ -114,6 +114,11 @@ places are found or how they rank.
 - `species_fit.py` shows which places suit any species in the app, from the
   habitat its profile says it needs. Threatened species stay at reserve level.
 
+`extend.py` lists spots already in the app that a trail missing from OpenStreetMap could make bigger: `loop` (it meets the
+walk in two places), `joins` (in one) or `near` (within 250 m, so look for a track between them). The Area shortlist run
+does it too and puts `extend.json` in `shortlist-early`. Add such a trail to the spot as a longer loop or another route
+option, not as a new spot.
+
 `published.py` reads the walk pages National Parks publishes into
 `published.json` (facts and links only). `shortlist.py publish` marks those
 walks, moves them up, and lists the published walks the finder missed.
