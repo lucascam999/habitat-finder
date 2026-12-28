@@ -24,6 +24,14 @@ function tooOften(id) {
 const say = (status, body) => Response.json(body, { status, headers: { 'access-control-allow-origin': SITE, 'cache-control': 'no-store', vary: 'origin' } });
 const ask = (url, options) => fetch(url, { headers: { accept: 'application/json' }, redirect: 'manual', signal: AbortSignal.timeout(15000), ...options });
 
+/** That list is a zipped file. It normally arrives opened, but not on every route. */
+async function unzipped(res) {
+  const file = await res.blob();
+  const [a, b] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  const text = a === 0x1f && b === 0x8b ? new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))) : new Response(file);
+  return text.json();
+}
+
 export default {
   async fetch(request) {
     if (request.method === 'GET') return new Response('This works. Copy the address of this page and paste it into the chat.\n', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -43,7 +51,7 @@ export default {
       if (used.size) {
         const names = await ask(FROGS, { cf: { cacheTtl: 86400, cacheEverything: true } });
         if (!names.ok) return say(502, { error: 'names' });
-        frogs = Object.fromEntries((await names.json()).filter((f) => used.has(f.id)).map((f) => [f.id, f.latin_name]));
+        frogs = Object.fromEntries((await unzipped(names)).filter((f) => used.has(f.id)).map((f) => [f.id, f.latin_name]));
       }
       return say(200, { captures, frogs });
     } catch {

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { RELAY } from '../../src/frogid-relay.js';
 
 const SITE = 'https://lucascam999.github.io';
@@ -24,6 +25,11 @@ test('relay: one number in, that person\u2019s recordings and the names of their
   assert.deepEqual(await res.json(), { captures: list, frogs: { 41: 'Crinia signifera' } });
   assert.equal(r.asked[0], 'https://www.frogid.net.au/api/user/captures/embed/user/7');
   assert.equal(r.asked.length, 2);
+});
+
+test('relay: reads the list of names still zipped', async () => {
+  const r = await relay([{ id: 1, user_id: 7, validated_frog_ids: [2] }], new Response(gzipSync('[{"id":2,"latin_name":"Aus bus"}]')));
+  assert.deepEqual((await (await r.post('7')).json()).frogs, { 2: 'Aus bus' });
 });
 
 test('relay: answers only our site, and only a user number', async () => {
