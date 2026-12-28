@@ -92,6 +92,7 @@ public class WalkRecorderPlugin extends Plugin {
     public void stop(PluginCall call) {
         getContext().stopService(new Intent(getContext(), WalkRecorderService.class));
         synchronized (WalkRecorderService.LOCK) {
+            WalkRecorderService.finished = true;
             WalkRecorderService.file(getContext()).delete();
         }
         call.resolve();
