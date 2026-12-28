@@ -17,12 +17,14 @@ permissions:
   actions: read
 
 concurrency:
-  group: area-shortlist
+  group: area-shortlist-${{ inputs.centres }}
   cancel-in-progress: false
 
 env:
   CENTRES: ${{ inputs.centres }}
   RADIUS: ${{ inputs.radius_km }}
+  VIC_VEG: /tmp/vic-evc.parquet
+  SA_MAPS: /tmp/sa-maps
 
 jobs:
   plan:
@@ -69,6 +71,11 @@ jobs:
       - run: python -m pip install 'shapely==2.*' numpy
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
+      - name: Fetch the map files Victoria and South Australia have no live service for
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download habitat-data -p vic-evc.parquet -D /tmp
+          mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
       - run: python -I scripts/habitat/region.py build data/habitat-zones.json out --forests --reserves named/reserves.json ${{ matrix.shard.list }}
       - uses: actions/upload-artifact@v7
         with:
@@ -101,6 +108,11 @@ jobs:
         with: { pattern: 'tiles-*', path: habitat, merge-multiple: true }
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
+      - name: Fetch the map files Victoria and South Australia have no live service for
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download habitat-data -p vic-evc.parquet -D /tmp
+          mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
       - name: Search each square
         run: |
           mkdir results
@@ -136,6 +148,11 @@ jobs:
         with: { pattern: 'tiles-*', path: habitat, merge-multiple: true }
       - uses: actions/download-artifact@v7
         with: { name: reserves, path: named }
+      - name: Fetch the map files Victoria and South Australia have no live service for
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release download habitat-data -p vic-evc.parquet -D /tmp
+          mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
       - run: python -I scripts/areas/shortlist.py join "$RADIUS" results shortlist.json $CENTRES
       - run: python -I scripts/areas/shortlist.py publish shortlist.json shortlist-first.json
       - run: mkdir osm && python -I scripts/areas/second_names.py shortlist-first.json named/reserves.json habitat osm shortlist-named.json

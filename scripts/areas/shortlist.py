@@ -99,6 +99,11 @@ def to_check(r):
     return out + faults(r)
 
 
+def forest_road(r):
+    """A forest road or four-wheel-drive track cars use: better driven than walked, and there are hundreds of them."""
+    return any('State Forest' in (x or '') for x in r['land']) and bool(re.search(r'\b(road|rd|4wd)\b', r['name'], re.I))
+
+
 def faults(r):
     out = []
     if r['kind'] == 'cruise':
@@ -116,6 +121,7 @@ def faults(r):
     if any('State Forest' in (x or '') for x in r['land']): out.append('forest closures, logging and bike tracks')
     if r["kind"] == "walk" and state_of(tuple(r["path"][0])) != "NSW" and r["land"][:1] == ["council or Crown reserve"]: out.append("what this reserve is for and who looks after it")
     if any('Nature Reserve' in (x or '') for x in r['land']): out.append('whether this nature reserve lets walkers in')
+    if forest_road(r): out.append('whether cars use this road at night: it may be better as a drive')
     if r['hours'] == 'unknown': out.append('opening hours')
     return out
 
@@ -130,6 +136,7 @@ def rank(r):
         s -= 1.5 * r['fastRoad'] + 1.5 * (r['unprovenLandM'] > 60) + 1.5 * (r['level'] == 'hard') + (r['nearCliffM'] > 0)
         s -= r['distanceKm'] < 1
         s -= 2 * any('State Forest' in (x or '') for x in r['land'])
+        s -= 1.5 * forest_road(r)
     return round(s, 1)
 
 

@@ -94,7 +94,8 @@ def of_state(state, name, box):
         if name == 'catchment': return plain(a.no_entry(box))
         if name == 'track': return [f for f in a.roads(box) if f['properties'].get('functionhierarchy') in (8, 9)]
         if name == 'creek': return [f for f in a.creeks(box) if f['properties'].get('classsubtype') in (1, 2)]
-    except states.NoMap: pass
+    except states.NoMap:
+        if name not in ('track', 'creek', 'corridor'): raise  # without the land itself the search would find nothing and look finished
     return None  # leases and the like are left out of `public` already; cliffs come from OpenStreetMap
 
 
