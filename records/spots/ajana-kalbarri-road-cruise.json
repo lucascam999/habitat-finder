@@ -1,0 +1,199 @@
+{
+  "id": "ajana-kalbarri-road-cruise",
+  "name": "Ajana-Kalbarri Road cruise",
+  "subareaId": "wa-kalbarri",
+  "location": {
+    "lat": -27.681,
+    "lng": 114.234,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Ajana-Kalbarri Road, town end",
+    "lat": -27.686815,
+    "lng": 114.216533,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no night gate for this road, and none is mapped."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kalbarri-national-park",
+  "route": {
+    "kind": "public-road",
+    "name": "Ajana-Kalbarri Road",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/kalbarri-national-park",
+      "title": "Parks and Wildlife Service WA: Kalbarri National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-27.681&lng=114.234&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 39,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Low sandplain heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "crawling-brood-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-sandhill-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "monk-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-shovel-nosed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "soft-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-spotted-ground-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ornate-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perentie",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-sand-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blinking-broad-blazed-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-dotted-line-robust-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 26.4,
+    "ascentM": 136,
+    "surface": "Sealed"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain has dried. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Watch for kangaroos and other wildlife",
+    "Cars and trucks use this road at up to 110 km/h, day and night: only slow down when nothing is behind you, and pull right off to stop",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/park/kalbarri-national-park",
+        "title": "Parks and Wildlife Service WA: Kalbarri National Park",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-27.681&lng=114.234&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road through the bush, with no gate listed.",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/kalbarri-national-park",
+      "title": "Parks and Wildlife Service WA: Kalbarri National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "suburb": "Kalbarri",
+  "state": "WA"
+}

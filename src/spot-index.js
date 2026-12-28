@@ -11,7 +11,7 @@ const METHODS = ['trail', 'creek', 'rock-wall', 'listening', 'road-cruise'];
 const GROUPS = ['frogs', 'snakes', 'geckos', 'dusk'];
 const LIKELIHOODS = ['likely', 'possible', 'occasional'];
 const LEVELS = ['easy', 'moderate', 'hard'];
-const HABITATS = ['wet-forest-gully', 'woodland-ridge', 'grassy-woodland', 'mallee-woodland', 'saltbush-mulga', 'heath-rock', 'wetland-creek'];
+const HABITATS = ['wet-forest-gully', 'woodland-ridge', 'grassy-woodland', 'mallee-woodland', 'saltbush-mulga', 'spinifex', 'heath-rock', 'wetland-creek'];
 const STATES = ['NSW', 'ACT', 'VIC', 'QLD', 'SA', 'WA', 'TAS', 'NT'];
 
 /** Where a value sits in its list. A value that is not there stops the build, never goes missing. */

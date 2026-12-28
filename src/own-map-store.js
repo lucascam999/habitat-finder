@@ -75,6 +75,8 @@ export async function openStore(list) {
     list,
     empty: index.empty,
     bounds: index.bounds,
+    /** Hill shape and tracks for further out: a map made before 28 Dec 2026 has none. */
+    far: Boolean(list.parts?.some(([name]) => name === 't10')),
     at: index.get,
     has: (level, sx, sy) => Boolean(index.get('m', level, sx, sy)),
     slice(kind, level, sx, sy) {
@@ -95,12 +97,12 @@ export async function mapNear(spots, routesById, { shade, lines }) {
   const found = new Map();
   for (const spot of spots) {
     const box = spotBox(spot, routesById.get(spot.id));
-    for (const level of LEVELS) {
+    for (const level of [...LEVELS, 9, 11]) {
       const [x0, y0] = sliceOf(level, ...tileXY(box.n, box.w, level));
       const [x1, y1] = sliceOf(level, ...tileXY(box.s, box.e, level));
       for (let x = x0; x <= x1; x++) {
         for (let y = y0; y <= y1; y++) {
-          for (const kind of ['m', shade && 's', lines && 'c'].filter(Boolean)) {
+          for (const kind of ['m', 't', shade && 's', lines && 'c'].filter(Boolean)) {
             const at = store.at(kind, level, x, y);
             if (at && !held.has(at.hash)) found.set(savedKey(at), (signal) => fetchSlice(at, signal));
           }

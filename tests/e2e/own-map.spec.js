@@ -29,6 +29,9 @@ async function openMap(page) {
     pieces.push(to - from + 1);
     return r.fulfill({ status: 206, headers: { 'content-range': `bytes ${from}-${to}/${file.length}` }, body: file.subarray(from, to + 1) });
   });
+  // The live site's habitat map comes in tiles for further out too: our own map then paints the colours.
+  await page.route(/\/data\/habitat\/index\.json/, async (r) => { const res = await r.fetch(); return r.fulfill({ response: res, json: { ...await res.json(), bushlandZoom: 8, bushlandTiles: ['235_153'] } }); });
+  await page.route(/\/data\/habitat\/bushland\/235_153\.json/, async (r) => r.fulfill({ response: await r.fetch({ url: r.request().url().replace('/bushland/235_153.json', '/bushland.json') }) }));
   await page.goto('/index.html?data=tests/fixtures/good');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await page.getByRole('tab', { name: 'Map' }).click();
@@ -163,6 +166,32 @@ test('own map: whatever the fingers do, every layer stays on all of the screen',
   expect(errors).toEqual([]);
 });
 
+test('own map: zoomed out, hill shape and tracks stay, and the map never jumps as a pinch ends', async ({ page }) => {
+  const { box, errors } = await openMap(page);
+  await page.evaluate((on) => { window.__hfMap.setLayers({ ...on, lines: false, roads: false }); }, everything);
+  for (const zoom of [11.6, 10.9, 10.2]) {
+    await page.evaluate((z) => { window.__hfMap.map.setView([-33.72, 151.15], z, { animate: false }); }, zoom);
+    await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+    expect(await seen(page), `zoom ${zoom}`).toEqual({ bare: 0, fits: true });
+  }
+  // How far the picture is stretched on the first frame of a zoom that follows another one: it once started from where the last had ended.
+  const starts = await page.evaluate(async () => {
+    const { map } = window.__hfMap;
+    const out = [];
+    for (const zoom of [11.2, 10.4]) {
+      const over = new Promise((r) => { map.once('zoomend', r); });
+      map.once('zoomanim', () => requestAnimationFrame(() => out.push(document.querySelector('.own-probe').getBoundingClientRect().width / 1024)));
+      map.setZoom(zoom, { animate: true });
+      await over;
+    }
+    return out;
+  });
+  expect(starts).toHaveLength(2);
+  expect(starts[1]).toBeGreaterThan(0.75);
+  expect(starts[1]).toBeLessThan(1.05);
+  expect(errors).toEqual([]);
+});
+
 test('own map: after quick moves every layer comes by itself, also when the signal fails for a moment', async ({ page }) => {
   test.slow();
   const { box, errors } = await openMap(page);
@@ -185,7 +214,7 @@ test('own map: a touch on a habitat zone opens its card, at every zoom that show
   const card = page.locator('#map-cards .zone-card');
   // The middle of the biggest patch of colour, away from the pins and the buttons.
   const zone = () => page.evaluate(() => {
-    const c = document.querySelector('.leaflet-hf-habitat-pane canvas');
+    const c = document.querySelector('.leaflet-own-bush-pane canvas');
     const r = c.getBoundingClientRect();
     const g = c.getContext('2d');
     const full = (x, y) => g.getImageData(Math.round(((x - r.x) * c.width) / r.width), Math.round(((y - r.y) * c.height) / r.height), 1, 1).data[3] > 200;

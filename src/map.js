@@ -33,7 +33,8 @@ export const ZONES = {
   'wetland-creek': 'Wetland / creek',
   'grassy-woodland': 'Grassy woodland / grassland',
   'mallee-woodland': 'Mallee / dry inland woodland',
-  'saltbush-mulga': 'Saltbush / mulga'
+  'saltbush-mulga': 'Saltbush / mulga',
+  spinifex: 'Spinifex'
 };
 
 const OWN_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, creeks and tracks &copy; state governments, heights &copy; Geoscience Australia';
@@ -172,7 +173,8 @@ export function mountMap(el, options = {}) {
     setTiles(null);
     if (!ownStore) return; // drawn as soon as the list is read
     map.attributionControl.addAttribution(b.credit);
-    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? BASEMAPS[el.dataset.basemap] : null); }, onNoHills, habitat: habitatAround, real: habitatNow });
+    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? BASEMAPS[el.dataset.basemap] : null); }, onNoHills, habitat: habitatNow });
+    if (layersReady) updateLayers();
   }
   openStore().then((s) => { ownStore = s.empty ? null : s; }, () => { ownStore = null; }).then(drawBase);
   function setBasemap(key) {
@@ -260,31 +262,25 @@ export function mountMap(el, options = {}) {
     own?.recolour();
   }
   const zoneOpacity = () => zoneFade ?? (heat && map.getZoom() < ZONE_MIN_ZOOM ? ink.zoneOpacity * 0.5 : ink.zoneOpacity);
-  /** Where the real habitat colours are, for the coarse ones to stand in for the rest (src/own-map.js). */
+  /**
+   * The habitat colours, for our own map to paint with the rest of it (src/own-map.js). Leaflet's shapes are then only
+   * there to be tapped: painted by both, one of the two was always behind and colours went missing (Lucas, 28 Dec 2026).
+   */
   function habitatNow() {
-    const { _center: center, _zoom: zoom, _map: on, options: { padding: pad } } = habitatRenderer;
     if (rockOn || !index?.bushlandTiles) return null;
     const { origin, radiusKm } = filter ?? {};
     const km = dragKm ?? radiusKm;
-    const opacity = zoneOpacity();
-    const ring = siteOn || !origin || !km ? null : { lat: origin.lat, lng: origin.lng, km };
-    if (!center || !on) return { center: map.getCenter(), zoom: map.getZoom(), pad: 0, opacity, ring, groups: [] };
-    // A square with nothing in it to fetch counts as there.
-    const group = (layer, z, all, there) => map.hasLayer(layer) && { zoom: z, has: (x, y) => !all.has(`${x}_${y}`) || there(`${x}_${y}`) };
-    const sets = tileSets();
-    return { center, zoom, pad, opacity, ring, groups: [
-      group(zones, index.tileZoom ?? 12, sets.zones, (k) => loaded.has(k) && loaded.get(k) !== 'loading'),
-      group(overview, index.overviewZoom, sets.overview, (k) => overviewThere.has(k)),
-      group(bushTiles, index.bushlandZoom, sets.bush, (k) => bushThere.has(k))
-    ].filter(Boolean) };
+    const colours = { ...zoneColour, swamp: ink.swamp, private: ink.privateBush };
+    const key = JSON.stringify([habitatDir, index.built, colours]);
+    if (painted?.key !== key) {
+      const { built, gz, parts, tileZoom, overviewZoom, bushlandZoom } = index;
+      const [tiles, privateTiles, overviewTiles, bushlandTiles] = [index.tiles, index.privateTiles, index.overviewTiles, index.bushlandTiles].map((list) => list && new Set(list));
+      painted = { key, from: { dir: habitatDir, colours, index: { base: document.baseURI, built, gz, parts, tileZoom, overviewZoom, bushlandZoom, tiles, privateTiles, overviewTiles, bushlandTiles } } };
+    }
+    return { ...painted, opacity: zoneOpacity(), ring: siteOn || !origin || !km ? null : { lat: origin.lat, lng: origin.lng, km } };
   }
-  let sets_ = null;
-  const tileSets = () => (sets_ ??= { zones: new Set(index.tiles), overview: new Set(index.overviewTiles), bush: new Set(index.bushlandTiles) });
-  /** The coarse habitat, for our own map to show where the real colours have not come yet. */
-  function habitatAround() {
-    if (rockOn || !index?.bushlandTiles) return null;
-    return { dir: new URL(`${habitatDir}/bushland`, document.baseURI).href, tiles: index.bushlandTiles, level: index.bushlandZoom, gz: index.gz, colours: { ...zoneColour } };
-  }
+  let painted = null;
+  const ownPaints = () => Boolean(own && index?.bushlandTiles);
 
   // Zoomed out: a lighter overview in the same zone colours (Lucas: never flat green).
   // Habitat draws only inside the search radius, so the map shows a clean circle
@@ -299,8 +295,14 @@ export function mountMap(el, options = {}) {
         ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
         ctx.clip();
       }
-      L.Canvas.prototype._draw.call(this);
+      if (!ownPaints()) L.Canvas.prototype._draw.call(this);
+      else if (selectedGroup !== null) this._drawTapped();
       ctx.restore();
+    },
+    _drawTapped() {
+      this._drawing = true;
+      for (let o = this._drawFirst; o; o = o.next) if (o.layer.feature?.properties.g === selectedGroup && !o.layer.hfPrivate) o.layer._updatePath();
+      this._drawing = false;
     }
   });
   const habitatRenderer = new ClippedCanvas({ padding: 0.5, pane: 'hf-habitat' });
@@ -554,6 +556,14 @@ export function mountMap(el, options = {}) {
     }
     // Wide areas (100 km builds) add a middle level: overview tiles at zoom 11
     // and 12, one coarse bushland.json further out.
+    if (ownPaints()) { // only the zones that can be tapped
+      bushland.remove();
+      bushTiles.remove();
+      overview.remove();
+      level = zoomedIn ? zones : null;
+      if (zoomedIn) { zones.addTo(map); loadVisibleZones(); } else zones.remove();
+      return;
+    }
     const middle = !zoomedIn && index?.overviewTiles && map.getZoom() > 10;
     const tiledBush = Boolean(index?.bushlandTiles);
     const [now, loads] = zoomedIn ? [zones, [loadVisibleZones(), loadVisiblePrivate()]] : middle ? [overview, [loadOverview()]] : tiledBush ? [bushTiles, [loadBushTiles()]] : [bushland, []];
@@ -744,6 +754,8 @@ export function mountMap(el, options = {}) {
     el.dataset.extraCount = String(n);
   }
   map.on('moveend', () => drawExtras());
+  // Zooming out they would crowd into a heap until the fingers lift.
+  map.on('zoom', () => { if (map.getZoom() < SPOT_DOTS_MIN_ZOOM - 0.3 && extras.getLayers().length) drawExtras(); });
 
   // Where the target species is reported, in red, past the radius ring too
   // (Lucas, 27 Dec 2026). Under the pins, over the habitat, and never tappable.

@@ -120,7 +120,7 @@ function bundle(work, out) {
   const shaded = new Map();
   for (const f of readdirSync(join(work, 'shade'))) {
     const [z, x, y] = f.split(/[_.]/).map(Number);
-    add(shaded, z, x, y, readFileSync(join(work, 'shade', f)));
+    if (z === 12) add(shaded, z, x, y, readFileSync(join(work, 'shade', f))); // the zooms further out: far.mjs
   }
   saveAll('s', 12, shaded);
 

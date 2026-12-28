@@ -9,8 +9,13 @@
 // X, Y is the part's square; n (0 to 15) is the slice's place in it, row by row.
 export const FORMAT = 1;
 export const LEVELS = [4, 6, 8, 10, 12];
-/** What each kind holds: m the map, s hill shading, c height lines. The last two exist at zoom 12 only. */
-export const KINDS = ['m', 's', 'c'];
+/**
+ * What each kind holds: m the map, s hill shading (every zoom from 8 to 12), c height lines (12 only),
+ * t the tracks and creeks that m has from 12, for further out (10 only).
+ */
+export const KINDS = ['m', 's', 'c', 't'];
+/** The zoom of the hill shading drawn at a zoom of the map, or null too far out for any. */
+export const hillLevel = (zoom) => (zoom < 8 ? null : Math.min(12, Math.floor(zoom)));
 
 /** The tile zoom drawn at a map zoom. */
 export const levelFor = (zoom) => (zoom >= 11.75 ? 12 : zoom >= 9.75 ? 10 : zoom >= 7.75 ? 8 : zoom >= 5.75 ? 6 : 4);

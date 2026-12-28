@@ -125,7 +125,13 @@
     "Gowidon longirostris": "Lives in another part of Western Australia; the few records in the south-west are strays or wrong names (judgement call, 28 Dec 2026).",
     "Lerista jacksoni": "Lives in another part of Western Australia; the few records in the south-west are strays or wrong names (judgement call, 28 Dec 2026).",
     "Lucasium stenodactylus": "Lives in another part of Western Australia; the few records in the south-west are strays or wrong names (judgement call, 28 Dec 2026).",
-    "Morethia ruficauda": "Lives in another part of Western Australia; the few records in the south-west are strays or wrong names (judgement call, 28 Dec 2026)."
+    "Morethia ruficauda": "Lives in another part of Western Australia; the few records in the south-west are strays or wrong names (judgement call, 28 Dec 2026).",
+    "Aipysurus pooleorum": "Sea snake: lives in the water off the west coast, not met on a walk (judgement call).",
+    "Aipysurus apraefrontalis": "Sea snake: lives in the water off the west coast, not met on a walk (judgement call).",
+    "Emydocephalus orarius": "Sea snake: lives in the water off the west coast, not met on a walk (judgement call).",
+    "Ephalophis greyae": "Sea snake: lives in the water off the west coast, not met on a walk (judgement call).",
+    "Menetia amaura": "Can only be told from the Common Dwarf Skink by genes and scale counts, and few records exist (judgement call).",
+    "Crenadactylus horni": "An old name at Shark Bay for the Western Clawless Gecko, which has its own profile (2016 revision)."
   },
   "north": {
     "note": "North of 30 degrees south some old names mean a different animal. alias replaces the list above up there. species: Intel species that live only in the north, so scripts/species-ranges.py ignores stray records of them near Sydney.",
@@ -436,7 +442,7 @@
     ]
   },
   "westernAustralia": {
-    "note": "Western Australia, west of 129 degrees east. species: Intel species that live in Western Australia (a few reach the far west of South Australia), so scripts/species-ranges.py ignores their names east of 136. alias: names the list at the top treats as old names of an eastern animal but which are the local one here.",
+    "note": "Western Australia, west of 129 degrees east. species: Intel species that live in Western Australia (a few reach the far west of South Australia), so scripts/species-ranges.py ignores their names east of 136. alias: names the list at the top treats as old names of an eastern animal but which are the local one here. northAlias: the same names in boxes that start at the north line or above it, where they are the true animal.",
     "west": 129,
     "reach": 136,
     "alias": {
@@ -448,7 +454,13 @@
       "Ctenophorus maculatus": "wheatbelt-sand-dragon",
       "Delma australis": "heath-delma"
     },
+    "north": -30.8,
+    "northAlias": {
+      "Ctenophorus maculatus": "spotted-sand-dragon",
+      "Delma australis": "marble-faced-delma"
+    },
     "species": [
+      "spotted-sand-dragon",
       "rattling-froglet",
       "slender-tree-frog",
       "motorbike-frog",
@@ -536,7 +548,39 @@
       "dark-backed-slider",
       "ravensthorpe-range-slider",
       "heath-delma",
-      "wheatbelt-sand-dragon"
+      "wheatbelt-sand-dragon",
+      "ajana-ctenotus",
+      "black-headed-worm-lizard",
+      "black-necked-whipsnake",
+      "blinking-broad-blazed-slider",
+      "blunt-snouted-blind-snake",
+      "checker-sided-ctenotus",
+      "cloudy-stone-gecko",
+      "dark-broad-blazed-slider",
+      "inland-broad-blazed-slider",
+      "keeled-slider",
+      "kluges-gecko",
+      "micro-three-toed-slider",
+      "mottled-ground-gecko",
+      "murchison-blind-snake",
+      "northern-dotted-line-robust-slider",
+      "ornate-stone-gecko",
+      "pale-headed-blind-snake",
+      "plonking-frog",
+      "robust-striped-gecko",
+      "rosens-snake",
+      "russells-toadlet",
+      "shark-bay-broad-blazed-slider",
+      "slender-broad-blazed-slider",
+      "southern-sandhill-frog",
+      "stern-ctenotus",
+      "stripe-sided-robust-slider",
+      "stripe-tailed-monitor",
+      "unpatterned-robust-slider",
+      "west-coast-banded-snake",
+      "western-clawless-gecko",
+      "western-dwarf-skink",
+      "western-spiny-tailed-gecko"
     ],
     "notHere": [
       "diamond-python",

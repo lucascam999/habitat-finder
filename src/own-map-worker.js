@@ -7,12 +7,13 @@ self.fonts?.add(font);
 const lettering = font.load().catch(() => {}); // without it names use the phone's own font
 
 let brush = null;
-self.onmessage = async ({ data: { list, id, job } }) => {
+self.onmessage = async ({ data: { list, habitat, id, job } }) => {
   if (list) {
     brush = Promise.all([openStore(list), lettering]).then(([store]) => painter(store));
     postMessage({ ready: true });
     return;
   }
+  if (habitat !== undefined) { (await brush).setHabitat(habitat); return; }
   try {
     const done = await (await brush).paint(job);
     postMessage({ id, done }, done ? Object.values(done.pictures) : []);

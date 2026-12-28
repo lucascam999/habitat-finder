@@ -1,0 +1,43 @@
+{
+  "id": "iain-wilson-trail-badgingarra",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "bardick",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "buchanans-snake-eyed-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "common-scaly-foot",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "west-coast-ctenotus",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "western-bearded-dragon",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "western-heath-dragon",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.4&lng=115.483&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

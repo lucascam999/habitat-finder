@@ -50,10 +50,11 @@ async function fromFile(url, gz, signal) {
  * @param {string} dir    data/habitat
  * @param {'zones'|'communities'|'private'|'bushland'|'overview'} kind
  * @param {string} key    "x_y"
- * @param {object} index  data/habitat/index.json. Its parts are brought up to date if a new version of the site took one away.
+ * @param {object} index  data/habitat/index.json. In a worker with `base`, the address `dir` is counted from. Its parts are brought up to date if a new version of the site took one away.
  */
 export async function detailBlob(dir, kind, key, index, signal) {
   const path = `${dir}/${kind}/${key}.json`;
+  const from = (p) => (index?.base ? new URL(p, index.base).href : p);
   const part = () => (IN_PARTS.has(kind) ? index?.parts?.[squareOf(key, index.tileZoom)] : undefined);
   let why = null;
   for (let again = 0; part() && again < 2; again++) {
@@ -65,13 +66,13 @@ export async function detailBlob(dir, kind, key, index, signal) {
     } catch (err) {
       signal?.throwIfAborted();
       why = err;
-      const now = await fetch(`${dir}/index.json`, { cache: 'no-cache', signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const now = await fetch(from(`${dir}/index.json`), { cache: 'no-cache', signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (now?.parts) index.parts = now.parts;
       if (part()?.[0] === tried) break;
     }
   }
   // With no signal the service worker answers this from what the phone has saved.
-  return fromFile(path, index?.gz, signal).catch((err) => { throw why ?? err; });
+  return fromFile(from(path), index?.gz, signal).catch((err) => { throw why ?? err; });
 }
 
 /** One tile, read. */

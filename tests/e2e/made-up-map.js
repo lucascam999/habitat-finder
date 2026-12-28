@@ -12,7 +12,7 @@ export function madeUpMap(dir) {
   const line = (k, at, n) => ({ props: { k, n }, rings: [[0, at, 2000, at + 300, 4096, at]] });
   const base = Buffer.concat([writeLines('road', 4096, [line('track', 1000, 'Made Up Trail'), line('major', 3000, 'Made Up Road')]), writeLines('stream', 4096, [line('creek', 2000, 'Made Up Creek')])]);
   const heights = writeLines('contour', 1024, [{ props: { h: 100 }, rings: [[0, 100, 1024, 160]] }, { props: { h: 120 }, rings: [[0, 200, 1024, 260]] }]);
-  for (const [kind, levels, body] of [['m', LEVELS, base], ['c', [12], heights], ['s', [12], SHADE]]) {
+  for (const [kind, levels, body] of [['m', LEVELS, base], ['c', [12], heights], ['s', [8, 9, 10, 11, 12], SHADE], ['t', [10], base]]) {
     for (const level of levels) {
       const groups = new Map();
       const n = 2 ** level;

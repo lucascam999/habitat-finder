@@ -194,7 +194,8 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
   await expect(page.locator('#layers-panel')).toContainText('Grassy woodland');
-  await expect(page.locator('#layers-panel .zone-key')).toHaveCount(9);
+  await expect(page.locator('#layers-panel')).toContainText('Spinifex');
+  await expect(page.locator('#layers-panel .zone-key')).toHaveCount(10);
   await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
   await expect(page.locator('#layers-panel')).toContainText('Swamp and soak hotspot');
   // Map styles have their own round button beside Legend, not a row inside it.

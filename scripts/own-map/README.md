@@ -30,6 +30,10 @@ page. By hand on a computer: `scripts/own-map/build.sh <work-dir> <out-dir> <hab
    tiles by Planetiler, and the coast of the whole world for the far zooms.
 7. `bundle.mjs`: tiles into parts. `src/own-map-tile.js` says how they are laid out.
 
+8. `far-hills.py` and `far.mjs`: hill shape at zooms 8 to 11, and the bush tracks and creeks at
+   zoom 10, so that no layer goes out as the map is zoomed out. `far.mjs` works on a finished
+   map: run the workflow with `far` ticked to do only this, on the map in the release.
+
 The result is `map.tar` in the release `own-map`. The deploy (`ci.yml`) unpacks it
 and `scripts/packs/build.mjs --map` puts the parts in `packs/`: the live map reads
 pieces of the same files that a state download takes whole.
@@ -50,8 +54,9 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
   past its edges, then the zooms further out. Until a square is there, the same place
   from another zoom stands in for it. What fails to come is asked for again by itself:
   nothing may wait for the next touch.
-- The habitat colours are Leaflet's own shapes (`src/map.js`). Where they have not come
-  yet, coarse ones are laid out in their place, square by square (`habitatNow`).
+- The habitat colours are painted in the same squares, by a worker of their own, from the same
+  habitat files (`habitatNow` in `src/map.js` says which). Leaflet's shapes are then only there
+  to be tapped. Over satellite pictures Leaflet still draws them.
 - `src/own-map-style.js` holds the switches and the style. Colours are in
   `src/themes.css` (`--om-...`).
 

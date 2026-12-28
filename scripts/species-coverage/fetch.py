@@ -106,6 +106,13 @@ BOXES = [
     (-344, -334, 1194, 1216),  # Western Australia: Stokes and Fitzgerald River
     (-342, -334, 1216, 1234),  # Western Australia: Esperance, Cape Le Grand and Cape Arid
     (-438, -404, 1444, 1486),  # Tasmania
+    (-304, -298, 1150, 1156),  # Western Australia: Lesueur
+    (-280, -274, 1140, 1148),  # Western Australia: Kalbarri
+    (-292, -286, 1152, 1158),  # Western Australia: Coalseam
+    (-262, -254, 1134, 1142),  # Western Australia: Shark Bay
+    (-226, -216, 1136, 1144),  # Western Australia: Cape Range
+    (-230, -220, 1178, 1188),  # Western Australia: Karijini
+    (-218, -210, 1166, 1174),  # Western Australia: Millstream
 ]
 MIN_RECORDS = 2
 

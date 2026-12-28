@@ -280,7 +280,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
     // The background map comes with every state. Hill shape and height lines are the
     // bigger half of it, so they are extras to pick, like the photos (Lucas, 28 Dec 2026).
     const ground = (kind) => mapParts.filter((p) => p.kind === kind && shapes.some((shape) => touches(shape, p.box))).map(slim);
-    packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: [...parts.filter(Boolean).map(slim), ...areas.filter((a) => ownAreas.has(a.id)).flatMap((a) => a.parts), ...ground('m')], photos: pics.filter(Boolean).map(slim), shade: ground('s'), lines: ground('c') };
+    packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: [...parts.filter(Boolean).map(slim), ...areas.filter((a) => ownAreas.has(a.id)).flatMap((a) => a.parts), ...ground('m'), ...ground('t')], photos: pics.filter(Boolean).map(slim), shade: ground('s'), lines: ground('c') };
   }
 
   const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), areas, packs };

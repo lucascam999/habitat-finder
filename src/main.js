@@ -180,6 +180,7 @@ const ZONES = [
   ['grassy-woodland', 'Grassy woodland / grassland'],
   ['mallee-woodland', 'Mallee / dry inland woodland'],
   ['saltbush-mulga', 'Saltbush / mulga'],
+  ['spinifex', 'Spinifex'],
   ['heath-rock', 'Heath and rock'],
   ['wetland-creek', 'Wetland / creek']
 ];

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gzipSync } from 'node:zlib';
-import { FORMAT, LEVELS, levelFor, partOf, readIndex, readSlice, readTile, sliceOf, slicePath, writeLines, writeSlice } from '../../src/own-map-tile.js';
+import { FORMAT, LEVELS, hillLevel, levelFor, partOf, readIndex, readSlice, readTile, sliceOf, slicePath, writeLines, writeSlice } from '../../src/own-map-tile.js';
+import { farTracks } from '../../scripts/own-map/far.mjs';
 import { makePart } from '../../scripts/packs/format.mjs';
 
 const lines = [{ props: { h: 20 }, rings: [[0, 0, 5, -7, 300, 1024], [9, 9, 8, 8]] }, { props: { h: 1300 }, rings: [[1000, 3, 2, 900]] }];
@@ -33,6 +34,20 @@ test('a slice is found inside its part, at every zoom', () => {
   const back = readSlice(writeSlice([[4, 5, Uint8Array.of(9)], [4, 6, new Uint8Array()]]));
   assert.deepEqual([...back].map(([k, b]) => [k, [...b]]), [['4_5', [9]], ['4_6', []]]);
   assert.equal(readIndex({ format: 99, parts: [] }).empty, true);
+});
+
+test('tracks and creeks for further out: joined from the closer tiles, without private or dry ones', () => {
+  const line = (k, more = {}) => ({ props: { k, ...more }, rings: [[0, 0, 2048, 1, 4096, 4096]] });
+  const tile = Buffer.concat([writeLines('road', 4096, [line('track'), line('path', { a: 1 }), line('minor')]), writeLines('stream', 4096, [line('creek'), line('creek', { i: 1 }), line('drain')])]);
+  const { road, stream } = readTile(farTracks([[0, 0, tile], [3, 1, tile]]));
+  assert.deepEqual(road.features.map((f) => [f.props.k, f.rings.length]), [['track', 2]]);
+  assert.deepEqual(stream.features.map((f) => [f.props.k, f.rings.length]), [['creek', 2]]);
+  assert.deepEqual(road.features[0].rings[1], [1536, 512, 1792, 512, 2048, 1024]);
+  assert.equal(farTracks([[0, 0, writeLines('road', 4096, [line('minor')])]]), null);
+});
+
+test('hill shape is there from zoom 8 in, at the zoom of the map up to 12', () => {
+  assert.deepEqual([7.9, 8, 10, 11.4, 12, 16].map(hillLevel), [null, 8, 10, 11, 12, 12]);
 });
 
 test('the map zoom picks a level that exists', () => {
