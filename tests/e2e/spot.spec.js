@@ -63,6 +63,12 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await detail.locator('.sd-stops li').first().click();
   await expect(detail.locator('.sd-stops li').first()).toHaveClass(/hot/);
   await expect(page.locator('#map .hf-pin.stop.hot')).toHaveCount(1);
+  await expect(detail.locator('.sd-stop-google')).toBeVisible();
+  await expect(detail.locator('.sd-stop-google')).toHaveAttribute('href', /google\.com\/maps\/search\/\?api=1&query=-?[\d.]+,[\d.]+$/);
+  await expect(detail.locator('[data-google-parking]')).toHaveAttribute('href', /query=-33\.7,151\.1$/);
+  const trail = detail.locator('[data-google-route]');
+  await expect(trail).toHaveText('Trail on Google Maps');
+  await expect(trail).toHaveAttribute('href', /map_action=map&center=-?[\d.]+,[\d.]+&zoom=1[567]$/);
   await detail.locator('.sd-stops li').first().evaluate((li) => li.classList.remove('hot'));
   await page.locator('#map .hf-pin.stop').first().click();
   await expect(detail.locator('.sd-stops li').first()).toHaveClass(/hot/);
@@ -220,6 +226,7 @@ test('cruise loop: Today card draws the loop on the map with stops', async ({ pa
   await expect(float).toBeVisible();
   await float.locator('summary').click();
   await expect(float).toContainText('Test car park');
+  await expect(float.locator('.cruise-stops a')).toHaveAttribute('href', /google\.com\/maps\/dir\/\?api=1&destination=/);
   await expect(float).toContainText('spotlight only once parked legally');
   await expect(page.locator('.hf-cruise-stop')).toHaveCount(1);
   await expect(page.locator('.hf-cruise-slow')).toHaveCount(1);
