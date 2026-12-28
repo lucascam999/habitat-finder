@@ -33,7 +33,8 @@ test('cruise, day and effort toggles', () => {
   assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'cruise' })), ['cruise']);
   assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', time: 'day' })), ['dusk-only']);
   assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', effort: 'hard' })), ['gecko-walk-hard']);
-  assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', effort: 'easy' })), ['frog-walk', 'dusk-only']);
+  assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', effort: 'easy' })), ['frog-walk'], 'night unless told otherwise');
+  assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', effort: 'easy', time: 'all' })), ['frog-walk', 'dusk-only']);
   assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', time: 'all' })), ['frog-walk', 'dusk-only', 'gecko-walk-hard'], 'All is day and night together');
 });
 
@@ -67,8 +68,8 @@ test('Snakes / Frogs toggle keeps only that taxon, at night and by day', async (
   try {
     assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'frogs' })), ['frog-walk']);
     assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'snakes', time: 'night' })), []);
-    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'snakes' })), ['dusk-only']);
-    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', mode: 'cruise' })), ['cruise']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'snakes', time: 'all' })), ['dusk-only']);
+    assert.deepEqual(ids(pickSpots(SPOTS, { group: 'snakes', mode: 'cruise', time: 'all' })), ['cruise']);
     // e is a made-up diurnal snake: a day target only.
     assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'snakes', time: 'day' })), ['dusk-only']);
     assert.deepEqual(ids(pickSpots(SPOTS, { mode: 'walk', group: 'frogs', time: 'day' })), []);

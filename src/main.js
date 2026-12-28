@@ -511,7 +511,7 @@ function sortValue(key, r) {
 /** Map filters that also shape the Today list, named so it is never a surprise. */
 function filterWords() {
   const f = currentFilter;
-  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, f.time !== 'all' ? TIME_TEXT[whenOf(f)] : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
+  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, whenOf(f) === 'late' ? TIME_TEXT.late : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
   return bits.length ? `: ${bits.join(', ')}` : '';
 }
 
@@ -744,7 +744,7 @@ function drawTonight() {
   t.body.replaceChildren(
     el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
     ...(rough ? [rough] : []),
-    spots.length ? list : emptyCard(savedIds ? noSavedText() : 'No spots match the map filters.'),
+    spots.length ? list : emptyCard(savedIds ? noSavedText() : noFrogsByDay() ?? 'No spots match the map filters.'),
     ...(vetoLine ? [vetoLine] : []),
     ...(cruise && !savedIds ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
@@ -754,8 +754,7 @@ function drawTonight() {
 }
 
 /**
- * The bubbles at the top of Today and Plan (Lucas, 26 Dec 2026): when, then
- * which animals. One of each can be on at once, such as Night and Snakes; tap
+ * The bubbles at the top of Plan (Lucas, 26 Dec 2026): when, then which animals. One of each can be on at once, such as Night and Snakes; tap
  * it again to let it go, or All to clear both. A picked species leaves them all off.
  */
 function bubbles({ time, kind, species, on }) {
@@ -770,16 +769,62 @@ function bubbles({ time, kind, species, on }) {
     el('span', { class: 'chips-break', 'aria-hidden': 'true' }),
     ...FILTER_KINDS.map((k) => { const at = !species && kind === k.id; return add(k.id, k.label, at, { time: species ? 'all' : time, kind: at ? 'all' : k.id }); }));
 }
-/** Today's bubbles are the map's When and Animals, so the two always agree. */
-const todayBubbles = () => bubbles({
-  time: whenOf(currentFilter), kind: currentFilter.group, species: Boolean(currentFilter.speciesId),
-  on: ({ time, kind }) => {
-    if (currentFilter.speciesId) setTarget(null);
-    pressToggle('time', time);
-    pressToggle('group', kind);
-    mapCtl?.setFilter({ ...whenPatch(time), group: kind });
-  }
-});
+/**
+ * Day or night, never both (Lucas, 28 Dec 2026: it must be obvious which one
+ * you are looking at). The same switch sits on the map under Filter and at the
+ * top of Today, and both work the one filter.
+ */
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M4.9 19.1l1.9-1.9M17.2 6.8l1.9-1.9"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z" fill="currentColor"/></svg>';
+function dayNightSwitch(attrs = {}) {
+  const side = (value, label, icon) => {
+    const b = el('button', { type: 'button', 'data-when': value });
+    b.innerHTML = icon;
+    b.append(label);
+    b.addEventListener('click', () => { if (currentFilter.time !== value || currentFilter.speciesId) setWhen(value); });
+    return b;
+  };
+  const node = el('div', { class: 'day-night', role: 'group', 'aria-label': 'Day or night', ...attrs }, side('day', 'Day', SUN), side('night', 'Night', MOON));
+  markWhen(node, currentFilter);
+  return node;
+}
+function markWhen(node, f) {
+  node.dataset.on = f.time;
+  for (const b of node.querySelectorAll('[data-when]')) b.setAttribute('aria-pressed', String(b.dataset.when === f.time));
+}
+/** Go to 'day', 'night' or 'late'. A target that is out at the other time is let go, and says so. */
+function setWhen(value) {
+  const patch = whenPatch(value);
+  const sp = currentFilter.speciesId && speciesById.get(currentFilter.speciesId);
+  if (sp && targetTime(sp) !== patch.time) {
+    timeBeforeTarget = null;
+    mapCtl?.setFilter({ ...patch, speciesId: null });
+    drawTargetChip(null);
+    mapNote(`${sp.commonName} is out ${patch.time === 'day' ? 'at night' : 'by day'}, so it is no longer your target.`, 5000);
+  } else mapCtl?.setFilter(patch);
+}
+const lateOn = () => whenOf(currentFilter) === 'late';
+/** Frogs have no day spots, so say where they are rather than show an empty list. */
+const noFrogsByDay = (f = currentFilter) => (f.group === 'frogs' && f.time === 'day' && !f.speciesId ? 'Frogs are out at night. Switch to Night to see their spots.' : null);
+
+/** Today's switch and bubbles are the map's filters, so the two always agree. */
+function todayBubbles() {
+  const add = (value, label, pressed, tap) => {
+    const b = el('button', { type: 'button', 'aria-pressed': String(pressed), 'data-pick': value }, label);
+    b.addEventListener('click', tap);
+    return b;
+  };
+  const species = Boolean(currentFilter.speciesId);
+  const kind = (id) => () => {
+    if (species) setTarget(null);
+    pressToggle('group', id);
+    mapCtl?.setFilter({ group: id });
+  };
+  return el('div', { class: 'plan-chips', role: 'group', 'aria-label': 'When, and which animals' },
+    dayNightSwitch(), add('late', 'Late night', lateOn(), () => setWhen(lateOn() ? 'night' : 'late')),
+    el('span', { class: 'chips-break', 'aria-hidden': 'true' }),
+    ...KIND_CHOICES.map(([id, label]) => { const at = !species && currentFilter.group === id; return add(id, label, at, kind(at ? 'all' : id)); }));
+}
 const TIMES_ON = [['all', 'All'], ['day', 'Day'], ['night', 'Night'], ['late', 'Late night']];
 function pressToggle(key, value) {
   const tog = document.querySelector(`[data-toggle="${key}"]`);
@@ -1201,6 +1246,8 @@ function loadFilter() {
     const o = kept?.filter?.origin;
     // Dusk became Day on 26 Dec 2026.
     if (kept?.filter?.time === 'dusk') kept.filter.time = 'day';
+    // Day and night together went on 28 Dec 2026: it starts on night.
+    if (kept?.filter && !['day', 'night'].includes(kept.filter.time)) kept.filter.time = DEFAULT_FILTER.time;
     // So did the animal names: Geckos is part of Lizards.
     if (kept?.filter) { kept.filter.group = newKind(kept.filter.group ?? 'all'); if (!KIND_CHOICES.some(([id]) => id === kept.filter.group)) kept.filter.group = 'all'; }
     // Walks and cruises are searched together since the same day: start there once.
@@ -1328,7 +1375,7 @@ function startPanel(data) {
     if (!typing) radiusText.value = String(km);
   };
   showRadius(currentFilter.radiusKm);
-  radius.addEventListener('input', () => { const km = Number(radius.value); showRadius(km); mapCtl?.previewRadius(km); });
+  radius.addEventListener('input', () => { const km = Number(radius.value); showRadius(km); mapCtl?.previewRadius(km, { fit: true }); });
   radius.addEventListener('change', () => mapCtl?.setFilter({ radiusKm: Number(radius.value) }, { fit: true }));
   const typedKm = () => (/^\d+$/.test(radiusText.value) ? snapRadius(Number(radiusText.value)) : null);
   radiusText.addEventListener('focus', () => { typing = true; radiusText.select(); });
@@ -1364,16 +1411,23 @@ function startPanel(data) {
       return b;
     }));
   }
-  gps.addEventListener('click', () => {
+  // Back to where he is, from the panel or the round button beside the place name
+  // (Lucas, 28 Dec 2026): the start point moves to GPS and the map to its radius.
+  const gpsBtn = document.getElementById('gps-btn');
+  const toGps = () => {
     close();
-    if (!mapCtl) return;
-    mapNote('Finding your location...');
+    if (!mapCtl || gpsBtn.getAttribute('aria-busy') === 'true') return;
+    gpsBtn.setAttribute('aria-busy', 'true');
+    mapNote('Finding your location...', 20000);
     mapCtl.locate().then(
       () => mapNote('Starting from your location.'),
       (err) => mapNote(err.code === 1
         ? 'Location is blocked for this site. Allow it in your browser settings, or search a place instead.'
-        : 'Could not find your location. Try again outside, or search a place instead.', 6000));
-  });
+        : 'Could not find your location. Try again outside, or search a place instead.', 6000))
+      .finally(() => gpsBtn.removeAttribute('aria-busy'));
+  };
+  gps.addEventListener('click', toGps);
+  gpsBtn.addEventListener('click', toGps);
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, homeBtn, gps, recent),
@@ -1465,7 +1519,6 @@ function setTarget(species) {
     ? { speciesId: species.id, time: targetTime(species) }
     : { speciesId: null, ...(timeBeforeTarget ? { time: timeBeforeTarget } : {}) };
   if (!species) timeBeforeTarget = null;
-  if (patch.time) pressToggle('time', whenOf({ ...currentFilter, ...patch }));
   mapCtl?.setFilter(patch);
   drawTargetChip(species?.id || null);
 }
@@ -1629,11 +1682,12 @@ function keepChip(key, label, title) {
 const keepChips = () => [keepChip('unseen', 'Unseen only', 'Score only species you have not seen yet'), keepChip('targetsOnly', 'Targets only', 'Score only your starred target species')];
 
 // Filter sheet: the summary pill names the current picks.
-const SUMMARY = { mode: { all: 'Walks and cruises', walk: 'Walk', cruise: 'Cruise' }, time: { day: 'Day', night: 'Night', late: 'Late night', all: 'Day and night' }, group: { ...Object.fromEntries(KIND_CHOICES), all: 'All animals' }, effort: { any: 'Any difficulty', easy: 'Easy', hard: 'Hard' } };
+const SUMMARY = { mode: { all: 'Walks and cruises', walk: 'Walk', cruise: 'Cruise' }, group: { ...Object.fromEntries(KIND_CHOICES), all: 'All animals' }, effort: { any: 'Any difficulty', easy: 'Easy', hard: 'Hard' } };
 function drawSummary(f) {
   const btn = document.getElementById('filter-btn');
   if (!btn) return;
-  const bits = ['mode', 'time', 'group', 'effort'].map((k) => SUMMARY[k][k === 'time' ? whenOf(f) : f[k]]);
+  const bits = ['mode', 'group', 'effort'].map((k) => SUMMARY[k][f[k]]);
+  if (lateOn()) bits.push('Late night');
   if (f.savedOnly) bits.push('Saved');
   else if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
   if (f.newOnly) bits.push('New');
@@ -1642,7 +1696,10 @@ function drawSummary(f) {
   btn.replaceChildren(el('span', { class: 'tune', 'aria-hidden': 'true' }), 'Filter', el('span', { class: 'caret', 'aria-hidden': 'true' }));
   btn.setAttribute('aria-label', `Filters: ${bits.join(', ')}`);
   btn.title = bits.join(' \u00b7 ');
-  btn.classList.toggle('changed', bits.join() !== 'Walks and cruises,Day and night,All animals,Any difficulty');
+  btn.classList.toggle('changed', bits.join() !== 'Walks and cruises,All animals,Any difficulty');
+  const when = document.getElementById('day-night');
+  if (when) markWhen(when, f);
+  document.getElementById('late-only')?.setAttribute('aria-pressed', String(lateOn()));
   // Saved shows them all, so there is no top 10 to choose.
   document.getElementById('filter-panel')?.toggleAttribute('data-saved', !!f.savedOnly);
   const done = document.querySelector('[data-filter-done]');
@@ -1852,7 +1909,7 @@ function showZone(info, data) {
     if (!picked.length) {
       box.replaceChildren(head, el('div', { class: 'spot-card empty' }, f.savedOnly ? noSavedText() : f.newOnly
         ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots, or try a bigger radius.`
-        : `No spots match within ${f.radiusKm} km${f.targetsOnly || f.unseen ? ' with Targets only or Unseen only switched on' : ''}. Try a bigger radius or another filter.`));
+        : noFrogsByDay(f) ?? `No spots match within ${f.radiusKm} km${f.targetsOnly || f.unseen ? ' with Targets only or Unseen only switched on' : ''}. Try a bigger radius or another filter.`));
       return;
     }
     const rough = isRanked() ? roughBox(picked.map((p) => ({ spot: p.spot, score: scorer?.rows.get(p.spot.id)?.score }))) : null;
@@ -1992,7 +2049,6 @@ const RENDERERS = {
     summary.addEventListener('click', () => (document.getElementById('filter-panel')?.hidden === false ? closeFilters() : openFilters()));
     const TOGGLES = [
       ['mode', 'How', [['all', 'All'], ['walk', 'Walk'], ['cruise', 'Road cruise']]],
-      ['time', 'When', TIMES_ON],
       ['group', 'Animals', KIND_CHOICES],
       ['effort', 'Difficulty', [['any', 'All'], ['easy', 'Easy'], ['hard', 'Hard']]],
       ['top', 'Show', [[10, 'Top 10'], [20, 'Top 20']]]
@@ -2001,10 +2057,10 @@ const RENDERERS = {
     for (const [key, title, opts] of TOGGLES) {
       const tog = el('div', { class: 'tog', role: 'group', 'aria-label': title, 'data-toggle': key });
       for (const [value, label] of opts) {
-        const btn = el('button', { type: 'button', 'data-value': String(value), 'aria-pressed': String((key === 'time' ? whenOf(currentFilter) : currentFilter[key]) === value) }, label);
+        const btn = el('button', { type: 'button', 'data-value': String(value), 'aria-pressed': String(currentFilter[key] === value) }, label);
         btn.addEventListener('click', () => {
           pressOne(tog, btn);
-          mapCtl?.setFilter(key === 'time' ? whenPatch(value) : { [key]: value });
+          mapCtl?.setFilter({ [key]: value });
         });
         tog.append(btn);
       }
@@ -2026,9 +2082,12 @@ const RENDERERS = {
     unseen.addEventListener('click', () => setUnseen(unseen.getAttribute('aria-pressed') !== 'true'));
     const targetsOnly = el('button', { type: 'button', id: 'targets-only', class: 'chip', 'aria-pressed': String(!!currentFilter.targetsOnly), title: 'Score only your starred target species' }, 'Target species');
     targetsOnly.addEventListener('click', () => setKeep('targetsOnly', targetsOnly.getAttribute('aria-pressed') !== 'true'));
+    // Late night is its own switch here; day or night is on the map itself (Lucas, 28 Dec 2026).
+    const late = el('button', { type: 'button', id: 'late-only', class: 'chip', 'aria-pressed': String(lateOn()), title: 'Only spots where no gate should lock your car in or out' }, 'Late night: no locked gates');
+    late.addEventListener('click', () => setWhen(lateOn() ? 'night' : 'late'));
     // These sit first, above How (Lucas, 26 Dec).
     body.prepend(el('div', { class: 'label' }, 'Only show'),
-      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, savedOnly, fresh, unseen, targetsOnly), unseenNote);
+      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, savedOnly, fresh, unseen, targetsOnly, late), unseenNote);
     const reset = el('button', { type: 'button', class: 'link', 'data-filter-reset': '' }, 'Reset');
     reset.addEventListener('click', () => {
       for (const [key] of TOGGLES) {
@@ -2039,7 +2098,7 @@ const RENDERERS = {
       if (currentFilter.savedOnly) setSaved(false);
       if (currentFilter.unseen) setKeep('unseen', false);
       if (currentFilter.targetsOnly) setKeep('targetsOnly', false);
-      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, ...whenPatch(DEFAULT_FILTER.time), group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
+      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, late: false, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
     });
     const done = el('button', { type: 'button', class: 'done', 'data-filter-done': '' }, 'Show spots');
     done.addEventListener('click', closeFilters);
@@ -2048,7 +2107,8 @@ const RENDERERS = {
     const target = el('button', { type: 'button', id: 'target-chip', class: 'chip target', 'aria-pressed': 'false', 'aria-expanded': 'false', 'aria-controls': 'target-panel' });
     target.addEventListener('click', () => (document.getElementById('target-panel')?.hidden === false ? closeTargets() : openTargets()));
     chips.append(summary, target, layersBtn, baseBtn);
-    document.body.append(chips);
+    document.getElementById('day-night')?.remove();
+    document.body.append(chips, dayNightSwitch({ id: 'day-night' }));
     targetPanel(data);
     drawTargetChip(currentFilter.speciesId);
     drawSummary(currentFilter);
@@ -2319,6 +2379,7 @@ async function start() {
         keepFilter(f);
         const place = document.getElementById('place-btn');
         if (place) place.replaceChildren(shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`));
+        document.getElementById('gps-btn')?.classList.toggle('on', f.origin.name === 'My location');
         showRadius(f.radiusKm);
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();

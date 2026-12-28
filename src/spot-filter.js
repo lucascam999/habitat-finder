@@ -13,7 +13,7 @@ export const snapRadius = (km) => Math.min(RADIUS_MAX, Math.max(RADIUS_MIN, Math
 
 export const DEFAULT_FILTER = Object.freeze({
   mode: 'all', // all | walk | cruise
-  time: 'all', // all | day | night
+  time: 'night', // day | night on Map and Today; Plan and an opened spot also take all, the better of the two
   late: false, // with night: only spots where no gate can shut the car in or out
   effort: 'any', // any (labelled All) | easy | hard
   top: 10, // 10 | 20
@@ -72,7 +72,7 @@ export function matchesTime(spot, time, group = 'all') {
 /** Can the car stay all night? Only when a check says no gate locks: unknown is not enough (Lucas, 26 Dec 2026). */
 export const staysOpen = (spot) => spot.parking.nightGate?.status === 'none' && !spot.parking.insideGate && !spot.openHoursOnly;
 
-/** The When switch: Late night is the night with staysOpen on top. */
+/** When, as one word: Late night is the night with staysOpen on top. */
 export const whenOf = (f) => (f.late && f.time === 'night' ? 'late' : f.time);
 export const whenPatch = (value) => (value === 'late' ? { time: 'night', late: true } : { time: value, late: false });
 
