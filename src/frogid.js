@@ -104,7 +104,9 @@ export function mergeFrogid(saved, { user, captures }) {
   for (const { id, ...c } of captures) {
     const old = out[id];
     if (old && old.changed > c.changed) continue; // an older file loaded later
-    if (c.names.length) out[id] = { ...c, user, ...(old?.walk ? { walk: old.walk } : {}) };
+    // FrogID can change its answer. The old one stays until placeCaptures() has put the walk right.
+    const was = old?.walk ? old.was || (String(old.names) === String(c.names) ? null : old.names) : null;
+    if (c.names.length || was) out[id] = { ...c, user, ...(old?.walk ? { walk: old.walk } : {}), ...(was ? { was } : {}) };
     else delete out[id];
   }
   return out;
@@ -123,6 +125,22 @@ export function frogMatcher(species) {
   const byStem = new Map();
   for (const s of frogs) { const k = cleanStem(s.scientificName); byStem.set(k, byStem.has(k) ? null : s.id); }
   return (name) => exact.get(name.toLowerCase()) ?? byStem.get(cleanStem(name)) ?? null;
+}
+
+/**
+ * Load a file as FrogID emails it, picked in Me or opened from another app.
+ * @returns {Promise<string>}  what to tell the person
+ */
+export async function loadFrogid(file, store = globalThis.localStorage) {
+  try {
+    const got = parseFrogid(await frogidText(file));
+    writeFrogid(mergeFrogid(readFrogid(store), got), store);
+    const sure = got.captures.filter((c) => c.names.length);
+    const kinds = new Set(sure.flatMap((c) => c.names)).size;
+    return sure.length ? `Loaded. FrogID has confirmed ${kinds} kind${kinds === 1 ? '' : 's'} of frog in ${sure.length} of your ${got.total} recordings.` : `Nothing confirmed yet in ${got.total} recording${got.total === 1 ? '' : 's'}. Load a newer file later.`;
+  } catch (err) {
+    return err.name === 'QuotaExceededError' ? 'This phone is out of room, so it was not saved.' : 'That is not a FrogID captures file. Use the zip FrogID emailed you, or the CSV inside it.';
+  }
 }
 
 /** Life list rows, one per frog. */
@@ -147,26 +165,41 @@ export function frogidRows(saved, match) {
  * @param {object} saved  readFrogid()
  * @param {(capture: object) => string|null} walkFor  the walk's id, or null when none fits
  * @param {(id: string) => object[]} foundOn  a walk's finds
- * @returns {{ saved: object, walks: Map<string, object[]> }}  the new finds of each changed walk
+ * @returns {{ saved: object, walks: Map<string, object[]>, on: Map<string, number> }}  the new finds of each changed walk, and how many frogs were new or changed on each walk a capture was just placed on
  */
 export function placeCaptures(saved, walkFor, foundOn, match) {
   const out = { ...saved };
   const walks = new Map();
+  const on = new Map();
   for (const [key, c] of Object.entries(saved).sort((a, b) => a[1].at.localeCompare(b[1].at))) {
-    if (c.walk) continue;
-    const walk = walkFor(c);
+    if (c.walk && !c.was) continue;
+    const walk = c.walk || walkFor(c);
     if (!walk) continue;
-    out[key] = { ...c, walk };
-    let found = walks.get(walk) || foundOn(walk);
+    const { was = [], ...now } = c;
+    if (c.names.length) out[key] = { ...now, walk }; else delete out[key];
+    const before = walks.get(walk) || foundOn(walk);
+    if (!before) continue; // that walk has been deleted
+    let found = before;
     let changed = walks.has(walk);
-    for (const speciesId of new Set(c.names.map(match).filter(Boolean))) {
+    let n = 0;
+    const kinds = (names) => new Set(names.map(match).filter(Boolean));
+    // Taken back by FrogID: off the walk, if this capture is what put it there and no other confirms it.
+    for (const speciesId of kinds(was)) {
+      if (kinds(c.names).has(speciesId) || Object.entries(saved).some(([k, x]) => k !== key && x.walk === walk && kinds(x.names).has(speciesId))) continue;
+      const left = found.filter((f) => !(f.speciesId === speciesId && f.how === 'heard' && f.at === c.at));
+      if (left.length !== found.length) { found = left; changed = true; n += 1; }
+    }
+    for (const speciesId of kinds(c.names)) {
+      if (kinds(was).has(speciesId)) continue; // already dealt with, so one he took off stays off
       const old = found.find((f) => f.speciesId === speciesId);
       if (old && !old.guess) continue;
       changed = true;
+      n += 1;
       if (old) found = found.map((f) => { if (f !== old) return f; const { guess, ...sure } = f; return sure; });
       else found = [...found, { speciesId, how: 'heard', at: c.at, ...(c.lat !== null && c.lng !== null && c.acc !== null && c.acc <= 50 ? { pts: [[c.lat, c.lng, c.at, 'gps']] } : {}) }];
     }
     if (changed) walks.set(walk, found);
+    on.set(walk, (on.get(walk) || 0) + n);
   }
-  return { saved: out, walks };
+  return { saved: out, walks, on };
 }

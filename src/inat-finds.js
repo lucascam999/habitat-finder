@@ -8,7 +8,7 @@
 // asked about a rounded place, never the sighting's own position.
 import { cachedFindObs } from './inat-life.js';
 import { readSpotOf } from './inat-assign.js';
-import { readWalkOf, readPicks, walkOf } from './inat-walks.js';
+import { readWalkOf, readPicks, unagreed, walkOf } from './inat-walks.js';
 import { metresBetween, readStore, writeStore } from './log-core.js';
 import { metresToPath, nightDate, pastWeatherUrl } from './walk-core.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
@@ -125,6 +125,7 @@ export function placedFinds({ speciesByTaxon, spots = [], walks = [], store = gl
   const atSpot = readSpotOf(store);
   const out = [];
   for (const o of cachedFindObs(store)) {
+    if (unagreed(o)) continue;
     const t = o.taxon;
     const speciesId = speciesByTaxon.get(t.id) ?? t.up.map((a) => speciesByTaxon.get(a)).filter(Boolean).at(-1) ?? null;
     if (!speciesId) continue;

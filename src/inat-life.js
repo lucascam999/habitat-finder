@@ -118,7 +118,7 @@ function slimFind(o) {
   if (!t || o.captive) return null;
   const [lat, lng] = o.location ? o.location.split(',').map(Number) : [];
   const ok = Number.isFinite(lat) && Number.isFinite(lng);
-  return { id: o.id, on: o.observed_on, at: o.time_observed_at || null, lat: ok ? lat : null, lng: ok ? lng : null, acc: (o.obscured ? null : o.positional_accuracy) ?? null, hidden: Boolean(o.obscured), taxon: { id: t.id, up: t.ancestor_ids || [] } };
+  return { id: o.id, on: o.observed_on, at: o.time_observed_at || null, lat: ok ? lat : null, lng: ok ? lng : null, acc: (o.obscured ? null : o.positional_accuracy) ?? null, hidden: Boolean(o.obscured), ...(o.sounds?.length && !o.photos?.length ? { sound: true, grade: o.quality_grade } : {}), taxon: { id: t.id, up: t.ancestor_ids || [] } };
 }
 
 /** This phone's user's sightings with times and positions, or an empty list. */

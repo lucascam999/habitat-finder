@@ -42,7 +42,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Get back a deleted walk?', 'Me, then Settings.'],
       ['Use it with no signal?', 'Tap the cloud at the top and download the state while you have Wi-Fi. It stays on your phone and only changes are fetched after that. Leave Topo map near me on, and set your start point to where you are going before you leave.'],
       ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then tap Update on Me. Your frogs and reptiles go on the walks they are from. Everything else waits under Pending observations, at the top of Log.'],
-      ['Add my FrogID frogs?', 'Me, then Settings. Load the captures file FrogID emails you. Only confirmed frogs count, and a newer file never doubles them up.']])]],
+      ['Add my FrogID frogs?', 'Ask FrogID to email you your captures, then open or share that file with Herp Finder. Or pick it in Me, then Settings. Only confirmed frogs count, and a newer file never doubles them up.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
       ['Scores on a spot page', 'Day beside night, for all animals and for frogs, lizards and snakes. Tap a box to see why, the most likely species, and the weather beside what those animals like best.'],

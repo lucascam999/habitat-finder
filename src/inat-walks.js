@@ -40,6 +40,9 @@ export function slimObs(o) {
   };
 }
 
+/** A sound recording nobody else on iNaturalist has agreed on yet. */
+export const unagreed = (o) => Boolean(o.sound) && o.grade !== 'research';
+
 export function cachedWalkObs(store = globalThis.localStorage) {
   const c = read(store, KEY);
   const user = getInatUser(store);
@@ -201,12 +204,13 @@ export function walkSightings(log, cache, { loc, trails = [], walks = null, walk
       const f = logged.get(ours);
       // One he tapped himself may be this same animal, so only finds that came from iNaturalist grow.
       if (!ours) out.unnamed.push({ id: o.id, at: o.at, name: t.common, exact: ['species', 'subspecies'].includes(t.rank) });
-      else if (!f || (f.inat && !f.inat.includes(o.id))) out.toAdd.push({ id: o.id, speciesId: ours, at: o.at, pt, ...(o.sound ? { sound: true, ...(o.grade === 'research' ? {} : { wait: true }) } : {}) });
+      else if (!f || (f.inat && !f.inat.includes(o.id))) out.toAdd.push({ id: o.id, speciesId: ours, at: o.at, pt, ...(o.sound ? { sound: true, ...(unagreed(o) ? { wait: true } : {}) } : {}) });
     }
     if (!whose.pending && seen.has(key)) continue;
     const row = { id: o.id, name: t.common, at: o.at, sure: match === 'yes', hidden: o.hidden, photo: o.photo, url: `https://www.inaturalist.org/observations/${o.id}` };
     if (herp) {
-      if (!ours || picks[o.id] === 'remove') continue;
+      // A sound waits until someone on iNaturalist agrees, unless he put it on himself.
+      if (!ours || picks[o.id] === 'remove' || (unagreed(o) && !onIt(o))) continue;
       if (whose.pending) { out.pending.push({ ...row, walks: whose.pending }); continue; }
       const f = logged.get(ours);
       if (f && !(f.inat && !f.inat.includes(o.id))) continue;

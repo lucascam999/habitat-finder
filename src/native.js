@@ -127,6 +127,28 @@ function showPhoto(href) {
   box.showModal();
 }
 
+// ---- A file opened with the app ----------------------------------------------
+
+/**
+ * Calls back with a file the person opened with, or shared to, the app. The
+ * phone gives its address: content:// on Android, a copy in the app's own inbox
+ * on an iPhone. One that started the app waits until this listens, and each is
+ * given once.
+ */
+export function appOpenedFile(callback) {
+  if (!inApp() || !has('App') || !has('Filesystem')) return;
+  cap().addListener('App', 'appUrlOpen', async ({ url }) => {
+    if (!/^(content|file):/.test(url || '')) return;
+    let bytes = new Uint8Array(); // nothing in it: the page says it is not a FrogID file
+    try {
+      const { data } = await call('Filesystem', 'readFile', { path: url });
+      bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+      if (url.startsWith('file:')) await call('Filesystem', 'deleteFile', { path: url });
+    } catch (err) { console.warn('[habitat-finder] could not read the opened file', err?.message); }
+    callback(new Blob([bytes]));
+  });
+}
+
 // ---- Once, when the page starts --------------------------------------------
 
 let closeTop = () => false;
