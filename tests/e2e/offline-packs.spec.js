@@ -54,6 +54,9 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await sheet.locator('[data-state-tap="QLD"]').click();
   await expect(sheet.locator('[data-pack="QLD"]')).toContainText('Still being filled in');
   await sheet.locator('[data-state-tap="NSW"]').click();
+  // The ACT comes with NSW, so it is not on the map by itself.
+  await expect(sheet.locator('[data-pack="NSW"]')).toContainText('NSW and ACT');
+  await expect(sheet.locator('[data-state-tap="ACT"]')).toHaveCount(0);
   await sheet.locator('[data-pack-get="NSW"]').click();
   await expect(sheet.locator('[data-state-tap="NSW"]')).toHaveAttribute('data-kind', 'saved', { timeout: 60000 });
   await expect(sheet.locator('[data-pack="NSW"]')).toContainText('On your phone and up to date');
