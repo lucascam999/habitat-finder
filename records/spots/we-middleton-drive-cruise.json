@@ -1,0 +1,184 @@
+{
+  "id": "we-middleton-drive-cruise",
+  "name": "WE Middleton Memorial Drive",
+  "suburb": "Thirlmere",
+  "subareaId": "thirlmere-lakes",
+  "location": {
+    "lat": -34.229,
+    "lng": 150.541,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Werri Berri picnic area, Slades Road",
+    "lat": -34.2216,
+    "lng": 150.54215,
+    "note": "National Parks picnic area car park.",
+    "nightGate": {
+      "status": "locks",
+      "why": "The road is inside Thirlmere Lakes National Park, which National Parks lists as open 5:30am to 8pm in daylight saving and 6pm otherwise."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 2,
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: Slades Road and WE Middleton Memorial Drive unsealed",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "thirlmere-lakes-np",
+  "route": {
+    "kind": "public-road",
+    "name": "WE Middleton Memorial Drive",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+      "title": "NPWS: Thirlmere Lakes NP open 5:30am to 8pm in daylight saving, 6pm otherwise",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.229&lng=150.541&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 53,
+    "last90Days": 3,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Forest and lake edges along the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 7.5,
+    "ascentM": 0,
+    "surface": "Park road"
+  },
+  "howTo": [
+    "Drive slowly after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "Watch the pale gravel for snakes and geckos on warm nights.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Park closes at 8pm in daylight saving (6pm otherwise): drive out before then",
+    "Kangaroos and wombats on the road"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+        "title": "NPWS: Thirlmere Lakes NP open 5:30am to 8pm in daylight saving, 6pm otherwise",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.229&lng=150.541&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "gated",
+    "note": "NPWS: Thirlmere Lakes National Park is open 5:30am to 8pm in daylight saving and 6pm otherwise. Cruise only while it is open.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+      "title": "NPWS: Thirlmere Lakes NP open 5:30am to 8pm in daylight saving, 6pm otherwise",
+      "checked": "2026-12-28"
+    }
+  },
+  "openHoursOnly": {
+    "reason": "park-closes",
+    "outByMinutes": 15,
+    "backupSpotId": "thirlmere-lakes-track",
+    "note": "Inside Thirlmere Lakes National Park, which closes at 8pm in daylight saving and 6pm otherwise. Drive out by 7:45pm in daylight saving, 5:45pm otherwise."
+  }
+}

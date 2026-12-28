@@ -1,0 +1,154 @@
+{
+  "id": "couridjah-corridor-walk",
+  "name": "Couridjah Corridor walk",
+  "suburb": "Thirlmere",
+  "subareaId": "thirlmere-lakes",
+  "location": {
+    "lat": -34.224,
+    "lng": 150.524,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Couridjah Corridor track head, WE Middleton Memorial Drive",
+    "lat": -34.22266,
+    "lng": 150.53349,
+    "note": "Informal parking for 2 cars at the track head, inside Thirlmere Lakes National Park.",
+    "nightGate": {
+      "status": "locks",
+      "why": "The track head is reached only on WE Middleton Memorial Drive inside Thirlmere Lakes National Park, which National Parks lists as open 5:30am to 8pm in daylight saving and 6pm otherwise, and its entry gates on Slades Road are mapped."
+    },
+    "insideGate": true,
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: Slades Road and WE Middleton Memorial Drive unsealed, about 4 km",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "nattai-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Couridjah Corridor walk (W41 Trail)",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/couridjah-corridor-walk/visitor-info",
+      "title": "NPWS: Couridjah Corridor walk, informal parking for 2 cars at the track head, reached on WE Middleton Memorial Drive",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.224&lng=150.524&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 50,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Forest along the corridor",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.7,
+    "ascentM": 14,
+    "surface": "Fire trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The road in is inside Thirlmere Lakes National Park, which closes at 8pm in daylight saving (6pm otherwise): be out before then or your car is locked in",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/couridjah-corridor-walk/visitor-info",
+        "title": "NPWS: Couridjah Corridor walk, informal parking for 2 cars at the track head, reached on WE Middleton Memorial Drive",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/thirlmere-lakes-national-park/visitor-info",
+        "title": "NPWS: Thirlmere Lakes NP open 5:30am to 8pm in daylight saving, 6pm otherwise",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.224&lng=150.524&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}

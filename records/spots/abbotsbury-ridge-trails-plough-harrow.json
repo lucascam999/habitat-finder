@@ -1,0 +1,129 @@
+{
+  "id": "abbotsbury-ridge-trails-plough-harrow",
+  "name": "Abbotsbury Ridge fire trails",
+  "suburb": "Abbotsbury",
+  "subareaId": "abbotsbury-ridge",
+  "location": {
+    "lat": -33.874,
+    "lng": 150.855,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Plough and Harrow car park",
+    "lat": -33.88041,
+    "lng": 150.85965,
+    "note": "Parklands car park inside the vehicle gate.",
+    "nightGate": {
+      "status": "locks",
+      "why": "The car park is behind the Parklands vehicle gate, which shuts at 8pm in daylight saving and 6pm otherwise. Walkers may stay in the Parklands at any hour."
+    },
+    "insideGate": true
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "western-sydney-parklands",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Lenkathboran Link and North Abbotsbury Ridge fire trails",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Greater Sydney Parklands",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.greatersydneyparklands.nsw.gov.au/explore/plough-and-harrow-west",
+      "title": "Greater Sydney Parklands: Plough and Harrow, car parks east and west, bushland walk",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.874&lng=150.855&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 72,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Cumberland Plain woodland on the ridge",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.6,
+    "ascentM": 135,
+    "surface": "Fire trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Vehicle gate shuts at 8pm in daylight saving (6pm otherwise): be out before then or your car is locked in",
+    "Shared with mountain bikes"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.greatersydneyparklands.nsw.gov.au/plan-your-visit-western-sydney-parklands",
+        "title": "Greater Sydney Parklands: walkers 24 hours; vehicle gates open 8am to 6pm, 8pm in daylight saving",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.greatersydneyparklands.nsw.gov.au/explore/plough-and-harrow-west",
+        "title": "Greater Sydney Parklands: Plough and Harrow, car parks east and west, bushland walk",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.874&lng=150.855&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}
