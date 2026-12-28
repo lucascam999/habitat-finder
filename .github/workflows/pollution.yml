@@ -31,7 +31,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: pip install shapely numpy
+      - run: pip install shapely numpy pyarrow
+      - name: Fetch the South Australian map files (made by sa-maps.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
       - name: Creek map from last time (it hardly changes)
         uses: actions/cache@v5
         with:

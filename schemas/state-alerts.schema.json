@@ -1,7 +1,7 @@
 {
   "$id": "state-alerts",
   "title": "Park alert outside NSW",
-  "description": "One live closure or alert in Victoria, Queensland or the ACT, fetched by scripts/state-alerts.mjs on a schedule. park is the access record's name. The file also has states: when each was read and the parks its notices cover; a park not listed there is shown as not tracked.",
+  "description": "One live closure or alert in Victoria, Queensland, South Australia or the ACT, fetched by scripts/state-alerts.mjs on a schedule. park is the access record's name. The file also has states: when each was read and the parks its notices cover; a park not listed there is shown as not tracked.",
   "file": {
     "key": "alerts"
   },
@@ -13,7 +13,7 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "state": {
-          "enum": ["VIC", "QLD", "ACT"]
+          "enum": ["VIC", "QLD", "SA", "ACT"]
         },
         "park": {
           "type": "string",
