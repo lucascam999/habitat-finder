@@ -214,7 +214,7 @@ try {
   await wait(4000);
   page = await openPage();
   await page.locator('.me-frogid').getByText('confirmed 2 kinds').waitFor();
-  await page.locator('.me-frogid').getByText('1 frog added').waitFor();
+  await page.locator('.me-frogid').getByText('2 frogs added or updated').waitFor(); // one new, one with a newer date
   assert.deepEqual(await kinds(), ['common-eastern-froglet', 'striped-marsh-frog']);
   picture('9-frogid-opened');
 
