@@ -42,6 +42,7 @@ async function setUp(context, page, world = {}) {
     const name = r.request().url().split('/packs/')[1].split('?')[0];
     if (world.offline) return r.abort();
     if (name !== 'index.json') await world.hold;
+    if (name !== 'index.json' && world.refuse > 0 && !r.request().headers().range) { world.refuse--; return r.fulfill({ status: 429 }); }
     if (name === 'index.json') return r.fulfill({ contentType: 'application/json', body: JSON.stringify(world.list || list) });
     return existsSync(join(dir, name)) ? r.fulfill({ body: readFileSync(join(dir, name)) }) : r.fulfill({ status: 404 });
   });
@@ -63,7 +64,7 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await btn.click();
   const sheet = page.locator('#offline-page');
   await sheet.locator('[data-state-tap="NT"]').click();
-  await expect(sheet.locator('[data-pack="NT"]')).toContainText('No spots here yet');
+  await expect(sheet.locator('[data-pack="NT"]')).toContainText('Not available yet');
   await sheet.locator('[data-state-tap="QLD"]').click();
   await expect(sheet.locator('[data-pack="QLD"]')).toContainText(/Queensland.*MB/s);
   await sheet.locator('[data-state-tap="NSW"]').click();
@@ -146,6 +147,19 @@ test('offline map: a cancelled download leaves nothing behind, and an update fet
   expect(await page.evaluate(async (h) => Boolean(await (await caches.open('hf-pack-v1')).match(`https://pack.invalid/part/${h}`)), gone)).toBe(false);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf-pack')).v)).toBe('next');
   expect(errors).toEqual([]);
+});
+
+test('offline map: when the website says to slow down, the download waits and finishes by itself', async ({ page, context }) => {
+  test.setTimeout(90000);
+  const world = {};
+  await setUp(context, page, world);
+  const sheet = page.locator('#offline-page');
+  await page.locator('#offline-btn').click();
+  world.refuse = 3;
+  await sheet.locator('[data-pack-get="NSW"]').click();
+  await expect(sheet.locator('[data-pack="NSW"]')).toContainText('It carries on by itself');
+  await expect(sheet.locator('[data-pack="NSW"]')).toContainText('On your phone and up to date', { timeout: 60000 });
+  await expect(sheet).not.toContainText('429');
 });
 
 test('nothing downloaded: the app still opens with no signal, on any spot page', async ({ page, context }) => {

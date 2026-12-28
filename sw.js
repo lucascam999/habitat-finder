@@ -23,6 +23,9 @@ const STALL_MS = 7000;
 // After one request hangs, read the saved copy first for a while. Files are asked
 // for in turn (page, script, its imports, data), so waiting for each would add up.
 const WEAK_MS = 30000;
+// The website refuses for a while after a lot of requests (HTTP 429), or is down: with
+// nothing saved to show instead, ask again after these.
+const REFUSED_MS = [1500, 4000];
 let weakUntil = 0;
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -53,7 +56,13 @@ async function sameOrigin(req) {
     if (hit) return hit;
   }
   try {
-    return await withTimeout(fetch(req), STALL_MS);
+    for (const wait of [...REFUSED_MS, 0]) {
+      const res = await withTimeout(fetch(req), STALL_MS);
+      if (res.status !== 429 && res.status < 500) return res;
+      const hit = await savedAnswer(req, true);
+      if (hit || !wait) return hit || res;
+      await new Promise((r) => { setTimeout(r, wait); });
+    }
   } catch (err) {
     if (err.message === 'stalled') weakUntil = Date.now() + WEAK_MS;
     const hit = await savedAnswer(req);
@@ -78,9 +87,9 @@ try{const w=localStorage.getItem('hf.activeWalk.v1');document.getElementById('wa
 }
 
 /** What the phone has for one of the app's own files, or null. */
-async function savedAnswer(req) {
+async function savedAnswer(req, oneVersion) {
   const page = async (path) => fromSaved(new URL(path, self.registration.scope).href, { ignoreSearch: true });
-  return (await self.hfPack.lastResort(req).catch(() => null)) || (await fromSaved(req))
+  return (await self.hfPack.lastResort(req, oneVersion).catch(() => null)) || (await fromSaved(req))
     || (req.mode === 'navigate' ? (await page('./')) || (await page('index.html')) : null) || null;
 }
 
