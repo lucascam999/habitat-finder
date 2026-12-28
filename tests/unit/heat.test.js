@@ -34,15 +34,25 @@ test('a broad heatmap has no sharp peak: neighbours are always close', () => {
     // Well inland only: on the coast and lakes a square next door can be water, cut to nothing.
     // The outermost column is left out too: the blur has nothing west of it to work with.
     const y0 = Math.max(0, Math.round((-36.4 - f.south) / f.cell));
-    const x0 = Math.max(2, Math.round((141.2 - f.west) / f.cell)); // South Australia's coast is cut to nothing the same way
+    // South Australia's coast is cut to nothing the same way, and so is the Gulf's, a little further east.
+    const west = (y) => Math.max(2, Math.round(((f.south + y * f.cell < -18 ? 141.2 : 142.4) - f.west) / f.cell));
     const inland = (y) => Math.round(((f.south + y * f.cell < -23 ? 149.7 : 145.2) - f.west) / f.cell);
-    for (let y = y0; y < f.rows.length; y++) for (let x = x0; x < inland(y); x++) step = Math.max(step, Math.abs(2 * at(y, x) - at(y, x - 1) - at(y, x + 1)));
+    for (let y = y0; y < f.rows.length; y++) for (let x = west(y); x < inland(y); x++) step = Math.max(step, Math.abs(2 * at(y, x) - at(y, x - 1) - at(y, x + 1)));
     assert.ok(step <= 5, `${f.id}: jumps by ${step} of 35`);
   }
 });
 
 test('a common frog is dense nearly everywhere, a coastal snake is not', () => {
-  const share = (id) => { const r = byId.get(id).rows; return r.flatMap((x) => [...x]).filter((c) => parseInt(c, 36) >= 12).length / r.reduce((n, x) => n + x.length, 0); };
+  // Between Broken Hill and the coast, Bega to Lismore: in the tropics the tree snake is everywhere.
+  const share = (id) => {
+    const f = byId.get(id);
+    let dense = 0; let all = 0;
+    for (let lat = -36.5; lat < -29; lat += 0.04) for (let lng = 141; lng < 150; lng += 0.04) {
+      all += 1;
+      if (parseInt(f.rows[Math.round((lat - f.south) / f.cell)]?.[Math.round((lng - f.west) / f.cell)] || '0', 36) >= 12) dense += 1;
+    }
+    return dense / all;
+  };
   assert.ok(share('common-eastern-froglet') > 2 * share('common-tree-snake'));
 });
 

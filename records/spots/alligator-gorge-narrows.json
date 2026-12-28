@@ -1,0 +1,257 @@
+{
+  "id": "alligator-gorge-narrows",
+  "name": "Alligator Gorge Narrows",
+  "subareaId": "southern-flinders-ranges",
+  "location": {
+    "lat": -32.749,
+    "lng": 138.072,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Alligator Gorge car park",
+    "lat": -32.75156,
+    "lng": 138.0743,
+    "note": "Car park at the end of Alligator Gorge Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "National Parks lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "mount-remarkable-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Alligator Gorge Narrows",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/mount-remarkable-national-park",
+      "title": "National Parks and Wildlife Service SA: Mount Remarkable: Narrows Hike, 2 km",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.749&lng=138.072&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 177,
+    "last90Days": 22,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "River red gum creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "southern-flinders-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "inland-carpet-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tiger-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Red rock walls",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-rock-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "flinders-ranges-rock-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "swift-rock-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "gidgee-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "oriental-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Sugar gum woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "curl-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-spined-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ragged-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "gulfs-delma",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.1,
+    "ascentM": 80,
+    "surface": "Steep steps, then creek stones"
+  },
+  "howTo": [
+    "After rain, listen from the track for froglets and tree frogs at pools and wet gravel in the creek.",
+    "Look into rock cracks and along ledges from the track by headlamp. Look only.",
+    "Scan trunks and flat rocks for geckos by headlamp. Marbled geckos show up well.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep steps, and slippery stones in the gorge",
+    "Keep out of the gorge if rain or storms are about",
+    "Rocks can fall from the cliffs",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/mount-remarkable-national-park",
+        "title": "National Parks and Wildlife Service SA: Mount Remarkable: Narrows Hike, 2 km",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/part-closure-of-mount-remarkable-national-park",
+        "title": "National Parks and Wildlife Service SA: part closure of Mount Remarkable",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.749&lng=138.072&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Wilmington",
+  "state": "SA"
+}
