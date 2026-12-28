@@ -1,0 +1,44 @@
+{
+  "id": "arve-falls-hartz",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 30,
+  "species": [
+    {
+      "id": "metallic-skink",
+      "allTime": 17,
+      "last90": 3
+    },
+    {
+      "id": "mountain-skink-tasmania",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-snow-skink",
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "tasmanian-tree-skink",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 3,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-43.21&lng=146.771&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

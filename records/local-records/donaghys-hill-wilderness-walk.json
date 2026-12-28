@@ -1,0 +1,32 @@
+{
+  "id": "donaghys-hill-wilderness-walk",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 14,
+  "species": [
+    {
+      "id": "metallic-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "spotted-skink",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "tasmanian-tree-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 7,
+      "last90": 2,
+      "visits": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-42.195&lng=145.939&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

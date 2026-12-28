@@ -1,0 +1,178 @@
+{
+  "id": "wellington-creek-blue-tier",
+  "name": "Wellington Creek, Blue Tier",
+  "subareaId": "tas-north-east",
+  "location": {
+    "lat": -41.199,
+    "lng": 147.987,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Poimena car park",
+    "lat": -41.20023,
+    "lng": 148.00446,
+    "note": "The car park at Poimena.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 11
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "blue-tier-regional-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "Wellington Circuit",
+    "source": {
+      "url": "https://parks.tas.gov.au/explore-our-parks/blue-tier-regional-reserve/wellington-creek-circuit",
+      "title": "Tasmania Parks and Wildlife Service: Wellington Creek Circuit",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-41.199&lng=147.987&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 3,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "southern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Heath and scrub",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "tasmanian-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tasmanian-tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lowland-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 6.5,
+    "ascentM": 82,
+    "surface": "Dirt track, muddy"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "Check pool edges and track drains by headlamp from the track.",
+    "Look over wet moss and sedges beside the boardwalk by headlamp. Look only.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges."
+  ],
+  "hazards": [
+    "Old mine workings: stay on the track",
+    "Muddy, with creek crossings",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.tas.gov.au/explore-our-parks/blue-tier-regional-reserve/wellington-creek-circuit",
+        "title": "Tasmania Parks and Wildlife Service: Wellington Creek Circuit",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-41.199&lng=147.987&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Lottah",
+  "state": "TAS"
+}

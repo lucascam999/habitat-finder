@@ -1,0 +1,160 @@
+{
+  "id": "ferndene-track-dial-range",
+  "name": "Ferndene Track, Dial Range",
+  "subareaId": "tas-north-west",
+  "location": {
+    "lat": -41.155,
+    "lng": 146.034,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Ferndene car park",
+    "lat": -41.14348,
+    "lng": 146.03307,
+    "note": "The car park at Ferndene.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "dial-range-regional-reserve",
+  "route": {
+    "kind": "walking-track",
+    "name": "Ferndene Track, Dial Range",
+    "source": {
+      "url": "https://parks.tas.gov.au/explore-our-parks/dial-range-reserves/ferndene-state-reserve",
+      "title": "Tasmania Parks and Wildlife Service: Ferndene State Reserve",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-41.155&lng=146.034&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 27,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tasmanian-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dry eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 7.3,
+    "ascentM": 480,
+    "surface": "Dirt track"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "Check pool edges and track drains by headlamp from the track.",
+    "Look over wet moss and sedges beside the boardwalk by headlamp. Look only.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges."
+  ],
+  "hazards": [
+    "Old mine tunnels nearby: stay out",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.tas.gov.au/explore-our-parks/dial-range-reserves/ferndene-state-reserve",
+        "title": "Tasmania Parks and Wildlife Service: Ferndene State Reserve",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-41.155&lng=146.034&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Penguin",
+  "state": "TAS"
+}

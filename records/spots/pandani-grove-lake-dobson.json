@@ -1,0 +1,182 @@
+{
+  "id": "pandani-grove-lake-dobson",
+  "name": "Pandani Grove, Lake Dobson",
+  "subareaId": "tas-derwent",
+  "location": {
+    "lat": -42.681,
+    "lng": 146.592,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lake Dobson car park",
+    "lat": -42.68515,
+    "lng": 146.59413,
+    "note": "The car park at the end of Lake Dobson Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 14
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "mount-field-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Pandani Grove, Lake Dobson",
+    "source": {
+      "url": "https://parks.tas.gov.au/explore-our-parks/mount-field-national-park/pandani-grove",
+      "title": "Tasmania Parks and Wildlife Service: Pandani Grove",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-42.681&lng=146.592&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 65,
+    "last90Days": 3,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Alpine heath and rock",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "tasmanian-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tasmanian-tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-snow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Subalpine eucalypt woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.5,
+    "ascentM": 19,
+    "surface": "Dirt track and boardwalk"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "Look over wet moss and sedges beside the boardwalk by headlamp. Look only.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges.",
+    "Clean and dry boots before you come: the frog disease chytrid is a threat here."
+  ],
+  "hazards": [
+    "Snow and ice in the colder months",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.tas.gov.au/explore-our-parks/mount-field-national-park/pandani-grove",
+        "title": "Tasmania Parks and Wildlife Service: Pandani Grove",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-42.681&lng=146.592&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Mount Field",
+  "state": "TAS"
+}

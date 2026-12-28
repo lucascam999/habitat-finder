@@ -1,0 +1,45 @@
+{
+  "id": "mount-william-summit",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 24,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 4,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 11,
+      "last90": 2,
+      "visits": 6
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-whites-skink",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "spotted-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-40.909&lng=148.196&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

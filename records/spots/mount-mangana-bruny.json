@@ -1,0 +1,140 @@
+{
+  "id": "mount-mangana-bruny",
+  "name": "Mount Mangana, Bruny",
+  "subareaId": "tas-bruny",
+  "location": {
+    "lat": -43.365,
+    "lng": 147.286,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Mangana car park",
+    "lat": -43.35638,
+    "lng": 147.28646,
+    "note": "The car park on Coolangatta Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://parks.tas.gov.au/explore-our-parks/south-bruny-national-park",
+        "title": "Tasmania Parks and Wildlife Service: South Bruny National Park",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "fine",
+      "dirtKm": 5
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "south-bruny-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Mangana, Bruny",
+    "source": {
+      "url": "https://www.brunyisland.org.au/walk/mt-mangana-walk",
+      "title": "Bruny Island tourism association: Mt Mangana Walk",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tasmania Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://listdata.thelist.tas.gov.au/opendata/",
+      "title": "Land Information System Tasmania: map of public land, route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-43.365&lng=147.286&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 20,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Rainforest and wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "metallic-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tasmanian-tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 3.7,
+    "ascentM": 182,
+    "surface": "Dirt track, steep in places"
+  },
+  "howTo": [
+    "Stand still near water and listen. On a mild, damp night frogs here call from pools, ditches and wet moss.",
+    "Check pool edges and track drains by headlamp from the track.",
+    "On sunny days look for skinks basking on boulders, logs and boardwalk edges.",
+    "All three Tasmanian snakes are out by day. On warm, sunny mornings scan the track ahead and its sunny edges."
+  ],
+  "hazards": [
+    "Steep and slippery in places",
+    "Tiger Snakes and Lowland Copperheads live here: watch where you put your feet and keep well back",
+    "Weather turns fast: carry warm, waterproof layers",
+    "Tell someone your plans",
+    "Wallabies and wombats are on the road at night: drive slowly"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.brunyisland.org.au/walk/mt-mangana-walk",
+        "title": "Bruny Island tourism association: Mt Mangana Walk",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: map of public land, route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-43.365&lng=147.286&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "South Bruny",
+  "state": "TAS"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "oneills-creek-nature-trail",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lowland-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-41.471&lng=146.222&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

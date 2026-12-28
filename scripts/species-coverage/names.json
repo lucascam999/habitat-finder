@@ -57,7 +57,8 @@
     "Dendrelaphis calligastra": "northern-tree-snake",
     "Nactus pelagicus": "southern-cape-york-nactus",
     "Cyclorana longipes": "short-footed-frog",
-    "Concinnia amplus": "lemon-barred-forest-skink"
+    "Concinnia amplus": "lemon-barred-forest-skink",
+    "Crinia nimba": "moss-froglet"
   },
   "leftOut": {
     "Crinia bilingua": "The Bilingual Froglet lives in the Kimberley and the Top End. Two records near Perth are mistakes (judgement call, 28 Dec 2026). It needs a profile when Kimberley spots go in.",
@@ -69,7 +70,6 @@
     "Tiliqua multifasciata": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Ctenophorus nuchalis": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Aprasia aurita": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
-    "Carinascincus pretiosus": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Ctenophorus rubens": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Hydrophis stokesii": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
     "Neobatrachus fulvus": "Lives in another part of Australia; the few records here are strays or wrong names (judgement call).",
@@ -433,9 +433,13 @@
     "west": 129,
     "reach": 136,
     "alias": {
-      "Lerista edwardsae": "myall-slider", "Lerista dorsalis": "southern-four-toed-slider", "Ctenotus euclae": "bight-coast-ctenotus", "Morelia spilota": "south-western-carpet-python",
+      "Lerista edwardsae": "myall-slider",
+      "Lerista dorsalis": "southern-four-toed-slider",
+      "Ctenotus euclae": "bight-coast-ctenotus",
+      "Morelia spilota": "south-western-carpet-python",
       "Cyclodomorphus branchialis": "western-slender-bluetongue",
-      "Ctenophorus maculatus": "wheatbelt-sand-dragon", "Delma australis": "heath-delma"
+      "Ctenophorus maculatus": "wheatbelt-sand-dragon",
+      "Delma australis": "heath-delma"
     },
     "species": [
       "rattling-froglet",
@@ -543,6 +547,27 @@
       "striped-marsh-frog",
       "perons-tree-frog",
       "water-dragon"
+    ]
+  },
+  "tasmania": {
+    "note": "Tasmania, south of 39.2 degrees. species: Intel species that live only there, so scripts/species-ranges.py ignores their names further north. alias: a name the list at the top gives to a mainland animal but which is the local one here. notHere: mainland animals whose old names mean the local one.",
+    "north": -39.2,
+    "alias": {
+      "Cyclodomorphus casuarinae": "tasmanian-sheoak-skink"
+    },
+    "species": [
+      "tasmanian-froglet",
+      "moss-froglet",
+      "tasmanian-tree-frog",
+      "northern-snow-skink",
+      "southern-snow-skink",
+      "spotted-skink",
+      "mountain-skink-tasmania",
+      "tasmanian-tree-skink",
+      "tasmanian-sheoak-skink"
+    ],
+    "notHere": [
+      "sheoak-skink"
     ]
   }
 }

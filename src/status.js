@@ -8,7 +8,7 @@ export const LEVEL_NAME = {
   NL: 'Not listed', DD: 'Too little known to say', LC: 'Least concern', NT: 'Near threatened',
   V: 'Vulnerable', E: 'Endangered', CE: 'Critically endangered'
 };
-const LISTS = [['nsw', 'NSW'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['sa', 'South Australia'], ['wa', 'Western Australia'], ['national', 'Australia'], ['redList', 'Worldwide']];
+const LISTS = [['nsw', 'NSW'], ['vic', 'Victoria'], ['qld', 'Queensland'], ['sa', 'South Australia'], ['wa', 'Western Australia'], ['tas', 'Tasmania'], ['national', 'Australia'], ['redList', 'Worldwide']];
 
 /**
  * The level a species' tag shows, or null for no tag. The more serious of the

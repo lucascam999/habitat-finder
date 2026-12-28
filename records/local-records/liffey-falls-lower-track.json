@@ -1,0 +1,37 @@
+{
+  "id": "liffey-falls-lower-track",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 26,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "metallic-skink",
+      "allTime": 6,
+      "last90": 1,
+      "visits": 3
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tasmanian-tree-skink",
+      "allTime": 8,
+      "last90": 0,
+      "visits": 4
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 10,
+      "last90": 4,
+      "visits": 9
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-41.694&lng=146.775&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

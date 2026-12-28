@@ -1,0 +1,47 @@
+{
+  "id": "lake-esperance-hartz",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 47,
+  "species": [
+    {
+      "id": "metallic-skink",
+      "allTime": 19,
+      "last90": 3,
+      "visits": 7
+    },
+    {
+      "id": "mountain-skink-tasmania",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-snow-skink",
+      "allTime": 19,
+      "last90": 0
+    },
+    {
+      "id": "tasmanian-tree-skink",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-43.22&lng=146.774&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

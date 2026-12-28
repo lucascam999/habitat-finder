@@ -1,0 +1,54 @@
+{
+  "id": "pandani-grove-lake-dobson",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 65,
+  "species": [
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "metallic-skink",
+      "allTime": 41,
+      "last90": 0,
+      "visits": 6
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 2,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "southern-snow-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "spotted-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "tasmanian-froglet",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 6,
+      "last90": 1,
+      "visits": 2
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-42.681&lng=146.592&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

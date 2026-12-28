@@ -99,7 +99,7 @@
         "subareaId": {
           "$ref": "#/$defs/id"
         },
-        "state": { "enum": ["ACT", "VIC", "QLD", "SA", "WA"], "description": "State or territory of the parking spot, for the wording, clocks and lists that change there (src/states.js). Left out in NSW. Checked against scripts/states/borders.json." },
+        "state": { "enum": ["ACT", "VIC", "QLD", "SA", "WA", "TAS", "NT"], "description": "State or territory of the parking spot, for the wording, clocks and lists that change there (src/states.js). Left out in NSW. Checked against scripts/states/borders.json." },
         "suburb": {
           "type": "string",
           "minLength": 1,

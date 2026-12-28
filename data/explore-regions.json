@@ -17150,12 +17150,12 @@
         0.99,
         1,
         0.99,
-        0.92,
+        0.91,
         0.75,
         0.53,
-        0.43,
+        0.44,
         0.57,
-        0.81,
+        0.82,
         0.95
       ]
     },
@@ -17300,14 +17300,14 @@
         0.87,
         0.89,
         1,
-        0.93,
+        0.94,
         0.81,
-        0.76,
+        0.75,
         0.64,
-        0.47,
-        0.45,
-        0.62,
-        0.83,
+        0.48,
+        0.46,
+        0.63,
+        0.84,
         0.93
       ]
     },
@@ -17617,15 +17617,15 @@
         0.95,
         1,
         0.99,
-        0.95,
+        0.96,
         0.87,
         0.8,
         0.7,
         0.51,
         0.42,
         0.5,
-        0.65,
-        0.81
+        0.66,
+        0.82
       ]
     },
     {
@@ -17770,11 +17770,11 @@
         0.84,
         0.83,
         0.79,
-        0.6,
-        0.43,
+        0.61,
+        0.44,
         0.52,
-        0.8,
-        0.96
+        0.81,
+        0.97
       ]
     },
     {
@@ -17951,7 +17951,7 @@
         1,
         0.92,
         0.78,
-        0.67,
+        0.66,
         0.52,
         0.37,
         0.33,
@@ -18110,15 +18110,977 @@
         0.79,
         0.97,
         1,
-        0.88,
-        0.78,
-        0.68,
-        0.51,
-        0.32,
-        0.32,
+        0.89,
+        0.75,
+        0.63,
         0.48,
-        0.59,
+        0.32,
+        0.33,
+        0.49,
+        0.6,
         0.65
+      ]
+    },
+    {
+      "id": "tas-hartz-bruny",
+      "name": "Hartz Mountains, Huon and Bruny",
+      "country": "Australia",
+      "state": "TAS",
+      "centre": {
+        "lat": -43.3,
+        "lng": 147
+      },
+      "radiusKm": 50,
+      "summary": "Alpine lakes in the Hartz Mountains, flooded sinkholes and buttongrass to the south, and heath and rainforest gullies on Bruny Island.",
+      "towns": [
+        "Hobart",
+        "Geeveston",
+        "Dover",
+        "Alonnah"
+      ],
+      "stay": "Stay in Geeveston or Dover for the south, or on Bruny Island (car ferry from Kettering). Pack for cold and rain in any month.",
+      "notable": [
+        "moss-froglet",
+        "tasmanian-froglet",
+        "southern-snow-skink",
+        "tasmanian-tree-skink"
+      ],
+      "photos": [
+        {
+          "file": "tas-hartz-bruny-1.jpg",
+          "caption": "Pandani by a tarn in the south-west",
+          "by": "Ryan Shofner",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/261391837",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-hartz-bruny-2.jpg",
+          "caption": "Buttongrass plain west of the Huon",
+          "by": "Yoav Daniel Bar-Ness",
+          "licence": "CC BY 4.0",
+          "page": "https://www.inaturalist.org/observations/38116279",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-hartz-bruny-3.jpg",
+          "caption": "Base of an old swamp gum near Geeveston",
+          "by": "Dean Nicolle",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/192037412",
+          "checked": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/hartz-mountains-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Hartz Mountains National Park",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/south-bruny-national-park",
+          "title": "Tasmania Parks and Wildlife Service: South Bruny National Park",
+          "checked": "2026-12-28"
+        }
+      ],
+      "counts": {
+        "total": 24,
+        "frogs": 7,
+        "snakes": 3,
+        "turtles": 1,
+        "lizards": 13
+      },
+      "speciesFound": [
+        "southern-brown-tree-frog",
+        "metallic-skink",
+        "tiger-snake",
+        "blotched-blue-tongue",
+        "tasmanian-tree-skink",
+        "spotted-skink",
+        "mountain-dragon",
+        "common-eastern-froglet",
+        "tasmanian-sheoak-skink",
+        "southern-snow-skink",
+        "southern-whites-skink",
+        "eastern-banjo-frog",
+        "white-lipped-snake",
+        "lowland-copperhead",
+        "southern-grass-skink",
+        "eastern-three-lined-skink",
+        "moss-froglet",
+        "mountain-skink-tasmania",
+        "dark-flecked-garden-skink",
+        "tussock-skink",
+        "tasmanian-froglet",
+        "tasmanian-tree-frog",
+        "spotted-marsh-frog"
+      ],
+      "monthly": {
+        "found": [
+          118,
+          136,
+          80,
+          25,
+          15,
+          22,
+          35,
+          47,
+          67,
+          80,
+          113,
+          128
+        ],
+        "all": [
+          12795,
+          9054,
+          8982,
+          6052,
+          4588,
+          4373,
+          4267,
+          5673,
+          8667,
+          12631,
+          13568,
+          13366
+        ]
+      },
+      "countsChecked": "2026-12-28",
+      "season": [
+        0.89,
+        1,
+        0.79,
+        0.46,
+        0.33,
+        0.42,
+        0.57,
+        0.64,
+        0.62,
+        0.6,
+        0.68,
+        0.76
+      ]
+    },
+    {
+      "id": "tas-mount-field",
+      "name": "Mount Field and the Florentine",
+      "country": "Australia",
+      "state": "TAS",
+      "centre": {
+        "lat": -42.72,
+        "lng": 146.5
+      },
+      "radiusKm": 30,
+      "summary": "Giant swamp gums and tree ferns at Russell Falls, alpine tarns above them, and rainforest and buttongrass further west.",
+      "towns": [
+        "New Norfolk",
+        "Westerway",
+        "Maydena"
+      ],
+      "stay": "Camp at the park entrance, or stay in Westerway or Maydena. The top road can be icy or shut in winter.",
+      "notable": [
+        "tasmanian-froglet",
+        "southern-snow-skink",
+        "tasmanian-tree-skink",
+        "white-lipped-snake"
+      ],
+      "photos": [
+        {
+          "file": "tas-mount-field-1.jpg",
+          "caption": "Falls and tree ferns at Mount Field",
+          "by": "cassi saari",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/335544539",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-mount-field-2.jpg",
+          "caption": "Deciduous beech turning in autumn, Mount Field",
+          "by": "Japh",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/3028585",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-mount-field-3.jpg",
+          "caption": "Snow peppermints near the Tarn Shelf",
+          "by": "Jade Penangke",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/335870314",
+          "checked": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/mount-field-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Mount Field National Park",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/florentine-river-regional-reserve",
+          "title": "Tasmania Parks and Wildlife Service: Florentine River Regional Reserve",
+          "checked": "2026-12-28"
+        }
+      ],
+      "counts": {
+        "total": 18,
+        "frogs": 6,
+        "snakes": 3,
+        "turtles": 0,
+        "lizards": 9
+      },
+      "speciesFound": [
+        "metallic-skink",
+        "tiger-snake",
+        "southern-brown-tree-frog",
+        "tasmanian-tree-skink",
+        "southern-snow-skink",
+        "spotted-skink",
+        "white-lipped-snake",
+        "tasmanian-froglet",
+        "common-eastern-froglet",
+        "northern-snow-skink",
+        "spotted-marsh-frog",
+        "blotched-blue-tongue",
+        "moss-froglet",
+        "mountain-dragon",
+        "tasmanian-sheoak-skink",
+        "lowland-copperhead",
+        "southern-grass-skink",
+        "tasmanian-tree-frog"
+      ],
+      "monthly": {
+        "found": [
+          11,
+          17,
+          9,
+          5,
+          0,
+          1,
+          1,
+          5,
+          0,
+          7,
+          11,
+          12
+        ],
+        "all": [
+          2970,
+          2057,
+          1355,
+          1477,
+          1188,
+          538,
+          423,
+          511,
+          548,
+          894,
+          3026,
+          2281
+        ]
+      },
+      "countsChecked": "2026-12-28",
+      "season": [
+        0.82,
+        1,
+        0.92,
+        0.56,
+        0.29,
+        0.29,
+        0.47,
+        0.59,
+        0.62,
+        0.68,
+        0.71,
+        0.71
+      ]
+    },
+    {
+      "id": "tas-freycinet",
+      "name": "Freycinet and Douglas-Apsley",
+      "country": "Australia",
+      "state": "TAS",
+      "centre": {
+        "lat": -42.05,
+        "lng": 148.25
+      },
+      "radiusKm": 35,
+      "summary": "Pink granite, she-oaks and grass trees around Wineglass Bay, and dry forest gorges at Douglas-Apsley.",
+      "towns": [
+        "Coles Bay",
+        "Bicheno",
+        "Swansea"
+      ],
+      "stay": "Stay in Coles Bay or Bicheno, or camp at Freycinet (book early for summer).",
+      "notable": [
+        "tasmanian-tree-skink",
+        "white-lipped-snake",
+        "tiger-snake",
+        "blotched-blue-tongue"
+      ],
+      "photos": [
+        {
+          "file": "tas-freycinet-1.jpg",
+          "caption": "She-oak slopes above the bay at Freycinet",
+          "by": "naturalistchu",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/262912826",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-freycinet-2.jpg",
+          "caption": "Grass tree beside the track, Freycinet",
+          "by": "Paul Norwood",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/332801403",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-freycinet-3.jpg",
+          "caption": "Buttongrass flat at Freycinet",
+          "by": "Tom Kaye",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/48409369",
+          "checked": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/freycinet-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Freycinet National Park",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/douglas-apsley-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Douglas-Apsley National Park",
+          "checked": "2026-12-28"
+        }
+      ],
+      "counts": {
+        "total": 18,
+        "frogs": 6,
+        "snakes": 3,
+        "turtles": 0,
+        "lizards": 9
+      },
+      "speciesFound": [
+        "southern-whites-skink",
+        "mountain-dragon",
+        "spotted-skink",
+        "southern-brown-tree-frog",
+        "metallic-skink",
+        "blotched-blue-tongue",
+        "tiger-snake",
+        "tasmanian-tree-skink",
+        "tasmanian-sheoak-skink",
+        "eastern-banjo-frog",
+        "lowland-copperhead",
+        "common-eastern-froglet",
+        "white-lipped-snake",
+        "eastern-three-lined-skink",
+        "tasmanian-froglet",
+        "southern-toadlet",
+        "dark-flecked-garden-skink",
+        "growling-grass-frog"
+      ],
+      "monthly": {
+        "found": [
+          20,
+          9,
+          12,
+          19,
+          5,
+          1,
+          9,
+          2,
+          3,
+          11,
+          9,
+          13
+        ],
+        "all": [
+          2287,
+          1776,
+          2375,
+          1315,
+          655,
+          717,
+          870,
+          528,
+          1407,
+          2064,
+          2320,
+          2754
+        ]
+      },
+      "countsChecked": "2026-12-28",
+      "season": [
+        0.97,
+        0.96,
+        0.98,
+        1,
+        0.67,
+        0.5,
+        0.64,
+        0.62,
+        0.57,
+        0.65,
+        0.69,
+        0.8
+      ]
+    },
+    {
+      "id": "tas-north-east",
+      "name": "Blue Tier and Mount William",
+      "country": "Australia",
+      "state": "TAS",
+      "centre": {
+        "lat": -41.05,
+        "lng": 148.1
+      },
+      "radiusKm": 35,
+      "summary": "Mossy myrtle forest and old tin mines on the Blue Tier, and heath and granite on the coast at Mount William.",
+      "towns": [
+        "St Helens",
+        "Weldborough",
+        "Gladstone"
+      ],
+      "stay": "Stay in St Helens or Weldborough for the Blue Tier. Camp at Stumpys Bay for Mount William.",
+      "notable": [
+        "tasmanian-froglet",
+        "blotched-blue-tongue",
+        "white-lipped-snake",
+        "tiger-snake"
+      ],
+      "photos": [
+        {
+          "file": "tas-north-east-1.jpg",
+          "caption": "Tree ferns in the mist near Pyengana",
+          "by": "capyb",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/269773724",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-north-east-2.jpg",
+          "caption": "She-oaks on granite, Bay of Fires",
+          "by": "Sue Tardif",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/410647338",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-north-east-3.jpg",
+          "caption": "Grass trees near South Mount Cameron",
+          "by": "Eddie Gall",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/205172116",
+          "checked": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/blue-tier-regional-reserve",
+          "title": "Tasmania Parks and Wildlife Service: Blue Tier Regional Reserve",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/mount-william-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Mount William National Park",
+          "checked": "2026-12-28"
+        }
+      ],
+      "counts": {
+        "total": 19,
+        "frogs": 8,
+        "snakes": 3,
+        "turtles": 0,
+        "lizards": 8
+      },
+      "speciesFound": [
+        "spotted-skink",
+        "mountain-dragon",
+        "tiger-snake",
+        "blotched-blue-tongue",
+        "southern-whites-skink",
+        "southern-brown-tree-frog",
+        "metallic-skink",
+        "lowland-copperhead",
+        "common-eastern-froglet",
+        "growling-grass-frog",
+        "eastern-banjo-frog",
+        "eastern-three-lined-skink",
+        "tasmanian-tree-skink",
+        "tasmanian-froglet",
+        "southern-smooth-froglet",
+        "spotted-marsh-frog",
+        "dark-flecked-garden-skink",
+        "striped-marsh-frog",
+        "white-lipped-snake"
+      ],
+      "monthly": {
+        "found": [
+          16,
+          15,
+          8,
+          17,
+          3,
+          0,
+          0,
+          1,
+          2,
+          3,
+          23,
+          14
+        ],
+        "all": [
+          1827,
+          980,
+          941,
+          616,
+          488,
+          411,
+          481,
+          349,
+          588,
+          1022,
+          1396,
+          1580
+        ]
+      },
+      "countsChecked": "2026-12-28",
+      "season": [
+        0.87,
+        1,
+        1,
+        0.85,
+        0.51,
+        0.3,
+        0.36,
+        0.47,
+        0.51,
+        0.63,
+        0.82,
+        0.82
+      ]
+    },
+    {
+      "id": "tas-launceston-tiers",
+      "name": "Launceston and the Western Tiers",
+      "country": "Australia",
+      "state": "TAS",
+      "centre": {
+        "lat": -41.5,
+        "lng": 146.85
+      },
+      "radiusKm": 48,
+      "summary": "Dry forest around Launceston, coast and paperbark at Narawntapu, and rainforest and pencil pines on the Tiers.",
+      "towns": [
+        "Launceston",
+        "Deloraine",
+        "Port Sorell"
+      ],
+      "stay": "Stay in Launceston or Deloraine, or camp at Narawntapu or Liffey Falls.",
+      "notable": [
+        "tasmanian-froglet",
+        "spotted-skink",
+        "white-lipped-snake",
+        "tiger-snake"
+      ],
+      "photos": [
+        {
+          "file": "tas-launceston-tiers-1.jpg",
+          "caption": "Rainforest river near Meander",
+          "by": "no rights reserved",
+          "licence": "CC0",
+          "page": "https://www.inaturalist.org/observations/52115910",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-launceston-tiers-2.jpg",
+          "caption": "Grass trees above Bakers Beach",
+          "by": "Felix Collins",
+          "licence": "CC BY 4.0",
+          "page": "https://www.inaturalist.org/observations/198196202",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-launceston-tiers-3.jpg",
+          "caption": "Pencil pine on the Central Plateau",
+          "by": "Ryan Claus",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/381619025",
+          "checked": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/liffey-falls-state-reserve",
+          "title": "Tasmania Parks and Wildlife Service: Liffey Falls State Reserve",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/narawntapu-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Narawntapu National Park",
+          "checked": "2026-12-28"
+        }
+      ],
+      "counts": {
+        "total": 26,
+        "frogs": 9,
+        "snakes": 3,
+        "turtles": 1,
+        "lizards": 13
+      },
+      "speciesFound": [
+        "southern-brown-tree-frog",
+        "lowland-copperhead",
+        "spotted-skink",
+        "tasmanian-tree-skink",
+        "blotched-blue-tongue",
+        "metallic-skink",
+        "tiger-snake",
+        "growling-grass-frog",
+        "southern-whites-skink",
+        "common-eastern-froglet",
+        "mountain-dragon",
+        "eastern-banjo-frog",
+        "glossy-grass-skink",
+        "spotted-marsh-frog",
+        "white-lipped-snake",
+        "northern-snow-skink",
+        "southern-toadlet",
+        "tasmanian-froglet",
+        "eastern-three-lined-skink",
+        "dark-flecked-garden-skink",
+        "southern-smooth-froglet",
+        "tasmanian-sheoak-skink",
+        "striped-marsh-frog",
+        "tussock-skink",
+        "southern-grass-skink"
+      ],
+      "monthly": {
+        "found": [
+          121,
+          94,
+          118,
+          54,
+          19,
+          19,
+          16,
+          30,
+          65,
+          87,
+          98,
+          90
+        ],
+        "all": [
+          5975,
+          4051,
+          3803,
+          3101,
+          2447,
+          2117,
+          1986,
+          2360,
+          3843,
+          5318,
+          6122,
+          6031
+        ]
+      },
+      "countsChecked": "2026-12-28",
+      "season": [
+        0.82,
+        0.99,
+        1,
+        0.71,
+        0.41,
+        0.34,
+        0.4,
+        0.52,
+        0.63,
+        0.66,
+        0.66,
+        0.69
+      ]
+    },
+    {
+      "id": "tas-north-west",
+      "name": "Rocky Cape to Mount Roland",
+      "country": "Australia",
+      "state": "TAS",
+      "centre": {
+        "lat": -41.18,
+        "lng": 145.9
+      },
+      "radiusKm": 50,
+      "summary": "Saw banksia heath on the coast at Rocky Cape, fern gullies in the Dial Range and wet forest below Mount Roland.",
+      "towns": [
+        "Penguin",
+        "Wynyard",
+        "Sheffield"
+      ],
+      "stay": "Stay in Penguin or Wynyard for the coast and the Dial Range, or in Sheffield for Mount Roland.",
+      "notable": [
+        "tasmanian-froglet",
+        "tasmanian-sheoak-skink",
+        "white-lipped-snake",
+        "tiger-snake"
+      ],
+      "photos": [
+        {
+          "file": "tas-north-west-1.jpg",
+          "caption": "Saw banksias at Rocky Cape",
+          "by": "no rights reserved",
+          "licence": "CC0",
+          "page": "https://www.inaturalist.org/observations/405325435",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-north-west-2.jpg",
+          "caption": "Heath and grass trees, Rocky Cape",
+          "by": "alanayton",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/219291393",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-north-west-3.jpg",
+          "caption": "White gum over ferns near Loongana",
+          "by": "ngaruru",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/36394685",
+          "checked": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/rocky-cape-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Rocky Cape National Park",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/dial-range-reserves",
+          "title": "Tasmania Parks and Wildlife Service: Dial Range reserves",
+          "checked": "2026-12-28"
+        }
+      ],
+      "counts": {
+        "total": 23,
+        "frogs": 8,
+        "snakes": 3,
+        "turtles": 0,
+        "lizards": 12
+      },
+      "speciesFound": [
+        "southern-brown-tree-frog",
+        "metallic-skink",
+        "tiger-snake",
+        "mountain-dragon",
+        "blotched-blue-tongue",
+        "tasmanian-tree-skink",
+        "eastern-banjo-frog",
+        "tasmanian-froglet",
+        "southern-whites-skink",
+        "lowland-copperhead",
+        "spotted-skink",
+        "white-lipped-snake",
+        "growling-grass-frog",
+        "common-eastern-froglet",
+        "tasmanian-sheoak-skink",
+        "northern-snow-skink",
+        "dark-flecked-garden-skink",
+        "spotted-marsh-frog",
+        "eastern-three-lined-skink",
+        "tasmanian-tree-frog",
+        "southern-smooth-froglet",
+        "tussock-skink",
+        "southern-grass-skink"
+      ],
+      "monthly": {
+        "found": [
+          83,
+          57,
+          50,
+          31,
+          5,
+          9,
+          4,
+          4,
+          22,
+          35,
+          82,
+          66
+        ],
+        "all": [
+          4959,
+          3021,
+          3182,
+          2723,
+          2164,
+          1727,
+          2035,
+          1862,
+          2805,
+          4534,
+          6194,
+          4662
+        ]
+      },
+      "countsChecked": "2026-12-28",
+      "season": [
+        0.94,
+        1,
+        0.88,
+        0.59,
+        0.33,
+        0.26,
+        0.27,
+        0.33,
+        0.44,
+        0.56,
+        0.7,
+        0.82
+      ]
+    },
+    {
+      "id": "tas-cradle-west",
+      "name": "Cradle Mountain and the west",
+      "country": "Australia",
+      "state": "TAS",
+      "centre": {
+        "lat": -41.88,
+        "lng": 145.98
+      },
+      "radiusKm": 45,
+      "summary": "Glacial lakes, pencil pines, buttongrass and deep rainforest from Cradle Mountain to the Franklin River.",
+      "towns": [
+        "Queenstown",
+        "Tullah",
+        "Derwent Bridge"
+      ],
+      "stay": "Stay at Cradle Mountain, Derwent Bridge or Queenstown. Snow can fall in any month.",
+      "notable": [
+        "tasmanian-tree-frog",
+        "tasmanian-froglet",
+        "northern-snow-skink",
+        "tasmanian-tree-skink"
+      ],
+      "photos": [
+        {
+          "file": "tas-cradle-west-1.jpg",
+          "caption": "Cradle Mountain over Dove Lake",
+          "by": "robert_a_price",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/326593570",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-cradle-west-2.jpg",
+          "caption": "Pandani in the moor near Cradle Mountain",
+          "by": "Wayne Martin",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/73833695",
+          "checked": "2026-12-28"
+        },
+        {
+          "file": "tas-cradle-west-3.jpg",
+          "caption": "Buttongrass near Cradle Mountain",
+          "by": "MaryBelinda",
+          "licence": "CC BY-NC 4.0",
+          "page": "https://www.inaturalist.org/observations/365195899",
+          "checked": "2026-12-28"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/cradle-mountain",
+          "title": "Tasmania Parks and Wildlife Service: Cradle Mountain",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://parks.tas.gov.au/explore-our-parks/franklin-gordon-wild-rivers-national-park",
+          "title": "Tasmania Parks and Wildlife Service: Franklin-Gordon Wild Rivers National Park",
+          "checked": "2026-12-28"
+        }
+      ],
+      "counts": {
+        "total": 23,
+        "frogs": 6,
+        "snakes": 3,
+        "turtles": 0,
+        "lizards": 14
+      },
+      "speciesFound": [
+        "metallic-skink",
+        "tiger-snake",
+        "spotted-skink",
+        "white-lipped-snake",
+        "northern-snow-skink",
+        "tasmanian-tree-skink",
+        "tasmanian-froglet",
+        "southern-brown-tree-frog",
+        "common-eastern-froglet",
+        "blotched-blue-tongue",
+        "tussock-skink",
+        "mountain-dragon",
+        "tasmanian-sheoak-skink",
+        "southern-smooth-froglet",
+        "southern-grass-skink",
+        "lowland-copperhead",
+        "mountain-skink-tasmania",
+        "southern-snow-skink",
+        "tasmanian-tree-frog",
+        "eastern-banjo-frog",
+        "dark-flecked-garden-skink",
+        "southern-whites-skink",
+        "eastern-three-lined-skink"
+      ],
+      "monthly": {
+        "found": [
+          91,
+          69,
+          53,
+          17,
+          5,
+          1,
+          0,
+          4,
+          6,
+          29,
+          66,
+          65
+        ],
+        "all": [
+          6547,
+          4117,
+          4105,
+          2598,
+          2332,
+          834,
+          636,
+          607,
+          1051,
+          1564,
+          4857,
+          5663
+        ]
+      },
+      "countsChecked": "2026-12-28",
+      "season": [
+        0.92,
+        1,
+        0.84,
+        0.52,
+        0.29,
+        0.25,
+        0.34,
+        0.46,
+        0.62,
+        0.81,
+        0.85,
+        0.82
       ]
     }
   ]
