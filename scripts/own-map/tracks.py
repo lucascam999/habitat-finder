@@ -1,9 +1,11 @@
-"""Which tracks are bush tracks (Lucas, 28 Dec 2026: none of the paths within suburbia).
+"""Which tracks are bush tracks (Lucas, 28 Dec 2026: none of the paths within suburbia), and
+the ones OpenStreetMap lacks (missing.py).
 
     python3 -I scripts/own-map/tracks.py <work-dir> <habitat-dir>
 
 Reads <work>/osm.pbf and the app's habitat map, and writes <work>/town-paths.txt: the
-OpenStreetMap ids of the paths and tracks to leave out, one a line. A track stays if
+OpenStreetMap ids of the paths and tracks to leave out, one a line, and shut-paths.txt, the ids
+of those inside a no-entry area or on defence land, which are drawn faint. A track stays if
 
 - half of it runs through or right beside mapped habitat, a national park or another
   protected area. Paved, foot and bike paths need nearly all of it, so the path along
@@ -15,13 +17,16 @@ Habitat is not mapped everywhere. Where it isn't, bush, heath and wetland as
 OpenStreetMap has them stand in for it, and a rough track goes only if it runs through
 a built-up area, so an unmapped square never reads as a suburb.
 """
+import importlib.util
 import json
+import multiprocessing
 import subprocess
 import sys
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import geopandas as gpd
 import numpy as np
 import shapely
 from rasterio.features import rasterize
@@ -29,10 +34,24 @@ from rasterio.transform import Affine
 from shapely.geometry import shape
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def sibling(name):
+    """A script from this folder: python -I doesn't look here."""
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(f'{name}.py'))
+    sys.modules[name] = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sys.modules[name])
+    return sys.modules[name]
+
+
+sibling('official')
+missing = sibling('missing')
 SIDE = 256  # dots across a zoom 12 square: about 32 m each
 WORLD = 4096 * SIDE
 FOOT = 'path', 'footway', 'cycleway', 'bridleway', 'steps', 'pedestrian'
 PAVED = 'paved', 'asphalt', 'concrete', 'concrete:plates', 'concrete:lanes', 'paving_stones', 'sett', 'bricks'
+FORK = multiprocessing.get_context('fork')
+COVER = None
 STEP = 0.5  # dots between the places looked at along a track
 BUSH = 0.5  # share beside bush that a rough track needs
 SMOOTH = 0.85  # and a paved, foot or bike path
@@ -50,6 +69,12 @@ def dots(lnglat):
     x = (lnglat[:, 0] + 180) / 360
     y = (1 - np.arcsinh(np.tan(np.radians(lnglat[:, 1]))) / np.pi) / 2
     return np.stack([x, y], 1) * WORLD
+
+
+def lnglat(p):
+    """And back."""
+    x, y = p[:, 0] / WORLD, p[:, 1] / WORLD
+    return np.stack([x * 360 - 180, np.degrees(np.arctan(np.sinh(np.pi * (1 - 2 * y))))], 1)
 
 
 def paint(shapes, key):
@@ -81,11 +106,27 @@ def exported(pbf, out, filters, kinds):
     out.unlink()
 
 
+def every_way(work):
+    """Every road, track and path in OpenStreetMap, and those marked as gone or overgrown, as lines in dots."""
+    small, out = work / 'ways.pbf', work / 'ways.tsv'
+    gone = [f'w/{k}:highway' for k in ('disused', 'abandoned', 'razed', 'removed', 'was')]
+    subprocess.run(['osmium', 'tags-filter', str(work / 'osm.pbf'), 'w/highway', *gone, '-o', str(small), '--overwrite'], check=True)
+    subprocess.run(['osmium', 'export', str(small), '-f', 'pg', '--geometry-types=linestring', '-o', str(out), '--overwrite'], check=True)
+    with out.open() as f:
+        lines = shapely.from_wkb([row.split('\t', 1)[0].strip() for row in f])
+    small.unlink()
+    out.unlink()
+    return shapely.transform(lines, dots)
+
+
 class Mask:
     """Dots that are bush, by zoom 12 square."""
 
-    def __init__(self):
+    def __init__(self, *others):
         self.at = {}
+        for o in others:
+            for key, a in o.at.items():
+                self.add(key, a)
 
     def add(self, key, a):
         if a is not None:
@@ -117,16 +158,22 @@ def along(p):
     return np.stack([np.interp(t, d, p[:, 0]), np.interp(t, d, p[:, 1])], 1), d[-1]
 
 
+def one_square(key):
+    shapes, tree = COVER
+    box = square(key)
+    a = paint([shapely.clip_by_rect(shapes[i], *box.bounds) for i in tree.query(box)], key)
+    return key, None if a is None else np.packbits(a)
+
+
 def cover(mask, shapes, wanted):
     """Paint big shapes into the squares that have a track in them."""
+    global COVER
     if not shapes:
         return
-    tree = shapely.STRtree(shapes)
-    for key in wanted:
-        box = square(key)
-        hits = [shapes[i] for i in tree.query(box)]
-        a = paint([shapely.clip_by_rect(s, *box.bounds) for s in hits], key)
-        mask.add(key, None if a is None else np.packbits(a))
+    COVER = shapes, shapely.STRtree(shapes)  # each worker has it from the start
+    with ProcessPoolExecutor(mp_context=FORK) as pool:
+        for key, a in pool.map(one_square, sorted(wanted), chunksize=32):
+            mask.add(key, a)
 
 
 def walks():
@@ -172,6 +219,10 @@ def main(work, habitat):
         wanted |= {tuple(k) for k in (p // SIDE).astype(int).tolist()}
     print(f'{len(ways)} paths and tracks in {len(wanted)} squares, {len(wanted & mapped)} of them with mapped habitat', flush=True)
 
+    for name in [*missing.official.MAPS, 'sa']:
+        d = gpd.read_parquet(work / 'official' / f'{name}.parquet').geometry.values
+        wanted |= {tuple(k) for k in np.unique((dots(shapely.get_coordinates(d)) // SIDE).astype(int), axis=0).tolist()}
+
     bush = Mask()
     private = Mask()
     with ProcessPoolExecutor() as pool:
@@ -179,17 +230,26 @@ def main(work, habitat):
             jobs = [(str(habitat / folder / f'{k}.json'), tuple(map(int, k.split('_')))) for k in tiles]
             for key, a in pool.map(habitat_square, jobs, chunksize=16):
                 mask.add(key, a)
-    parks, wild, built = [], [], []
-    tags = [f'a/{k}={",".join(v)}' for k, v in WILD.items()] + ['a/boundary=national_park,protected_area', f'a/landuse={",".join(TOWN)}']
+    parks, wild, built, forests, defence = [], [], [], [], []
+    tags = [f'a/{k}={",".join(v)}' for k, v in WILD.items()] + ['a/boundary=national_park,protected_area', f'a/landuse={",".join(TOWN)},military']
     for f in exported(work / 'osm.pbf', work / 'bush.geojsonseq', tags, 'polygon'):
         s = shapely.transform(shape(f['geometry']), dots)
         q = f['properties']
-        (parks if q.get('boundary') in ('national_park', 'protected_area') else built if q.get('landuse') in TOWN else wild).append(s if s.is_valid else shapely.make_valid(s))
+        s = s if s.is_valid else shapely.make_valid(s)
+        (parks if q.get('boundary') in ('national_park', 'protected_area') else built if q.get('landuse') in TOWN else defence if q.get('landuse') == 'military' else wild).append(s)
+        if q.get('landuse') == 'forest' and 'state forest' in (q.get('name') or '').lower():
+            forests.append(s)
     cover(bush, parks, wanted)
+    # For the official maps: bush the public may enter, any bush at all, and land nobody may.
+    open_bush = Mask(bush)
+    cover(open_bush, forests, wanted - mapped)
     cover(bush, wild, wanted - mapped)
+    any_bush = Mask(bush, private)
+    no_entry = Mask()
+    cover(no_entry, [*defence, *shapely.transform(gpd.read_parquet(work / 'official' / 'no-entry.parquet').geometry.values, dots)], wanted)
 
-    bush.seal()
-    private.seal()
+    for mask in (bush, private, open_bush, any_bush, no_entry):
+        mask.seal()
     town = Mask()
     cover(town, built, wanted - mapped)
     town.seal()
@@ -197,7 +257,7 @@ def main(work, habitat):
     known[tuple(np.array(list(mapped)).T)] = True
     ours = walks().seal()
     print('squares painted', flush=True)
-    keep, length, walked, fenced = set(), {}, set(), set()
+    keep, length, walked, fenced, shut_out = set(), {}, set(), set(), set()
     ids = list(ways)
     for n in range(0, len(ids), 20000):
         some = ids[n:n + 20000]
@@ -211,8 +271,10 @@ def main(work, habitat):
         rough = np.repeat([ways[i][1] for i in some], counts)
         open_country = rough & ~known[tuple((every // SIDE).astype(int).T)] & ~town.near(every)
         good = bush.near(every) | open_country
-        beside, used, shut = (np.add.reduceat(on.astype(float), starts) / counts for on in (good, ours.near(every), good | private.near(every)))
-        for i, b, u, s in zip(some, beside, used, shut):
+        beside, used, shut, barred = (np.add.reduceat(on.astype(float), starts) / counts for on in (good, ours.near(every), good | private.near(every), no_entry.near(every)))
+        for i, b, u, s, e in zip(some, beside, used, shut, barred):
+            if e >= 0.5 and u < 0.5:
+                shut_out.add(i)
             if s >= BUSH:
                 fenced.add(i)
             if u >= 0.5:
@@ -247,9 +309,19 @@ def main(work, habitat):
 
     drop = sorted(set(ways) - keep)
     (work / 'town-paths.txt').write_text('\n'.join(map(str, drop)) + '\n')
+    (work / 'shut-paths.txt').write_text('\n'.join(map(str, sorted(shut_out & keep))) + '\n')
     km = lambda ids: sum(length[i] for i in ids) * 0.0322
-    print(f'{len(keep)} stay, about {km(keep):.0f} km ({joined} to join others); {len(drop)} left out, about {km(drop):.0f} km', flush=True)
+    print(f'{len(keep)} stay, about {km(keep):.0f} km ({joined} to join others); {len(drop)} left out, about {km(drop):.0f} km; {len(shut_out & keep)} faint because entry is not allowed', flush=True)
+    return open_bush, any_bush, no_entry
+
+
+def add_missing(work, open_bush, any_bush, no_entry):
+    """The official maps' tracks that OpenStreetMap lacks. On its own, so what main() held is let go first: this needs the room."""
+    extra = missing.fill(work, dots, open_bush, any_bush, no_entry, every_way(work))
+    extra.geometry = shapely.transform(extra.geometry.values, lnglat)
+    missing.save(work, extra)
 
 
 if __name__ == '__main__':
-    main(*map(Path, sys.argv[1:3]))
+    folder = Path(sys.argv[1])
+    add_missing(folder, *main(folder, Path(sys.argv[2])))
