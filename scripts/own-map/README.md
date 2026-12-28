@@ -63,8 +63,9 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 ## Rules
 
 - Caves are left out: some are Aboriginal sites.
-- Faint means don't rely on it: tracks that are private, inside a no-entry area or on
-  defence land, and official ones we could not trust (`trust: low`). Of 59 NSW fire trails
+- Every trail has the same line, walking path or fire trail, whoever mapped it (Lucas, 29 Dec
+  2026). Only tracks that are private, inside a no-entry area or on defence land are faint.
+- `trust` is for the spot finder, and never shows on the map. Of 59 NSW fire trails
   missing from OpenStreetMap that were looked at by eye on 28 Dec 2026, only about half
   showed in aerial photos. Other states' photos are not open:
   there a track without a name of its own, not from the park service, counts as low.

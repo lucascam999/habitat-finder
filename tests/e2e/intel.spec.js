@@ -49,6 +49,23 @@ test('lists every species with search and group filters', async ({ page }) => {
   await expect(page.locator('#tab-intel [data-species-id="red-bellied-black-snake"] .in-when.dusk')).toHaveText('Day');
 });
 
+test('a snake says how venomous it is right under its name, and a frog does not', async ({ page }) => {
+  await openIntel(page, '#species=eastern-brown-snake');
+  const note = page.locator('#tab-intel .in-venom');
+  await expect(note).toContainText('Dangerously venomous');
+  await expect(note).toContainText('Can kill');
+  await expect(note).toContainText('call 000');
+  // Its heading is on the screen without scrolling.
+  await expect(note.locator('b').first()).toBeInViewport();
+  await openIntel(page, '#species=diamond-python');
+  await page.reload();
+  await expect(note).toContainText('Not venomous');
+  await openIntel(page, '#species=red-crowned-toadlet');
+  await page.reload();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
+  await expect(note).toHaveCount(0);
+});
+
 test('lookalikes: side by side, open the other one, and back again', async ({ page }) => {
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');

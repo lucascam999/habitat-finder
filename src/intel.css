@@ -103,6 +103,14 @@
 .in-title { margin: 0 4px 6px; }
 .in-title h2 { margin: 0; font-size: 1.3rem; }
 .in-title h2:focus { outline: none; }
+/* How venomous a snake is, right under its name (src/venom.js). */
+.in-venom { margin: 8px 4px 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 0.86rem; line-height: 1.4; color: var(--text); }
+.in-venom.dangerous { background: var(--alert-tint); border-color: var(--alert); }
+.in-venom.moderate { background: var(--warn-tint); border-color: var(--warn); }
+.in-venom p { margin: 0 0 4px; }
+.in-venom p:first-child { font-size: 0.98rem; }
+.in-venom .in-venom-aid { margin: 0; font-size: 0.8rem; }
+.in-venom a { color: inherit; text-decoration: underline; }
 .in-summary { margin: 6px 4px 12px; font-size: 0.92rem; line-height: 1.5; color: var(--text-soft); }
 .in-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; margin-bottom: 8px; }
 .in-facts div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 9px 6px; text-align: center; }

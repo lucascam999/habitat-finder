@@ -1,0 +1,183 @@
+{
+  "id": "boronia-walk-cooloola",
+  "name": "Boronia walk, Cooloola",
+  "subareaId": "rainbow-beach-cooloola",
+  "location": {
+    "lat": -26.219,
+    "lng": 152.995,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Boronia walk start, Harrys Hut Road",
+    "lat": -26.21556,
+    "lng": 152.9889,
+    "note": "Room beside Harrys Hut Road at the start of the track, 4.5 km from Cooloola Way.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says the walk is open 24 hours a day and lists no gate at the start."
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/cooloola/journeys/boronia-walk",
+        "title": "Queensland Parks: Boronia walk, high-clearance 4WD",
+        "checked": "2026-12-28"
+      },
+      "wet": "can-close",
+      "dirtKm": 3
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "cooloola-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Boronia walk",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/cooloola/journeys/boronia-walk",
+      "title": "Queensland Parks: Boronia walk, 3.6 km return",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-26.219&lng=152.995&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 28,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Wallum heath and woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "green-thighed-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Kin Kin Creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-barred-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "keelback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.2,
+    "ascentM": 15,
+    "surface": "Old sandy vehicle track"
+  },
+  "howTo": [
+    "Listen for frogs at every wet patch before you shine a light.",
+    "On warm nights watch the track ahead and low branches for snakes.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "The creek floods over this country after heavy rain: do not go in if water is on the track",
+    "The old bridge at the creek is gone: turn back there",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/cooloola/journeys/boronia-walk",
+        "title": "Queensland Parks: Boronia walk, 3.6 km return",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Wide_Bay-Burnett.html",
+        "title": "Queensland Traffic, Wide Bay and Burnett",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-26.219&lng=152.995&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Como"
+}
