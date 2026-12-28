@@ -9,7 +9,7 @@ const STYLE_KEY = 'hf.mapStyle.v1';
 /** The switches in the layers menu, all off to start with. With none on, only ground, water and habitat are drawn. */
 export const LAYERS = [
   ['shade', 'Hill shape'], ['lines', 'Height lines'], ['creeks', 'Creeks'], ['tracks', 'Tracks'],
-  ['roads', 'Roads'], ['gates', 'Gates and parking'], ['names', 'Names']
+  ['roads', 'Roads'], ['gates', 'Gates and parking'], ['names', 'Labels']
 ];
 export function readLayers() {
   const kept = readStore(globalThis.localStorage, KEY, {}) || {};
@@ -34,6 +34,7 @@ const ROAD = {
   major: grow([6, 0.7], [8, 1], [12, 3], [16, 9]), mid: grow([9, 0.6], [12, 2.2], [16, 7]),
   minor: grow([12, 0.6], [13, 0.9], [14, 2.2], [16, 5.5]), service: grow([13, 0.6], [16, 3])
 };
+const TRACK = grow([12, 0.9], [14, 1.9], [16, 2.9]); // walking paths and fire trails alike: one line for every trail (Lucas, 29 Dec 2026)
 const edge = (kind) => (z) => ROAD[kind](z) + (z < 13 ? 0.7 : 1.6);
 const road = (...kinds) => kinds.map((k) => `road.${k}`);
 
@@ -73,7 +74,7 @@ export function styleFor(css, on) {
     // Zoomed out, where tracks and creeks come from their own small tiles: finer the further out, never gone all at once.
     far: [
       ...(on.creeks ? [{ keys: ['stream.creek'], line: c.creek, w: grow([10, 0.5], [11, 0.7]), alpha: 0.8 }] : []),
-      ...(on.tracks ? [{ keys: road('path'), line: c.track, w: grow([10, 0.45], [11, 0.7]), alpha: 0.7 }, { keys: road('track'), line: c.track, w: grow([10, 0.6], [11, 0.9]), alpha: 0.85 }] : [])
+      ...(on.tracks ? [{ keys: road('track', 'path'), line: c.track, w: grow([10, 0.55], [11, 0.8]), alpha: 0.8 }] : [])
     ],
     // Under the habitat colours.
     ground: [
@@ -100,10 +101,9 @@ export function styleFor(css, on) {
         { keys: road('mid'), min: 10.75, line: c.road, w: ROAD.mid }, { keys: road('major'), line: c['road-major'], w: ROAD.major }
       ] : []),
       ...(on.tracks ? [
-        { keys: ['road.track.private', 'road.path.private'], min: 13.5, line: c.track, w: 1, dash: [3, 4], alpha: 0.5 }, // no public access: kept faint
+        { keys: ['road.track.private', 'road.path.private'], min: 13.5, line: c.track, w: 1.2, dash: [7, 3], alpha: 0.4 }, // no public access: the only ones that differ
         { keys: road('track', 'path'), min: 12.5, line: c.case, w: grow([12, 2], [14, 4], [16, 6]) },
-        { keys: road('track'), min: 11.75, line: c.track, w: grow([12, 1], [14, 2.1], [16, 3.2]), dash: [10, 3] },
-        { keys: road('path'), min: 11.75, line: c.track, w: grow([12, 0.8], [14, 1.6], [16, 2.4]), dash: [2.5, 2.5] }
+        { keys: road('track', 'path'), min: 11.75, line: c.track, w: TRACK, dash: [7, 3] }
       ] : [])
     ],
     names: on.names,
@@ -121,7 +121,7 @@ export function styleFor(css, on) {
     },
     // Along the line they name.
     along: {
-      ...(on.tracks ? { 'road.track': text(0, 13.5, 10.5, 500, 'text-track'), 'road.path': text(1, 14, 10.5, 500, 'text-track') } : {}),
+      ...(on.tracks ? { 'road.track': text(0, 13.5, 10.5, 500, 'text-track'), 'road.path': text(0, 13.5, 10.5, 500, 'text-track') } : {}),
       ...(on.creeks ? { 'stream.river': text(1, 12, 10.5, 500, 'text-water', { slant: 'italic' }), 'stream.creek': text(2, 13.5, 10.5, 500, 'text-water', { slant: 'italic' }) } : {}),
       ...(on.roads ? { 'road.major': text(3, 13.5, 10.5, 500, 'text', { every: 420 }), 'road.mid': text(3, 14, 10.5, 500, 'text', { every: 420 }), 'road.minor': text(5, 15, 10, 500, 'text-soft') } : {}),
       ...(on.lines ? { 'contour.h': text(9, 13, 9.5, 600, 'line', { every: 260 }) } : {})
