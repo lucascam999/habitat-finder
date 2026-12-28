@@ -1,14 +1,16 @@
 // A person's own FrogID recordings, read from the public profile they link in
 // Settings (Lucas, 28 Dec 2026), the way iNaturalist is read from a username.
-// FrogID does not let websites ask it directly, so the question goes through
-// our own small relay (relay/README.md), which keeps nothing. Confirmed frogs are
-// saved with the account (src/frogid.js). No password, nobody else's profile, and
+// FrogID answers phone apps but not other websites, so only the phone app asks
+// (phoneGet in src/native.js). Confirmed frogs are saved with the account
+// (src/frogid.js), so they show on the website too. No password, nobody else's profile, and
 // nothing before the person has accepted CONSENT.
-import { askRelay } from './frogid-relay.js';
 import { mergeFrogid, readFrogid, writeFrogid } from './frogid.js';
+import { phoneGet } from './native.js';
 
 export const FROGID_USER_KEY = 'hf.frogidUser.v1';
 export const FROGID_CHECK_KEY = 'hf.frogidCheck.v1';
+const CAPTURES_URL = 'https://www.frogid.net.au/api/user/captures/embed/user/';
+const FROGS_URL = 'https://d2pifd398unoeq.cloudfront.net/frogs.json.gz'; // the names FrogID's own profile page loads
 const MAX_AGE_MS = 6 * 60 * 60 * 1000; // same as iNaturalist
 
 /** Shown once, before the first link is saved. Keep it true: src/shared-core.js decides what sharing a walk shows. */
@@ -64,6 +66,18 @@ export function newAnswers(list, saved, names, now = new Date().toISOString()) {
   return out;
 }
 
+/** Can this phone ask FrogID? Not in a browser. */
+export const canCheckFrogid = () => phoneGet() !== null;
+/** One person's public recordings, and the names of the frogs in them. */
+function askFrogid(get) {
+  return async (user) => {
+    const captures = await get(CAPTURES_URL + user);
+    const used = new Set(Array.isArray(captures) ? captures.flatMap(confirmedIds) : []);
+    const list = used.size ? await get(FROGS_URL) : [];
+    return { captures, frogs: Object.fromEntries(list.filter((f) => used.has(f.id)).map((f) => [f.id, f.latin_name])) };
+  };
+}
+
 let running = null;
 /**
  * Look at the linked profile, at most every 6 hours unless forced.
@@ -74,7 +88,7 @@ export function syncFrogid(o = {}) {
   running ||= check(o).finally(() => { running = null; });
   return running;
 }
-async function check({ get = askRelay, store = globalThis.localStorage, force = false }) {
+async function check({ get = canCheckFrogid() ? askFrogid(phoneGet()) : null, store = globalThis.localStorage, force = false }) {
   const user = getFrogidUser(store);
   const last = lastFrogidCheck(store);
   if (!user || !get || (!force && last && Date.now() - last.at < MAX_AGE_MS)) return null;
@@ -86,7 +100,7 @@ async function check({ get = askRelay, store = globalThis.localStorage, force = 
     if (list.flatMap(confirmedIds).some((id) => !(id in names))) return { error: 'offline' };
   } catch (err) {
     console.info('[habitat-finder] FrogID check', err?.message);
-    return { error: { 404: 'private', 429: 'busy' }[err?.status] || 'offline' };
+    return { error: err?.status === 429 ? 'busy' : err?.status >= 400 && err.status < 500 ? 'private' : 'offline' };
   }
   if (getFrogidUser(store) !== user) return null; // unlinked, or someone else logged in, meanwhile
   const captures = newAnswers(list, readFrogid(store), names);
@@ -106,8 +120,10 @@ export const FROGID_ERRORS = {
   busy: 'FrogID has been asked a few times just now. Try again in a minute.',
   full: 'This phone is out of room, so the FrogID frogs were not saved.'
 };
-/** "14 confirmed, 10 still waiting", or that it has not been checked on this phone yet. */
+/** "14 confirmed, 10 still waiting", or on the website what has come from the app. */
 export function frogidLine(store = globalThis.localStorage) {
   const c = lastFrogidCheck(store);
-  return c ? `FrogID: ${c.confirmed} confirmed, ${c.waiting} still waiting for an answer.` : 'FrogID: not checked yet.';
+  if (c) return `FrogID: ${c.confirmed} confirmed, ${c.waiting} still waiting for an answer.`;
+  if (canCheckFrogid()) return 'FrogID: not checked yet.';
+  return `FrogID: ${Object.keys(readFrogid(store)).length} confirmed. The Herp Finder app on your phone checks for new ones, and they show here too.`;
 }

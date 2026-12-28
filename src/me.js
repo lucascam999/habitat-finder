@@ -4,8 +4,7 @@
 // iNaturalist username and FrogID link, saved with the account.
 
 import { loadFrogid, readFrogid } from './frogid.js';
-import { cleanFrogidUser, CONSENT, FROGID_ERRORS, frogidLine, getFrogidUser, setFrogidUser, syncFrogid } from './frogid-profile.js';
-import { askRelay } from './frogid-relay.js';
+import { canCheckFrogid, cleanFrogidUser, CONSENT, FROGID_ERRORS, frogidLine, getFrogidUser, setFrogidUser, syncFrogid } from './frogid-profile.js';
 import { THEME_CHOICES, themeChoice, setThemeChoice } from './theme.js';
 import { siteGo } from './scoring/go.js';
 import { LOGS_KEY, readStore } from './log-core.js';
@@ -121,7 +120,7 @@ export function renderMe(root, data, ctx = {}) {
     }
     parts.push(el('p', { class: 'meta' }, 'Your public frog and reptile finds on iNaturalist fill your life list. No password needed.'));
     parts.push(frogidBox(), themePicker());
-    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), isNew ? el('p', {}, askRelay ? 'Use iNaturalist or FrogID? Add yours below and your finds come in by themselves. Both are optional.' : 'Use iNaturalist? Add your username below and your finds come in by themselves. It is optional.') : null, ...parts, ctx.olderWalks?.()));
+    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), isNew ? el('p', {}, canCheckFrogid() ? 'Use iNaturalist or FrogID? Add yours below and your finds come in by themselves. Both are optional.' : 'Use iNaturalist? Add your username below and your finds come in by themselves. It is optional.') : null, ...parts, ctx.olderWalks?.()));
   }
 
   // A FrogID file, picked here or opened from another app (src/open-file.js).
@@ -154,7 +153,7 @@ export function renderMe(root, data, ctx = {}) {
   }
   function frogidLink() {
     const id = getFrogidUser(store);
-    if (!askRelay) return []; // nothing to ask FrogID through yet: only the file
+    if (!id && !canCheckFrogid()) return []; // a browser cannot ask FrogID: only the file
     if (frogLink) {
       const yes = el('button', { type: 'button', class: 'btn pri', 'data-frogid-accept': '' }, 'Accept');
       yes.addEventListener('click', () => linkFrogid(frogLink));
@@ -178,7 +177,7 @@ export function renderMe(root, data, ctx = {}) {
     });
     const remove = id ? el('button', { type: 'button', class: 'linkish' }, 'Remove link') : null;
     remove?.addEventListener('click', () => { setFrogidUser('', store); frogNote = 'Removed. Frogs already on your walks and life list stay.'; draw(); });
-    return [form, status, id ? el('p', { class: 'meta' }, frogidLine(store), ' ', remove)
+    return [canCheckFrogid() ? form : null, status, id ? el('p', { class: 'meta' }, frogidLine(store), ' ', remove)
       : el('p', { class: 'meta' }, 'Log in at ', el('a', { href: 'https://www.frogid.net.au/login', target: '_blank', rel: 'noopener' }, 'frogid.net.au'), ', set your profile to public under Edit profile, then copy your public profile link. No password needed here.')];
   }
 
@@ -196,7 +195,7 @@ export function renderMe(root, data, ctx = {}) {
     });
     return el('div', { class: 'me-frogid' }, el('div', { class: 'label' }, 'FrogID'), ...frogidLink(),
       el('label', { class: 'btn lg-photo-btn' }, input, el('span', { 'aria-hidden': 'true' }, have.length ? 'Load a newer file' : 'Load FrogID file')), status,
-      el('p', { class: 'meta' }, `${askRelay ? 'No link? Ask' : 'Ask'} FrogID to email you your captures, then ${askRelay ? 'load that file instead' : 'open or share that file with Herp Finder, or pick it here'}. Confirmed frogs go on your life list and on the walk they were recorded on, and are never counted twice.`));
+      el('p', { class: 'meta' }, `${canCheckFrogid() ? 'No link? Ask' : 'Ask'} FrogID to email you your captures, then ${canCheckFrogid() ? 'load that file instead' : 'open or share that file with Herp Finder, or pick it here'}. Confirmed frogs go on your life list and on the walk they were recorded on, and are never counted twice.`));
   }
 
   // Light, dark, or whatever the phone is set to (Lucas, 22 Dec 2026).

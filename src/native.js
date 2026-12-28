@@ -92,6 +92,21 @@ export function phoneLocation() {
   };
 }
 
+// ---- Reading a page the website cannot -----------------------------------------
+
+/**
+ * Fetch JSON through the phone instead of the page, for a service that answers
+ * phone apps but not other websites. Null in a browser.
+ */
+export function phoneGet() {
+  if (!inApp() || !has('CapacitorHttp')) return null;
+  return async (url) => {
+    const { status, data } = await call('CapacitorHttp', 'request', { url, method: 'GET', headers: {}, responseType: 'json', connectTimeout: 20000, readTimeout: 20000 });
+    if (status !== 200) throw Object.assign(new Error(`answered ${status}`), { status });
+    return typeof data === 'string' ? JSON.parse(data) : data;
+  };
+}
+
 // ---- Sharing and saving files ----------------------------------------------
 
 const toBase64 = (blob) => new Promise((resolve, reject) => {
