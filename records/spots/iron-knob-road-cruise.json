@@ -1,0 +1,239 @@
+{
+  "id": "iron-knob-road-cruise",
+  "name": "Iron Knob Road cruise",
+  "subareaId": "sa-whyalla",
+  "location": {
+    "lat": -32.973,
+    "lng": 137.498,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Iron Knob Road, west of Whyalla",
+    "lat": -32.989687,
+    "lng": 137.494518,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "No night gate was found for this public road, and none is mapped."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "outback-sa-roads",
+  "route": {
+    "kind": "public-road",
+    "name": "Iron Knob Road",
+    "source": {
+      "url": "https://data.sa.gov.au/data/dataset/roads",
+      "title": "South Australian Government road map",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "South Australian Government",
+    "publicLand": true,
+    "source": {
+      "url": "https://data.sa.gov.au/data/dataset/roads",
+      "title": "South Australian Government road map",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.987&lng=137.488&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 2,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Western myall over saltbush",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "mallee-black-headed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mulga-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-desert-banded-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-banded-sand-swimmer",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eyrean-beaked-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-coast-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "myall-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "hooded-scaly-foot",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "barred-wedge-snout",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "crested-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "gidgee-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "peninsula-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "desert-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 24.3,
+    "ascentM": 55,
+    "surface": "Sealed"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain has dried. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Check the road is open the same day: rain can close it",
+    "Watch for kangaroos, emus, cattle and road trains",
+    "Summer days can pass 45 degrees: go after dark, and carry far more water than you think you need",
+    "There is little or no phone signal: tell someone your route and when you will be back",
+    "Stay with your car if it breaks down",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://data.sa.gov.au/data/dataset/roads",
+        "title": "South Australian Government road map",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.987&lng=137.488&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road, with no gate listed. Rain can close it.",
+    "source": {
+      "url": "https://data.sa.gov.au/data/dataset/roads",
+      "title": "South Australian Government road map",
+      "checked": "2026-12-28"
+    }
+  },
+  "suburb": "Middleback Range",
+  "state": "SA"
+}

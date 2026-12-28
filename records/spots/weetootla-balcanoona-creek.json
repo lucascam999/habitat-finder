@@ -1,0 +1,223 @@
+{
+  "id": "weetootla-balcanoona-creek",
+  "name": "Weetootla Gorge",
+  "subareaId": "sa-gammon-ranges",
+  "location": {
+    "lat": -30.484,
+    "lng": 139.241,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Weetootla campground trailhead",
+    "lat": -30.4952,
+    "lng": 139.25405,
+    "note": "Trailhead parking at Weetootla campground, clear of the sites.",
+    "nightGate": {
+      "status": "none",
+      "why": "It is beside a campground, and National Parks says open daily, with no night gate listed."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.parks.sa.gov.au/parks/vulkathunha-gammon-ranges-national-park",
+        "title": "National Parks and Wildlife Service SA: main access roads are gravel and suit two-wheel drives; closures may follow wet weather",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "fine",
+      "dirtKm": 5
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "vulkathunha-gammon-ranges-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Weetootla Gorge",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/vulkathunha-gammon-ranges-national-park",
+      "title": "National Parks and Wildlife Service SA: Gammon Ranges: Balcanoona Creek Hike, Weetootla Hike Network",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-30.484&lng=139.241&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 30,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "River red gum creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-flinders-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Mulga on stony slopes",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "flinders-ranges-rock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-barred-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "inland-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "swift-rock-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-dwarf-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 8.3,
+    "ascentM": 118,
+    "surface": "Creek bed, gravel and rocky track"
+  },
+  "howTo": [
+    "After rain, listen from the track for frogs at the creek and pools.",
+    "Look into rock cracks and along ledges from the track by headlamp. Look only.",
+    "Shine across open ground between the shrubs for gecko eyeshine.",
+    "On sunny days watch the rocks and track edges for dragons.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Creeks here can flood fast: stay out of the gorge if rain is about",
+    "Summer days can pass 45 degrees: go after dark, and carry far more water than you think you need",
+    "There is little or no phone signal: tell someone your route and when you will be back",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/vulkathunha-gammon-ranges-national-park",
+        "title": "National Parks and Wildlife Service SA: Gammon Ranges: Balcanoona Creek Hike, Weetootla Hike Network",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-30.484&lng=139.241&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Gammon Ranges",
+  "state": "SA"
+}

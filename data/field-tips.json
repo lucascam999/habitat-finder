@@ -38457,6 +38457,854 @@
      ]
     }
    ]
+  },
+  {
+   "id": "inland-taipan",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Cracking clay plains",
+     "text": "Look along road edges where the clay is split by deep cracks.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-116552",
+       "title": "Read 1994: a major range extension and new ecological data on the Inland Taipan",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Cool, sunny mornings",
+     "text": "From April to September watch the road from mid morning. The dark head comes out of a crack first.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "cool"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://australian.museum/learn/animals/reptiles/inland-taipan/",
+       "title": "Australian Museum: Inland Taipan",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Dark head, herringbone back",
+     "text": "The head and neck are darker than the body. Look from inside the car only.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://australian.museum/learn/animals/reptiles/inland-taipan/",
+       "title": "Australian Museum: Inland Taipan",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It goes darker in winter and paler in summer, which helps it warm up and stay cool.",
+     "sources": [
+      {
+       "url": "https://australian.museum/learn/animals/reptiles/inland-taipan/",
+       "title": "Australian Museum: Inland Taipan",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "Nobody knew it lived near Coober Pedy until 1992.",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-116552",
+       "title": "Read 1994: a major range extension and new ecological data on the Inland Taipan",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thorny-devil",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Sandy road edges",
+     "text": "Scan bare sand and wheel tracks a few metres ahead. It moves in slow, jerky steps.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.nespthreatenedspecies.edu.au/media/rleffeyx/azm_species-profile_thorny-devil_v1.pdf",
+       "title": "Threatened Species Recovery Hub: Thorny devil, Arid Zone Monitoring species profile",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Mild mornings before 11",
+     "text": "On a sunny spring day look before 11 am, then again from about 3 pm.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://www.rswa.org.au/wp-content/uploads/2023/10/814pianka.pdf",
+       "title": "Pianka, Pianka and Thompson 1998: natural history of thorny devils in the Great Victoria Desert",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Watch the ant trails",
+     "text": "It sits beside lines of small black ants and picks them off one by one.",
+     "about": "spot",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://www.rswa.org.au/wp-content/uploads/2023/10/814pianka.pdf",
+       "title": "Pianka, Pianka and Thompson 1998: natural history of thorny devils in the Great Victoria Desert",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://www.nespthreatenedspecies.edu.au/media/rleffeyx/azm_species-profile_thorny-devil_v1.pdf",
+       "title": "Threatened Species Recovery Hub: Thorny devil, Arid Zone Monitoring species profile",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its skin draws water from wet sand up to its mouth.",
+     "sources": [
+      {
+       "url": "https://www.nespthreatenedspecies.edu.au/media/rleffeyx/azm_species-profile_thorny-devil_v1.pdf",
+       "title": "Threatened Species Recovery Hub: Thorny devil, Arid Zone Monitoring species profile",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "It is darker when cold and paler when warm.",
+     "sources": [
+      {
+       "url": "https://www.rswa.org.au/wp-content/uploads/2023/10/814pianka.pdf",
+       "title": "Pianka, Pianka and Thompson 1998: natural history of thorny devils in the Great Victoria Desert",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "perentie",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Rocky breakaway slopes",
+     "text": "Look over rock piles and ledges below desert hills from the road.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Mount-Willoughby-BioSurvey.pdf",
+       "title": "Mount Willoughby Indigenous Protected Area Biological Survey",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Early and late in summer",
+     "text": "On hot days look in the early morning or late afternoon, not at midday.",
+     "about": "look",
+     "if": [
+      "hot"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://publish.csiro.au/WR/WR9890041",
+       "title": "King, Green and Butler 1989: activity, temperature and diet of the Perentie on Barrow Island (abstract)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Tall on its back legs",
+     "text": "It often stands up on its back legs and tail to look around.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Perentie",
+       "title": "Wikipedia: Perentie (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Only a few monitors in the world grow bigger, the Komodo Dragon among them.",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-262775",
+       "title": "King and Green: dimensions of the Perentie and other large monitors",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bronzeback",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Look, never rake",
+     "text": "Look at the edges of thick litter under old wattles from the road or track. Leave the litter as it is.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://cdn.environment.sa.gov.au/landscape/docs/saal/bronzeback-legless-lizard-survey-2017-report.pdf",
+       "title": "South Australian Arid Lands: Bronzeback Legless Lizard survey report, 2017",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "After floods, look elsewhere",
+     "text": "Heavy rain can wash its litter away, so mats are thin for a long time after.",
+     "about": "look",
+     "if": [
+      "wet"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://cdn.environment.sa.gov.au/landscape/docs/hf/bronzeback-snake-lizard-bio-region-fact.pdf",
+       "title": "South Australian Government: Bronzeback Snake-lizard fact sheet",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://publish.csiro.au/wr/WR13217",
+       "title": "Pedler and others 2014: a habitat specialist legless lizard of the stony deserts (abstract)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Flat, wedge-shaped snout",
+     "text": "The snout is flat and sharp-edged, for pushing through litter.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodw172",
+       "title": "South Australian Museum: Key to the legless lizards of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It rolls over with its prey in its jaws, much like a crocodile.",
+     "sources": [
+      {
+       "url": "https://cdn.environment.sa.gov.au/landscape/docs/hf/bronzeback-snake-lizard-bio-region-fact.pdf",
+       "title": "South Australian Government: Bronzeback Snake-lizard fact sheet",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gibber-dragon",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Low stones on bare plains",
+     "text": "Scan stones that stick up a little above the rest. It basks on them.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Ctenophorus_gibba",
+       "title": "Wikipedia: Ctenophorus gibba (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sunny mornings",
+     "text": "On a warm, sunny morning drive slowly and watch both road edges.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Blotched tail sides",
+     "text": "A row of dark blotches runs along the side of the tail.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodycvb",
+       "title": "South Australian Museum: Key to the dragon lizards of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its name comes from an Aboriginal word for a desert stone.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=gibba",
+       "title": "The Reptile Database: Ctenophorus gibba",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "smooth-snouted-earless-dragon",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "A stone with legs",
+     "text": "Look for a pebble with a small head and tail among the others.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Still out on hot days",
+     "text": "On a hot, sunny day check open stony ground when other dragons have gone to shade.",
+     "about": "look",
+     "if": [
+      "hot",
+      "sunny"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Tympanocryptis_intima",
+       "title": "Wikipedia: Tympanocryptis intima (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Tail curled in close",
+     "text": "It presses flat and curls its tail to break up its shape and shadow.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Tympanocryptis_intima",
+       "title": "Wikipedia: Tympanocryptis intima (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "The stony deserts survey said it looks more like a stone than any other reptile there.",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gawler-earless-dragon",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Gravel between bluebush",
+     "text": "Scan open gravel between low shrubs, a few metres ahead.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=tolleyi",
+       "title": "The Reptile Database: Tympanocryptis tolleyi",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sun on stony rises",
+     "text": "On a sunny morning check the lower edges of stony hills.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=tolleyi",
+       "title": "The Reptile Database: Tympanocryptis tolleyi",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Pale bar over the eyes",
+     "text": "Look for a pale bar right across the top of the head at the eyes.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mlodycvb",
+       "title": "South Australian Museum: Key to the dragon lizards of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It is named after Timothy Tolley, who supported South Australian Museum field trips.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Tympanocryptis&species=tolleyi",
+       "title": "The Reptile Database: Tympanocryptis tolleyi",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "helmeted-gecko",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Open ground below breakaways",
+     "text": "Shine across stony ground at the foot of low cliffs for small eyes.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Warm, still nights",
+     "text": "On a warm night check the first few hours after dark along stony roads.",
+     "about": "look",
+     "if": [
+      "warm",
+      "dry"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Pale cap and blotches",
+     "text": "A pale cap and three or four pale spots with dark rims.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/9mqzyllee",
+       "title": "South Australian Museum: Key to the geckos of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its name means wearing a helmet, after the pale cap.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Diplodactylus&species=galeatus",
+       "title": "The Reptile Database: Diplodactylus galeatus",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gibber-ctenotus",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Stony slopes in the sun",
+     "text": "Watch open stony slopes beside the road from mid morning.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Mount-Willoughby-BioSurvey.pdf",
+       "title": "Mount Willoughby Indigenous Protected Area Biological Survey",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Warm, sunny spells",
+     "text": "On a warm, sunny day stand still and watch gaps between stones.",
+     "about": "look",
+     "if": [
+      "warm",
+      "sunny"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Mount-Willoughby-BioSurvey.pdf",
+       "title": "Mount Willoughby Indigenous Protected Area Biological Survey",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Seven dark stripes",
+     "text": "Count the dark lines on the neck: more than any similar skink.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=septenarius",
+       "title": "The Reptile Database: Ctenotus septenarius",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its name means seven, for its seven black stripes.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=septenarius",
+       "title": "The Reptile Database: Ctenotus septenarius",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "text": "One found 30 km north of Coober Pedy moved its known range about 100 km south.",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Mount-Willoughby-BioSurvey.pdf",
+       "title": "Mount Willoughby Indigenous Protected Area Biological Survey",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leopard-ctenotus",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Between spinifex clumps",
+     "text": "Watch bare gaps between spinifex clumps, near the edge of each clump.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/pantherinus",
+       "title": "Australian Reptile Online Database: Leopard ctenotus",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Flinders-Ranges-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Flinders Ranges",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Stay until dusk",
+     "text": "On a warm evening keep looking as the light goes. It is often out at dusk.",
+     "about": "look",
+     "if": [
+      "warm"
+     ],
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/pantherinus",
+       "title": "Australian Reptile Online Database: Leopard ctenotus",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Spots, no stripes",
+     "text": "Any skink like this with only spots is this one.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It is named after the panther, for its spots.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=pantherinus",
+       "title": "The Reptile Database: Ctenotus pantherinus",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rusty-earless-skink",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Edges of old spinifex",
+     "text": "Look at the litter around the base of large spinifex clumps. Do not pull them apart.",
+     "about": "look",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Hemiergis_millewae",
+       "title": "Wikipedia: Hemiergis millewae (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "After a warm day",
+     "text": "On a warm evening check litter that has been in the sun.",
+     "about": "look",
+     "if": [
+      "warm"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Hemiergis_millewae",
+       "title": "Wikipedia: Hemiergis millewae (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Orange-brown and shiny",
+     "text": "Small and shiny, with a warm orange tint along the back.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Hemiergis_millewae",
+       "title": "Wikipedia: Hemiergis millewae (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      },
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It has one or two live young at a time, in late summer.",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Hemiergis_millewae",
+       "title": "Wikipedia: Hemiergis millewae (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "southern-three-toed-slider",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Litter under shrubs",
+     "text": "Check the edge of leaf litter under shrubs and small trees.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Mild, damp days",
+     "text": "After light rain on a mild day look at the surface of loose litter.",
+     "about": "look",
+     "if": [
+      "wet",
+      "cool"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Eyre-Peninsula-BioSurvey.pdf",
+       "title": "South Australian Government: A Biological Survey of the Eyre Peninsula",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Three toes everywhere",
+     "text": "Three on every foot, on a long, slim body.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "Its name means three-toed.",
+     "sources": [
+      {
+       "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=terdigitata",
+       "title": "The Reptile Database: Lerista terdigitata",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "woomera-slider",
+   "kind": "species",
+   "tips": [
+    {
+     "title": "Under low desert shrubs",
+     "text": "Look at loose soil at the base of low shrubs in clay drainage lines.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Mild, damp days",
+     "text": "After light rain on a mild day check the soil surface near shrubs.",
+     "about": "look",
+     "if": [
+      "wet",
+      "cool"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Gold back, black side",
+     "text": "A plain gold back meets a bold black stripe with a clean edge.",
+     "about": "spot",
+     "basis": "guide",
+     "sources": [
+      {
+       "url": "https://www.samuseum.sa.gov.au/getDocument/8msiknz56",
+       "title": "South Australian Museum: Key to the skinks of South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "text": "It was only told apart from its closest relative in 1990.",
+     "sources": [
+      {
+       "url": "https://data.environment.sa.gov.au/Content/Publications/Stony-Deserts-SA-BioSurvey.pdf",
+       "title": "A Biological Survey of the Stony Deserts, South Australia",
+       "checked": "2026-12-28"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

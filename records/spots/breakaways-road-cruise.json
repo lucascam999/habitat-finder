@@ -1,0 +1,201 @@
+{
+  "id": "breakaways-road-cruise",
+  "name": "Breakaways Road cruise",
+  "subareaId": "sa-coober-pedy",
+  "location": {
+    "lat": -28.856,
+    "lng": 134.721,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Breakaways road, lookout end",
+    "lat": -28.846817,
+    "lng": 134.704571,
+    "note": "Stop only at the marked lookouts and car parks.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "National Parks says open daily, but its rules let the park set hours, and no source says whether the road is used after dark. No gate is mapped."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://data.sa.gov.au/data/dataset/roads",
+        "title": "South Australian Government road map",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 8
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kanku-breakaways-conservation-park",
+  "route": {
+    "kind": "public-road",
+    "name": "Kanku Breakaways road",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/kanku-breakaways-conservation-park",
+      "title": "National Parks and Wildlife Service SA: Kanku-Breakaways Conservation Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.845&lng=134.722&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 15,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Stony gibber plain",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "curl-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "helmeted-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-banded-sand-swimmer",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eyrean-earless-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perentie",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-snouted-earless-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "saltbush-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "inland-taipan",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tessellated-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 32.3,
+    "ascentM": 111,
+    "surface": "Dirt"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain has dried. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Check the road is open the same day: rain can close it",
+    "Watch for kangaroos, emus, cattle and road trains",
+    "Stay on the main road and its lookouts: the rest of the park is closed to visitors",
+    "Summer days can pass 45 degrees: go after dark, and carry far more water than you think you need",
+    "There is little or no phone signal: tell someone your route and when you will be back",
+    "Stay with your car if it breaks down",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/kanku-breakaways-conservation-park",
+        "title": "National Parks and Wildlife Service SA: Kanku-Breakaways Conservation Park",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.845&lng=134.722&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road, with no gate listed. Rain can close it.",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/kanku-breakaways-conservation-park",
+      "title": "National Parks and Wildlife Service SA: Kanku-Breakaways Conservation Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "suburb": "Coober Pedy",
+  "state": "SA"
+}

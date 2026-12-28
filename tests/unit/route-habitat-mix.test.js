@@ -7,7 +7,9 @@ import { readFileSync } from 'node:fs';
 
 // The finished map really has no habitat colour along these.
 const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
-  'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee']);
+  'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee',
+  // Cattle leases and other private land either side: never coloured.
+  'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 
 test('every route has the habitat along it filled in', () => {
   const { routes } = JSON.parse(readFileSync('data/routes.json', 'utf8'));
