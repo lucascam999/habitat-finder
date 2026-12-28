@@ -92466,6 +92466,71 @@
       ]
     },
     {
+      "id": "satinay-sand-skink",
+      "summary": "A burrowing skink found only on K'gari (Fraser Island). It swims through the sand under tall forest and is seldom seen.",
+      "when": {
+        "text": "It comes to the surface in summer, and is hard to find in cool months and dry spells (Couper and others 1996).",
+        "peakMonths": [
+          12,
+          1,
+          2
+        ]
+      },
+      "triggers": {
+        "text": "Humid summer nights, or just after rain (Couper and others 1996).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Tall satinay and blackbutt forest on sand in central K'gari, and nowhere else (Couper and others 1996).",
+        "microhabitat": "Under the sand and leaf litter. One was 20 cm down in a dry spell.",
+        "zones": [
+          "wet-forest-gully",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch damp, bare sand at the edge of the track after summer rain. Never dig or move logs."
+      },
+      "identification": {
+        "features": "Long body with four tiny legs, three toes on each. Light tan back with dark spots in broken lines, set off by a row of black spots from grey sides with heavy black flecks (Couper and others 1996).",
+        "size": "6.2 to 12.7 cm snout to vent (Couper and others 1996)",
+        "lookAlikes": [
+          {
+            "name": "Cooloola Snake-skink",
+            "howToTell": "Has no legs at all. This one has four tiny legs with three toes each."
+          }
+        ]
+      },
+      "diet": "Earthworms, going by gut and dropping samples (Couper and others 1996).",
+      "conservation": "See the status tags. No threat is described in the sources read.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 28 Dec 2026."
+      },
+      "sources": [
+        {
+          "url": "https://ia600200.us.archive.org/16/items/biostor-105267/biostor-105267.pdf",
+          "title": "Couper and others 1996, Coggeria naufragus, a sand-swimming skink from Fraser Island, Memoirs of the Queensland Museum 39",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Satinay_sand_skink",
+          "title": "Wikipedia: Satinay sand skink (used only for statements it cites to a named source)",
+          "checked": "2026-12-28"
+        },
+        {
+          "url": "https://www.inaturalist.org/taxa/37192",
+          "title": "iNaturalist taxon: Coggeria naufragus",
+          "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
       "id": "gorge-toadlet",
       "summary": "Small orange-marked toadlet that lives only beside springs and pools in rocky gorges.",
       "when": {
