@@ -7,6 +7,8 @@
 // phone holds under that name never needs downloading again, which is also
 // why a download that was cut off carries on where it stopped.
 
+import { STATES } from './states.js';
+
 export const PACK_CACHE = 'hf-pack-v1';
 export const PACK_KEY = 'hf-pack';
 export const NET_KEY = 'hf-pack-net';
@@ -20,7 +22,12 @@ export const SMALL_UPDATE = 8e6;
 
 /** What is on this phone: { at, v, packs: ['NSW'], photos, bytes }, or null. With no state picked it is the app alone. */
 export function readKept() {
-  try { const got = JSON.parse(localStorage.getItem(PACK_KEY)); return Array.isArray(got?.packs) ? got : null; } catch { return null; }
+  try {
+    const got = JSON.parse(localStorage.getItem(PACK_KEY));
+    if (!Array.isArray(got?.packs)) return null;
+    // A phone that took the ACT by itself moves to the state it now comes with.
+    return { ...got, packs: [...new Set(got.packs.map((k) => STATES[k]?.packWith ?? k))] };
+  } catch { return null; }
 }
 /** The same, only when a state was downloaded. */
 export const readPack = () => { const got = readKept(); return got?.packs.length ? got : null; };

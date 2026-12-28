@@ -3,7 +3,7 @@
 // Keep it short: a chart or button that needs a paragraph here should explain
 // itself where it is. Safety and closing-time warnings stay on the spots.
 // Keep it matching docs/research/scoring-model.md.
-import { askRelay } from './frogid-relay.js';
+import { canCheckFrogid } from './frogid-profile.js';
 import { ATLAS_PAGE } from './frogid-records.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -55,7 +55,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Get back a deleted walk?', 'On Me, tap Settings.'],
       ['Use it with no signal?', 'While you have Wi-Fi, tap the cloud at the top and download your state.'],
       ['Add my iNaturalist finds?', 'On Me, tap Settings and type your username. After a new walk, tap Refresh my data on Me. Finds it can\u2019t match to a walk wait at the top of Log.'],
-      ['Add my FrogID frogs?', askRelay ? 'On Me, tap Settings and paste your FrogID profile link, or load the file FrogID emails you. Only frogs FrogID has confirmed are added.' : 'Ask FrogID to email you your captures, then on Me, tap Settings and pick that file. Only frogs FrogID has confirmed are added.']])]],
+      ['Add my FrogID frogs?', canCheckFrogid() ? 'On Me, tap Settings and paste your FrogID profile link, or load the file FrogID emails you. Only frogs FrogID has confirmed are added.' : 'Ask FrogID to email you your captures, then on Me, tap Settings and pick that file. Only frogs FrogID has confirmed are added.']])]],
     ['safe', 'Staying safe', () => [el('ul', { class: 'help-list' },
       el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Some are deadly.'),
       el('li', {}, 'Wear closed shoes. Take a torch, a spare light, water and a charged phone.'),

@@ -16,9 +16,11 @@ const EPA_NSW = {
 
 // `filled`: the first pass over the whole state is done, so place search takes any
 // town in it, however far the nearest spot is (src/geocode.js).
+// `packWith`: downloaded as part of that state, not by itself; `packName` is what
+// the two are called on the Offline page (Lucas, 28 Dec 2026: the ACT goes with NSW).
 export const STATES = {
-  NSW: { closures: { who: 'NPWS' }, name: 'NSW', filled: true, timeZone: 'Australia/Sydney', pollution: EPA_NSW },
-  ACT: { closures: { who: 'ACT Government', page: ['ACT Parks alerts', 'https://www.parks.act.gov.au/before-you-go/alerts'] }, name: 'the ACT', filled: true, timeZone: 'Australia/Sydney', pollution: { ...EPA_NSW, link: 'NSW EPA', none: 'NSW lists no pollution source just upstream, and the ACT has no list we could check.', gaps: 'Drains, sewer overflows and spills are not on any list.' } },
+  NSW: { closures: { who: 'NPWS' }, name: 'NSW', packName: 'NSW and ACT', filled: true, timeZone: 'Australia/Sydney', pollution: EPA_NSW },
+  ACT: { closures: { who: 'ACT Government', page: ['ACT Parks alerts', 'https://www.parks.act.gov.au/before-you-go/alerts'] }, name: 'the ACT', packWith: 'NSW', filled: true, timeZone: 'Australia/Sydney', pollution: { ...EPA_NSW, link: 'NSW EPA', none: 'NSW lists no pollution source just upstream, and the ACT has no list we could check.', gaps: 'Drains, sewer overflows and spills are not on any list.' } },
   VIC: {
     name: 'Victoria', filled: true, timeZone: 'Australia/Melbourne',
     closures: {

@@ -2,7 +2,7 @@
 // Regional profiles: make scores fair in any climate, not just Sydney's.
 // Rebuilds data/regional-profiles.json. Run after refit-profiles.mjs (it leans
 // on the Sydney profiles it writes). Weekly in .github/workflows/refit.yml, or:
-//   node scripts/fit-regions.mjs [--cache /tmp/regions-cache.json] [--climate]
+//   node scripts/fit-regions.mjs [--cache /tmp/regions-cache.json] [--climate] [--minutes 45]
 //
 // Regions are listed in the data file itself: to cover a new area, add
 // { id, label, centre, radiusKm } and run this. Method (docs/research/scoring-model.md,
@@ -34,6 +34,7 @@ const EVENING = [20, 21, 22]; // the 8 to 11pm walk window
 const TZ = 'Australia/Sydney';
 
 const args = process.argv.slice(2);
+const budgetMin = args.includes('--minutes') ? Number(args[args.indexOf('--minutes') + 1]) : 0;
 const cachePath = args.includes('--cache') ? args[args.indexOf('--cache') + 1] : null;
 const refreshClimate = args.includes('--climate');
 const today = new Date().toISOString().slice(0, 10);
@@ -115,7 +116,19 @@ async function main() {
   const cache = cachePath && existsSync(cachePath) ? JSON.parse(readFileSync(cachePath)) : {};
   const save = () => cachePath && writeFileSync(cachePath, JSON.stringify(cache));
 
-  for (const region of file.regions) {
+  // With 100+ regions a full pass takes hours of iNaturalist requests, so
+  // --minutes N refits the regions updated longest ago until N minutes have
+  // passed, saving after each one; the rest wait for the next run.
+  const started = Date.now();
+  const order = [...file.regions].sort((a, b) => (a.updated ?? '').localeCompare(b.updated ?? ''));
+  const write = () => writeFileSync(new URL('data/regional-profiles.json', ROOT), `${JSON.stringify(file, null, 2)}\n`);
+  let done = 0;
+  for (const region of order) {
+    if (budgetMin && Date.now() - started > budgetMin * 60000) {
+      console.log(`stopped after ${budgetMin} minutes; ${order.length - done} regions wait for the next run`);
+      break;
+    }
+    done += 1;
     if (refreshClimate || !region.climate) {
       try {
         region.climate = await fetchClimate(region.climatePoint ?? region.centre);
@@ -160,9 +173,10 @@ async function main() {
     region.species = out;
     region.updated = today;
     console.log(`${region.id}: ${herpTotal} herp records, ${out.length} species with regional numbers`);
+    write();
   }
   file.generated = today;
-  writeFileSync(new URL('data/regional-profiles.json', ROOT), `${JSON.stringify(file, null, 2)}\n`);
+  write();
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main().catch((err) => { console.error(err); process.exit(1); });

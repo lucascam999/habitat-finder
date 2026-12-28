@@ -169,10 +169,13 @@ export async function build({ site, version, photos, states, out = join(site, 'p
   const borders = (await json(new URL('../states/borders.json', import.meta.url))).states;
   const packs = {};
   for (const [code_, state] of Object.entries(STATES)) {
-    if (!(states ? states.includes(code_) : state.filled)) continue;
-    const mine = spots.filter((s) => (s.state ?? 'NSW') === code_);
-    const shape = borders[code_];
-    const inState = (keys, zoom) => (keys || []).filter((k) => touches(shape, tileBox(k, zoom)));
+    if (state.packWith || !(states ? states.includes(code_) : state.filled)) continue;
+    // A state that comes with this one (`packWith`: the ACT with NSW) is part of it.
+    const codes = [code_, ...Object.keys(STATES).filter((k) => STATES[k].packWith === code_)];
+    const covers = (x) => codes.includes(x.state ?? 'NSW');
+    const mine = spots.filter(covers);
+    const shapes = codes.map((k) => borders[k]);
+    const inState = (keys, zoom) => (keys || []).filter((k) => shapes.some((shape) => touches(shape, tileBox(k, zoom))));
     const parts = [];
 
     // The whole state zoomed out, by the big squares.
@@ -207,16 +210,16 @@ export async function build({ site, version, photos, states, out = join(site, 'p
         missing.push(path);
         return null;
       };
-      const wanted = stateSpecies(shape, ranges, lookalikes);
+      const wanted = new Set(shapes.flatMap((shape) => [...stateSpecies(shape, ranges, lookalikes)]));
       for (let g = 0; g < PHOTO_GROUPS; g++) {
         const list = idPhotos.filter((s) => wanted.has(s.id) && groupOf(s.id, PHOTO_GROUPS) === g).flatMap((s) => s.photos);
         pics.push(await part(`id-photos-${g}`, await Promise.all(list.map((p) => read(`photo/${p.photoId}`, 'id', p.photoId)))));
       }
-      for (const r of regions.filter((x) => (x.state ?? 'NSW') === code_)) {
+      for (const r of regions.filter(covers)) {
         pics.push(await part(`explore-${r.id}`, await Promise.all(r.photos.map((p) => read(`data/explore/${p.file}`, 'explore', p.file.replace(/\.\w+$/, ''))))));
       }
     }
-    packs[code_] = { name: state.name, spots: mine.length, parts: parts.filter(Boolean).map(slim), photos: pics.filter(Boolean).map(slim) };
+    packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: parts.filter(Boolean).map(slim), photos: pics.filter(Boolean).map(slim) };
   }
 
   const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), packs };

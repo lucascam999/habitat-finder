@@ -38,7 +38,7 @@ const dayOf = (ms) => {
 const mb = (bytes) => `${bytes < 1e6 ? 'under 1' : Math.round(bytes / 1e6)} MB`;
 const titled = (name) => name.replace(/^the /, '');
 const OTHERS = { WA: 'Western Australia', SA: 'South Australia', NT: 'Northern Territory', TAS: 'Tasmania' };
-const nameOf = (code) => titled(STATES[code]?.name ?? OTHERS[code] ?? code);
+const nameOf = (code) => titled(STATES[code]?.packName ?? STATES[code]?.name ?? OTHERS[code] ?? code);
 // Where each state's label goes on the map.
 const LABELS = { WA: [66, 130], NT: [147, 78], SA: [152, 150], QLD: [214, 104], NSW: [231, 172], VIC: [216, 221], TAS: [238, 254] };
 const connection = () => ({ online: navigator.onLine, type: navigator.connection?.type });
@@ -153,8 +153,8 @@ export function mountOffline(o) {
     const box = el('div', { class: 'off-map' });
     const what = (code) => (pack?.packs.includes(code) ? 'saved' : list?.packs[code] ? 'ready' : STATES[code] ? 'soon' : 'none');
     const words = { saved: 'on your phone', ready: 'ready to download', soon: 'still being filled in', none: 'no spots yet' };
-    // The picked state goes over its neighbours, and the ACT, inside NSW, over that.
-    const layer = (code) => (code === 'ACT' ? 2 : code === chosen ? 1 : 0);
+    // The picked state goes over its neighbours.
+    const layer = (code) => Number(code === chosen);
     const shapes = Object.entries(OUTLINES).sort(([a], [b]) => layer(a) - layer(b)).map(([code, d]) => `<g role="button" tabindex="0" data-state-tap="${code}" data-kind="${what(code)}" aria-pressed="${chosen === code}" aria-label="${nameOf(code)}, ${words[what(code)]}"><path d="${d}"/>${LABELS[code] ? `<text x="${LABELS[code][0]}" y="${LABELS[code][1]}">${code}</text>` : ''}</g>`);
     box.innerHTML = `<svg viewBox="${OUTLINE_BOX}" role="group" aria-label="States">${shapes.join('')}</svg>`;
     const pick = (e) => {

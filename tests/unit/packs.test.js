@@ -203,3 +203,15 @@ test('every data file the app names is in the download, so it works with no sign
   const held = new Set([...EXTRA, ...DATASETS.map((d) => `data/${d}.json`)]);
   assert.deepEqual([...named].filter((f) => !held.has(f)), [], 'add it to EXTRA in scripts/packs/build.mjs');
 });
+
+test('a phone that took the ACT by itself moves to NSW, and keeps the parts it already has', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  const had = await packs.heldParts();
+  for (const [was, now] of [[['ACT'], ['NSW']], [['ACT', 'NSW'], ['NSW']], [['VIC', 'ACT'], ['VIC', 'NSW']], [[], []]]) {
+    localStorage.setItem(packs.PACK_KEY, JSON.stringify({ at: 1, v: '1', packs: was, photos: true, bytes: 1 }));
+    assert.deepEqual(packs.readKept().packs, now);
+  }
+  localStorage.setItem(packs.PACK_KEY, JSON.stringify({ at: 1, v: '1', packs: ['ACT', 'NSW'], photos: true, bytes: 1 }));
+  assert.equal(packs.plan(w.live.list, packs.readKept(), had).missing.length, 0);
+});
