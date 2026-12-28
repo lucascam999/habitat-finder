@@ -26,7 +26,9 @@ fi
 
 node "$HERE/near.mjs" "$WORK/near.json"
 python3 -I "$HERE/creeks.py" "$WORK"
+python3 -I "$HERE/official.py" "$WORK"
 python3 -I "$HERE/tracks.py" "$WORK" "$HABITAT"
+python3 -I "$HERE/photos.py" "$WORK" "${PHOTO_MINUTES:-25}"
 [ -f "$WORK/lines.mbtiles" ] && [ -d "$WORK/shade" ] || python3 -I "$HERE/heights.py" "$WORK"
 
 mkdir -p "$WORK/classes" "$WORK/none"

@@ -63,6 +63,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, 'Go with someone, or tell someone where you are going.'),
       el('li', {}, 'Check ', link(warnings(), 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
+      el('li', {}, 'Don\u2019t rely on the faint tracks on the map. They are private, closed, or only on an older map and may have grown over.'),
       el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.')),
       p('Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person. Tracks, gates, parking and weather can change, so check conditions and follow the signs. You go at your own risk.')]],
     ['data', 'Where the information comes from', () => [el('ul', { class: 'help-list' },
@@ -72,7 +73,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, el('b', {}, 'Wildlife surveys'), ' ', link(ATLAS_PAGE, 'State wildlife atlases, museums and survey groups'), ', through the Atlas of Living Australia'),
       el('li', {}, el('b', {}, 'Bush and rock'), ' Government vegetation and geology maps'),
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ', ', link('https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts', 'National Parks SA'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
-      el('li', {}, el('b', {}, 'Maps and tracks'), ' ', link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), ', NSW, Victorian, Queensland, South Australian and Western Australian governments (creeks), Geoscience Australia (hills)'),
+      el('li', {}, el('b', {}, 'Maps and tracks'), ' ', link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), ', NSW, Victorian, Queensland, South Australian, Tasmanian, ACT and Western Australian governments (creeks, tracks and fire trails), Geoscience Australia (hills)'),
       el('li', {}, el('b', {}, 'Animal facts'), ' Museums and published studies, linked on each animal\u2019s page in Intel')),
       p(`${spotCount} spots so far, in NSW, the ACT, Victoria, Queensland, South Australia and Western Australia.`)]],
     ['privacy', 'Your privacy', () => [

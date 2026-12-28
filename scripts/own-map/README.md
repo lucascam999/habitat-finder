@@ -13,14 +13,22 @@ page. By hand on a computer: `scripts/own-map/build.sh <work-dir> <out-dir> <hab
 1. `near.mjs`: the map squares near our walks.
 2. `creeks.py`: the official creeks in those squares. OpenStreetMap has only about
    a third of them.
-3. `tracks.py`: which paths and tracks run through or beside bush. The rest, such as
+3. `official.py`: the state governments' own tracks, trails and bush roads, read whole
+   (about 3.5 million lines, 6 minutes). The last copy is kept in the release as
+   `official.tar`, and is used for any map that is down.
+4. `tracks.py`: which paths and tracks run through or beside bush. The rest, such as
    suburban footpaths, are left out (Lucas, 28 Dec 2026). A walk's own track always stays.
-4. `heights.py`: hill shape and a height line every 20 m. Heights don't change, so
+   Then `missing.py` finds the pieces of the official tracks that OpenStreetMap lacks: no
+   line within 25 m, or within 60 m running alongside, for 100 m or more. `photos.py` looks
+   along each NSW and Queensland one in the aerial photos to see if it is still there (`photo` and `trust`).
+   They go on the map, and into `trails-<STATE>.parquet` on the release `habitat-data` for
+   the spot finder.
+5. `heights.py`: hill shape and a height line every 20 m. Heights don't change, so
    they are kept from the last run. Run the workflow with `heights` ticked after
    marking a new state `filled`.
-5. `HerpMap.java`: everything else, for all of Australia whatever is `filled`, cut into
+6. `HerpMap.java`: everything else, for all of Australia whatever is `filled`, cut into
    tiles by Planetiler, and the coast of the whole world for the far zooms.
-6. `bundle.mjs`: tiles into parts. `src/own-map-tile.js` says how they are laid out.
+7. `bundle.mjs`: tiles into parts. `src/own-map-tile.js` says how they are laid out.
 
 The result is `map.tar` in the release `own-map`. The deploy (`ci.yml`) unpacks it
 and `scripts/packs/build.mjs --map` puts the parts in `packs/`: the live map reads
@@ -50,7 +58,13 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 ## Rules
 
 - Caves are left out: some are Aboriginal sites.
-- Tracks mapped as private are drawn faint.
+- Faint means don't rely on it: tracks that are private, inside a no-entry area or on
+  defence land, and official ones we could not trust (`trust: low`). Of 59 NSW fire trails
+  missing from OpenStreetMap that were looked at by eye on 28 Dec 2026, only about half
+  showed in aerial photos. Other states' photos are not open:
+  there a track without a name of its own, not from the park service, counts as low.
+- Never Google Maps or AllTrails: their terms don't allow their lines to be copied, by
+  tracing or any other way.
 - Zoom 12 is the closest made. Closer in it is enlarged; it is accurate to about 2 m.
 
 ## Sources
@@ -60,4 +74,5 @@ shows OpenStreetMap's own tiles, as it does past the states we have filled.
 | Roads, tracks, gates, parking, names, water | [OpenStreetMap](https://www.openstreetmap.org/copyright), by state from [openstreetmap.fr](https://download.openstreetmap.fr/extracts/oceania/australia/) | ODbL |
 | Sea | [osmdata.openstreetmap.de](https://osmdata.openstreetmap.de/data/water-polygons.html) | ODbL |
 | Creeks near walks | NSW Spatial Services, State of Victoria (Vicmap), State of Queensland, Government of South Australia | CC BY |
+| Tracks, trails and bush roads OpenStreetMap lacks | NSW Spatial Services, NSW National Parks and Wildlife Service, ACT Government, State of Victoria (Vicmap), State of Queensland, Government of South Australia, the LIST (State of Tasmania). Addresses: `CREDITS` in `official.py` | CC BY |
 | Hill shape and height lines | [Geoscience Australia 1 second DEM-S](https://pid.geoscience.gov.au/dataset/ga/72759) | CC BY 4.0 |
