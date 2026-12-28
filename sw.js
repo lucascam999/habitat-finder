@@ -52,16 +52,13 @@ async function sameOrigin(req) {
     const hit = await savedAnswer(req);
     if (hit) return hit;
   }
-  const asked = fetch(req);
   try {
-    return await withTimeout(asked, STALL_MS);
+    return await withTimeout(fetch(req), STALL_MS);
   } catch (err) {
     if (err.message === 'stalled') weakUntil = Date.now() + WEAK_MS;
     const hit = await savedAnswer(req);
     if (hit) return hit;
     if (req.mode === 'navigate' && self.location.search === '?app') return noSignalPage();
-    // A slow photo with no copy here: let it finish. Giving up left a broken picture on the page.
-    if (err.message === 'stalled' && req.destination === 'image') return asked;
     throw err;
   }
 }
