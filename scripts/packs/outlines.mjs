@@ -2,6 +2,7 @@
 // Offline page. Run again only if scripts/states/borders.json changes.
 // Usage: node scripts/packs/outlines.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { STATES } from '../../src/states.js';
 
 const { source, states } = JSON.parse(readFileSync(new URL('../states/borders.json', import.meta.url), 'utf8'));
 // Flat drawing of 112.5 to 154.2 east, 9.5 to 44 south, squeezed for the middle latitude.
@@ -12,10 +13,11 @@ const point = ([lng, lat]) => [(lng - 112.5) * X, (-lat - 9.5) * Y];
 
 const out = {};
 for (const [code, g] of Object.entries(states)) {
+  if (STATES[code]?.packWith) continue; // downloaded with the state around it
   let d = '';
   for (const [ring] of g.type === 'MultiPolygon' ? g.coordinates : [g.coordinates]) {
     const xs = ring.map(([x]) => x);
-    if (code !== 'ACT' && Math.max(...xs) - Math.min(...xs) < 0.6) continue; // small islands
+    if (Math.max(...xs) - Math.min(...xs) < 0.6) continue; // small islands
     let last = null;
     for (const p of ring.map(point)) {
       if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < STEP) continue;
