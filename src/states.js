@@ -38,7 +38,7 @@ export const STATES = {
     }
   },
   QLD: {
-    name: 'Queensland', timeZone: 'Australia/Brisbane',
+    name: 'Queensland', filled: true, timeZone: 'Australia/Brisbane',
     closures: { who: 'Queensland Parks', page: ['Queensland Parks alerts', 'https://parks.qld.gov.au/park-alerts'] },
     pollution: {
       link: 'Licence',
