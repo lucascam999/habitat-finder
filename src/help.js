@@ -2,7 +2,7 @@
 // numbers mean and where the data comes from. Explanations live here so the
 // tabs stay clean. Safety and closing-time warnings stay on the spots.
 // Keep it matching docs/research/scoring-model.md.
-import { askRelay } from './frogid-relay.js';
+import { canCheckFrogid } from './frogid-profile.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -43,7 +43,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Get back a deleted walk?', 'Me, then Settings.'],
       ['Use it with no signal?', 'Tap the cloud at the top and download the state while you have Wi-Fi. It stays on your phone and only changes are fetched after that. Leave Topo map near me on, and set your start point to where you are going before you leave.'],
       ['Add my iNaturalist finds?', 'Me, then Settings. Type your username, no password needed. After a walk, upload to iNaturalist, then tap Refresh my data on Me. Your frogs and reptiles go on the walks they are from. Everything else waits under Pending observations, at the top of Log.'],
-      ['Add my FrogID frogs?', askRelay ? 'Me, then Settings. Paste your FrogID profile link once. Herp Finder then checks it by itself and puts confirmed frogs on the walks they are from. Or load the file FrogID emails you. Nothing is counted twice.' : 'Ask FrogID to email you your captures, then open or share that file with Herp Finder. Or pick it in Me, then Settings. Only confirmed frogs count, and a newer file never doubles them up.']])]],
+      ['Add my FrogID frogs?', canCheckFrogid() ? 'Me, then Settings. Paste your FrogID profile link once. Herp Finder then checks it by itself and puts confirmed frogs on the walks they are from. Or load the file FrogID emails you. Nothing is counted twice.' : 'Ask FrogID to email you your captures, then open or share that file with Herp Finder. Or pick it in Me, then Settings. Only confirmed frogs count, and a newer file never doubles them up.']])]],
     ['numbers', 'What the numbers and colours mean', () => [list([
       ['Score out of 10', 'How worthwhile the whole trip is. 10 would be perfect. Day and night are scored apart, each on its own animals; All shows the better one.'],
       ['Scores on a spot page', 'Day beside night, for all animals and for frogs, lizards and snakes. Tap a box to see why, the most likely species, and the weather beside what those animals like best.'],

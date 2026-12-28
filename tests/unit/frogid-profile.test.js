@@ -15,13 +15,14 @@ test('the link, its end, or the number all give the user number', () => {
   for (const s of ['', 'made-up', 'https://example.org/p/x-7/', 'https://www.frogid.net.au/frogs/7', 'me@example.org', 'a b 7']) assert.equal(cleanFrogidUser(s), null, s);
 });
 
-test('nothing is asked with no link, no relay, or again within 6 hours', async () => {
+test('nothing is asked with no link, in a browser, or again within 6 hours', async () => {
   const store = memory();
   const s = server({ now: [rec(1, [1]), rec(2)] });
   assert.equal(await syncFrogid({ get: s.get, store }), null);
   setFrogidUser('7', store);
   assert.equal(await syncFrogid({ get: null, store, force: true }), null);
-  assert.match(frogidLine(store), /not checked yet/);
+  assert.match(frogidLine(store), /app on your phone checks/);
+  assert.equal(await syncFrogid({ store, force: true }), null, 'a browser never asks');
   assert.deepEqual(s.asked, []);
   assert.deepEqual(await syncFrogid({ get: s.get, store }), { changed: true });
   assert.deepEqual(s.asked, ['7']);
@@ -71,6 +72,7 @@ test('a page that changed, a private profile, someone else\u2019s or no signal c
     assert.equal(await says(async () => ({ captures: [rec(1, [1], { user_id: 8 })], frogs })), 'private');
     assert.equal(await says(fail(404)), 'private');
     assert.equal(await says(fail(429)), 'busy');
+    assert.equal(await says(fail(500)), 'offline');
     assert.equal(await says(fail(502)), 'offline');
     assert.equal(await says(async () => ({ captures: [rec(1, [1])], frogs: {} })), 'offline', 'no name for a frog');
   } finally { console.info = quiet; }
@@ -98,4 +100,17 @@ test('the link belongs to the account, and goes from the phone on log out', () =
 test('frogs FrogID lists under an older genus are ours', () => {
   const match = frogMatcher([{ id: 'perons', group: 'frogs', scientificName: 'Pengilleyia peronii' }, { id: 'marsh', group: 'frogs', scientificName: 'Limnodynastes peronii' }]);
   assert.deepEqual([match('Litoria peronii'), match('Limnodynastes peronii')], ['perons', 'marsh']);
+});
+
+test('in the phone app it asks FrogID itself: that person\u2019s page, then the frog names', async () => {
+  const asked = [];
+  globalThis.Capacitor = { isNativePlatform: () => true, PluginHeaders: [{ name: 'CapacitorHttp' }],
+    nativePromise: async (plugin, method, { url }) => { asked.push(url); return { status: 200, data: url.endsWith('/user/7') ? [rec(1, [1])] : JSON.stringify([{ id: 1, latin_name: 'Aus bus' }]) }; } };
+  try {
+    const store = memory();
+    setFrogidUser('7', store);
+    assert.deepEqual(await syncFrogid({ store }), { changed: true });
+    assert.deepEqual(readFrogid(store)['1'].names, ['Aus bus']);
+    assert.deepEqual(asked, ['https://www.frogid.net.au/api/user/captures/embed/user/7', 'https://d2pifd398unoeq.cloudfront.net/frogs.json.gz']);
+  } finally { delete globalThis.Capacitor; }
 });
