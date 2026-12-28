@@ -151,8 +151,10 @@ export async function build({ site, version, photos, states, out = join(site, 'p
   app.push(await part('app', await loadAll(code)));
   const lists = [...DATASETS.filter((d) => d !== 'routes').map((d) => `data/${d}.json`), ...EXTRA];
   for (const p of lists) app.push(await part(p, [await load(p)]));
-  const heat = existsSync(at('data/heat')) ? (await walk(at('data/heat'))).map((f) => relative(site, f)) : [];
-  app.push(await part('heat', await loadAll(heat)));
+  // The red species heatmaps are a quarter of the size of all that, and the app opens
+  // without them, so they come with a state. Every state names the same one part.
+  const heatFiles = existsSync(at('data/heat')) ? (await walk(at('data/heat'))).map((f) => relative(site, f)) : [];
+  const heat = await part('heat', await loadAll(heatFiles));
   // One file per route on the live site, `records/routes/`: the app asks for them one by one.
   const routeFiles = (await walk(at('records/routes'))).map((f) => relative(site, f)).filter((f) => !/\/_/.test(f));
   for (let g = 0; g < ROUTE_GROUPS; g++) app.push(await part(`routes-${g}`, await loadAll(routeFiles.filter((f) => groupOf(f, ROUTE_GROUPS) === g))));
@@ -176,7 +178,7 @@ export async function build({ site, version, photos, states, out = join(site, 'p
     const mine = spots.filter(covers);
     const shapes = codes.map((k) => borders[k]);
     const inState = (keys, zoom) => (keys || []).filter((k) => shapes.some((shape) => touches(shape, tileBox(k, zoom))));
-    const parts = [];
+    const parts = [heat];
 
     // The whole state zoomed out, by the big squares.
     const far = [...inState(habitat.bushlandTiles, habitat.bushlandZoom).map((k) => `data/habitat/bushland/${k}.json`)];
@@ -237,5 +239,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts`);
   for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts`);
   // Nothing but photos may be missing: the live site without its habitat map is not worth downloading.
-  if (!process.argv.includes('--sample') && Object.values(list.packs).some((x) => !x.parts.length || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
+  if (!process.argv.includes('--sample') && Object.values(list.packs).some((x) => x.parts.length < 2 || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
 }

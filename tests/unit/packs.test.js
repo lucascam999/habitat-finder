@@ -215,3 +215,23 @@ test('a phone that took the ACT by itself moves to NSW, and keeps the parts it a
   localStorage.setItem(packs.PACK_KEY, JSON.stringify({ at: 1, v: '1', packs: ['ACT', 'NSW'], photos: true, bytes: 1 }));
   assert.equal(packs.plan(w.live.list, packs.readKept(), had).missing.length, 0);
 });
+
+test('a file that drops out half way is tried again, and the download still finishes', async (t) => {
+  const w = setup(t, first());
+  const real = globalThis.fetch;
+  const drops = new Map();
+  let limit = 2;
+  globalThis.fetch = async (input) => {
+    const path = String(input);
+    const n = drops.get(path) ?? 0;
+    if (path.endsWith('.bin') && n < limit) { drops.set(path, n + 1); throw new TypeError('Failed to fetch'); }
+    return real(input);
+  };
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { retryWait: 0 });
+  assert.deepEqual(packs.readPack().packs, ['NSW']);
+  // With no signal at all it still stops and says so.
+  await packs.removePacks();
+  drops.clear();
+  limit = Infinity;
+  await assert.rejects(packs.download(w.live.list, { packs: ['NSW'], photos: true }, { retryWait: 0 }), /Failed to fetch/);
+});
