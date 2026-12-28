@@ -120,7 +120,10 @@
     "Cophixalus mcdonaldi": "Lives only on Mount Elliot and the ranges beside it, where we have no walk (Reptile Database, 28 Dec 2026). Write it up if one is added.",
     "Phyllurus gulbaru": "Lives only in a few rocky gullies of the southern Paluma Range, where we have no walk (Reptile Database, 28 Dec 2026). Write it up if one is added.",
     "Phyllurus kabikabi": "Oakview Leaf-tailed Gecko, found only in the vine forest and rock scree of Oakview, which no walk here reaches.",
-    "Hydrophis macdowelli": "Sea snake: washed up on beaches, not found on a walk (judgement call)."
+    "Hydrophis macdowelli": "Sea snake: washed up on beaches, not found on a walk (judgement call).",
+    "Litoria sibilus": "The tree frog of Kangaroo Island only. No spots there yet: give it a profile when one goes in (28 Dec 2026).",
+    "Pseudonaja affinis": "The Dugite is a snake of Western Australia and the far west of South Australia. Two records near Adelaide are taken as pets or mistakes (judgement call, 28 Dec 2026).",
+    "Aprasia repens": "A worm-lizard of Western Australia, not on the South Australian Museum checklist. Two records near Adelaide are mix-ups (28 Dec 2026)."
   },
   "north": {
     "note": "North of 30 degrees south some old names mean a different animal. alias replaces the list above up there. species: Intel species that live only in the north, so scripts/species-ranges.py ignores stray records of them near Sydney.",
@@ -376,5 +379,38 @@
     "alias": {
       "Geocrinia victoriana": "otway-smooth-frog"
     }
+  },
+  "southAustralia": {
+    "note": "South Australia, west of 141 degrees east. Several names the lists above treat as old names mean a real animal of their own here (South Australian Museum checklist, June 2026). alias replaces the list above there. species: Intel species that live only in South Australia so far as the app covers, so scripts/species-ranges.py ignores their names further east. notHere: eastern species whose few names here are the older, wider name of a local one.",
+    "west": 141,
+    "alias": {
+      "Hemiergis decresiensis": "southern-earless-skink",
+      "Ctenophorus decresii": "tawny-dragon",
+      "Suta spectabilis": "mallee-black-headed-snake",
+      "Liopholis whitii": "southern-whites-skink",
+      "Austrelaps superbus": "lowland-copperhead"
+    },
+    "species": [
+      "flinders-worm-lizard",
+      "gulfs-delma",
+      "pygmy-bluetongue",
+      "pygmy-copperhead",
+      "ranges-stone-gecko",
+      "south-australian-tree-frog",
+      "southern-earless-skink",
+      "southern-four-toed-slider",
+      "swift-rock-dragon",
+      "tawny-dragon"
+    ],
+    "notHere": [
+      "three-toed-earless-skink",
+      "barrier-range-dragon",
+      "dwyers-snake",
+      "whites-skink",
+      "highlands-copperhead",
+      "diamond-python",
+      "eastern-stone-gecko",
+      "canberra-grassland-earless-dragon"
+    ]
   }
 }

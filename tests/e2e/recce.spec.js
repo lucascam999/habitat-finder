@@ -132,7 +132,7 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
     page.on('pageerror', (e) => testInfo.errors_.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') testInfo.errors_.push(m.text()); });
     await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
-    await page.route(/portal\.spatial\.nsw\.gov\.au|api\.inaturalist\.org/, (r) => r.fulfill({ json: {} }));
+    await page.route(/portal\.spatial\.nsw\.gov\.au|environment\.nsw\.gov\.au|api\.inaturalist\.org/, (r) => r.fulfill({ json: {} }));
     await routeFakeForecast(page);
     await fire.route(page);
     if (owner) await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'lucascameron'));

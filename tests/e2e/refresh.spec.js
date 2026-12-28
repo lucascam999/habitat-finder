@@ -150,6 +150,7 @@ test('opening the app fresh starts on the map', async ({ page }) => {
 });
 
 test('an app the phone dropped comes back where it was, unless that was long ago', async ({ page }) => {
+  test.setTimeout(60000); // loads the whole app three times: 19 to 28 s on GitHub's machines
   // The window is gone, and the browser says why. The Android app asks KeptPlugin.java instead (app/test/android.mjs).
   const dropped = async (minutes) => {
     await leaving(page, () => page.goto('about:blank'));

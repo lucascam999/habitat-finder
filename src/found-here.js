@@ -45,7 +45,7 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
   const of = (id) => { const s = speciesById.get(id); return { id, name: s.commonName, night: s.activity !== 'diurnal', threatened: Boolean(s.threatened), level: levelOf(s) }; };
   const byName = (a, b) => a.name.localeCompare(b.name);
   const here = (record?.species ?? []).filter((r) => usable(r.id) && (r.allTime > 0 || r.visits > 0))
-    .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0, ...(r.frogid ? { frogid: r.frogid } : {}), ...(r.atlas ? { atlas: r.atlas } : {}) }));
+    .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0, ...(speciesById.get(r.id).group === 'frogs' && (r.frogid || r.atlas) ? { heard: true } : {}), ...(r.frogid ? { frogid: r.frogid } : {}), ...(r.atlas ? { atlas: r.atlas } : {}) }));
   const seen = here.filter((r) => !r.threatened).sort((a, b) => b.records - a.records || b.visits - a.visits || byName(a, b));
 
   // The same animals, one list a source, each with that source's own count. Only one
@@ -109,7 +109,7 @@ export const nightsLine = (f, source) => (source === 'frogid' ? `Frog calls were
 /** The small line under a species: how close and how lately. */
 export function closeLine(r, beside) {
   const parts = [];
-  if (r.visits) parts.push(`${r.frogid || r.atlas ? 'seen or heard' : 'seen'} beside the ${beside} on ${plural(r.visits, 'visit')} in 5 years`);
+  if (r.visits) parts.push(`${r.heard ? 'seen or heard' : 'seen'} beside the ${beside} on ${plural(r.visits, 'visit')} in 5 years`);
   if (r.last90) parts.push(`${r.last90} in the last 90 days`);
   const s = parts.join(', ');
   return s ? s[0].toUpperCase() + s.slice(1) : `None logged beside the ${beside} in 5 years`;

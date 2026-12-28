@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }, info) => {
   page.on('pageerror', (e) => info.errors_.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') info.errors_.push(m.text()); });
   await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
-  await page.route(/portal\.spatial\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' }));
+  await page.route(/portal\.spatial\.nsw\.gov\.au|environment\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'application/json', body: '{"type":"FeatureCollection","features":[]}' }));
   await page.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
 });
 test.afterEach(async ({}, info) => { expect(info.errors_).toEqual([]); });

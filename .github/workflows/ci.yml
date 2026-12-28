@@ -138,7 +138,13 @@ jobs:
           else
             echo "No pack-photos release yet: states download without photos until pack-photos.yml has run."
           fi
-          node scripts/packs/build.mjs _site "${GITHUB_SHA::8}" --photos /tmp/photos
+          map=
+          if gh release download own-map -p map.tar -D /tmp/map-tar; then
+            mkdir -p /tmp/map && tar -xf /tmp/map-tar/map.tar -C /tmp/map && map="--map /tmp/map"
+          else
+            echo "No own-map release yet: the app shows OpenStreetMap's own tiles until own-map.yml has run."
+          fi
+          node scripts/packs/build.mjs _site "${GITHUB_SHA::8}" --photos /tmp/photos $map
           du -sh _site
 
       # The deploy step sometimes looks before the upload is visible (GitHub bug,

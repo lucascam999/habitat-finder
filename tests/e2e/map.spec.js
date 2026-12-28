@@ -210,7 +210,7 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.locator('#basemap-btn').click();
   await expect(styles).toBeVisible();
   await expect(page.locator('#layers-panel')).toBeHidden(); // one panel at a time
-  await expect(styles.locator('button')).toHaveText(['Plain', 'Topo', 'Rock', 'Satellite']);
+  await expect(styles.locator('[data-basemap]')).toHaveText(['Plain', 'Rock', 'Satellite']);
   const spot = await page.locator('#basemap-btn').boundingBox();
   const wide = page.viewportSize().width;
   expect(spot.x + spot.width).toBeLessThanOrEqual(wide);

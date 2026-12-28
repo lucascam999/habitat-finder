@@ -1,7 +1,9 @@
 // Make the packs a phone can download, one per state, from a built site.
 //
-//   node scripts/packs/build.mjs <site-dir> <version> [--photos <dir>] [--sample]
+//   node scripts/packs/build.mjs <site-dir> <version> [--photos <dir>] [--map <dir>] [--sample]
 //
+// --map: our own background map, as scripts/own-map/bundle.mjs leaves it. Its files are
+// the live map and the download in one, so the site holds each only once.
 // --sample: the site has only the repo's own map, a piece of Sydney (the checks
 // on GitHub), so a state with no map in it is fine. Never used for the live site.
 //
@@ -15,7 +17,7 @@
 // habitat is kept around spots, not for the whole state: all of NSW is about
 // four times the size.
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
@@ -25,6 +27,7 @@ import { optionBounds } from '../../src/route-lines.js';
 import { STATES } from '../../src/states.js';
 import { tilesFor } from '../../src/tiles.js';
 import { isPacked } from '../../src/habitat-tile.js';
+import { readIndex } from '../../src/own-map-tile.js';
 import { FORMAT, makePart, packGeo } from './format.mjs';
 
 const PAD = 0.01; // about 1 km of detailed habitat past each walk: a judgement call
@@ -33,7 +36,7 @@ const ROUTE_GROUPS = 16;
 const PHOTO_GROUPS = 32;
 // App files and data a phone asks for, other than the checked lists in DATASETS.
 const APP = ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor'];
-export const EXTRA = [PARK_SPECIES, 'data/routes-light.json', 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json'];
+export const EXTRA = [PARK_SPECIES, 'data/routes-light.json', 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json', 'data/map/index.json'];
 
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
 /** The same group for the same id every time, whatever else is added. */
@@ -112,10 +115,10 @@ export function stateSpecies(shape, ranges, lookalikes, step = 0.2) {
 }
 
 /**
- * @param {{ site: string, version: string, photos?: string, states?: string[], out?: string }} o
+ * @param {{ site: string, version: string, photos?: string, map?: string, states?: string[], out?: string }} o
  * @returns {Promise<object>} The list that was written.
  */
-export async function build({ site, version, photos, states, out = join(site, 'packs') }) {
+export async function build({ site, version, photos, map, states, out = join(site, 'packs') }) {
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   const at = (path) => join(site, path);
@@ -144,6 +147,21 @@ export async function build({ site, version, photos, states, out = join(site, 'p
   }
   const slim = ({ hash, size }) => ({ hash, size });
   const loadAll = (paths, geo) => Promise.all(paths.map((p) => load(p, geo)));
+
+  // Our own background map: every part as it is, and its list where the app looks for it.
+  const mapParts = [];
+  if (map) {
+    const list = await json(join(map, 'index.json'));
+    if (readIndex(list).empty) throw new Error('the background map has nothing in it');
+    for (const [name, x, y, hash, size] of list.parts) {
+      await copyFile(join(map, `${hash}.bin`), join(out, `${hash}.bin`));
+      // A part covers 16 by 16 tiles; the furthest zooms are one part for the whole country.
+      const level = Number(name.slice(1));
+      mapParts.push({ kind: name[0], hash, size, box: tileBox(`${x}_${y}`, level <= 6 ? 0 : level - 4) });
+    }
+    await mkdir(at('data/map'), { recursive: true });
+    await writeFile(at('data/map/index.json'), JSON.stringify(list));
+  }
 
   // The app and everything it starts with.
   const app = [];
@@ -225,7 +243,10 @@ export async function build({ site, version, photos, states, out = join(site, 'p
         pics.push(await part(`explore-${r.id}`, await Promise.all(r.photos.map((p) => read(`data/explore/${p.file}`, 'explore', p.file.replace(/\.\w+$/, ''))))));
       }
     }
-    packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: parts.filter(Boolean).map(slim), photos: pics.filter(Boolean).map(slim) };
+    // The background map comes with every state. Hill shape and height lines are the
+    // bigger half of it, so they are extras to pick, like the photos (Lucas, 28 Dec 2026).
+    const ground = (kind) => mapParts.filter((p) => p.kind === kind && shapes.some((shape) => touches(shape, p.box))).map(slim);
+    packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: [...parts.filter(Boolean).map(slim), ...ground('m')], photos: pics.filter(Boolean).map(slim), shade: ground('s'), lines: ground('c') };
   }
 
   const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), packs };
@@ -237,11 +258,11 @@ export async function build({ site, version, photos, states, out = join(site, 'p
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [site, version] = process.argv.slice(2);
-  const p = process.argv.indexOf('--photos');
-  const list = await build({ site, version, photos: p > 0 ? process.argv[p + 1] : undefined });
+  const option = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
+  const list = await build({ site, version, photos: option('--photos'), map: option('--map') });
   const mb = (xs) => `${(xs.reduce((n, x) => n + x.size, 0) / 1e6).toFixed(1)} MB`;
   console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts`);
-  for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts`);
+  for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts, hill shape ${mb(pack.shade)}, height lines ${mb(pack.lines)}`);
   // Nothing but photos may be missing: the live site without its habitat map is not worth downloading.
   if (!process.argv.includes('--sample') && Object.values(list.packs).some((x) => x.parts.length < 2 || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
 }

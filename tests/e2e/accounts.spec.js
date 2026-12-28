@@ -14,7 +14,7 @@ async function openPhone(dir, fire, errors) {
   const { defaultBrowserType, ...pixel } = devices['Pixel 7'];
   const ctx = await chromium.launchPersistentContext(dir, { ...pixel, executablePath: process.env.CHROME_PATH || undefined, baseURL: 'http://127.0.0.1:4173', serviceWorkers: 'block' });
   await ctx.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
-  await ctx.route(/portal\.spatial\.nsw\.gov\.au/, (r) => r.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
+  await ctx.route(/portal\.spatial\.nsw\.gov\.au|environment\.nsw\.gov\.au/, (r) => r.fulfill({ json: { type: 'FeatureCollection', features: [] } }));
   await ctx.route(/api\.inaturalist\.org/, (r) => r.fulfill({ json: {} }));
   await routeFakeForecast(ctx);
   await fire.route(ctx);

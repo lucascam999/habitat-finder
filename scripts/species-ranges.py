@@ -69,6 +69,7 @@ BOXES = [
     (-37.2, -36.8001, 146.6, 147.7999),  # Victorian Alps: Bogong High Plains and Hotham (28 Dec)
     (-38.0, -37.6001, 146.2, 146.5999),  # Baw Baw (28 Dec)
     (-38.6, -38.0001, 144.8, 145.5999),  # Mornington Peninsula and Western Port (28 Dec)
+    (-35.8, -34.2001, 138.0, 139.3999),  # South Australia: Fleurieu, Adelaide Hills and Barossa (28 Dec)
     (-38.6, -37.8001, 140.8, 142.1999),  # South-west Victoria: Nelson to Budj Bim (28 Dec)
 ]
 CELL = 0.2
@@ -111,6 +112,8 @@ LOWLANDS = NAMES['lowlands']['alias']
 CONRAN = {'Liopholis whitii': 'southern-whites-skink'}
 # The Otways, where one old name means a frog split off in 2023 (names.json, otways).
 OTWAYS = NAMES['otways']['alias']
+# South Australia, where several old names are real animals of their own (names.json, southAustralia).
+SA = NAMES['southAustralia']
 
 
 def where(sp, boxes):
@@ -130,6 +133,9 @@ def where(sp, boxes):
         if sp['id'] in (TROPICS if south < TROPICS_SOUTH else NAMES['tropics']['notHere']):
             continue
         if south < CARPET_NORTH if sp['id'] == 'jungle-carpet-python' else south >= CARPET_NORTH and sp['id'] == 'coastal-carpet-python':
+            continue
+        in_sa = east < SA['west']
+        if sp['id'] in (SA['notHere'] if in_sa else SA['species']):
             continue
         in_north = south >= -30
         in_mallee = north < -34.2 and east < 143.5
@@ -156,6 +162,8 @@ def where(sp, boxes):
             use = [n for n in use if MALLEE['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in MALLEE['alias'].items() if i == sp['id']]
         if lowland:
             use = [n for n in use if lowland.get(n, sp['id']) == sp['id']]
+        if in_sa:
+            use = [n for n in use if SA['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in SA['alias'].items() if i == sp['id'] and n not in use]
         if in_otways:
             use += [n for n, i in OTWAYS.items() if i == sp['id']]
         listed = ' OR '.join(f'"{n}"' for n in use)

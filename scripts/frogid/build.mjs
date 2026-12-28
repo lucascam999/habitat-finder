@@ -71,6 +71,9 @@ export function parseLine(line, col, frogOf) {
 const cellOf = (r) => `${Math.floor(r.lat / CELL)}:${Math.floor(r.lng / CELL)}`;
 export const nightKey = (r) => `${r.who}|${r.evening}|${cellOf(r)}`;
 
+/** Threatened everywhere, or on the list where the spot is: nothing about it is kept at a spot. */
+export const listedAt = (s, spot) => Boolean(s.threatened) || [s.status?.[(spot.state ?? 'NSW').toLowerCase()], s.status?.national].some((x) => ['V', 'E', 'CE'].includes(x?.level));
+
 /** A spot's line (nights within its radius, visits beside its walks) and the days of those visits. */
 export function spotRecord(spot, route, near, speciesById, visitsSince) {
   const radiusKm = spot.sightings?.radiusKm ?? 2;
@@ -82,7 +85,7 @@ export function spotRecord(spot, route, near, speciesById, visitsSince) {
     if (r.acc > PLACE_M || kmBetween(r, spot.location) > radiusKm) continue;
     all.add(nightKey(r));
     const s = speciesById.get(r.id);
-    if (!s || s.threatened || isStray(s, spot.location.lat)) continue;
+    if (!s || listedAt(s, spot) || isStray(s, spot.location.lat)) continue;
     (nights[r.id] ??= new Set()).add(nightKey(r));
     if (r.evening >= visitsSince && r.acc <= VISIT_M && nearWalk(r.lat, r.lng, spot, route)) {
       (visits[r.id] ??= new Set()).add(`${r.who}|${r.evening}`);

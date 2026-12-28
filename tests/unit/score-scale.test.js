@@ -2,6 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
+import { DATASETS } from '../../src/data.js';
+import { readRecords } from '../../scripts/fit-score-scale.mjs';
 import { goForTen, hundred, makeScale, tenOf } from '../../src/scoring/scale.js';
 
 test('a score reaches 100 at the reference and never passes it', () => {
@@ -11,6 +13,12 @@ test('a score reaches 100 at the reference and never passes it', () => {
   assert.equal(tenOf(0, 0.5), 0);
   assert.equal(tenOf(0.3, 0), 0);
   assert.equal(hundred(9.3), 93);
+});
+
+test('the refit reads the same list from every data file as the app', () => {
+  for (const name of DATASETS) assert.ok(Array.isArray(readRecords(name)), name);
+  assert.ok(readRecords('atlas-records').every((r) => r.species), 'spots, not sources');
+  assert.ok(readRecords('night-bands').every((r) => typeof r === 'object'), 'bands, not percentiles');
 });
 
 test('the go word always follows the score', () => {
