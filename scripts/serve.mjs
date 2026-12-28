@@ -32,7 +32,9 @@ createServer(async (req, res) => {
     }
     if ((await stat(path).catch(() => null))?.isDirectory()) path = join(path, 'index.html');
     const body = await readFile(path);
-    res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' }).end(body);
+    // A .gz is sent as what is inside it, the way FrogID's list of frogs is (app/test).
+    const gz = extname(path) === '.gz';
+    res.writeHead(200, { 'content-type': TYPES[extname(gz ? path.slice(0, -3) : path)] || 'application/octet-stream', ...(gz ? { 'content-encoding': 'gzip' } : {}) }).end(body);
   } catch {
     res.writeHead(404).end('Not found');
   }

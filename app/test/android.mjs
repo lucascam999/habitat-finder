@@ -218,6 +218,23 @@ try {
   assert.deepEqual(await kinds(), ['common-eastern-froglet', 'striped-marsh-frog']);
   picture('9-frogid-opened');
 
+  step('A linked FrogID profile is read through the phone, and its frogs go on the walk');
+  await page.evaluate(() => { const all = JSON.parse(localStorage.getItem('hf.walkLogs.v1')); all[0].found = []; localStorage.setItem('hf.walkLogs.v1', JSON.stringify(all)); localStorage.removeItem('hf.frogid.v1'); });
+  writeFileSync('_site/made-up-frogid/7.json', JSON.stringify([
+    { id: 11, user_id: 7, captured_at: new Date(mid[2]).toISOString(), lat: mid[0], lng: mid[1], validated_frog_ids: [41], geoprivacy: 'open', validated_status: 'published', validated_type: 'frogs' },
+    { id: 12, user_id: 7, captured_at: new Date(mid[2]).toISOString(), lat: mid[0], lng: mid[1], validated_frog_ids: [], geoprivacy: 'open', validated_status: 'pending', validated_type: 'unidentified' }]));
+  await page.reload();
+  await page.locator('body[data-ready="true"]').waitFor();
+  await page.locator('[data-tab="me"]').click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByLabel('FrogID profile link').fill('https://www.frogid.net.au/p/made-up-7/');
+  await page.locator('.me-frogid button[type="submit"]').click();
+  await page.locator('[data-frogid-accept]').click();
+  await page.locator('[data-frogid-line]').getByText('1 confirmed, 1 still waiting').waitFor();
+  await page.locator('.me-frogid').getByText('1 frog added').waitFor();
+  assert.deepEqual(await kinds(), ['common-eastern-froglet']);
+  picture('9b-frogid-linked');
+
   step('A file goes to the share sheet, and back leaves the app open');
   await page.evaluate(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['test'], { type: 'text/plain' })); a.download = 'walk.txt'; document.body.append(a); a.click(); a.remove(); });
   await wait(4000);
