@@ -1,0 +1,179 @@
+{
+  "id": "karte-loop",
+  "name": "Karte Conservation Park Loop",
+  "subareaId": "sa-murray-mallee",
+  "location": {
+    "lat": -35.088,
+    "lng": 140.735,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Karte campground",
+    "lat": -35.09052,
+    "lng": 140.73692,
+    "note": "Parking beside the campground on Karte Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "It is beside a campground, and National Parks says open daily, with no night gate listed."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.parks.sa.gov.au/parks/karte-conservation-park",
+        "title": "National Parks and Wildlife Service SA: park roads and access",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 14
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "karte-conservation-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Karte Conservation Park Loop",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/karte-conservation-park",
+      "title": "National Parks and Wildlife Service SA: Karte Conservation Park: walking trail from the campground",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.088&lng=140.735&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 2,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Mallee",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "dark-spined-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "desert-skink",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marble-faced-delma",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mallee-tree-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shrubland-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "oriental-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-dwarf-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.7,
+    "ascentM": 17,
+    "surface": "Soft sand, steep climbs"
+  },
+  "howTo": [
+    "Shine across open sand between the trees for gecko eyeshine.",
+    "Scan trunks and peeling bark for geckos by headlamp. Look only.",
+    "On sunny days watch the sandy track edges for dragons and skinks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Summer days pass 40 degrees: go at night or early, and carry plenty of water",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/karte-conservation-park",
+        "title": "National Parks and Wildlife Service SA: Karte Conservation Park: walking trail from the campground",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.088&lng=140.735&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Karte",
+  "state": "SA"
+}

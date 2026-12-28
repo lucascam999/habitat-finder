@@ -90,7 +90,8 @@ test('names that mean another animal in South Australia are kept apart there', (
 
 test('the mallee dragon north of the Murray is not claimed in the Victorian Mallee', () => {
   const rows = new Map(readJson('data/species-ranges.json').ranges.map((r) => [r.id, r.squares]));
-  const south = ([lat, lng]) => lat < -34.2 && lng < 143;
+  // West of about 139.7 the river turns south, so that country is on its other side again.
+  const south = ([lat, lng]) => lat < -34.2 && lng < 143 && lng > 139.7;
   for (const id of mallee.notHere) assert.ok(!rows.get(id).some(south), id);
   for (const id of Object.values(mallee.alias)) assert.ok(rows.get(id).some(south), id);
 });

@@ -1,0 +1,150 @@
+{
+  "id": "mount-shaugh",
+  "name": "Mount Shaugh",
+  "subareaId": "sa-murray-mallee",
+  "location": {
+    "lat": -35.813,
+    "lng": 140.938,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Shaugh trailhead",
+    "lat": -35.80826,
+    "lng": 140.9388,
+    "note": "Clearing at the start of the hike on Shaugh Track.",
+    "nightGate": {
+      "status": "none",
+      "why": "The park page says open 24 hours a day. No night gate is listed there."
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "wet": "4wd",
+      "source": {
+        "url": "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park",
+        "title": "National Parks and Wildlife Service SA: park tracks are 4WD only",
+        "checked": "2026-12-28"
+      },
+      "dirtKm": 13
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "ngarkat-conservation-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Shaugh",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park",
+      "title": "National Parks and Wildlife Service SA: Ngarkat: Mount Shaugh Hike, 2 km return",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.813&lng=140.938&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 7,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Mallee heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Mallee",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-mallee-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.2,
+    "ascentM": 19,
+    "surface": "Sand with one climb"
+  },
+  "howTo": [
+    "Shine across open sand between the trees for gecko eyeshine.",
+    "On sunny days watch the sandy track edges for dragons and skinks.",
+    "Scan trunks and peeling bark for geckos by headlamp. Look only.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Very remote, with no phone signal: carry a satellite messenger, spare water and recovery gear",
+    "Summer days pass 40 degrees: go at night or early, and carry plenty of water",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/ngarkat-conservation-park",
+        "title": "National Parks and Wildlife Service SA: Ngarkat: Mount Shaugh Hike, 2 km return",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.813&lng=140.938&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Ngarkat",
+  "state": "SA"
+}
