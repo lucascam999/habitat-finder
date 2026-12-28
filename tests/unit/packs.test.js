@@ -79,6 +79,15 @@ test('a habitat tile comes back exactly the same, and is refused when it would n
   assert.equal(packGeo({ ...tile, name: 'extra' }), null);
 });
 
+test('the page unpacks a tile with the same code as the worker, and still reads a plain one', async () => {
+  const body = (fn) => String(fn).replace(/^\s+/gm, '');
+  const { unpackGeo } = await import('../../src/unpack-geo.js');
+  assert.equal(body(unpackGeo), body(loadReader().unpackGeo));
+  const { readTile } = await import('../../src/habitat-tile.js');
+  assert.deepEqual(readTile(new Uint8Array(packGeo(tile))), tile);
+  assert.deepEqual(readTile(new TextEncoder().encode(JSON.stringify(tile))), tile);
+});
+
 test('a part keeps its name until its contents change', () => {
   const file = (body) => [{ path: 'data/a.json', how: 'gz', body: Buffer.from(body) }];
   assert.equal(makePart(file('one')).hash, makePart(file('one')).hash);
