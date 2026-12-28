@@ -1,4 +1,5 @@
-// Site score: how good a trip to this spot is tonight, out of 10.
+// Site score: how good a trip to this spot is tonight, out of 100 (shown as
+// a whole number; `ten` keeps it out of 10 with one decimal).
 //
 // The group percentages answer "what is the chance of a frog, a snake and so
 // on in 2 hours". The site score answers "how exciting is tonight here".
@@ -25,8 +26,12 @@
 //
 //   Tonight = 1 - exp(-interest tonight / SCALE)
 //   Place   = 1 - exp(-interest on a perfect night / SCALE), shown, not scored
-//   Trip    = search time left after the drive, slowed on harder tracks
-//   score   = Tonight x (75% + 25% Trip)
+//   Trip    = search time at the spot, slowed on harder tracks and by a
+//             walk-in past a locked gate (the drive from home no longer
+//             counts: Lucas, 28 Dec 2026, the score says how good the spot is)
+//   value   = Tonight x (75% + 25% Trip)
+//   score   = value against the best real nights in the spot's region
+//             (src/scoring/scale.js): 100 at or above it
 //
 // Tonight's real chances lead: a spot's potential never lifts a night with
 // low chances (26 Dec 2026; it was 30% of the score before).
@@ -41,6 +46,7 @@
 import { kmBetween } from '../data.js';
 import { DEFAULT_HOURS } from './model.js';
 import { PART_GROUPS, partVetoes } from './day.js';
+import { tenOf } from './scale.js';
 
 /** Parts of the score. */
 export const PARTS = Object.freeze({ tonight: 1, place: 0, tripFloor: 0.75 });
@@ -125,7 +131,7 @@ export function worthOf(sp, profile, hours = DEFAULT_HOURS) {
  * @param {number|null} [opts.gateWalkKm]  One-way walk-in after the gate locks (gateWalkInKm); nights only.
  * @param {'night'|'day'} [opts.part]  Which outing.
  */
-export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night' }) {
+export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night', ref = null }) {
   let tonightI = 0;
   let placeI = 0;
   const parts = [];
@@ -144,7 +150,8 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   const place = 1 - Math.exp(-placeI / scale);
   // By day the gate is open, so only a night out pays for a walk-in.
   const gateWalk = part === 'night' ? gateWalkKm : null;
-  const { drive, walk, hours, level } = searchHours(km, spot?.difficulty?.level, gateWalk ?? 0);
+  const { drive } = searchHours(km, spot?.difficulty?.level, gateWalk ?? 0);
+  const { walk, hours, level } = searchHours(null, spot?.difficulty?.level, gateWalk ?? 0);
   const trip = hours / TRIP.maxSearchHours;
   // A safety veto (gusts, storm, heavy rain) makes it a no-go night: 0, not
   // a score carried by the spot's potential alone.
@@ -152,7 +159,8 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   const value = vetoed ? 0 : (PARTS.tonight * tonight + PARTS.place * place) * (PARTS.tripFloor + (1 - PARTS.tripFloor) * trip);
   return {
     part,
-    ten: Math.floor(value * 100 + 1e-9) / 10,
+    ten: ref ? tenOf(value, ref) : Math.floor(value * 100 + 1e-9) / 10,
+    ref,
     value,
     parts: { tonight, place, trip },
     interest: { tonight: tonightI, place: placeI },
@@ -166,5 +174,8 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   };
 }
 
-/** The score out of 10 this same trip would get in perfect weather and season. */
-export const bestTen = (site) => Math.floor(site.parts.place * (PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip) * 100 + 1e-9) / 10;
+/** The score out of 10 this same trip would get in perfect weather and season (capped at 10, the best real nights here). */
+export const bestTen = (site) => {
+  const v = site.parts.place * (PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip);
+  return site.ref ? tenOf(v, site.ref) : Math.floor(v * 100 + 1e-9) / 10;
+};

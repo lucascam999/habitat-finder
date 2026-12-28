@@ -3,6 +3,7 @@ import { onOpenedFile } from './open-file.js';
 import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
+import { goForTen, hundred } from './scoring/scale.js';
 import { loadAll, dataDir, fetchJson } from './load.js';
 import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
 import { ALL_ROUTES, createRouteLines } from './route-lines.js';
@@ -229,8 +230,8 @@ const PART_WORD = { day: 'by day', night: 'after dark' };
 /** A road open only by day has no night animals to offer when All is on. */
 const scoreShown = (spot, score) => (spot.openHoursOnly && currentFilter.time !== 'night' ? onlyParts(score, 'day') : score);
 const viewOf = (spot, score, site, species) => spotView(scoreShown(spot, score), species, { time: nightOnly() && site?.part !== 'day' ? 'night' : currentFilter.time, part: site?.part });
-/** "/10", with day or night beside it while both are being compared. */
-const outOfTen = (site) => el('small', {}, `/10${partsNow().length > 1 || (site.part === 'day' && currentFilter.time === 'all') ? ` ${site.part}` : ''}`);
+/** "/100", with day or night beside it while both are being compared. */
+const outOfTen = (site) => el('small', {}, `/100${partsNow().length > 1 || (site.part === 'day' && currentFilter.time === 'all') ? ` ${site.part}` : ''}`);
 const isRanked = () => /^ranked on to(day|night)/.test(rankingText);
 
 /** A meter as long as its number, in the go colour (Lucas, 26 Dec: bar and number must agree). */
@@ -268,7 +269,24 @@ function focusOf(score, spot = scorer?.rows.get(score.spotId)?.spot) {
   const on = kindChance(score, kind, parts, taxonOf) ?? { part: parts.at(-1), chance: 0, best: 0, who: kindWho(kind, parts.at(-1)) };
   return { ...on, name: parts.length > 1 || on.part === 'day' ? `${f.group} ${PART_WORD[on.part]}` : f.group };
 }
-const focusGo = (focus, score) => goFor(focus.chance, { ...focus.who, spotBest: focus.best }, score.night);
+/**
+ * What the filter chases as a score out of 10 against the best real nights for
+ * it around the spot (src/scoring/scale.js), null without a reference.
+ */
+const focusTen = (focus, score) => {
+  const spot = scorer?.rows.get(score.spotId)?.spot;
+  return spot ? scorer.chanceTen(spot, focus.chance, { group: focus.who.table ?? focus.who.group, speciesId: focus.who.speciesId ?? null }) : null;
+};
+/** Its go word follows that score, so the two never disagree; the chance keeps its own number. */
+const focusGo = (focus, score) => {
+  const ten = focusTen(focus, score);
+  return ten === null ? goFor(focus.chance, { ...focus.who, spotBest: focus.best }, score.night) : goForTen(ten, { unit: focus.part === 'day' ? 'day' : 'night' });
+};
+/** Score out of 100 for what the filter chases, with its chance beside it. */
+const focusNumber = (focus, score) => {
+  const ten = focusTen(focus, score);
+  return ten === null ? [`${wholePct(focus.chance)}%`] : [String(hundred(ten)), el('small', {}, '/100'), el('small', { class: 'q-chance' }, ` ${wholePct(focus.chance)}% chance`)];
+};
 /** "Forecast as of" line: when the shared forecast and the records were fetched. */
 function asOfLine() {
   const st = scorer.status();
@@ -369,7 +387,7 @@ function unsafeNote(score, site) {
   const vetoes = vetoesFor(score, currentFilter.speciesId ? { speciesId: currentFilter.speciesId } : { part: focus?.part ?? site?.part ?? partsNow()[0] });
   if (!vetoes.length) return null;
   const why = [...new Set(vetoes.map(vetoText))].join(', ');
-  const calm = focus ? `${wholePct(focusOf(withoutVeto(score)).chance)}%` : site?.ifCalm ? `${site.ifCalm.ten.toFixed(1)}/10` : null;
+  const calm = focus ? `${wholePct(focusOf(withoutVeto(score)).chance)}%` : site?.ifCalm ? `${hundred(site.ifCalm.ten)}/100` : null;
   return { why, calm, text: `Unsafe: ${why}.${calm ? ` ${calm} if it eases.` : ''}` };
 }
 /**
@@ -395,8 +413,8 @@ function quickRow(spot, view, km, site, focus, score) {
   const name = el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot, km));
   const groups = groupsShown(view).map((g) => el('span', { class: `q-g g-${g.id} ${goClass(g.chance, { group: g.group, table: g.table, spotBest: g.best }, score.night)}`, title: `${g.label} ${PART_WORD[g.part]}` }, el('small', {}, g.label), el('b', {}, `${g.pct}%`), dayTag(g)));
   const pct = focus
-    ? el('b', { class: `q-pct go-${focusGo(focus, score).level}`, title: `Chance of ${focus.name} in 2 hours ${whenWord()}` }, `${wholePct(focus.chance)}%`, el('small', {}, ` ${focus.name}`))
-    : el('b', { class: `q-pct go-${siteGo(site).level}`, title: `Site score out of 10 ${PART_WORD[site.part]}. ${siteGo(site).word}: ${siteGo(site).why}` }, site.ten.toFixed(1), outOfTen(site));
+    ? el('b', { class: `q-pct go-${focusGo(focus, score).level}`, title: `${focus.name} ${whenWord()}: ${focusGo(focus, score).word}. Chance in 2 hours: ${wholePct(focus.chance)}%` }, ...focusNumber(focus, score), el('small', {}, ` ${focus.name}`))
+    : el('b', { class: `q-pct go-${siteGo(site).level}`, title: `Site score out of 100 ${PART_WORD[site.part]}. ${siteGo(site).word}: ${siteGo(site).why}` }, String(hundred(site.ten)), outOfTen(site));
   const unsafe = unsafeNote(score, site);
   const other = unsafe ? null : otherUnsafe(spot, score, site);
   if (TONIGHT_ROW === 'columns') {
@@ -427,7 +445,7 @@ function siteWorking(site, km, species, view, night) {
   const top = site.top.filter((t) => t.adds >= 0.01).map((t) => ({ id: t.speciesId, name: nameOf(t.speciesId), after: ` (${Math.round(t.today * 100)}%)` }));
   const go = siteGo(site);
   const lines = [
-    `Score: ${site.ten.toFixed(1)} out of 10 ${PART_WORD[site.part]}. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
+    `Score: ${hundred(site.ten)} out of 100 ${PART_WORD[site.part]}, where 100 is about the best nights of the year at the best spots around here. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
     [`${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}`, ...(top.length ? [', most from ', ...speciesLinks(top)] : []), '.'],
     `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat.`,
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`,
@@ -681,7 +699,7 @@ function drawTonight() {
   for (const { spot, km, site, veto } of restRows) {
     restList.append(el('li', { class: 'row', 'data-spot-id': spot.id },
       el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot, km)),
-        site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {})),
+        site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, String(hundred(site.ten)), outOfTen(site)) : el('span', {})),
       el('div', { class: 'meta' }, `${veto ? `Not ${whenWord()}: ${veto.label.toLowerCase()}. ` : ''}${wayIn(spot)}, ${spot.difficulty.level}`)));
   }
   // Say so when more spots are over a safety limit (West Head on a gusty night).
@@ -812,7 +830,7 @@ function tonightSearchBox(data, root) {
       const site = row ? siteAt(spot.id, km) : null;
       const sub = (data.subareas || []).find((x) => x.id === spot.subareaId)?.name;
       list.append(el('li', { class: 'row q-hit', 'data-spot-id': spot.id },
-        el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {})),
+        el('div', { class: 'q-hit-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot)), site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, String(hundred(site.ten)), outOfTen(site)) : el('span', {})),
         el('div', { class: 'meta' }, [sub, `${km} km`, isClosed(spot.id) ? 'closed today' : spot.difficulty.level].filter(Boolean).join(' \u00b7 '))));
     }
     results.replaceChildren(
@@ -867,7 +885,7 @@ async function drawPlanner() {
   const chasing = !kind && planMetric !== 'all'; // one species, by day or by night as it lives
   const when = chasing ? targetTime(speciesById.get(planMetric)) : planTime === 'late' ? 'night' : planTime;
   const both = when === 'all' && kind?.id !== 'frogs';
-  // All is scored out of 10; a kind of animal or a species is a chance.
+  // All is scored out of 100; a kind of animal or a species too, with its chance beside it.
   const metric = planMetric === 'all' ? when : planMetric;
   // Night chases only rank spots with night targets: a daytime basking cruise
   // would otherwise top a vetoed night with 0% for everything (Lucas, 21 Dec).
@@ -1273,7 +1291,7 @@ function cruiseLoopCard(data) {
     const site = night && { ...night, outings: partsNow() };
     return el('li', { class: 'row', 'data-spot-id': r.spot.id },
       el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name, placeKm(r.spot, km)),
-        site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, site.ten.toFixed(1), outOfTen(site)) : el('span', {}, '')));
+        site ? el('b', { class: `q-pct go-${siteGo(site).level}` }, String(hundred(site.ten)), outOfTen(site)) : el('span', {}, '')));
   });
   return el('section', { class: 'tonight-cruise' }, el('h3', { class: 'q-section' }, 'Road cruising'), card, el('ul', { class: 'spot-list' }, ...rows));
 }
@@ -1788,9 +1806,9 @@ function spotCard(p) {
   const focus = tonight && row ? focusOf(row.score) : null;
   const site = tonight && row ? siteAt(s.id, p.km) : null;
   const go = focus ? focusGo(focus, row.score) : site ? siteGo(site) : null;
-  // The same number Today shows: site score out of 10, or the chance of
+  // The same number Today shows: site score out of 100, or the score and chance of
   // what the filter chases.
-  const number = focus ? [`${wholePct(focus.chance)}%`] : site ? [site.ten.toFixed(1), outOfTen(site)] : [tonight ? 'Not scored' : 'Habitat'];
+  const number = focus ? focusNumber(focus, row.score) : site ? [String(hundred(site.ten)), outOfTen(site)] : [tonight ? 'Not scored' : 'Habitat'];
   const unsafe = tonight && row ? unsafeNote(row.score, site) : null;
   const card = el('button', { type: 'button', class: 'spot-card', 'data-card': s.id },
     el('span', { class: 'rk' }, String(p.rank)),
@@ -1798,7 +1816,7 @@ function spotCard(p) {
       el('b', {}, ...[savedMark(s.id)].filter(Boolean), s.name),
       el('small', {}, `${p.km} km away \u00b7 ${wayIn(s)} \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
       ...(unsafe ? [el('small', { class: 'unsafe', 'data-unsafe': '' }, unsafe.text)] : []),
-      ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${focus ? wholePct(focus.chance) : site.ten * 10}%` }))] : [])),
+      ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${focus ? (focusTen(focus, row.score) ?? wholePct(focus.chance) / 10) * 10 : hundred(site.ten)}%` }))] : [])),
     el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number));
   card.addEventListener('click', () => openSpot(s.id));
   return card;

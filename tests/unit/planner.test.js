@@ -26,7 +26,7 @@ test('planner ranks spots per night and picks the best nights', () => {
 test('planner can chase one species', () => {
   const r = row('a', 'd1', 0.2, 0.5, [{ speciesId: 'test-snake', today: 0.12 }]);
   assert.equal(metricValue(r, 'test-snake', siteFor).label, '12%');
-  assert.equal(metricValue(r, 'all', siteFor).label, '2.0');
+  assert.equal(metricValue(r, 'all', siteFor).label, '20');
 });
 
 test('weather line is short and plain', () => {
