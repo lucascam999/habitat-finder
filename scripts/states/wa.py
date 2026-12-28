@@ -2,7 +2,7 @@
 
 Read 28 Dec 2026. CC BY 4.0 unless said:
 - Pre-European Vegetation and Native Vegetation Extent (DPIRD), 2 m and 10 m contours (DPIRD)
-- Legislated Lands and Waters (DBCA): parks, nature reserves and state forest. CC BY-NC, so credit it and never charge
+- Legislated Lands and Waters, and Lands of Interest (DBCA): parks, nature reserves, state forest and land held for them. CC BY-NC, so credit it and never charge
 - National maps for rock, heights, fires, suburbs and reported pollution (national.py)
 - OpenStreetMap for roads, creeks, still water, housing and council reserves (osm.py), ODbL
 
@@ -29,8 +29,7 @@ feature, made, shapes = national.feature, national.made, national.shapes
 SLIP = 'https://public-services.slip.wa.gov.au/public/rest/services/SLIP_Public_Services'
 TYPES, EXTENT = f'{SLIP}/Environment/MapServer/17', f'{SLIP}/Environment/MapServer/18'
 FINE, COARSE = f'{SLIP}/Terrain/MapServer/0', f'{SLIP}/Terrain/MapServer/1'
-LANDS = f'{SLIP}/Property_and_Planning/MapServer/15'
-REGIONS = 'https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/IBRA7_Subregions/FeatureServer/0'
+LANDS, INTEREST = f'{SLIP}/Property_and_Planning/MapServer/15', f'{SLIP}/Property_and_Planning/MapServer/61'
 ZONE_FILE = HERE.parents[1] / 'data' / 'habitat-zones.json'
 IDS = 9 * 10 ** 12  # added to ids so they never match another state's
 MAP = osm.OSM('WA', IDS)
@@ -73,22 +72,14 @@ def formation(p):
 
 
 @lru_cache(8)
-def hole():
-    """Where the state took its open map of remaining bush down in June 2026: the Swan coastal plain, Perth, Peel and part of the wheatbelt."""
-    got = shapes(REGIONS, (113, -36, 124, -27), "SUB_CODE_7 LIKE 'SWA%' OR SUB_CODE_7 LIKE 'AVW%' OR SUB_CODE_7='MAL02'", 'SUB_CODE_7', 'OBJECTID', 0.001)
-    if len(got) < 5:
-        raise SystemExit(f'Western Australia: only {len(got)} bioregions read')
-    area = shapely.union_all([national.sound(shape(f['geometry'])).buffer(0.002) for f in got] + [rectangle(115.4, -33.1, 116.45, -31.3)])
-    shapely.prepare(area)
-    return area
-
-
-@lru_cache(8)
 def vegetation(box):
     """What grew here first, kept only where bush is still standing."""
     area = rectangle(*box)
     here = lambda layer, fields: [(national.sound(shape(f['geometry'])).intersection(area), f['properties']) for f in shapes(layer, box, '1=1', fields, 'objectid')]
-    standing = shapely.union_all([g for g, _ in here(EXTENT, 'objectid')] + [hole().intersection(area)]).difference(MAP.worked(box))
+    # The state took part of its map of remaining bush down in June 2026 (Perth, Peel, the Wheatbelt and the coast north to
+    # about Eneabba), so parks, reserves and bush drawn on OpenStreetMap always count as standing.
+    known = shapely.union_all([national.sound(shape(f['geometry'])) for f in lands(box) + owned(box)] + [national.sound(g) for g in MAP.bush(box)])
+    standing = shapely.union_all([g for g, _ in here(EXTENT, 'objectid')] + [known.intersection(area)]).difference(MAP.worked(box))
     out = []
     for g, p in here(TYPES, 'objectid,veg_type,struct_des,flor_desc'):
         g = g.intersection(standing)
@@ -101,12 +92,19 @@ def vegetation(box):
 
 
 PUBLIC = ('National Park', 'Nature Reserve', 'Conservation Park', 'State Forest', 'Timber Reserve', 'Section 5(1)(g) Reserve', 'Section 5(1)(h) Reserve', 'BGPA - Reserve', 'RIA - Reserve')
+STATE_OWNED = 'Crown Freehold - Dept Managed'  # parts of regional parks, and bush bought to add to a park
 KINDS = ','.join(f"'{k}'" for k in PUBLIC)
 
 
 @lru_cache(8)
 def lands(box):
     return shapes(LANDS, box, f'leg_category IN ({KINDS})', 'leg_name,leg_category,leg_classification', 'objectid')
+
+
+@lru_cache(8)
+def owned(box):
+    """Land the parks service looks after that is not a park by law yet."""
+    return shapes(LANDS, box, f"leg_category='{STATE_OWNED}'", 'leg_name', 'objectid') + shapes(INTEREST, box, '1=1', 'loi_category', 'objectid')
 
 
 def shut(p):
@@ -159,7 +157,7 @@ def pollution_sources():
 
 def public(box):
     """Land anyone may walk on, for the area finder."""
-    return [f for f in lands(box) if not shut(f['properties'])] + [feature(g, {}) for g in MAP.reserves(box) if not g.is_empty]
+    return [f for f in lands(box) if not shut(f['properties'])] + owned(box) + [feature(g, {}) for g in MAP.reserves(box) if not g.is_empty]
 
 
 def forests(box):

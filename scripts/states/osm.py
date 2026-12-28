@@ -155,16 +155,20 @@ class OSM:
         return out
 
     def worked(self, box):
-        """Everything drawn as something other than bush, as one shape. A park counts unless trees, scrub or swamp are drawn in it."""
+        """Everything drawn as something other than bush, as one shape. A park counts unless trees, scrub, swamp or a nature reserve are drawn in it."""
         plain, parks, bush = [], [], []
         for g, p in self.places(box):
             if any(p[k] in v for k, v in WORKED.items()) or p['leaf_type'] == 'needleleaved':
                 plain.append(g)
-            elif p['natural'] in BUSH:
+            elif p['natural'] in BUSH or p['leisure'] == 'nature_reserve':
                 bush.append(g)
             elif p['leisure'] == 'park':
                 parks.append(g)
         return shapely.union_all([shapely.union_all(plain), shapely.union_all(parks).difference(shapely.union_all(bush))])
+
+    def bush(self, box):
+        """Everything drawn as trees, scrub, heath, grassland, swamp or a nature reserve."""
+        return [g for g, p in self.places(box) if (p['natural'] in BUSH and p['leaf_type'] != 'needleleaved') or p['leisure'] == 'nature_reserve']
 
     def reserves(self, box):
         """Council bushland anyone may walk in: nature reserves, and the bush drawn inside parks."""
