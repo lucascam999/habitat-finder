@@ -1,0 +1,220 @@
+{
+  "id": "python-pool-road-cruise",
+  "name": "Python Pool road cruise",
+  "subareaId": "wa-millstream",
+  "location": {
+    "lat": -21.331,
+    "lng": 117.196,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Road to Python Pool",
+    "lat": -21.345524,
+    "lng": 117.188542,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no night gate for this road, and none is mapped."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "normalCar": "fine",
+      "source": {
+        "url": "https://exploreparks.dbca.wa.gov.au/media/2080/download",
+        "title": "Parks and Wildlife Service WA: Millstream Chichester National Park visitor guide",
+        "checked": "2026-12-28"
+      },
+      "dirtKm": 8
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "millstream-chichester-national-park",
+  "route": {
+    "kind": "public-road",
+    "name": "Roebourne-Wittenoom Road",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/millstream-chichester-national-park",
+      "title": "Parks and Wildlife Service WA: Millstream Chichester National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-21.331&lng=117.196&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 4,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Spinifex plain",
+      "habitat": "spinifex",
+      "targets": [
+        {
+          "speciesId": "western-desert-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mulga-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pilbara-ground-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-fat-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-tree-dtella",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "northern-pilbara-beak-faced-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pilbara-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "medium-pilbara-spotted-rock-gehyra",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-pilbara-spotted-rock-gehyra",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-rock-gehyra",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wombeys-ground-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "military-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "rock-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "clay-soil-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-pilbara-lined-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "fortescue-pebble-mimic-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 20.2,
+    "ascentM": 230,
+    "surface": "Sealed"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain has dried. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Watch for kangaroos and other wildlife",
+    "Creeks here can flood fast in the wet season: turn back if rain is about",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/park/millstream-chichester-national-park",
+        "title": "Parks and Wildlife Service WA: Millstream Chichester National Park",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-21.331&lng=117.196&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road through the bush, with no gate listed.",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/millstream-chichester-national-park",
+      "title": "Parks and Wildlife Service WA: Millstream Chichester National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "suburb": "Millstream",
+  "state": "WA"
+}
