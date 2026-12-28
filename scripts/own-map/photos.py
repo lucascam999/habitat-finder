@@ -133,8 +133,8 @@ def name_of(line):
 def look(state, d, scores, minutes, save):
     photos, stop = Photos(PHOTOS[state]), time.time() + minutes * 60
     todo = d[d.inBush & (d.public != 'no') & ~(d.sure & (d['type'] == 'path')) & ~d.key.isin(scores)]
-    # Neighbours together, so tiles are read once. Fire trails first.
-    todo = todo.assign(late=~todo.src.str.contains('fire'), a=(todo.xmin * 20).round(), b=(todo.ymin * 20).round()).sort_values(['late', 'a', 'b'])
+    # Neighbours together, so tiles are read once. Fire trails first, then from the coast inland.
+    todo = todo.assign(late=~todo.src.str.contains('fire'), a=-(todo.xmin * 20).round(), b=(todo.ymin * 20).round()).sort_values(['late', 'a', 'b'])
     print(f'{state}: {len(todo)} to look at', flush=True)
 
     def one(row):
@@ -153,7 +153,7 @@ def judge(d):
     named = d.name.notna()
     checked = d.photo != ''
     managed = d.sure | d.src.str.contains('fire')
-    return np.select([d.sure & (d['type'] == 'path'), d.photo == 'seen', d.sure, (d.photo == 'part') & (named | managed), checked, named], ['high', 'high', 'medium', 'medium', 'low', 'medium'], 'low')
+    return np.select([d.sure & (d['type'] == 'path'), d.photo == 'seen', d.sure, (d.photo == 'part') & (named | managed), checked, named | managed], ['high', 'high', 'medium', 'medium', 'low', 'medium'], 'low')
 
 
 def main(work, minutes):
