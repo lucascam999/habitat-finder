@@ -10,7 +10,8 @@ Each asks for its layer by URL. Outside NSW they ask here first:
   with the NSW layer's field names, so the script needs no other change.
 A box across a border gets both.
 
-One file per state, scripts/states/<state>.py (qld, vic, act). It has a
+One file per state, scripts/states/<state>.py (qld, vic, act, sa). national.py has the
+maps that cover all of Australia, for a state with none of its own. It has a
 function for each name in LAYERS below. Each takes a box (w, s, e, n) and gives
 back a list of features with the properties listed. Return everything in the
 box: `where` is applied here. A layer the state has no map for must raise
