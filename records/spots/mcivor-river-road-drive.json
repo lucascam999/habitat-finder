@@ -1,0 +1,320 @@
+{
+  "id": "mcivor-river-road-drive",
+  "name": "McIvor River Road",
+  "subareaId": "cooktown",
+  "location": {
+    "lat": -15.319,
+    "lng": 145.047,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cooktown McIvor River Road, start of the drive",
+    "lat": -15.331026,
+    "lng": 145.037802,
+    "note": "Where the drive starts. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "cook-shire-roads",
+  "route": {
+    "kind": "public-road",
+    "name": "Cooktown McIvor River Road",
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Cook Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-15.319&lng=145.047&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 6,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Dry woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "marbled-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "white-lipped-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tawny-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "remote-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "stonemason-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mimic-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-death-adder",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "spotted-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-headed-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tuberculated-ring-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dubious-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-cape-york-nactus",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "freckled-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lined-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "closed-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-throated-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "nullum-ctenotus",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-throated-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "coastal-taipan",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "large-disced-litter-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creeks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "northern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wood-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-sedge-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "javelin-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesser-black-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 8.4,
+    "ascentM": 188,
+    "surface": "Sealed"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for snakes, geckos, dragons and frogs crossing.",
+    "On warm, wet nights stop where there is room and listen for frogs at each creek.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Cattle and kangaroos on the road",
+    "Creeks can cover the road after rain: never drive through moving water",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+        "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+        "title": "Queensland land register map: this road is public road land, not private land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-15.319&lng=145.047&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road on the state land map. No gate is named on it.",
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Cooktown",
+  "crocodiles": {
+    "where": "The Endeavour River and every creek crossing on the way.",
+    "source": {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+      "title": "Queensland Government: Be Crocwise top tips",
+      "checked": "2026-12-28"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "trevor-tops-road-monkerai",
+  "name": "Trevor Tops Road",
+  "suburb": "Monkerai",
+  "subareaId": "monkerai",
+  "location": {
+    "lat": -32.32,
+    "lng": 151.83,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Trevor Tops Road junction, Monkerai Road",
+    "lat": -32.32547,
+    "lng": 151.83944,
+    "note": "Dirt junction under forest where Trevor Tops Road leaves Monkerai Road. Pull off onto the Trevor Tops Road side and leave both tracks clear.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 8,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "monkerai-nr",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Trevor Tops Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.32&lng=151.83&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 36,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Forest on the ridge",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 6.7,
+    "ascentM": 224,
+    "surface": "Dirt road"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Landslip on Monkerai Road just before the junction: the shoulder is closed, so park on the Trevor Tops Road side",
+    "Little or no phone signal",
+    "Unsealed: slippery after rain",
+    "Ticks in the undergrowth"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/monkerai-nature-reserve/visitor-info",
+        "title": "NPWS: Monkerai Nature Reserve visitor info (no hours or closures listed)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/monkerai-nature-reserve/local-alerts",
+        "title": "NPWS: Monkerai Nature Reserve alerts (none current)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.32&lng=151.83&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.livetraffic.com/",
+        "title": "Live Traffic NSW: Monkerai Road at Monkerai, road damage, shoulder closed by a landslip (Dungog Shire Council), road open",
+        "checked": "2026-12-28"
+      }
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "tobacco-road-silver-valley",
+  "name": "Tobacco Road, Silver Valley",
+  "subareaId": "irvinebank-silver-valley",
+  "location": {
+    "lat": -17.608,
+    "lng": 145.314,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tobacco Road, start of the drive",
+    "lat": -17.613334,
+    "lng": 145.304346,
+    "note": "Where the drive starts. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "The state land map shows this as public road. Nothing published says whether a gate on it is ever shut at night. Leave any gate as you found it, and do not pass one marked private or locked."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Transportation/RoadsAndTracks/MapServer/10",
+        "title": "Queensland Government roads and tracks map",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "tablelands-roads",
+  "route": {
+    "kind": "public-road",
+    "name": "Tobacco Road",
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Tablelands Regional Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-17.608&lng=145.314&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Dry woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jungle-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Creeks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-laughing-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-sedge-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bumpy-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "montane-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "stonemason-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "littlejohns-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 6.8,
+    "ascentM": 125,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for snakes, geckos, dragons and frogs crossing.",
+    "On warm, wet nights stop where there is room and listen for frogs at each creek.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Cattle and kangaroos on the road",
+    "Creeks can cover the road after rain: never drive through moving water",
+    "Stay on the road: the land beside it is mostly private",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+        "title": "Queensland land register map: this road is public road land, not private land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.trc.qld.gov.au/roads/",
+        "title": "Tablelands Regional Council: which roads are council and state roads",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-17.608&lng=145.314&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road on the state land map. No gate is named on it.",
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-28"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Silver Valley"
+}

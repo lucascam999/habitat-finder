@@ -1,0 +1,252 @@
+{
+  "id": "murray-falls-lookout-walk",
+  "name": "Murray Falls lookout walk",
+  "subareaId": "cardwell-murray",
+  "location": {
+    "lat": -18.155,
+    "lng": 145.817,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Murray Falls day-use area",
+    "lat": -18.15326,
+    "lng": 145.81627,
+    "note": "Car park at the day-use area, beside the camping area.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says Girramay National Park is open 24 hours a day and lists no gate at this car park."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/girramay/visiting-safely",
+        "title": "Queensland Parks: visiting Girramay safely (open 24 hours a day)",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "fine"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "girramay-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Yalgay Ginja Bulumi walk",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/girramay/journeys",
+      "title": "Queensland Parks: Falls lookout walk, 1.8 km return",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-18.155&lng=145.817&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 30,
+    "last90Days": 8,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Foothill rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "green-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "waterfall-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-mist-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "creaking-nursery-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wood-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boyds-forest-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-red-throated-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-lipped-shadeskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "four-fingered-shadeskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Tall forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.6,
+    "ascentM": 107,
+    "surface": "Formed track, steep parts"
+  },
+  "howTo": [
+    "Scan big trunks and buttress roots for the Northern Leaf-tailed Gecko. Hold the light to one side so its outline throws a shadow.",
+    "Look along thin branches and saplings for sleeping Boyd's Forest Dragons and tree snakes.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "After rain, listen at gullies and small creek crossings before you look. Search from the track.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Cliffs and slippery rock around the falls: stay on the track and behind the railings",
+    "People have died past the river boardwalk: never go there",
+    "Cassowaries live here and can be dangerous: stay well away, never feed one and slow down on the drive in",
+    "Stinging trees beside the track: never touch the big heart-shaped leaves, even dead ones",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Leeches, and mites that cause scrub itch: use repellent and do not sit on the ground",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/girramay/journeys",
+        "title": "Queensland Parks: Falls lookout walk, 1.8 km return",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/girramay/visiting-safely",
+        "title": "Queensland Parks: visiting Girramay safely (open 24 hours a day)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-18.155&lng=145.817&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Murray Upper"
+}

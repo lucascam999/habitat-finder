@@ -1,0 +1,199 @@
+{
+  "id": "battlecamp-road-drive-west",
+  "name": "Battlecamp Road, Laura end",
+  "subareaId": "cooktown",
+  "location": {
+    "lat": -15.308,
+    "lng": 144.827,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Endeavour Battlecamp Road, start of the drive",
+    "lat": -15.30748,
+    "lng": 144.83537,
+    "note": "Where the drive starts. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "none",
+      "why": "It starts on the public Endeavour Battlecamp Road itself, which carries on both ways with no gate mapped on it."
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "source": {
+        "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+        "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "cook-shire-roads",
+  "route": {
+    "kind": "public-road",
+    "name": "Endeavour Battlecamp Road",
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Cook Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-15.308&lng=144.827&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 4,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Dry woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "montane-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "stonemason-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-death-adder",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-striped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-cape-york-nactus",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lined-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "closed-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-throated-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Creeks",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "freshwater-crocodile",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 24,
+    "ascentM": 101,
+    "surface": "Unsealed"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for snakes, geckos, dragons and frogs crossing.",
+    "On warm, wet nights stop where there is room and listen for frogs at each creek.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Cattle and kangaroos on the road",
+    "Creeks can cover the road after rain: never drive through moving water",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+        "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+        "title": "Queensland land register map: this road is public road land, not private land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-15.308&lng=144.827&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road on the state land map. No gate is named on it.",
+    "source": {
+      "url": "https://www.cook.qld.gov.au/services/roads/road-conditions-closures/",
+      "title": "Cook Shire Council: road conditions, updated 22 December 2026",
+      "checked": "2026-12-28"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Cooktown",
+  "crocodiles": {
+    "where": "The Endeavour River and every creek crossing on the way.",
+    "source": {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+      "title": "Queensland Government: Be Crocwise top tips",
+      "checked": "2026-12-28"
+    }
+  }
+}

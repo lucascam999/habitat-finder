@@ -1,0 +1,53 @@
+{
+  "id": "battlecamp-road-drive-east",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 14,
+  "species": [
+    {
+      "id": "australian-scrub-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "brown-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "freckled-monitor",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lined-rainbow-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "northern-death-adder",
+      "allTime": 4,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "spotted-python",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tuberculated-ring-tailed-gecko",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-15.317&lng=145.029&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

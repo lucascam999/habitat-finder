@@ -37,7 +37,7 @@ export const ZONES = {
   spinifex: 'Spinifex'
 };
 
-const OWN_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, creeks &copy; NSW, Vic and Qld governments, heights &copy; Geoscience Australia';
+const OWN_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, creeks and tracks &copy; state governments, heights &copy; Geoscience Australia';
 export const BASEMAPS = {
   dark: {
     label: 'Plain',

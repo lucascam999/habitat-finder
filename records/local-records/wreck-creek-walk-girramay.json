@@ -1,0 +1,41 @@
+{
+  "id": "wreck-creek-walk-girramay",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 11,
+  "species": [
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "saltwater-crocodile",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "southern-red-throated-rainbow-skink",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "white-lipped-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-spotted-monitor",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-18.21&lng=146.012&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

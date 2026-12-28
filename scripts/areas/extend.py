@@ -8,7 +8,7 @@ Every find is UNCHECKED and private, like the area finder's lists: a person buil
 Trails come from scripts/trails/extra.py. One the source marks as not public is never offered, nor ground in a no-entry catchment.
 What a walk in the app already covers is taken out first, so only new ground counts. All limits are judgement calls.
 """
-import importlib.util, json, math, sys
+import importlib.util, json, math, re, sys
 from pathlib import Path
 import shapely
 from shapely.strtree import STRtree
@@ -18,10 +18,12 @@ SAME_M = 25     # this close to a walk in the app is the same ground
 JOIN_M = 30     # meets the walk (the same as extra.py)
 NEAR_M = 250    # close enough that a mapped track may link the two
 NEW_M = 150     # less new trail than this is not worth a change
+AWAY_M = 100    # a trail that never gets further than this from the walk is mostly the same track, drawn apart on two maps
 REACH_M = 2000  # new trail further than this from the walk is another spot
 HABITAT_PCT = 60
 APART_M = 150   # a loop must leave and come back this far apart
 KY = 110574
+PLAIN = {'lookout', 'track', 'trail', 'walk', 'walking', 'road', 'circuit', 'creek', 'mount', 'park', 'loop', 'fire', 'ridge', 'river', 'falls', 'forestry', 'internal', 'roads'}
 
 
 def load(path, *argv):
@@ -45,6 +47,9 @@ def joined(pieces):
     out = {}
     for i in range(len(pieces)): out.setdefault(top(i), []).append(i)
     return list(out.values())
+
+
+def telling(name): return {w for w in re.split(r'[^a-z]+', name.lower()) if len(w) > 3} - PLAIN
 
 
 def meets(walk, trail):
@@ -82,7 +87,7 @@ def main(habitat, out, *box):
         if r['public'] == 'no' or g.geom_type != 'LineString': continue
         for i in tree.query(g, predicate='dwithin', distance=SAME_M): g = g.difference(lines[i].buffer(SAME_M))
         for p in parts(g): rows.append(r); pieces.append(p)
-    finds = {}
+    finds, left = {}, {'same track, drawn apart': 0, 'poor habitat': 0, 'no entry': 0}
     for group in joined(pieces):
         trail = shapely.union_all([pieces[i] for i in group])
         for w in tree.query(trail, predicate='dwithin', distance=NEAR_M):
@@ -91,14 +96,16 @@ def main(habitat, out, *box):
             m = round(sum(p.length for _, p in new))
             if m < NEW_M: continue
             here = shapely.union_all([p for _, p in new])
+            if shapely.distance(shapely.points(shapely.get_coordinates(here)), line).max() < AWAY_M: left['same track, drawn apart'] += 1; continue
             ends = meets(line, here)
-            finds.setdefault(spot, []).append({'option': option['id'], 'walkKm': option['lengthKm'], 'newM': m, 'awayM': round(max(0, here.distance(line) - SAME_M)),
+            names = sorted({rows[i]['name'] for i, _ in new if rows[i]['name']})
+            finds.setdefault(spot, []).append({'option': option['id'], 'walkKm': option['lengthKm'], 'newM': m, 'sameName': bool(set().union(*map(telling, names)) & set().union(*map(telling, [spot, *option.get('mappedNames', [])]))), 'awayM': round(max(0, here.distance(line) - SAME_M)),
                                               'kind': 'loop' if len(ends) > 1 else 'joins' if ends else 'near', 'meetsAt': [latlng(shapely.LineString([c, c]))[0] for c in ends],
-                                              'trails': sorted({rows[i]['id'] for i, _ in new}), 'names': sorted({rows[i]['name'] for i, _ in new if rows[i]['name']}),
-                                              'sources': sorted({rows[i]['source'] for i, _ in new}), 'public': 'yes' if all(rows[i]['public'] == 'yes' for i, _ in new) else 'unknown',
+                                              'trails': sorted({rows[i]['id'] for i, _ in new}), 'names': names,
+                                              'sources': sorted({rows[i]['source'] for i, _ in new}), 'trust': 'high' if all(rows[i]['trust'] == 'high' for i, _ in new) else 'medium', 'public': 'yes' if all(rows[i]['public'] == 'yes' for i, _ in new) else 'unknown',
                                               'paths': [latlng(p) for _, p in new]})
     order = {'loop': 0, 'joins': 1, 'near': 2}
-    spots, left = [], {'poor habitat': 0, 'no entry': 0}
+    spots = []
     for spot, found in finds.items():
         keep, seen = [], set()
         for x in sorted(found, key=lambda x: (order[x['kind']], -x['newM'])):

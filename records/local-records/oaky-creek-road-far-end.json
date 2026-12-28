@@ -1,0 +1,24 @@
+{
+  "id": "oaky-creek-road-far-end",
+  "asOf": "2026-12-28",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "cane-toad",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "coastal-taipan",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "frilled-lizard",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-15.516&lng=145.06&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

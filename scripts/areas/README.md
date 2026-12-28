@@ -23,7 +23,7 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    Trails and bush roads that only government, park or fire trail maps have are
    joined on (`scripts/trails/extra.py`, fetched by `scripts/trails/get.sh`). A walk
    that uses one says so in `notOnOsm`, with the map it came from.
-   Those only on a fire trail map count half when walks are picked: on aerial photos
+   Those nobody has seen on a photo yet (`trust: medium`) count half when walks are picked: on aerial photos
    about half of 59 near Sydney still showed (28 Dec 2026), so a person looks first.
 2. **Public land**: NPWS land, State Forests, land zoned RE1, Crown land that is
    not leased, licensed or fenced in, and road reserves. More than 60 m in total
@@ -116,7 +116,8 @@ places are found or how they rank.
 
 `extend.py` lists spots already in the app that a trail missing from OpenStreetMap could make bigger: `loop` (it meets the
 walk in two places), `joins` (in one) or `near` (within 250 m, so look for a track between them). The Area shortlist run
-does it too and puts `extend.json` in `shortlist-early`. Add such a trail to the spot as a longer loop or another route
+does it too and puts `extend.json` in `shortlist-early`. `sameName` means it may be the
+walk itself on another map: compare the two before adding it. Add such a trail to the spot as a longer loop or another route
 option, not as a new spot.
 
 `published.py` reads the walk pages National Parks publishes into

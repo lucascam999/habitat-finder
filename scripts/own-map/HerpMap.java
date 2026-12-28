@@ -12,7 +12,8 @@ import java.util.*;
  * (https://github.com/onthegomap/planetiler), run by build.sh.
  *
  * --what=base: roads, tracks, creeks, gates, parking and names from OpenStreetMap, sea from
- * osmdata.openstreetmap.de, and the state governments' creeks near walks (creeks.py).
+ * osmdata.openstreetmap.de, the state governments' creeks near walks (creeks.py), and the tracks,
+ * trails and bush roads on their maps that OpenStreetMap lacks (missing.py).
  * --what=world: only the sea, for the whole world at the far zooms, so the map has no edge.
  * --what=lines: height lines (heights.py).
  *
@@ -40,6 +41,13 @@ public class HerpMap implements Profile {
     if (src.equals("creeks")) {
       if (!f.canBeLine()) return;
       out.line("official").setZoomRange(12, MAX).setAttr("k", f.getTag("k")).setAttr("i", "1".equals(String.valueOf(f.getTag("dry"))) ? 1 : null)
+        .setAttr("n", f.getTag("n")).setMinPixelSize(0).setPixelToleranceAtMaxZoom(LTOL).setBufferPixels(4);
+      return;
+    }
+    if (src.equals("extra")) { // what the official maps have and OpenStreetMap lacks (missing.py)
+      if (!f.canBeLine()) return;
+      String k = f.getString("kind").equals("road") ? "minor" : f.getString("kind");
+      out.line("road").setZoomRange(k.equals("track") ? 11 : 12, MAX).setAttr("k", k).setAttr("a", "1".equals(String.valueOf(f.getTag("a"))) ? 1 : null)
         .setAttr("n", f.getTag("n")).setMinPixelSize(0).setPixelToleranceAtMaxZoom(LTOL).setBufferPixels(4);
       return;
     }
@@ -82,7 +90,7 @@ public class HerpMap implements Profile {
         String k = (String) r[0];
         if (TOWN.contains(f.id()) && (k.equals("path") || k.equals("track"))) return;
         out.line("road").setZoomRange((int) r[1], MAX).setAttr("k", k)
-          .setAttrWithMinzoom("a", priv(f) ? 1 : null, 11)
+          .setAttrWithMinzoom("a", priv(f) || SHUT.contains(f.id()) && !f.hasTag("foot", "yes", "permissive", "designated") ? 1 : null, 11)
           .setAttrWithMinzoom("r", k.equals("major") ? f.getTag("ref") : null, 8)
           .setAttrWithMinzoom("n", f.getTag("name"), 10).setMinPixelSize(0).setPixelToleranceAtMaxZoom(LTOL).setBufferPixels(4);
       }
@@ -125,6 +133,7 @@ public class HerpMap implements Profile {
   }
   static final Set<String> OFFICIAL = new HashSet<>();
   static final Set<Long> TOWN = new HashSet<>(); // paths and tracks nowhere near bush (tracks.py)
+  static final Set<Long> SHUT = new HashSet<>(); // paths and tracks where entry is not allowed (tracks.py)
   @Override public String name() { return "herp-map"; }
   @Override public String attribution() { return "(c) OpenStreetMap contributors"; }
   static double LTOL, CTOL;
@@ -142,7 +151,8 @@ public class HerpMap implements Profile {
     else if (what.equals("base")) {
       for (String s : Files.readString(work.resolve("creeks-done.json")).split("[^0-9_]+")) OFFICIAL.add(s);
       for (String s : Files.readAllLines(work.resolve("town-paths.txt"))) if (!s.isBlank()) TOWN.add(Long.parseLong(s));
-      p.addShapefileSource("ocean", work.resolve("sea.zip")).addOsmSource("osm", work.resolve("osm.pbf")).addGeoPackageSource("creeks", work.resolve("creeks.gpkg"), null);
+      for (String s : Files.readAllLines(work.resolve("shut-paths.txt"))) if (!s.isBlank()) SHUT.add(Long.parseLong(s));
+      p.addShapefileSource("ocean", work.resolve("sea.zip")).addOsmSource("osm", work.resolve("osm.pbf")).addGeoPackageSource("creeks", work.resolve("creeks.gpkg"), null).addGeoPackageSource("extra", work.resolve("extra.gpkg"), null);
     } else p.addGeoPackageSource("contours", work.resolve("contours.gpkg"), null);
     p.overwriteOutput(Path.of(a.getString("output", "output file", "map.mbtiles"))).run();
   }
