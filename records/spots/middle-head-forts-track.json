@@ -1,0 +1,240 @@
+{
+  "id": "middle-head-forts-track",
+  "name": "Middle Head track",
+  "suburb": "Mosman",
+  "subareaId": "middle-head-georges-head",
+  "location": {
+    "lat": -33.826,
+    "lng": 151.265,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Middle Head parking area, off Middle Head Road",
+    "lat": -33.8271,
+    "lng": 151.26446,
+    "note": "Paid Harbour Trust parking area at the end of Middle Head Road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "The Harbour Trust gives no hours for this parking area, and lists the walking tracks as open sunrise to sunset. No gate is mapped on the way in, so read the sign when you park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "sydney-harbour-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Headland bush track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/middle-head-to-georges-head-walking-track/visitor-info",
+      "title": "NPWS: Middle Head to Georges Head walking track, parking and hours",
+      "checked": "2026-12-27"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.826&lng=151.265&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-27"
+    },
+    "radiusKm": 3,
+    "allTime": 1412,
+    "last90Days": 129,
+    "checked": "2026-12-27"
+  },
+  "zones": [
+    {
+      "name": "Harbour-side sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Heath and sandstone ledges",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.2,
+    "ascentM": 56,
+    "surface": "Sealed road, then bush track"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on smooth-barked trunks.",
+    "Walk slowly and check logs, bark and leaf litter at the track edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The park closes at sunset",
+    "Old forts have open drops: keep to the track",
+    "Cliffs beyond the forts"
+  ],
+  "verified": {
+    "date": "2026-12-27",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/middle-head-to-georges-head-walking-track/visitor-info",
+        "title": "NPWS: Middle Head to Georges Head walking track, parking and hours",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.harbourtrust.gov.au/our-places/middle-head/",
+        "title": "Harbour Trust: Middle Head, paid parking area off Middle Head Road, walking tracks open sunrise to sunset",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.826&lng=151.265&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-27"
+      }
+    ]
+  }
+}

@@ -1,28 +1,51 @@
 {
- "spotId": "natural-bridge-track-forestville",
- "options": [
-  {
-   "id": "track",
-   "label": "Natural Bridge track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Currie Road Trail down from Currie Rd, then the Natural Bridge track to past the natural bridge, back the same way.",
-   "waypoints": [
-    [
-     151.22469,
-     -33.76011
+    "spotId": "natural-bridge-track-forestville",
+    "options": [
+      {
+        "id": "track",
+        "label": "Natural Bridge track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Currie Road Trail down from Currie Rd, then the Natural Bridge track to past the natural bridge, back the same way.",
+        "waypoints": [
+          [
+            151.22469,
+            -33.76011
+          ],
+          [
+            151.22121,
+            -33.76613
+          ],
+          [
+            151.227577,
+            -33.765036
+          ]
+        ],
+        "source": "osm"
+      },
+      {
+        "id": "bluff",
+        "label": "Out to the Bluff Track",
+        "mode": "walk",
+        "pick": "long",
+        "summary": "Along the first part of the Natural Bridge track, then onto the Bluff Track and its side trail, and back.",
+        "waypoints": [
+          [
+            151.22469,
+            -33.76011
+          ],
+          [
+            151.22791,
+            -33.76535
+          ],
+          [
+            151.23013,
+            -33.7636
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     151.22121,
-     -33.76613
-    ],
-    [
-     151.227577,
-     -33.765036
-    ]
-   ],
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}
