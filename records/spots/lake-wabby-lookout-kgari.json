@@ -1,0 +1,168 @@
+{
+  "id": "lake-wabby-lookout-kgari",
+  "name": "Lake Wabby lookout, K'gari",
+  "subareaId": "kgari-central",
+  "location": {
+    "lat": -25.454,
+    "lng": 153.126,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Lake Wabby lookout car park",
+    "lat": -25.45304,
+    "lng": 153.1245,
+    "note": "Sandy car park on the Central Lakes scenic drive, 7.8 km from the eastern beach.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says the walk is open 24 hours a day and lists no gate at the car park."
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/kgari-fraser/journeys/lake-wabby-lookout-walk",
+        "title": "Queensland Parks: Lake Wabby lookout walk, high-clearance 4WD with low range",
+        "checked": "2026-12-28"
+      },
+      "wet": "can-close"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kgari-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Lake Wabby lookout walk",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/kgari-fraser/journeys/lake-wabby-lookout-walk",
+      "title": "Queensland Parks: Lake Wabby lookout walk, 900 m return",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-25.454&lng=153.126&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 26,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Tall forest on sand",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "major-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 0.7,
+    "ascentM": 9,
+    "surface": "Soft sandy track"
+  },
+  "howTo": [
+    "On warm nights watch the track ahead and low branches for snakes.",
+    "Scan big trunks, dead trees and boulders for geckos. Hold the light to one side so the outline throws a shadow.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Dingoes: walk in a group, carry a stick, never run, and keep food locked in the car",
+    "Queensland Parks advises against driving on the island at night: camp or stay close by",
+    "Very soft sand at the car park and on the road in",
+    "Crocodiles have been seen on the western coast: keep away from the water there",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/kgari-fraser/journeys/lake-wabby-lookout-walk",
+        "title": "Queensland Parks: Lake Wabby lookout walk, 900 m return",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/kgari-fraser/visiting-safely/staying-safe",
+        "title": "Queensland Parks: staying safe on K'gari (dingoes, crocodiles, driving at night)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-25.454&lng=153.126&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "K'gari"
+}
