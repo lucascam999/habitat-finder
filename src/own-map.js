@@ -24,6 +24,7 @@ const PATIENCE_MS = 1200; // wait for hill shape and height lines this long befo
 const AGAIN_MS = [300, 1000, 2000, 4000, 4000, 4000, 8000, 15000]; // between tries for what has not come
 const PLAN_MS = 60; // while moving, how often what to paint is worked out again
 const NAMES_MS = 140; // names are placed once the map has rested this long
+const NAMES_WAIT = 300; // then they go on with what has come, and the rest as it comes
 const NAMES_PAD = 120; // dots past each edge of the screen that names are placed in
 const LACKING = 2; // after so many tries a square that lacks something is shown as it is, rather than one from another zoom
 const FLOOR = 8; // squares this far out are few and always kept, with a wide edge: whatever else is still coming, there is something to show
@@ -97,7 +98,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   let bushMade = 0;
   let bushKey = '';
   let [gone, abroad, clock, told] = [false, false, 0, -1];
-  let names = null; // the picture on its canvas: { left, top, w, tall, zoom, made, pins }
+  let names = null; // the names there are: { left, top, w, tall, zoom: the view they were placed for, sheet, labels, ratio, key, late }
   let [asked, pause, namesPause, retry, frame] = [null, null, null, null, null];
 
   // --- Where the map is -----------------------------------------------------
@@ -191,7 +192,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     if (key === last && !anew) return;
     last = key;
     clock++;
-    for (const name of ['ground', 'bush', 'detail']) L.DomUtil.setPosition(canvas[name], L.point(-pane.x, -pane.y));
+    for (const [name] of PANES) L.DomUtil.setPosition(canvas[name], L.point(-pane.x, -pane.y));
     const z = ownZoom(view.zoom);
     const seen = abroad ? [] : cover(view, z);
     const [under, uDots, uw, uh] = sized('ground', view);
@@ -229,13 +230,26 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
   const bushZoom = (zoom) => Math.min(BUSH_ZOOM, ownZoom(zoom));
 
-  /** One picture, moved and stretched with the map until the names are placed again. */
-  function placeNames(view, pane = map._getMapPanePos()) {
+  /** Each name where its place is now, always at its own size. Zoomed out since they were placed, the less useful make room. */
+  function placeNames(view) {
     canvas.names.hidden = !names || abroad;
     if (canvas.names.hidden) return;
+    const [g, dots, w, h] = sized('names', view);
+    g.clearRect(0, 0, w, h);
+    if (!names.sheet) return;
     const k = 2 ** (view.zoom - names.zoom);
-    const at = L.point(names.left * k - view.left - pane.x, names.top * k - view.top - pane.y);
-    L.DomUtil.setTransform(canvas.names, k === 1 ? at.round() : at, k);
+    const taken = [];
+    for (const { x, y, box: b, sx, sy, sw, sh } of names.labels) {
+      const [px, py] = [(names.left + x) * k - view.left, (names.top + y) * k - view.top];
+      const at = [px + b[0], py + b[1], px + b[2], py + b[3]];
+      if (at[2] < 0 || at[3] < 0 || at[0] > view.w || at[1] > view.tall) continue;
+      if (k < 0.97) {
+        if (taken.some((t) => at[0] < t[2] && at[2] > t[0] && at[1] < t[3] && at[3] > t[1])) continue;
+        taken.push(at);
+      }
+      const size = dots / names.ratio;
+      g.drawImage(names.sheet, sx, sy, sw, sh, Math.round(at[0] * dots), Math.round(at[1] * dots), sw * size, sh * size);
+    }
   }
 
   // --- Painting -------------------------------------------------------------
@@ -401,33 +415,42 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   const pinKey = () => { const at = []; map.eachLayer((l) => { if (isPin(l)) { const p = l.getLatLng(); at.push(`${p.lat.toFixed(4)},${p.lng.toFixed(4)}`); } }); return at.sort().join(' '); };
 
   let naming = 0;
-  async function drawNames() {
+  let asking = false;
+  let lacking = 0; // how many times in a row some of the map under the names had not come yet
+  /** A long scroll runs past the names there are: the next ones are placed on the way. */
+  function namesAhead() {
+    if (asking || !names || map._animatingZoom || map.touchZoom?._zooming || names.zoom !== map.getZoom()) return;
+    const { left, top } = viewNow();
+    if (Math.max(Math.abs(left - names.left - NAMES_PAD), Math.abs(top - names.top - NAMES_PAD)) > NAMES_PAD * 0.5) drawNames(true);
+  }
+  async function drawNames(onTheWay = false) {
     if (gone || abroad || !map._loaded) return;
-    if (moving()) { namesSoon(); return; }
+    if (moving() && !onTheWay) { namesSoon(); return; }
     const { inks, on } = style();
-    if (!on.names && !on.gates) { if (names) { names = null; place(true); } return; }
+    if (!on.names && !on.gates) { naming++; asking = false; if (names) { names = null; place(true); } return; }
     const view = flat(viewNow());
     const at = { left: Math.round(view.left) - NAMES_PAD, top: Math.round(view.top) - NAMES_PAD, w: view.w + NAMES_PAD * 2, tall: view.tall + NAMES_PAD * 2, zoom: view.zoom };
     const key = JSON.stringify([at, made, pinKey()]);
-    if (names?.key === key && !names.late) return;
+    if (names?.key !== key) lacking = 0;
+    else if (!names.late) return;
     const mine = ++naming;
-    const done = await brushes.map.paint({ sort: 'names', ...at, inks, on, ratio: Math.min(2.5, window.devicePixelRatio || 1), patience: 4000, pins: pins(at) }).catch(() => null);
+    asking = true;
+    const ratio = Math.min(PANES.find(([n]) => n === 'names')[2], window.devicePixelRatio || 1);
+    const done = await brushes.map.paint({ sort: 'names', ...at, inks, on, ratio, patience: NAMES_WAIT, pins: pins(at) }).catch(() => null);
+    if (mine === naming) asking = false;
     if (!done || gone || mine !== naming) return;
-    const { names: picture } = done.pictures;
-    const el = canvas.names;
-    Object.assign(el, { width: picture.width, height: picture.height });
-    Object.assign(el.style, { width: `${at.w}px`, height: `${at.tall}px`, transformOrigin: '0 0' });
-    ink.names.drawImage(picture, 0, 0);
-    picture.close?.();
-    names = { ...at, key, late: done.late };
-    if (done.late) namesSoon(2000);
+    lacking = done.late ? lacking + 1 : 0;
+    if (done.late) namesSoon(Math.min(300 * 2 ** lacking, 10000));
+    if (done.late && !done.labels.length && names) return; // the ones there are will do until some come
+    names?.sheet?.close?.();
+    names = { ...at, key, ratio, sheet: done.pictures.names, labels: done.labels, late: done.late };
     place(true);
   }
-  function namesSoon(ms = NAMES_MS) { clearTimeout(namesPause); namesPause = setTimeout(drawNames, ms); }
+  function namesSoon(ms = NAMES_MS) { clearTimeout(namesPause); namesPause = setTimeout(() => drawNames(), ms); }
 
   // --- Following the map ----------------------------------------------------
 
-  const follow = () => { place(); planSoon(); namesSoon(); };
+  const follow = () => { place(); planSoon(); namesAhead(); namesSoon(); };
   function animate(e) {
     probe.zoom = map.getZoom();
     const from = probe.at = map.getPixelOrigin();
@@ -445,7 +468,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
   function settled() { place(true); clearTimeout(pause); pause = null; plan(); namesSoon(); }
   let pinned = null;
-  const onPin = ({ layer }) => { if (isPin(layer)) { clearTimeout(pinned); pinned = setTimeout(drawNames, 150); } };
+  const onPin = ({ layer }) => { if (isPin(layer)) { clearTimeout(pinned); pinned = setTimeout(() => drawNames(), 150); } };
   const afresh = () => { for (const q of squares.values()) q.next = 0; settled(); };
   const events = { move: follow, zoom: follow, viewreset: follow, zoomanim: animate, moveend: settled, zoomend: settled, resize: afresh, 'layeradd layerremove': onPin };
   for (const [name, run_] of Object.entries(events)) map.on(name, run_);

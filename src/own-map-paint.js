@@ -285,7 +285,7 @@ export function painter(store) {
     function draw(ctx, dots, tiles, rules, far = false) {
       for (const r of rules) {
         if (zoom < (r.min ?? 0) || zoom >= (r.max ?? 99)) continue;
-        ctx.globalAlpha = r.alpha ?? 1;
+        ctx.globalAlpha = typeof r.alpha === 'function' ? r.alpha(zoom) : r.alpha ?? 1;
         if (r.fill) ctx.fillStyle = r.fill;
         const wide = typeof r.w === 'function' ? r.w(zoom) : r.w;
         // Round corners don't show on a hairline, and a city has thousands of them.
@@ -350,6 +350,20 @@ export function painter(store) {
     if (look.lines) draw(g, ratio.over, c, look.lines);
     draw(g, ratio.over, f, look.far);
     draw(g, ratio.over, m, look.detail);
+    if (look.roads.length) {
+      // On a sheet of their own, so that built-up ground can fade all of them together: there they are only clutter.
+      const over = g;
+      const r = makeCanvas(over.canvas.width, over.canvas.height).getContext('2d');
+      r.scale(ratio.over, ratio.over);
+      draw(r, ratio.over, m, look.roads);
+      r.globalCompositeOperation = 'destination-out';
+      draw(r, ratio.over, m, look.roadsFade);
+      over.save();
+      over.setTransform(1, 0, 0, 1, 0, 0);
+      over.drawImage(r.canvas, 0, 0);
+      over.restore();
+    }
+    draw(g, ratio.over, m, look.trails);
     if (marks) pictures.over = take(g);
     return {
       pictures,
@@ -360,9 +374,11 @@ export function painter(store) {
   }
 
   /**
-   * Icons and names, over a whole view at once so none is cut or doubled.
+   * Icons and names, over a whole view at once so none is cut or doubled. Each comes as a picture of its own, all on
+   * one sheet: the page puts them on the map at their own size however far it is zoomed since (Lucas, 29 Dec 2026).
    * @param {object} job { left, top: its corner in map dots at `zoom`, w, tall, zoom, inks, on, ratio, patience, pins: [[x0, y0, x1, y1]] to keep names clear of }
-   * @returns {Promise<object | null>} null when a newer one was asked for meanwhile.
+   * @returns {Promise<object | null>} null when a newer one was asked for meanwhile. Else { pictures: { names: the sheet }, late, labels }, the most
+   *   useful first: { x, y: the place it belongs to, from the view's corner, box: [x0, y0, x1, y1] round that place, sx, sy, sw, sh: where it is on the sheet }
    */
   async function lettering(job) {
     names = job;
@@ -372,10 +388,10 @@ export function painter(store) {
     const all = [...want('m'), ...(look.lines && level === 12 ? want('c') : [])];
     await inTime(all, patience);
     if (names !== job) return null;
-    const g = makeCanvas(Math.round(w * ratio), Math.round(tall * ratio)).getContext('2d');
-    g.scale(ratio, ratio);
-    label(g, look, zoom, all.map((t, i) => [t.value, [at[i % at.length][0] * s - left, at[i % at.length][1] * s - top]]), s, w, tall, pins);
-    return { pictures: { names: g.canvas.transferToImageBitmap?.() ?? g.canvas }, late: all.some((t) => t.value === undefined) };
+    const g = makeCanvas(1, 1).getContext('2d');
+    const placed = label(g, look, zoom, all.map((t, i) => [t.value, [at[i % at.length][0] * s - left, at[i % at.length][1] * s - top]]), s, w, tall, pins);
+    const { sheet, labels } = onSheet(placed, ratio);
+    return { pictures: sheet ? { names: sheet } : {}, labels, late: all.some((t) => t.value === undefined) };
   }
 
   /** Fetch what zooming in to the middle of the screen will need. */
@@ -401,15 +417,38 @@ export function painter(store) {
   };
 }
 
-/** Icons and names, the most useful first, never on top of each other. */
+const SHEET = 1024; // how wide the sheet of names may be
+/** Draws each name on one sheet, in rows. */
+function onSheet(placed, ratio) {
+  let [x, y, deep] = [0, 0, 0];
+  const labels = placed.map(({ x: px, y: py, box }) => {
+    const [sw, sh] = [Math.ceil((box[2] - box[0]) * ratio), Math.ceil((box[3] - box[1]) * ratio)];
+    if (x + sw > SHEET && x) { x = 0; y += deep; deep = 0; }
+    const at = { x: px, y: py, box: [box[0] - px, box[1] - py, box[2] - px, box[3] - py], sx: x, sy: y, sw, sh };
+    x += sw + 1;
+    deep = Math.max(deep, sh + 1);
+    return at;
+  });
+  if (!labels.length) return { sheet: null, labels };
+  const g = makeCanvas(Math.max(...labels.map((l) => l.sx + l.sw)), y + deep).getContext('2d');
+  Object.assign(g, { textAlign: 'center', textBaseline: 'middle', lineJoin: 'round' });
+  placed.forEach(({ box, draw }, i) => {
+    g.save();
+    g.setTransform(ratio, 0, 0, ratio, labels[i].sx - box[0] * ratio, labels[i].sy - box[1] * ratio);
+    draw(g);
+    g.restore();
+  });
+  return { sheet: g.canvas.transferToImageBitmap?.() ?? g.canvas, labels };
+}
+
+/** Icons and names, the most useful first, never on top of each other: [{ x, y, box, draw(ctx) }]. `ctx` only measures. */
 function label(ctx, look, zoom, tiles, s, w, tall, pins) {
+  const out = [];
   const taken = [];
   const over = (r) => (t) => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1];
   const hits = (r) => taken.some(over(r)) || pins.some(over(r));
   const room = look.room(zoom); // clear space kept around a place name
   const inView = (q) => q && zoom >= q.min && zoom < (q.max ?? 99);
-  const write = (text, x, y) => { ctx.strokeText(text, x, y); ctx.fillText(text, x, y); };
-  Object.assign(ctx, { textAlign: 'center', textBaseline: 'middle', lineJoin: 'round', strokeStyle: look.halo });
 
   const points = tiles.flatMap(([t, [ox, oy]]) => (t?.points || []).map((p) => ({ q: look.points[p.kind], name: p.name, x: ox + p.x * s, y: oy + p.y * s })))
     .filter((p) => inView(p.q) && p.x > -20 && p.y > -20 && p.x < w + 20 && p.y < tall + 20)
@@ -438,15 +477,17 @@ function label(ctx, look, zoom, tiles, s, w, tall, pins) {
       if (top === undefined) lines = []; else area = at(top);
     }
     if (!q.icon && !lines.length) continue;
-    if (q.icon) { taken.push(spot); q.icon.draw(ctx, x, y); }
-    if (lines.length) {
-      taken.push(area);
-      Object.assign(ctx, { font: q.font, strokeStyle: look.halo, lineWidth: 2.4, fillStyle: q.color });
-      lines.forEach((t, i) => write(t, x, area[1] + (i + 0.5) * q.px * LINE_HEIGHT));
-    }
+    if (q.icon) taken.push(spot);
+    if (lines.length) taken.push(area);
+    const both = [q.icon && spot, lines.length && area].filter(Boolean);
+    out.push({ x, y, box: [0, 1, 2, 3].map((i) => (i < 2 ? Math.min(...both.map((b) => b[i])) - 2 : Math.max(...both.map((b) => b[i])) + 2)), draw(g) {
+      q.icon?.draw(g, x, y);
+      Object.assign(g, { font: q.font, strokeStyle: look.halo, lineWidth: 2.4, fillStyle: q.color });
+      lines.forEach((t, i) => { const ty = area[1] + (i + 0.5) * q.px * LINE_HEIGHT; g.strokeText(t, x, ty); g.fillText(t, x, ty); });
+    } });
     seen.push({ name, x, y });
   }
-  if (!look.names) return;
+  if (!look.names) return out;
 
   // Names along creeks, tracks and roads.
   const runs = tiles.flatMap(([t, corner]) => (t?.names || []).filter((n) => inView(look.along[n.kind])).flatMap((n) => n.rings.map((ring) => ({ q: look.along[n.kind], name: n.name, ring, k: s / n.extent, corner }))))
@@ -490,19 +531,24 @@ function label(ctx, look, zoom, tiles, s, w, tall, pins) {
         const [e, f] = [along(Math.min(total, u + 4)), along(Math.max(0, u - 4))];
         return [ch, along(u), Math.atan2(e[1] - f[1], e[0] - f[0]) + (back ? Math.PI : 0)];
       });
-      Object.assign(ctx, { fillStyle: q.color, strokeStyle: look.halo, lineWidth: 2.2 });
-      for (const draw of ['strokeText', 'fillText']) {
-        for (const [ch, [x, y], angle] of letters) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(angle);
-          ctx[draw](ch, 0, 0);
-          ctx.restore();
+      const [xs, ys] = [0, 1].map((i) => letters.map(([, p]) => p[i]));
+      const edge = q.px; // room for a letter at any slant
+      out.push({ x: mid[0], y: mid[1], box: [Math.min(...xs) - edge, Math.min(...ys) - edge, Math.max(...xs) + edge, Math.max(...ys) + edge], draw(g) {
+        Object.assign(g, { font: q.font, fillStyle: q.color, strokeStyle: look.halo, lineWidth: 2.2 });
+        for (const draw of ['strokeText', 'fillText']) {
+          for (const [ch, [x, y], angle] of letters) {
+            g.save();
+            g.translate(x, y);
+            g.rotate(angle);
+            g[draw](ch, 0, 0);
+            g.restore();
+          }
         }
-      }
+      } });
       taken.push(...boxes);
       placed.push({ name, mid });
       break;
     }
   }
+  return out;
 }

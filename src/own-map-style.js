@@ -31,7 +31,7 @@ const grow = (...stops) => (z) => {
   return w0 + ((w1 - w0) * (z - z0)) / (z1 - z0);
 };
 const ROAD = {
-  major: grow([6, 0.7], [8, 1], [12, 3], [16, 9]), mid: grow([9, 0.6], [12, 2.2], [16, 7]),
+  major: grow([6, 0.6], [8, 0.8], [11, 1.4], [12, 1.8], [14, 4], [16, 9]), mid: grow([9, 0.5], [11, 0.8], [12, 1.1], [14, 3], [16, 7]),
   minor: grow([12, 0.6], [13, 0.9], [14, 2.2], [16, 5.5]), service: grow([13, 0.6], [16, 3])
 };
 const TRACK = grow([12, 0.9], [14, 1.9], [16, 2.9]); // walking paths and fire trails alike: one line for every trail (Lucas, 29 Dec 2026)
@@ -93,6 +93,8 @@ export function styleFor(css, on) {
       ] : []),
       { keys: ['water'], fill: c.water }, // hides the middle lines rivers have inside wide water
       ...(on.lines ? [{ keys: ['cliff'], min: 13.5, line: c.cliff, w: 1.8 }] : []),
+    ],
+    roads: [
       ...(on.roads ? [
         { keys: road('rail'), min: 11, line: c.rail, w: 1.4, dash: [7, 3] },
         { keys: road('service'), min: 13.5, line: c['road-edge'], w: edge('service') }, { keys: road('minor'), min: 13, line: c['road-edge'], w: edge('minor') },
@@ -100,6 +102,10 @@ export function styleFor(css, on) {
         { keys: road('service'), min: 13.5, line: c.road, w: ROAD.service }, { keys: road('minor'), min: 12.5, max: 13, line: c['road-small'], w: ROAD.minor }, { keys: road('minor'), min: 13, line: c.road, w: ROAD.minor },
         { keys: road('mid'), min: 10.75, line: c.road, w: ROAD.mid }, { keys: road('major'), line: c['road-major'], w: ROAD.major }
       ] : []),
+    ],
+    // Built-up ground takes this much out of the roads. Through the bush they keep all of it (Lucas, 29 Dec 2026).
+    roadsFade: [{ keys: ['town'], fill: '#000', alpha: grow([11, 0.6], [13, 0.5], [15, 0.35], [17, 0.15]) }],
+    trails: [
       ...(on.tracks ? [
         { keys: ['road.track.private', 'road.path.private'], min: 13.5, line: c.track, w: 1.2, dash: [7, 3], alpha: 0.4 }, // no public access: the only ones that differ
         { keys: road('track', 'path'), min: 12.5, line: c.case, w: grow([12, 2], [14, 4], [16, 6]) },
