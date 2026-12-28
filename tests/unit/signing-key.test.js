@@ -2,30 +2,33 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { keyFrom, makeKeystore } from '../../app/signing-key.mjs';
+import { identity, makeKeystore } from '../../app/signing-key.mjs';
 
 const TEXT = 'made-up text for a test only 0123456789';
 
-test('the same text gives the same key, and plain or short ones are refused', () => {
-  assert.ok(keyFrom(TEXT).equals(keyFrom(` ${TEXT}\n`)));
-  assert.ok(!keyFrom(TEXT).equals(keyFrom(`${TEXT}!`)));
-  assert.throws(() => keyFrom('short'), /too short/);
-  assert.throws(() => keyFrom('ab'.repeat(30)), /too plain/);
+test('the same text gives the same key and certificate for good, and another text others', () => {
+  const one = identity(TEXT);
+  // Pinned: if this ever changes, installed apps can no longer be updated.
+  assert.equal(one.cert.fingerprint256, '6E:70:DA:F2:8A:08:92:29:ED:4B:51:77:80:09:E2:F5:0B:FA:8C:58:D1:5B:53:D7:E7:FD:C0:EB:88:93:6F:03');
+  assert.ok(one.cert.raw.equals(identity(` ${TEXT}\n`).cert.raw));
+  assert.ok(!one.key.equals(identity(`${TEXT}!`).key));
 });
 
-test('the certificate is made once, then kept, and another text cannot use it', () => {
+test('plain or short texts are refused', () => {
+  assert.throws(() => identity('short'), /too short/);
+  assert.throws(() => identity('ab'.repeat(30)), /too plain/);
+});
+
+test('the key file opens, and nothing else is left behind', () => {
   const dir = mkdtempSync(join(tmpdir(), 'sign-'));
   process.env.HF_KEYSTORE_PASSWORD = 'made-up';
   try {
-    const cert = join(dir, 'cert.pem');
-    const out = join(dir, 'app.p12');
-    assert.equal(makeKeystore({ text: TEXT, out, cert }), true);
-    assert.equal(makeKeystore({ text: TEXT, out, cert }), false);
-    assert.match(execFileSync('openssl', ['pkcs12', '-in', out, '-passin', 'pass:made-up', '-nokeys'], { encoding: 'utf8' }), /friendlyName: herpfinder/);
-    assert.throws(() => makeKeystore({ text: `${TEXT}!`, out, cert }), /not the one/);
+    makeKeystore(TEXT, join(dir, 'app.p12'));
+    assert.deepEqual(readdirSync(dir), ['app.p12']);
+    assert.match(execFileSync('openssl', ['pkcs12', '-in', join(dir, 'app.p12'), '-passin', 'pass:made-up', '-nokeys'], { encoding: 'utf8' }), /friendlyName: herpfinder/);
   } finally {
     delete process.env.HF_KEYSTORE_PASSWORD;
     rmSync(dir, { recursive: true });

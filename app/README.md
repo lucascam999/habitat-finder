@@ -40,9 +40,9 @@ or `capacitor.config.json`.
 
 Never commit a signing key, a password or an Apple certificate: the repo is
 public. The workflow makes the signing key from one Actions secret,
-`APP_SIGNING_TEXT`, a long random text (`signing-key.mjs`). The certificate it
-made the first time is `signing-cert.pem`: public, and never to change. With both,
-a new version installs over the old one. Until the secret is saved, each build
-gets a one-off key, and the old app has to be removed first.
+`APP_SIGNING_TEXT`, a long random text: the same text always gives the same key
+(`signing-key.mjs`), so a new version installs over the old one. Every build
+tests that (`test/update.sh`). Without the secret a build gets a one-off key, and
+the old app has to be removed first.
 
 `appId` (`io.github.lucascam999.herpfinder`) can never change once it is in a store.

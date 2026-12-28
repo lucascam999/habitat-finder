@@ -45,8 +45,7 @@ jobs:
           export HF_KEYSTORE_PASSWORD="$(openssl rand -hex 24)" # for this run's file only
           mkdir -p to-install
           if [ -n "$APP_SIGNING_TEXT" ]; then
-            node app/signing-key.mjs "$HF_KEYSTORE" app/signing-cert.pem
-            cp app/signing-cert.pem to-install/
+            node app/signing-key.mjs "$HF_KEYSTORE"
           else
             echo "::notice::No signing text saved, so this build has a one-off key: an earlier app must be removed before installing it."
             keytool -genkeypair -keystore "$HF_KEYSTORE" -storetype PKCS12 -storepass:env HF_KEYSTORE_PASSWORD -alias herpfinder -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Herp Finder test build' 2> /dev/null
@@ -56,7 +55,7 @@ jobs:
           cp app/android/app/build/outputs/apk/release/*.apk to-install/
           if [ -n "$APP_SIGNING_TEXT" ]; then # the next version, its key made afresh, for test/update.sh
             rm "$HF_KEYSTORE"
-            node app/signing-key.mjs "$HF_KEYSTORE" app/signing-cert.pem
+            node app/signing-key.mjs "$HF_KEYSTORE"
             (cd app/android && ./gradlew --no-daemon assembleRelease -PappVersion="$((APP_VERSION + 1))")
             cp app/android/app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/next.apk"
           fi
