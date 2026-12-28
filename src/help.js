@@ -70,10 +70,10 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, el('b', {}, 'Frog calls'), ' ', link('https://doi.org/10.15468/wazqft', 'FrogID, Australian Museum'), ' (CC BY-NC 4.0), through the Atlas of Living Australia'),
       el('li', {}, el('b', {}, 'Wildlife surveys'), ' ', link(ATLAS_PAGE, 'State wildlife atlases, museums and survey groups'), ', through the Atlas of Living Australia'),
       el('li', {}, el('b', {}, 'Bush and rock'), ' Government vegetation and geology maps'),
-      el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
-      el('li', {}, el('b', {}, 'Maps and tracks'), ' ', link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), ', NSW, Victorian and Queensland governments (creeks), Geoscience Australia (hills)'),
+      el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ', ', link('https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts', 'National Parks SA'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
+      el('li', {}, el('b', {}, 'Maps and tracks'), ' ', link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), ', NSW, Victorian, Queensland and South Australian governments (creeks), Geoscience Australia (hills)'),
       el('li', {}, el('b', {}, 'Animal facts'), ' Museums and published studies, linked on each animal\u2019s page in Intel')),
-      p(`${spotCount} spots so far, in NSW, the ACT, Victoria and Queensland.`)]],
+      p(`${spotCount} spots so far, in NSW, the ACT, Victoria, Queensland and South Australia.`)]],
     ['privacy', 'Your privacy', () => [
       p('You can look around without an account. Your home stays on this phone until you log in.'),
       p('Recording walks needs an account. Your walks, photos, targets, saved spots and home are kept with it, and logging out clears them from the phone.'),

@@ -45,7 +45,7 @@ async function older(cache, path) {
 /**
  * Rejects when there is no map list to be had.
  * @param {object} [list]  The map list, where it has been read already (the worker is handed it).
- * @returns {Promise<{ list: object, empty: boolean, has: (level, sx, sy) => boolean, slice: (kind, level, sx, sy) => Promise<Map<string, Uint8Array> | null> }>}
+ * @returns {Promise<{ list: object, empty: boolean, bounds: number[] | null, has: (level, sx, sy) => boolean, slice: (kind, level, sx, sy) => Promise<Map<string, Uint8Array> | null> }>}
  */
 export async function openStore(list) {
   if (!list) {
@@ -73,6 +73,7 @@ export async function openStore(list) {
   return {
     list,
     empty: index.empty,
+    bounds: index.bounds,
     at: index.get,
     has: (level, sx, sy) => Boolean(index.get('m', level, sx, sy)),
     slice(kind, level, sx, sy) {

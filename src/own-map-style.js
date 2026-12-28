@@ -1,21 +1,24 @@
 // How our own map looks: what is drawn, from which zoom, how wide. Colours are
 // in src/themes.css (--om-...). Lucas picked the clean look, A of
-// mockups/own-map/, with switches for the rest (28 Dec 2026), then
-// smaller, lighter names and no gates or parking to start with (later that day).
+// mockups/own-map/, with switches for the rest (28 Dec 2026), then smaller, lighter
+// names and every switch off until someone turns it on (later that day).
 import { readStore, writeStore } from './log-core.js';
 
-const KEY = 'hf.mapLayers.v1';
-/** The switches in the layers menu: [name, label, on to start with]. */
+const KEY = 'hf.mapLayers.v2'; // v1 started with most of them on
+const STYLE_KEY = 'hf.mapStyle.v1';
+/** The switches in the layers menu, all off to start with. With none on, only ground, water and habitat are drawn. */
 export const LAYERS = [
-  ['shade', 'Hill shape', false], ['lines', 'Height lines', false], ['creeks', 'Creeks', true], ['tracks', 'Tracks', true],
-  ['roads', 'Roads', true], ['gates', 'Gates and parking', false], ['names', 'Names', true]
+  ['shade', 'Hill shape'], ['lines', 'Height lines'], ['creeks', 'Creeks'], ['tracks', 'Tracks'],
+  ['roads', 'Roads'], ['gates', 'Gates and parking'], ['names', 'Names']
 ];
-// `gates` was called `places` while it started on, so nobody keeps it on without choosing it.
 export function readLayers() {
   const kept = readStore(globalThis.localStorage, KEY, {}) || {};
-  return Object.fromEntries(LAYERS.map(([name, , on]) => [name, typeof kept[name] === 'boolean' ? kept[name] : on]));
+  return Object.fromEntries(LAYERS.map(([name]) => [name, kept[name] === true]));
 }
 export const saveLayers = (on) => writeStore(localStorage, KEY, on);
+/** Plain, Rock or Satellite (BASEMAPS in src/map.js), as last picked. */
+export const readStyle = () => readStore(globalThis.localStorage, STYLE_KEY, 'dark');
+export const saveStyle = (key) => writeStore(localStorage, STYLE_KEY, key);
 
 const INKS = ['land', 'town', 'park', 'water', 'water-dry', 'wet', 'sand', 'rock', 'creek', 'drain', 'track', 'case', 'road', 'road-small', 'road-edge', 'road-major', 'rail', 'cliff', 'line', 'text', 'text-soft', 'text-water', 'text-park', 'text-track', 'halo', 'parking', 'gate', 'camp', 'toilets', 'on-icon'];
 
@@ -83,7 +86,7 @@ export function styleFor(css, on) {
         { keys: ['stream.river', 'stream.river.dry'], line: c.creek, w: grow([8, 0.6], [12, 1.4], [16, 3.4]) }
       ] : []),
       { keys: ['water'], fill: c.water }, // hides the middle lines rivers have inside wide water
-      { keys: ['cliff'], min: 13.5, line: c.cliff, w: 1.8 },
+      ...(on.lines ? [{ keys: ['cliff'], min: 13.5, line: c.cliff, w: 1.8 }] : []),
       ...(on.roads ? [
         { keys: road('rail'), min: 11, line: c.rail, w: 1.4, dash: [7, 3] },
         { keys: road('service'), min: 13.5, line: c['road-edge'], w: edge('service') }, { keys: road('minor'), min: 13, line: c['road-edge'], w: edge('minor') },
@@ -101,7 +104,7 @@ export function styleFor(css, on) {
     names: on.names,
     // Lowest rank is placed first and keeps its room.
     points: {
-      'place.city': text(0, 4, 12.5, 600, 'text', { max: 13 }), 'place.town': text(1, 8.3, 11, 500, 'text', { max: 15 }),
+      'place.capital': text(-1, 0, 12.5, 600, 'text', { max: 13 }), 'place.city': text(0, 4, 12.5, 600, 'text', { max: 13 }), 'place.town': text(1, 8.3, 11, 500, 'text', { max: 15 }),
       'place.village': text(2, 10.5, 10.5, 500, 'text'), 'place.hamlet': text(5, 12.5, 10.5, 500, 'text-soft'), 'place.suburb': text(6, 12, 10.5, 500, 'text-soft', { max: 16 }), 'place.locality': text(9, 14, 10, 500, 'text-soft'),
       ...(on.creeks ? { 'place.water': text(7, 13, 10.5, 500, 'text-water', { slant: 'italic' }) } : {}),
       'place.park': text(8, 11.5, 10.5, 500, 'text-park', { max: 14 }),
