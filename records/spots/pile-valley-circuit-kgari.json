@@ -1,0 +1,215 @@
+{
+  "id": "pile-valley-circuit-kgari",
+  "name": "Pile Valley circuit, K'gari",
+  "subareaId": "kgari-central",
+  "location": {
+    "lat": -25.474,
+    "lng": 153.072,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Central Station day-use area",
+    "lat": -25.47455,
+    "lng": 153.05461,
+    "note": "Day-use area at Central Station, reached by sand road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says the circuit is open 24 hours a day and lists no gate at Central Station."
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/kgari-fraser/journeys/pile-valley-circuit",
+        "title": "Queensland Parks: Pile Valley circuit, high-clearance 4WD with low range",
+        "checked": "2026-12-28"
+      },
+      "wet": "can-close"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "kgari-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Wanggoolba Creek boardwalk, K'gari Great Walk and Pile Valley circuit",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/kgari-fraser/journeys/pile-valley-circuit",
+      "title": "Queensland Parks: Pile Valley circuit, 4 km",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-25.474&lng=153.072&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 70,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Rainforest on sand",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "major-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "satinay-sand-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Wanggoolba Creek",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cooloola-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.5,
+    "ascentM": 100,
+    "surface": "Boardwalk and formed sandy track"
+  },
+  "howTo": [
+    "After rain, listen at gullies and small creek crossings before you look. Search from the track.",
+    "Scan big trunks and buttress roots for leaf-tailed geckos. Hold the light to one side so the outline throws a shadow.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Part of the creek boardwalk is closed by a fallen tree until 26 January 2027: follow the signs, the circuit itself is open",
+    "Dingoes: walk in a group, carry a stick, never run, and keep food locked in the car",
+    "Queensland Parks advises against driving on the island at night: camp or stay close by",
+    "Crocodiles have been seen on the western coast: keep away from the water there",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/kgari-fraser/journeys/pile-valley-circuit",
+        "title": "Queensland Parks: Pile Valley circuit, 4 km",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts/26556",
+        "title": "Queensland Parks alert: part of the Wanggoolba Creek boardwalk closed, Pile Valley circuit open",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/kgari-fraser/visiting-safely/staying-safe",
+        "title": "Queensland Parks: staying safe on K'gari (dingoes, crocodiles, driving at night)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-25.474&lng=153.072&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "K'gari"
+}
