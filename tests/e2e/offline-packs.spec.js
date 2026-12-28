@@ -60,8 +60,8 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   const btn = page.locator('#offline-btn');
   await btn.click();
   const sheet = page.locator('#offline-page');
-  await sheet.locator('[data-state-tap="WA"]').click();
-  await expect(sheet.locator('[data-pack="WA"]')).toContainText('No spots here yet');
+  await sheet.locator('[data-state-tap="NT"]').click();
+  await expect(sheet.locator('[data-pack="NT"]')).toContainText('No spots here yet');
   await sheet.locator('[data-state-tap="QLD"]').click();
   await expect(sheet.locator('[data-pack="QLD"]')).toContainText(/Queensland.*MB/s);
   await sheet.locator('[data-state-tap="NSW"]').click();

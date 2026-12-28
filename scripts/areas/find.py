@@ -1,8 +1,9 @@
-"""Find possible walks and road cruises anywhere in NSW, with no AI.
+"""Find possible walks and road cruises anywhere in Australia, with no AI.
 
 Usage: python3 -I scripts/areas/find.py [--cache <dir>] [--shortlist] -- <lat> <lng> <radiusKm> <habitatDir> <out.json>
 
-<habitatDir> holds habitat zone tiles (zones/x_y.json), from the habitat-data
+Outside NSW the land, tracks and creeks come from that state's own maps (scripts/states).
+<habitatDir> holds habitat zone tiles (zones/x_y.json, and private/x_y.json for bush on private land beside a road), from the habitat-data
 release or `scripts/habitat/region.py build`. Needs pyarrow, shapely, numpy.
 
 --shortlist keeps walks a person can settle: council land zoned C1 or C2,
@@ -42,6 +43,7 @@ def module(name, rel):
 
 
 feas = module('feasibility', 'scripts/feasibility/check.py')
+states = feas.states
 
 ENV = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services'
 SPATIAL = 'https://portal.spatial.nsw.gov.au/server/rest/services'
@@ -77,6 +79,26 @@ def get(url, tries=5):
     raise RuntimeError(f'no answer from {url[:160]}')
 
 
+def of_state(state, name, box):
+    """What another state's own maps hold for one of LAYERS, with the NSW field names. None when the state has no such map."""
+    a = states.adapter(state)
+    plain = lambda shapes: [{'type': 'Feature', 'properties': {}, 'geometry': shapely.geometry.mapping(g)} for g in shapes]
+    code = lambda f: str(f['properties'].get('SYM_CODE') or '')
+    try:
+        if name == 'npws': return [f for f in a.estate(box) if 'FOREST' not in str(f['properties'].get('TYPE') or '').upper() or 'PARK' in str(f['properties']['TYPE']).upper()]
+        if name == 'forest': return a.forests(box) if hasattr(a, 'forests') else None
+        if name == 'crown': return a.public(box) if hasattr(a, 'public') else plain(a.ground(box)['public'])
+        if name == 'zoning': return [f for f in a.zoning(box) if code(f) in ('RE1', 'C1', 'C2')]
+        if name == 'housing': return [f for f in a.zoning(box) if re.fullmatch(r'R[1-4]\w*|RU5', code(f))]
+        if name == 'corridor': return a.road_land(box) if hasattr(a, 'road_land') else None
+        if name == 'catchment': return plain(a.no_entry(box))
+        if name == 'track': return [f for f in a.roads(box) if f['properties'].get('functionhierarchy') in (8, 9)]
+        if name == 'creek': return [f for f in a.creeks(box) if f['properties'].get('classsubtype') in (1, 2)]
+    except states.NoMap:
+        if name not in ('track', 'creek', 'corridor'): raise  # without the land itself the search would find nothing and look finished
+    return None  # leases and the like are left out of `public` already; cliffs come from OpenStreetMap
+
+
 def layer(name, box, cache):
     """One government layer inside the box. A layer that cannot be read stops the run: a gap must never look like 'nothing there'."""
     f = cache / f"{name}_{'_'.join(f'{v:.3f}' for v in box)}.json" if cache else None
@@ -84,7 +106,8 @@ def layer(name, box, cache):
         return json.loads(f.read_text())
     url, where, fields = LAYERS[name]
     out, offset = [], 0
-    while True:
+    for s in states.beyond(box): out += [x for x in of_state(s, name, box) or [] if x.get('geometry')]
+    while 'NSW' in states.states_in(box):
         q = {'where': where, 'outFields': fields, 'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326,
              'outSR': 4326, 'spatialRel': 'esriSpatialRelIntersects', 'resultOffset': offset, 'resultRecordCount': 1000, 'geometryPrecision': 6, 'f': 'geojson'}
         got = get(f'{url}/query?{urllib.parse.urlencode(q)}').get('features', [])
@@ -154,6 +177,14 @@ def overture(box, cache, only=None):
     return out
 
 
+def park_name(name):
+    """Some states keep names in capitals. NSW ones are left as they are."""
+    return name.title().replace("'S", "'s") if name and name.isupper() else name
+
+
+def park_road(w, beyond_nsw): return beyond_nsw and w['class'] == 'track' and bool(re.search(r'\b(road|rd|drive)$', w['name'] or '', re.I))
+
+
 def no_foot(restrictions):
     """Signed private or closed to walkers."""
     for r in restrictions or []:
@@ -173,6 +204,7 @@ class Area:
         feas.KX, feas.KY = map(float, self.K)
         d = np.array([km * 1000, km * 1000]) / self.K
         self.box = (lng - d[0], lat - d[1], lng + d[0], lat + d[1])
+        self.beyond_nsw = bool(states.beyond(self.box))
         self.took = {}
         t = time.time()
         with ThreadPoolExecutor(5) as pool:
@@ -207,8 +239,12 @@ class Area:
         if self.reserves:
             named = shapely.union_all([g for g, _ in self.reserves]).buffer(6)
             self.public, self.proven = self.public.union(named), self.proven.union(named)
+        for g in [x[0] for x in self.parks + self.forests]: shapely.prepare(g)
         self.reserve_tree = STRtree([g for g, _ in self.reserves])
         self.road = shapely.union_all(geo(got['corridor'])).buffer(3)
+        if states.beyond(self.box):  # few states map road reserves: 10 m either side of every public street and road
+            streets = [self.m(wkb.loads(r['geometry'])) for r in osm['seg'] if r['class'] in CFG['streets'] and not feas.no_cars(r) and not no_foot(r['access_restrictions'])]
+            self.road = shapely.union_all([self.road, shapely.union_all(streets).buffer(10)])
         self.shut = shapely.union_all(shut) if shut else shapely.Polygon()
         self.cliffs = [g for g in geo(got['cliff']) + [self.m(wkb.loads(r['geometry'])) for r in osm['cliff']] if g.geom_type in ('LineString', 'MultiLineString', 'Polygon', 'MultiPolygon')]
         self.cliff_tree = STRtree(self.cliffs)
@@ -245,6 +281,11 @@ class Area:
                         self.zone_id.append(p['properties']['z'])
         self.missing_tiles = missing
         self.zone_tree = STRtree(self.zone_geo)
+        # Native bush on private land. Nobody may walk there, but a public road runs past it, so it counts for cruises only.
+        self.beside_geo = [self.m(shape(p['geometry'])) for x in range(tx(w), tx(e) + 1) for y in range(ty(nn), ty(s) + 1)
+                           for f in [d / 'private' / f'{x}_{y}.json'] if f.exists() for p in json.loads(f.read_text())['features']]
+        self.beside_geo = [g for whole in self.beside_geo for g in shapely.get_parts(whole)]
+        self.beside_tree = STRtree(self.beside_geo)
 
     def zones_at(self, pts, reach=20):
         """Habitat zone at each point: the map stops 15 m short of private land, so the nearest within `reach` metres counts."""
@@ -254,6 +295,14 @@ class Area:
         q, hit = self.zone_tree.query_nearest(pts, max_distance=reach, all_matches=False)
         for a, b in zip(q, hit):
             out[a] = self.zone_id[b]
+        return out
+
+    def road_zones(self, pts):
+        """Habitat beside a public road: public land's zone, else 'private-bush'."""
+        out = self.zones_at(pts)
+        if self.beside_geo:
+            for i in np.unique(self.beside_tree.query(pts, predicate='dwithin', distance=20)[0]):
+                if out[i] == 'none': out[i] = 'private-bush'
         return out
 
     def build_graph(self):
@@ -301,6 +350,12 @@ class Area:
         creek = np.zeros(len(a), bool)
         if len(self.creeks.geometries):
             creek[np.unique(self.creeks.query(pts, predicate='dwithin', distance=100)[0])] = True
+        if self.shortlist and states.beyond(self.box):
+            # Outside NSW old land boundaries can be 50 m out. A named track the state maps too, that near public land or
+            # a road reserve, is kept for a person to settle (it counts as land of unknown ownership).
+            named = np.array([bool(ways[i]['name']) for i in owner], bool)
+            maybe = np.flatnonzero(foot & gov & named & ~open_land)
+            if len(maybe): open_land[maybe] = shapely.dwithin(self.public, pts[maybe], CFG['looseBoundaryM']) | shapely.dwithin(self.road, pts[maybe], CFG['looseBoundaryM'])
         length = np.hypot(*(self.xy[a] - self.xy[b]).T)
         idx = np.flatnonzero(walk)
         zone = dict(zip(idx, self.zones_at(pts[idx])))
@@ -321,22 +376,34 @@ class Area:
             seg = shapely.linestrings(np.stack([self.xy[a], self.xy[b]], 1))
             blocked[np.unique(STRtree(gates).query(seg, predicate='dwithin', distance=0.7)[0])] = True
         self.gated = blocked
-        drive = defaultdict(list)
-        ok = car & ~blocked & ~shut & (~minor | pub | corr)
-        for k in np.flatnonzero(ok):
-            drive[a[k]].append((b[k], k)); drive[b[k]].append((a[k], k))
-        seed = {n for k in np.flatnonzero(ok) if ways[owner[k]]['class'] in feas.MAIN for n in (a[k], b[k])}
-        seen, todo = set(seed), list(seed)
-        while todo:
-            for v, _ in drive[todo.pop()]:
-                if v not in seen:
-                    seen.add(v); todo.append(v)
+        # A gate on an ordinary road is open by day as a rule and may lock a car in at night. That never leaves a place out
+        # (Lucas, 28 Dec 2026): it is marked, for the big warning. A gate on a track, or one signed private, does stop a car.
+        private = [t['shape'] for t in self.map.things if 'gate' in t['class'] and t['tags'].get('access') in ('private', 'no', 'permit', 'customers')]
+        stops = blocked & np.array([ways[i]['class'] == 'track' for i in owner], bool)
+        if private:
+            stops[np.unique(STRtree(private).query(shapely.linestrings(np.stack([self.xy[a], self.xy[b]], 1)), predicate='dwithin', distance=0.7)[0])] = True
+        def reached(ok):
+            drive = defaultdict(list)
+            for k in np.flatnonzero(ok):
+                drive[a[k]].append((b[k], k)); drive[b[k]].append((a[k], k))
+            seed = {n for k in np.flatnonzero(ok & ~blocked) if ways[owner[k]]['class'] in feas.MAIN for n in (a[k], b[k])}
+            seen, todo = set(seed), list(seed)
+            while todo:
+                for v, _ in drive[todo.pop()]:
+                    if v not in seen:
+                        seen.add(v); todo.append(v)
+            return seen, drive
+        ok = car & ~shut & (~minor | pub | corr)
+        clear, _ = reached(ok & ~blocked)
+        seen, drive = reached(ok & ~stops)
+        ok &= ~stops
         # Where a cruise can drive: from the main road network or the edge of the search box, never past a gate.
-        # Tracks count only in State Forests, where forest roads are open to cars unless signed.
+        # Tracks count in State Forests, where forest roads are open to cars unless signed, and outside NSW where the name
+        # says road: park roads there are often mapped as tracks (Mount Lewis Road). A person settles whether cars are allowed.
         forest = shapely.union_all([g for g, _ in self.forests])
         shapely.prepare(forest)
-        track = np.array([ways[i]['class'] == 'track' and bool(ways[i]['name']) and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner], bool) & shapely.contains_xy(forest, mid[:, 0], mid[:, 1])
-        ok |= track & ~blocked & ~shut
+        track = np.array([ways[i]['class'] == 'track' and bool(ways[i]['name']) and not ways[i]['noCars'] and not ways[i]['noFoot'] for i in owner], bool) & (shapely.contains_xy(forest, mid[:, 0], mid[:, 1]) | np.array([park_road(ways[i], self.beyond_nsw) for i in owner], bool))
+        ok |= track & ~stops & ~shut
         w, s, e, n = self.box
         (x0, y0), (x1, y1) = np.array([w, s]) * self.K, np.array([e, n]) * self.K
         rim = (mid[:, 0] < x0 + 500) | (mid[:, 0] > x1 - 500) | (mid[:, 1] < y0 + 500) | (mid[:, 1] > y1 - 500)
@@ -365,7 +432,8 @@ class Area:
             roads = [ways[owner[k]] for _, k in drive[street]]
             lot = [i for i in self.lot_tree.query(Point(self.xy[n]), predicate='dwithin', distance=L['lotM'])] if lots else []
             # In towns a secondary road with a town speed limit has kerb parking or a side street beside it.
-            if any(r['class'] in ('trunk', 'primary') or (r['class'] == 'secondary' and not (self.shortlist and 0 < r['speed'] <= 60)) or (r['speed'] >= 80 and not self.shortlist) for r in roads) and not lot:
+            main = any(r['class'] in ('trunk', 'primary') or (r['class'] == 'secondary' and not (self.shortlist and 0 < r['speed'] <= 60)) or (r['speed'] >= 80 and not self.shortlist) for r in roads) and not lot
+            if main and not self.shortlist:
                 self.why['trail starts on a main road with no mapped car park'] += 1
                 continue
             road = next((r['name'] for r in roads if r['name']), '')
@@ -374,7 +442,7 @@ class Area:
                 c = self.lots[lot[0]].centroid
                 if c.distance(Point(pin)) <= L['lotM']:
                     pin = np.array([c.x, c.y])
-            self.heads[n] = {'lot': bool(lot), 'road': road, 'pin': pin}
+            self.heads[n] = {'lot': bool(lot), 'road': road, 'pin': pin, 'gate': street not in clear, 'main': main}
 
     def beside_houses(self, pts):
         """Quick form of feasibility/houses.py, for every track at once: two or more homes within 50 m, or homes on
@@ -452,9 +520,16 @@ class Area:
         return bool(self.cliffs) and len(self.cliff_tree.query(Point(xy), predicate='dwithin', distance=r)) > 0
 
     def walks(self):
-        used, out, queue = set(), [], []
-        cache = {}
-        for h in self.heads:
+        # Starts on a main road with no mapped car park come last: they only add walks no better start gives.
+        # A missing car park never leaves a place out (Lucas), but someone has to find where to stop.
+        used, out = set(), []
+        for main in (False, True):
+            self.walks_from([h for h, v in self.heads.items() if v['main'] == main], used, out)
+        return out
+
+    def walks_from(self, heads, used, out):
+        queue, cache = [], {}
+        for h in heads:
             b = self.best_from(h, used)
             if b:
                 heapq.heappush(queue, (-b[0], int(h), 0))
@@ -481,7 +556,6 @@ class Area:
             else:
                 self.why[why] += 1
                 self.failed.append((why, shapely.points([self.xy[n] for n in cache[h][1]])))
-        return out
 
     def walk_record(self, head, nodes, ks, used):
         es = [self.edges[k] for k in ks]
@@ -523,7 +597,7 @@ class Area:
         score = 10 * sum(v / total * CFG['zoneWeight'][z] for z, v in zones.items())
         return {
             'id': spot['id'], 'kind': 'walk', 'name': name, 'road': info['road'], 'location': dict(zip(('lat', 'lng'), centre)),
-            'parking': {**spot['parking'], 'mappedCarPark': info['lot']}, 'distanceKm': spot['difficulty']['distanceKm'],
+            'parking': {**spot['parking'], 'mappedCarPark': info['lot'], 'gateOnTheWay': info['gate'], 'mainRoad': info['main']}, 'distanceKm': spot['difficulty']['distanceKm'],
             'habitatMix': mix, 'habitatScore': round(score, 1), 'habitats': len([z for z in zones if z != 'none' and zones[z] / total > 0.05]),
             'creekPct': round(100 * share(lambda e: e['creek'])), 'land': place, 'site': next((p['site'] for g, p in self.reserves if p['name'] == place[0] and p['site']), None),
             'twoMapsPct': round(100 * gov), 'namedPct': round(100 * named[0] / total), 'nearCliffM': round(sum(e['len'] for e in es if e['cliff'])),
@@ -535,7 +609,7 @@ class Area:
         found = Counter()
         for p in pts[::3]:
             for g, a, ok in self.parks:
-                if ok and g.dwithin(p, 6): found[a.get('NAME')] += 1; break
+                if ok and g.dwithin(p, 6): found[park_name(a.get('NAME'))] += 1; break
             else:
                 for g, a in self.forests:
                     if g.dwithin(p, 6): found[f"{(a.get('stateforestname') or '').title()} State Forest"] += 1; break
@@ -584,10 +658,11 @@ class Area:
         """Quiet public roads through habitat, one spot for each good stretch. Reasons are in README.md."""
         by_name = defaultdict(list)
         for w in self.map.ways:
-            quiet = (w['class'] in ('secondary', 'tertiary', 'unclassified', 'residential') and w['speed'] < L['cruiseTooFast']) or (w['class'] == 'track' and any(f.intersects(w['g']) for f, _ in self.forests))
+            quiet = (w['class'] in ('secondary', 'tertiary', 'unclassified', 'residential') and w['speed'] < L['cruiseTooFast']) or (w['class'] == 'track' and (park_road(w, self.beyond_nsw) or any(f.intersects(w['g']) for f, _ in self.forests)))
             if w['name'] and quiet and not w['noCars'] and not w['noFoot'] and w['g'].geom_type == 'LineString':
                 by_name[w['name']].append(w)
         out, step = [], 200
+        self.patchy = []
         for name, ws in by_name.items():
             for g in shapely.get_parts(shapely.line_merge(shapely.union_all([w['g'] for w in ws]))):
                 if g.length < L['cruiseMinM']:
@@ -598,7 +673,7 @@ class Area:
                 keep = np.hypot(*d.T) > 0
                 p, d = p[keep], d[keep]
                 side = np.stack([-d[:, 1], d[:, 0]], 1) / np.hypot(*d.T)[:, None] * 80
-                left, right = self.zones_at(shapely.points(p + side)), self.zones_at(shapely.points(p - side))
+                left, right = self.road_zones(shapely.points(p + side)), self.road_zones(shapely.points(p - side))
                 sides = np.array([(a != 'none') + (b != 'none') for a, b in zip(left, right)])
                 # A gate or a no-entry area ends the stretch: nothing past it counts.
                 reach = np.zeros(len(p), bool)
@@ -607,6 +682,8 @@ class Area:
                 stretches = best_stretches(sides, reach, L['cruiseMinM'] // step, L['cruiseMinBothSides'], L['cruiseMaxM'] // step)
                 if not stretches:
                     self.why['road without enough bush beside it' if reach.mean() > 0.5 else 'road behind a gate or in a no-entry area'] += 1
+                    if reach.mean() > 0.5 and (sides > 0).mean() >= CFG['patchyBushMin']:
+                        self.patchy.append({'name': name, 'at': self.ll(p[len(p) // 2]), 'km': round(g.length / 1000, 1), 'bushPct': round(100 * float((sides > 0).mean())), 'bothSidesPct': round(100 * float((sides == 2).mean()))})
                 for start, end in stretches:
                     pts = p[start:end + 1]
                     part = LineString(pts)
@@ -616,11 +693,16 @@ class Area:
                     lots = self.lot_tree.query(part, predicate='dwithin', distance=60) if self.lots else []
                     zones = Counter(left[start:end + 1] + right[start:end + 1])
                     n = sum(zones.values())
+                    homes = len(np.unique(self.homes.query(part, predicate='dwithin', distance=L['cruiseHomeM']))) / (part.length / 1000)
+                    if zones['private-bush'] > 0.25 * n and homes > L['cruiseHomesPerKm']:
+                        self.why['road past homes, not through open country'] += 1
+                        continue
                     near = [w for w in ws if w['g'].dwithin(part, 5)]
+                    gate = bool(self.gates) and any(g.dwithin(part, 5) for g in self.gates)
                     out.append({'id': 'area-cruise-' + hashlib.sha1(repr((name, self.ll(p[start]))).encode()).hexdigest()[:10], 'kind': 'cruise', 'name': f'{name} cruise', 'road': name,
                                 'location': dict(zip(('lat', 'lng'), self.ll(p[(start + end) // 2]))), 'distanceKm': round(part.length / 1000, 1),
                                 'habitatMix': {z: round(100 * v / n) for z, v in zones.most_common()}, 'habitatScore': round(10 * sum(v / n * CFG['zoneWeight'][z] for z, v in zones.items()), 1),
-                                'bushBothSidesPct': round(100 * float((sides[start:end + 1] == 2).mean())), 'mappedStop': bool(len(lots)), 'throughRoad': any(w['class'] == 'secondary' for w in near), 'forestTrack': any(w['class'] == 'track' for w in near),
+                                'bushBothSidesPct': round(100 * float((sides[start:end + 1] == 2).mean())), 'privateBushPct': round(100 * zones['private-bush'] / n), 'homesPerKm': round(homes, 1), 'gateOnRoad': gate, 'mappedStop': bool(len(lots)), 'throughRoad': any(w['class'] == 'secondary' for w in near), 'forestTrack': any(w['class'] == 'track' for w in near),
                                 'topSpeed': max((w['speed'] for w in near), default=0), 'land': self.land(shapely.points(pts)), 'path': [self.ll(x) for x in part.coords]})
         return out
 
@@ -631,7 +713,7 @@ def coverage(area, spots):
     line = lambda path: LineString([(b * area.K[0], a * area.K[1]) for a, b in path])
     live = [(r['id'], line(o['path'])) for r in routes for o in r['options'] if len(o['path']) > 1]
     mine = [(r['id'], line(r['path'])) for r in spots]
-    places = [(g, 'npws:' + (a.get('NAME') or ''), a.get('NAME'), 'park', ok) for g, a, ok in area.parks]
+    places = [(g, 'npws:' + (a.get('NAME') or ''), park_name(a.get('NAME')), 'park', ok) for g, a, ok in area.parks]
     places += [(g, 'forest:' + str(a.get('stateforestname')), f"{(a.get('stateforestname') or '').title()} State Forest", 'forest', True) for g, a in area.forests]
     parks = shapely.union_all([g for g, *_ in places]) if places else shapely.Polygon()
     places += [(g, 'osm:' + p['id'], p['name'], 'reserve', True) for g, p in area.reserves if g.area and g.intersection(parks).area < 0.5 * g.area]
@@ -668,6 +750,39 @@ def coverage(area, spots):
         else: rec['why'] = whys.most_common(1)[0][0] if whys else 'no single walk of 250 m each way'
         out.append(rec)
     return out
+
+
+def trails(area, spots):
+    """Named tracks through 300 m or more of bush that no walk here and no live route follows: leads for a person, never a verdict."""
+    routes = json.loads((ROOT / 'data' / 'routes.json').read_text())['routes']
+    line = lambda path: LineString([(b * area.K[0], a * area.K[1]) for a, b in path])
+    done = STRtree([g for g in [line(o['path']) for r in routes for o in r['options'] if len(o['path']) > 1] + [line(r['path']) for r in spots if r['kind'] == 'walk'] if g.intersects(shapely.box(*(np.array(area.box) * np.tile(area.K, 2))))])
+    by, t = defaultdict(list), area.tracks
+    for k, e in area.edges.items():
+        if e['name'] and (e['open'] or e['gov']): by[e['name']].append(k)
+    out = []
+    for name, ks in by.items():
+        mid = shapely.points(t['mid'][ks])
+        size = np.array([area.edges[k]['len'] for k in ks])
+        bush = np.array([area.edges[k]['zone'] != 'none' for k in ks])
+        if size[bush].sum() < 300: continue
+        near = np.zeros(len(ks), bool)
+        if len(done.geometries): near[np.unique(done.query(mid, predicate='dwithin', distance=25)[0])] = True
+        if size[near].sum() > 0.25 * size.sum(): continue
+        ends = [area.heads[n]['road'] or 'car park' for k in ks for n in (t['a'][k],) if n in area.heads]
+        out.append({'name': name, 'at': area.ll(t['mid'][ks][np.flatnonzero(bush)[0]]), 'trackM': round(float(size.sum())), 'bushM': round(float(size[bush].sum())),
+                    'cliffM': round(float(sum(area.edges[k]['len'] for k in ks if area.edges[k]['cliff']))), 'meetsRoad': ends[0] if ends else '', 'land': area.land(mid[bush])[:2]})
+    return out
+
+
+def bush_track(area):
+    """Every 0.001 degree square with public track in bush that a walker can get to from a road, for progress.py."""
+    reach, todo = set(area.heads), list(area.heads)
+    while todo:
+        for v, k in area.adj[todo.pop()]:
+            if v not in reach and area.edges[k]['open']: reach.add(v); todo.append(v)
+    t = area.tracks
+    return sorted({tuple(round(v * 1000) for v in area.ll(t['mid'][k])) for k, e in area.edges.items() if e['open'] and e['zone'] != 'none' and t['a'][k] in reach})
 
 
 def best_stretches(sides, reach, least, both, most):
@@ -707,12 +822,12 @@ def main():
     area.failed += [('too steep for a night walk', shapely.points([(b * area.K[0], a_ * area.K[1]) for a_, b in r['path']])) for r in walks if r['id'] not in flat]
     area.took['walks'] = round(time.time() - t)
     found += area.cruises()
-    alerts = json.loads((ROOT / 'data' / 'park-alerts.json').read_text())['alerts']
+    alerts = [x for f in ('park-alerts', 'state-alerts') for x in json.loads((ROOT / 'data' / f'{f}.json').read_text())['alerts']]
     access = {x.get('npwsPark'): x for x in json.loads((ROOT / 'data' / 'access.json').read_text())['access'] if x.get('npwsPark')}
     kept = []
     for r in found:
         r['tier'] = 'unchecked'
-        mine = [x for x in alerts if x['park'] in r['land']]
+        mine = [x for x in alerts if x['park'].lower() in {(n or '').lower() for n in r['land']}]
         key = ' '.join(w for w in re.split(r'\W+', r['name']) if w)
         if any(len(key) > 6 and key.lower() in f"{x['title']} {x['text']}".lower() for x in mine):
             area.why['named in a current NPWS closure notice'] += 1
@@ -727,9 +842,10 @@ def main():
     kept.sort(key=lambda r: -r['habitatScore'])
     doc = {'schemaVersion': 1, 'built': date.today().isoformat(), 'centre': [a.lat, a.lng], 'radiusKm': a.km, 'tier': 'unchecked',
            'seconds': {**area.took, 'total': round(time.time() - t0)}, 'missingHabitatTiles': area.missing_tiles, 'leftOut': dict(area.why.most_common()), 'spots': kept}
-    if a.reserves: doc['places'] = coverage(area, kept)
+    if a.reserves: doc['places'], doc['trails'] = coverage(area, kept), trails(area, kept)
+    doc['bushTrack'], doc['patchyRoads'] = bush_track(area), area.patchy
     Path(a.out).write_text(json.dumps(doc, separators=(',', ':'), default=lambda x: x.item()))
-    print(json.dumps({**{k: v for k, v in doc.items() if k not in ('spots', 'places')}, 'walks': sum(r['kind'] == 'walk' for r in kept), 'cruises': sum(r['kind'] == 'cruise' for r in kept),
+    print(json.dumps({**{k: v for k, v in doc.items() if k not in ('spots', 'places', 'trails', 'bushTrack', 'patchyRoads')}, 'walks': sum(r['kind'] == 'walk' for r in kept), 'cruises': sum(r['kind'] == 'cruise' for r in kept),
                       'strong': sum(r.get('confidence') == 'strong' for r in kept)}, indent=1))
 
 

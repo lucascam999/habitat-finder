@@ -395,6 +395,8 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
   const season = dst ? 'daylight saving' : 'standard time';
   const otherLine = other && (other.close !== h.close || other.open !== h.open)
     ? ` In ${dst ? 'standard time' : 'daylight saving'} it is ${gateClock(other.close)} to ${gateClock(other.open)}.` : '';
+  // Western Australia and Queensland have no daylight saving, and some gates keep one time all year.
+  const when = otherLine ? ` (${season})` : '';
   const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
   // Spots usable only while the gate or park is open (data thread field, optional).
   const only = spot.openHoursOnly;
@@ -411,27 +413,27 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
         text: spot.parking?.insideGate
-          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight (${season}).${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
-          : `Tonight (${season}) only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight${when}.${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
+          : `Tonight${when} only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
     return {
       kind: 'whole-park', level: 'note',
       title: `Park closes at ${gateClock(h.close)}`,
-      text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherClose}${access.npwsPark ? ' NPWS says entering after close is an offence.' : ''}${locks ? ` ${locks}` : ''}`
+      text: `Tonight${when} the park closes at ${gateClock(h.close)}.${otherClose}${access.npwsPark ? ' NPWS says entering after close is an offence.' : ''}${locks ? ` ${locks}` : ''}`
     };
   }
   if (access.closure === 'vehicle-gate') {
     return {
       kind: 'vehicle-gate', level: 'warn',
       title: `Vehicle gate locked ${tonight}`,
-      text: `Tonight (${season}) the gate locks at ${gateClock(h.close)}.${otherLine} Be out before it locks: cruising past the gate stops then. Never park inside the gate.` + outBy
+      text: `Tonight${when} the gate locks at ${gateClock(h.close)}.${otherLine} Be out before it locks: cruising past the gate stops then. Never park inside the gate.` + outBy
     };
   }
   return {
     kind: 'whole-park', level: 'warn',
     title: `Whole park closed ${tonight}`,
-    text: `Tonight (${season}) the park closes at ${gateClock(h.close)}.${otherLine} Entering after close is an offence.`
+    text: `Tonight${when} the park closes at ${gateClock(h.close)}.${otherLine} Entering after close is an offence.`
       + (access.roadCruiseLegal ? ' Through public roads stay open to drive, but do not stop or walk in.' : ' No cruising after close.') + outBy
   };
 }

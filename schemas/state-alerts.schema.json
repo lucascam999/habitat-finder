@@ -13,7 +13,7 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "state": {
-          "enum": ["VIC", "QLD", "SA", "ACT"]
+          "enum": ["VIC", "QLD", "SA", "WA", "ACT"]
         },
         "park": {
           "type": "string",

@@ -17,12 +17,15 @@ back a list of features with the properties listed. Return everything in the
 box: `where` is applied here. A layer the state has no map for must raise
 NoMap: "nothing here" and "nobody has mapped this" are never the same answer.
 It may also have:
-- dem(box, path): write a ground model, metres, EPSG:28356, about 5 m cells, and return
+- dem(box, path): write a ground model, metres, EPSG:28356 (national.py's grid() in the far west), about 5 m cells, and return
   True, or return False when there is none.
 - ground(box): {'public': [shape], 'private': [shape], 'lots': [shape], 'veg': [(shape, zone id or None, community, formation)]}
   for the habitat map. public is land anyone may walk on, private is housing and
   business land, lots are house lots; the last two are cut out of it with a
   margin.
+- public(box): features anyone may walk on, forests(box): state forests, each with
+  stateforestname, and road_land(box): road reserves. Only the area finder (scripts/areas) asks. Without them it reads
+  public land from ground(), which is much slower, and names no forest.
 - no_entry(box): shapes nobody may walk into; aboriginal_places(box): shapes of
   declared places, or None when the state keeps its list private (saved as
   "no-list"). Needs both, or no spot in that state can be checked.

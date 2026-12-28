@@ -41,3 +41,13 @@ test('the finder has a worth for every kind of habitat on the map, so a new one 
   assert.ok(kinds.length > 3);
   for (const k of kinds) assert.equal(typeof cfg.zoneWeight[k], 'number', k);
 });
+
+test('crocodiles, hours, gates, Aboriginal sites and unmapped car parks never count as a reason to leave a place out', () => {
+  const src = readFileSync(new URL('../../scripts/areas/progress.py', import.meta.url), 'utf8');
+  const allowed = src.match(/^ALLOWED = \{(.*?)\}/ms)[1];
+  const never = src.match(/^NEVER = \{(.*?)\}/ms)[1];
+  for (const r of ['crocodiles', 'closing hours', 'gate may lock', 'aboriginal site', 'no car park mapped', 'few records']) {
+    assert.ok(never.includes(`'${r}'`), r);
+    assert.ok(!allowed.includes(`'${r}'`), r);
+  }
+});

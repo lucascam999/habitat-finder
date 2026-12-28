@@ -90,6 +90,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: mkdir -p /tmp/sa-maps && gh release download habitat-data -p sa-maps.tar -O - | tar -xf - -C /tmp/sa-maps
+      - name: Fetch the OpenStreetMap files for the states read from it (made by osm-maps.yml)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p /tmp/osm-maps && gh release download habitat-data -p osm-maps.tar -O - | tar -xf - -C /tmp/osm-maps
       - name: Build tiles
         env:
           VIC_VEG: /tmp/vic-evc.parquet

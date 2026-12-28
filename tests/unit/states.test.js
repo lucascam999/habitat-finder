@@ -37,7 +37,8 @@ test('every state with maps set up has its own wording and credits', () => {
     const f = `scripts/states/${state.toLowerCase()}.py`;
     if (!existsSync(f)) continue;
     const text = readFileSync(f, 'utf8');
-    for (const name of ['def roads', 'def contours', 'def creeks', 'def water_areas', 'def falls', 'def estuary', 'def salt_marsh', 'def estate', 'def zoning', 'def lots', 'def geology', 'def fires', 'def no_entry', 'def aboriginal_places', 'def pollution_sources', 'def locality', 'def ground', 'SOURCES = ', 'CREDITS = ']) assert.ok(text.includes(name), `${f} has no "${name}"`);
+    // Its own function, or one it takes from osm.py or national.py.
+    for (const name of ['roads', 'contours', 'creeks', 'water_areas', 'falls', 'estuary', 'salt_marsh', 'estate', 'zoning', 'lots', 'geology', 'fires', 'no_entry', 'aboriginal_places', 'pollution_sources', 'locality', 'ground', 'SOURCES', 'CREDITS']) assert.match(text, new RegExp(`^(def ${name}\\(|[\\w, ]*\\b${name}\\b[\\w, ]* = )`, 'm'), `${f} has no "${name}"`);
   }
 });
 
@@ -53,6 +54,8 @@ test('clock note: only where the local clock differs from Sydney that night', ()
   assert.equal(clockNote({}, '2026-12-27'), null);
   assert.equal(clockNote({ state: 'VIC' }, '2026-12-27'), null);
   assert.match(clockNote({ state: 'QLD' }, '2026-12-27'), /Clocks in Queensland are an hour behind/);
+  assert.match(clockNote({ state: 'WA' }, '2026-12-27'), /Times here are local. Clocks in Western Australia are 3 hours behind Sydney/);
+  assert.match(clockNote({ state: 'SA' }, '2026-12-27'), /South Australia are 30 minutes behind the times shown here/);
   assert.equal(clockNote({ state: 'QLD' }, '2026-07-01'), null, 'no daylight saving in winter');
 });
 

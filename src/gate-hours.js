@@ -2,6 +2,7 @@
 // West Head Rd): when to be out by, and whether a drive still fits today.
 // Pure functions, no DOM.
 import { CRUISE_KMH, cruiseOption } from './cruise.js';
+import { stateOf } from './states.js';
 
 /** Is daylight saving on in Sydney at this moment? */
 export function sydneyDst(now = new Date()) {
@@ -24,8 +25,8 @@ export function driveMin(route) {
   return o ? (o.lengthKm * (o.return === 'same-way' ? 2 : 1) / CRUISE_KMH) * 60 : 0;
 }
 
-const sydneyMin = (now) => {
-  const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Australia/Sydney', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now).split(':').map(Number);
+const localMin = (now, timeZone) => {
+  const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now).split(':').map(Number);
   return h * 60 + m;
 };
 
@@ -36,6 +37,6 @@ const sydneyMin = (now) => {
  */
 export function timeLeft(spot, access, route, now = new Date()) {
   const end = outByMin(spot, access, now);
-  const at = sydneyMin(now);
+  const at = localMin(now, stateOf(spot).timeZone);
   return end !== null && at + driveMin(route) <= end ? { startMin: Math.floor(at / 30) * 30, endMin: end } : null;
 }

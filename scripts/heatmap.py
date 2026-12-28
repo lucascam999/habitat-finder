@@ -41,8 +41,9 @@ SOUTH, NORTH, WEST, EAST = -44.0, -10.0, 112.8, 154.0  # all of Australia; only 
 CELL = 0.04
 H, W = round((NORTH - SOUTH) / CELL), round((EAST - WEST) / CELL)
 BROAD = 5  # squares across a 0.2 degree pool
-# Split where some names start to mean another animal (species-ranges.py): the South Australian border, the Otways, lowland Victoria, the Mallee, about Taree on the coast, 30 S, the Queensland border, west of the ranges, 23 S, where the far-north species start, and 18.5 S, where carpet pythons change.
-BOXES = [(-38.2, -26.0001, 129.0, 140.9999),
+# Split where some names start to mean another animal (species-ranges.py): the Western Australian and South Australian border, the Otways, lowland Victoria, the Mallee, about Taree on the coast, 30 S, the Queensland border, west of the ranges, 23 S, where the far-north species start, and 18.5 S, where carpet pythons change.
+BOXES = [(-35.6, -26.0001, 112.8, 128.9999), (-26.0, -13.4001, 112.8, 128.9999),
+         (-38.2, -26.0001, 129.0, 140.9999),
          (-39.2, -38.2001, 141.0, 142.9999), (-39.2, -38.2001, 143.0, 144.3999), (-39.2, -38.2001, 144.4, 148.2999),
          (-38.2, -37.2001, 141.0, 148.2999), (-38.2, -37.2001, 148.3, 153.7999),
          (-37.2, -34.2001, 141.0, 143.4999), (-37.2, -34.2001, 143.5, 145.1999), (-34.2, -32.0001, 141.0, 145.1999),
@@ -148,7 +149,7 @@ def trim(rows):
 
 
 def build(sp, effort, mask):
-    raw = grid(ranges.where(sp, BOXES))
+    raw = grid(' OR '.join(ranges.where(sp, BOXES)))
     records = int(raw.sum())
     broad = bool(sp.get('threatened')) or records < THIN
     kind = effort['frog' if sp['taxon'] == 'frog' else 'reptile']
