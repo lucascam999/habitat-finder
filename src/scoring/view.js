@@ -18,6 +18,9 @@ export function pct(p) {
   return Math.min(99, Math.max(1, Math.round(p * 100)));
 }
 
+/** A species' chance in words: under 1% is said, not rounded up. */
+export const chanceText = (s) => (s.chance > 0 && s.chance < 0.01 ? 'under 1%' : `${s.pct}%`);
+
 function fmt(v, input) {
   if (v === null || v === undefined) return '?';
   if (input === 'moonlight') return v < 0.05 ? 'Moon down' : `Moonlight ${Math.round(v * 100)}%`;

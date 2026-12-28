@@ -80,14 +80,15 @@ function weatherByKind(rows) {
  * @param {{day: object|null, night: object|null}} o.sites
  * @param {(id: string) => string} o.taxonOf
  * @param {(table: string) => number|null} [o.bestOf]
- * @param {{part: string, kind: string}} o.start   Box to open on.
+ * @param {{part: string, kind: string, only?: {notable: string, likely: string}}} o.start   Box to open on, and the filter over each row of photos (kept here as it changes).
  * @param {(box: {part: string, kind: string}) => void} [o.onPick]
  * @param {((box: {part: string, kind: string}) => void)|null} [o.onBest]  Opens the best potential score screen; null when the spot's region has none yet.
  * @param {(box: object) => object|null} o.whyOf   whySpot() for a box.
  * @param {(part: string) => object[]} o.speciesOf  spotView().allSpecies for an outing.
- * @param {(items: object[], first: number) => Node} o.chanceList  speciesChanceList for this spot's night.
+ * @param {(items: object[]) => object[]} o.notableOf  pickNotable() for this spot and phone.
+ * @param {(items: object[]) => Node} o.moreList  The closed list of the species without a photo.
  */
-export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBest = null, whyOf, speciesOf, chanceList, photosOf, onOpenSpecies }) {
+export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBest = null, whyOf, speciesOf, notableOf, moreList, photosOf, onOpenSpecies }) {
   const rows = scoreBoxes(score, sites, taxonOf, bestOf);
   const box = firstBox(rows, start);
   if (!box) return null;
@@ -102,6 +103,45 @@ export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBes
     line.addEventListener('click', () => onBest({ part: b.part, kind: b.kind }));
     return line;
   };
+
+  // Three notable, three most likely, the rest behind a drop-down (Lucas, 29 Dec
+  // 2026). Each row has its own filter; under a Frogs, Lizards or Snakes box
+  // everything is that kind already. No species is in both rows.
+  const only = (start.only ??= { notable: 'all', likely: 'all' });
+  function photoRows(b, chance, vetoed, kind) {
+    if (!chance.length) return null;
+    const box = el('div', { class: 'ss-photos' });
+    const kinds = kind ? [] : FILTER_KINDS.filter((k) => chance.some((s) => taxonOf(s.id) === k.taxon));
+    const chosen = (row) => kinds.find((k) => k.id === only[row]) ?? null;
+    const through = (row) => { const k = chosen(row); return k ? chance.filter((s) => taxonOf(s.id) === k.taxon) : chance; };
+    const chips = (row, label) => (kinds.length < 2 ? null : el('div', { class: 'ss-kinds', role: 'group', 'aria-label': label }, ...[null, ...kinds].map((k) => {
+      const chip = el('button', { type: 'button', class: 'chip', 'data-only': `${row}-${k?.id ?? 'all'}`, 'aria-pressed': String(k === chosen(row)) }, k?.label ?? 'All');
+      chip.addEventListener('click', () => { only[row] = k?.id ?? 'all'; draw(); box.querySelector(`[data-only="${chip.dataset.only}"]`)?.focus({ preventScroll: true }); });
+      return chip;
+    })));
+    // Coloured as in every list, unless they show a safe outing instead of this one.
+    // Made once each, so a photo already on screen stays put when a filter changes.
+    const made = new Map();
+    const pic = (s) => {
+      if (!made.has(s)) made.set(s, speciesPics([{ ...s, go: vetoed ? null : goFor(s.chance, { speciesId: s.id, spotBest: s.best }, score.night) }], { photosOf, onOpenSpecies }).firstChild);
+      return made.get(s);
+    };
+    const pics = (list) => el('div', { class: 'why-row' }, ...list.map(pic));
+    const safe = vetoed ? ` on a safe ${b.part}` : '';
+    function draw() {
+      const open = box.querySelector('.sc-more')?.open;
+      const notable = notableOf(through('notable'));
+      const rest = through('likely').filter((s) => !notable.includes(s));
+      const more = rest.length > FIRST ? moreList(rest.slice(FIRST)) : null;
+      if (more && open) more.open = true;
+      box.replaceChildren(
+        el('div', { class: 'why-notable', 'data-photos': 'notable' }, el('div', { class: 'why-sub' }, `Notable species to look for${safe}`), chips('notable', 'Notable species'), pics(notable)),
+        ...(rest.length || chosen('likely') ? [el('div', { class: 'why-notable', 'data-photos': 'likely' }, el('div', { class: 'why-sub' }, `Most likely${safe}`, el('small', {}, 'Estimated chance in 2 hours, never a guarantee')), chips('likely', 'Most likely species'),
+          rest.length ? pics(rest.slice(0, FIRST)) : el('p', { class: 'meta' }, 'All of them are in the photos above.'), more)] : []));
+    }
+    draw();
+    return box;
+  }
 
   function show(b) {
     for (const [x, node] of buttons) node.setAttribute('aria-pressed', String(x === b));
@@ -118,20 +158,12 @@ export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBes
     const table = byKind ? weatherByKind(byKind) : ideal?.rows.length ? weatherTable(ideal, b.part) : null;
     // The table says the weather, so the reasons need not.
     const reasons = (why?.reasons ?? []).filter((r) => byKind || !table || !WEATHER.has(r.id));
-    const safe = vetoed ? ` on a safe ${b.part}` : '';
-    const byId = new Map(mine.map((s) => [s.id, s]));
-    // Coloured as in every list, unless they show a safe outing instead of this one.
-    const pics = (kind ? chance.slice(0, FIRST) : why?.notable ?? []).map(({ id, name, pct: p, threatened, level }) => ({ id, name, pct: p, threatened, level, go: vetoed || !byId.has(id) ? null : goFor(byId.get(id).chance, { speciesId: id, spotBest: byId.get(id).best }, score.night) }));
-    const list = kind ? (chance.length > FIRST ? chanceList(chance, 0) : null) : chance.length ? chanceList(chance, FIRST) : null;
-    const estimate = el('small', {}, 'Estimated chance in 2 hours, never a guarantee');
     under.dataset.under = `${b.part}-${b.kind}`;
     under.replaceChildren(...[
       el('h3', {}, `${nameOf(b)} ${WORD[b.part]}`),
       bestLine(b),
       reasons.length ? whyList({ reasons }) : null,
-      pics.length ? el('div', { class: 'why-notable' }, el('div', { class: 'why-sub' }, kind ? `Most likely${safe}` : why.notableTitle, kind ? estimate : null), speciesPics(pics, { photosOf, onOpenSpecies })) : null,
-      !kind && why?.notableNote ? el('p', { class: 'meta' }, why.notableNote) : null,
-      list && !kind ? el('div', { class: 'why-notable' }, el('div', { class: 'why-sub' }, `Most likely${safe}`, estimate), list) : list,
+      photoRows(b, chance, vetoed, kind),
       table ? el('div', { class: 'why-notable' }, table) : null
     ].filter(Boolean));
   }

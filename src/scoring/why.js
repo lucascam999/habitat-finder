@@ -1,5 +1,5 @@
-// "Why this spot": two or three plain reasons behind a spot's score today, and
-// a few notable species with a fair chance there (Lucas, 26 Dec 2026).
+// "Why this spot": two or three plain reasons behind a spot's score today
+// (Lucas, 26 Dec 2026). The species shown under them are picked in notable.js.
 //
 // Every reason is read back from the score that is on screen, never stored:
 // - habitat: what is mapped along this spot's own route (never what a species
@@ -11,25 +11,19 @@
 // or a Frogs, Lizards or Snakes filter on, only those animals are looked at.
 // Pure functions, no DOM. docs/research/scoring-model.md, "Why this spot".
 import { kindOf, kindWho } from '../animals.js';
-import { DAY_SCALE, PARTS, SCALE, novelty, worthOf } from './site.js';
+import { DAY_SCALE, PARTS, SCALE, worthOf } from './site.js';
 import { DAY_GROUP, PART_GROUPS, partChance, partOfGroup, partVetoes } from './day.js';
 import { goFor, siteGo } from './go.js';
-import { pct } from './view.js';
-import { levelOf } from '../status.js';
 
 /** Judgement calls: what counts as worth saying. */
 export const WHY = Object.freeze({
   reasons: 3,
-  notable: 3,
   goodFrom: 0.8, // a multiplier at least this high helps...
   swing: 0.25, // ...if it could have been this much lower
   badTo: 0.7, // a multiplier this low holds a group back
   minPoints: 0.3, // points out of 10 a drawback must cost to be mentioned
   goodSpotPct: 60, // habitat better than this percent of spots in range is a plus
-  weakSpotPct: 40, // and below this a minus
-  minPct: 3, // "a fair chance": at least about 1 walk in 30, as shown on screen
-  frogNovelty: 0.5, // frogs met less often than this are ones you would tell a mate about
-  everydayShare: 0.1 // a species making up this much of all records is no surprise
+  weakSpotPct: 40 // and below this a minus
 });
 
 const NOUN = { frogs: 'frogs', snakes: 'snakes', geckos: 'geckos', [DAY_GROUP]: 'day reptiles' };
@@ -44,22 +38,6 @@ const join = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', '
 const hourOf = (min) => { const h = Math.round(min / 60); return [`${((h + 11) % 12) + 1}`, h % 24 < 12 ? 'am' : 'pm']; };
 /** "8 to 11pm", "11am to 2pm". */
 const span = (w) => { const [a, x] = hourOf(w.startMin); const [b, y] = hourOf(w.endMin); return `${a}${x === y ? '' : x} to ${b}${y}`; };
-
-/**
- * Lizards people go out of their way to see: monitors, dragons, geckos that are
- * not house geckos, blue-tongues and other very large skinks. A judgement call,
- * by family, so it works anywhere.
- */
-const COOL_FAMILIES = new Set(['Varanidae', 'Agamidae', 'Carphodactylidae', 'Diplodactylidae']);
-const BIG_SKINK = /^(Tiliqua|Cyclodomorphus|Bellatorias|Egernia)\b/;
-
-/** Is this a species worth pointing out: exciting, and not one seen on every walk? */
-export function isNotable(sp, profile) {
-  if (!sp || sp.escapee || (profile?.share ?? 0) >= WHY.everydayShare) return false;
-  if (sp.taxon === 'snake') return sp.family !== 'Typhlopidae';
-  if (sp.taxon === 'frog') return sp.family !== 'Bufonidae' && novelty(profile) >= WHY.frogNovelty;
-  return COOL_FAMILIES.has(sp.family) || BIG_SKINK.test(sp.scientificName ?? '');
-}
 
 const count = (n, one, many = `${one}s`) => (n === 1 ? `a ${one}` : `${n} ${many}`);
 
@@ -165,11 +143,10 @@ const hoursText = (h) => { const x = Math.max(0.5, Math.round(h * 2) / 2); retur
  * @param {object|null} [o.route]  Its record in data/routes.json.
  * @param {object|null} [o.check]  Its record in data/spot-habitat.json.
  * @param {number|null} [o.km]   Straight-line km from the start point.
- * @param {string[]} [o.targets] His target species.
  * @param {{speciesId?: string|null, group?: string, parts?: string[]}} [o.filter]
- * @returns {{title: string, weak: boolean, reasons: {id: string, good: boolean, text: string}[], notableTitle: string, notable: object[], part: string}|null}
+ * @returns {{title: string, weak: boolean, reasons: {id: string, good: boolean, text: string}[], part: string}|null}
  */
-export function whySpot({ spot, score, site, speciesById, profiles, route = null, check = null, km = null, targets = [], filter = {} }) {
+export function whySpot({ spot, score, site, speciesById, profiles, route = null, check = null, km = null, filter = {} }) {
   if (!score?.forecast || !site) return null;
   const focus = focusOf(score, site, filter, speciesById);
   const { part, kind } = focus;
@@ -201,7 +178,7 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
   const bad = [];
 
   if (!picks.length) {
-    return { part, weak: true, title: `Weak ${now}${forWho}`, reasons: [{ id: 'none', good: false, text: `The habitat here does not suit ${whom ?? 'much we score'}` }], notableTitle: '', notable: [], notableNote: null };
+    return { part, weak: true, title: `Weak ${now}${forWho}`, reasons: [{ id: 'none', good: false, text: `The habitat here does not suit ${whom ?? 'much we score'}` }] };
   }
 
   // Habitat: the ground measured along this walk, what it suits, and how the spot compares.
@@ -274,21 +251,9 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
       : [...mark(good.slice(0, 2), true), ...mark(bad.slice(0, 1), false), ...mark(good.slice(2), true)];
   const reasons = order.filter((x) => x.text).slice(0, WHY.reasons).map(({ id, good: g, text }) => ({ id, good: g, text }));
 
-  // Notable species: worth pointing out and fairly likely, the best chance
-  // first. On a night over a safety limit, their chance on a good one.
-  const key = vetoes.length ? 'bestDay' : 'today';
-  const cool = kind === 'species' ? [] : picks.filter((p) => Math.round(p.s[key] * 100) >= WHY.minPct && (isNotable(p.sp, p.profile) || targets.includes(p.s.speciesId))).sort((a, b) => b.s[key] - a.s[key]);
-  const notable = variety(cool, WHY.notable).map((p) => ({ id: p.s.speciesId, name: p.sp.commonName, pct: pct(p.s[key]), threatened: Boolean(p.sp.threatened), level: levelOf(p.sp) }));
-
-  // Nothing notable is likely enough: say so, with the best of them.
-  const best = kind === 'species' || notable.length ? null : picks.filter((p) => isNotable(p.sp, p.profile)).sort((a, b) => b.s[key] - a.s[key])[0];
-  const some = picks.some((p) => Math.round(p.s[key] * 100) >= WHY.minPct);
-  const notableNote = best && best.s[key] > 0 ? `${some ? 'Only everyday species have' : `No ${{ snakes: 'snake', frogs: 'frog' }[focus.who] ?? 'animal'} has`} a real chance ${now}. The best ${some ? 'of the others' : 'bet'} is ${best.sp.commonName}, ${best.s[key] < 0.01 ? 'under 1' : pct(best.s[key])}%.` : null;
-
   return {
-    part, weak, reasons, notable, notableNote,
-    title: vetoes.length ? `Why not ${now}${forWho}` : weak ? `Why it is weak ${now}${forWho}` : `Why this spot ${now}${forWho}`,
-    notableTitle: !notable.length ? '' : vetoes.length ? `Notable species on a good ${part}` : 'Notable species to look for'
+    part, weak, reasons,
+    title: vetoes.length ? `Why not ${now}${forWho}` : weak ? `Why it is weak ${now}${forWho}` : `Why this spot ${now}${forWho}`
   };
 }
 
@@ -297,14 +262,4 @@ function leadGroup(picks, key) {
   const t = new Map();
   for (const p of picks) t.set(p.group, (t.get(p.group) ?? 0) + p[key]);
   return [...t].sort((a, b) => b[1] - a[1])[0]?.[0];
-}
-
-/** The first `n`, keeping a place for a second group when one has a fair chance. */
-function variety(xs, n) {
-  const top = xs.slice(0, n);
-  if (top.length === n && new Set(top.map((x) => x.group)).size === 1) {
-    const other = xs.find((x) => x.group !== top[0].group);
-    if (other) top[n - 1] = other;
-  }
-  return top;
 }

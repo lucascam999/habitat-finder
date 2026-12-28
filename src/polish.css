@@ -232,6 +232,15 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .why-list .good i { background: var(--accent-soft); color: var(--on-accent-soft); }
 .why-list .bad i { background: var(--coral-tint); color: var(--coral); }
 .why-notable { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+/* The filter over each row of photos on a spot page (src/spot-scores.js). */
+.ss-kinds { display: flex; gap: 6px; margin-bottom: 10px; }
+.ss-kinds .chip { flex: auto; justify-content: center; min-height: 40px; padding: 0 8px; font: inherit; font-size: 0.8rem; background: var(--panel-2); color: var(--text-soft); cursor: pointer; }
+.ss-kinds .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); font-weight: 600; }
+.ss-photos .sc-more { margin-top: 10px; }
+.ss-photos .sc-more > summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--panel-2); font-size: 0.86rem; font-weight: 600; list-style: none; }
+.ss-photos .sc-more > summary::-webkit-details-marker { display: none; }
+.ss-photos .sc-more > summary::after { content: ''; width: 8px; height: 8px; margin: -4px 2px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ss-photos .sc-more[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 .why-sub { font-size: 0.78rem; font-weight: 600; margin-bottom: 6px; }
 .why-sub small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--muted); }
 .why-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }

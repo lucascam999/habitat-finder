@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createScorer } from '../../src/scores.js';
 import { checkAll } from '../../src/data.js';
-import { groundText, isNotable, weatherText, whySpot, WHY } from '../../src/scoring/why.js';
+import { groundText, weatherText, whySpot, WHY } from '../../src/scoring/why.js';
 import { fakeForecastBody } from '../e2e/fake-forecast.js';
 import { loadFiles, loadSchemas } from './helpers.js';
 
@@ -32,7 +32,6 @@ const whyAt = (scorer, id, time, filter = {}, km = 5) => {
   return whySpot({ spot, score: scorer.rows.get(id).score, site: scorer.site(id, km, time), speciesById, profiles: scorer.profilesAt(spot), route: data.routes.find((r) => r.id === id), check: data['spot-habitat'].find((c) => c.id === id), km, filter: { ...filter, parts: [time] } });
 };
 const textOf = (w) => w.reasons.map((r) => r.text).join(' | ');
-const taxa = (w) => w.notable.map((n) => speciesById.get(n.id));
 const ids = [...warmDry.rows.keys()];
 
 test('every spot gets up to three clean reasons, by day and by night', () => {
@@ -41,18 +40,10 @@ test('every spot gets up to three clean reasons, by day and by night', () => {
       for (const time of ['day', 'night']) {
         const w = whyAt(s, id, time);
         assert.ok(w.reasons.length >= 1 && w.reasons.length <= WHY.reasons, `${id} ${time}`);
-        assert.doesNotMatch(`${w.title} ${textOf(w)} ${w.notableNote ?? ''}`, /undefined|NaN|null/, `${id} ${time}: ${textOf(w)}`);
+        assert.doesNotMatch(`${w.title} ${textOf(w)}`, /undefined|NaN|null/, `${id} ${time}: ${textOf(w)}`);
         assert.ok(w.reasons.every((r) => r.text));
-        assert.ok(w.notable.length <= WHY.notable);
       }
     }
-  }
-});
-
-test('day animals are never notable at night, nor night animals by day', () => {
-  for (const id of ids) {
-    assert.ok(taxa(whyAt(warmDry, id, 'night')).every((sp) => sp.group !== 'dusk'), id);
-    assert.ok(taxa(whyAt(warmDry, id, 'day')).every((sp) => sp.group === 'dusk'), id);
   }
 });
 
@@ -81,26 +72,23 @@ test('the weather reason follows the weather', () => {
   assert.ok(ids.some((id) => /29 mm of rain in the last 3 days suits frogs/.test(textOf(whyAt(wetCool, id, 'night')))));
 });
 
-test('a night over a safety limit leads with it, and gives chances for a good night', () => {
+test('a night over a safety limit leads with it', () => {
   const w = whyAt(gusty, ids[0], 'night');
   assert.equal(w.title, 'Why not tonight');
   assert.match(w.reasons[0].text, /^Gusts up to 55 km\/h/);
   assert.equal(w.reasons[0].good, false);
-  if (w.notable.length) assert.match(w.notableTitle, /good night/);
 });
 
-test('reasons and species follow the filter', () => {
+test('reasons follow the filter', () => {
   for (const id of ids) {
     const snakes = whyAt(warmDry, id, 'night', { group: 'snakes' });
     assert.match(snakes.title, /snakes$/);
-    assert.ok(taxa(snakes).every((sp) => sp.taxon === 'snake'), id);
     assert.doesNotMatch(textOf(snakes), /frogs|geckos|to search/, id);
   }
   const has = ids.find((id) => warmDry.rows.get(id).score.groups.frogs?.species.some((s) => s.speciesId === 'red-crowned-toadlet'));
   const one = whyAt(warmDry, has, 'night', { speciesId: 'red-crowned-toadlet' });
   assert.match(one.title, /Red-crowned Toadlet$/);
   assert.match(textOf(one), /Red-crowned Toadlet/);
-  assert.equal(one.notable.length, 0);
 });
 
 test('a species that lives nowhere at the spot says so', () => {
@@ -114,13 +102,6 @@ test('the drive from home never costs points; a walk in past a locked gate can (
   const trips = (km) => ids.map((id) => whyAt(warmDry, id, 'night', {}, km).reasons.find((r) => r.id === 'trip')).filter(Boolean);
   assert.ok(trips(60).every((r) => !r.good && /^\d+(\.\d)? km walk in each way once the gate locks/.test(r.text)));
   assert.deepEqual(trips(60).map((r) => r.text), trips(3).map((r) => r.text));
-});
-
-test('notable means exciting, not everyday', () => {
-  const profile = (id) => data['activity-profiles'].find((p) => p.id === id);
-  const is = (id) => isNotable(speciesById.get(id), profile(id));
-  for (const id of ['diamond-python', 'giant-burrowing-frog', 'lace-monitor', 'broad-tailed-gecko', 'eastern-blue-tongue']) assert.ok(is(id), id);
-  for (const id of ['common-eastern-froglet', 'perons-tree-frog', 'leaf-green-tree-frog', 'water-dragon', 'asian-house-gecko', 'dark-flecked-garden-skink', 'cane-toad', 'blackish-blind-snake']) assert.ok(!is(id), id);
 });
 
 test('every weather input the scores use has words', () => {
