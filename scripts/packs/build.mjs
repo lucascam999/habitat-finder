@@ -1,6 +1,9 @@
 // Make the packs a phone can download, one per state, from a built site.
 //
-//   node scripts/packs/build.mjs <site-dir> <version> [--photos <dir>]
+//   node scripts/packs/build.mjs <site-dir> <version> [--photos <dir>] [--sample]
+//
+// --sample: the site has only the repo's own map, a piece of Sydney (the checks
+// on GitHub), so a state with no map in it is fine. Never used for the live site.
 //
 // Writes <site-dir>/packs: index.json (the list, asked for each time the app
 // opens) and one file per part, named by its contents. A deploy that changes one
@@ -231,5 +234,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts`);
   for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts`);
   // Nothing but photos may be missing: the live site without its habitat map is not worth downloading.
-  if (Object.values(list.packs).some((x) => !x.parts.length || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
+  if (!process.argv.includes('--sample') && Object.values(list.packs).some((x) => !x.parts.length || !x.spots)) { console.error('a pack came out empty'); process.exit(1); }
 }
