@@ -9,6 +9,7 @@ import { localRecords } from '../../src/frogid-records.js';
 import { lightSchema } from '../../src/route-lines.js';
 import { createScorer } from '../../src/scores.js';
 import { areaUrl, gridKey } from '../../src/scoring/forecast.js';
+import { standIns } from '../../src/scoring/scale.js';
 import { PARK_SPECIES } from '../../src/found-here.js';
 import { SEARCH_FILE, animalLine, buildSpotIndex, findSpots, readMore } from '../../src/spot-search.js';
 import { byArea } from '../../scripts/forecast/by-area.mjs';
@@ -41,6 +42,12 @@ test('the areas together hold every record, once for each area it belongs in', (
   const used = { access: new Set(), subareas: new Set() };
   for (const s of listOf('spots')) { used.access.add(s.accessId); used.subareas.add(s.subareaId); }
   for (const s of AREA_SETS) assert.deepEqual([...got[s]].sort(([a], [b]) => (a < b ? -1 : 1)), listOf(s).filter((x) => !used[s] || used[s].has(x.id)).map((x) => [x.id, x]).sort(([a], [b]) => (a < b ? -1 : 1)), s);
+});
+
+test('an area with no scale of its own brings the one it borrows', () => {
+  const borrowed = standIns(listOf('score-scale'), listOf('regional-profiles'));
+  assert.ok(borrowed.size > 0);
+  for (const [id, record] of borrowed) assert.deepEqual(read(areaFile(id))['score-scale'], [record], id);
 });
 
 test('a spot stays the same object when its area arrives, and is then complete', async () => {
