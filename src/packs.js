@@ -19,6 +19,10 @@ const AT_ONCE = 5;
 // Judgement call: an update up to this size runs by itself on mobile data too.
 // A rebuilt habitat map is bigger, so it waits for Wi-Fi or a tap.
 export const SMALL_UPDATE = 8e6;
+// The app by itself, with no state, must always get onto the phone, or it won't
+// open with no signal. It is about 8 MB and grows with every spot; this only
+// stops a mistake in the build from using up someone's data.
+export const APP_ALONE = 16e6;
 
 /** What is on this phone: { at, v, packs: ['NSW'], photos, bytes }, or null. With no state picked it is the app alone. */
 export function readKept() {

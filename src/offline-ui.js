@@ -6,7 +6,7 @@
 // something is saved, spins while downloading and has a tick once saved.
 // Tapping it while the topo map saves stops that (Lucas, 26 Dec 2026).
 import { forgetSave, keepStored, needsSave, netOk, readMeta, readMode, register, removeOffline, saveMode, saveOffline, serviceWorkerOk } from './offline.js';
-import { NET_KEY, SMALL_UPDATE, downloadLatest, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
+import { NET_KEY, SMALL_UPDATE, APP_ALONE, downloadLatest, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
 import { OUTLINES, OUTLINE_BOX } from './state-outlines.js';
 import { STATES } from './states.js';
 
@@ -281,7 +281,7 @@ export function mountOffline(o) {
     const need = plan(list, pack, held);
     if (!need.missing.length && pack.v === list.v) return;
     const wifi = ['wifi', 'ethernet'].includes(navigator.connection?.type);
-    if (need.bytes <= SMALL_UPDATE || wifi) await startPack(pack.packs, pack.packs[0], true);
+    if (need.bytes <= (pack.packs.length ? SMALL_UPDATE : APP_ALONE) || wifi) await startPack(pack.packs, pack.packs[0], true);
   }
 
   // --- Topo map near the start point ----------------------------------------
