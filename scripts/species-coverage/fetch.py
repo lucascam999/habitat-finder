@@ -100,6 +100,10 @@ BOXES = [
     (-382, -376, 1404, 1410),  # South Australia: Mount Gambier
     (-332, -316, 1156, 1174),  # Perth Hills, Dwellingup and Dryandra
     (-318, -312, 1154, 1162),  # Western Australia: Yanchep
+    (-346, -332, 1148, 1164),  # Western Australia: Wellington, Margaret River and Boranup
+    (-354, -340, 1160, 1188),  # Western Australia: Shannon, Walpole, Denmark, Albany and the Stirling Range
+    (-344, -334, 1194, 1216),  # Western Australia: Stokes and Fitzgerald River
+    (-342, -334, 1216, 1234),  # Western Australia: Esperance, Cape Le Grand and Cape Arid
 ]
 MIN_RECORDS = 2
 
