@@ -1,0 +1,197 @@
+{
+  "id": "wilpena-road-cruise",
+  "name": "Wilpena Road cruise",
+  "subareaId": "ikara-flinders-ranges",
+  "location": {
+    "lat": -31.601,
+    "lng": 138.649,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Flinders Ranges Way, Arkaroo Rock turn",
+    "lat": -31.615015,
+    "lng": 138.651587,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "No night gate was found for this public road, and none is mapped."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "ikara-flinders-ranges-national-park",
+  "route": {
+    "kind": "public-road",
+    "name": "Flinders Ranges Way and Wilpena Road",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park",
+      "title": "National Parks and Wildlife Service SA: Ikara-Flinders Ranges: the main road into Wilpena Pound is sealed",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.601&lng=138.649&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 119,
+    "last90Days": 2,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Native pine woodland",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ranges-stone-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Grassy hills",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ragged-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "flinders-ranges-rock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "swift-rock-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 28.4,
+    "ascentM": 235,
+    "surface": "Sealed"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Check the road is open the same day: storms can close it",
+    "Watch for kangaroos, emus and other traffic",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park",
+        "title": "National Parks and Wildlife Service SA: Ikara-Flinders Ranges: the main road into Wilpena Pound is sealed",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.601&lng=138.649&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road, with no gate listed. Storms or fire can close it.",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park",
+      "title": "National Parks and Wildlife Service SA: Ikara-Flinders Ranges: the main road into Wilpena Pound is sealed",
+      "checked": "2026-12-28"
+    }
+  },
+  "suburb": "Upalinna",
+  "state": "SA"
+}

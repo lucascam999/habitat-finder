@@ -1,0 +1,211 @@
+{
+  "id": "arkaroo-rock",
+  "name": "Arkaroo Rock",
+  "subareaId": "ikara-flinders-ranges",
+  "location": {
+    "lat": -31.603,
+    "lng": 138.628,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Arkaroo Rock car park",
+    "lat": -31.61129,
+    "lng": 138.6377,
+    "note": "Car park off Flinders Ranges Way.",
+    "nightGate": {
+      "status": "none",
+      "why": "National Parks lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park",
+        "title": "National Parks and Wildlife Service SA: unsealed roads suit high clearance two-wheel drives, and weather may affect them",
+        "checked": "2026-12-28"
+      },
+      "dirtKm": 2
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "ikara-flinders-ranges-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Arkaroo Rock",
+    "source": {
+      "url": "https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park",
+      "title": "National Parks and Wildlife Service SA: Ikara-Flinders Ranges: Arkaroo Rock Hike, 3 km",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "National Parks and Wildlife Service SA",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+      "title": "CAPAD, the national map of parks: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.603&lng=138.628&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 142,
+    "last90Days": 6,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Native pine and mallee",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ranges-stone-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "nobbi-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Boulders below the cliffs",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "southern-rock-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "flinders-ranges-rock-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "swift-rock-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.8,
+    "ascentM": 89,
+    "surface": "Stony track, steady climb"
+  },
+  "howTo": [
+    "Look into rock cracks and along ledges from the track by headlamp. Look only.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days watch rocks and logs beside the track for dragons and rock skinks.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Summer days reach 45 degrees: go at night or early, and carry plenty of water",
+    "Creeks can flood fast after storms",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.parks.sa.gov.au/parks/ikara-flinders-ranges-national-park",
+        "title": "National Parks and Wildlife Service SA: Ikara-Flinders Ranges: Arkaroo Rock Hike, 3 km",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts/ikara-trails-summer-closure",
+        "title": "National Parks and Wildlife Service SA: Ikara summer trail closures",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.dcceew.gov.au/environment/land/nrs/science/capad",
+        "title": "CAPAD, the national map of parks: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.603&lng=138.628&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Upalinna",
+  "state": "SA"
+}
