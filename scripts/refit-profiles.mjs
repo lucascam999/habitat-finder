@@ -258,9 +258,16 @@ async function main() {
     pooled[g] = { season: norm(smooth(perEffort(m, allMonths))), hour: norm(smooth(perEffort(h, allHours))), night: norm(smoothRun(perEffort(e, allNight))) };
   }
 
+  // A species with no records in the Sydney box keeps the profile it has:
+  // those were set by hand from FrogID calling months, studies or a borrowed
+  // group curve, and the pooled curve here would only wipe them.
+  const before = new Map(existsSync(new URL('data/activity-profiles.json', ROOT))
+    ? JSON.parse(readFileSync(new URL('data/activity-profiles.json', ROOT))).profiles.map((p) => [p.id, p])
+    : []);
   const profiles = species.map((s) => {
     const g = groupOf(s);
     const r = raw.get(s.id);
+    if (r.n === 0 && before.has(s.id)) return before.get(s.id);
     const ws = r.n / (r.n + SHRINK);
     const wh = r.nTimed / (r.nTimed + SHRINK);
     let season = r.season.map((v, i) => ws * v + (1 - ws) * pooled[g].season[i]);
