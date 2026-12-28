@@ -1,0 +1,175 @@
+{
+  "id": "marandoo-view-mount-bruce",
+  "name": "Marandoo View, Mount Bruce",
+  "subareaId": "wa-karijini",
+  "location": {
+    "lat": -22.601,
+    "lng": 118.11,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Bruce car park",
+    "lat": -22.59952,
+    "lng": 118.10202,
+    "note": "The car park at the end of the Mount Bruce access road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "dirtKm": 3
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "karijini-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Mount Bruce track",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/site/mount-bruce",
+      "title": "Parks and Wildlife Service WA: Mount Bruce",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-22.601&lng=118.11&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 29,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Mulga",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "mulga-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Spinifex on red stone",
+      "habitat": "spinifex",
+      "targets": [
+        {
+          "speciesId": "western-desert-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mulga-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-rock-gehyra",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-banded-knob-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ruddy-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "clay-soil-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4,
+    "ascentM": 150,
+    "surface": "Stony track"
+  },
+  "howTo": [
+    "Shine rock faces, ledges and boulders for geckos. Look only.",
+    "Look beside spinifex clumps for death adders and pygmy pythons, from the middle of the track.",
+    "Look for small geckos on open stony ground between the spinifex.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Turn back where the track starts up the rocky ridge: higher up it is steep, with chains",
+    "Loose stones, so wear solid boots",
+    "Mulga Snakes, brown snakes and death adders live here: watch where you put your feet and keep well back",
+    "Dangerously hot from September to April, often above 40 degrees: go at night or at first light, and carry at least 4 litres of water each",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/site/mount-bruce",
+        "title": "Parks and Wildlife Service WA: Mount Bruce",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-22.601&lng=118.11&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Karijini",
+  "state": "WA"
+}
