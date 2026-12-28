@@ -149,6 +149,17 @@ export function appOpenedFile(callback) {
   });
 }
 
+// ---- A second copy on the phone ------------------------------------------------
+
+/** Android's own files for src/phone-copy.js (KeptPlugin.java), or null. */
+export function phoneFiles() {
+  if (!inApp() || !has('Kept')) return null;
+  return {
+    keep: (count, values) => call('Kept', 'keep', { count, values }),
+    read: (count) => call('Kept', 'read', { count })
+  };
+}
+
 // ---- Once, when the page starts --------------------------------------------
 
 let closeTop = () => false;

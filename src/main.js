@@ -24,7 +24,8 @@ import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
 import { homeCard } from './home-ui.js';
-import { keepPlace, lastPlace, restoreScroll } from './reopen.js';
+import { startPhoneCopy } from './phone-copy.js';
+import { howOpened, keepPlace, lastPlace, restoreScroll } from './reopen.js';
 import { mountHelp } from './help.js';
 import { walkGuard, watchBack } from './back.js';
 import { toolFold } from './fold.js';
@@ -2163,6 +2164,7 @@ function mountBack() {
 
 async function start() {
   setUpApp();
+  const dropped = inApp() && await startPhoneCopy();
   watchTheme(() => mapCtl?.refreshTheme());
   const line = document.getElementById('loading-line');
   if (line) trackLoading(line);
@@ -2182,7 +2184,7 @@ async function start() {
     else if (document.body.dataset.view === 'explore' && exploreApi?.isOpen()) exploreApi.close();
   });
   // Lucas: a fresh start opens on the map (21 Dec), a refresh stays where you were (26 Dec).
-  const back = lastPlace();
+  const back = lastPlace(dropped ? 'dropped' : howOpened());
   keptIntel = back.intel;
   keptExplore = back.explore;
   let first = VIEWS.includes(back.view) && back.view !== 'spot' ? back.view : 'map';

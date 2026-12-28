@@ -8,16 +8,11 @@
 // as a quick look. Closing the app yourself is still a fresh start.
 import { LONG_AWAY_MS } from './away.js';
 
-const KEY = 'hf-place';
-/** Left by the Android app (MainActivity.java) when Android dropped it, not the person. */
-const DROPPED = 'hf-back';
+export const PLACE_KEY = 'hf-place';
+const KEY = PLACE_KEY;
 
 /** 'refresh', 'dropped' or null for a fresh start. */
 export function howOpened({ perf = globalThis.performance, doc = globalThis.document } = {}) {
-  if (doc?.cookie?.includes(`${DROPPED}=1`)) {
-    doc.cookie = `${DROPPED}=; Max-Age=0; path=/`;
-    return 'dropped';
-  }
   if (doc?.wasDiscarded) return 'dropped';
   return perf?.getEntriesByType?.('navigation')[0]?.type === 'reload' ? 'refresh' : null;
 }

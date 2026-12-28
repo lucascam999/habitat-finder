@@ -149,14 +149,14 @@ test('opening the app fresh starts on the map', async ({ page }) => {
   await view(page, 'map');
 });
 
-test('an app the phone dropped comes back where it was, unless that was long ago', async ({ page, context, baseURL }) => {
-  // What the Android app does (MainActivity.java): the window is gone, and a cookie says why.
+test('an app the phone dropped comes back where it was, unless that was long ago', async ({ page }) => {
+  // The window is gone, and the browser says why. The Android app asks KeptPlugin.java instead (app/test/android.mjs).
   const dropped = async (minutes) => {
     await leaving(page, () => page.goto('about:blank'));
-    await context.addCookies([{ name: 'hf-back', value: '1', url: baseURL }]);
     await page.addInitScript((m) => {
       if (location.protocol === 'about:') return;
       sessionStorage.clear();
+      Object.defineProperty(document, 'wasDiscarded', { value: true });
       const p = JSON.parse(localStorage.getItem('hf-place'));
       if (p) localStorage.setItem('hf-place', JSON.stringify({ ...p, at: p.at - m * 60000 }));
     }, minutes);
@@ -168,7 +168,6 @@ test('an app the phone dropped comes back where it was, unless that was long ago
   await tab(page, 'plan').click();
   await dropped(5);
   await view(page, 'plan');
-  expect(await page.evaluate(() => document.cookie)).not.toContain('hf-back');
   await dropped(120);
   await view(page, 'map');
 });
