@@ -1,6 +1,7 @@
 {
   "note": "Atlas of Living Australia names that are not species of their own in Intel. alias: an older or lumped name for a species Intel has. leftOut: not living wild around our spots, with the reason. tests/unit/species-coverage.test.js fails on any recorded name that is in neither list and not in Intel.",
   "alias": {
+    "Litoria cyclorhyncha": "spotted-thighed-frog",
     "Rhynchoedura ornata": "eyrean-beaked-gecko",
     "Cryptoblepharus virgatus": "snake-eyed-skink",
     "Hemiergis decresiensis": "three-toed-earless-skink",
@@ -61,7 +62,6 @@
   "leftOut": {
     "Crinia bilingua": "The Bilingual Froglet lives in the Kimberley and the Top End. Two records near Perth are mistakes (judgement call, 28 Dec 2026). It needs a profile when Kimberley spots go in.",
     "Morethia butleri": "The Woodland Morethia lives inland, from the Goldfields and the eastern Wheatbelt. Two records near Yanchep are a mix-up with the West Coast Morethia (judgement call, 28 Dec 2026). It needs a profile when Goldfields spots go in.",
-    "Litoria cyclorhyncha": "The Spotted-thighed Frog is a Western Australian frog brought into South Australia by people, where it is a pest (University of South Australia, 2020). It needs a profile when Western Australian spots go in.",
     "Tropicagama temporalis": "Swamplands Lashtail, a dragon of the tropical north. Two records near Melbourne are escaped pets or mistakes, not a population (28 Dec 2026).",
     "Boa constrictor": "Kept as a pet or in a zoo; not wild here (judgement call).",
     "Brachylophus vitiensis": "Kept as a pet or in a zoo; not wild here (judgement call).",
@@ -86,6 +86,7 @@
     "Hydrophis peronii": "Sea snake: washed up on beaches, not found on a walk (judgement call).",
     "Aipysurus duboisii": "Sea snake: washed up on beaches, not found on a walk (judgement call).",
     "Hydrophis kingii": "Sea snake: washed up on beaches, not found on a walk (judgement call).",
+    "Anilios robertsi": "Roberts' Blind Snake: lives underground around Shiptons Flat south of Cooktown and is known from a handful of museum specimens (Couper, Covacevich and Wilson 1998). Two Atlas records and no open photo, so nobody could tell it from the other blind snakes in Intel yet (28 Dec 2026).",
     "Litoria kroombitensis": "Kroombit Tree Frog: lives only along streams on Kroombit Tops (Hoskin and others 2013, Zootaxa 3646). No walk in the app is there yet, so it is not listed for Cania Gorge.",
     "Ctenotus quinkan": "Quinkan Ctenotus: only ever collected on the sandstone around Laura (Ingram and Czechura 1990). The walks near Cooktown are on granite, so the few records mapped here are left out.",
     "Carlia inconnexa": "Lives only on the Whitsunday islands, in rocky forest (Hoskin and Couper 2012, Zootaxa 3546). No walk in the app is on them yet, so it is not listed for the mainland walks.",
@@ -433,7 +434,8 @@
     "reach": 136,
     "alias": {
       "Lerista edwardsae": "myall-slider", "Lerista dorsalis": "southern-four-toed-slider", "Ctenotus euclae": "bight-coast-ctenotus", "Morelia spilota": "south-western-carpet-python",
-      "Cyclodomorphus branchialis": "western-slender-bluetongue"
+      "Cyclodomorphus branchialis": "western-slender-bluetongue",
+      "Ctenophorus maculatus": "wheatbelt-sand-dragon", "Delma australis": "heath-delma"
     },
     "species": [
       "rattling-froglet",
@@ -505,7 +507,25 @@
       "pretty-worm-lizard",
       "javelin-delma",
       "western-tree-dtella",
-      "western-netted-dragon"
+      "western-netted-dragon",
+      "forest-toadlet",
+      "south-coast-froglet",
+      "karri-frog",
+      "walpole-frog",
+      "white-bellied-frog",
+      "orange-bellied-frog",
+      "white-footed-trilling-frog",
+      "sunset-frog",
+      "spotted-thighed-frog",
+      "square-nosed-snake",
+      "short-nosed-snake",
+      "chain-striped-heath-ctenotus",
+      "jewelled-ctenotus",
+      "south-western-mulch-skink",
+      "dark-backed-slider",
+      "ravensthorpe-range-slider",
+      "heath-delma",
+      "wheatbelt-sand-dragon"
     ],
     "notHere": [
       "diamond-python",

@@ -5,7 +5,7 @@
 // storage and sending in spot-edits.js.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { addFix } from './log-core.js';
-import { directionsUrl } from './spot-detail.js';
+import { directionsUrl } from './google-maps.js';
 import { KINDS, SIGNS, makeRecord, newId, pathKm, pointOf, recordProblems } from './recce-core.js';
 
 const DRAFT_KEY = 'hf.recceDraft.v1';

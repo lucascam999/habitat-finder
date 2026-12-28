@@ -1,0 +1,293 @@
+{
+  "id": "keatings-lagoon-walk",
+  "name": "Keatings Lagoon walk",
+  "subareaId": "cooktown",
+  "location": {
+    "lat": -15.508,
+    "lng": 145.222,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Keatings Lagoon car park",
+    "lat": -15.50752,
+    "lng": 145.22864,
+    "note": "Car park at the start of the walk, off the Mulligan Highway about 5 km south of Cooktown.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says Keatings Lagoon Conservation Park is open 24 hours a day and lists no gate at this car park."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "keatings-lagoon-cp",
+  "route": {
+    "kind": "walking-track",
+    "name": "Wawu Balgai Bubu Walk",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/keatings-lagoon/things-to-do",
+      "title": "Queensland Parks: Keatings Lagoon walk and bird hide",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-15.508&lng=145.222&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 85,
+    "last90Days": 19,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Paperbark woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "white-lipped-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marbled-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "northern-laughing-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tawny-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "scarlet-sided-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "australian-scrub-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-headed-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-headed-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "orange-naped-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "spotted-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "black-striped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dubious-dtella",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-cape-york-nactus",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tuberculated-ring-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-bicarinate-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "closed-litter-rainbow-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "excitable-delma",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesser-black-whipsnake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Lagoon edge",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "northern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-sedge-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "keelback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.9,
+    "ascentM": 2,
+    "surface": "Formed path"
+  },
+  "howTo": [
+    "After rain, listen from the path and the bird hide before you look.",
+    "On warm nights watch the track ahead and low branches for snakes.",
+    "Scan big trunks, dead trees and boulders for geckos. Hold the light to one side so the outline throws a shadow.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Northern Death Adders and taipans live here: wear boots and watch every step",
+    "The causeway on the way in can flood from December to April",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/keatings-lagoon/things-to-do",
+        "title": "Queensland Parks: Keatings Lagoon walk and bird hide",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Far_North.html",
+        "title": "Queensland Traffic, Far North: no closure on this road",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-15.508&lng=145.222&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Cooktown",
+  "crocodiles": {
+    "where": "The lagoon and swamp beside the path, the bird hide at its edge, and the causeway on the way in. Queensland Parks warns that crocodiles can live in all the water here.",
+    "source": {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+      "title": "Queensland Government: Be Crocwise top tips",
+      "checked": "2026-12-28"
+    }
+  }
+}

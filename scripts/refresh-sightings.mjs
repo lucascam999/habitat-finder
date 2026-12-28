@@ -6,6 +6,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { sync } from './records/sync.mjs';
+import { readTurn } from './sightings-turn.mjs';
 
 sync();
 
@@ -25,7 +26,9 @@ async function total(params) {
 
 const file = JSON.parse(readFileSync(FILE, 'utf8'));
 let changed = 0;
+const turn = readTurn(file.spots);
 for (const spot of file.spots) {
+  if (!turn.has(spot.id)) continue;
   const src = new URL(spot.sightings.source.url);
   const p = Object.fromEntries(src.searchParams);
   if (!p.lat || !p.lng || !p.radius) {

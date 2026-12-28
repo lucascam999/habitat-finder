@@ -1,0 +1,180 @@
+{
+  "id": "mount-clare-deep-river",
+  "name": "Mount Clare to Deep River",
+  "subareaId": "wa-walpole",
+  "location": {
+    "lat": -34.998,
+    "lng": 116.647,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Mount Clare car park",
+    "lat": -34.99541,
+    "lng": 116.65237,
+    "note": "The car park on Tinglewood Road.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 2
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "walpole-nornalup-national-park",
+  "route": {
+    "kind": "walking-track",
+    "name": "Deep River Loop Walk",
+    "source": {
+      "url": "https://trailswa.com.au/trails/deep-river-loop-walk",
+      "title": "Trails WA: Deep River Loop Walk",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.998&lng=116.647&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 36,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Tingle and karri forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "quacking-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ticking-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "forest-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "rattling-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "walpole-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "karri-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "kings-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-legged-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-western-crevice-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-crowned-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.2,
+    "ascentM": 76,
+    "surface": "Dirt track"
+  },
+  "howTo": [
+    "Frogs of these forests are small and hide in leaf litter and mud: stand still by wet ground and listen.",
+    "From autumn to spring, stand still near the creek and listen: many frogs here call in the wet months.",
+    "Check the tops and ends of fallen logs from the track by headlamp. Look only.",
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Steep, slippery sections",
+    "Tall trees drop limbs, above all in wind",
+    "Tiger Snakes and Dugites live here: watch where you put your feet and keep well back",
+    "Ticks are common in the heath: check yourself after",
+    "Dieback, a root-rot fungus, kills the bush here: clean boots, stay on the track",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://trailswa.com.au/trails/deep-river-loop-walk",
+        "title": "Trails WA: Deep River Loop Walk",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.998&lng=116.647&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Broke",
+  "state": "WA"
+}

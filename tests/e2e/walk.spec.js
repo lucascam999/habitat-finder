@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Live walk map, start and finish times, route drawer, night review, patterns.
 // All positions here are made up.
 import { test, expect } from '@playwright/test';
@@ -324,7 +325,7 @@ test('a species page shows what his own walks add', async ({ page }) => {
 });
 
 test('a rough line snaps to the trail, keeps his own line, and a saved route can be snapped later', async ({ page }) => {
-  const route = await (await page.request.get('/data/routes.json')).json();
+  const route = JSON.parse(readFileSync('data/routes.json'));
   const path = route.routes.find((r) => r.id === 'darri-track').options.find((o) => o.pick === 'main').path;
   // A saved drawing about 20 m to one side of the real track.
   const rough = path.filter((_, i) => i % 3 === 0).map(([a, b]) => [a, b + 0.0002]);
@@ -359,8 +360,8 @@ test('two walks in one night: a sighting that fits both waits on both until he p
     const w = (spotId, found = []) => ({ id: `${d}-${spotId}`, date: d, spotId, hours: 2, method: 'walk', found, targets: [], modelVersion: 'pending', source: 'x' });
     if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([w('gibberagong-track-bobbin-head', [{ speciesId: 'broad-tailed-gecko', how: 'seen' }]), w('murrua-fire-trail-ku-ring-gai')]));
   }, [KEY, date]);
-  const route = (await (await page.request.get('/data/routes.json')).json()).routes.find((r) => r.id === 'gibberagong-track-bobbin-head').options[0].path;
-  const murrua = (await (await page.request.get('/data/routes.json')).json()).routes.find((r) => r.id === 'murrua-fire-trail-ku-ring-gai').options.flatMap((o) => o.path);
+  const route = (JSON.parse(readFileSync('data/routes.json'))).routes.find((r) => r.id === 'gibberagong-track-bobbin-head').options[0].path;
+  const murrua = (JSON.parse(readFileSync('data/routes.json'))).routes.find((r) => r.id === 'murrua-fire-trail-ku-ring-gai').options.flatMap((o) => o.path);
   const far = [...route].sort((a, b) => Math.min(...murrua.map((m) => Math.hypot(m[0] - b[0], m[1] - b[1]))) - Math.min(...murrua.map((m) => Math.hypot(m[0] - a[0], m[1] - a[1]))))[0];
   const obs = (id, name, extra) => ({ id, observed_on: date, time_observed_at: `${date}T21:30:00+11:00`, location: `${far[0]},${far[1]}`, positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'research', taxon: { id: id * 10, rank: 'species', name, preferred_common_name: name, ancestor_ids: [19350] }, ...extra });
   const results = [obs(1, 'Clear Owl'), obs(2, 'Hidden Owl', { obscured: true })];
@@ -426,7 +427,7 @@ test('Refresh my data puts every new sighting on the walk it is from, with undo,
     if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([w(d, 'darri-track', [{ speciesId: 'broad-tailed-gecko', how: 'seen', count: 1 }]), w(e, 'step-track-bradley-reserve', []), w(e, 'murrua-fire-trail-ku-ring-gai', [])]));
   }, [KEY, date, earlier]);
   const list = (await (await page.request.get('/data/species.json')).json()).species;
-  const step = (await (await page.request.get('/data/routes.json')).json()).routes.find((r) => r.id === 'step-track-bradley-reserve').options[0].path[3];
+  const step = (JSON.parse(readFileSync('data/routes.json'))).routes.find((r) => r.id === 'step-track-bradley-reserve').options[0].path[3];
   const taxon = (id) => list.find((s) => s.id === id).inatTaxonId;
   const obs = (id, sp, day = date, at = [-33.7192, 151.1502], extra = {}) => ({ id, observed_on: day, time_observed_at: `${day}T21:${10 + id}:00+11:00`, location: at.slice(0, 2).join(), positional_accuracy: 10, obscured: false, photos: [], quality_grade: 'needs_id', taxon: { id: taxon(sp), rank: 'species', name: sp, preferred_common_name: sp, ancestor_ids: [26036, taxon(sp)] }, ...extra });
   let results = [];

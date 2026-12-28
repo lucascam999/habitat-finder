@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { localUrls, parseLocal, since90, visitsUrl, countVisits, VISIT_YEARS } from '../src/scoring/local.js';
 import { sync } from './records/sync.mjs';
+import { turnOf } from './sightings-turn.mjs';
 
 sync();
 
@@ -52,10 +53,11 @@ async function get(url) {
   return null;
 }
 
+const turn = turnOf(spots, old.spots);
 const out = [];
 let fresh = 0;
 for (const spot of spots) {
-  if (onlyMissing && oldById.has(spot.id)) { out.push(oldById.get(spot.id)); continue; }
+  if ((onlyMissing || !turn.has(spot.id)) && oldById.has(spot.id)) { out.push(oldById.get(spot.id)); continue; }
   const urls = localUrls(spot, since90(today));
   const allTime = await get(urls.allTime); await wait(1100);
   const recent = await get(urls.recent); await wait(1100);

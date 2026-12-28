@@ -459,7 +459,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       bushLoaded.add(k);
       try {
-        bushTiles.addLayer(L.geoJSON(await habitatTile(`${habitatDir}/bushland/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        bushTiles.addLayer(L.geoJSON(await habitatTile('bushland', k), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
       } catch (err) {
         bushLoaded.delete(k);
         onIssue(`bushland tile ${k} failed: ${err.message}`);
@@ -476,7 +476,7 @@ export function mountMap(el, options = {}) {
     await Promise.all(want.map(async (k) => {
       overviewLoaded.add(k);
       try {
-        overview.addLayer(L.geoJSON(await habitatTile(`${habitatDir}/overview/${k}.json`), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
+        overview.addLayer(L.geoJSON(await habitatTile('overview', k), { style: zoneStyle, interactive: false, renderer: habitatRenderer }));
       } catch (err) {
         overviewLoaded.delete(k);
         onIssue(`overview tile ${k} failed: ${err.message}`);

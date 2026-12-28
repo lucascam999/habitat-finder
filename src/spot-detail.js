@@ -12,6 +12,7 @@ import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
 import { crocodileWarning } from './crocodiles.js';
 import { hasLines } from './route-lines.js';
+import { directionsUrl, pinUrl, routeMapUrl } from './google-maps.js';
 import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
 import { levelOf, levelTag } from './status.js';
@@ -100,11 +101,6 @@ export function profilePoints(o, width, height) {
     Math.round((height - 2 - ((z - lo) / (hi - lo)) * (height - 4)) * 10) / 10
   ]);
   return { xy, min: Math.min(...zs), max: Math.max(...zs) };
-}
-
-/** Directions to a parking point in Google Maps (a link only, no Google data is used). */
-export function directionsUrl(parking) {
-  return `https://www.google.com/maps/dir/?api=1&destination=${parking.lat},${parking.lng}&travelmode=driving`;
 }
 
 /** Species grouped by zone: night targets first by likelihood, day reptiles last. */
@@ -197,9 +193,9 @@ function walkStopExtra(st, ctx) {
   return el('div', {}, gate ? el('div', { class: 'sd-walk-gate', 'data-walk-gate': gate.level }, `${gate.title}. ${walk.parking.insideGate ? 'Its parking is inside the gate.' : 'Its parking is outside any gate.'}`) : null, btn);
 }
 
-/** Where a stop is published. Opening it must not also jump to the map. */
-function siteLink(source) {
-  const a = el('a', { class: 'sd-look', href: source.url, target: '_blank', rel: 'noopener' }, 'About this place');
+/** A link inside a stop. Opening it must not also jump to the map. */
+function stopLink(url, text, cls = 'sd-look') {
+  const a = el('a', { class: cls, href: url, target: '_blank', rel: 'noopener' }, text);
   a.addEventListener('click', (e) => e.stopPropagation());
   a.addEventListener('keydown', (e) => e.stopPropagation());
   return a;
@@ -365,7 +361,7 @@ function gateBackup(ctx) {
  * straight-line km to walk back in. Null when the parking is outside.
  */
 export function outsideParking(spot, spots = [], route = null) {
-  if (!spot.parking?.insideGate) return null;
+  if (!spot.parking?.insideGate || spot.parking.noWalkIn) return null;
   // Built route: the real walk along mapped tracks and roads (the dotted line on the map).
   if (route?.afterGate) return { parking: route.afterGate.parking, km: route.afterGate.lengthKm, walked: true, openRoadM: route.afterGate.openRoadM || 0, unconfirmed: !!route.afterGate.parking.unconfirmed, note: route.afterGate.parking.note };
   let best = null;
@@ -414,7 +410,7 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
         text: spot.parking?.insideGate
-          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight${when}.${otherClose} Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`
+          ? `This track's own parking is inside the gate, so the car must be out before ${gateClock(h.close)} tonight${when}.${otherClose} ${spot.parking.noWalkIn || `Walking in after that is legal${outside ? `: park at ${outside.parking.name} and walk in, ${outside.walked ? `${outside.km} km each way along the dotted line${outside.openRoadM ? ` (the first ${outside.openRoadM} m is on a road open to traffic: hi-vis, headlamp, face oncoming cars)` : ''}` : `at least ${outside.km} km each way`}${(outside.note || outside.unconfirmed) ? `. ${(outside.note || 'That parking is unconfirmed: check the signs').replace(/\.$/, '')}` : ''}` : ', from parking outside the gate'}.`}`
           : `Tonight${when} only the vehicle gate locks, at ${gateClock(h.close)}.${otherClose} Walking in is legal: after that, park outside the gate.`
       };
     }
@@ -574,7 +570,10 @@ export function renderSpotDetail(root, ctx) {
 
     const stats = el('div', { class: 'sd-stats' });
     for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
-    parts.push(el('p', { class: 'sd-summary' }, o.summary), stats);
+    const google = routeMapUrl(o);
+    parts.push(el('p', { class: 'sd-summary' }, o.summary), stats,
+      google ? el('div', { class: 'sd-buttons' },
+        el('a', { class: 'btn', href: google, target: '_blank', rel: 'noopener', 'data-google-route': '' }, `${o.mode === 'cruise' ? 'Road' : 'Trail'} on Google Maps`)) : '');
     if (waiting && ctx.linesFailed) {
       const again = el('button', { type: 'button', class: 'linkish', 'data-lines-again': '' }, 'Try again');
       again.addEventListener('click', () => ctx.onRetryLines?.());
@@ -610,8 +609,10 @@ export function renderSpotDetail(root, ctx) {
             el('div', { class: 'name' }, st.title),
             el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
             look.length ? el('div', { class: 'sd-look' }, 'Look for: ', ...speciesLinks(look)) : null,
-            st.source ? siteLink(st.source) : null,
-            st.walkId ? walkStopExtra(st, ctx) : null));
+            st.source ? stopLink(st.source.url, 'About this place') : null,
+            st.walkId ? walkStopExtra(st, ctx) : null,
+            // Shown on the chosen stop only, so a long list stays easy to read (styles.css).
+            st.at ? stopLink(pinUrl(...st.at), 'Open in Google Maps', 'sd-look sd-stop-google') : null));
         if (!said.has(st.text)) said.set(st.text, st.n);
         const pick = () => { markStop(root, st.n); ctx.onStopTap?.(st.n); };
         li.addEventListener('click', pick);
@@ -715,17 +716,18 @@ pollution ? el('div', { class: 'sd-pollution' },
     : 'No closing hours listed.';
   const hazards = el('ul', { class: 'sd-hazards' });
   for (const h of spot.hazards) hazards.append(el('li', {}, h));
+  const park = o?.parking || spot.parking;
   parts.push(el('div', { class: 'card sd-section' },
     el('div', { class: 'label' }, 'Access, parking and hazards'),
     el('div', { class: 'meta' }, `${access?.name ?? spot.accessId}. ${hours}`),
     el('div', { class: 'meta' }, `Park: ${spot.parking.name}. ${spot.parking.note ?? ''}`),
+    el('div', {}, el('a', { href: pinUrl(park.lat, park.lng), target: '_blank', rel: 'noopener', 'data-google-parking': '' }, 'Parking on Google Maps')),
     gateUnknown(spot) ? el('div', { class: 'meta', 'data-gate-unknown': '' }, gateUnknown(spot)) : null,
     access?.parking?.rule ? el('div', { class: 'meta' }, access.parking.rule) : null,
     ctx.confirmRow || null,
     hazards,
     ...(access?.sources || []).map((s) => el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title))));
 
-  const park = o?.parking || spot.parking;
   parts.push(el('div', { class: 'sd-buttons' },
     el('a', { class: 'btn pri', href: directionsUrl(park), target: '_blank', rel: 'noopener', 'data-directions': '' }, 'Directions'),
     el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info'),

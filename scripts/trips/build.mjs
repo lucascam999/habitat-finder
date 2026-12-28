@@ -278,7 +278,7 @@ export function loadData() {
   return checkAll(Object.fromEntries(DATASETS.map((n) => [n, read(`data/${n}`)])), Object.fromEntries(DATASETS.map((n) => [n, buildSchema(read(`schemas/${n}.schema`), common)]))).data;
 }
 
-/** Past weather stops filling after this long, well inside the job's 45 minutes, so what it has is always saved. */
+/** Past weather stops filling after this long, well inside the job's time, so what it has is always saved. */
 const FILL_MINUTES = 25;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

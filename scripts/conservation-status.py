@@ -42,7 +42,7 @@ LIST_LEVEL = {'Near Threatened': 'NT', 'Rare': 'NT', 'Vulnerable': 'V', 'Endange
 LIST_NAME = {'vic': {
     'inland-carpet-python': 'Morelia spilota metcalfei', 'diamond-python': 'Morelia spilota spilota',
     'southern-stuttering-frog': 'Mixophyes balbus', 'alpine-tree-frog': 'Litoria verreauxii alpina'
-}, 'wa': {}, 'sa': {'inland-carpet-python': 'Morelia spilota', 'broad-shelled-turtle': 'Chelodina (Chelydera) expansa'}}
+}, 'wa': {}, 'national': {'white-bellied-frog': 'Geocrinia alba', 'orange-bellied-frog': 'Geocrinia vitellina'}, 'sa': {'inland-carpet-python': 'Morelia spilota', 'broad-shelled-turtle': 'Chelodina (Chelydera) expansa'}}
 
 # BioNet keeps tree frogs in Litoria and a few others under older names.
 OLD_NAME = {

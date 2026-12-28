@@ -111,8 +111,10 @@
       if (got?.format !== FORMAT) return null;
       const where = new Map();
       for (const p of got.app) for (const f of p.files) where.set(f, p.hash);
-      const hashes = new Set(Object.values(got.packs).flatMap((p) => [...p.parts, ...p.photos].map((x) => x.hash)));
-      return { v: got.v, where, hashes };
+      const hashes = new Set([...Object.values(got.packs).flatMap((p) => [...p.parts, ...p.photos]), ...(got.areas ?? []).flatMap((a) => a.parts)].map((x) => x.hash));
+      // An area's spots change daily: its new part, for a phone that keeps that area.
+      const areas = new Map((got.areas ?? []).map((a) => [`data/areas/${a.id}.json`, a.parts[0].hash]));
+      return { v: got.v, where, hashes, areas };
     } catch { return null; }
   }
   function liveList(fresh) {
@@ -197,6 +199,7 @@
     if (!now) return mine ? fromPart(mine, path) : null;
     if (now.where.has(path)) return fromPart(now.where.get(path), path, true);
     if (mine && now.hashes.has(mine)) return fromPart(mine, path);
+    if (mine && now.areas.has(path)) return fromPart(now.areas.get(path), path, true);
     return null;
   }
 

@@ -15,6 +15,7 @@ from shapely import wkb
 
 PAD = 0.02
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+extra = runpy.run_path(os.path.join(ROOT, 'scripts', 'trails', 'extra.py'))  # trails only government or park maps have
 RELEASE = runpy.run_path(os.path.join(ROOT, 'scripts', 'overture.py'))['latest']()
 SYNC = ['node', os.path.join(ROOT, 'scripts/records/sync.mjs')]
 subprocess.run(SYNC, check=True)  # data/spots.json and the like, from records/
@@ -53,7 +54,7 @@ def main(ids):
              & (pc.field('bbox', 'ymax') > so) & (pc.field('subtype') == 'road'))
         rows = data.to_table(filter=f, columns=['id', 'names', 'class', 'access_restrictions', 'geometry']).to_pylist()
         ways = []
-        for r in rows:
+        for r in extra['join'](rows, (w, so, e, n)):
             if r['class'] not in WALKABLE: continue
             g = wkb.loads(r['geometry'])
             if g.geom_type != 'LineString': continue
@@ -61,7 +62,8 @@ def main(ids):
             name = (r['names'] or {}).get('primary')
             if name: tags['name'] = name
             if denied_on_foot(r['access_restrictions']): tags['access'] = 'no'
-            ways.append({'id': r['id'], 'tags': tags, 'coords': [[round(x, 6), round(y, 6)] for x, y in g.coords]})
+            more = r.get('extra')
+            ways.append({'id': more['id'] if more else r['id'], **({'from': {k: more[k] for k in ('source', 'sourceUrl', 'licence')}} if more else {}), 'tags': tags, 'coords': [[round(x, 6), round(y, 6)] for x, y in g.coords]})
         json.dump({'spotId': sid, 'bbox': [round(v, 4) for v in (so, w, n, e)], 'fetched': date.today().isoformat(),
                    'osmBase': f'Overture Maps release {RELEASE}', 'licence': 'OpenStreetMap contributors, ODbL 1.0 (via Overture Maps)',
                    'ways': ways}, open(os.path.join(OUT, f'{sid}.json'), 'w'), separators=(',', ':'))

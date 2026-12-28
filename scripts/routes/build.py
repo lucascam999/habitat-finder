@@ -200,7 +200,7 @@ def osm_features(path):
         name = t.get('name')
         feats.append({'geometry': {'type': 'LineString', 'coordinates': w['coords']}, 'properties': {
             'functionhierarchy': fh, 'surface': surf, 'operationalstatus': 1, 'roadontype': 1,
-            'roadnamebase': name, 'roadnametype': None, 'osm': w['id'], 'highway': t.get('highway'), 'sac': t.get('sac_scale')}})
+            'roadnamebase': name, 'roadnametype': None, 'osm': w['id'], 'from': w.get('from'), 'highway': t.get('highway'), 'sac': t.get('sac_scale')}})
     return {'features': feats, 'fetched': d['fetched'], 'osmBase': d.get('osmBase')}
 
 def nearest(g, p):
@@ -481,7 +481,7 @@ def after_gate(spot, spots, access, extra=()):
     parking outside the gate with the shortest real walk to the trackhead,
     along mapped tracks and roads (never a never-walk road). The app draws it
     as a second parking pin and a dotted walk-in line."""
-    if not spot['parking'].get('insideGate'): return None
+    if not spot['parking'].get('insideGate') or spot['parking'].get('noWalkIn'): return None
     acc = {a['id']: a for a in access}
     target = (spot['parking']['lng'], spot['parking']['lat'])
     cands, seen = [], set()
@@ -590,7 +590,7 @@ def main():
         if parks:  # NPWS estate is public land too, even where the bushland layer has a gap (cleared easements, rock)
             bush_local = unary_union([bush_local] + [pg.buffer(5) for _, pg in parks])
         park = m((spot['parking']['lng'], spot['parking']['lat']))
-        options, used = [], set()
+        options, used, other_maps = [], set(), set()
         auto = []
         main_opt = next((o for o in r['options'] if o['mode'] == 'walk' and o['pick'] == 'main'), None)
         if main_opt and not any(o['pick'] == 'habitat' for o in r['options']) and not r.get('noBestHabitat'):
@@ -651,6 +651,7 @@ def main():
                 legs = []
                 for a, b in zip(ids, ids[1:]): legs += dijkstra(g, a, b)
                 pts, parts = stitch(legs)
+                other_maps.update((x['sourceUrl'], x['source'], x['licence']) for e in parts for x in [e['props'].get('from')] if x)
                 line = LineString(pts)
                 if o.get('cutAtM'):  # turn-back point part way along a longer track
                     line = substring(line, 0, o['cutAtM'])
@@ -715,6 +716,8 @@ def main():
                     if inside < 30: continue
                     crossed.append(name)
                     rec = next((a for a in access if a['name'].lower().startswith(re.sub(r' cca zone \d+| \(cape york peninsula aboriginal land\)', '', name.lower()).replace(' national park', '')) and a['closure'] != 'vehicle-gate'), None)
+                    # A park whose only record is a gate for cars: people can still walk in, and the page says when the gate locks.
+                    rec = rec or next((a for a in access if a['name'].lower() == name.lower() and a['closure'] == 'vehicle-gate' and a['nightWalkInLegal']), None)
                     if rec is None:
                         raise SystemExit(f"{r['spotId']}/{o['id']}: route crosses {name}, which has no access record")
                     # Walks may enter a park that closes at night (Lucas, 22 Dec): the app
@@ -808,6 +811,7 @@ def main():
         sources = []
         if 'osm' in used:
             sources.append({'url': 'https://www.openstreetmap.org/copyright', 'title': f"OpenStreetMap contributors, ODbL, via {osm['osmBase']}: tracks and roads. Ways closed to walkers excluded.", 'checked': osm['fetched']})
+        sources += [{'url': url, 'title': f'{name}: track OpenStreetMap does not have. {licence}.', 'checked': osm['fetched']} for url, name, licence in sorted(other_maps)]
         state = states.state_of(*pts_all[0])
         maps = MAPS if state == 'NSW' else states.adapter(state).SOURCES
         if 'nsw' in used: sources.append({**maps['roads'], 'checked': TODAY})

@@ -51,6 +51,8 @@ async function setUp(context, page, world = {}) {
   return errors;
 }
 const walks = JSON.parse(readFileSync('data/routes-light.json')).routes.filter((r) => r.options[0]?.mode === 'walk').map((r) => r.id);
+/** Every area fits on a phone today, so it keeps them all. */
+const near = () => list.areas.flatMap((a) => a.parts);
 const parts = (page) => page.evaluate(async () => (await caches.has('hf-pack-v1') ? (await (await caches.open('hf-pack-v1')).keys()).length : 0));
 
 test('offline map: download NSW, open with no signal, then remove it', async ({ page, context }) => {
@@ -75,7 +77,7 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await expect(sheet.locator('[data-state-tap="NSW"]')).toHaveAttribute('data-kind', 'saved', { timeout: 60000 });
   await expect(sheet.locator('[data-pack="NSW"]')).toContainText('On your phone and up to date');
   await expect(btn).toHaveAttribute('data-state', 'ready');
-  expect(await parts(page)).toBe(new Set([...list.app, ...list.packs.NSW.parts, ...list.packs.NSW.lines].map((p) => p.hash)).size + 1);
+  expect(await parts(page)).toBe(new Set([...list.app, ...near(), ...list.packs.NSW.parts, ...list.packs.NSW.lines].map((p) => p.hash)).size + 1);
 
   // Every file comes from the phone, and only the list and the first page are asked for.
   await page.reload();
@@ -112,7 +114,7 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await sheet.locator('[data-pack-remove]').click();
   await expect(sheet.locator('[data-pack-get="NSW"]')).toBeVisible();
   // The app itself stays, so it still opens with no signal.
-  expect(await parts(page)).toBe(list.app.length + 1);
+  expect(await parts(page)).toBe(list.app.length + near().length + 1);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   expect(errors).toEqual([]);
@@ -152,7 +154,7 @@ test('nothing downloaded: the app still opens with no signal, on any spot page',
   const errors = await setUp(context, page, world);
   // A phone does this by itself a few seconds after opening.
   await page.evaluate(() => window.__hfOffline.checkPack());
-  expect(await parts(page)).toBe(list.app.length + 1);
+  expect(await parts(page)).toBe(list.app.length + near().length + 1);
   await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'off');
   world.offline = true;
   await context.setOffline(true);

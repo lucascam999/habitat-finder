@@ -1,13 +1,13 @@
 // Route lines on demand. The app starts with a light copy of every route
 // (data/routes-light.json: names, lengths, habitat, a box round each line). The
 // line itself, its height profile, stops and sources come from the spot's own
-// file, records/routes/<id>.json, when the spot is opened. With no signal they
-// come from the whole routes file kept in the saved copy (src/offline.js).
+// file, records/routes/<id>.json, when the spot is opened. With no signal the
+// service worker answers from what the phone keeps (src/packs.js, src/offline.js).
 
 import { validate } from './validate.js';
 
-export const ALL_ROUTES = 'data/routes.json';
-const WAIT_MS = 4000; // weak signal: look in the saved copy after this
+export const routeFile = (id) => `records/routes/${id}.json`;
+const WAIT_MS = 4000; // weak signal: ask once more after this, when the worker looks on the phone first
 const AT_ONCE = 4;
 
 /** Whether a route has its lines, not only the light part. */
@@ -41,19 +41,11 @@ export function optionBounds(o) {
  * @param {Map<string, object>} o.routes  Routes by spot id. A light one is swapped for the whole one when it arrives.
  * @param {object} o.schema     The full routes schema.
  * @param {(url: string, signal?: AbortSignal) => Promise<object>} o.get
- * @param {() => Promise<object|null>} o.savedFile  The whole routes file from the saved copy, or null.
  * @param {(route: object) => object} [o.finish]    Last touch before a route is used (walk stops on cruises).
- * @param {() => boolean} [o.online]
  * @param {(id: string) => object|null} [o.lightOf]  The short copy of a spot whose area is not here (spot-index.js), or null.
  */
-export function createRouteLines({ routes, schema, get, savedFile, finish = (r) => r, online = () => globalThis.navigator?.onLine !== false, lightOf = () => null }) {
+export function createRouteLines({ routes, schema, get, finish = (r) => r, lightOf = () => null }) {
   const loading = new Map();
-  let saved = null; // the saved file by spot id, read once it is needed
-  const savedRoutes = () => {
-    saved ??= savedFile().then((file) => file && new Map(file.routes.map((r) => [r.id, r]))).catch(() => null)
-      .then((found) => { if (!found) saved = null; return found; }); // none yet: look again next time
-    return saved;
-  };
   const here = (id) => (routes.has(id) ? hasLines(routes.get(id)) : !lightOf(id));
 
   /** A whole record that matches the light one on screen, if there is one, or null. */
@@ -62,12 +54,10 @@ export function createRouteLines({ routes, schema, get, savedFile, finish = (r) 
     const ids = (r) => r.options.map((x) => x.id).join();
     return !routes.has(id) || ids(record) === ids(routes.get(id)) ? record : null;
   }
-  const fromNet = async (id, signal) => { try { return good(await get(`records/routes/${id}.json`, signal), id); } catch { return null; } };
-  const fromSaved = async (id) => good((await savedRoutes())?.get(id), id);
+  const fromNet = async (id, signal) => { try { return good(await get(routeFile(id), signal), id); } catch { return null; } };
 
   async function fetchOne(id) {
-    const live = online();
-    const record = (live && await fromNet(id, AbortSignal.timeout(WAIT_MS))) || await fromSaved(id) || (live && await fromNet(id));
+    const record = await fromNet(id, AbortSignal.timeout(WAIT_MS)) || await fromNet(id);
     if (!record) return false;
     routes.set(id, finish(record));
     return true;

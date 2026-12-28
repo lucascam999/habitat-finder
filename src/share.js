@@ -6,6 +6,7 @@
 // Places stay at the level the app already shows (the spot's area and its
 // public parking). No precise records of any species go on the card.
 
+import { directionsUrl } from './google-maps.js';
 import { hundred } from './scoring/scale.js';
 
 export const WINDOW = '8 to 11pm'; // the scored walk window (project rules)
@@ -42,7 +43,7 @@ export function nightCard(o) {
     targets: top.map((s) => `${s.name} ${s.pct}%`),
     parking: p?.name || '',
     forecast: forecastText(o.weather),
-    directions: p?.lat != null ? `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=driving` : ''
+    directions: p?.lat != null ? directionsUrl(p) : ''
   };
 }
 

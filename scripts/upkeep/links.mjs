@@ -1,14 +1,16 @@
 // Are the pages behind each spot still there? Asks every source page a live
 // spot, its route or its access record links to, one a second per site.
 // Leaves alone what a site's robots.txt rules out, and any site that refuses.
-// Usage: node scripts/upkeep/links.mjs <out.json> [--state state.json]
+// Stops after --minutes: pages it did not reach keep what is known and go first next time.
+// Usage: node scripts/upkeep/links.mjs <out.json> [--state state.json] [--minutes 50]
 import { writeFileSync } from 'node:fs';
 import { arg, readIf, read, sleep } from '../scorecard/shared.mjs';
 import { sync } from '../records/sync.mjs';
-import { allowed, classify, collectPages, resting } from './core.mjs';
+import { allowed, askOrder, classify, collectPages, resting } from './core.mjs';
 
 const UA = 'link checker (GitHub Actions)'; // says what it is, not whose it is
 const PAUSE = 1000;
+const until = Date.now() + Number(arg('--minutes', '50')) * 60000;
 const MAX_BYTES = 200000; // enough for the title
 
 async function ask(url) {
@@ -31,7 +33,8 @@ async function site(origin, urls, answers) {
   await sleep(PAUSE);
   const rules = robots.status === 200 && !/<html/i.test(robots.text) ? robots.text : '';
   let refusals = 0;
-  for (const url of urls) {
+  for (const url of askOrder(urls, known)) {
+    if (Date.now() > until) return;
     if (refusals >= 2 || !allowed(rules, url)) { answers[url] = 'refused'; continue; }
     let got = classify(url, await ask(url));
     await sleep(PAUSE);

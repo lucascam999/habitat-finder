@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { toRecord, feedFor, matchSpecies, daysBack, besideWalk, forScores } from '../../scripts/sightings-feed.mjs';
+import { keepUp, toRecord, feedFor, matchSpecies, daysBack, besideWalk, forScores } from '../../scripts/sightings-feed.mjs';
 import { areaUrl, newBySpot } from '../../scripts/new-sightings.mjs';
+import { turnOf } from '../../scripts/sightings-turn.mjs';
+import { feedText } from '../../scripts/records/carry-over.mjs';
 import { troubles } from '../../scripts/sightings-health.mjs';
 import { feedBySpecies, speciesLine, ago, clock, readNew, withNew, checkedWords } from '../../src/sightings.js';
 import { checkAll } from '../../src/data.js';
@@ -133,4 +135,42 @@ test('an animal only wild further north is left out south of its line', async ()
   const by = new Map([[turtle.id, turtle]]);
   assert.equal(feedBySpecies(seen, by, '2026-12-21', -33.8).day.length, 0);
   assert.equal(feedBySpecies(seen, by, '2026-12-21', -27.4).day.length, 1);
+});
+
+test('daily read: spots read longest ago go first, new ones before them, the same every time', () => {
+  const spots = ['d', 'b', 'new', 'a', 'c'].map((id) => ({ id }));
+  const read = [{ id: 'a', asOf: '2026-12-20' }, { id: 'b', asOf: '2026-12-18' }, { id: 'c', asOf: '2026-12-18' }, { id: 'd', asOf: '2026-12-21' }];
+  assert.deepEqual([...turnOf(spots, read, 3)], ['new', 'b', 'c']);
+  assert.equal(turnOf(spots, read, 100).size, 5);
+});
+
+test('daily read: every spot is reached within the days its number needs', () => {
+  const spots = Array.from({ length: 25 }, (_, i) => ({ id: `s${i}` }));
+  let read = [];
+  const seen = new Set();
+  for (const day of ['2026-12-01', '2026-12-02', '2026-12-03']) {
+    const turn = turnOf(spots, read, 10);
+    read = [...read.filter((r) => !turn.has(r.id)), ...[...turn].map((id) => ({ id, asOf: day }))];
+    turn.forEach((id) => seen.add(id));
+  }
+  assert.equal(seen.size, 25);
+});
+
+test('daily read: a spot between turns gains new posts and loses what is over 90 days old', () => {
+  const rec = (n, observed, name = 'x') => ({ taxonId: 1, name, observed, grade: 'research', obscured: false, url: `https://www.inaturalist.org/observations/${n}` });
+  const old = { id: 'a', radiusKm: 2, last90Days: 3, last7Days: 0, records: [rec(3, '2026-12-01'), rec(2, '2026-11-01'), rec(1, '2026-09-01')], source: { url: 'https://www.inaturalist.org/observations?lat=1&d1=2026-09-01&captive=false', title: 't', checked: '2026-12-20' } };
+  const now = keepUp(old, [rec(4, '2026-12-20'), rec(2, '2026-11-01', 'renamed')], '2026-12-21');
+  assert.deepEqual(now.records.map((r) => [r.url.split('/').pop(), r.name]), [['4', 'x'], ['3', 'x'], ['2', 'renamed']]);
+  assert.equal(now.last90Days, 3);
+  assert.equal(now.last7Days, 1);
+  assert.equal(now.source.checked, '2026-12-21');
+  assert.match(now.source.url, /&d1=2026-09-22&captive/);
+  assert.equal(old.records.length, 3);
+});
+
+test('daily read: the file has a line for each spot and reads the same', () => {
+  const file = { schemaVersion: 1, checked: '2026-12-28', spots: [{ id: 'a', records: [] }, { id: 'b', records: [] }] };
+  assert.deepEqual(JSON.parse(feedText(file)), file);
+  assert.equal(feedText(file).trimEnd().split('\n').length, 4);
+  assert.deepEqual(JSON.parse(feedText({ ...file, spots: [] })).spots, []);
 });

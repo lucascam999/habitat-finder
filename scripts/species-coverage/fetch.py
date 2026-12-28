@@ -57,6 +57,12 @@ BOXES = [
     (-240, -234, 1488, 1494),  # Blackdown Tableland
     (-236, -230, 1502, 1510),  # Rockhampton
     (-158, -152, 1450, 1456),  # Cooktown
+    (-160, -158, 1450, 1456),  # Bloomfield
+    (-158, -152, 1446, 1450),  # Battlecamp Road, west of Cooktown
+    (-168, -164, 1448, 1450),  # Hurricane Road, Mount Carbine
+    (-190, -180, 1456, 1462),  # Kirrama, Mount Fox and Ingham
+    (-196, -186, 1456, 1460),  # Ewan road, west of Paluma
+    (-200, -196, 1464, 1472),  # South of Townsville
     (-256, -248, 1524, 1532),  # Woodgate and Hervey Bay
     (-206, -200, 1440, 1448),  # Porcupine Gorge
     (-260, -254, 1518, 1524),  # Mount Walsh
@@ -94,6 +100,10 @@ BOXES = [
     (-382, -376, 1404, 1410),  # South Australia: Mount Gambier
     (-332, -316, 1156, 1174),  # Perth Hills, Dwellingup and Dryandra
     (-318, -312, 1154, 1162),  # Western Australia: Yanchep
+    (-346, -332, 1148, 1164),  # Western Australia: Wellington, Margaret River and Boranup
+    (-354, -340, 1160, 1188),  # Western Australia: Shannon, Walpole, Denmark, Albany and the Stirling Range
+    (-344, -334, 1194, 1216),  # Western Australia: Stokes and Fitzgerald River
+    (-342, -334, 1216, 1234),  # Western Australia: Esperance, Cape Le Grand and Cape Arid
 ]
 MIN_RECORDS = 2
 
@@ -123,7 +133,7 @@ def main():
     keys = [(a / 10, b / 10) for south, north, west, east in BOXES for a in range(south, north, 2) for b in range(west, east, 2)]
     kept = json.loads(OUT.read_text())['squares'] if '--new' in sys.argv else []
     have = {tuple(r['square']) for r in kept}
-    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(2) as pool:
         rows = kept + [{'square': list(k), 'species': dict(sorted(v.items()))} for k, v in pool.map(square, [k for k in keys if k not in have])]
     lines = ',\n'.join('    ' + json.dumps(r) for r in rows)
     OUT.write_text(f'{{\n  "source": "https://api.ala.org.au/",\n  "checked": "{time.strftime("%Y-%m-%d")}",\n  "squares": [\n{lines}\n  ]\n}}\n')

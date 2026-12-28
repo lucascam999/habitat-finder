@@ -59,18 +59,27 @@ const KINDS = ['name', 'suburb', 'park', 'area', 'state', 'target', 'record', 'h
 const RANK = Object.fromEntries(KINDS.map((k, i) => [k, i]));
 /** Puts a name with the words apart after a park with them together. */
 const SCATTERED = 2.5;
+/** Kinds whose text many spots have in common. */
+const SHARED = new Set(['park', 'area', 'habitat']);
 const PLACES = new Set(['name', 'suburb', 'park', 'area', 'state']);
 /** The spots no Explore region holds are mostly Sydney's (judgement call on how far that goes). */
 const SYDNEY = { lat: -33.87, lng: 151.21, km: 60 };
 
-/** Words, and the run of letters from each word on, so "westhead" and "lesueurs" are found too. */
-function wordsIn(text) {
+/**
+ * Words, and the run of letters from each word on, so "westhead" and "lesueurs" are found too.
+ * Each is one string with a space before every word: looking in that is many times
+ * quicker than going through a list, which counts with thousands of spots.
+ */
+function wordsIn(text, whole = false) {
   const words = plainText(text).split(' ').filter(Boolean);
-  return { words, runs: words.map((_, i) => words.slice(i, i + 5).join('')) };
+  return { words: ` ${words.join(' ')} `, runs: whole ? '' : ` ${words.map((_, i) => words.slice(i, i + 5).join('')).join(' ')}` };
 }
-function wordFits(typed, { words, runs }, whole) {
-  if (whole) return words.some((own) => own === typed || own === `${typed}s` || `${own}s` === typed);
-  return words.some((own) => own.startsWith(typed) || (typed.length > 3 && `${own}s` === typed)) || (typed.length > 4 && runs.some((r) => r.startsWith(typed)));
+/** A typed word in each form it is looked for, made once for all the spots. */
+const lookFor = (typed) => ({ long: typed.length, start: ` ${typed}`, whole: ` ${typed} `, many: ` ${typed}s `, one: typed.endsWith('s') ? ` ${typed.slice(0, -1)} ` : null });
+function wordFits(w, { words, runs }, whole) {
+  if (w.one && (whole || w.long > 3) && words.includes(w.one)) return true;
+  if (whole) return words.includes(w.whole) || words.includes(w.many);
+  return words.includes(w.start) || (w.long > 4 && runs.includes(w.start));
 }
 
 /**
@@ -104,7 +113,7 @@ export function startSpotIndex(data, { records = new Map(), park = null, more = 
     const access = acc.get(spot.accessId);
     const own = more?.get(spot.id) ?? (spot.light ? SHORT : moreOf(spot));
     const entries = [];
-    const add = (kind, label, ...text) => { if (label) entries.push({ kind, label, ...wordsOnce([label, ...text].filter(Boolean).join(' ')) }); };
+    const add = (kind, label, ...text) => { if (label) entries.push({ kind, label, on: wordsOnce([label, ...text].filter(Boolean).join(' ')) }); };
     add('name', spot.name);
     for (const old of spot.formerNames || []) add('name', old);
     add('suburb', spot.suburb);
@@ -114,7 +123,7 @@ export function startSpotIndex(data, { records = new Map(), park = null, more = 
     for (const a of areas.get(spot.id) ?? (spot.location && kmBetween(SYDNEY, spot.location) <= SYDNEY.km ? ['Sydney'] : [])) add('area', a);
     (spot.zones || []).forEach((z, i) => add('habitat', own.zones[i] ?? z.habitat.replace(/-/g, ' '), ZONE_WORDS[z.habitat] || z.habitat));
     for (const m of spot.methods || []) add('habitat', m.replace(/-/g, ' '), METHOD_WORDS[m]);
-    add('about', 'about', own.about);
+    entries.push({ kind: 'about', label: 'about', on: wordsIn(`about ${own.about ?? ''}`, true) });
     return { spot, state: spot.state || 'NSW', entries, animals: own.animals };
   };
   const species = (data.species || []).filter((s) => !s.escapee)
@@ -203,9 +212,11 @@ export function findSpots(index, query, kmTo = () => 0) {
     for (let start = 0; start < end; start++) {
       const typed = words.slice(start, end);
       const text = typed.join(' ');
+      const looks = typed.map(lookFor);
       runs.push({
-        start, end, typed, text,
-        ids: index.species.filter((s) => typed.every((w) => wordFits(w, s, STATE_WORDS.has(w)))).map((s) => s.id),
+        start, end, looks, text, lead: ` ${text}`,
+        fits: new Map(), // the many spots that share a park, area or habitat share the answer
+        ids: index.species.filter((s) => looks.every((w, i) => wordFits(w, s, STATE_WORDS.has(typed[i])))).map((s) => s.id),
         named: words.length > typed.length && STATE_FULL.has(text), // "frogs in victoria" is the state, not Victoria Falls
         states: new Set(Object.entries(STATE_NAMES).filter(([id, name]) => id.toLowerCase() === text || (text.length > 2 && name.toLowerCase().startsWith(text))).map(([id]) => id))
       });
@@ -239,16 +250,21 @@ export function findSpots(index, query, kmTo = () => 0) {
 }
 
 /** The surest thing at this spot holding all of a run's words, or null. */
-function matchRun(row, { typed, text, ids, states, named }) {
+function matchRun(row, { looks, lead, ids, states, named, fits }) {
   if (named && states.has(row.state)) return { kind: 'state', rank: -2 };
   let best = null;
   for (const e of row.entries) {
     const rank = RANK[e.kind];
     if (best && rank >= best.rank) continue;
-    if (!typed.every((w) => wordFits(w, e, e.kind === 'about'))) continue;
+    let fit = SHARED.has(e.kind) ? fits.get(e.on) : undefined;
+    if (fit === undefined) {
+      fit = true;
+      for (const w of looks) if (!wordFits(w, e.on, e.kind === 'about')) { fit = false; break; }
+      if (SHARED.has(e.kind)) fits.set(e.on, fit);
+    }
+    if (!fit) continue;
     // Words side by side are surer: "blue mountains" is the park before "Blue Gum Walk, Joes Mountain".
-    const own = ` ${e.words.join(' ')}`;
-    const found = e.kind === 'name' && own.startsWith(` ${text}`) ? -1 : typed.length > 1 && !own.includes(` ${text}`) ? rank + SCATTERED : rank;
+    const found = e.kind === 'name' && e.on.words.startsWith(lead) ? -1 : looks.length > 1 && !e.on.words.includes(lead) ? rank + SCATTERED : rank;
     if (!best || found < best.rank) best = { kind: e.kind, rank: found };
   }
   if (states.has(row.state) && !(best && PLACES.has(best.kind))) best = { kind: 'state', rank: RANK.state };

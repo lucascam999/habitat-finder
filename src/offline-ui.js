@@ -52,7 +52,8 @@ function readNet() {
 }
 
 /**
- * @param {{ getSpots: () => object[], routesById: Map, habitatDir: string, files?: string[] }} o
+ * `files` are app files these spots need besides what the page has loaded. `near` is what areasNear() in packs.js takes.
+ * @param {{ getSpots: () => object[], routesById: Map, habitatDir: string, files?: (spots: object[]) => string[], near?: () => object }} o
  * @returns {{ spotsChanged: () => void, saveNow: () => Promise<void>, checkPack: () => Promise<void> }}
  */
 export function mountOffline(o) {
@@ -127,7 +128,7 @@ export function mountOffline(o) {
     const size = (xs) => xs.reduce((n, x) => n + x.size, 0);
     const mine = job && !job.quiet && job.code === code;
     const busy = Boolean(job);
-    const choice = { packs: [...new Set([...(pack?.packs || []), code])], ...extras };
+    const choice = { packs: [...new Set([...(pack?.packs || []), code])], ...extras, near: o.near?.() };
     const need = list ? plan(list, choice, held) : null;
     const parts = [row(name, info ? `${info.spots} spots, the map, habitat, trails and Intel` : 'Spots, the map, habitat, trails and Intel', info && el('b', { class: 'off-size' }, mb(size(list.app) + size(info.parts))))];
     for (const [key, title, small] of EXTRA_ROWS) {
@@ -221,10 +222,11 @@ export function mountOffline(o) {
     keepStored();
     draw();
     try {
-      const { bytes } = plan(list, { packs, ...extras }, held);
+      const choice = { packs, ...extras, near: o.near?.() };
+      const { bytes } = plan(list, choice, held);
       const { quota, usage } = await navigator.storage?.estimate?.() ?? {};
       if (quota && quota - usage < bytes * 1.1) throw new Error(`your phone needs ${mb(bytes)} free`);
-      list = await downloadLatest(list, { packs, ...extras }, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
+      list = await downloadLatest(list, choice, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); } });
     } catch (err) {
       if (mine.ctl.signal.aborted) { if (!readKept()) await removePacks(); }
       else {
@@ -274,7 +276,7 @@ export function mountOffline(o) {
    * (Lucas could not open a spot in the bush, 27 Dec 2026).
    */
   async function checkPack() {
-    const pack = readKept() ?? { packs: [], ...extras };
+    const pack = { ...(readKept() ?? { packs: [], ...extras }), near: o.near?.() };
     if (job || !netOk(readNet(), connection())) return;
     checkedAt = Date.now();
     await askList();
@@ -311,7 +313,7 @@ export function mountOffline(o) {
           zoneZoom = idx.tileZoom || 12;
           zoneIndex = idx;
         } catch { /* save without habitat tiles */ }
-        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneIndex, habitatDir: o.habitatDir, files: o.files, map: await mapNear(spots, o.routesById, readLayers()).catch(() => []), have: await packHolds(), signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl && !job) setLabel(`Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`); } });
+        await saveOffline({ spots, routesById: o.routesById, zoneKeys, zoneZoom, zoneIndex, habitatDir: o.habitatDir, files: o.files?.(spots), map: await mapNear(spots, o.routesById, readLayers()).catch(() => []), have: await packHolds(), signal: ctl.signal, onProgress: (d, t) => { progress = d / t; if (abort === ctl && !job) setLabel(`Saving the map near you, ${Math.round(progress * 100)}%. Tap to cancel`); } });
       } catch (err) {
         if (ctl.signal.aborted) return;
         lastError = err.message;
