@@ -240,7 +240,9 @@ test('every spot whose parking is described as inside a gate carries the insideG
     const text = `${s.parking.name}. ${s.parking.note || ''}`;
     if (!s.openHoursOnly && /inside the (\w+ ){0,3}gate/i.test(text)) {
       assert.equal(s.parking.insideGate, true, `${s.id}: parking.insideGate missing`);
-      assert.ok(outsideParking(s, spots, data.routes.find((r) => r.id === s.id)), `${s.id}: no parking outside the gate in the data`);
+      // Lucas, 28 Dec: a gate that can lock the car in is no reason to leave a walk out. With no
+      // legal parking outside, the gate warning at the top of the page (nightGate locks) carries it.
+      if (s.parking.nightGate?.status !== 'locks') assert.ok(outsideParking(s, spots, data.routes.find((r) => r.id === s.id)), `${s.id}: no parking outside the gate in the data`);
     }
   }
 });

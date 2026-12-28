@@ -1,0 +1,175 @@
+{
+  "id": "red-hill-road-cruise-bournda",
+  "name": "Red Hill Road cruise",
+  "suburb": "Bournda",
+  "subareaId": "bournda-coast",
+  "location": {
+    "lat": -36.842,
+    "lng": 149.903,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Red Hill Road junction, Sapphire Coast Drive",
+    "lat": -36.83145,
+    "lng": 149.90065,
+    "note": "Bare ground at the junction, off the highway. Pull right off and keep both roads clear.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No gate is mapped on Red Hill Road and it is a public road, but nobody publishes whether a gate ever shuts it."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "bournda-nr",
+  "route": {
+    "kind": "public-road",
+    "name": "Red Hill Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+      "title": "NPWS Estate layer: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-36.851&lng=149.902&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 84,
+    "last90Days": 3,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Coastal forest both sides of the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Wet gullies the road crosses",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 9.0,
+    "ascentM": 174,
+    "surface": "Unsealed road"
+  },
+  "howTo": [
+    "Drive slowly after dark, on fitted lamps only. No hand-held spotlight while moving.",
+    "Watch the pale gravel for snakes and geckos on warm nights.",
+    "Pull right off the road before you get out, then search the verge on foot with a headlamp.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Kangaroos and wombats on the road",
+    "Unsealed: slippery after rain",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/bournda-nature-reserve",
+        "title": "NPWS: Bournda Nature Reserve, 5,862 ha, no hours or closures listed",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+        "title": "NPWS Estate layer: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-36.851&lng=149.902&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "It is a public road through the reserve. OpenStreetMap maps no gate on this stretch.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-28"
+    }
+  }
+}
