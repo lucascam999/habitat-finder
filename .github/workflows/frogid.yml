@@ -30,6 +30,10 @@ jobs:
         with:
           node-version: 22
       - run: node --max-old-space-size=6000 scripts/frogid/build.mjs --if-new
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet rasterio scipy
       - run: node --max-old-space-size=6000 scripts/frogid/atlases.mjs --if-due
       - name: Anything new?
         id: new
@@ -45,7 +49,7 @@ jobs:
           git config user.name "habitat-finder-frogid"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git commit -m "Frog records: newest from FrogID and the wildlife atlases"
+          git commit -m "Frog, snake and lizard records: newest from FrogID and the wildlife atlases"
           git pull --rebase
           git push
           gh workflow run ci.yml --ref main

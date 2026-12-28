@@ -44,7 +44,7 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
   const of = (id) => { const s = speciesById.get(id); return { id, name: s.commonName, night: s.activity !== 'diurnal', threatened: Boolean(s.threatened), level: levelOf(s) }; };
   const byName = (a, b) => a.name.localeCompare(b.name);
   const here = (record?.species ?? []).filter((r) => usable(r.id) && (r.allTime > 0 || r.visits > 0))
-    .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0, ...(r.frogid ? { frogid: r.frogid } : {}), ...(r.atlas ? { atlas: r.atlas } : {}) }));
+    .map((r) => ({ ...of(r.id), records: Math.max(r.allTime, r.visits ?? 0), last90: r.last90, visits: r.visits ?? 0, ...(speciesById.get(r.id).group === 'frogs' && (r.frogid || r.atlas) ? { heard: true } : {}), ...(r.frogid ? { frogid: r.frogid } : {}), ...(r.atlas ? { atlas: r.atlas } : {}) }));
   const seen = here.filter((r) => !r.threatened).sort((a, b) => b.records - a.records || b.visits - a.visits || byName(a, b));
 
   // The spot's own reserve first, then its park.
@@ -84,7 +84,7 @@ export function effortLine(f) {
   if (f.total === null) return 'Nearby records have not been looked up for this spot yet.';
   const calls = [
     f.frogid ? ` Frog calls were also recorded with FrogID here on ${plural(f.frogid, 'night')}, 2017 to 2024.` : '',
-    f.atlas ? ` Wildlife surveys and museums recorded frogs here on ${plural(f.atlas, 'day')} since 2000.` : ''
+    f.atlas ? ` Wildlife surveys and museums recorded reptiles or frogs here on ${plural(f.atlas, 'day')} since 2000.` : ''
   ].join('');
   if (!f.total) return calls ? `Nobody has put a reptile or frog on iNaturalist within ${f.radiusKm} km yet.${calls}` : `Nobody has logged a reptile or frog within ${f.radiusKm} km yet. That means unknown, not empty.`;
   const count = `${plural(f.total, 'reptile and frog record')} within ${f.radiusKm} km, all years.`;
@@ -96,7 +96,7 @@ export function effortLine(f) {
 /** The small line under a species: how close and how lately. */
 export function closeLine(r, beside) {
   const parts = [];
-  if (r.visits) parts.push(`${r.frogid || r.atlas ? 'seen or heard' : 'seen'} beside the ${beside} on ${plural(r.visits, 'visit')} in 5 years`);
+  if (r.visits) parts.push(`${r.heard ? 'seen or heard' : 'seen'} beside the ${beside} on ${plural(r.visits, 'visit')} in 5 years`);
   if (r.last90) parts.push(`${r.last90} in the last 90 days`);
   const s = parts.join(', ');
   return s ? s[0].toUpperCase() + s.slice(1) : `None logged beside the ${beside} in 5 years`;
@@ -195,7 +195,7 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
       failed ? el('div', { class: 'meta' }, 'No signal to load the park survey lists.') : null,
       el('div', { class: 'meta' }, 'People log most finds near houses, roads and trails, and animals that are easy to photograph get logged more. So the numbers show what turns up most, not exactly what is most common.'),
       f.frogid ? el('div', { class: 'meta' }, 'Frog calls: ', el('a', { href: FROGID_SOURCE.url, target: '_blank', rel: 'noopener' }, FROGID_SOURCE.title), ', named by its experts.') : null,
-      f.atlas ? el('div', { class: 'meta' }, 'Frog surveys: ', el('a', { href: ATLAS_PAGE, target: '_blank', rel: 'noopener' }, 'state wildlife atlases and museums'), ', shared through the Atlas of Living Australia.') : null,
+      f.atlas ? el('div', { class: 'meta' }, 'Wildlife surveys: ', el('a', { href: ATLAS_PAGE, target: '_blank', rel: 'noopener' }, 'state wildlife atlases and museums'), ', shared through the Atlas of Living Australia.') : null,
       f.total ? el('a', { class: 'fh-inat', href: inat, target: '_blank', rel: 'noopener' }, 'See the records on iNaturalist') : null
     ].filter(Boolean));
   };
