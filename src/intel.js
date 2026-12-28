@@ -11,6 +11,7 @@ import { frogMatcher, frogidRows, readFrogid } from './frogid.js';
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
+import { FIRST_AID, allSources, venomNote } from './venom.js';
 import { speciesNear } from './species-range.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
@@ -779,7 +780,7 @@ export function renderIntel(root, data, ctx = {}) {
     const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
-    const sources = el('ul', { class: 'in-sources' }, ...(p.sources || sp.sources || []).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
+    const sources = el('ul', { class: 'in-sources' }, ...allSources(p, sp).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
     const isTarget = targets.has(id);
     const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, targetIcon(), isTarget ? ' Target' : ' Make it a target');
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
@@ -833,12 +834,18 @@ export function renderIntel(root, data, ctx = {}) {
       bar.append(b);
     }
     show(state.pane);
+    const v = venomNote(p);
+    const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
+      el('p', {}, el('b', {}, v.title)),
+      el('p', {}, el('b', {}, 'A bite: '), v.bite),
+      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('a', { href: FIRST_AID.url, target: '_blank', rel: 'noopener' }, 'First aid steps')));
     return [
       back,
       hero, noPhotos,
       el('div', { class: 'in-title' },
         el('div', { class: 'in-name' }, el('h2', { tabindex: '-1' }, sp.commonName), statusTag(sp)),
         el('div', { class: 'meta' }, el('i', {}, sp.scientificName), levelOf(sp) ? ` · ${LEVEL_NAME[levelOf(sp)]}` : '')),
+      venom,
       el('div', { class: 'in-actions' }, targetBtn),
       lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
