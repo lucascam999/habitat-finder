@@ -1,0 +1,232 @@
+{
+  "id": "winder-track-goomburra",
+  "name": "Winder track, Goomburra",
+  "subareaId": "main-range-goomburra",
+  "location": {
+    "lat": -27.955,
+    "lng": 152.366,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Winder track start, Lookout Road",
+    "lat": -27.96556,
+    "lng": 152.37907,
+    "note": "Clearing at the end of Lookout Road, 6.5 km from the park entrance.",
+    "nightGate": {
+      "status": "none",
+      "why": "Queensland Parks says Main Range National Park is open 24 hours a day and lists no gate at this car park."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/main-range/journeys/winder-track",
+        "title": "Queensland Parks: Winder track, reached by conventional vehicle",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "fine"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "main-range-np",
+  "route": {
+    "kind": "walking-track",
+    "name": "Winder Trail",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/main-range/journeys/winder-track",
+      "title": "Queensland Parks: Winder track, 12 km return",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-27.955&lng=152.366&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 76,
+    "last90Days": 8,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "High rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "cascade-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "fletchers-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "great-barred-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-eyed-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "fleays-barred-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-and-yellow-mountain-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "rough-scaled-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "stephens-banded-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "angle-headed-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "major-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blue-speckled-forest-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-crevice-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-snake-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 7.9,
+    "ascentM": 250,
+    "surface": "Old vehicle track, easy walking"
+  },
+  "howTo": [
+    "Scan big trunks and buttress roots for leaf-tailed geckos. Hold the light to one side so the outline throws a shadow.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "On warm nights watch the track ahead and low branches for snakes.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Queensland Parks suggests walking here in daylight: go with someone, carry a spare light and stay on the track",
+    "Leeches and ticks, more so after rain",
+    "Stinging trees beside rainforest tracks: never touch the big heart-shaped leaves",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/main-range/journeys/winder-track",
+        "title": "Queensland Parks: Winder track, 12 km return",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/main-range/visiting-safely",
+        "title": "Queensland Parks: visiting Main Range safely (open 24 hours a day)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-27.955&lng=152.366&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "East Haldon"
+}
