@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
 import { DATASETS } from '../../src/data.js';
-import { readRecords } from '../../scripts/fit-score-scale.mjs';
+import { readRecords, regionsToFit } from '../../scripts/fit-score-scale.mjs';
 import { goForTen, hundred, makeScale, tenOf } from '../../src/scoring/scale.js';
 
 test('a score reaches 100 at the reference and never passes it', () => {
@@ -86,4 +86,13 @@ test('the best potential score is never below the score now', async () => {
   const { bestTen } = await import('../../src/scoring/site.js');
   assert.equal(bestTen({ ten: 9.3, best: 0.39, ref: 0.4243, parts: { place: 1, trip: 1 } }), 9.3);
   assert.equal(bestTen({ ten: 5, best: 0.39, ref: 0.4243, parts: { place: 1, trip: 1 } }), 9.1);
+});
+
+test('a region far from every other one gets its own scale, however few its spots', () => {
+  const at = (id, lat, lng) => ({ id, centre: { lat, lng }, radiusKm: 40 });
+  const regions = [at('big', -34, 150), at('small-near', -34, 151), at('small-far', -32, 116), at('empty-far', -20, 119)];
+  const spots = { big: 9, 'small-near': 2, 'small-far': 2 };
+  const ids = (fitted) => regionsToFit(regions, (id) => spots[id] ?? 0, fitted).map((r) => r.id);
+  assert.deepEqual(ids(), ['big', 'small-far']);
+  assert.deepEqual(ids(new Map([['small-near', {}]])), ['big', 'small-near', 'small-far'], 'one fitted before is kept up to date');
 });

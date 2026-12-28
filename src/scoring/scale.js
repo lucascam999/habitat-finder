@@ -44,7 +44,7 @@ export function bestAnywhere(records) {
   return out;
 }
 /** How far away a fitted region can be and still stand in for one with too few spots, km (a judgement call). */
-const NEAR_KM = 300;
+export const NEAR_KM = 300;
 
 /** The fitted region each unfitted one borrows from: region id to record. */
 export function standIns(records, regions) {

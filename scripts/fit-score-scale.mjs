@@ -14,16 +14,20 @@
 //   groups, species chance of the best spot for it on its best nights (groups
 //                   also day-snake, day-lizard and day-turtle)
 //
-// src/scoring/scale.js turns these into scores out of 10. Spots outside every
-// region, and regions with too few spots, use Sydney's.
+// src/scoring/scale.js turns these into scores out of 10. A region with fewer
+// than MIN_SPOTS spots uses the nearest fitted one within NEAR_KM. One with none
+// that close (Perth, outback South Australia) is fitted on the spots it has, so
+// it is always measured against its own climate, never Sydney's.
 //
 //   NODE_USE_ENV_PROXY=1 node scripts/fit-score-scale.mjs [--cache /tmp/scale-cache.json]
 //     [--step 3] [--years 10] [--region sydney] [--minutes 50]
+//     [--missing]  only regions that have no scale yet
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createScorer } from '../src/scores.js';
-import { DATASETS } from '../src/data.js';
+import { DATASETS, kmBetween } from '../src/data.js';
 import { regionFor } from '../src/scoring/regions.js';
+import { NEAR_KM } from '../src/scoring/scale.js';
 import { DAY_GROUP } from '../src/scoring/day.js';
 
 const DAY_TAXA = ['snake', 'lizard', 'turtle']; // as in src/scores.js
@@ -37,6 +41,13 @@ const TZ = 'Australia/Sydney'; // the app asks for every forecast in Sydney time
 export const TOP = 0.98;
 /** A region needs this many scored spots for its own scale. */
 export const MIN_SPOTS = 5;
+
+/** The regions that get their own scale: enough spots, already fitted once, or some spots and no region with enough within NEAR_KM. */
+export function regionsToFit(regions, countOf, fitted = new Map()) {
+  const enough = regions.filter((r) => countOf(r.id) >= MIN_SPOTS);
+  return regions.filter((r) => countOf(r.id) >= MIN_SPOTS
+    || (countOf(r.id) > 0 && (fitted.has(r.id) || !enough.some((e) => kmBetween(e.centre, r.centre) <= NEAR_KM))));
+}
 
 const args = process.argv.slice(2);
 const arg = (name, dflt) => (args.includes(name) ? args[args.indexOf(name) + 1] : dflt);
@@ -197,7 +208,8 @@ async function main() {
   const start = `${Number(end.slice(0, 4)) - years + 1}-01-01`;
   const started = Date.now();
   // Oldest first, so a run that stops for time leaves the rest for the next one.
-  const order = regions.filter((r) => (!only || r.id === only) && (byRegion.get(r.id)?.length ?? 0) >= MIN_SPOTS)
+  const order = regionsToFit(regions, (id) => byRegion.get(id)?.length ?? 0, kept)
+    .filter((r) => (!only || r.id === only) && !(args.includes('--missing') && kept.has(r.id)))
     .sort((a, b) => (kept.get(a.id)?.updated ?? '').localeCompare(kept.get(b.id)?.updated ?? ''));
   for (const region of order) {
     if (budgetMin && Date.now() - started > budgetMin * 60000) { console.log(`stopped after ${budgetMin} minutes`); break; }
