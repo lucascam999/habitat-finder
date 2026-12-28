@@ -249,10 +249,9 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .km-slide::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--panel); background: var(--accent); box-shadow: 0 1px 6px var(--shadow); }
 .km-slide:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px; }
 
-/* Usually found here: what is on record around a spot, all year. */
+/* Species expected at this site: what is on record around a spot, all year. */
 .fh-effort { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.4; }
-.fh-label { margin: 14px 0 2px; }
-.fh-list, .fh-listed { list-style: none; margin: 0; padding: 0; }
+.fh-list { list-style: none; margin: 0; padding: 0; }
 .fh-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .fh-pic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: var(--panel-2); color: var(--muted); font-weight: 700; }
 .fh-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -261,15 +260,25 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .fh-row small { display: block; font-size: 0.72rem; line-height: 1.3; color: var(--muted); }
 .fh-n { flex: none; text-align: right; }
 .fh-n b { font-size: 1rem; color: var(--accent); }
-.fh-more { margin: 14px 0 8px; }
-.fh-listed li { padding: 8px 0; border-bottom: 1px solid var(--line); }
-.fh-listed li:last-child { border-bottom: 0; }
-.fh-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.fh-top .lk { border: 0; font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
-.fh-block { margin-top: 14px; }
-.fh-more .sd-zones { margin: 8px 0 0 10px; }
-.fh-go { color: var(--text); font-size: 0.88rem; text-align: left; }
-.fh-inat { display: inline-block; margin-top: 8px; font-size: 0.86rem; }
+.fh-word { flex: none; font-size: 0.76rem; color: var(--muted); }
+.fh-list li:last-child .fh-row { border-bottom: 0; }
+.fh-quote { margin: 0 0 8px 54px; }
+.fh-block { margin-top: 10px; }
+/* The parts, and inside Recorded here one box a source. */
+.fh-fold { border-top: 1px solid var(--line); }
+.fh-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 0; cursor: pointer; list-style: none; }
+.fh-fold > summary::-webkit-details-marker { display: none; }
+.fh-fold > summary::after { content: '\203A'; width: 12px; text-align: center; color: var(--muted); font-size: 1.1rem; transition: transform 0.15s; }
+.fh-fold[open] > summary::after { transform: rotate(90deg); }
+.fh-fold > summary b { font-size: 0.98rem; font-weight: 600; }
+.fh-fold > summary small { display: block; font-size: 0.74rem; line-height: 1.3; color: var(--muted); }
+.fh-fold > summary .fh-count { color: var(--accent); font-weight: 700; }
+.fh-body { padding-bottom: 12px; }
+.fh-body .fh-effort { margin: 0 0 10px; }
+.fh-fold .fh-fold { margin-bottom: 8px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--panel-2); }
+.fh-fold .fh-fold > summary b { font-size: 0.9rem; }
+.fh-fold .fh-fold .fh-pic { background: var(--panel); }
+.fh-body a { color: var(--accent); }
 
 /* A photo opened inside the Android or iPhone app (src/native.js). */
 .app-photo { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); }
@@ -288,3 +297,28 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .pull svg { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(var(--turn)); }
 .pull.going svg { animation: hf-spin 0.9s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .pull.going svg { animation-duration: 3s; } }
+
+/* Day or night: one switch, on the map under Filter and at the top of Today (Lucas, 28 Dec 2026).
+   The thumb is sun yellow by day and night blue after dark, so a glance says which. */
+.day-night { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel-2); }
+.day-night::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--day); transition: transform 0.18s ease, background 0.18s ease; }
+.day-night[data-on="night"]::before { transform: translateX(100%); background: var(--night); }
+.day-night button, .plan-chips .day-night button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.day-night svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.day-night [data-when="day"][aria-pressed="true"], .plan-chips [data-when="day"][aria-pressed="true"] { background: none; color: var(--on-day); }
+.day-night [data-when="night"][aria-pressed="true"], .plan-chips [data-when="night"][aria-pressed="true"] { background: none; color: var(--on-night); }
+#day-night { position: fixed; z-index: 3; display: none; top: calc(var(--topbar-h) + 70px + env(safe-area-inset-top)); left: 12px; background: var(--float); }
+body[data-view="map"] #day-night { display: inline-grid; }
+.only-chips #late-only { grid-column: 1 / -1; }
+@media (prefers-reduced-motion: reduce) { .day-night::before { transition: none; } }
+
+/* Back to my location: beside the place name in the top bar (Lucas, 28 Dec 2026). */
+.gps-btn { flex: none; display: grid; place-items: center; width: 38px; height: 38px; margin-left: -4px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2); color: var(--accent); cursor: pointer; }
+.gps-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.gps-btn .dot { fill: none; stroke: none; }
+.gps-btn.on .dot { fill: currentColor; }
+.gps-btn[aria-busy="true"] svg { animation: gps-look 0.9s ease-in-out infinite alternate; }
+@keyframes gps-look { to { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .gps-btn[aria-busy="true"] svg { animation: none; opacity: 0.5; } }
+/* Narrow phones: smaller round buttons, so the place name still fits beside three of them. */
+@media (max-width: 389px) { .topbar { gap: 5px; padding-left: 11px; } .topbar h1 { font-size: 0.92rem; } .topbar > button:not(.place) { width: 34px; height: 34px; } .topbar .place { padding: 4px 2px; } }

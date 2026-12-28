@@ -5,7 +5,7 @@ import { readJson } from './helpers.js';
 import { SOURCES, atlasColumns, atlasLine, dayOf, reptileMatcher, stillLikely } from '../../scripts/frogid/atlases.mjs';
 import { listedAt } from '../../scripts/frogid/build.mjs';
 import { localRecords } from '../../src/frogid-records.js';
-import { effortLine, foundHere } from '../../src/found-here.js';
+import { effortLine, foundHere, nightsLine } from '../../src/found-here.js';
 
 // Every record here is made up.
 const TERMS = ['order', 'scientificName', 'decimalLatitude', 'decimalLongitude', 'coordinateUncertaintyInMeters', 'eventDate', 'occurrenceStatus', 'dataGeneralizations', 'datasetName', 'identificationVerificationStatus', 'occurrenceRemarks'];
@@ -48,7 +48,10 @@ test('atlases: days join the spot\u2019s record beside FrogID\u2019s, and the pa
   }).get('s');
   assert.deepEqual(got.species, [{ id: 'a', allTime: 6, last90: 0, visits: 2, frogid: 2, atlas: 4 }]);
   const f = foundHere({ spot: { id: 's', zones: [] }, record: got, speciesById: new Map([['a', { id: 'a', commonName: 'A', activity: 'nocturnal' }]]) });
-  assert.match(effortLine(f), /^Nobody has put .*FrogID here on 3 nights.*museums recorded reptiles or frogs here on 4 days since 2000/);
+  assert.match(effortLine(f), /^Nobody has put .* on iNaturalist/);
+  assert.match(nightsLine(f, 'frogid'), /on 3 nights/);
+  assert.match(nightsLine(f, 'atlas'), /on 4 days since 2000/);
+  assert.deepEqual([f.sources.inat, f.sources.frogid, f.sources.atlas].map((l) => l.map((r) => r.records)), [[], [2], [4]]);
 });
 
 test('atlases: snakes and lizards never count from a rescuer, a snake catcher or a pet', () => {

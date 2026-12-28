@@ -126,9 +126,15 @@ jobs:
           pattern: shard-*
           path: shards
       - name: Add the new tiles to the store
+        env:
+          BUILT: ${{ join(fromJson(needs.plan.outputs.shards), ' ') }}
         run: |
-          for d in shards/*/; do [ -d "$d" ] && cp -r "$d". store/; done
+          # A run with one batch unpacks straight into shards/, not into a folder of its own: its 34 new
+          # tiles once ended up loose in the store, so none reached the map and the run still passed (28 Dec 2026).
+          if [ -d shards/checks ]; then cp -r shards/. store/; else for d in shards/*/; do [ -d "$d" ] && cp -r "$d". store/; done; fi
+          rm -f store/*.json
           echo "$(ls store/checks | wc -l) tiles in the store"
+          for t in $BUILT; do [ -f "store/checks/$t.json" ] || { echo "$t was built but is not in the store"; exit 1; }; done
       - name: Join tiles, check, write the overview
         env:
           AREAS: ${{ inputs.areas }}

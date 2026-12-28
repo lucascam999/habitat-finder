@@ -131,7 +131,7 @@ export function worthOf(sp, profile, hours = DEFAULT_HOURS) {
  * @param {number|null} [opts.gateWalkKm]  One-way walk-in after the gate locks (gateWalkInKm); nights only.
  * @param {'night'|'day'} [opts.part]  Which outing.
  */
-export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night', ref = null }) {
+export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night', ref = null, best = null }) {
   let tonightI = 0;
   let placeI = 0;
   const parts = [];
@@ -161,6 +161,7 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
     part,
     ten: ref ? tenOf(value, ref) : Math.floor(value * 100 + 1e-9) / 10,
     ref,
+    best,
     value,
     parts: { tonight, place, trip },
     interest: { tonight: tonightI, place: placeI },
@@ -174,8 +175,15 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   };
 }
 
-/** The score out of 10 this same trip would get in perfect weather and season (capped at 10, the best real nights here). */
+/**
+ * The spot's best score out of 10: what it reaches on its own best few nights
+ * (or days) of the year, from real past weather (Lucas, 28 Dec 2026: a spot
+ * with little going for it must never show a best of 100). Before its region
+ * is fitted, perfect weather and season, capped at 10.
+ */
 export const bestTen = (site) => {
+  // Never below today's own score: the best is a 98th percentile, so a rare night can pass it.
+  if (site.best !== null && site.best !== undefined && site.ref) return Math.max(site.ten ?? 0, tenOf(site.best, site.ref));
   const v = site.parts.place * (PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip);
   return site.ref ? tenOf(v, site.ref) : Math.floor(v * 100 + 1e-9) / 10;
 };

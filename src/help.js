@@ -40,7 +40,7 @@ function sections({ spotCount, speciesCount, warnings }) {
         ['Colours', 'go from red (don\u2019t bother) to green (go) and follow the score: 80 or more is Definitely go, 60 Good, 40 Fair, 20 Poor. Pick one animal and it gets its own score out of 100, with its chance beside it.']]),
       p('To see why a spot scored what it did, open it and tap any of its scores. They are all estimates, never a guarantee.')]],
     ['tabs', 'What each tab does', () => [list([
-      ['Map', 'The best spots near you, numbered. Tap the coloured bush to see what grows there.'],
+      ['Map', 'The best spots near you, numbered. The switch under Filter goes between day and night. Tap the coloured bush to see what grows there.'],
       ['Today', 'Every spot near you ranked for today, and the best time to go. Some are walks. Others are road cruises: a slow drive at night or on a warm day, looking for animals on the road.'],
       ['Plan', 'The same for each of the next 7 days.'],
       ['Explore', 'Places further away that are worth a trip, when to go and what lives there.'],
@@ -49,7 +49,7 @@ function sections({ spotCount, speciesCount, warnings }) {
     ['find', 'How do I...', () => [list([
       ['Look for one animal?', 'On Map, tap Target and pick it. Spots are ranked for that animal, and red shows where people have reported it.'],
       ['Save a spot?', 'Open it and tap the star. It is then on Me.'],
-      ['Stay out late?', 'Tap Late night on Today or Plan. It shows only spots where no gate should lock your car in. The park itself may still close, so read the spot page.'],
+      ['Stay out late?', 'Tap Late night on Today or Plan, or under Filter on the Map. It shows only spots where no gate should lock your car in. The park itself may still close, so read the spot page.'],
       ['Record a walk?', 'Log in on Me, then open a spot and tap Log a walk.'],
       ['Add a friend to a walk?', 'On Me, tap Log, then Review on the walk, and pick who was with you.'],
       ['Get back a deleted walk?', 'On Me, tap Settings.'],

@@ -32,7 +32,7 @@
 .in-name .st-tag { min-width: 26px; height: 26px; padding: 0 8px; font-size: 0.86rem; }
 .in-status { flex-wrap: wrap; }
 .in-status .chip { display: inline-flex; align-items: center; gap: 6px; }
-.sc-name .st-tag, .fh-name .st-tag, .why-name .st-tag, .fh-tagged .st-tag, .sd-species .st-tag { margin-left: 6px; }
+.sc-name .st-tag, .fh-name .st-tag, .why-name .st-tag, .sd-species .st-tag { margin-left: 6px; }
 .in-statuslabel { margin: 4px 0 6px; }
 .st-lists { margin-bottom: 10px; }
 .st-lists .meta { display: block; }
@@ -236,12 +236,17 @@
 .pk-card[open] > summary::after { transform: rotate(90deg); }
 .pk-card > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 .pk-card > .label { margin: 12px 0 0; }
+/* Open, it ends in rows like the list below it, so the list gets a gap and its own heading. */
+.in-listhead { display: none; margin: 40px 0 10px; font-size: 1.05rem; }
+.pk-card[open] + .in-listhead { display: block; }
 .pk-row .pk-now { color: var(--accent); font-weight: 600; }
 /* Field tips: numbered steps, each with where it comes from (27 Dec 2026) */
 .ft-link { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-items: center; text-align: left; font: inherit; color: inherit; cursor: pointer; margin: 10px 0 4px; padding: 10px 12px; min-height: 64px; }
 .ft-link .meta { grid-column: 1; }
 .ft-link::after { content: '\203A'; color: var(--muted); grid-column: 2; grid-row: 1 / span 2; }
 .ft-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ft-reset { margin: 4px 0 10px; padding: 9px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--on-accent-soft); font-size: 0.84rem; font-weight: 600; }
+.ft-reset:empty { display: none; }
 /* The checklist page: what to do before, then while looking. */
 .ft-page { padding: 12px 14px 4px; }
 .ft-page h3 { margin: 14px 0 0; font-size: 0.86rem; color: var(--accent); }

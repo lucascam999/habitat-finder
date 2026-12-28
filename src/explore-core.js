@@ -65,6 +65,21 @@ export function sortRegions(rows, sort, month) {
   return [...rows].sort(by[sort] || by.season);
 }
 
+/**
+ * How far a trip is, in a straight line from the start point. The limits are
+ * judgement calls: 250 km is about half a day's drive by road, and past 600 km
+ * most people would fly. Overseas is always a flight.
+ */
+export const NEAR_KM = 250;
+export const FAR_KM = 600;
+export const REACHES = [
+  ['any', 'Any distance'],
+  ['near', `Easy drive, under ${NEAR_KM} km`],
+  ['drive', `Long drive, ${NEAR_KM} to ${FAR_KM} km`],
+  ['fly', `Fly there, over ${FAR_KM} km`]
+];
+export const reachOf = (region, km) => (region.country !== 'Australia' || km > FAR_KM ? 'fly' : km >= NEAR_KM ? 'drive' : 'near');
+
 /** Closure notices touching these spots, each once, and how many spots are shut. */
 export function noticesFor(spots, closures) {
   const notices = new Map();

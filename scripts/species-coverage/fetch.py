@@ -72,6 +72,8 @@ BOXES = [
     (-380, -376, 1462, 1466),  # Victoria: Baw Baw
     (-386, -382, 1448, 1456),  # Victoria: Mornington Peninsula and Western Port
     (-386, -380, 1408, 1420),  # South-west Victoria: Nelson, Cape Nelson and Budj Bim
+    (-384, -382, 1446, 1448),  # Victoria: Point Nepean
+    (-376, -374, 1480, 1482),  # Victoria: Buchan
 ]
 MIN_RECORDS = 2
 

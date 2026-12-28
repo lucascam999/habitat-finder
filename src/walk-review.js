@@ -150,8 +150,8 @@ export function reviewNodes(o) {
     if (!after && usual) src.push('Chances are worked out afterwards for a usual 2-hour walk. Add your times for your own hours.');
     else if (!after && saved) src.push('Chances are the ones saved with this walk.');
     out.push(card('score', 'Scores against what you found', table,
-      unlikely.length ? el('p', {}, el('b', {}, 'Long shots that came off: '), ...speciesLinks(unlikely.map((u) => ({ id: u.id, name: name(u.id), after: u.chance === null ? ' (not on this spot\u2019s list)' : ` (${pct(u.chance)})` })))) : null,
-      missed.length ? el('p', {}, el('b', {}, 'Likely but not found: '), ...speciesLinks(missed.slice(0, 5).map((m) => ({ id: m.id, name: name(m.id), after: ` (${pct(m.chance)})` })))) : null,
+      unlikely.length ? el('p', {}, 'Long shots that came off: ', ...speciesLinks(unlikely.map((u) => ({ id: u.id, name: name(u.id), after: u.chance === null ? ' (not on this spot\u2019s list)' : ` (${pct(u.chance)})` })))) : null,
+      missed.length ? el('p', {}, 'Likely but not found: ', ...speciesLinks(missed.slice(0, 5).map((m) => ({ id: m.id, name: name(m.id), after: ` (${pct(m.chance)})` })))) : null,
       Object.keys(score.species || {}).length ? fold('Every species, with its chance', el('ul', { class: 'rv-species' }, ...Object.entries(score.species).sort((a, b) => b[1].chance - a[1].chance).map(([id, x]) => {
         const f = log.found.find((y) => y.speciesId === id);
         return el('li', { class: f ? 'hit' : '' }, el('span', {}, speciesLink(id, name(id))), el('span', {}, f ? heardAs(f) : ''), el('span', {}, pct(x.chance)));

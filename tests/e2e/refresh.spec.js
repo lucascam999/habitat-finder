@@ -121,21 +121,21 @@ test('refresh: an open spot and the map come back as they were @site', async ({ 
   await view(page, 'tonight');
 });
 
-test('refresh: Today keeps Day, Night or All @site', async ({ page }) => {
+test('refresh: Today keeps Day or Night @site', async ({ page }) => {
   // Real data, loaded and scored: up to 38 s on a slow GitHub machine with 800 spots. This checks behaviour, not speed.
   test.setTimeout(60000);
   await page.goto('/index.html');
   await ready(page);
   await tab(page, 'tonight').click();
-  for (const time of ['day', 'all', 'night']) {
-    const pick = page.locator(`#tab-tonight [data-pick="${time}"]`);
+  for (const time of ['day', 'night']) {
+    const pick = page.locator(`#tab-tonight [data-when="${time}"]`);
     await page.locator('#tab-tonight .tool-fold > summary').click();
     await pick.click();
     await expect(pick).toHaveAttribute('aria-pressed', 'true');
     await refresh(page);
     await view(page, 'tonight');
     await expect(pick).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator(`[data-toggle="time"] [data-value="${time}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator(`#day-night [data-when="${time}"]`)).toHaveAttribute('aria-pressed', 'true');
   }
 });
 

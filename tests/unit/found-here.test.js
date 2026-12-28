@@ -1,8 +1,9 @@
-// "Usually found here": what is on record around each spot, all year.
+// "Species expected at this site": what is on record around each spot, all year.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
 import { closeLine, effortLine, foundHere, yearWords } from '../../src/found-here.js';
+import { localRecords } from '../../src/frogid-records.js';
 import { PLACE_ACCESS, PLACE_SPOTS, parkSpecies } from '../../scripts/records/park-species.mjs';
 
 const species = new Map(readJson('data/species.json').species.map((s) => [s.id, s]));
@@ -63,6 +64,26 @@ test('most records first, day apart from night, escapees left out', () => {
   assert.deepEqual(f.expected, []);
   assert.equal(closeLine(f.night[0], 'walk'), 'Seen beside the walk on 3 visits in 5 years, 1 in the last 90 days');
   assert.equal(closeLine(f.night[1], 'road'), 'None logged beside the road in 5 years');
+});
+
+test('each source lists its own animals with its own count, threatened left out of all', () => {
+  const record = { herpTotal: 30, radiusKm: 2, frogidNights: 8, species: [{ id: 'gecko', allTime: 0, last90: 0, visits: 2 }, { id: 'frog', allTime: 9, last90: 1, visits: 3, frogid: 6, atlas: 3 }, { id: 'skink', allTime: 20, last90: 0 }, { id: 'rare', allTime: 4, last90: 1, frogid: 4 }] };
+  const f = foundHere({ spot, record, speciesById: made });
+  const of = (key) => f.sources[key].map((r) => [r.id, r.records]);
+  assert.deepEqual(of('inat'), [['skink', 20], ['gecko', 2]]);
+  assert.deepEqual(of('frogid'), [['frog', 6]]);
+  assert.deepEqual(of('atlas'), [['frog', 3]]);
+  assert.equal(f.recorded, 3);
+});
+
+test('every recorded animal is in at least one source', () => {
+  const joined = localRecords({ 'local-records': readJson('data/local-records.json').spots, 'frogid-records': readJson('data/frogid-records.json').spots, 'atlas-records': readJson('data/atlas-records.json').spots });
+  for (const spot of spots) {
+    const f = foundHere({ spot, record: joined.get(spot.id) ?? null, speciesById: species, park });
+    const listed = new Set(Object.values(f.sources).flat().map((r) => r.id));
+    for (const r of [...f.night, ...f.day]) assert.ok(listed.has(r.id), `${spot.id}: ${r.id} has no source`);
+    for (const r of Object.values(f.sources).flat()) assert.ok(!r.threatened, `${spot.id}: ${r.id}`);
+  }
 });
 
 test('no records reads as unknown, and the best habitat label wins', () => {

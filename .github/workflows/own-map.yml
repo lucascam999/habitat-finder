@@ -1,0 +1,59 @@
+name: Background map
+
+# Makes our own background map (scripts/own-map/README.md) and keeps it in the
+# release "own-map", which the deploy puts on the site. Heights never change, so
+# they are kept in the release too and only made again when asked.
+on:
+  schedule:
+    - cron: '20 15 1 * *'
+  workflow_dispatch:
+    inputs:
+      heights:
+        description: Make hill shape and height lines again (after a new state)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: own-map
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install rasterio geopandas pyogrio shapely contourpy numpy pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - name: Fetch the heights made before
+        if: ${{ !inputs.heights }}
+        run: |
+          mkdir -p /tmp/work
+          if gh release download own-map -p heights.tar -D /tmp/old; then tar -xf /tmp/old/heights.tar -C /tmp/work && rm -r /tmp/old; fi
+      - name: Make the map
+        run: |
+          node scripts/records/sync.mjs
+          scripts/own-map/build.sh /tmp/work /tmp/map
+      - name: Save it
+        run: |
+          tar -cf map.tar -C /tmp/map .
+          tar -cf heights.tar -C /tmp/work lines.mbtiles shade
+          gh release view own-map >/dev/null 2>&1 || gh release create own-map --title "Background map" --notes "Made by own-map.yml. Map data (c) OpenStreetMap contributors, ODbL. Creeks: NSW Spatial Services, State of Victoria, State of Queensland, CC BY. Heights: Geoscience Australia, CC BY 4.0. Details: scripts/own-map/README.md." --latest=false
+          gh release upload own-map map.tar heights.tar --clobber
+      - name: Redeploy the site with it
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/ci.yml/dispatches -f ref=main

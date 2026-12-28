@@ -95,6 +95,12 @@ test('field tips: a checklist page per kind of animal, ticks kept, back returns 
   await expect(page.getByRole('heading', { name: 'While you look' })).toBeVisible();
   await expect(page.locator('.ft-checks li').first().locator('a').first()).toHaveAttribute('href', /^https?:/);
   const box = page.getByRole('checkbox', { name: /Give it room/ });
+  const note = page.getByText('This checklist resets after 12 hours');
+  await expect(note).toHaveCount(0);
+  await box.check();
+  await expect(note).toBeVisible();
+  await box.uncheck();
+  await expect(note).toHaveCount(0);
   await box.check();
   // A refresh in the field keeps the page and the ticks.
   await page.reload();
@@ -106,6 +112,21 @@ test('field tips: a checklist page per kind of animal, ticks kept, back returns 
   await page.getByRole('button', { name: /^Field tips/ }).click();
   await page.goBack();
   await expect(page.locator('#tab-intel h2')).toHaveText('Intel');
+});
+
+test('field tips: ticks reset 12 hours after the last one, with the page left open', async ({ page }) => {
+  await page.clock.install();
+  await openIntel(page);
+  await page.getByRole('button', { name: /^Field tips/ }).click();
+  const box = page.locator('.ft-checks input').first();
+  const note = page.getByText('This checklist resets after 12 hours');
+  await box.check();
+  await page.clock.fastForward('11:50:00');
+  await expect(box).toBeChecked();
+  await expect(note).toBeVisible();
+  await page.clock.fastForward('00:11:00');
+  await expect(box).not.toBeChecked();
+  await expect(note).toHaveCount(0);
 });
 
 test('species page: four tabs, tips first, and a new species starts on Find it', async ({ page }) => {
@@ -429,6 +450,8 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   await expect(card.locator('summary')).toContainText('Peaking in December');
   await expect(card.locator('summary')).toContainText('Your targets at their best: Leaf Green Tree Frog');
   await expect(card.locator('[data-peak-id]').first()).toBeHidden();
+  const listHead = page.getByRole('heading', { name: 'Species list' });
+  await expect(listHead).toBeHidden();
   // One season answer everywhere: list bars, the filter and the species page agree with the card.
   const bars = (sel) => page.locator(`${sel} .in-months`).first().getAttribute('aria-label');
   const adder = await bars('#tab-intel [data-species-id="southern-death-adder"]');
@@ -439,6 +462,8 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   await expect(page.locator('#tab-intel [data-species-id="southern-death-adder"]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Peaking now' }).click();
   await card.locator('summary').click();
+  // Open, a clear break shows where the full list starts.
+  await expect(listHead).toBeVisible();
   const rows = card.locator('[data-peak-id]');
   await expect(rows.nth(0)).toContainText('At its best now');
   await expect(rows.nth(1)).toHaveAttribute('data-peak-id', 'golden-crowned-snake');
