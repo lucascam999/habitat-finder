@@ -113,6 +113,24 @@ places are found or how they rank.
 `published.json` (facts and links only). `shortlist.py publish` marks those
 walks, moves them up, and lists the published walks the finder missed.
 
+## The whole country: how much has been looked at
+
+No area is a standard for another and there is no number of spots to reach (Lucas, 28 Dec 2026). An area is done when all
+its reachable good bush has been looked at, and every place found is live or left out for an allowed reason.
+
+1. `screen.py measure <squares.json>` reads the public land and OpenStreetMap roads and tracks of all of Australia in
+   0.5 degree squares (about 50 km), to choose where to run the finder next.
+2. The Area shortlist workflow runs on those centres. Its `shortlist-early` artifact comes about 10 minutes before the
+   full `shortlist`, without the land shapes. `tiles_run` reuses an earlier run's habitat tiles.
+3. `export.py <shortlist-ranked.json> <outPrefix>` writes the private working files. `-trails-not-listed` and
+   `-roads-not-listed` hold named tracks and quiet roads the search saw but made no spot from: read those as well.
+4. Whoever checks a place writes what came of it in a private CSV, one per thread. The columns and the allowed reasons are
+   at the top of `progress.py`.
+5. `progress.py` puts these together: for each square, how much track in bush has been looked at, is waiting, or has no
+   walk on it yet. `queries.csv` lists decisions with a reason that doesn't count.
+
+The lists and decisions stay out of this repo and out of the app. A place goes in only after the full checks.
+
 ## Trial, 25 Dec 2026
 
 17 km around each point (a square 34 km across), after the habitat tiles exist.
