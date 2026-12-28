@@ -1,11 +1,24 @@
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { fakeForecastBody } from './fake-forecast.js';
+import { madeUpMap } from './made-up-map.js';
 
 // Offline mode: the service worker is on here (it is blocked in other specs).
 test.use({ serviceWorkers: 'allow' });
 
 const BLANK_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+
+let mapDir;
+test.beforeAll(() => { mapDir = mkdtempSync(join(tmpdir(), 'hf-near-map-')); madeUpMap(mapDir); });
+test.afterAll(() => rmSync(mapDir, { recursive: true, force: true }));
+/** Our own background map, made up. `hold(route)` true leaves a piece hanging. */
+async function ownMap(context, hold = () => false) {
+  await context.route(/\/data\/map\/index\.json/, (r) => r.fulfill({ contentType: 'application/json', body: readFileSync(join(mapDir, 'index.json')) }));
+  await context.route(/\/packs\/\w{20}\.bin/, (r) => (hold() ? undefined : r.fulfill({ body: readFileSync(join(mapDir, r.request().url().split('/packs/')[1])) })));
+}
 
 test('offline: save tonight, lose signal, the app still opens with its spots', async ({ page, context }) => {
   const errors = [];
@@ -18,6 +31,7 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
   await context.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}', headers: { 'access-control-allow-origin': '*' } }));
 
+  await ownMap(context);
   await page.goto('/index.html?data=tests/fixtures/good');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   // Off and grey until tapped (Lucas, 21 Dec).
@@ -27,8 +41,7 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
   await page.evaluate(() => window.__hfOffline.saveNow());
   const meta = await page.evaluate(() => JSON.parse(localStorage.getItem('hf-offline')));
   expect(meta.spotIds.length).toBeGreaterThan(0);
-  expect(meta.tiles).toBeGreaterThan(0);
-  expect(meta.tiles).toBeLessThanOrEqual(900);
+  expect(meta.map).toBeGreaterThan(0);
   await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'ready');
 
   offline = true;
@@ -37,17 +50,25 @@ test('offline: save tonight, lose signal, the app still opens with its spots', a
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator(`#tab-tonight [data-score-id="${meta.spotIds[0]}"], #tab-tonight [data-spot-id="${meta.spotIds[0]}"]`).first()).toBeAttached();
   await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'offline');
+  // The background map around a saved spot is drawn from the phone.
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await page.evaluate(async (id) => {
+    const { spots } = await (await fetch('tests/fixtures/good/spots.json')).json();
+    const { location } = spots.find((s) => s.id === id);
+    window.__hfMap.map.setView([location.lat, location.lng], 16, { animate: false });
+  }, meta.spotIds[0]);
+  await expect(page.locator('#map')).toHaveAttribute('data-own-map', '12');
   await page.locator('#offline-btn').click();
   await expect(page.locator('#offline-page')).toContainText('Downloading a state needs signal');
   await context.setOffline(false);
   expect(errors).toEqual([]);
 });
 
-/** A live site with nothing to download, for tests of the topo map alone. */
+/** A live site with nothing to download, for tests of the map near the start point alone. */
 const noStates = (context) => context.route(/\/packs\/index\.json/, (r) => r.fulfill({ contentType: 'application/json', body: '{"format":1,"v":"","app":[],"packs":{}}' }));
 const nearSwitch = (page) => page.locator('#offline-page [data-switch="near"]');
 
-test('offline page: nothing saved by default, the topo map switch saves, and turns off again', async ({ page, context }) => {
+test('offline page: nothing saved by default, the map near me switch saves, and turns off again', async ({ page, context }) => {
   await noStates(context);
   await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) =>
     route.fulfill({ contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } }));
@@ -78,16 +99,12 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
-  let stall = true; // topo tiles hang, so the download is caught half way
+  let stall = true; // the background map hangs, so the download is caught half way
   let asked = 0;
   await noStates(context);
   const png = { contentType: 'image/png', body: BLANK_PNG, headers: { 'access-control-allow-origin': '*' } };
-  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com/, (route) => route.fulfill(png));
-  await context.route(/maps\.six\.nsw\.gov\.au/, (route) => {
-    asked++;
-    if (!stall || asked < 10) return route.fulfill(png);
-    return undefined;
-  });
+  await context.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (route) => route.fulfill(png));
+  await ownMap(context, () => { asked++; return stall; });
   await context.route(/api\.open-meteo\.com|api\.inaturalist\.org|firestore\.googleapis\.com/, (route) =>
     route.fulfill({ contentType: 'application/json', body: '{}', headers: { 'access-control-allow-origin': '*' } }));
   await page.goto('/index.html?data=tests/fixtures/good');
@@ -100,11 +117,12 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
 
   // First download, cancelled: back to off with nothing left on the phone.
   const close = () => page.locator('#offline-page .help-x').click();
+  const before = asked;
   await btn.click();
   await nearSwitch(page).click();
   await close();
   await expect(btn).toHaveAttribute('data-state', 'saving');
-  await expect.poll(() => asked).toBeGreaterThan(10);
+  await expect.poll(() => asked).toBeGreaterThan(before);
   await btn.click();
   await expect(btn).toHaveAttribute('data-state', 'off', { timeout: 1000 });
   await expect.poll(copies).toEqual([]);
@@ -124,7 +142,7 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
   const saved = await meta();
 
   // An update, cancelled: the earlier copy stays, and still opens with no signal.
-  // Its app files hang here, because saved topo tiles are not fetched twice.
+  // Its app files hang here, because a saved piece of the map is not fetched twice.
   let held = 0;
   const hold = () => { held++; };
   await context.route(/\/src\//, hold);

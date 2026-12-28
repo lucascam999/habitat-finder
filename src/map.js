@@ -8,6 +8,9 @@ import { DEFAULT_FILTER, pickSpots, candidates, snapRadius } from './spot-filter
 import { TILE_ZOOM, tilesFor } from './tiles.js';
 import { optionBounds } from './route-lines.js';
 import { heatBounds, heatOpacity, heatPixels } from './heat.js';
+import { ownMap } from './own-map.js';
+import { openStore } from './own-map-store.js';
+import { readLayers, styleFor } from './own-map-style.js';
 
 export { tilesFor };
 
@@ -30,25 +33,24 @@ export const ZONES = {
   'saltbush-mulga': 'Saltbush / mulga'
 };
 
+const OWN_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, creeks &copy; NSW, Vic and Qld governments, heights &copy; Geoscience Australia';
 export const BASEMAPS = {
   dark: {
     label: 'Plain',
+    // Our own map (src/own-map.js) where it reaches: `credit` is for it. Past that,
     // OpenStreetMap's own tiles, toned to the light or dark theme in CSS (.hf-plain-tiles). Carto's dark tiles
     // now need an API key and showed a watermark on the live site (Lucas, 19 Dec 2026).
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    options: { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }
-  },
-  topo: {
-    label: 'Topo',
-    url: 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-    options: { maxZoom: 19, maxNativeZoom: 16, attribution: '&copy; Spatial Services NSW' }
+    options: { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' },
+    credit: OWN_CREDIT
   },
   // Plain map with rock type under the habitat zones (NSW Seamless Geology).
   rock: {
     label: 'Rock',
     rock: true,
     url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    options: { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, geology &copy; Geological Survey of NSW' }
+    options: { maxZoom: 19, className: 'hf-plain-tiles', attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, geology &copy; Geological Survey of NSW' },
+    credit: `${OWN_CREDIT}, geology &copy; Geological Survey of NSW`
   },
   satellite: {
     label: 'Satellite',
@@ -133,10 +135,11 @@ export function mountMap(el, options = {}) {
     onZoneTap = () => {},
     onSpotTap = () => {},
     onPicked = () => {},
+    onNoHills = () => {}, // hill shape or height lines are on, but there is no signal to fetch them
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
 
-  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1 }); // fine steps, so any radius fills the screen
+  const map = L.map(el, { zoomControl: false, preferCanvas: true, attributionControl: true, zoomSnap: 0.1, maxZoom: 19 }); // fine steps, so any radius fills the screen
   // Open on the whole search radius. Set before any tiles load, so no tile
   // request is cancelled by a second move.
   const v = options.view; // where the map was before a refresh
@@ -144,13 +147,33 @@ export function mountMap(el, options = {}) {
   else map.fitBounds(radiusBounds({ ...DEFAULT_FILTER, ...(options.filter || {}) }), FIT);
   map.attributionControl.setPrefix(false);
 
-  let base = null;
+  let base = null; // someone else's map tiles, online only
+  let own = null; // our own map, drawn here
+  let ownStore; // undefined until its list is read, null when there is none
+  let layersOn = readLayers();
+  let look = null;
+  const ownStyle = () => (look ??= styleFor((name) => cssVar(name, '#888'), layersOn));
+  function setTiles(b) {
+    base?.remove();
+    base = b && L.tileLayer(b.url, b.options).addTo(map);
+    base?.bringToBack();
+  }
+  function drawBase() {
+    const b = BASEMAPS[el.dataset.basemap];
+    own?.remove();
+    own = null;
+    for (const { credit } of Object.values(BASEMAPS)) if (credit) map.attributionControl.removeAttribution(credit);
+    if (!b.credit || ownStore === null) { setTiles(b); return; }
+    setTiles(null);
+    if (!ownStore) return; // drawn as soon as the list is read
+    map.attributionControl.addAttribution(b.credit);
+    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? b : null); }, onNoHills });
+  }
+  openStore().then((s) => { ownStore = s.empty ? null : s; }, () => { ownStore = null; }).then(drawBase);
   function setBasemap(key) {
     const b = BASEMAPS[key] || BASEMAPS.dark;
-    if (base) base.remove();
-    base = L.tileLayer(b.url, b.options).addTo(map);
-    base.bringToBack();
     el.dataset.basemap = BASEMAPS[key] ? key : 'dark';
+    drawBase();
     rockOn = Boolean(b.rock);
     if (layersReady) updateLayers();
     if (rockOn) {
@@ -170,6 +193,8 @@ export function mountMap(el, options = {}) {
   let rockOn = false;
   let layersReady = false;
   map.createPane('hf-rock').style.zIndex = 350;
+  // Under the tracks, creeks and names of our own map.
+  map.createPane('hf-habitat').style.zIndex = 380;
   const rockLayer = L.geoJSON(null, {
     pane: 'hf-rock',
     renderer: L.canvas({ pane: 'hf-rock' }),
@@ -246,7 +271,7 @@ export function mountMap(el, options = {}) {
       ctx.restore();
     }
   });
-  const habitatRenderer = new ClippedCanvas({ padding: 0.5 });
+  const habitatRenderer = new ClippedCanvas({ padding: 0.5, pane: 'hf-habitat' });
   habitatRenderer.on('add', setCanvasOpacity);
   let dragKm = null;
   // An open spot shows its colours wherever it is: the ring is hidden then.
@@ -868,6 +893,8 @@ export function mountMap(el, options = {}) {
   // Light or dark theme changed: redraw everything painted on canvas.
   function refreshTheme() {
     readTheme();
+    look = null;
+    own?.redraw();
     privateFill = privatePattern();
     restyleZones();
     rockLayer.setStyle({ color: cssVar('--rock-line', '#0e1411') });
@@ -888,6 +915,8 @@ export function mountMap(el, options = {}) {
     ready,
     setBasemap,
     getBasemap: () => el.dataset.basemap,
+    /** Which layers our own map shows, from the switches in the layers menu. */
+    setLayers(on) { layersOn = on; look = null; own?.redraw(); },
     setZoneFade,
     /** Show a distance before it is set, while the slider is dragged or the number typed. */
     previewRadius,

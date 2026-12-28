@@ -13,7 +13,6 @@ const SAVED = 'hf-offline-v1';
 // Put in last by src/offline.js: a copy without it was cancelled or cut off.
 const DONE = 'https://saved.invalid/done';
 const FORECAST = 'hf-forecast-v1';
-const SIX_TOPO = 'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Topo_Map/MapServer/tile/';
 // The shared forecast (src/scoring/forecast.js SHARED_URL): kept like Open-Meteo's for offline.
 const SHARED_FORECAST = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/';
 // Newest sightings (src/sightings.js NEW_URL), kept the same way.
@@ -85,24 +84,6 @@ async function savedAnswer(req) {
     || (req.mode === 'navigate' ? (await page('./')) || (await page('index.html')) : null) || null;
 }
 
-// Saved NSW topo tiles first (they change rarely), then the network.
-async function topoTile(req) {
-  return (await fromSaved(req)) || fetch(req);
-}
-
-// OpenStreetMap's tiles may not be stored for offline use (OSMF tile policy),
-// so with no signal show the saved NSW topo tile for the same place instead.
-async function osmTile(req) {
-  try {
-    return await withTimeout(fetch(req), STALL_MS);
-  } catch (err) {
-    const m = new URL(req.url).pathname.match(/^\/(\d+)\/(\d+)\/(\d+)\.png$/);
-    const hit = m ? await fromSaved(`${SIX_TOPO}${m[1]}/${m[3]}/${m[2]}`) : null;
-    if (hit) return hit;
-    throw err;
-  }
-}
-
 async function forecast(req) {
   const c = await caches.open(FORECAST);
   try {
@@ -137,8 +118,6 @@ self.addEventListener('fetch', (e) => {
   if (req.method === 'POST' && url.href === new URL('open-file', self.registration.scope).href) { e.respondWith(keepShared(req)); return; }
   if (req.method !== 'GET') return;
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
-  else if (req.url.startsWith(SIX_TOPO)) e.respondWith(topoTile(req));
   else if (url.hostname === 'inaturalist-open-data.s3.amazonaws.com') e.respondWith(photo(req));
-  else if (url.hostname === 'tile.openstreetmap.org') e.respondWith(osmTile(req));
   else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS) || req.url.startsWith(TRIP_PLANS)) e.respondWith(forecast(req));
 });
