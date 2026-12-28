@@ -1337,7 +1337,7 @@ test('map: private bush shows as a faint grey hatch from zoom 13, and the key ex
   await expect(box).toHaveAttribute('data-zone-mode', 'zones');
   await expect(box).toHaveAttribute('data-private-tiles', '1');
   // Zoomed out it goes with the zones.
-  await page.evaluate(() => window.__hfMap.map.setZoom(10, { animate: false }));
+  await page.evaluate(() => { window.__hfMap.map.setZoom(10, { animate: false }); });
   await expect(box).toHaveAttribute('data-zone-mode', 'bushland');
   await page.locator('#layers-btn').click();
   await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');

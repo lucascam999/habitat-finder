@@ -5,7 +5,8 @@ import { INSTALLED, PACK_CACHE, PART, heldParts } from './packs.js';
 import { fromSavedCopy, spotBox, tileXY } from './offline.js';
 
 export const INDEX = 'data/map/index.json';
-const KEEP = 24; // slices held ready: a few screens' worth
+const SITE = new URL('../', import.meta.url).href; // a worker counts its paths from its own file
+const KEEP = 32; // slices held ready: a few screens' worth
 /** What a slice is called in the copy saved near the start point. */
 export const savedKey = (at) => `https://saved.invalid/map/${at.hash}/${at.start}`;
 
@@ -16,11 +17,11 @@ async function unzip(buf) {
 
 /** A slice from the live site: only its own bytes of the part, when the server can do that. */
 export async function fetchSlice(at, signal) {
-  const res = await fetch(`packs/${at.hash}.bin`, { headers: { Range: `bytes=${at.start}-${at.start + at.length - 1}` }, signal });
+  const res = await fetch(`${SITE}packs/${at.hash}.bin`, { headers: { Range: `bytes=${at.start}-${at.start + at.length - 1}` }, signal });
   if (!res.ok) throw new Error(`map part ${at.hash}: HTTP ${res.status}`);
   let blob = await res.blob();
   // A server that zips on the way counts the bytes of the zipped file, which is no use: take the whole part.
-  if (res.status === 206 && (res.headers.get('content-encoding') || blob.size !== at.length)) blob = await (await fetch(`packs/${at.hash}.bin`, { signal })).blob();
+  if (res.status === 206 && (res.headers.get('content-encoding') || blob.size !== at.length)) blob = await (await fetch(`${SITE}packs/${at.hash}.bin`, { signal })).blob();
   return blob.size === at.length ? blob : blob.slice(at.start, at.start + at.length);
 }
 
@@ -43,12 +44,16 @@ async function older(cache, path) {
 
 /**
  * Rejects when there is no map list to be had.
- * @returns {Promise<{ empty: boolean, has: (level, sx, sy) => boolean, slice: (kind, level, sx, sy) => Promise<Map<string, Uint8Array> | null> }>}
+ * @param {object} [list]  The map list, where it has been read already (the worker is handed it).
+ * @returns {Promise<{ list: object, empty: boolean, has: (level, sx, sy) => boolean, slice: (kind, level, sx, sy) => Promise<Map<string, Uint8Array> | null> }>}
  */
-export async function openStore() {
-  const res = await fetch(INDEX);
-  if (!res.ok) throw new Error(`${INDEX}: HTTP ${res.status}`);
-  const index = readIndex(await res.json());
+export async function openStore(list) {
+  if (!list) {
+    const res = await fetch(SITE + INDEX);
+    if (!res.ok) throw new Error(`${INDEX}: HTTP ${res.status}`);
+    list = await res.json();
+  }
+  const index = readIndex(list);
   const held = new Map(); // name -> Promise, the latest used last
 
   async function load(kind, level, sx, sy) {
@@ -66,6 +71,7 @@ export async function openStore() {
   }
 
   return {
+    list,
     empty: index.empty,
     at: index.get,
     has: (level, sx, sy) => Boolean(index.get('m', level, sx, sy)),

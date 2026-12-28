@@ -181,10 +181,12 @@ body[data-view="map"] .map-chips { display: flex; }
 /* Own rank numbers: Chrome put the list marker on the wrapped line. */
 .picked li { display: grid; grid-template-columns: 1.4em 1fr; }
 .picked .n { font-weight: 600; color: var(--accent); }
-.hf-name { font-size: 0.72rem; font-weight: 600; color: var(--text); text-shadow: 0 1px 3px var(--halo), 0 0 6px var(--halo); }
+.hf-name { font-size: 0.67rem; font-weight: 500; color: var(--text); text-shadow: 0 1px 3px var(--halo), 0 0 6px var(--halo); }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
 .hf-name { display: none; }
 .map-canvas[data-zone-mode="zones"] .hf-name { display: inline; }
+/* The plain dots are named only close in, or their names pile up (Lucas, 28 Dec 2026: too busy). */
+.map-canvas:not([data-close]) .hf-spot-extra .hf-name { display: none; }
 
 /* Target species chip and picker (style A). */
 .chip.target { display: inline-flex; align-items: center; gap: 6px; }

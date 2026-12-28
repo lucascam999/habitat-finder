@@ -117,6 +117,9 @@ test('offline cloud: a tap while it spins cancels, and a cancelled download neve
 
   // First download, cancelled: back to off with nothing left on the phone.
   const close = () => page.locator('#offline-page .help-x').click();
+  // The map on screen asks for its own pieces first: they are not part of the download.
+  await expect(page.locator('#map')).toHaveAttribute('data-own-map', /./);
+  await page.waitForTimeout(500);
   const before = asked;
   await btn.click();
   await nearSwitch(page).click();
