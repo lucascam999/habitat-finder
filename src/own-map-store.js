@@ -1,5 +1,6 @@
 // Where our own map's slices come from (layout: src/own-map-tile.js): a downloaded
 // state on this phone, the copy saved near the start point, or the live site.
+import { siteFetch } from './easy-does-it.js';
 import { LEVELS, readIndex, readSlice, sliceOf, slicePath } from './own-map-tile.js';
 import { INSTALLED, PACK_CACHE, PART, heldParts } from './packs.js';
 import { fromSavedCopy, spotBox, tileXY } from './offline.js';
@@ -18,7 +19,7 @@ async function unzip(buf) {
 
 /** A slice from the live site: only its own bytes of the part, when the server can do that. */
 export async function fetchSlice(at, signal) {
-  const res = await fetch(`${SITE}packs/${at.hash}.bin`, { headers: { Range: `bytes=${at.start}-${at.start + at.length - 1}` }, signal });
+  const res = await siteFetch(`${SITE}packs/${at.hash}.bin`, { headers: { Range: `bytes=${at.start}-${at.start + at.length - 1}` }, signal });
   if (!res.ok) throw new Error(`map part ${at.hash}: HTTP ${res.status}`);
   let blob = await res.blob();
   // A server that zips on the way counts the bytes of the zipped file, which is no use: take the whole part.
