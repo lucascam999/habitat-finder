@@ -636,6 +636,7 @@ def main():
                              'summary': f'Built for herping: the stretch of mapped track within {budget / 1000:g} km of the start that passes the most habitat suited to this spot\'s night targets, there and back.'})
         def build_option(o):
                 allowed = {9, 8, 6, 7, 11, 2, 3, 4, 5} if o['mode'] == 'walk' else {1, 2, 3, 4, 5, 6, 7, 11}
+                if o.get('trackIsRoad'): allowed = allowed | {8}  # a public road the maps class as a track: the recipe says who says it is public
                 src = o.get('source', 'nsw')
                 if src == 'osm' and not osm: raise SystemExit(f"{r['spotId']}/{o['id']}: no OSM cache, run the fetch job")
                 g = build_graph((osm if src == 'osm' else roads)['features'], allowed)

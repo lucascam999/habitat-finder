@@ -38,6 +38,16 @@ test('regions without their own scale, and species never fitted there, fall back
   assert.equal(scale.chance('made-up-b', { speciesId: 'made-up-other', group: 'frogs' }), 0.7);
 });
 
+test('a region with too few spots takes the scale of the nearest fitted one, not of one far away', () => {
+  const regions = [
+    { id: 'made-up-cool', centre: { lat: -33, lng: 151 } }, { id: 'made-up-wet', centre: { lat: -17, lng: 145 } },
+    { id: 'made-up-few', centre: { lat: -16, lng: 145 } }, { id: 'made-up-desert', centre: { lat: -25, lng: 125 } }
+  ];
+  const scale = makeScale([{ id: 'made-up-cool', night: 0.4, day: 0.6 }, { id: 'made-up-wet', night: 0.7, day: 0.8 }], 'made-up-cool', regions);
+  assert.equal(scale.site('made-up-few'), 0.7);
+  assert.equal(scale.site('made-up-desert'), 0.4, 'nothing fitted near it: the reference region');
+});
+
 test('every fitted region has a night and day scale from real nights', () => {
   const file = readJson('data/score-scale.json');
   assert.ok(file.regions.some((r) => r.id === file.reference), 'the reference region is fitted');

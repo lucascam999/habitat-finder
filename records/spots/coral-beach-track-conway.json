@@ -65,7 +65,7 @@
         {
           "speciesId": "ruddy-tree-frog",
           "group": "frogs",
-          "likelihood": "occasional"
+          "likelihood": "possible"
         },
         {
           "speciesId": "dainty-tree-frog",
@@ -78,14 +78,14 @@
           "likelihood": "occasional"
         },
         {
-          "speciesId": "coastal-carpet-python",
+          "speciesId": "brown-tree-snake",
           "group": "snakes",
           "likelihood": "possible"
         },
         {
-          "speciesId": "brown-tree-snake",
+          "speciesId": "coastal-carpet-python",
           "group": "snakes",
-          "likelihood": "possible"
+          "likelihood": "occasional"
         },
         {
           "speciesId": "spotted-python",
@@ -113,22 +113,22 @@
           "likelihood": "possible"
         },
         {
-          "speciesId": "snake-eyed-skink",
-          "group": "dusk",
-          "likelihood": "occasional"
-        },
-        {
           "speciesId": "yellow-faced-whipsnake",
           "group": "dusk",
           "likelihood": "occasional"
         },
         {
-          "speciesId": "major-skink",
+          "speciesId": "snake-eyed-skink",
           "group": "dusk",
           "likelihood": "occasional"
         },
         {
           "speciesId": "freckled-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "major-skink",
           "group": "dusk",
           "likelihood": "occasional"
         },
@@ -167,8 +167,8 @@
   ],
   "difficulty": {
     "level": "moderate",
-    "distanceKm": 0.9,
-    "ascentM": 26,
+    "distanceKm": 2.3,
+    "ascentM": 50,
     "surface": "Formed track"
   },
   "howTo": [
@@ -177,7 +177,6 @@
     "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
   ],
   "hazards": [
-    "Turn back where the map line ends at night: the bay and beach past there are crocodile country",
     "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
     "Ticks, and snakes on the track after dark",
     "Little or no phone signal: save an offline map"
@@ -228,5 +227,13 @@
     ]
   },
   "state": "QLD",
-  "suburb": "Mount Rooper"
+  "suburb": "Mount Rooper",
+  "crocodiles": {
+    "where": "Coral Beach at the far end, and the tidal lagoon beside the last part of the track. Stay up on the track and off the sand and rocks at night.",
+    "source": {
+      "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+      "title": "Queensland Government: Be Crocwise top tips",
+      "checked": "2026-12-28"
+    }
+  }
 }

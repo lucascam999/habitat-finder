@@ -273,6 +273,16 @@
             "minLength": 1
           }
         },
+        "crocodiles": {
+          "type": "object",
+          "description": "The red crocodile warning at the top of the page (src/crocodiles.js). For any spot from Gladstone north that goes beside or over tidal water, or where the land manager's page for that track warns about crocodiles. It never keeps a spot out (Lucas, 28 Dec 2026).",
+          "required": ["where", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "where": { "type": "string", "minLength": 1, "description": "In 220 characters or fewer: where on this walk or drive the risk is, in plain words. Never say a part is free of crocodiles." },
+            "source": { "$ref": "#/$defs/source" }
+          }
+        },
         "hazards": {
           "type": "array",
           "items": {
