@@ -7,7 +7,15 @@
 .ex-places { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .ex-places .chip { min-height: 40px; }
 .ex-bar { display: flex; align-items: center; justify-content: space-between; margin: 8px 0; }
-.ex-bar select { min-height: 40px; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--accent); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; }
+.ex-bar select, .ex-filters select { min-height: 40px; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--accent); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; }
+
+.ex-search { margin-top: 12px; }
+.ex-reason { display: block; margin-top: 6px; font-size: 0.86rem; line-height: 1.4; color: var(--text-soft); }
+.ex-elsewhere { display: block; min-height: 44px; margin: 4px auto 0; font-weight: 600; }
+.ex-filters { display: flex; gap: 8px; margin-top: 12px; }
+.ex-filters select { min-width: 0; text-overflow: ellipsis; }
+.ex-filters + .card { margin-top: 12px; }
+.ex-filters select:first-child { flex: 1; }
 
 .ex-card, .ex-row, .ex-species, .ex-spot { font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .ex-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }

@@ -3,7 +3,8 @@
 // each trip and region. The walks are
 // the app's own checked spots, found by where they are.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
-import { MONTHS, SEASONS, SORTS, bestMonths, noticesFor, placeOf, placesIn, seasonOf, sortRegions, spotsByRegion } from './explore-core.js';
+import { MONTHS, REACHES, SEASONS, SORTS, bestMonths, noticesFor, placeOf, placesIn, reachOf, seasonOf, sortRegions, spotsByRegion } from './explore-core.js';
+import { buildRegionIndex, regionsNear, samePlace, searchRegions } from './explore-search.js';
 import { kmBetween } from './data.js';
 import { savedMark, targetMark } from './marks.js';
 import { credit, photoUrl } from './species-photos.js';
@@ -17,7 +18,7 @@ import { BASIS, datesLabel, nightLabel, openWalks, PICKS, tripsToShow, timeOfYea
 /** Walks, or cruises, listed on a region page before the fold. */
 const SHOWN = 8;
 const PHOTOS = 'data/explore';
-const VIEWS = [['trips', 'Trips'], ['photos', 'Photos'], ['calendar', 'Calendar']];
+const VIEWS = [['trips', 'Trips'], ['regions', 'Regions'], ['calendar', 'Calendar']];
 
 function el(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
@@ -38,6 +39,7 @@ const button = (attrs, onClick, ...kids) => {
  * @param {object} data  checked app data
  * @param {{ kmTo: (at: {lat: number, lng: number}) => number, month: () => number, closures: () => Map,
  *   today: () => string, trips: () => Promise<object|null>,
+ *   findPlace: (name: string) => Promise<{ places: object[], note: string|null }>,
  *   openSpot: (id: string) => void, openSpecies: (id: string) => void, scroller: HTMLElement, place?: object }} ctx
  */
 export function renderExplore(root, data, ctx) {
@@ -50,6 +52,8 @@ export function renderExplore(root, data, ctx) {
     view: VIEWS.some(([id]) => id === kept.view) ? kept.view : 'trips',
     place: placesIn(regions).includes(kept.place) ? kept.place : 'All',
     sort: SORTS.some(([id]) => id === kept.sort) ? kept.sort : 'season',
+    reach: REACHES.some(([id]) => id === kept.reach) ? kept.reach : 'any', // how far, on Trips
+    query: typeof kept.query === 'string' ? kept.query : '', // the search on Regions
     region: regions.some((r) => r.id === kept.region) ? kept.region : null,
     time: typeof kept.time === 'string' ? kept.time : null, // the time picked on Trips
     trip: typeof kept.trip === 'string' ? kept.trip : null // the time of the trip open, with its region
@@ -90,7 +94,7 @@ export function renderExplore(root, data, ctx) {
   const seasonKey = () => el('div', { class: 'ex-key', 'aria-hidden': 'true' },
     ...SEASONS.map((s) => el('span', {}, el('i', { class: `ex-m ex-${s.id}` }), s.key)));
 
-  function photoCard({ region }) {
+  function photoCard({ region, reason }) {
     const now = seasonOf(region.season[ctx.month()]);
     const spots = open(region);
     return button({ class: 'ex-card', 'data-region': region.id }, () => show(region.id),
@@ -99,7 +103,8 @@ export function renderExplore(root, data, ctx) {
         el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: `ex-now go-${now.go}` }, now.now)),
         el('span', { class: 'ex-sub' }, `${placeOf(region)}, ${kmText(region)}`),
         el('span', { class: 'ex-nums' }, el('b', {}, count(region.counts.total, 'species', 'species')), ` \u00b7 ${walksText(spots)}`),
-        el('span', { class: 'ex-look' }, names(region))));
+        el('span', { class: 'ex-look' }, names(region)),
+        reason ? el('span', { class: 'ex-reason' }, el('b', {}, 'Matches: '), reason) : null));
   }
   function calendarRow({ region }) {
     return button({ class: 'ex-row', 'data-region': region.id }, () => show(region.id),
@@ -113,33 +118,91 @@ export function renderExplore(root, data, ctx) {
       ...VIEWS.map(([id, label]) => button({ 'data-explore-view': id, 'aria-pressed': String(state.view === id) }, pick('view', id), label)));
     const places = el('div', { class: 'ex-places', role: 'group', 'aria-label': 'State or country' },
       ...['All', ...placesIn(regions)].map((p) => button({ class: 'chip', 'data-place': p, 'aria-pressed': String(state.place === p) }, pick('place', p), p)));
-    const sort = el('select', { 'aria-label': 'Sort regions', id: 'explore-sort' },
-      ...SORTS.map(([id, label]) => el('option', { value: id, ...(state.sort === id ? { selected: '' } : {}) }, label)));
-    sort.addEventListener('change', () => { state.sort = sort.value; drawList(); document.getElementById('explore-sort')?.focus(); });
-
-    const rows = sortRegions(regions
-      .filter((r) => (state.place === 'All' || placeOf(r) === state.place) && open(r).length)
-      .map((region) => ({ region, km: ctx.kmTo(region.centre) })), state.sort, ctx.month());
+    const top = (lead) => [el('h2', {}, 'Explore'), el('p', { class: 'ex-lead' }, lead), views];
     if (state.view === 'trips') {
-      root.replaceChildren(el('h2', {}, 'Explore'), el('p', { class: 'ex-lead' }, 'Trips worth planning, from this week to about two months ahead.'), views, ...tripCards());
+      root.replaceChildren(...top('Trips worth planning, from this week to about two months ahead.'), ...tripCards());
       return;
     }
-    const calendar = state.view === 'calendar';
+    const lead = 'Regions worth a trip, with checked walks and cruises to do when you get there.';
+    const results = el('div');
+    if (state.view === 'regions') {
+      root.replaceChildren(...top(lead), searchBox(() => drawResults(results)), places, results);
+      drawResults(results);
+      return;
+    }
     // With several states on, the calendar reads best a state at a time.
-    const groups = calendar && state.place === 'All' ? placesIn(rows.map((r) => r.region)) : [null];
-    const list = groups.flatMap((g) => [
-      groups.length > 1 ? el('h3', { class: 'ex-group' }, g) : null,
-      ...rows.filter((r) => g === null || placeOf(r.region) === g).map(calendar ? calendarRow : photoCard)
-    ]).filter(Boolean);
-    root.replaceChildren(
-      el('h2', {}, 'Explore'),
-      el('p', { class: 'ex-lead' }, 'Regions worth a trip, with checked walks and cruises to do when you get there.'),
-      views, places,
-      el('div', { class: 'ex-bar' }, el('span', { class: 'muted' }, count(rows.length, 'region')), sort),
-      ...(calendar ? [seasonKey(), el('div', { class: 'ex-months' }, monthLetters())] : []),
-      el('div', { class: calendar ? 'ex-calendar' : 'ex-list' }, ...list),
-      ...(rows.length ? [] : [el('div', { class: 'card empty muted' }, 'No regions here yet.')]),
-      ...(calendar && rows.length ? [el('p', { class: 'meta' }, SEASON_NOTE)] : []));
+    const rows = rowsFor(regions.map((region) => ({ region })));
+    const groups = state.place === 'All' ? placesIn(rows.map((r) => r.region)) : [null];
+    root.replaceChildren(...top(lead), places, bar(rows, drawList),
+      seasonKey(), el('div', { class: 'ex-months' }, monthLetters()),
+      el('div', { class: 'ex-calendar' }, ...groups.flatMap((g) => [
+        ...(groups.length > 1 ? [el('h3', { class: 'ex-group' }, g)] : []),
+        ...rows.filter((r) => g === null || placeOf(r.region) === g).map(calendarRow)
+      ])),
+      rows.length ? el('p', { class: 'meta' }, SEASON_NOTE) : el('div', { class: 'card empty muted' }, 'No regions here yet.'));
+  }
+
+  /** The regions that can be visited in the state picked, in the order picked. */
+  function rowsFor(list, place = state.place) {
+    return sortRegions(list.filter(({ region }) => (place === 'All' || placeOf(region) === place) && open(region).length)
+      .map((row) => ({ ...row, km: ctx.kmTo(row.region.centre) })), state.sort, ctx.month());
+  }
+  function bar(rows, redraw) {
+    const sort = choice({ 'aria-label': 'Sort regions', id: 'explore-sort' }, SORTS, state.sort, (id) => { state.sort = id; redraw(); });
+    return el('div', { class: 'ex-bar' }, el('span', { class: 'muted', role: 'status' }, count(rows.length, 'region')), sort);
+  }
+  /** A drop-down that keeps the focus after the page is drawn again. */
+  function choice(attrs, options, value, onPick) {
+    const select = el('select', attrs, ...options.map(([id, label]) => el('option', { value: id, ...(id === value ? { selected: '' } : {}) }, label)));
+    select.addEventListener('change', () => { onPick(select.value); document.getElementById(attrs.id)?.focus({ preventScroll: true }); });
+    return select;
+  }
+
+  let index = null; // made at the first search
+  let town = null; // the last town looked up: { query, place, note }
+  let waiting = 0;
+  function searchBox(redraw) {
+    const input = el('input', { type: 'search', class: 'in-search ex-search', placeholder: 'Search a town, animal, park or state', 'aria-label': 'Search regions', autocomplete: 'off', enterkeyhint: 'search' });
+    input.value = state.query;
+    input.addEventListener('input', () => { state.query = input.value; redraw(); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') input.blur(); });
+    return input;
+  }
+  /** Regions for what was typed. A town we hold no name for is looked up on the map service, once typing stops. */
+  function searchHits(query, redraw) {
+    index ??= buildRegionIndex(regions, found, data);
+    const { hits, sure } = searchRegions(index, query);
+    clearTimeout(waiting);
+    if (sure || query.length < 3) return { hits };
+    if (town?.query !== query) {
+      waiting = setTimeout(async () => {
+        const { places, note } = await ctx.findPlace(query).catch(() => ({ places: [], note: null }));
+        if (state.query.trim() !== query) return;
+        town = { query, place: places[0] ?? null, note };
+        redraw();
+      }, 400);
+      return { hits, looking: true };
+    }
+    const { place, note } = town;
+    // A half-typed town counts only when nothing else fits it.
+    if (!place || ((hits.length || note) && !samePlace(place, query))) return { hits, note: hits.length ? null : note };
+    const near = regionsNear(regions, place);
+    const reason = `near ${place.name}`;
+    return { hits: [...near.map((region) => ({ region, rank: -2, reason })), ...hits.filter((h) => !near.includes(h.region))] };
+  }
+  /** Only this part is drawn again while typing, so the keyboard stays up. */
+  function drawResults(box) {
+    const again = () => { if (box.isConnected) drawResults(box); };
+    const query = state.query.trim();
+    const { hits, looking, note } = query ? searchHits(query, again) : { hits: regions.map((region) => ({ region })) };
+    // The closest matches first, each kind of match in the order picked.
+    const inOrder = (rows) => (query ? rows.sort((a, b) => a.rank - b.rank) : rows);
+    const rows = inOrder(rowsFor(hits));
+    const elsewhere = rows.length ? 0 : rowsFor(hits, 'All').length;
+    box.replaceChildren(bar(rows, again), el('div', { class: 'ex-list' }, ...rows.map(photoCard)),
+      ...(rows.length ? [] : [el('div', { class: 'card empty muted' },
+        looking ? 'Looking for that place.' : elsewhere ? `Nothing in ${state.place} matches.` : query ? note || 'No region matches. Try a nearby town, an animal or a state.' : 'No regions here yet.',
+        elsewhere ? button({ class: 'link ex-elsewhere' }, () => { state.place = 'All'; drawList(); }, `Show ${count(elsewhere, 'region')} in other places`) : null)]));
   }
 
   function speciesRow(id) {
@@ -190,9 +253,11 @@ export function renderExplore(root, data, ctx) {
     return [...target.slice(0, other.length ? 1 : 2), ...other].slice(0, 2);
   }
   const byId = new Map(regions.map((r) => [r.id, r]));
+  const wanted = (region) => (state.place === 'All' || placeOf(region) === state.place)
+    && (state.reach === 'any' || reachOf(region, ctx.kmTo(region.centre)) === state.reach);
   const shownTimes = () => tripsToShow(plans, {
     today: ctx.today(),
-    keep: (id) => byId.has(id) && open(byId.get(id)).length > 0,
+    keep: (id) => byId.has(id) && wanted(byId.get(id)) && open(byId.get(id)).length > 0,
     kmApart: (a, b) => kmBetween(byId.get(a).centre, byId.get(b).centre)
   });
 
@@ -203,8 +268,16 @@ export function renderExplore(root, data, ctx) {
       if (document.body.dataset.view === 'explore') asked ??= ctx.trips().then((file) => { plans = file; if ((state.view === 'trips' && !state.region) || state.trip) draw(); });
       return [el('div', { class: 'card empty muted', role: 'status' }, 'Getting the trip plans.')];
     }
-    const times = plans ? shownTimes() : [];
-    if (!times.length) return [el('div', { class: 'card empty muted' }, plans ? 'No trips in the next two months.' : 'The trip plans could not be loaded. Try again with a signal.')];
+    if (!plans) return [el('div', { class: 'card empty muted' }, 'The trip plans could not be loaded. Try again with a signal.')];
+    const filters = el('div', { class: 'ex-filters' },
+      choice({ id: 'trips-reach', 'aria-label': 'How far' }, REACHES, state.reach, (id) => { state.reach = id; drawList(); }),
+      choice({ id: 'trips-place', 'aria-label': 'State or country' }, [['All', 'All states'], ...placesIn(regions).map((p) => [p, p])], state.place, (id) => { state.place = id; drawList(); }));
+    const times = shownTimes();
+    const narrowed = state.reach !== 'any' || state.place !== 'All';
+    if (!times.length) {
+      return [filters, el('div', { class: 'card empty muted' }, narrowed ? 'No trips match.' : 'No trips in the next two months.',
+        narrowed ? button({ class: 'link ex-elsewhere' }, () => { state.reach = 'any'; state.place = 'All'; drawList(); }, 'Show all trips') : null)];
+    }
     const time = times.find((t) => t.id === state.time) ?? times[0];
     const chips = el('div', { class: 'ex-times', role: 'group', 'aria-label': 'When' }, ...times.map((t) => button({ class: 'chip', 'data-time': t.id, 'aria-pressed': String(t === time) }, () => {
       state.time = t.id;
@@ -219,11 +292,12 @@ export function renderExplore(root, data, ctx) {
       if (on && (on.offsetLeft < chips.scrollLeft || on.offsetLeft + on.offsetWidth > chips.scrollLeft + chips.clientWidth)) chips.scrollLeft = on.offsetLeft - 40;
     });
     const all = more.has(time.id);
-    const first = time.picks || PICKS;
-    return [chips,
+    // With few places left, naming each only once would leave a time looking empty.
+    const first = narrowed ? PICKS : time.picks || PICKS;
+    return [filters, chips,
       el('p', { class: 'meta ex-basis' }, `${datesLabel(time.from, time.to, { weekday: false })}. ${BASIS[time.basis]}`),
       el('div', { class: 'ex-list' }, ...time.trips.slice(0, all ? undefined : first).map((trip) => tripCard(time, trip))),
-      ...(time.trips.length > first ? [button({ class: 'link ex-more-trips', 'aria-expanded': String(all) }, () => { if (all) more.delete(time.id); else more.add(time.id); drawList(); root.querySelector('.ex-more-trips')?.focus({ preventScroll: true }); }, all ? 'Show fewer' : `Show ${time.trips.length - first} more places`)] : [])];
+      ...(time.trips.length > first ? [button({ class: 'link ex-more-trips', 'aria-expanded': String(all) }, () => { if (all) more.delete(time.id); else more.add(time.id); drawList(); root.querySelector('.ex-more-trips')?.focus({ preventScroll: true }); }, all ? 'Show fewer' : `Show ${count(time.trips.length - first, 'more place')}`)] : [])];
   }
   function tripCard(time, trip) {
     const region = byId.get(trip.region);

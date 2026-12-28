@@ -1,6 +1,6 @@
 // What each spot's own park or reserve is known to hold, from published surveys
 // and park plans (data/park-species.json, made by sync.mjs and not in git). The
-// spot page loads it when "Usually found here" is drawn (src/found-here.js).
+// spot page loads it when "Species expected at this site" is drawn (src/found-here.js).
 // It is a small cut of data/published-records.json, which is too big for a phone.
 //
 // Park or reserve level only. A species list for a big park means the animal

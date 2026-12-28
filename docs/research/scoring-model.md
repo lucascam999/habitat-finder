@@ -525,3 +525,9 @@ Lucas (28 Dec): "10 should just be perfect conditions (as good as it can get)", 
 - The drive from home no longer counts in the score (it said how far, not how good). A hard track or a walk-in past a locked gate still takes a little off, because it cuts real search time at the spot.
 
 Sydney, before and after (scorer run on 28 Dec): tonight's top spot 3.8 out of 10 became 93; a typical summer night's top spot about 69, 1 summer night in 10 at 97 or more; a poor winter night 5; Bandy-bandy reaches 100 at about a 4% chance.
+
+### A spot's best (28 Dec 2026)
+
+Lucas saw "Best night 100/100" on nearly every spot: the best line scored perfect weather and season for every animal at once, which real nights never reach, so 7 in 10 Sydney spots hit the cap. Now `fit-score-scale.mjs` also keeps each spot's own 98th percentile night and day value and group chances (`best` in each region of `data/score-scale.json`), and the best line and the per-animal best percentages use them (`bestTen` in src/scoring/site.js, `bestOf` in src/spot-scores.js). Sydney spots' own bests: median 63, tenth percentile 44, ninetieth 76, one spot at 100 (Red Hands Cave Track). Live scores do not bunch at 100: 3 in 10,000 spot-nights over 10 years. Scoring on interest itself instead of 1 - exp(-interest / 12) spread spots only a little (median best 56), so the curve stays.
+
+The same run writes `data/spot-best/<region>.json` for a spot's page only (never loaded at start): each species' own 98th percentile chance there, and when the spot's best nights and days fall, overall and for each kind of animal: how many of the top nights fell in each month, and the middle half of temperature, rain in the 3 days before, humidity and wind at 9pm (1pm by day) at the region's climate point. Kinds differ: at Red Hands Cave Track the best nights overall had 2 to 17 mm of rain in the 3 days before, its best frog nights 17 to 50 mm.

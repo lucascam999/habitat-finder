@@ -22,14 +22,14 @@ async function open(page, at = '') {
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
 }
 const tab = (page) => page.locator('#tab-explore');
-async function photos(page) {
+async function list(page) {
   await page.click('[data-tab="explore"]');
-  await tab(page).getByRole('button', { name: 'Photos' }).click();
+  await tab(page).getByRole('button', { name: 'Regions' }).click();
 }
 
-test('explore: photos, calendar and the state buttons show the same regions @site', async ({ page }) => {
+test('explore: regions, calendar and the state buttons show the same regions @site', async ({ page }) => {
   await open(page);
-  await photos(page);
+  await list(page);
   const cards = tab(page).locator('.ex-card');
   await expect(cards.first()).toBeVisible();
   const n = await cards.count();
@@ -61,15 +61,57 @@ test('explore: photos, calendar and the state buttons show the same regions @sit
 
 test('explore: sorting by most species', async ({ page }) => {
   await open(page);
-  await photos(page);
+  await list(page);
   await tab(page).getByLabel('Sort regions').selectOption('species');
+  // Big enough to tap, like every other control.
+  expect((await tab(page).getByLabel('Sort regions').boundingBox()).height).toBeGreaterThanOrEqual(40);
   const counts = (await tab(page).locator('.ex-nums b').allTextContents()).map(parseFloat);
   expect(counts).toEqual([...counts].sort((a, b) => b - a));
 });
 
+test('explore: the search finds a region by town, state and animal, and keeps it on the way back', async ({ page }) => {
+  await open(page);
+  await list(page);
+  const search = tab(page).getByLabel('Search regions');
+  const cards = tab(page).locator('.ex-card');
+  const all = await cards.count();
+  await search.pressSequentially('kuranda');
+  await expect(search).toBeFocused();
+  await expect(cards.first()).toHaveAttribute('data-region', 'cairns-daintree');
+  await search.fill('frogs in victoria');
+  await expect.poll(() => cards.count()).toBeGreaterThan(5);
+  // Mount Victoria, in NSW, comes after the state itself.
+  for (const text of (await cards.locator('.ex-sub').allTextContents()).slice(0, 10)) expect(text).toMatch(/^VIC/);
+  await search.fill('death adder');
+  await expect(cards.first().locator('.ex-reason')).toContainText('Death Adder');
+  // A match in another state is offered, never hidden.
+  await tab(page).locator('[data-place="NSW"]').click();
+  await tab(page).getByLabel('Search regions').fill('cairns');
+  await expect(cards).toHaveCount(0);
+  await tab(page).locator('.ex-elsewhere').click();
+  await expect(cards.first()).toHaveAttribute('data-region', 'cairns-daintree');
+  await cards.first().click();
+  await expect(tab(page).locator('h2')).toHaveText('Cairns and the Daintree');
+  await page.goBack();
+  await expect(tab(page).getByLabel('Search regions')).toHaveValue('cairns');
+  await tab(page).getByLabel('Search regions').fill('');
+  await expect(cards).toHaveCount(all);
+});
+
+test('explore: a town in no list is looked up, and brings the regions around it', async ({ page }) => {
+  await page.route(/geocoding-api\.open-meteo\.com/, (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(
+    route.request().url().includes('byron') ? { results: [{ name: 'Byron Bay', admin1: 'New South Wales', country_code: 'AU', latitude: -28.643, longitude: 153.615 }] } : {}) }));
+  await open(page);
+  await list(page);
+  await tab(page).getByLabel('Search regions').fill('byron bay');
+  await expect(tab(page).locator('[data-region="border-ranges"] .ex-reason')).toContainText('Byron Bay');
+  await tab(page).getByLabel('Search regions').fill('zzzz');
+  await expect(tab(page).locator('.empty')).toContainText('No place with that name');
+});
+
 test('explore: a region opens its walks and comes back to where you were', async ({ page }) => {
   await open(page);
-  await photos(page);
+  await list(page);
   const card = tab(page).locator('.ex-card').nth(4);
   await card.scrollIntoViewIfNeeded();
   const id = await card.getAttribute('data-region');
@@ -102,7 +144,7 @@ test('explore: a species opens in Intel, and a refresh keeps the region open', a
   await expect(tab(page).locator('h2')).toHaveText('Myall Lakes and Port Stephens');
   await tab(page).locator('[data-explore-back]').click();
   await expect(tab(page).locator('h2')).toHaveText('Explore');
-  await tab(page).getByRole('button', { name: 'Photos' }).click();
+  await tab(page).getByRole('button', { name: 'Regions' }).click();
   await tab(page).locator('[data-region="myall-port-stephens"]').click();
   await tab(page).locator('[data-species="southern-death-adder"]').click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
@@ -183,10 +225,40 @@ test('trips: pick a time, a range of places, each named once, and a plan behind 
   await expect(tab(page).locator('[data-time][aria-pressed="true"]')).toHaveText(picked);
 });
 
+test('trips: how far and which state narrow the trips, and can be cleared @site', async ({ page }) => {
+  await withTrips(page);
+  await open(page);
+  await page.click('[data-tab="explore"]');
+  const cards = tab(page).locator('.ex-trip');
+  const far = tab(page).getByLabel('How far');
+  const kms = async () => {
+    if (await tab(page).locator('.ex-more-trips').count()) await tab(page).locator('.ex-more-trips').click();
+    return (await cards.locator('.ex-sub').allTextContents()).map((t) => parseInt(t, 10));
+  };
+  await expect(cards).toHaveCount(3);
+  await far.selectOption('near');
+  await expect(far).toBeFocused();
+  const near = await kms();
+  expect(near.length).toBeGreaterThan(3);
+  expect(Math.max(...near)).toBeLessThanOrEqual(250);
+  await far.selectOption('drive');
+  const drive = await kms();
+  expect(drive.length).toBeGreaterThan(0);
+  expect(Math.min(...drive)).toBeGreaterThanOrEqual(250);
+  expect(Math.max(...drive)).toBeLessThanOrEqual(600);
+  await tab(page).getByLabel('State or country').selectOption('ACT');
+  await far.selectOption('fly');
+  await expect(cards).toHaveCount(0);
+  await tab(page).locator('.ex-elsewhere').click();
+  await expect(far).toHaveValue('any');
+  await expect(cards).toHaveCount(3);
+  expect(await page.evaluate(() => document.getElementById('sheet').scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('trips: with no plans to be had it says so, and the regions are still there', async ({ page }) => {
   await open(page);
   await page.click('[data-tab="explore"]');
   await expect(tab(page)).toContainText('could not be loaded');
-  await tab(page).getByRole('button', { name: 'Photos' }).click();
+  await tab(page).getByRole('button', { name: 'Regions' }).click();
   await expect(tab(page).locator('.ex-card').first()).toBeVisible();
 });

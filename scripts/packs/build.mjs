@@ -24,6 +24,7 @@ import { PARK_SPECIES } from '../../src/found-here.js';
 import { optionBounds } from '../../src/route-lines.js';
 import { STATES } from '../../src/states.js';
 import { tilesFor } from '../../src/tiles.js';
+import { isPacked } from '../../src/habitat-tile.js';
 import { FORMAT, makePart, packGeo } from './format.mjs';
 
 const PAD = 0.01; // about 1 km of detailed habitat past each walk: a judgement call
@@ -128,7 +129,7 @@ export async function build({ site, version, photos, states, out = join(site, 'p
     else if (existsSync(at(`${path}.gz`))) body = gunzipSync(await readFile(at(`${path}.gz`)));
     else { missing.push(path); return null; }
     if (geo) {
-      const small = packGeo(JSON.parse(body));
+      const small = isPacked(body) ? body : packGeo(JSON.parse(body));
       if (small) return { path, body: small, how: 'geo' };
       plain++;
     }
