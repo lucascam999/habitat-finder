@@ -21,9 +21,11 @@ import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promi
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { AREA_SETS, INDEX } from '../../src/areas.js';
 import { DATASETS } from '../../src/data.js';
 import { PARK_SPECIES } from '../../src/found-here.js';
 import { optionBounds } from '../../src/route-lines.js';
+import { SEARCH_FILE } from '../../src/spot-search.js';
 import { STATES } from '../../src/states.js';
 import { tilesFor } from '../../src/tiles.js';
 import { isPacked } from '../../src/habitat-tile.js';
@@ -34,9 +36,12 @@ const PAD = 0.01; // about 1 km of detailed habitat past each walk: a judgement 
 const AREA_ZOOM = 9; // detailed tiles travel in squares this size, so a new spot changes one
 const ROUTE_GROUPS = 16;
 const PHOTO_GROUPS = 32;
-// App files and data a phone asks for, other than the checked lists in DATASETS.
+const AREA_GROUPS = 48; // files, however many areas there are
+/** The checked lists a phone asks for whole. The rest come by area (src/areas.js). */
+export const WHOLE = DATASETS.filter((d) => !AREA_SETS.includes(d)).map((d) => `data/${d}.json`);
+// App files and data a phone asks for besides those.
 const APP = ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor'];
-export const EXTRA = [PARK_SPECIES, 'data/routes-light.json', 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json', 'data/map/index.json'];
+export const EXTRA = [INDEX, SEARCH_FILE, PARK_SPECIES, 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json', 'data/map/index.json'];
 
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
 /** The same group for the same id every time, whatever else is added. */
@@ -168,8 +173,10 @@ export async function build({ site, version, photos, map, states, out = join(sit
   const code = [];
   for (const p of APP) code.push(...(/\./.test(p) ? [p] : (await walk(at(p))).map((f) => relative(site, f))));
   app.push(await part('app', await loadAll(code)));
-  const lists = [...DATASETS.filter((d) => d !== 'routes').map((d) => `data/${d}.json`), ...EXTRA];
-  for (const p of lists) app.push(await part(p, [await load(p)]));
+  for (const p of [...WHOLE, ...EXTRA]) app.push(await part(p, [await load(p)]));
+  // Every area's spots, so any spot page opens with no signal.
+  const areaFiles = (await walk(at('data/areas'))).map((f) => relative(site, f)).filter((f) => !/\/\./.test(f));
+  for (let g = 0; g < AREA_GROUPS; g++) app.push(await part(`areas-${g}`, await loadAll(areaFiles.filter((f) => groupOf(f, AREA_GROUPS) === g))));
   // The red species heatmaps are a quarter of the size of all that, and the app opens
   // without them, so they come with a state. Every state names the same one part.
   const heatFiles = existsSync(at('data/heat')) ? (await walk(at('data/heat'))).map((f) => relative(site, f)) : [];

@@ -47,6 +47,8 @@ export function regionFor(place, regions) {
   let best = null;
   let bestRatio = Infinity;
   for (const r of regions) {
+    // Most are plainly too far north or south: a degree of latitude is more than 111 km.
+    if (Math.abs(place.lat - r.centre.lat) * 111 > r.radiusKm) continue;
     const ratio = kmBetween(place, r.centre) / r.radiusKm;
     if (ratio <= 1 && ratio < bestRatio) { best = r; bestRatio = ratio; }
   }
@@ -115,11 +117,13 @@ export function regionalContext(regions = [], profiles, groupModels) {
   return {
     regionOf: (place) => regionFor(place, regions),
     profilesFor(region) {
+      if (region?.light) return profiles; // its own numbers are still on the way (src/areas.js)
       const key = region?.id ?? '';
       if (!prof.has(key)) prof.set(key, profilesIn(region, profiles));
       return prof.get(key);
     },
     modelsFor(region, date) {
+      if (region?.light) return groupModels;
       const key = `${region?.id ?? ''}|${date}`;
       if (!models.has(key)) {
         const shift = climateShift(region, ref, date);

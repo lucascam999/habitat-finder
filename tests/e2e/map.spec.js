@@ -1009,7 +1009,9 @@ test('audit: one score everywhere, and filters survive a refresh @site', async (
   await expect(page.locator(`#tab-tonight [data-score-id="${id}"] .q-pct`)).toContainText(ten);
   await expect(page.locator('#tab-tonight .evening')).toContainText('8 to 11pm');
   // Radius and animal filter are still on after a refresh, with the same spots.
+  // Going further out brings in more spots, and there is no list until they are scored.
   await page.evaluate(() => window.__hfMap.setFilter({ group: 'snakes', radiusKm: 50 }));
+  await expect(map).toHaveAttribute('data-ranking', 'tonight');
   const list = () => page.evaluate(() => window.__hfMap.picked().map((p) => p.spot.id));
   const before = await list();
   await expect(page.locator('#tab-tonight .q-pct').first()).toContainText('snakes');

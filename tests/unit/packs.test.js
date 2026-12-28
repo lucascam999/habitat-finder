@@ -2,9 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { packGeo, makePart, FORMAT } from '../../scripts/packs/format.mjs';
 import { loadReader } from '../../scripts/packs/reader.mjs';
-import { EXTRA, spotTiles, stateSpecies, touches } from '../../scripts/packs/build.mjs';
+import { EXTRA, WHOLE, spotTiles, stateSpecies, touches } from '../../scripts/packs/build.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
-import { DATASETS } from '../../src/data.js';
 import * as packs from '../../src/packs.js';
 
 const SITE = 'http://localhost/';
@@ -209,7 +208,7 @@ test('every data file the app names is in the download, so it works with no sign
   const src = new URL('../../src/', import.meta.url);
   const named = new Set(readdirSync(src, { recursive: true }).filter((f) => f.endsWith('.js')).flatMap((f) => [...readFileSync(new URL(f, src), 'utf8').matchAll(/['"`](data\/[a-z0-9/-]+\.json)['"`]/g)].map((m) => m[1])));
   // data/routes.json is only for the topo map copy: a download holds each route's own file.
-  const held = new Set([...EXTRA, ...DATASETS.map((d) => `data/${d}.json`)]);
+  const held = new Set([...EXTRA, ...WHOLE, 'data/routes.json']);
   assert.deepEqual([...named].filter((f) => !held.has(f)), [], 'add it to EXTRA in scripts/packs/build.mjs');
 });
 

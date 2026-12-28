@@ -11,9 +11,11 @@ const norm = (t) => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g
 
 /** Every area we have spots in, placed at the middle of its spots. */
 export function ownAreas(data) {
+  const spotsIn = new Map();
+  for (const s of data.spots) spotsIn.has(s.subareaId) ? spotsIn.get(s.subareaId).push(s.location) : spotsIn.set(s.subareaId, [s.location]);
   return (data.subareas || []).map((area) => {
-    const at = data.spots.filter((s) => s.subareaId === area.id).map((s) => s.location);
-    if (!at.length) return null;
+    const at = spotsIn.get(area.id);
+    if (!at) return null;
     const mean = (k) => Math.round((at.reduce((n, p) => n + p[k], 0) / at.length) * 1e4) / 1e4;
     return { name: area.name, lat: mean('lat'), lng: mean('lng') };
   }).filter(Boolean);

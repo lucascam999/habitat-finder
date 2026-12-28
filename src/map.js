@@ -1,6 +1,7 @@
 // Map tab: basemaps, public bushland, the 4 habitat zones and spot markers.
 // The shell mounts it with mountMap(element, options) and decides where the
 // tapped zone or spot is shown, through the onZoneTap and onSpotTap callbacks.
+import { isLight } from './areas.js';
 import { fetchTile } from './habitat-tile.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { ROCK_COLOURS, containsPoint, loadRock, rockAt } from './rock.js';
@@ -122,7 +123,8 @@ function fetchEarly(url) {
  * options: spots (verified spot records), habitatDir (default data/habitat),
  * onZoneTap(info | null), onSpotTap(spot), onPicked(list, filter),
  * onIssue(message), basemap, filter (see DEFAULT_FILTER in spot-filter.js),
- * scorer (from createScorer in scores.js; without it spots rank on habitat).
+ * scorer (from createScorer in scores.js; without it spots rank on habitat),
+ * bring (filter -> a promise while spots in reach are still loading, else null: src/areas.js).
  * Returns a small controller.
  */
 export function mountMap(el, options = {}) {
@@ -632,22 +634,31 @@ export function mountMap(el, options = {}) {
   let ranking = 'habitat';
   function rankNow() {
     const scorer = options.scorer;
-    if (!scorer) return pickSpots(spots, filter);
-    const cands = candidates(spots, filter);
+    const f = filter;
+    // Spots in reach whose area is still on its way (src/areas.js): no ranking without them.
+    const coming = options.bring?.(filter);
+    if (coming) {
+      coming.then(() => { if (f === filter) drawSpots(); });
+      ranking = 'loading';
+      return [];
+    }
+    // One that could not be fetched (no signal) can't be ranked.
+    const here = spots.filter((s) => !isLight(s));
+    if (!scorer) return pickSpots(here, filter);
+    const cands = candidates(here, filter);
     const values = scorer.values(cands, filter);
     if (!values) {
       // Not every candidate is scored yet: show no ranking rather than a
       // different one (Lucas, 22 Dec). If none could be scored (no forecast),
       // fall back to habitat and say so.
-      const f = filter;
-      if (scorer.resolved()) { ranking = 'habitat'; return pickSpots(spots, filter); }
+      if (scorer.resolved()) { ranking = 'habitat'; return pickSpots(here, filter); }
       scorer.whenAll().then(() => { if (f === filter) drawSpots(); });
       ranking = 'loading';
       return [];
     }
     ranking = 'tonight';
     const backups = scorer.backups(cands, filter);
-    return pickSpots(spots, filter, (s) => values.get(s.id) ?? 0, (s) => backups.get(s.id) ?? 0);
+    return pickSpots(here, filter, (s) => values.get(s.id) ?? 0, (s) => backups.get(s.id) ?? 0);
   }
 
   function drawSpots() {
@@ -694,9 +705,10 @@ export function mountMap(el, options = {}) {
     const shown = new Set(picked.map((p) => p.spot.id));
     const view = map.getBounds().pad(0.2);
     let n = 0;
-    const fits = new Set(candidates(spots, { ...filter, radiusKm: Infinity }).map((s) => s.id));
-    for (const s of spots) {
-      if (shown.has(s.id) || !view.contains([s.location.lat, s.location.lng])) continue;
+    const near = spots.filter((s) => view.contains([s.location.lat, s.location.lng]));
+    const fits = new Set(candidates(near, { ...filter, radiusKm: Infinity }).map((s) => s.id));
+    for (const s of near) {
+      if (shown.has(s.id)) continue;
       const faint = fits.has(s.id) ? '' : ' hf-spot-faint';
       const icon = L.divIcon({ className: `hf-spot hf-spot-extra${faint}`, html: '<span class="hf-rank"></span><span class="hf-name"></span>', iconSize: null, iconAnchor: [9, 9] });
       const m = L.marker([s.location.lat, s.location.lng], { icon, title: s.name, keyboard: true });

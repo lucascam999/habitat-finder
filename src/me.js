@@ -255,7 +255,7 @@ export function renderMe(root, data, ctx = {}) {
     const missing = scorer ? ids.filter((id) => !scorer.rows.has(id) && !scorer.unscored.has(id)).map((id) => spots.get(id)) : [];
     if (scorer && missing.length && !scoring) {
       scoring = true;
-      scorer.whenAll().then(() => { scoring = false; if (pane === 'saved' && root.isConnected) fillSaved(); }, () => { scoring = false; });
+      scorer.scoreAll(missing).then(() => { scoring = false; if (pane === 'saved' && root.isConnected) fillSaved(); }, () => { scoring = false; });
     }
     const rows = ids.map((id) => {
       const spot = spots.get(id);

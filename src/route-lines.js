@@ -44,8 +44,9 @@ export function optionBounds(o) {
  * @param {() => Promise<object|null>} o.savedFile  The whole routes file from the saved copy, or null.
  * @param {(route: object) => object} [o.finish]    Last touch before a route is used (walk stops on cruises).
  * @param {() => boolean} [o.online]
+ * @param {(id: string) => object|null} [o.lightOf]  The short copy of a spot whose area is not here (spot-index.js), or null.
  */
-export function createRouteLines({ routes, schema, get, savedFile, finish = (r) => r, online = () => globalThis.navigator?.onLine !== false }) {
+export function createRouteLines({ routes, schema, get, savedFile, finish = (r) => r, online = () => globalThis.navigator?.onLine !== false, lightOf = () => null }) {
   const loading = new Map();
   let saved = null; // the saved file by spot id, read once it is needed
   const savedRoutes = () => {
@@ -53,13 +54,13 @@ export function createRouteLines({ routes, schema, get, savedFile, finish = (r) 
       .then((found) => { if (!found) saved = null; return found; }); // none yet: look again next time
     return saved;
   };
-  const here = (id) => !routes.has(id) || hasLines(routes.get(id));
+  const here = (id) => (routes.has(id) ? hasLines(routes.get(id)) : !lightOf(id));
 
-  /** A whole record that matches the light one on screen, or null. */
+  /** A whole record that matches the light one on screen, if there is one, or null. */
   function good(record, id) {
     if (record?.id !== id || validate(record, schema.$defs.record, schema).length) return null;
     const ids = (r) => r.options.map((x) => x.id).join();
-    return ids(record) === ids(routes.get(id)) ? record : null;
+    return !routes.has(id) || ids(record) === ids(routes.get(id)) ? record : null;
   }
   const fromNet = async (id, signal) => { try { return good(await get(`records/routes/${id}.json`, signal), id); } catch { return null; } };
   const fromSaved = async (id) => good((await savedRoutes())?.get(id), id);
@@ -88,6 +89,6 @@ export function createRouteLines({ routes, schema, get, savedFile, finish = (r) 
     /** The route once its lines are here, else null. */
     whole: (id) => (hasLines(routes.get(id)) ? routes.get(id) : null),
     /** Bounds of each of a spot's lines, known from the start. */
-    bounds: (id) => (routes.get(id)?.options || []).map(optionBounds).filter(Boolean)
+    bounds: (id) => (routes.has(id) ? routes.get(id).options.map(optionBounds).filter(Boolean) : (lightOf(id)?.boxes || []).map((box) => optionBounds({ box })))
   };
 }
