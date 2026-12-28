@@ -8,7 +8,8 @@ habitatMix says "none" all the way. Run this once the map is out (unpack
 habitat.tar.gz from the habitat-data release into habitatDir). With no ids it
 does every route whose mix is empty. Sampling matches build.py: every 20 m,
 a zone within 10 m counts. A night drive whose road reserve is too wide for
-that takes the nearest zone within 40 m: the bush on the verge.
+that takes the nearest zone within 40 m, or 60 m
+beside an outback highway: the bush on the verge.
 
 The habitat map stops at public land, so a public road between cattle leases can
 be blank all the way. Where half or more of a drive or a road walk is blank, the bush beside
@@ -92,7 +93,8 @@ def main():
         for o in r['options']:
             if (r['id'] not in only) if only else (o.get('habitatMix') != {'none': 100}): continue
             mix = mix_of(o['path'], index['tiles'], index['tileZoom'])
-            if mix.get('none', 0) >= 95 and o['mode'] == 'cruise': mix = mix_of(o['path'], index['tiles'], index['tileZoom'], 40)
+            for reach in (40, 60):
+                if mix.get('none', 0) >= 80 and o['mode'] == 'cruise': mix = mix_of(o['path'], index['tiles'], index['tileZoom'], reach)
             if mix.get('none', 0) >= BLANK_FROM and (o['mode'] == 'cruise' or r['id'] in roads):
                 verge = verge_zones(o['path'])
                 if verge: mix = mix_of(o['path'], [], index['tileZoom'], 40, verge)

@@ -1,0 +1,244 @@
+{
+  "id": "cockleshell-gully-road-cruise",
+  "name": "Cockleshell Gully Road cruise",
+  "subareaId": "wa-lesueur",
+  "location": {
+    "lat": -30.144,
+    "lng": 115.111,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cockleshell Gully Road, scenic drive exit",
+    "lat": -30.154378,
+    "lng": 115.119873,
+    "note": "Pull right off the road where it is wide, clear of gates.",
+    "nightGate": {
+      "status": "none",
+      "why": "Parks and Wildlife lists no night gate for this road, and none is mapped."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: road surface mapped",
+        "checked": "2026-12-28"
+      },
+      "normalCar": "not-confirmed",
+      "dirtKm": 11
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "lesueur-national-park",
+  "route": {
+    "kind": "public-road",
+    "name": "Cockleshell Gully Road",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/lesueur-national-park",
+      "title": "Parks and Wildlife Service WA: Lesueur National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Parks and Wildlife Service WA",
+    "publicLand": true,
+    "source": {
+      "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+      "title": "Western Australian Government map of parks and reserves: route is on public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-30.144&lng=115.111&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 41,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Low sandplain heath",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "crawling-brood-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "moaning-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "turtle-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "west-coast-banded-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cloudy-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "soft-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "south-western-clawless-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leopard-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-heath-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "west-coast-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-limestone-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "western-slender-bluetongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "javelin-delma",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "elegant-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blunt-tailed-west-coast-slider",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-dwarf-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "keeled-legless-lizard",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 18.3,
+    "ascentM": 193,
+    "surface": "Sealed and dirt"
+  },
+  "howTo": [
+    "Cruise slowly on a warm night, best just after rain has dried. Fitted driving lamps only, no hand-held spotlight while moving.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Watch for kangaroos and other wildlife",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://exploreparks.dbca.wa.gov.au/park/lesueur-national-park",
+        "title": "Parks and Wildlife Service WA: Lesueur National Park",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://catalogue.data.wa.gov.au/dataset/dbca-legislated-lands-and-waters",
+        "title": "Western Australian Government map of parks and reserves: route is on public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-30.144&lng=115.111&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "A public road through the bush, with no gate listed.",
+    "source": {
+      "url": "https://exploreparks.dbca.wa.gov.au/park/lesueur-national-park",
+      "title": "Parks and Wildlife Service WA: Lesueur National Park",
+      "checked": "2026-12-28"
+    }
+  },
+  "suburb": "Jurien Bay",
+  "state": "WA"
+}

@@ -90,6 +90,11 @@ BOXES = [
     (-19.6, -18.0001, 145.4, 145.7999),  # Mount Fox and Kirrama (28 Dec)
     (-20.0, -19.6001, 146.6, 147.1999),  # South of Townsville (28 Dec)
     (-43.8, -40.4001, 144.4, 148.5999),  # Tasmania (28 Dec)
+    (-30.6, -28.4001, 114.6, 116.1999),  # Western Australia: Lesueur, Geraldton and Coalseam (28 Dec)
+    (-28.4, -27.0001, 113.8, 115.1999),  # Western Australia: Kalbarri (28 Dec)
+    (-27.0, -25.2001, 113.0, 114.7999),  # Western Australia: Shark Bay (28 Dec)
+    (-23.0, -21.6001, 113.4, 114.5999),  # Western Australia: Cape Range (28 Dec)
+    (-23.2, -21.0001, 116.4, 119.1999),  # Western Australia: Karijini and Millstream (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
@@ -162,7 +167,8 @@ def where(sp, boxes):
         if east < WA['west']:  # old names of an eastern animal mean the local one here
             if sp['id'] in WA['notHere'] or sp['id'] in SA['species'] and sp['id'] not in WA['alias'].values():
                 continue
-            use = [n for n in names if WA['alias'].get(n, sp['id']) == sp['id']] + [n for n, i in WA['alias'].items() if i == sp['id'] and n not in names]
+            alias = {**WA['alias'], **(WA['northAlias'] if south >= WA['north'] else {})}
+            use = [n for n in names if alias.get(n, sp['id']) == sp['id']] + [n for n, i in alias.items() if i == sp['id'] and n not in names]
             if not use:
                 continue
             listed = ' OR '.join(f'"{n}"' for n in use)

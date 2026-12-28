@@ -33,7 +33,8 @@ export const ZONES = {
   'wetland-creek': 'Wetland / creek',
   'grassy-woodland': 'Grassy woodland / grassland',
   'mallee-woodland': 'Mallee / dry inland woodland',
-  'saltbush-mulga': 'Saltbush / mulga'
+  'saltbush-mulga': 'Saltbush / mulga',
+  spinifex: 'Spinifex'
 };
 
 const OWN_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, creeks and tracks &copy; state governments, heights &copy; Geoscience Australia';

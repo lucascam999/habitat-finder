@@ -13,6 +13,7 @@ const ZONE_WORDS = {
   'grassy-woodland': 'grassy woodland grassland box gum grass',
   'mallee-woodland': 'mallee dry inland woodland cypress pine bimble box semi-arid',
   'saltbush-mulga': 'saltbush bluebush mulga shrubland arid desert outback',
+  spinifex: 'spinifex triodia hummock grass desert outback arid',
   'heath-rock': 'heath rock sandstone outcrop',
   'wetland-creek': 'wetland creek swamp stream water'
 };
