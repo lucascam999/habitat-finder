@@ -85,5 +85,9 @@ export function stopLooks(spot, stop, { speciesById, places, month = null, max =
   return checks.filter((c) => under.get(c).length).map((c) => ({ label: c.label, animals: named(under.get(c).slice(0, PER_CHECK)) }));
 }
 
+/** Night animals on the spot's list, in any habitat, that use one of these places. Likely ones first. */
+export const animalsUsing = (spot, wanted, { speciesById, places, month = null }) => animalsAt(spot, {}, wanted, { places, month })
+  .map((id) => ({ id, name: speciesById.get(id)?.commonName ?? id }));
+
 /** Every animal named at a stop, in the order shown. */
 export const stopTargets = (spot, stop, o) => stopLooks(spot, stop, o).flatMap((l) => l.animals);

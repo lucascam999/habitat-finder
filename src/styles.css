@@ -373,6 +373,7 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-look { font-size: 0.78rem; color: var(--accent); margin-top: 3px; }
 /* Stop list and map pins point at each other: tap one, the other lights up. */
 .sd-stops li { cursor: pointer; border-radius: 10px; transition: background 0.2s; }
+.my-stops li { cursor: default; }
 .sd-stops li:not(.hot) .sd-stop-google { display: none; }
 .sd-stops li.hot { background: var(--hover); box-shadow: inset 3px 0 0 var(--accent); }
 .hf-pin.hot span { transform: scale(1.3); box-shadow: 0 0 0 3px var(--accent), 0 2px 8px var(--shadow); }
@@ -711,6 +712,8 @@ body::before { content: ""; position: fixed; z-index: 8; top: 0; left: 0; right:
 /* Edit spot details: what people add, never confirmed. Square, dashed and pink, so
    they cannot be mistaken for checked pins. */
 .hf-recce-pin span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--recce-soft); color: var(--recce); border: 2px dashed var(--recce); font-weight: 700; font-size: 12px; }
+.hf-my-stop span, .sd-pin.k-mine { background: var(--recce); color: var(--on-recce); border: 2px solid var(--on-recce); }
+.hf-my-stop span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; font-weight: 700; font-size: 13px; }
 .recce-card { background: var(--recce-soft); border: 1.5px dashed var(--recce); border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px; font-size: 0.82rem; line-height: 1.4; }
 .recce-card .rc-title { color: var(--recce); font-weight: 700; font-size: 0.92rem; }
 .recce-card ul { list-style: none; margin: 4px 0; padding: 0; }
@@ -731,6 +734,7 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 .rc-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .rc-types button { font: inherit; font-size: 0.78rem; padding: 11px 2px; border-radius: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); }
 .rc-types button[aria-pressed="true"] { background: var(--recce); color: var(--on-recce); border-color: var(--recce); font-weight: 600; }
+.rc-types button:nth-child(5) { grid-column: 1 / -1; }
 .recce-panel input, .recce-panel select { font: inherit; font-size: 16px; width: 100%; min-width: 0; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); }
 .rc-row { display: flex; gap: 8px; }
 .rc-row .btn { font: inherit; font-size: 0.86rem; font-weight: 600; padding: 11px 6px; }

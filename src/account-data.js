@@ -9,6 +9,7 @@ import { ACTIVE_KEY, LOGS_KEY } from './log-core.js';
 import { FROGID_KEY } from './frogid.js';
 import { FROGID_CHECK_KEY, FROGID_USER_KEY } from './frogid-profile.js';
 import { mergeStores } from './recce-core.js';
+import { MY_STOPS_KEY, mergeMyStops } from './my-stops.js';
 
 export const GUEST = 'guest';
 export const ACCOUNT_KEY = 'hf.backup.account.v1';
@@ -23,7 +24,7 @@ const PHONE = new Set(['hf.theme.v1', 'hf.tipTicks.v1', 'hf.phone.v1', 'hf-place
 /** Personal, but not worth a warning: fetched again, or only the last places searched. */
 const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', 'hf.startPlaces.v1', 'hf.joinedWalks.v1', 'hf.sharing.v1', FROGID_CHECK_KEY, STATE_KEY]);
 /** Personal settings saved online with the account, beside the walks. */
-export const PROFILE_KEYS = ['hf.home.v1', 'hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', 'hf.walkLearning.v1', 'hf.shareName.v1', FROGID_USER_KEY, FROGID_KEY];
+export const PROFILE_KEYS = ['hf.home.v1', 'hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', MY_STOPS_KEY, 'hf.walkLearning.v1', 'hf.shareName.v1', FROGID_USER_KEY, FROGID_KEY];
 
 const keysOf = (store) => Array.from({ length: store.length }, (_, i) => store.key(i));
 const personal = (store) => keysOf(store).filter((k) => /^hf[.-]/.test(k) && !PHONE.has(k) && !k.startsWith(PREFIX));
@@ -83,6 +84,7 @@ function both(key, mine, theirs) {
   const [a, b] = [parse(mine), parse(theirs)];
   if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify([...new Set([...a, ...b])]);
   if (key === 'hf.recce.v1' && a && b) return JSON.stringify(mergeStores(a, b));
+  if (key === MY_STOPS_KEY && a && b) return JSON.stringify(mergeMyStops(a, b));
   if (a && b && typeof a === 'object' && typeof b === 'object') return JSON.stringify({ ...b, ...a });
   return mine || theirs;
 }
