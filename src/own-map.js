@@ -4,6 +4,8 @@
 // is painted twice, a scroll or a pinch has no edge to come to, and until a square is
 // ready the same place from another zoom stands in for it, with every layer on it
 // (Lucas, 28 Dec 2026: whole layers went missing for seconds while each view was painted anew).
+// They are laid out a little past the screen and only pushed along until that runs out: laying them
+// out for every frame made hill shape, creeks and tracks lag (Lucas, 29 Dec 2026).
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { SQUARE, outside, painter } from './own-map-paint.js';
 import { levelFor } from './own-map-tile.js';
@@ -27,6 +29,9 @@ const NAMES_MS = 140; // names are placed once the map has rested this long
 const NAMES_WAIT = 300; // then they go on with what has come, and the rest as it comes
 const NAMES_PAD = 120; // dots past each edge of the screen that names are placed in
 const LACKING = 2; // after so many tries a square that lacks something is shown as it is, rather than one from another zoom
+const SPARE = 0.2; // of a screen, laid out past each edge of it, so the next moves only push the canvases along
+const STRETCH = [0.7, 1.45]; // how far a pinch may shrink or enlarge what is laid out before it is laid out again
+const RELAY_MS = 150; // while moving, what has just been painted is laid out no more often than this
 const FLOOR = 8; // squares this far out are few and always kept, with a wide edge: whatever else is still coming, there is something to show
 const KEEP_MB = (globalThis.navigator?.deviceMemory ?? 8) >= 6 ? 300 : 150;
 
@@ -82,6 +87,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     pane.style.zIndex = z;
     pane.style.pointerEvents = 'none';
     canvas[name] = L.DomUtil.create('canvas', 'own-map', pane);
+    canvas[name].style.transformOrigin = '0 0';
     ink[name] = canvas[name].getContext('2d', { alpha: name !== 'ground' });
   }
   // Moves with the pictures Leaflet stretches by itself at the end of a pinch, to read off how far they are.
@@ -183,7 +189,26 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
 
   let last = '';
-  /** Lays everything out where the map is now. */
+  let laid = null; // the view the ground, colours and lines are laid out for, SPARE wider than the screen, and when
+  let laidNames = null; // the same for the names
+  /** The dots of the screen, and SPARE of it past each edge. */
+  function wider({ left, top, zoom, w, tall }) {
+    const [px, py] = [Math.round(w * SPARE), Math.round(tall * SPARE)];
+    return { left: left - px, top: top - py, zoom, w: w + 2 * px, tall: tall + 2 * py, at: performance.now(), screen: `${w} ${tall}` };
+  }
+  /** Is the whole screen still inside what is laid out? */
+  function covers(from, view) {
+    if (from?.screen !== `${view.w} ${view.tall}`) return false;
+    const k = 2 ** (view.zoom - from.zoom);
+    return from.left * k <= view.left + 0.5 && from.top * k <= view.top + 0.5 && (from.left + from.w) * k >= view.left + view.w - 0.5 && (from.top + from.tall) * k >= view.top + view.tall - 0.5;
+  }
+  /** Pushes a canvas to where what is on it belongs now. */
+  function push(name, from, view, pane) {
+    const k = 2 ** (view.zoom - from.zoom);
+    L.DomUtil.setTransform(canvas[name], L.point(from.left * k - view.left - pane.x, from.top * k - view.top - pane.y), k);
+  }
+
+  /** Shows everything where the map is now. `anew`: lay it out again even where what is there would do. */
   function place(anew = false) {
     if (gone || !map._loaded) return;
     const view = flat(viewNow());
@@ -191,8 +216,16 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const key = `${view.left.toFixed(2)} ${view.top.toFixed(2)} ${view.zoom.toFixed(5)} ${view.w} ${view.tall}`;
     if (key === last && !anew) return;
     last = key;
+    const k = laid ? 2 ** (view.zoom - laid.zoom) : 0;
+    if (anew || k < STRETCH[0] || k > STRETCH[1] || !covers(laid, view)) layOut(wider(view));
+    for (const name of ['ground', 'bush', 'detail']) push(name, laid, view, pane);
+    // Names keep their size, so a pinch moves each by itself.
+    if (anew || laidNames?.zoom !== view.zoom || !covers(laidNames, view)) placeNames(laidNames = map._animatingZoom || map.touchZoom?._zooming ? { ...view, screen: '' } : wider(view));
+    push('names', laidNames, view, pane);
+  }
+  function layOut(view) {
+    laid = view;
     clock++;
-    for (const [name] of PANES) L.DomUtil.setPosition(canvas[name], L.point(-pane.x, -pane.y));
     const z = ownZoom(view.zoom);
     const seen = abroad ? [] : cover(view, z);
     const [under, uDots, uw, uh] = sized('ground', view);
@@ -205,7 +238,6 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     for (const at of seen) put('map', view, uDots, at, (p, ...where) => paste(under, p.under, ...where));
     for (const at of top === z || abroad ? seen : cover(view, top)) put('map', view, oDots, at, (p, ...where) => paste(over, p.over, ...where));
     placeBush(view);
-    placeNames(view);
   }
 
   const lngLat = ({ lat, lng }, zoom) => { const p = map.project([lat, lng], zoom); return [p.x, p.y]; };
@@ -379,7 +411,15 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     squares.set(name, { pictures: done.pictures, made: now, sharp, late: Boolean(done.late), tried: now, tries, next, used: clock, parts: done.parts ?? [], mb: pictures.reduce((n, p) => n + (p.width * p.height * 4) / 1e6, 0) });
     if (done.noHills && told !== made) { told = made; onNoHills(); }
     tidy();
-    frame ??= requestAnimationFrame(() => { frame = null; place(true); });
+    relay();
+  }
+
+  /** New squares are here: on the screen at once when it is still, a few at a time while it moves. */
+  function relay() {
+    frame ??= requestAnimationFrame(() => {
+      frame = null;
+      if (!moving() || performance.now() - laid.at >= RELAY_MS) place(true); else frame = requestAnimationFrame(() => { frame = null; relay(); });
+    });
   }
 
   /** Squares not looked at for longest go first. */

@@ -9,6 +9,9 @@ const KEEP = 320; // tiles held ready to draw: a screen, its surroundings and th
 const LINE_HEIGHT = 1.12;
 const NEXT = { 4: 6, 6: 8, 8: 10, 10: 12 }; // the tiles wanted next when zooming in
 
+// Squares are painted by the processor. Left to the browser, the graphics chip painted every creek and track, and
+// the screen it also has to move waited: a pinch with every layer on took twice the work (Lucas, 29 Dec 2026).
+const OFF_CHIP = { willReadFrequently: true };
 const makeCanvas = (width, height) => (typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(width, height) : Object.assign(document.createElement('canvas'), { width, height }));
 
 const keyOf = (layer, q) => {
@@ -46,7 +49,7 @@ function prepare(bytes) {
 async function readShade(bytes) {
   const image = await createImageBitmap(new Blob([bytes], { type: 'image/webp' }));
   const canvas = makeCanvas(256, 256);
-  const g = canvas.getContext('2d', { willReadFrequently: true });
+  const g = canvas.getContext('2d', OFF_CHIP);
   g.drawImage(image, 0, 0);
   const all = g.getImageData(0, 0, 256, 256);
   const a = all.data;
@@ -130,7 +133,7 @@ export function painter(store) {
 
   function blank(side) {
     let g = spare.get(side);
-    if (!g) spare.set(side, g = makeCanvas(side, side).getContext('2d'));
+    if (!g) spare.set(side, g = makeCanvas(side, side).getContext('2d', OFF_CHIP));
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.globalAlpha = 1;
     g.clearRect(0, 0, side, side);
@@ -338,7 +341,7 @@ export function painter(store) {
       const [x0, y0] = hills.at[0];
       const [x1, y1] = hills.at.at(-1);
       const joined = makeCanvas((x1 - x0 + 1) * 256, (y1 - y0 + 1) * 256);
-      const j = joined.getContext('2d');
+      const j = joined.getContext('2d', OFF_CHIP);
       h.forEach((t, i) => { if (t.value) j.drawImage(t.value, (hills.at[i][0] - x0) * 256, (hills.at[i][1] - y0) * 256); });
       g.globalAlpha = look.shade(zoom);
       g.imageSmoothingQuality = 'high';
@@ -353,7 +356,7 @@ export function painter(store) {
     if (look.roads.length) {
       // On a sheet of their own, so that built-up ground can fade all of them together: there they are only clutter.
       const over = g;
-      const r = makeCanvas(over.canvas.width, over.canvas.height).getContext('2d');
+      const r = makeCanvas(over.canvas.width, over.canvas.height).getContext('2d', OFF_CHIP);
       r.scale(ratio.over, ratio.over);
       draw(r, ratio.over, m, look.roads);
       r.globalCompositeOperation = 'destination-out';
@@ -430,7 +433,7 @@ function onSheet(placed, ratio) {
     return at;
   });
   if (!labels.length) return { sheet: null, labels };
-  const g = makeCanvas(Math.max(...labels.map((l) => l.sx + l.sw)), y + deep).getContext('2d');
+  const g = makeCanvas(Math.max(...labels.map((l) => l.sx + l.sw)), y + deep).getContext('2d', OFF_CHIP);
   Object.assign(g, { textAlign: 'center', textBaseline: 'middle', lineJoin: 'round' });
   placed.forEach(({ box, draw }, i) => {
     g.save();
