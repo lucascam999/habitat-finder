@@ -7,6 +7,7 @@
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
 import { speciesLink, speciesLinks } from './species-link.js';
+import { stopTargets } from './stops.js';
 import { outByMin, sydneyDst } from './gate-hours.js';
 import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
@@ -132,27 +133,6 @@ export function speciesByZone(spot, speciesById) {
 }
 
 const STOP_KIND = { walk: 'Walk', crossing: 'Creek crossing', 'road-crossing': 'Creek under the road', waterfall: 'Waterfall', creekside: 'Creekside', rock: 'Rock walls', habitat: 'Habitat', site: 'Aboriginal site', note: 'Note' };
-
-/**
- * Night targets worth looking for at a stop: the spot's targets in zones of
- * the stop's habitat, likely first. Creek stops also take frogs from any zone,
- * since frogs call from the water wherever the zone line falls.
- */
-export function stopTargets(spot, stop, speciesById, max = 4) {
-  if (stop.kind === 'note' || stop.kind === 'site') return [];
-  const seen = new Map();
-  for (const z of spot.zones) {
-    for (const t of z.targets) {
-      if (t.group === 'dusk') continue;
-      const fits = z.habitat === stop.habitat || (stop.habitat === 'wetland-creek' && t.group === 'frogs');
-      if (!fits) continue;
-      const rank = LIKELY_ORDER[t.likelihood];
-      if (!seen.has(t.speciesId) || seen.get(t.speciesId) > rank) seen.set(t.speciesId, rank);
-    }
-  }
-  return [...seen.entries()].sort((a, b) => a[1] - b[1]).slice(0, max)
-    .map(([id]) => ({ id, name: speciesById.get(id)?.commonName ?? id }));
-}
 
 /** Highlight one stop in the list (from a list tap or a map pin tap). */
 export function markStop(root, n, scroll = false) {
@@ -614,7 +594,7 @@ export function renderSpotDetail(root, ctx) {
       const list = el('ol', { class: 'sd-stops' });
       const said = new Map(); // text already shown, so repeat stops stay short
       for (const st of stops) {
-        const look = stopTargets(spot, st, speciesById);
+        const look = stopTargets(spot, st, { speciesById, places: ctx.stopPlaces, month: ctx.today ? Number(ctx.today.slice(5, 7)) : null });
         const li = el('li', { 'data-stop': String(st.n), 'data-kind': st.kind || 'note', tabindex: '0', role: 'button', 'aria-label': `Show stop ${st.n} on the map: ${st.title}` },
           el('span', { class: `sd-pin k-${st.kind || 'note'}` }, String(st.n)),
           el('div', {},

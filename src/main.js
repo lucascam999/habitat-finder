@@ -1193,6 +1193,7 @@ function openSpot(id, optionId, fit = true) {
     sightingsChecked: checkedWords(newSightings, sightingsChecked),
     today: localDate(),
     speciesById: species,
+    stopPlaces: new Map((appData['stop-places'] || []).map((r) => [r.id, r])),
     rockTypes: appData['rock-types'] || [],
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
