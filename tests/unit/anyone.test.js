@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { sync } from '../../scripts/records/sync.mjs';
 
 sync();
-const SHOWN = ['spots', 'routes', 'access', 'subareas', 'species', 'species-profiles', 'scoring-model', 'evidence', 'lookalikes', 'field-tips', 'species-life', 'explore-regions', 'park-species', 'notable-animals', 'water-tests', 'regional-profiles', 'rock-types', 'park-alerts', 'state-alerts'];
+const SHOWN = ['spots', 'routes', 'access', 'subareas', 'species', 'species-profiles', 'scoring-model', 'evidence', 'lookalikes', 'field-tips', 'species-life', 'venom-guide', 'explore-regions', 'park-species', 'notable-animals', 'water-tests', 'regional-profiles', 'rock-types', 'park-alerts', 'state-alerts'];
 
 test('no data the app shows is personal to its owner', () => {
   for (const name of SHOWN) {

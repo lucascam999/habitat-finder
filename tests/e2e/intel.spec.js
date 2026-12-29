@@ -66,6 +66,28 @@ test('a snake says how venomous it is right under its name, and a frog does not'
   await expect(note).toHaveCount(0);
 });
 
+test('Find out more in the venom note goes to Venom and fangs on the same page', async ({ page }) => {
+  await openIntel(page, '#species=eastern-brown-snake');
+  await page.getByRole('button', { name: 'Find out more' }).click();
+  const head = page.getByRole('heading', { name: 'Venom and fangs' });
+  await expect(head).toBeInViewport();
+  await expect(head).toBeFocused();
+  // Clear of the bar across the top, not under it.
+  const bar = await page.locator('.topbar').boundingBox();
+  await expect.poll(async () => Math.round((await head.boundingBox()).y - bar.y - bar.height)).toBeGreaterThan(0);
+  await expect.poll(async () => (await head.boundingBox()).y).toBeLessThan(200);
+  await expect(page.locator('#tab-intel h2')).toHaveText('Eastern Brown Snake');
+  const part = page.locator('.in-sec', { has: head });
+  await expect(part.locator('h4')).toHaveText(['Type of venom', 'Fangs', 'How a bite works']);
+  await expect(part.locator('.in-fang')).toHaveCount(2);
+  await expect(part.locator('.in-fang').last()).toContainText('Coastal Taipan');
+  await openIntel(page, '#species=diamond-python');
+  await page.reload();
+  await page.getByRole('button', { name: 'Find out more' }).click();
+  await expect(part.locator('h4').last()).toHaveText('How it catches food');
+  await expect(part.locator('.in-fang')).toHaveCount(0);
+});
+
 test('lookalikes: side by side, open the other one, and back again', async ({ page }) => {
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');

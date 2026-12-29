@@ -7,7 +7,7 @@
 import { validate } from './validate.js';
 
 export const SCHEMA_VERSION = 1;
-export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'state-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'frogid-records', 'atlas-records', 'notable-animals', 'spot-habitat', 'feasibility', 'water-tests', 'species-photos', 'lookalikes', 'species-ranges', 'regional-profiles', 'explore-regions', 'field-tips', 'species-life', 'score-scale'];
+export const DATASETS = ['species', 'access', 'subareas', 'spots', 'roadmap', 'evidence', 'habitat-zones', 'species-profiles', 'scoring-model', 'activity-profiles', 'walk-logs', 'routes', 'candidates', 'park-alerts', 'state-alerts', 'sightings', 'rock-types', 'night-bands', 'local-records', 'frogid-records', 'atlas-records', 'notable-animals', 'spot-habitat', 'feasibility', 'water-tests', 'species-photos', 'lookalikes', 'species-ranges', 'regional-profiles', 'explore-regions', 'field-tips', 'species-life', 'venom-guide', 'score-scale'];
 
 /** Merge shared $defs into a dataset schema. */
 export function buildSchema(datasetSchema, commonSchema) {
