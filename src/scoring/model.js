@@ -141,7 +141,8 @@ export function cruiseRate(groupModel, speciesId, spot) {
  * Frog: tadpoles survive 16% seawater (Kearney et al. 2012). Seawater is about
  * 35 ppt, so open mangrove creeks are still poor even for these.
  */
-export const SALT_TOLERANT = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
+// Striped Marsh Frog: in a pond beside a coastal lagoon at about 6 ppt (Hopkins 2020, Table 1, read in full; research thread 29 Dec 2026).
+export const SALT_TOLERANT = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog', 'striped-marsh-frog']);
 
 /** Lowest presence for a species someone has recorded in this bush (within 5 km). Judgement call. */
 export const IN_AREA = 0.35;

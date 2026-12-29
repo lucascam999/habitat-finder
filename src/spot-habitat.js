@@ -16,7 +16,7 @@ import { STATES } from './states.js';
 export const CLEAN_WATER_FROGS = new Set(['red-crowned-toadlet', 'giant-burrowing-frog']);
 
 /** Frogs that breed in water a little salty (model.js SALT_TOLERANT): a zone may list them beside a tidal creek. */
-const SALT_OK = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog']);
+const SALT_OK = new Set(['common-eastern-froglet', 'green-and-golden-bell-frog', 'striped-marsh-frog']);
 
 /** Least share of a walk counted for a water species: soaks, seeps and pools too small for any map (judgement call). */
 export const WATER_FLOOR = 0.25;

@@ -105,3 +105,11 @@ Next species by Sydney night record count (scripts/fit-species-ratios.py, caches
 - **Ornate Burrowing Frog (29):** no rain or temperature pattern beyond the burrowing frog guild it is in. Guild kept.
 - **Burton's Legless Lizard (28 of 992 gecko-cache records):** warmer, drier evenings and none in rain. It is scored as a day reptile, whose temperature curve already rises to 26 C. The dry-air share rests on 13 records, too few to add, so nothing changed.
 - Next: recheck Dainty Tree Frog and Red-naped Snake once they pass 20 records.
+
+## 29 Dec 2026, five changes from the full-text reading
+
+- **Angle-headed Dragon movement: high fidelity, from its own study.** Manning and Ehmann 1991 (spool tracking near Coffs Harbour, read in full) found male territories of about 300 to 700 square metres with the same core area kept over time, and daily moves of 2.4 to 80 m. Repeat records beside a walk now lift it as for other animals that stay put. Not tested on held-out records for this species alone: it is on 48 walks, all from the Watagans north, too few for a test of its own; the lift by fidelity was tested across all groups on 26 Dec.
+- **Cascade Tree Frog triggers: basis species** (McDonald and Davies 1990, Conondale Ranges). Wording only; no score reads it.
+- **Southern Water Skink: avoidsSevere dropped.** Driscoll et al. 2025 (162 sites, read in full) found fire severity did not predict occurrence or abundance. Fire is not scored for this species (only `FIRE_TESTED`), so no score moves.
+- **Snake cruise rate kept at 1.5.** Outeiral 2005's text and its own figure disagree on which way round; the evidence record says both. Read the other way the five-study average would be about 2.3 times on foot, so this is left until a second source settles it.
+- **Striped Marsh Frog joins the frogs that tolerate slightly salty water** (`SALT_TOLERANT`), from Hopkins 2020 Table 1 (a pond beside a coastal lagoon at about 6 ppt), like Common Eastern Froglet and Green and Golden Bell Frog at about 5 ppt. It still needs fresh water beside the trail to count. No spot lists it above occasional on a tidal zone, so no score moves today.
