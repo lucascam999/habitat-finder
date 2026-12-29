@@ -68,7 +68,7 @@ const rows = pool.map((spot) => {
   return { id: spot.id, name: spot.name, km, score: scorer.site(spot.id, km).ten, snakes: pct('snakes'), frogs: pct('frogs'), geckos: pct('geckos'), likely: top, vetoes: score.vetoes.map((v) => v.label) };
 }).sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
 const best = rows.filter((r) => r.score > 0 && r.km <= NEAR.km).slice(0, 5);
-const result = { date, threshold, rating: rating?.ten ?? null, word: rating?.go.word ?? null, great: Boolean(rating) && rating.ten >= threshold, best };
+const result = { date, threshold, rating: rating?.ten ?? null, word: rating?.go.word ?? null, great: Boolean(rating) && rating.ten >= threshold && !rating.go.warn, best };
 console.log(JSON.stringify({ ...result, origin: origin.name, all: rows }, null, 2));
 
 // Fail loudly when the check is not worth trusting, so GitHub flags the run,

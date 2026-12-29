@@ -22,6 +22,7 @@
 //   NODE_USE_ENV_PROXY=1 node scripts/fit-score-scale.mjs [--cache /tmp/scale-cache.json]
 //     [--step 3] [--years 10] [--region sydney] [--minutes 50]
 //     [--missing]  only regions that have no scale yet
+//     [--regions a,b] [--nightly <dir>]  split a run, keeping nightly values to finish it
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createScorer } from '../src/scores.js';
@@ -55,6 +56,10 @@ const cachePath = arg('--cache', null);
 const step = Number(arg('--step', 3));
 const years = Number(arg('--years', 10));
 const only = arg('--region', null);
+const onlyList = arg('--regions', null)?.split(',');
+// Each spot's nightly kind values, one file a region, so runs split across
+// processes can be joined and finished afterwards.
+const nightlyDir = arg('--nightly', null);
 const budgetMin = Number(arg('--minutes', 0));
 const today = new Date().toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -268,7 +273,7 @@ async function main() {
   const fresh = new Map(); // spot id -> its nightly kind values, for spots fitted in this run
   // Oldest first, so a run that stops for time leaves the rest for the next one.
   const order = regionsToFit(regions, (id) => byRegion.get(id)?.length ?? 0, kept)
-    .filter((r) => (!only || r.id === only) && !(args.includes('--missing') && kept.has(r.id)))
+    .filter((r) => (!only || r.id === only) && (!onlyList || onlyList.includes(r.id)) && !(args.includes('--missing') && kept.has(r.id)))
     .sort((a, b) => (kept.get(a.id)?.updated ?? '').localeCompare(kept.get(b.id)?.updated ?? ''));
   for (const region of order) {
     if (budgetMin && Date.now() - started > budgetMin * 60000) { console.log(`stopped after ${budgetMin} minutes`); break; }
@@ -303,6 +308,10 @@ async function main() {
     };
     kept.set(region.id, rec);
     for (const [id, o] of Object.entries(n.spots)) fresh.set(id, { region: region.id, kinds: o.kinds });
+    if (nightlyDir) {
+      mkdirSync(nightlyDir, { recursive: true });
+      writeFileSync(`${nightlyDir}/${region.id}.json`, JSON.stringify(Object.fromEntries(Object.entries(n.spots).map(([id, o]) => [id, o.kinds]))));
+    }
     file.regions = [...kept.values()].sort((a, b) => a.id.localeCompare(b.id));
     file.generated = today;
     file.reference = ref.id;

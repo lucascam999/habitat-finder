@@ -119,15 +119,15 @@ export function spotScores({ score, sites, taxonOf, bestOf, weatherBestOf = () =
       chip.addEventListener('click', () => { only[row] = k?.id ?? 'all'; draw(); box.querySelector(`[data-only="${chip.dataset.only}"]`)?.focus({ preventScroll: true }); });
       return chip;
     })));
-    // Coloured as in every list, unless they show a safe outing instead of this one.
+    // Coloured as in every list.
     // Made once each, so a photo already on screen stays put when a filter changes.
     const made = new Map();
     const pic = (s) => {
-      if (!made.has(s)) made.set(s, speciesPics([{ ...s, go: vetoed ? null : goFor(s.chance, { speciesId: s.id, spotBest: s.best }, score.night) }], { photosOf, onOpenSpecies }).firstChild);
+      if (!made.has(s)) made.set(s, speciesPics([{ ...s, go: goFor(s.chance, { speciesId: s.id, spotBest: s.best }, score.night) }], { photosOf, onOpenSpecies }).firstChild);
       return made.get(s);
     };
     const pics = (list) => el('div', { class: 'why-row' }, ...list.map(pic));
-    const safe = vetoed ? ` on a safe ${b.part}` : '';
+    const safe = '';
     function draw() {
       const open = box.querySelector('.sc-more')?.open;
       const notable = notableOf(through('notable'));
@@ -150,8 +150,8 @@ export function spotScores({ score, sites, taxonOf, bestOf, weatherBestOf = () =
     const why = whyOf(b);
     const vetoed = Boolean(why?.reasons.some((r) => r.id === 'veto'));
     const mine = speciesOf(b.part).filter((s) => (s.group === DAY_GROUP) === (b.part === 'day') && test(s.id));
-    // Over a safety limit every chance is 0, so show a safe outing's instead.
-    const items = vetoed ? mine.map((s) => ({ ...s, chance: s.best, pct: pct(s.best) })).sort((x, y) => y.chance - x.chance) : mine;
+    // Over a safety limit the chances are still the weather's real effect (Lucas, 29 Dec 2026).
+    const items = mine;
     const chance = items.filter((s) => s.chance > 0);
     const ideal = idealFor(score, b.part, test, weatherBestOf);
     const byKind = !kind && b.part === 'night' ? FILTER_KINDS.map((k) => ({ kind: k, fit: idealFor(score, 'night', (id) => taxonOf(id) === k.taxon, weatherBestOf)?.fit })).filter((x) => x.fit !== undefined) : null;

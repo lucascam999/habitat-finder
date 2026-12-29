@@ -7,25 +7,29 @@ const gust = { id: 'gust-veto', label: 'Gusts over 40 km/h' };
 const row = (pct, { km = 5, vetoed = false, snakes = pct } = {}) => ({
   km,
   score: {
-    night: { overall: vetoed ? 0 : pct, overallVetoed: vetoed, groups: { snakes: { pct: snakes, vetoed } }, species: { 'test-snake': { pct: snakes, vetoed } }, day: { pct: 40, vetoed: false } },
+    night: { overall: pct, overallVetoed: vetoed, groups: { snakes: { pct: snakes, vetoed } }, species: { 'test-snake': { pct: snakes, vetoed } }, day: { pct: 40, vetoed: false } },
     groups: { snakes: { id: 'snakes', species: [{ speciesId: 'test-snake' }], conditions: { vetoes: vetoed ? [gust] : [] } }, dusk: { id: 'dusk', species: [], conditions: { vetoes: [] } } }
   }
 });
 const many = (n, ...a) => Array.from({ length: n }, () => row(...a));
 
-test('gusty spots are left out, not counted as zero', () => {
+test('gusty spots count as their weather really is, and are named (Lucas, 29 Dec 2026: never 0)', () => {
   const r = dayRating([...many(8, 90), ...many(2, 90, { vetoed: true })]);
   assert.equal(r.ten, 9);
   assert.equal(r.go.level, 4);
   assert.equal(unsafeShare(r), '20% of spots near you too gusty');
 });
 
-test('the rating drops when under half the spots are safe, and is 0 with none', () => {
+test('under half the spots safe: the number stays, the word is never Definitely go and carries a warning', () => {
   assert.equal(dayRating([...many(5, 80), ...many(5, 80, { vetoed: true })]).ten, 8);
-  assert.equal(dayRating([...many(2, 80), ...many(8, 80, { vetoed: true })]).ten, 3.2);
-  const none = dayRating(many(10, 80, { vetoed: true }));
-  assert.equal(none.ten, 0);
-  assert.equal(none.go.level, 0);
+  const most = dayRating([...many(2, 80), ...many(8, 80, { vetoed: true })]);
+  assert.equal(most.ten, 8);
+  assert.equal(most.go.level, 3);
+  assert.equal(most.go.warn, true);
+  const none = dayRating(many(10, 95, { vetoed: true }));
+  assert.equal(none.ten, 9.5);
+  assert.equal(none.go.level, 3);
+  assert.match(none.go.why, /not advised/);
   assert.equal(unsafeShare(none), 'all spots near you too gusty');
 });
 

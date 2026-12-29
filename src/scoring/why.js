@@ -245,8 +245,9 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
   good.sort((a, b) => b.points - a.points);
   bad.sort((a, b) => b.points - a.points);
   const weak = vetoes.length > 0 || go.level === 0 || go.level === 1;
-  const vetoLines = vetoes.slice(0, 1).map((v) => ({ id: 'veto', text: `${v.id === 'gust-veto' ? `Gusts up to ${Math.round(v.value)} km/h` : v.label}. That is over a safety limit, so this spot scores 0` }));
-  const order = vetoes.length ? [...vetoLines.map((x) => ({ ...x, good: false })), ...mark(good.filter((x) => x.id === 'habitat'), true)]
+  // Over a safety limit: said first, as a warning; the score is still the weather's real effect (Lucas, 29 Dec 2026).
+  const vetoLines = vetoes.slice(0, 1).map((v) => ({ id: 'veto', good: false, text: `${v.id === 'gust-veto' ? `Gusts up to ${Math.round(v.value)} km/h` : v.label}. That is over a safety limit, so going out is not advised; the score is what this weather does to the animals` }));
+  const order = vetoes.length ? [...vetoLines, ...mark(bad.slice(0, 1), false), ...mark(good, true)]
     : weak ? [...mark(bad.slice(0, 2), false), ...mark(good, true)]
       : [...mark(good.slice(0, 2), true), ...mark(bad.slice(0, 1), false), ...mark(good.slice(2), true)];
   const reasons = order.filter((x) => x.text).slice(0, WHY.reasons).map(({ id, good: g, text }) => ({ id, good: g, text }));

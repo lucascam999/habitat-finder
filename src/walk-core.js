@@ -366,7 +366,7 @@ export function lessons({ log, score, spot = null, stops = [], targets = [], pro
   const listed = new Map((spot?.zones || []).flatMap((z) => z.targets.map((t) => [t.speciesId, t])));
 
   // Weather, from the same curves the score uses.
-  if (score?.veto) next.push(`Safety limit tripped: ${score.veto.toLowerCase()}. The app scores a night like that as 0.`);
+  if (score?.veto) next.push(`Safety limit tripped: ${score.veto.toLowerCase()}. The app warns against going out on a night like that.`);
   const held = new Map();
   for (const id of ['frogs', 'geckos', 'snakes']) {
     const fs = score?.groups[id]?.factors ?? [];

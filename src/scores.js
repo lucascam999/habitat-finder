@@ -343,8 +343,8 @@ export function createScorer(data, opts = {}) {
     const one = (part) => {
       const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part), ...bestsFor(spot, part), set: keepSet && { ids: keepSet.ids, refOf: (id) => scale.chance(region.get(spot.id), { speciesId: id }) } });
       const s = of(score);
-      // Over a safety limit the score is 0; ifCalm is what it would be without it.
-      return { ...s, night: score.night, date: full.date, outings, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
+      // Over a safety limit the score is still the weather's real effect (Lucas, 29 Dec 2026), so nothing to ease to.
+      return { ...s, night: score.night, date: full.date, outings, ifCalm: null };
     };
     const r = (x) => (x.ten ?? 0) + (x.value ?? 0) * 1e-3;
     return parts.map(one).reduce((a, b) => (r(b) > r(a) || (r(b) === r(a) && r(b.ifCalm ?? b) >= r(a.ifCalm ?? a)) ? b : a));

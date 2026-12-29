@@ -171,7 +171,7 @@ export function setScore(score, { part, speciesById, profiles, set, tripF = 1, v
   if (!(top > 0)) return null;
   const sc = KIND_SCALE[part];
   const n = 1 - Math.exp(-top / sc);
-  const ten = vetoed ? 0 : tenOf((1 - Math.exp(-now / sc)) * tripF, n);
+  const ten = tenOf((1 - Math.exp(-now / sc)) * tripF, n);
   return { ten, best: Math.max(ten, tenOf((1 - Math.exp(-bestI / sc)) * tripF, n)), count: ids.length };
 }
 
@@ -200,14 +200,14 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   const { drive } = searchHours(km, spot?.difficulty?.level, gateWalk ?? 0);
   const { walk, hours, level } = searchHours(null, spot?.difficulty?.level, gateWalk ?? 0);
   const trip = hours / TRIP.maxSearchHours;
-  // A safety veto (gusts, storm, heavy rain) makes it a no-go night: 0, not
-  // a score carried by the spot's potential alone.
+  // A safety limit (gusts, storm, heavy rain) only warns: the score is still
+  // what the weather does to the animals (Lucas, 29 Dec 2026).
   const vetoed = partVetoes(score, part).length > 0;
   const tripF = PARTS.tripFloor + (1 - PARTS.tripFloor) * trip;
-  const value = vetoed ? 0 : (PARTS.tonight * tonight + PARTS.place * place) * tripF;
+  const value = (PARTS.tonight * tonight + PARTS.place * place) * tripF;
   // Each kind tonight (value, with search time as for the whole), and out of 10 against the best for it anywhere.
   const kinds = Object.fromEntries(Object.entries(kindI).map(([k, i]) => {
-    const v = vetoed ? 0 : (1 - Math.exp(-i / KIND_SCALE[part])) * tripF;
+    const v = (1 - Math.exp(-i / KIND_SCALE[part])) * tripF;
     const n = national?.[part]?.[k];
     return [k, { value: v, ten: n ? tenOf(v, n) : null, best: kindBest?.[k] ?? null }];
   }));

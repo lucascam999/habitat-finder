@@ -21,7 +21,9 @@ test('percentiles and bands', () => {
   assert.equal(goLevel(95).word, 'Definitely go');
   assert.equal(goLevel(96).why, 'Among the best nights of the year');
   assert.equal(goLevel(10).word, "Don't bother");
-  assert.equal(goLevel(80, true).word, "Don't bother");
+  assert.equal(goLevel(80, true).word, 'Good');
+  assert.equal(goLevel(95, true).word, 'Good', 'never Definitely go over a safety limit');
+  assert.equal(goLevel(30, true).word, 'Poor');
   assert.equal(goLevel(null).level, 'na');
   assert.match(goLevel(89).why, /8 in 10/, 'rounded down, so 9 in 10 always means Definitely go');
 });
@@ -38,9 +40,10 @@ test('a rare species goes green on its own good night even at a low chance', () 
   assert.equal(goFor(0.03, { speciesId: 'rare-snake' }, n).word, 'Definitely go');
   assert.equal(goFor(0.3, { speciesId: 'common-snake' }, n).word, 'Fair');
   assert.ok(n.overall > 50 && n.overall < 100);
-  const vetoed = nightOf(score({ snakes: [cond(1, [{ id: 'gust-veto' }]), [sp('rare-snake', 0, 0.06)]] }));
-  assert.equal(siteGo({ night: vetoed }).word, "Don't bother");
-  assert.equal(siteGo({ vetoed: true }).word, "Don't bother");
+  // Over a safety limit the word follows the night, never above Good, with a warning (Lucas, 29 Dec 2026).
+  assert.equal(siteGo({ vetoed: true, ten: 9.5 }).word, 'Good');
+  assert.equal(siteGo({ vetoed: true, ten: 9.5 }).warn, true);
+  assert.equal(siteGo({ vetoed: true, ten: 3 }).word, 'Poor');
 });
 
 test('unseen only drops seen species and recomputes totals', () => {
@@ -78,7 +81,8 @@ test('green needs a good night and a good spot', () => {
   assert.equal(siteGo({ night: n, ten: 1.2, parts: { place: 0.1 } }).word, "Don't bother");
   assert.equal(siteGo({ night: n, ten: 9.3, parts: { place: 1 } }).word, 'Definitely go');
   assert.match(siteGo({ night: n, ten: 5, parts: { place: 0.5 } }).why, /^50 out of 100/);
-  assert.equal(siteGo({ night: n, ten: 9.3, vetoed: true, parts: { place: 1 } }).word, "Don't bother");
+  assert.equal(siteGo({ night: n, ten: 9.3, vetoed: true, parts: { place: 1 } }).word, 'Good');
+  assert.match(siteGo({ night: n, ten: 9.3, vetoed: true, parts: { place: 1 } }).why, /not advised/);
   // A poor night caps even the best spot.
   const poor = nightOf(score({ snakes: [cond(0.25), [sp('rare-snake', 0.01, 0.06, 1, 0.25)]] }));
   assert.equal(goFor(0.01, { speciesId: 'rare-snake', spotBest: 0.06 }, poor).word, 'Poor');
@@ -116,8 +120,10 @@ test('same number, same colour: on a scored date the colour follows the number o
   // The same chance of the same animal, on a better and a worse night at the spot.
   const chance = (activity, spotBest) => goFor(0.05, { group: 'snakes', spotBest }, nightOf(score({ snakes: [cond(activity), [sp('s', 0.05, 0.06, 1, activity)]] }))).level;
   assert.equal(chance(0.9, 0.9), chance(0.3, 0.1));
-  // A chance of 0 because of a safety limit says so.
-  const storm = nightOf(score({ snakes: [cond(1, [{ id: 'storm-veto' }]), [sp('s', 0, 0.06)]] }));
-  assert.match(goFor(0, { group: 'snakes', spotBest: 0.06 }, storm).why, /^Safety veto tonight/);
+  // Over a safety limit the night still counts, with the warning.
+  const storm = nightOf(score({ snakes: [cond(1, [{ id: 'storm-veto' }]), [sp('s', 0.05, 0.06)]] }));
+  const g = goFor(0.05, { group: 'snakes', spotBest: 0.06 }, storm);
+  assert.match(g.why, /not advised/);
+  assert.ok(g.level < 4);
   setScale(null);
 });

@@ -47,13 +47,16 @@ export function dayRating(rows, { part = 'night', group, speciesId, within = nul
   const near = nearRows(rows.map((r) => ({ km: r.km, score: r.score, at: placeOf(r.score, { part, group, speciesId }) })).filter((r) => r.at && Number.isFinite(r.at.pct)), within);
   if (!near.length) return null;
   const safe = near.filter((r) => !r.at.vetoed);
-  const mean = safe.length ? safe.reduce((a, r) => a + r.at.pct, 0) / safe.length : 0;
-  const ten = Math.round(mean * Math.min(1, safe.length / near.length / SAFE_SHARE)) / 10;
+  // Every spot counts as its weather really is (Lucas, 29 Dec 2026: never 0 for a
+  // safety limit); too few safe spots turns the word into a warning instead.
+  const mean = near.reduce((a, r) => a + r.at.pct, 0) / near.length;
+  const ten = Math.round(mean) / 10;
+  const unsafe = safe.length / near.length < SAFE_SHARE;
   const vetoes = near.filter((r) => r.at.vetoed).flatMap((r) => Object.values(r.score.groups)
     .filter((g) => (speciesId ? g.species.some((s) => s.speciesId === speciesId) : group ? g.id === group : (g.id === DAY_GROUP) === (part === 'day')))
     .flatMap((g) => g.conditions?.vetoes ?? []));
   // The colour comes from the number shown, so the same number is always the same colour.
-  const go = { ...goLevel(Math.round(ten * 10), !safe.length, part), unit: part };
+  const go = { ...goLevel(Math.round(ten * 10), unsafe, part), unit: part };
   return { part, ten, go, safe: safe.length, total: near.length, vetoes: [...new Map(vetoes.map((v) => [v.id, v])).values()] };
 }
 

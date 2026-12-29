@@ -24,7 +24,9 @@ test('the refit reads the same list from every data file as the app', () => {
 test('the go word always follows the score', () => {
   const words = [[95, 'Definitely go'], [80, 'Definitely go'], [79, 'Good'], [60, 'Good'], [45, 'Fair'], [25, 'Poor'], [10, "Don't bother"]];
   for (const [n, word] of words) assert.equal(goForTen(n / 10).word, word, `${n}`);
-  assert.equal(goForTen(9.5, { vetoed: true }).word, "Don't bother");
+  assert.equal(goForTen(9.5, { vetoed: true }).word, 'Good');
+  assert.equal(goForTen(3, { vetoed: true }).word, 'Poor');
+  assert.match(goForTen(9.5, { vetoed: true }).why, /not advised/);
 });
 
 test('regions without their own scale, and species never fitted there, fall back', () => {

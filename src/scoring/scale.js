@@ -29,11 +29,14 @@ export function tenOf(value, ref) {
 
 /** The go word for a score out of 10. */
 export function goForTen(ten, { vetoed = false, unit = 'night' } = {}) {
-  const t = vetoed ? 0 : ten;
-  const level = TEN_STEPS.filter((s) => t >= s).length - 1;
-  const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or flood rain)`
-    : t >= 10 ? `As good as it gets here: one of the best ${unit}s of the year`
-      : `${hundred(t)} out of 100, where 100 is about the best ${unit}s of the year at the best spots around here`;
+  const t = ten;
+  // Over a safety limit: the number, word and colour stay what the weather does to
+  // the animals, never higher than Good, with a warning beside them (Lucas, 29 Dec 2026).
+  const level = Math.min(vetoed ? TEN_STEPS.length - 2 : TEN_STEPS.length - 1, TEN_STEPS.filter((s) => t >= s).length - 1);
+  const base = t >= 10 ? `As good as it gets here: one of the best ${unit}s of the year`
+    : `${hundred(t)} out of 100, where 100 is about the best ${unit}s of the year at the best spots around here`;
+  const why = vetoed ? `${base}. Over a safety limit (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or heavy rain): going out is not advised` : base;
+  if (vetoed) return { level, word: WORDS[level], fill: t / 10, pct: t * 10, warn: true, why, unit };
   return { level, word: WORDS[level], fill: t / 10, pct: t * 10, why, unit };
 }
 
