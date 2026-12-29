@@ -1,7 +1,8 @@
 name: Shared forecast
 
 # One forecast for every phone and the great-night alert
-# (scripts/forecast-feed.mjs). Checks hourly: when a new model run is out, every
+# (scripts/forecast-feed.mjs). Checks twice an hour, because GitHub skips some:
+# when a new run of any of the three forecasts it averages is out, every
 # spot's weather is read from Open-Meteo's public data files, which have no daily
 # limit (scripts/forecast/open_data.py). The storm check still asks its web
 # service, a call for each 10 km square, as often as its free limit allows (10,000
@@ -10,7 +11,7 @@ name: Shared forecast
 
 on:
   schedule:
-    - cron: '41 * * * *'
+    - cron: '11,41 * * * *'
   # New spots get their forecast straight away, not at the next hourly look.
   push:
     branches: [main]
@@ -59,7 +60,7 @@ jobs:
           node scripts/forecast/by-area.mjs "$RUNNER_TEMP/forecast.json" "$RUNNER_TEMP/pub/areas"
           cd "$RUNNER_TEMP/pub"
           cp "$RUNNER_TEMP/forecast.json" forecast.json
-          printf 'Shared forecast for Herp Finder, written by .github/workflows/forecast.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/), CC BY 4.0.\n' > README.md
+          printf 'Shared forecast for Herp Finder, written by .github/workflows/forecast.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/, CC BY 4.0), averaged by us from forecasts by ECMWF (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0) and the UK Met Office (CC BY-SA 4.0). This averaged forecast is shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n' > README.md
           git init -q -b forecast
           git config user.name "habitat-finder-forecast"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

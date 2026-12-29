@@ -620,6 +620,8 @@ export function renderSpotDetail(root, ctx) {
       el('a', { href: spot.route.source.url, target: '_blank', rel: 'noopener' }, spot.route.source.title)));
   }
 
+  if (ctx.myStopsCard) parts.push(ctx.myStopsCard);
+
   // How to herp it: the spot's own sourced steps.
   const how = el('ol', { class: 'sd-how' });
   for (const step of spot.howTo) how.append(el('li', {}, step));

@@ -96,7 +96,7 @@ export function miniMap(box, log, { route = null, speciesById, centre }) {
 /**
  * @param {object} o { getMap() -> mapCtl or null, routeFor(spotId), loadLines(spotId) -> Promise<boolean>, speciesById, onEnter(), onLeave() }
  */
-export function createWalkMap({ getMap, routeFor, loadLines = async () => true, speciesById, onEnter = () => {}, onLeave = () => {} }) {
+export function createWalkMap({ getMap, routeFor, loadLines = async () => true, speciesById, drawOwn = () => {}, onEnter = () => {}, onLeave = () => {} }) {
   let close = null;
   let live = null;
   const trailsNear = createTrails();
@@ -181,10 +181,12 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     let view = 'main';
     let follow = true;
     let zoomed = false;
+    const own = L.layerGroup().addTo(map);
+    if (w.spot) drawOwn(own, w.spot.id);
     const dot = L.layerGroup().addTo(map);
     const onDrag = () => { follow = false; paint(); };
     map.on('dragstart', onDrag);
-    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); });
+    f.onClose(() => { map.off('dragstart', onDrag); dot.remove(); own.remove(); });
     // The frog list sits between two parts that are redrawn on every GPS fix, and is left alone itself.
     const above = el('div', { class: 'wk-part' });
     const below = el('div', { class: 'wk-part' });
