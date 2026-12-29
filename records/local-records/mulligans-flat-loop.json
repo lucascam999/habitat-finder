@@ -1,8 +1,8 @@
 {
   "id": "mulligans-flat-loop",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
-  "herpTotal": 409,
+  "herpTotal": 412,
   "species": [
     {
       "id": "beeping-froglet",
@@ -18,9 +18,9 @@
     },
     {
       "id": "common-eastern-froglet",
-      "allTime": 12,
+      "allTime": 10,
       "last90": 0,
-      "visits": 5
+      "visits": 4
     },
     {
       "id": "cunninghams-skink",
@@ -32,7 +32,12 @@
       "id": "dark-flecked-garden-skink",
       "allTime": 8,
       "last90": 0,
-      "visits": 3
+      "visits": 2
+    },
+    {
+      "id": "dwyers-snake",
+      "allTime": 1,
+      "last90": 0
     },
     {
       "id": "eastern-banjo-frog",
@@ -41,9 +46,9 @@
     },
     {
       "id": "eastern-bearded-dragon",
-      "allTime": 27,
-      "last90": 7,
-      "visits": 11
+      "allTime": 29,
+      "last90": 8,
+      "visits": 10
     },
     {
       "id": "eastern-blue-tongue",
@@ -53,7 +58,7 @@
     },
     {
       "id": "eastern-brown-snake",
-      "allTime": 22,
+      "allTime": 21,
       "last90": 4,
       "visits": 6
     },
@@ -64,20 +69,15 @@
     },
     {
       "id": "eastern-snake-necked-turtle",
-      "allTime": 43,
+      "allTime": 44,
       "last90": 7,
       "visits": 11
     },
     {
       "id": "jacky-dragon",
-      "allTime": 27,
+      "allTime": 28,
       "last90": 1,
       "visits": 5
-    },
-    {
-      "id": "marbled-gecko",
-      "allTime": 6,
-      "last90": 4
     },
     {
       "id": "mountain-dragon",
@@ -97,14 +97,14 @@
     },
     {
       "id": "shingleback",
-      "allTime": 121,
+      "allTime": 131,
       "last90": 14,
-      "visits": 27
+      "visits": 23
     },
     {
       "id": "smooth-toadlet",
-      "allTime": 13,
-      "last90": 1,
+      "allTime": 11,
+      "last90": 0,
       "visits": 3
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "id": "striped-marsh-frog",
-      "allTime": 5,
+      "allTime": 4,
       "last90": 0,
       "visits": 1
     },
@@ -123,7 +123,7 @@
       "id": "three-toed-earless-skink",
       "allTime": 13,
       "last90": 1,
-      "visits": 6
+      "visits": 5
     },
     {
       "id": "verreauxs-tree-frog",
@@ -137,5 +137,5 @@
       "last90": 1
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.179&lng=149.156&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.174&lng=149.159&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

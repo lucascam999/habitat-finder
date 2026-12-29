@@ -1,6 +1,6 @@
 {
   "id": "little-dandahra-creek-track",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
   "herpTotal": 67,
   "species": [
@@ -17,17 +17,20 @@
     {
       "id": "common-eastern-froglet",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "cunninghams-skink",
       "allTime": 11,
-      "last90": 0
+      "last90": 0,
+      "visits": 4
     },
     {
       "id": "eastern-blue-tongue",
       "allTime": 3,
-      "last90": 0
+      "last90": 0,
+      "visits": 3
     },
     {
       "id": "eastern-crevice-skink",
@@ -37,10 +40,22 @@
     {
       "id": "eastern-water-skink",
       "allTime": 19,
-      "last90": 0
+      "last90": 0,
+      "visits": 6
+    },
+    {
+      "id": "glandular-frog",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "golden-crowned-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "granite-leaf-tailed-gecko",
       "allTime": 1,
       "last90": 0
     },
@@ -57,6 +72,12 @@
     {
       "id": "mountain-stream-frog",
       "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "pughs-mountain-frog",
+      "allTime": 1,
       "last90": 0
     },
     {
@@ -67,7 +88,8 @@
     {
       "id": "robust-bleating-tree-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "small-eyed-snake",
@@ -82,7 +104,8 @@
     {
       "id": "whites-skink",
       "allTime": 3,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     }
   ],
   "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-29.52&lng=152.318&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"

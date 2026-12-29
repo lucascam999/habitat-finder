@@ -1,13 +1,14 @@
 {
   "id": "point-plomer-road-cruise",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
-  "herpTotal": 37,
+  "herpTotal": 40,
   "species": [
     {
       "id": "common-scaly-foot",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "common-tree-snake",
@@ -17,12 +18,14 @@
     {
       "id": "dainty-tree-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "diamond-python",
       "allTime": 2,
-      "last90": 1
+      "last90": 1,
+      "visits": 1
     },
     {
       "id": "dwarf-crowned-snake",
@@ -32,37 +35,55 @@
     {
       "id": "eastern-blue-tongue",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-brown-snake",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "great-barred-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "green-tree-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "lace-monitor",
-      "allTime": 21,
-      "last90": 1
+      "allTime": 22,
+      "last90": 2,
+      "visits": 10
+    },
+    {
+      "id": "red-backed-toadlet",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0
     },
     {
       "id": "striped-marsh-frog",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "striped-rocket-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "water-dragon",
@@ -72,8 +93,9 @@
     {
       "id": "yellow-bellied-sea-snake",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.255&lng=152.966&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.264&lng=152.967&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
