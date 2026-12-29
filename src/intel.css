@@ -305,3 +305,11 @@ h3 + .in-life-group { border-top: 0; padding-top: 2px; }
 .in-life-group li::marker { color: var(--accent); }
 .in-life-group p { margin: 0; line-height: 1.45; }
 .in-life-group.est { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
+/* The small range map (29 Dec 2026) */
+.rm-map { display: block; width: min(100%, 300px); max-height: 300px; aspect-ratio: 1024 / 946; margin: 2px auto 8px; }
+.rm-land { fill: var(--panel-2); stroke: var(--muted); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.rm-range { fill: var(--accent); fill-opacity: 0.75; stroke: var(--accent); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.rm p { margin: 0; line-height: 1.45; }
+.rm p + p { margin-top: 4px; }
+
+.rm a { color: inherit; text-underline-offset: 3px; }
