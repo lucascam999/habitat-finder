@@ -90,3 +90,17 @@ export function noticesFor(spots, closures) {
   }
   return { shut: spots.filter((s) => closures.get(s.id)?.status === 'closed').length, notices: [...notices.values()] };
 }
+
+/** How near a dot a finger has to land, in pixels, and how much nearer one must be to be the one meant. */
+export const FINGER_PX = 24;
+export const APART_PX = 12;
+/**
+ * The spots a tap on a region's map could mean, nearest first: none, one, or
+ * several whose dots sit too close together to tell apart.
+ * @param {{x: number, y: number}} at
+ * @param {{x: number, y: number, spot: object}[]} dots
+ */
+export function dotsAt(at, dots) {
+  const near = dots.map((d) => ({ spot: d.spot, px: Math.hypot(d.x - at.x, d.y - at.y) })).filter((d) => d.px <= FINGER_PX).sort((a, b) => a.px - b.px);
+  return near.filter((d) => d.px - near[0].px < APART_PX).map((d) => d.spot);
+}

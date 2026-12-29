@@ -74,6 +74,7 @@
 .ex-notices { margin: 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.5; }
 .ex-map { height: 260px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--panel-2); }
 .ex-dot { stroke: var(--bg); fill: var(--accent); fill-opacity: 1; cursor: pointer; }
+.ex-dot:focus:not(:focus-visible) { outline: none; }
 .ex-dot.drive { fill: var(--drive-line); }
 .ex-dots { margin-top: 8px; }
 .ex-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
@@ -96,3 +97,9 @@
 .ex-chance { margin-left: auto; padding-left: 8px; }
 .ex-about { min-height: 44px; margin-top: 14px; }
 .ex-spots + .ex-map { margin-top: 16px; }
+
+/* Spots whose dots sit on top of each other: which one was meant. */
+.ex-pick .leaflet-popup-content-wrapper, .ex-pick .leaflet-popup-tip { background: var(--panel); color: var(--text); box-shadow: 0 6px 20px var(--shadow); }
+.ex-pick .leaflet-popup-content { margin: 6px 14px; font: inherit; }
+.ex-pick .ex-spot { min-height: 44px; }
+.ex-pick .ex-spot:last-child { border-bottom: 0; }

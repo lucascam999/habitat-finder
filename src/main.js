@@ -1167,7 +1167,8 @@ function scoresFor(spot, full, site, species) {
 
 function openSpot(id, optionId, fit = true) {
   const spot = appData?.spots.find((s) => s.id === id);
-  if (!spot) return;
+  // A tap always does something, even with an old copy of the app that lacks the spot.
+  if (!spot) { if (appData) mapNote('That spot is not in the copy of the app on this phone. Close the app and open it again with signal.', 6000); return; }
   const root = document.getElementById('tab-spot');
   if (!root) return;
   if (isLight(spot)) { openFar(spot, optionId, fit); return; }
@@ -1177,6 +1178,7 @@ function openSpot(id, optionId, fit = true) {
   const species = new Map(appData.species.map((s) => [s.id, s]));
   const row = scorer?.rows.get(id);
   const site = row ? siteAt(id, kmTo(spot)) : null;
+  const fresh = openSpotId !== id; // not the same page drawn again
   openSpotId = id;
   const waiting = !routeLines.has(id);
   if (linesFailed !== id || !waiting) linesFailed = null;
@@ -1228,7 +1230,11 @@ function openSpot(id, optionId, fit = true) {
   showSpotOnMap(spot, selected, fit);
   if (mapCtl) recce?.draw(mapCtl.map, id);
   spotEditsShown = recce?.print(id);
+  if (fresh) document.getElementById('sheet').scrollTop = 0;
   if (waiting && !linesFailed) bringLines(id);
+  // Explore brings an area in without scoring it: scored now that one of its spots is open.
+  const unscored = !row && scorer && areas ? areas.areasOf([id]).filter((a) => areas.here.has(a) && !scoredAreas.has(a)) : [];
+  if (unscored.length) joinAreas(unscored).then(() => { if (openSpotId === id && document.body.dataset.view === 'spot' && scorer.rows.has(id) && !recce?.isOpen() && !walkMap?.isOpen()) redrawSpot(); });
   if (location.hash !== `#spot=${id}`) history.pushState(null, '', `#spot=${id}`);
 }
 
@@ -1244,6 +1250,7 @@ function openFar(spot, optionId, fit) {
   root.dataset.spot = spot.id;
   root.dataset.route = '';
   showTab('spot');
+  document.getElementById('sheet').scrollTop = 0;
   if (location.hash !== `#spot=${spot.id}`) history.pushState(null, '', `#spot=${spot.id}`);
   areas.forget(); // tapped, so tried now
   const still = () => openSpotId === spot.id && document.body.dataset.view === 'spot';
