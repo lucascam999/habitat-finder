@@ -1,0 +1,21 @@
+{
+  "$id": "range-maps",
+  "title": "Range maps",
+  "description": "The small Australia map on every species page (src/range-map.js), made by scripts/range-maps.py. Outlines are SVG paths in one shared drawing, always broad: never finer than about 25 km.",
+  "file": { "key": "ranges" },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": ["id", "by", "states", "d"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "by": { "description": "experts: the Global Assessment of Reptile Distributions. records: our estimate around Atlas of Living Australia records.", "enum": ["experts", "records"] },
+        "states": { "description": "States and territories it lives in, most of its range first.", "type": "array", "items": { "enum": ["NSW", "ACT", "VIC", "QLD", "SA", "WA", "TAS", "NT"] } },
+        "sea": { "description": "A sea animal, drawn over water.", "type": "boolean" },
+        "lastSeen": { "description": "The year one was last seen, for a species thought to be extinct.", "type": "integer" },
+        "d": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -14,6 +14,7 @@ import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { FIRST_AID, allSources, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear } from './species-range.js';
+import { rangeBox } from './range-map.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { readJoined } from './shared-core.js';
@@ -770,6 +771,7 @@ export function renderIntel(root, data, ctx = {}) {
       ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'walk' ? ` at ${lifeWhere(found)}` : ` (${lifeWhere(found)})`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`
       : 'Not on your life list yet.');
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
+    const range = ctx.rangeMaps && !sp.escapee ? section('Range', rangeBox(id, { threatened: sp.threatened }, () => range.remove())) : null;
     // Four tabs under the photo, so no page is one long scroll. A tab with nothing in it is left out.
     const panes = [
       ['find', 'Find it', [
@@ -786,6 +788,7 @@ export function renderIntel(root, data, ctx = {}) {
         section('Call', para(p.call))]],
       ['about', 'About', [
         facts.childElementCount ? facts : null,
+        range,
         section('Good to know', tips?.facts),
         section('Interesting facts', tips?.odd),
         section('How it lives', ...howItLives(id, p)),
