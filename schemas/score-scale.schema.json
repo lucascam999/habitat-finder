@@ -1,24 +1,74 @@
 {
   "$id": "score-scale",
   "title": "Score scale",
-  "description": "What a 10 means in each region (Lucas, 28 Dec 2026: 10 is as good as it really gets). Built by scripts/fit-score-scale.mjs: the live scorer run on real past nights at every spot in the region; each value is the 98th percentile of the nightly best. night and day: the site value of the region's top spot (no drive). groups and species: the chance at the best spot for them, by id. src/scoring/scale.js turns them into scores out of 10.",
-  "file": { "key": "regions" },
+  "description": "What a 10 means in each region (Lucas, 28 Dec 2026: 10 is as good as it really gets). Built by scripts/fit-score-scale.mjs: the live scorer run on real past nights at every spot in the region; each value is the 98th percentile of the nightly best. night and day: the site value of the region's top spot (no drive). groups and species: the chance at the best spot for them, by id. src/scoring/scale.js turns them into scores out of 10. Since 29 Dec 2026 the score shown is the average of the kinds against `national`; night and day here still set the go word and colour.",
+  "file": {
+    "key": "regions"
+  },
   "$defs": {
     "record": {
       "type": "object",
-      "required": ["id", "spots", "nights", "night", "day", "groups", "species", "years", "updated"],
+      "required": [
+        "id",
+        "spots",
+        "nights",
+        "night",
+        "day",
+        "groups",
+        "species",
+        "years",
+        "updated"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "$ref": "#/$defs/id" },
-        "spots": { "type": "integer", "minimum": 1 },
-        "nights": { "type": "integer", "minimum": 1 },
-        "night": { "type": "number", "minimum": 0, "maximum": 1 },
-        "day": { "type": "number", "minimum": 0, "maximum": 1 },
-        "groups": { "type": "object" },
-        "species": { "type": "object" },
-        "best": { "type": "object" },
-        "years": { "type": "string" },
-        "updated": { "type": "string" }
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "spots": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "nights": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "night": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "day": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "groups": {
+          "type": "object"
+        },
+        "species": {
+          "type": "object"
+        },
+        "best": {
+          "type": "object"
+        },
+        "years": {
+          "type": "string"
+        },
+        "updated": {
+          "type": "string"
+        },
+        "kinds": {
+          "type": "object",
+          "description": "Each kind of animal (night: frog, lizard, snake; day: lizard, snake) as {night|day: {kind: [80th to 100th percentile of the nightly best kind value, 21 numbers]}}: what the national reference is worked out from."
+        },
+        "national": {
+          "type": "object",
+          "description": "The same in every region: {night|day: {kind: value}}, the 98th percentile of the nightly best kind value over every fitted region's nights pooled. A kind at or above it scores 100; the score of an outing is the average of its kinds (Lucas, 29 Dec 2026: one group never carries a spot to 100)."
+        },
+        "weather": {
+          "type": "object",
+          "description": "Weather part (activity x detection) of each group's conditions, and each guild's as group/guild, on the region's best nights for it (98th percentile): what How close to ideal is measured against."
+        }
       }
     }
   }

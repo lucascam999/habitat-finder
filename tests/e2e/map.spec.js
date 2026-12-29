@@ -1519,3 +1519,24 @@ test('map: zoomed out, the live site\'s tiled habitat is drawn', async ({ page }
     await expect.poll(drawn).toBe(1);
   }
 });
+
+test('Targets only uses the targets found within the search, and a tick leaves one out without untargeting it', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['golden-crowned-snake', 'monk-snake'])));
+  await openMap(page);
+  await page.locator('#filter-btn').click();
+  await page.locator('#targets-only').click();
+  await page.locator('[data-filter-done]').click();
+  await page.locator('#target-chip').click();
+  const panel = page.locator('#target-panel');
+  // In range: marked and ticked. Western Australia's Monk Snake: greyed, still a target.
+  const near = panel.locator('li', { has: page.locator('[data-species="golden-crowned-snake"]') }).first();
+  const far = panel.locator('li', { has: page.locator('[data-species="monk-snake"]') }).first();
+  await expect(near).toHaveClass(/in-use/);
+  await expect(near.locator('[data-in-search]')).toBeChecked();
+  await expect(far).toHaveClass(/out-of-area/);
+  await expect(far.locator('[data-in-search-off]')).toHaveText('Not in your area');
+  await near.locator('[data-in-search]').uncheck();
+  await expect(near).not.toHaveClass(/in-use/);
+  await expect(near.locator('.star')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf-targets')))).toEqual(['golden-crowned-snake', 'monk-snake']);
+});

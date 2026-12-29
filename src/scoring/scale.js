@@ -89,6 +89,13 @@ export function makeScale(records = [], referenceId = 'sydney', regions = [], be
       if (!b) return null;
       return key === 'night' || key === 'day' ? b[key] ?? null : b.groups?.[key] ?? null;
     },
+    /** Each kind's reference for Australia ({night|day: {kind: value}}), null before the first national fit. */
+    national: (regionId) => of(regionId)?.national ?? fallback?.national ?? null,
+    /** A spot's own best on the balanced scale, out of 10 (night or day), or its best value for a kind. */
+    spotBestTen: (regionId, spotId, part = 'night') => byId.get(regionId)?.best?.[spotId]?.ten?.[part] ?? null,
+    spotBestKinds: (regionId, spotId, part = 'night') => byId.get(regionId)?.best?.[spotId]?.kinds?.[part] ?? null,
+    /** How good the weather gets for a group's (or group/guild's) conditions on the region's best nights for it. */
+    weatherBest: (regionId, key) => of(regionId)?.weather?.[key] ?? null,
     /** Reference chance for a group or species. */
     chance: (regionId, { group = null, speciesId = null } = {}) => {
       const r = of(regionId);

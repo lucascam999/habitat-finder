@@ -209,7 +209,7 @@ button.link { font: inherit; font-size: 0.75rem; color: var(--accent); backgroun
   background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px;
 }
 .species-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
-.species-list > li { display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+.species-list > li { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid var(--line); }
 .species-list > li.label, .species-list > li.muted { border: 0; padding: 12px 2px 4px; }
 .species-list .star { font: inherit; font-size: 1rem; background: none; border: 0; color: var(--muted); padding: 8px 8px 8px 2px; }
 .species-list .star[aria-pressed="true"] { color: var(--accent-2); }
@@ -683,6 +683,11 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 .map-chips .chip.target[aria-pressed="true"] .x { color: var(--text); font-size: 1.05rem; padding: 0 2px 0 4px; }
 .species-list li.on .pick { border-color: var(--accent); }
 .species-list li.on .pick .n { color: var(--accent); }
+/* Targets only: the targets this search uses are marked, each with a tick (Lucas, 29 Dec 2026). */
+.species-list li.in-use .pick { border-color: var(--accent); background: var(--accent-soft); }
+.species-list li.out-of-area .pick { opacity: 0.55; }
+.species-list .target-tick { display: flex; align-items: center; gap: 6px; flex-basis: 100%; margin: 2px 0 4px 44px; font-size: 0.78rem; color: var(--text-soft); }
+.species-list .target-tick input { width: 18px; height: 18px; accent-color: var(--accent); }
 /* Gate or park hours: red, at the top of the spot page (Lucas, 22 Dec). */
 .gate-warn { background: var(--alert-tint); border: 1px solid var(--alert); border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px; font-size: 0.82rem; line-height: 1.4; color: var(--text); }
 .gate-warn .gate-title { color: var(--alert-text); font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }

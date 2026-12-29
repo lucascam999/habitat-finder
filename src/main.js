@@ -1156,6 +1156,9 @@ function scoresFor(spot, full, site, species) {
   if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
   return {
     score, sites, taxonOf, bestOf: (table) => scorer.bestChance(spot, table), start: spotBox,
+    // The top row names what is scored (Lucas, 29 Dec 2026: not "All animals" with a filter on).
+    allLabel: currentFilter.targetsOnly ? (currentFilter.unseen ? 'Unseen targets' : 'Your targets') : currentFilter.unseen ? 'Unseen species' : 'All animals',
+    weatherBestOf: (key) => scorer.weatherBest(spot, key),
     onPick: (box) => { spotBox = { id: spot.id, ...box, only: spotBox.only }; },
     onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
@@ -1631,6 +1634,17 @@ function speciesRow(r) {
     if (currentFilter.targetsOnly) setKeep('targetsOnly', true);
   });
   const count = r.spots ? `${r.spots} spot${r.spots === 1 ? '' : 's'}` : r.known ? 'none in range' : 'no spots yet';
+  // With Targets only on: a tick says whether this target counts in this search.
+  const inRange = r.starred && currentFilter.targetsOnly && targetsInRange().includes(s.id);
+  const tick = !r.starred || !currentFilter.targetsOnly ? null : inRange
+    ? el('label', { class: 'target-tick', title: 'Count this target in this search (it stays a target either way)' },
+      el('input', { type: 'checkbox', 'data-in-search': s.id, ...(leftOut.has(s.id) ? {} : { checked: '' }) }), 'In this search')
+    : el('span', { class: 'target-tick off', 'data-in-search-off': s.id }, 'Not in your area');
+  tick?.querySelector?.('input')?.addEventListener('change', (e) => {
+    if (e.target.checked) leftOut.delete(s.id); else leftOut.add(s.id);
+    setKeep('targetsOnly', true);
+    fillTargets();
+  });
   // Any species can be picked, spots or not: the map still shows where it is
   // reported (Lucas, 27 Dec 2026). Escaped pets have no such map.
   const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots || !s.escapee ? {} : { disabled: '' }) },
@@ -1643,7 +1657,8 @@ function speciesRow(r) {
   }
   // Tap the selected target again to clear it.
   pick.addEventListener('click', () => { setTarget(on ? null : s); closeTargets(); });
-  return el('li', { class: [r.starred ? 'mine' : '', on ? 'on' : ''].filter(Boolean).join(' ') }, star, pick);
+  const using = inRange && !leftOut.has(s.id);
+  return el('li', { class: [r.starred ? 'mine' : '', on ? 'on' : '', using ? 'in-use' : '', r.starred && currentFilter.targetsOnly && !inRange ? 'out-of-area' : ''].filter(Boolean).join(' ') }, star, pick, ...(tick ? [tick] : []));
 }
 
 let targetData = { species: [], spots: [] };
@@ -1726,13 +1741,28 @@ function seenIds() {
 
 // Unseen only and Targets only (Lucas, 21 Dec) both drop species from every
 // score. Together they keep unseen targets.
+// Targets only uses the targets found within the search (Lucas, 29 Dec 2026: a
+// Queensland target must not change scores near home), less any he has unticked
+// for this search. Unticking never untargets: it lasts until the app is closed.
+const leftOut = new Set();
+/** Targets on the list of at least one open spot within the search. */
+function targetsInRange(f = currentFilter) {
+  const spots = (targetData.spots || []).filter((s) => !isClosed(s.id) && kmFrom(f.origin || START, s) <= (f.radiusKm || 30));
+  return starred.filter((id) => spots.some((s) => hasTarget(s, id)));
+}
+/** The targets Targets only is scoring now. */
+const targetsInUse = (f = currentFilter) => targetsInRange(f).filter((id) => !leftOut.has(id));
+let keptKey = '';
 function applyKeep(f) {
   const drop = new Set(f.unseen ? seenIds() : []);
+  let set = f.unseen ? { ids: null } : null;
   if (f.targetsOnly) {
-    const keep = new Set(starred);
+    const keep = new Set(targetsInUse(f));
     for (const id of speciesById.keys()) if (!keep.has(id)) drop.add(id);
+    set = { ids: [...keep].filter((id) => !drop.has(id)) };
   }
-  scorer?.setExclude([...drop]);
+  keptKey = `${f.unseen} ${f.targetsOnly} ${set?.ids?.join() ?? ''}`;
+  scorer?.setExclude([...drop], set);
   return drop.size;
 }
 
@@ -1747,7 +1777,8 @@ function setKeep(key, on) {
   const n = applyKeep(f);
   const note = document.querySelector('[data-unseen-note]');
   if (note) {
-    const bits = [f.unseen ? 'species already seen' : null, f.targetsOnly ? `species not starred as targets (${starred.length} targets)` : null].filter(Boolean);
+    const using = f.targetsOnly ? targetsInUse(f).length : 0;
+    const bits = [f.unseen ? 'species already seen' : null, f.targetsOnly ? `species that are not your targets in this search (${using} of ${starred.length} targets)` : null].filter(Boolean);
     note.textContent = bits.length ? `Leaving out ${n} species: ${bits.join(' and ')}. Colours compare what is left.` : '';
   }
   mapCtl?.setFilter({ [key]: on });
@@ -2535,6 +2566,8 @@ async function start() {
         showRadius(f.radiusKm);
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
+        // A new place or distance can bring targets into the search or take them out.
+        if (f.targetsOnly && `${f.unseen} ${f.targetsOnly} ${targetsInUse(f).filter((id) => !(f.unseen && seenIds().includes(id))).join()}` !== keptKey) applyKeep(f);
         drawSummary(f);
         drawTonight();
         spotSearch?.refresh();

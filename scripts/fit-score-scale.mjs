@@ -77,6 +77,45 @@ async function archive(point, start, end) {
 const offsetOn = (day) => { const m = Number(day.slice(5, 7)); return m >= 10 || m <= 3 ? 39600 : 36000; };
 
 /** The 98th percentile (or `p`) of a list. */
+/** Percentiles kept of each kind's nightly best: 0.80 to 1.00. */
+export const TAIL = Array.from({ length: 21 }, (_, i) => Math.round((0.8 + i * 0.01) * 100) / 100);
+
+/**
+ * The national reference for each kind: the TOP percentile of every fitted
+ * region's nights pooled, each region counting the same (its tail from TAIL).
+ */
+export function nationalOf(records) {
+  const out = { night: {}, day: {} };
+  for (const part of ['night', 'day']) {
+    const kinds = new Set(records.flatMap((r) => Object.keys(r.kinds?.[part] ?? {})));
+    for (const k of kinds) {
+      const tails = records.map((r) => r.kinds?.[part]?.[k]).filter((t) => t?.length === TAIL.length);
+      if (!tails.length) continue;
+      // Share of a region's nights at or below x, read off its tail (below the 80th: 0.8 at most).
+      const below = (t, x) => {
+        if (x < t[0]) return TAIL[0];
+        for (let i = 1; i < t.length; i++) if (x < t[i]) return TAIL[i - 1] + ((TAIL[i] - TAIL[i - 1]) * (x - t[i - 1])) / Math.max(1e-9, t[i] - t[i - 1]);
+        return 1;
+      };
+      let lo = 0;
+      let hi = Math.max(...tails.map((t) => t.at(-1)));
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        if (tails.reduce((a, t) => a + below(t, mid), 0) / tails.length < TOP) lo = mid; else hi = mid;
+      }
+      out[part][k] = r4(hi);
+    }
+  }
+  return out;
+}
+
+/** A spot's balanced score out of 10 on each of its nights: the average of its kinds, each against the national reference. */
+export function balancedNights(kinds, refs) {
+  const names = Object.keys(refs ?? {});
+  const n = Math.max(0, ...names.map((k) => kinds[k]?.length ?? 0));
+  return Array.from({ length: n }, (_, i) => names.reduce((a, k) => a + Math.min(10, Math.floor((100 * (kinds[k]?.[i] ?? 0)) / refs[k] + 1e-9) / 10), 0) / names.length);
+}
+
 export function top(xs, p = TOP) {
   if (!xs.length) return null;
   const s = [...xs].sort((a, b) => a - b);
@@ -87,7 +126,7 @@ async function nightsFor(base, spots, wx) {
   const taxonOf = new Map((base.species || []).map((x) => [x.id, x.taxon]));
   const hour = new Map(wx.hourly.time.map((t, i) => [t, i]));
   const days = wx.daily.time;
-  const out = { night: [], day: [], groups: {}, species: {}, spots: {}, days: [] };
+  const out = { night: [], day: [], groups: {}, species: {}, spots: {}, days: [], kinds: { night: {}, day: {} }, weather: {} };
   const add = (obj, k, v) => (obj[k] ??= []).push(v);
   for (let di = 10; di < days.length - 7; di += step) {
     const day = days[di];
@@ -114,6 +153,8 @@ async function nightsFor(base, spots, wx) {
     await sc.whenAll();
     let night = 0;
     let dayV = 0;
+    let weatherDone = false;
+    const topKind = { night: {}, day: {} };
     const g = {};
     const s = {};
     for (const spot of spots) {
@@ -122,10 +163,26 @@ async function nightsFor(base, spots, wx) {
       const n = sc.siteFor(row, null, 'night');
       const d = sc.siteFor(row, null, 'day');
       // The spot's own nights, for its best (its own best few nights of the year).
-      const own = (out.spots[spot.id] ??= { night: [], day: [], groups: {}, species: {}, at: [] });
+      const own = (out.spots[spot.id] ??= { night: [], day: [], groups: {}, species: {}, at: [], kinds: { night: {}, day: {} } });
       own.at.push(out.days.length - 1);
       own.night.push(n.vetoed ? 0 : n.value);
       own.day.push(d.vetoed ? 0 : d.value);
+      // The balanced scale: each kind's value, and the score once national references exist.
+      for (const [part, site] of [['night', n], ['day', d]]) {
+        for (const [k, x] of Object.entries(site.kinds ?? {})) {
+          add(own.kinds[part], k, x.value);
+          topKind[part][k] = Math.max(topKind[part][k] ?? 0, x.value);
+        }
+      }
+      // Weather alone (activity x detection) for each group's and guild's conditions: one climate point, so once a night.
+      if (!weatherDone) {
+        weatherDone = true;
+        for (const grp of Object.values(row.score.groups)) {
+          const w = (c) => (c && !c.vetoes?.length ? c.activity * c.detection : 0);
+          if (grp.conditions) add(out.weather, grp.id, w(grp.conditions));
+          for (const [gid, gu] of Object.entries(grp.guilds ?? {})) if (gu.conditions) add(out.weather, `${grp.id}/${gid}`, w(gu.conditions));
+        }
+      }
       if (!n.vetoed) night = Math.max(night, n.value);
       if (!d.vetoed) dayV = Math.max(dayV, d.value);
       // Day animals by kind too (the day-snake, day-lizard and day-turtle tables Today uses).
@@ -142,6 +199,7 @@ async function nightsFor(base, spots, wx) {
         for (const x of grp.species) { s[x.speciesId] = Math.max(s[x.speciesId] ?? 0, x.today ?? 0); add(own.species, x.speciesId, x.today ?? 0); }
       }
     }
+    for (const part of ['night', 'day']) for (const [k, v] of Object.entries(topKind[part])) add(out.kinds[part], k, v);
     out.night.push(night);
     out.day.push(dayV);
     for (const [k, v] of Object.entries(g)) add(out.groups, k, v);
@@ -207,6 +265,7 @@ async function main() {
   const end = `${Number(today.slice(0, 4)) - 1}-12-31`;
   const start = `${Number(end.slice(0, 4)) - years + 1}-01-01`;
   const started = Date.now();
+  const fresh = new Map(); // spot id -> its nightly kind values, for spots fitted in this run
   // Oldest first, so a run that stops for time leaves the rest for the next one.
   const order = regionsToFit(regions, (id) => byRegion.get(id)?.length ?? 0, kept)
     .filter((r) => (!only || r.id === only) && !(args.includes('--missing') && kept.has(r.id)))
@@ -231,12 +290,19 @@ async function main() {
       best: Object.fromEntries(Object.entries(n.spots).map(([id, o]) => [id, {
         night: r4(top(o.night)),
         day: r4(top(o.day)),
-        groups: Object.fromEntries(Object.entries(o.groups).map(([k, v]) => [k, r4(top(v))]))
+        groups: Object.fromEntries(Object.entries(o.groups).map(([k, v]) => [k, r4(top(v))])),
+        kinds: Object.fromEntries(['night', 'day'].map((part) => [part, Object.fromEntries(Object.entries(o.kinds[part]).map(([k, v]) => [k, r4(top(v))]))])),
+        ...(kept.get(region.id)?.best?.[id]?.ten ? { ten: kept.get(region.id).best[id].ten } : {})
       }])),
+      // The tail of each kind's nightly best, for the national reference (80th to 100th percentile).
+      kinds: Object.fromEntries(['night', 'day'].map((part) => [part, Object.fromEntries(Object.entries(n.kinds[part]).map(([k, v]) => [k, TAIL.map((p) => r4(top(v, p)))]))])),
+      weather: Object.fromEntries(Object.entries(n.weather).map(([k, v]) => [k, r4(top(v))]).filter(([, v]) => v > 0)),
+      ...(file.regions.find((r) => r.national)?.national ? { national: file.regions.find((r) => r.national).national } : {}),
       years: `${start.slice(0, 4)} to ${end.slice(0, 4)}`,
       updated: today
     };
     kept.set(region.id, rec);
+    for (const [id, o] of Object.entries(n.spots)) fresh.set(id, { region: region.id, kinds: o.kinds });
     file.regions = [...kept.values()].sort((a, b) => a.id.localeCompare(b.id));
     file.generated = today;
     file.reference = ref.id;
@@ -256,6 +322,24 @@ async function main() {
     mkdirSync(new URL('data/spot-best/', ROOT), { recursive: true });
     writeFileSync(new URL(`data/spot-best/${region.id}.json`, ROOT), `{"schemaVersion":1,"region":"${region.id}","generated":"${today}","spots":[\n${mine.map((x) => JSON.stringify(x)).join(',\n')}\n]}\n`);
     console.log(`${region.id}: ${spots.length} spots, ${rec.nights} nights, night ${rec.night}, day ${rec.day}`);
+  }
+  // The national references, once every region has its kinds (or when asked):
+  // the same record in every region, since the app loads regions one by one.
+  const withKinds = file.regions.filter((r) => r.kinds);
+  if (withKinds.length && (withKinds.length === file.regions.length || args.includes('--national'))) {
+    const national = nationalOf(withKinds);
+    for (const r of file.regions) r.national = national;
+    // Each spot fitted in this run: its own best few nights on the balanced scale.
+    for (const [id, f] of fresh) {
+      const b = kept.get(f.region)?.best?.[id];
+      if (!b) continue;
+      const nights = Object.fromEntries(['night', 'day'].map((part) => [part, balancedNights(f.kinds[part], national[part])]));
+      b.ten = Object.fromEntries(['night', 'day'].map((part) => [part, r1(top(nights[part]))]));
+      // How often it reaches 90 or more: the share of its nights.
+      b.over90 = Object.fromEntries(['night', 'day'].map((part) => [part, r4(nights[part].filter((x) => x >= 9).length / Math.max(1, nights[part].length))]));
+    }
+    writeFileSync(new URL('data/score-scale.json', ROOT), `${JSON.stringify({ ...file, regions: undefined }).slice(0, -1)},"regions":[\n${file.regions.map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`);
+    console.log(`national (${withKinds.length} regions): ${JSON.stringify(national)}`);
   }
 }
 

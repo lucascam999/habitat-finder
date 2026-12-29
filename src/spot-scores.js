@@ -52,7 +52,7 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-const nameOf = (box) => (box.kind === 'all' ? 'All animals' : kindOf(box.kind).label);
+const nameOf = (box, all = 'All animals') => (box.kind === 'all' ? all : kindOf(box.kind).label);
 const hoursOf = (score, part) => {
   const w = PART_GROUPS[part].map((g) => score.groups[g]?.window).find(Boolean);
   return w ? spanText({ from: w.startMin, to: w.endMin }) : null;
@@ -70,7 +70,7 @@ function weatherTable(ideal, part) {
 /** All animals after dark: each kind has its own ideal, so one line each. */
 function weatherByKind(rows) {
   return el('table', { class: 'ss-ideal' },
-    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Weather'), el('th', { scope: 'col' }, 'How close to ideal'))),
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Weather'), el('th', { scope: 'col' }, 'How close to its best nights'))),
     el('tbody', {}, ...rows.map(({ kind, fit }) => el('tr', { 'data-ideal': kind.id }, el('th', { scope: 'row' }, kind.label), el('td', {}, el('b', {}, `${pct(fit)}%`))))));
 }
 
@@ -88,7 +88,7 @@ function weatherByKind(rows) {
  * @param {(items: object[]) => object[]} o.notableOf  pickNotable() for this spot and phone.
  * @param {(items: object[]) => Node} o.moreList  The closed list of the species without a photo.
  */
-export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBest = null, whyOf, speciesOf, notableOf, moreList, photosOf, onOpenSpecies }) {
+export function spotScores({ score, sites, taxonOf, bestOf, weatherBestOf = () => null, allLabel = 'All animals', start, onPick, onBest = null, whyOf, speciesOf, notableOf, moreList, photosOf, onOpenSpecies }) {
   const rows = scoreBoxes(score, sites, taxonOf, bestOf);
   const box = firstBox(rows, start);
   if (!box) return null;
@@ -153,14 +153,14 @@ export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBes
     // Over a safety limit every chance is 0, so show a safe outing's instead.
     const items = vetoed ? mine.map((s) => ({ ...s, chance: s.best, pct: pct(s.best) })).sort((x, y) => y.chance - x.chance) : mine;
     const chance = items.filter((s) => s.chance > 0);
-    const ideal = idealFor(score, b.part, test);
-    const byKind = !kind && b.part === 'night' ? FILTER_KINDS.map((k) => ({ kind: k, fit: idealFor(score, 'night', (id) => taxonOf(id) === k.taxon)?.fit })).filter((x) => x.fit !== undefined) : null;
+    const ideal = idealFor(score, b.part, test, weatherBestOf);
+    const byKind = !kind && b.part === 'night' ? FILTER_KINDS.map((k) => ({ kind: k, fit: idealFor(score, 'night', (id) => taxonOf(id) === k.taxon, weatherBestOf)?.fit })).filter((x) => x.fit !== undefined) : null;
     const table = byKind ? weatherByKind(byKind) : ideal?.rows.length ? weatherTable(ideal, b.part) : null;
     // The table says the weather, so the reasons need not.
     const reasons = (why?.reasons ?? []).filter((r) => byKind || !table || !WEATHER.has(r.id));
     under.dataset.under = `${b.part}-${b.kind}`;
     under.replaceChildren(...[
-      el('h3', {}, `${nameOf(b)} ${WORD[b.part]}`),
+      el('h3', {}, `${nameOf(b, allLabel)} ${WORD[b.part]}`),
       bestLine(b),
       reasons.length ? whyList({ reasons }) : null,
       photoRows(b, chance, vetoed, kind),
@@ -176,7 +176,7 @@ export function spotScores({ score, sites, taxonOf, bestOf, start, onPick, onBes
     buttons.set(b, node);
     return node;
   };
-  const labels = ['All animals', ...FILTER_KINDS.map((k) => k.label)];
+  const labels = [allLabel, ...FILTER_KINDS.map((k) => k.label)];
   const grid = el('div', { class: 'ss-grid', role: 'group', 'aria-label': 'Scores by day and by night' },
     el('span'),
     ...PARTS.map((p) => el('span', { class: 'ss-head' }, p === 'day' ? 'Day' : 'Night', rows[0][PARTS.indexOf(p)] ? el('small', {}, hoursOf(score, p)) : null)),

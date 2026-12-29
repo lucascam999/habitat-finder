@@ -14,7 +14,7 @@ import { anyOf, seasonOn } from './model.js';
 import { worthOf } from './site.js';
 import { DAY_GROUP } from './day.js';
 import { pct as shownPct } from './view.js';
-import { goForTen } from './scale.js';
+import { goForTen, hundred } from './scale.js';
 
 export const BANDS = [
   { fromPercentile: 0, word: "Don't bother" },
@@ -244,7 +244,14 @@ export function goFor(_chance, { group, speciesId, part = 'night', table = group
 export function siteGo(site) {
   const part = site?.part ?? 'night';
   const placePct = spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place);
-  return { ...goForTen(site?.ten ?? 0, { vetoed: Boolean(site?.vetoed), unit: part }), placePct };
+  // The word and colour say whether to go: against the region's own best nights
+  // (goTen), so they do not drop because the number is now out of Australia's best (Lucas, 29 Dec 2026).
+  const vetoed = Boolean(site?.vetoed);
+  const go = goForTen(site?.goTen ?? site?.ten ?? 0, { vetoed, unit: part });
+  const ten = site?.ten ?? 0;
+  const why = vetoed ? go.why : site?.set ? `${hundred(ten)} out of 100 for the species picked, where 100 is about their best ${part}s around here`
+    : `${hundred(ten)} out of 100, where 100 is about the best ${part}s in Australia for every kind of animal at once`;
+  return { ...go, fill: ten / 10, pct: ten * 10, why, placePct };
 }
 
 /**
