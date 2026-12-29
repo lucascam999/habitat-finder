@@ -1,6 +1,6 @@
 {
   "id": "corkwood-walk-station-creek",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
   "herpTotal": 39,
   "species": [
@@ -12,7 +12,8 @@
     {
       "id": "coastal-carpet-python",
       "allTime": 4,
-      "last90": 1
+      "last90": 1,
+      "visits": 1
     },
     {
       "id": "common-scaly-foot",
@@ -22,7 +23,8 @@
     {
       "id": "dwarf-crowned-snake",
       "allTime": 2,
-      "last90": 1
+      "last90": 1,
+      "visits": 1
     },
     {
       "id": "eastern-bearded-dragon",
@@ -42,12 +44,14 @@
     {
       "id": "green-tree-frog",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "lace-monitor",
       "allTime": 5,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "ornate-burrowing-frog",
@@ -57,7 +61,8 @@
     {
       "id": "perons-tree-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "red-backed-toadlet",
@@ -67,7 +72,8 @@
     {
       "id": "red-bellied-black-snake",
       "allTime": 4,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "sand-monitor",
@@ -77,7 +83,8 @@
     {
       "id": "striped-marsh-frog",
       "allTime": 5,
-      "last90": 1
+      "last90": 1,
+      "visits": 2
     }
   ],
   "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-29.947&lng=153.245&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"

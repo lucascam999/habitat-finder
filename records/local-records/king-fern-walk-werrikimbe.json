@@ -1,6 +1,6 @@
 {
   "id": "king-fern-walk-werrikimbe",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
   "herpTotal": 4,
   "species": [
@@ -20,6 +20,12 @@
       "id": "red-eyed-tree-frog",
       "allTime": 1,
       "last90": 0
+    },
+    {
+      "id": "sphagnum-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
     }
   ],
   "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.183&lng=152.33&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"

@@ -1,8 +1,8 @@
 {
   "id": "kaputar-road-cruise-dawsons",
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
-  "herpTotal": 436,
+  "herpTotal": 439,
   "species": [
     {
       "id": "bandy-bandy",
@@ -17,12 +17,14 @@
     {
       "id": "border-thick-tailed-gecko",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "burtons-legless-lizard",
       "allTime": 3,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "common-eastern-froglet",
@@ -33,12 +35,13 @@
       "id": "copper-tailed-skink",
       "allTime": 16,
       "last90": 0,
-      "visits": 1
+      "visits": 3
     },
     {
       "id": "cunninghams-skink",
       "allTime": 28,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "dark-flecked-garden-skink",
@@ -54,12 +57,14 @@
     {
       "id": "eastern-bearded-dragon",
       "allTime": 4,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-brown-snake",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-ranges-rock-skink",
@@ -74,12 +79,14 @@
     {
       "id": "eastern-stony-creek-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-water-skink",
       "allTime": 16,
-      "last90": 1
+      "last90": 1,
+      "visits": 4
     },
     {
       "id": "green-tree-frog",
@@ -94,18 +101,20 @@
     {
       "id": "jacky-dragon",
       "allTime": 8,
-      "last90": 0
+      "last90": 0,
+      "visits": 3
     },
     {
       "id": "kaputar-rock-skink",
-      "allTime": 78,
-      "last90": 8,
-      "visits": 2
+      "allTime": 79,
+      "last90": 9,
+      "visits": 7
     },
     {
       "id": "lace-monitor",
       "allTime": 3,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "nobbi-dragon",
@@ -114,14 +123,15 @@
     },
     {
       "id": "red-bellied-black-snake",
-      "allTime": 12,
-      "last90": 0
+      "allTime": 13,
+      "last90": 1,
+      "visits": 5
     },
     {
       "id": "red-throated-skink",
       "allTime": 19,
       "last90": 1,
-      "visits": 2
+      "visits": 5
     },
     {
       "id": "robust-ctenotus",
@@ -148,7 +158,7 @@
       "id": "three-toed-earless-skink",
       "allTime": 15,
       "last90": 0,
-      "visits": 1
+      "visits": 7
     },
     {
       "id": "tree-skink",
@@ -159,13 +169,13 @@
       "id": "tussock-skink",
       "allTime": 88,
       "last90": 0,
-      "visits": 3
+      "visits": 23
     },
     {
       "id": "whites-skink",
-      "allTime": 106,
+      "allTime": 107,
       "last90": 3,
-      "visits": 6
+      "visits": 17
     },
     {
       "id": "yellow-faced-whipsnake",
@@ -173,5 +183,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.285&lng=150.147&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.284&lng=150.148&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
