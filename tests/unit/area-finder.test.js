@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { LIMITS } from '../../src/feasibility.js';
 
@@ -52,4 +53,19 @@ test('only too little real bush, or being closed now, may leave a place out (Luc
   }
   const real = readFileSync(new URL('../../scripts/areas/shortlist.py', import.meta.url), 'utf8').match(/^REAL = \{(.*?)\}/ms)[1];
   assert.deepEqual([...real.matchAll(/'([^']+)'/g)].map((m) => m[1]), ['no mapped bush along its tracks', 'named in a current NPWS closure notice']);
+});
+
+test('every note the finder puts on a walk is worded for the person checking it', () => {
+  const find = readFileSync(new URL('../../scripts/areas/find.py', import.meta.url), 'utf8');
+  const list = readFileSync(new URL('../../scripts/areas/shortlist.py', import.meta.url), 'utf8');
+  const named = [...find.matchAll(/notes\.append\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(named.length > 5);
+  const worded = list.match(/^NOTES = \{(.*?)\}/ms)[1];
+  for (const n of named.filter((x) => x !== 'unnamed track on one map only')) assert.ok(worded.includes(`'${n}'`), n); // that one already has its own line
+});
+
+test('every area finder script is whole: Python can read it', () => {
+  const dir = new URL('../../scripts/areas/', import.meta.url).pathname;
+  const run = spawnSync('python3', ['-I', '-c', 'import ast, pathlib, sys\nfor f in pathlib.Path(sys.argv[1]).glob("*.py"): ast.parse(f.read_text(), str(f))', dir], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
 });

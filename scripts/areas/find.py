@@ -502,13 +502,14 @@ class Area:
             elif bush is None and dist[u] - clear >= H['clearM']: bush = clear
             beside[u] = (by, clear, bush)
             # Land boundaries are a few metres out, so a short gap is a map error; a longer one is someone's land.
-            if dist[u] < self.lim['minOneWayM'] or cum[u][3] > L['gapM']:
+            if dist[u] < self.lim['minOneWayM'] or cum[u][3] > self.lim['gapM']:
                 continue
             # Extra habitats are worth a bonus: each one brings a different set of animals.
             s = cum[u][0] * (1 + 0.15 * (len(cum[u][2]) - 1)) if cum[u][2] else 0
             good = by <= H['maxShare'] * dist[u] and bush is not None and bush <= H['bushStartM']
             s *= 1 - 0.25 * bush / H['bushStartM'] if good else 0.4
             if cum[u][1] > L['cliffTotalM']: s *= 0.4  # a clear walk from the same start wins; cliffs never drop one (Lucas, 29 Dec 2026)
+            if cum[u][3] > L['gapM']: s *= CFG['flaggedWorth']  # the same goes for one that stays on public land
             if best is None or (good, s) > (best[2], best[3]):
                 if self.near_cliff(self.xy[u], L['turnaroundCliffM']):
                     if edge is None or (good, s) > (edge[2], edge[3]): edge = (s, u, good, s)
@@ -570,15 +571,17 @@ class Area:
         share = lambda f: sum(e['len'] for e in es if f(e)) / total
         if share(lambda e: e['way'] in used) > L['maxShared']: return None, 'mostly the same track as a better walk'
         habitat = share(lambda e: e['zone'] != 'none')
-        if habitat < L['minHabitat']: return None, 'not enough mapped habitat'
-        if share(lambda e: e['reserve']) < 0.8: return None, 'mostly outside parks and reserves'
+        if habitat < self.lim['minHabitat']: return None, 'not enough mapped habitat'
+        # What only the strict search refuses. The shortlist keeps the walk and says it (Lucas, 29 Dec 2026).
+        notes = []
+        if share(lambda e: e['reserve']) < 0.8: notes.append('mostly outside parks and reserves')
         names = Counter()
         for e in es: names[e['name']] += e['len']
         named = max(((v, n) for n, v in names.items() if n), default=(0, ''))
         gov = share(lambda e: e['gov'])
         place = self.land(shapely.points([(self.xy[a] + self.xy[b]) / 2 for a, b in zip(nodes, nodes[1:])]))
         # A track on OpenStreetMap counts. With no name and no other map it must at least be inside a named place.
-        if named[0] / total < L['minNamed'] and gov < L['minTwoMaps'] and not (self.shortlist and place[0] != 'council or Crown reserve'): return None, 'unnamed track on one map only'
+        if named[0] / total < L['minNamed'] and gov < L['minTwoMaps'] and place[0] == 'council or Crown reserve': notes.append('unnamed track on one map only')
         info = self.heads[head]
         xy = [self.xy[n] for n in nodes]
         up = None
@@ -591,11 +594,12 @@ class Area:
         measured = feas.check(self.map, spot, route)
         o = measured['options'][0]
         F = CFG['feasibility']
-        if measured['parkingToRoadM'] > F['parkingToRoadM']: return None, 'parking not on a road or car park'
-        if o['parkingToStartM'] > F['parkingToStartM']: return None, 'gap between the car and the track'
-        if o['busyM'] > F['busyRoadM']: return None, 'walks along a main road'
-        if o['streetM'] > F['streetM'] or (o['streetM'] + o['footpathM']) / max(o['oneWayM'], 1) > F['streetShare']: return None, 'mostly streets'
-        if o['endToBusyRoadM'] < F['endToBusyRoadM']: return None, 'turns around beside a main road'
+        if measured['parkingToRoadM'] > F['parkingToRoadM']: notes.append('parking not on a road or car park')
+        if o['parkingToStartM'] > F['parkingToStartM']: notes.append('gap between the car and the track')
+        if o['busyM'] > F['busyRoadM']: notes.append('walks along a main road')
+        if o['streetM'] > F['streetM'] or (o['streetM'] + o['footpathM']) / max(o['oneWayM'], 1) > F['streetShare']: notes.append('mostly streets')
+        if o['endToBusyRoadM'] < F['endToBusyRoadM']: notes.append('turns around beside a main road')
+        if notes and not self.shortlist: return None, notes[0]
         zones = Counter()
         for e in es: zones[e['zone']] += e['len']
         added = Counter()
@@ -613,6 +617,7 @@ class Area:
             'creekPct': round(100 * share(lambda e: e['creek'])), 'land': place, 'site': next((p['site'] for g, p in self.reserves if p['name'] == place[0] and p['site']), None),
             'twoMapsPct': round(100 * gov), 'namedPct': round(100 * named[0] / total), 'nearCliffM': round(sum(e['len'] for e in es if e['cliff'])),
             'housesPct': round(100 * share(lambda e: e['houses'])), 'unprovenLandM': round(sum(e['len'] for e in es if not e['proven'])), 'fastRoad': any(self.map.is_busy(self.map.ways[i]) for _, i in self.map.near(Point(info['pin']), 15)),
+            'privateM': round(sum(e['len'] for e in es if not e['open'])), 'notes': notes,
             'feasibility': {k: o[k] for k in ('trackM', 'streetM', 'busyM', 'unmappedM', 'parkingToStartM', 'endToBusyRoadM')},
             'path': path}, None
 
@@ -700,7 +705,8 @@ class Area:
                     zones = Counter(left[start:end + 1] + right[start:end + 1])
                     n = sum(zones.values())
                     homes = len(np.unique(self.homes.query(part, predicate='dwithin', distance=L['cruiseHomeM']))) / (part.length / 1000)
-                    if zones['private-bush'] > 0.25 * n and homes > L['cruiseHomesPerKm']:
+                    past_homes = zones['private-bush'] > 0.25 * n and homes > L['cruiseHomesPerKm']
+                    if past_homes and not self.shortlist:
                         self.why['road past homes, not through open country'] += 1
                         continue
                     near = [w for w in ws if w['g'].dwithin(part, 5)]
@@ -708,7 +714,7 @@ class Area:
                     out.append({'id': 'area-cruise-' + hashlib.sha1(repr((name, self.ll(p[start]))).encode()).hexdigest()[:10], 'kind': 'cruise', 'name': f'{name} cruise', 'road': name,
                                 'location': dict(zip(('lat', 'lng'), self.ll(p[(start + end) // 2]))), 'distanceKm': round(part.length / 1000, 1),
                                 'habitatMix': {z: round(100 * v / n) for z, v in zones.most_common()}, 'habitatScore': round(10 * sum(v / n * CFG['zoneWeight'][z] for z, v in zones.items()), 1),
-                                'bushBothSidesPct': round(100 * float((sides[start:end + 1] == 2).mean())), 'privateBushPct': round(100 * zones['private-bush'] / n), 'homesPerKm': round(homes, 1), 'gateOnRoad': gate, 'mappedStop': bool(len(lots)), 'throughRoad': any(w['class'] == 'secondary' for w in near), 'forestTrack': any(w['class'] == 'track' for w in near),
+                                'bushBothSidesPct': round(100 * float((sides[start:end + 1] == 2).mean())), 'privateBushPct': round(100 * zones['private-bush'] / n), 'homesPerKm': round(homes, 1), 'pastHomes': bool(past_homes), 'gateOnRoad': gate, 'mappedStop': bool(len(lots)), 'throughRoad': any(w['class'] == 'secondary' for w in near), 'forestTrack': any(w['class'] == 'track' for w in near),
                                 'topSpeed': max((w['speed'] for w in near), default=0), 'land': self.land(shapely.points(pts)), 'path': [self.ll(x) for x in part.coords]})
         return out
 
@@ -752,7 +758,7 @@ def coverage(area, spots):
         elif size(bush) < 150: rec['why'] = 'no mapped bush along its tracks'
         elif size(bush) < 300: rec['why'] = 'under 300 m of track in bush'
         elif not any(t['a'][i] in reach for i in k[bush]): rec['why'] = 'no road mapped to the track'
-        else: rec['why'] = whys.most_common(1)[0][0] if whys else 'no single walk of 250 m each way'
+        else: rec['why'] = whys.most_common(1)[0][0] if whys else 'no single walk long enough'
         out.append(rec)
     return out
 
@@ -840,7 +846,7 @@ def main():
         # Strong: open land for sure, off the fast roads, clear of cliffs, not hard. No mapped car park or no government
         # map line is a gap in the maps, not a fault of the place.
         if r['kind'] == 'walk':
-            r['confidence'] = 'strong' if r['unprovenLandM'] <= 60 and not r['fastRoad'] and r['nearCliffM'] == 0 and r['level'] != 'hard' else 'fair'
+            r['confidence'] = 'strong' if r['unprovenLandM'] <= 60 and not r['fastRoad'] and r['nearCliffM'] == 0 and not r['notes'] and r['level'] != 'hard' else 'fair'
         kept.append(r)
     kept.sort(key=lambda r: -r['habitatScore'])
     doc = {'schemaVersion': 1, 'built': date.today().isoformat(), 'centre': [a.lat, a.lng], 'radiusKm': a.km, 'tier': 'unchecked',
