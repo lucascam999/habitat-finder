@@ -18,6 +18,7 @@ export const WANT_KEY = 'hf-pack-want';
 export const FORMAT = 1;
 export const INSTALLED = 'https://pack.invalid/installed';
 export const PART = 'https://pack.invalid/part/';
+const NEWEST = 'https://pack.invalid/newest'; // sw-pack.js: a version of the app newer than the last whole download
 const PHOTO = 'photo/';
 const AT_ONCE = 5;
 const PART_TRIES = 3;
@@ -217,6 +218,28 @@ async function photoPart(cache, hash, ids) {
   return new Blob([size, front, ...found.map((f) => f.body)]);
 }
 
+let held = null; // { at, where, lists }: what the last whole download put where
+/**
+ * A file as the last whole download brought it, still packed, or null. For the pieces the map reads by itself: the
+ * phone's copy comes before the website's, even when a newer one is out, so the map is whole while an update waits
+ * and while the website refuses this phone (Lucas, 29 Dec 2026). The state's next update brings the newer one.
+ */
+export async function heldFile(path) {
+  if (typeof caches === 'undefined' || !(await caches.has(PACK_CACHE))) return null;
+  const cache = await caches.open(PACK_CACHE);
+  if (!held || Date.now() - held.at > 5000) {
+    const was = held;
+    held = { at: Date.now(), where: partOf(cache), lists: was?.lists ?? new Map() };
+  }
+  const { where, lists } = held;
+  const hash = (await where)[path];
+  const blob = hash && await (await cache.match(PART + hash))?.blob();
+  if (!blob) return null;
+  if (!lists.has(hash)) lists.set(hash, listOf(blob).then((files) => new Map(files.map(([p, , start, bytes]) => [p, [start, bytes]]))));
+  const at = (await lists.get(hash)).get(path);
+  return at ? blob.slice(at[0], at[0] + at[1]) : null;
+}
+
 const tellWorker = () => navigator.serviceWorker?.controller?.postMessage('hf-pack-changed');
 
 /** A file's contents, or an error once nothing more has come for a while: a hung request never ends by itself. */
@@ -308,6 +331,7 @@ export async function download(list, choice, { signal, onProgress, onWait, patie
   }
   signal?.throwIfAborted();
   await cache.put(INSTALLED, new Response(JSON.stringify({ format: FORMAT, v: list.v, where })));
+  await cache.delete(NEWEST);
   const meta = { at: Date.now(), v: list.v, packs: choice.packs.filter((k) => list.packs[k]), ...extrasOf(choice), bytes: want.total };
   try { localStorage.setItem(PACK_KEY, JSON.stringify(meta)); } catch { /* private mode */ }
   tellWorker();
