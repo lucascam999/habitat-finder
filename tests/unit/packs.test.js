@@ -151,13 +151,52 @@ test('no signal: everything comes from the last complete download, one version t
   assert.equal(await w.get('data/nowhere.json'), null);
 });
 
-test('a tile that changed is not shown old while there is signal, only when the network fails', async (t) => {
+test('a habitat tile that changed is still read from the phone until its state is updated', async (t) => {
   const w = setup(t, first());
   await w.install();
   w.live = site('2', { app: { 'index.html': 'page 2' } }, { h: { 'data/habitat/zones/1_1.json': 'new zone' } });
+  w.asked.length = 0;
   await w.open();
-  assert.equal(await w.get('data/habitat/zones/1_1.json'), null);
-  assert.equal(await (await w.worker.lastResort({ url: `${SITE}data/habitat/zones/1_1.json`, mode: 'cors' })).text(), 'zone');
+  assert.equal(await w.get('data/habitat/zones/1_1.json'), 'zone');
+  assert.equal(await (await packs.heldFile('data/habitat/zones/1_1.json')).size > 0, true);
+  assert.equal(await packs.heldFile('data/habitat/zones/9_9.json'), null);
+  assert.ok(!w.asked.some((p) => p.includes('habitat')));
+  await w.install();
+  assert.equal(await w.get('data/habitat/zones/1_1.json'), 'new zone');
+});
+
+test('the phone never goes back to an older version of the app than one it has opened (Lucas, 29 Dec 2026)', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  const two = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
+  w.live = two;
+  assert.equal(await w.open(), 'page 2');
+  // From here on the website answers nothing, and the worker has been restarted.
+  w.online = false;
+  w.worker = null;
+  const again = loadReader();
+  const read = async (path, mode = 'cors') => (await again.respond({ url: SITE + path, mode }))?.text() ?? null;
+  assert.equal(await read('data/spots.json'), '["b"]', 'also before the next opening');
+  assert.equal(await read('', 'navigate'), 'page 2');
+  assert.equal(await read('src/main.js?v=2'), 'main 2');
+  assert.equal(await read('src/main.js?v=1'), 'main 1', 'a page still open on the version before');
+  assert.equal(await read('data/habitat/zones/1_1.json'), 'zone');
+});
+
+test('a new version is opened whole or not at all', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.live = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
+  const spots = w.live.list.app.find((p) => p.id === 'spots');
+  const kept = w.live.files.get(`packs/${spots.hash}.bin`);
+  w.live.files.delete(`packs/${spots.hash}.bin`); // the app itself arrives, one of its lists does not
+  assert.equal(await w.open(), 'page 1');
+  assert.equal(await w.get('src/main.js?v=1'), 'main 1');
+  assert.equal(await w.get('data/spots.json'), '["a","b"]');
+  w.live.files.set(`packs/${spots.hash}.bin`, kept);
+  w.asked.length = 0;
+  assert.equal(await w.open(), 'page 2');
+  assert.deepEqual(w.asked, ['packs/index.json', `packs/${spots.hash}.bin`], 'the rest was here already');
 });
 
 test('a download cut off half way changes nothing, and carries on where it stopped', async (t) => {
@@ -311,12 +350,13 @@ test('told to slow down, a download waits and finishes by itself', async (t) => 
   const seen = refuse(w, 6);
   const waits = [];
   const began = Date.now();
-  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [30, 30, 30], onWait: (on) => waits.push(on) });
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [30, 30, 30], onWait: (wait) => waits.push(wait) });
   assert.deepEqual(packs.readPack().packs, ['NSW']);
   assert.equal(seen.refused, 6);
   assert.ok(Date.now() - began >= 30);
-  assert.equal(waits[0], true);
-  assert.equal(waits.at(-1), false);
+  assert.equal(waits[0].asked, true);
+  assert.ok(waits[0].until > began);
+  assert.equal(waits.at(-1), null);
   // Refused for good, it ends, says why, and can still be cancelled while it waits.
   await packs.removePacks();
   refuse(w, Infinity);
@@ -331,13 +371,13 @@ test('told to slow down while the app opens, the phone keeps to one version of t
   await w.install();
   w.live = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
   const seen = refuse(w, Infinity);
-  assert.equal(await w.open(), null);
-  assert.equal(await w.get('data/spots.json'), null);
-  assert.equal(seen.asked, 1, 'once refused, it stops asking for a while');
-  const last = async (path, mode) => (await w.worker.lastResort({ url: SITE + path, mode }, true))?.text() ?? null;
+  assert.equal(await w.open(), 'page 1');
+  assert.equal(await w.get('data/spots.json'), '["a","b"]');
+  assert.equal(await w.get('src/main.js?v=1'), 'main 1');
+  assert.equal(await w.get('src/main.js?v=2'), null);
+  assert.ok(seen.asked <= 2, 'once refused, it stops asking for a while');
+  const last = async (path, mode) => (await w.worker.lastResort({ url: SITE + path, mode }))?.text() ?? null;
   assert.equal(await last('', 'navigate'), 'page 1');
-  assert.equal(await last('src/main.js?v=1', 'cors'), 'main 1');
-  assert.equal(await last('src/main.js?v=2', 'cors'), null);
   assert.equal(await last('data/spots.json', 'cors'), '["a","b"]');
 });
 
@@ -366,4 +406,36 @@ test('photos moved to other parts are put together on the phone, and only a new 
   assert.deepEqual(w.asked.slice(1).sort(), w.live.list.packs.NSW.photos.map((p) => `packs/${p.hash}.bin`).sort());
   w.online = false;
   assert.equal(await w.get('photo/1'), c.toString());
+});
+
+test('a download someone asked for keeps trying for as long as it is refused, and at once on another network', async (t) => {
+  const w = setup(t, first());
+  const seen = refuse(w, 12);
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [1, 2], patient: true });
+  assert.equal(seen.refused, 12);
+  assert.deepEqual(packs.readPack().packs, ['NSW']);
+  await packs.removePacks();
+  refuse(w, 1);
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  globalThis.window = new EventTarget();
+  t.after(() => { if (had) Object.defineProperty(globalThis, 'window', had); else delete globalThis.window; });
+  const began = Date.now();
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [60000], patient: true, onWait: (wait) => { if (wait) setTimeout(() => window.dispatchEvent(new Event('online')), 20); } });
+  assert.ok(Date.now() - began < 30000);
+});
+
+test('a request that hangs is given up and asked for again', async (t) => {
+  const w = setup(t, first());
+  const real = globalThis.fetch;
+  const hung = { before: 0, half: 0 };
+  globalThis.fetch = async (input, o) => {
+    if (!String(input).endsWith('.bin')) return real(input);
+    const never = new Promise((_, reject) => { o.signal.addEventListener('abort', () => reject(o.signal.reason)); });
+    if (!hung.before) { hung.before++; return never; } // no answer at all
+    if (!hung.half) { hung.half++; return new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(3)); never.catch((err) => c.error(err)); } })); }
+    return real(input);
+  };
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { retryWait: 0, stuck: 50 });
+  assert.deepEqual(hung, { before: 1, half: 1 });
+  assert.deepEqual(packs.readPack().packs, ['NSW']);
 });

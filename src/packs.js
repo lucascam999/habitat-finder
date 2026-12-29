@@ -13,19 +13,24 @@ import { STATES } from './states.js';
 export const PACK_CACHE = 'hf-pack-v1';
 export const PACK_KEY = 'hf-pack';
 export const NET_KEY = 'hf-pack-net';
+/** A download that was asked for and has not finished: { packs, code, extras }. It carries on when the app is next opened. */
+export const WANT_KEY = 'hf-pack-want';
 export const FORMAT = 1;
 export const INSTALLED = 'https://pack.invalid/installed';
 export const PART = 'https://pack.invalid/part/';
+const NEWEST = 'https://pack.invalid/newest'; // sw-pack.js: a version of the app newer than the last whole download
 const PHOTO = 'photo/';
 const AT_ONCE = 5;
 const PART_TRIES = 3;
-// The website asks a phone to slow down (HTTP 429) after a lot of requests: a big
-// state is several hundred (Lucas's update stopped on it, 29 Dec 2026). Then every
-// request waits this long, more each time it is still refused, about 5 minutes in all.
-const BUSY_MS = [5000, 10000, 20000, 40000, 60000, 60000, 60000];
-const BUSY_MOST_MS = 120000; // the longest wait taken from the website's own answer
+// The website asks a phone to slow down (HTTP 429), sometimes for hours (Lucas's update
+// stopped on it, 29 Dec 2026). Then every request waits this long, more each time it is
+// still refused. A download someone asked for keeps trying at the last of these.
+const BUSY_MS = [5000, 10000, 20000, 40000, 60000, 120000, 300000, 600000, 900000];
+const BUSY_MOST_MS = 1800000; // the longest wait taken from the website's own answer
+const STEADY = 25; // this many arriving in a row: it is letting us through again
+const STUCK_MS = 30000; // nothing at all arriving for this long: the request has hung
 const GAP_MS = 250; // and from then on requests start at least this far apart,
-const GAP_LEAST_MS = 100; // closer again after each 25 that arrive
+const GAP_LEAST_MS = 100; // closer again after each STEADY that arrive
 // Judgement call: an update up to this size runs by itself on mobile data too.
 // A rebuilt habitat map is bigger, so it waits for Wi-Fi or a tap.
 export const SMALL_UPDATE = 8e6;
@@ -69,34 +74,47 @@ function pause(ms, signal) {
 }
 
 /** Keeps every request of a download back together once the website asks it to slow down. */
-function pacer({ signal, busyWait = BUSY_MS, onWait }) {
+function pacer({ signal, busyWait = BUSY_MS, patient, onWait }) {
   let until = 0;
   let gap = 0;
-  let refused = 0; // in a row
+  let refused = 0; // since it last ran steadily
+  let waiting = false;
   let arrived = 0;
   let since = 0; // the latest refusal: answers to anything asked before it say nothing new
+  let wake = new AbortController();
   return {
     async turn() {
       for (;;) {
         const wait = until - Date.now();
         if (wait <= 0) break;
-        await pause(wait, signal);
+        const { signal: woken } = wake;
+        await pause(wait, signal ? AbortSignal.any([signal, woken]) : woken).catch((err) => { if (signal?.aborted || !woken.aborted) throw err; });
       }
       if (gap) until = Date.now() + gap;
     },
+    /** Another network is another connection to the website: try straight away. */
+    now() {
+      if (!waiting) return;
+      until = 0;
+      wake.abort();
+      wake = new AbortController();
+    },
     fine(asked) {
-      if (gap && ++arrived % 25 === 0) gap = Math.min(gap, Math.max(GAP_LEAST_MS, gap / 2));
-      if (refused && asked > since) { refused = 0; onWait?.(false); }
+      if (gap && ++arrived % STEADY === 0) { gap = Math.min(gap, Math.max(GAP_LEAST_MS, gap / 2)); refused = 0; }
+      if (waiting && asked > since) { waiting = false; onWait?.(null); }
     },
     slow(res, asked) {
-      if (refused && asked <= since) return;
-      if (refused >= busyWait.length) throw refusal(res);
+      if (waiting && asked <= since) return;
+      if (refused >= busyWait.length && !patient) throw refusal(res);
       const told = Number(res.headers.get('retry-after')) * 1000 || 0;
+      const wait = busyWait[Math.min(refused, busyWait.length - 1)];
       since = Date.now();
-      until = since + Math.max(busyWait[refused], Math.min(told, BUSY_MOST_MS));
+      until = since + Math.max(wait, Math.min(told, BUSY_MOST_MS));
       refused++;
+      arrived = 0;
+      waiting = true;
       gap = Math.min(busyWait[0], (gap || GAP_MS / 2) * 2);
-      onWait?.(true);
+      onWait?.({ until, long: until - since >= 60000, asked: res.status === 429 });
     }
   };
 }
@@ -200,18 +218,64 @@ async function photoPart(cache, hash, ids) {
   return new Blob([size, front, ...found.map((f) => f.body)]);
 }
 
+let held = null; // { at, where, lists }: what the last whole download put where
+/**
+ * A file as the last whole download brought it, still packed, or null. For the pieces the map reads by itself: the
+ * phone's copy comes before the website's, even when a newer one is out, so the map is whole while an update waits
+ * and while the website refuses this phone (Lucas, 29 Dec 2026). The state's next update brings the newer one.
+ */
+export async function heldFile(path) {
+  if (typeof caches === 'undefined' || !(await caches.has(PACK_CACHE))) return null;
+  const cache = await caches.open(PACK_CACHE);
+  if (!held || Date.now() - held.at > 5000) {
+    const was = held;
+    held = { at: Date.now(), where: partOf(cache), lists: was?.lists ?? new Map() };
+  }
+  const { where, lists } = held;
+  const hash = (await where)[path];
+  const blob = hash && await (await cache.match(PART + hash))?.blob();
+  if (!blob) return null;
+  if (!lists.has(hash)) lists.set(hash, listOf(blob).then((files) => new Map(files.map(([p, , start, bytes]) => [p, [start, bytes]]))));
+  const at = (await lists.get(hash)).get(path);
+  return at ? blob.slice(at[0], at[0] + at[1]) : null;
+}
+
 const tellWorker = () => navigator.serviceWorker?.controller?.postMessage('hf-pack-changed');
 
+/** A file's contents, or an error once nothing more has come for a while: a hung request never ends by itself. */
+async function get(url, signal, stuck) {
+  const own = new AbortController();
+  const stop = () => own.abort(signal.reason);
+  if (signal?.aborted) stop();
+  signal?.addEventListener('abort', stop, { once: true });
+  let timer;
+  const alive = () => { clearTimeout(timer); timer = setTimeout(() => own.abort(new TypeError('stalled')), stuck); };
+  try {
+    alive();
+    const res = await fetch(url, { signal: own.signal });
+    if (!res.ok || !res.body) return { res, blob: res.ok ? await res.blob() : null };
+    const pieces = [];
+    for (const reader = res.body.getReader(); ;) {
+      alive();
+      const { done, value } = await reader.read();
+      if (done) return { res, blob: new Blob(pieces) };
+      pieces.push(value);
+    }
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', stop);
+  }
+}
+
 /** One part. A dropped connection is common, so it is tried again before the whole download stops. */
-async function fetchPart(hash, size, signal, wait, pace) {
+async function fetchPart(hash, size, { signal, wait, stuck, pace }) {
   for (let left = PART_TRIES; ;) {
     await pace.turn();
     const asked = Date.now();
     try {
-      const res = await fetch(`packs/${hash}.bin`, { signal });
+      const { res, blob } = await get(`packs/${hash}.bin`, signal, stuck);
       if (isBusy(res)) { pace.slow(res, asked); continue; }
       if (!res.ok) throw refusal(res);
-      const blob = await res.blob();
       if (blob.size !== size) throw new Error('a file arrived incomplete');
       pace.fine(asked);
       return blob;
@@ -227,9 +291,10 @@ async function fetchPart(hash, size, signal, wait, pace) {
  * phone keeps using what it had. Rejects with an AbortError if o.signal aborts.
  * @param {object} list
  * @param {{ packs: string[], photos?: boolean, shade?: boolean, lines?: boolean }} choice
- * @param {{ signal?: AbortSignal, onProgress?: (share: number) => void, onWait?: (waiting: boolean) => void, retryWait?: number, busyWait?: number[] }} [o]
+ * @param {{ signal?: AbortSignal, onProgress?: (share: number, bytes: number) => void, onWait?: (wait: { until: number, long: boolean, asked: boolean } | null) => void, patient?: boolean, retryWait?: number, stuck?: number, busyWait?: number[] }} [o]
+ * `patient`: never gives up while the website asks it to slow down.
  */
-export async function download(list, choice, { signal, onProgress, onWait, retryWait = 2000, busyWait } = {}) {
+export async function download(list, choice, { signal, onProgress, onWait, patient, retryWait = 2000, stuck = STUCK_MS, busyWait } = {}) {
   const want = plan(list, choice, await heldParts());
   const cache = await caches.open(PACK_CACHE);
   const queue = [...want.missing];
@@ -239,18 +304,21 @@ export async function download(list, choice, { signal, onProgress, onWait, retry
     if (made?.size === size) await cache.put(PART + hash, new Response(made)); else { queue.push([hash, size]); want.bytes += size; }
   }
   let got = 0;
-  const pace = pacer({ signal, busyWait, onWait });
+  const pace = pacer({ signal, busyWait, patient, onWait });
+  const nets = [globalThis.window, globalThis.navigator?.connection].filter((x) => x?.addEventListener);
+  for (const x of nets) for (const e of ['online', 'change']) x.addEventListener(e, pace.now);
   const worker = async () => {
     while (queue.length) {
       signal?.throwIfAborted();
       const [hash, size] = queue.shift();
-      await cache.put(PART + hash, new Response(await fetchPart(hash, size, signal, retryWait, pace)));
+      await cache.put(PART + hash, new Response(await fetchPart(hash, size, { signal, wait: retryWait, stuck, pace })));
       got += size;
-      onProgress?.(got / want.bytes);
+      onProgress?.(got / want.bytes, want.bytes);
     }
   };
   // One failing stops the rest, but what is already arriving is kept for next time.
   const ends = await Promise.allSettled(Array.from({ length: AT_ONCE }, () => worker().catch((err) => { queue.length = 0; throw err; })));
+  for (const x of nets) for (const e of ['online', 'change']) x.removeEventListener(e, pace.now);
   const failed = ends.find((x) => x.status === 'rejected');
   if (failed) throw failed.reason;
   signal?.throwIfAborted();
@@ -263,6 +331,7 @@ export async function download(list, choice, { signal, onProgress, onWait, retry
   }
   signal?.throwIfAborted();
   await cache.put(INSTALLED, new Response(JSON.stringify({ format: FORMAT, v: list.v, where })));
+  await cache.delete(NEWEST);
   const meta = { at: Date.now(), v: list.v, packs: choice.packs.filter((k) => list.packs[k]), ...extrasOf(choice), bytes: want.total };
   try { localStorage.setItem(PACK_KEY, JSON.stringify(meta)); } catch { /* private mode */ }
   tellWorker();

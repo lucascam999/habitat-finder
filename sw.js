@@ -26,10 +26,19 @@ const WEAK_MS = 30000;
 // The website refuses for a while after a lot of requests (HTTP 429), or is down: with
 // nothing saved to show instead, ask again after these.
 const REFUSED_MS = [1500, 4000];
+// Every file of the site waits together after a refusal, longer each time, so a refused phone goes quiet
+// and is let back in, rather than asking on and on. Never a wait for what the phone holds.
+const QUIET_MS = 2000;
+const QUIET_MOST_MS = 300000;
+let quietUntil = 0;
+let quiet = 0;
+// Explore's pictures, once seen (a region's own files, not in a downloaded state).
+const SEEN = 'hf-explore-v1';
+const SEEN_MOST = 160;
 let weakUntil = 0;
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); e.waitUntil(self.hfPack.settle().catch(() => {})); });
 
 function withTimeout(promise, ms) {
   return new Promise((resolve, reject) => {
@@ -48,9 +57,34 @@ async function fromSaved(req, opts) {
   return undefined;
 }
 
+/** Asks the website, and remembers when it refuses. */
+function ask(req) {
+  const at = Date.now();
+  const asked = fetch(req);
+  asked.then((res) => {
+    if (res.status === 429 || res.status >= 500) {
+      if (at < quietUntil) return; // on its way when another was refused: the same refusal
+      quiet = Math.min(QUIET_MOST_MS, Math.max(Number(res.headers.get('retry-after')) * 1000 || 0, quiet ? quiet * 2 : QUIET_MS));
+      quietUntil = Date.now() + quiet;
+    } else if (at >= quietUntil) quiet = 0;
+  }, () => {});
+  return asked;
+}
+const refused = () => new Response('', { status: 429, headers: { 'Retry-After': String(Math.ceil(Math.max(1000, quietUntil - Date.now()) / 1000)) } });
+
+/** Keeps a picture of Explore for next time. */
+async function keepSeen(req, res) {
+  const c = await caches.open(SEEN);
+  await c.put(req, res);
+  const all = await c.keys();
+  for (const old of all.slice(0, Math.max(0, all.length - SEEN_MOST))) await c.delete(old);
+}
+const isExplore = (req) => /\/data\/explore\/[^/]+$/.test(new URL(req.url).pathname);
+
 async function sameOrigin(req) {
-  const own = await self.hfPack.respond(req).catch(() => null);
+  const own = (isExplore(req) && await (await caches.open(SEEN)).match(req).catch(() => null)) || await self.hfPack.respond(req).catch(() => null);
   if (own) return own;
+  if (req.cache === 'only-if-cached') return (await savedAnswer(req)) || fetch(req).catch(() => new Response('', { status: 504 }));
   if (Date.now() < weakUntil) {
     const hit = await savedAnswer(req);
     if (hit) return hit;
@@ -58,10 +92,17 @@ async function sameOrigin(req) {
   let asked;
   try {
     for (const wait of [...REFUSED_MS, 0]) {
-      asked = fetch(req);
+      if (Date.now() < quietUntil) {
+        const hit = await savedAnswer(req);
+        // A picture asks again by itself (src/photo-credit.js); the app can't start without the rest.
+        if (hit || req.destination === 'image') return hit || refused();
+        await new Promise((r) => { setTimeout(r, Math.min(quietUntil - Date.now(), 4000)); });
+      }
+      asked = ask(req);
       const res = await withTimeout(asked, STALL_MS);
+      if (res.ok && isExplore(req)) keepSeen(req, res.clone()).catch(() => {});
       if (res.status !== 429 && res.status < 500) return res;
-      const hit = await savedAnswer(req, true);
+      const hit = await savedAnswer(req);
       if (hit || !wait) return hit || res;
       await new Promise((r) => { setTimeout(r, wait); });
     }
@@ -91,9 +132,9 @@ try{const w=localStorage.getItem('hf.activeWalk.v1');document.getElementById('wa
 }
 
 /** What the phone has for one of the app's own files, or null. */
-async function savedAnswer(req, oneVersion) {
+async function savedAnswer(req) {
   const page = async (path) => fromSaved(new URL(path, self.registration.scope).href, { ignoreSearch: true });
-  return (await self.hfPack.lastResort(req, oneVersion).catch(() => null)) || (await fromSaved(req))
+  return (await self.hfPack.lastResort(req).catch(() => null)) || (await fromSaved(req))
     || (req.mode === 'navigate' ? (await page('./')) || (await page('index.html')) : null) || null;
 }
 

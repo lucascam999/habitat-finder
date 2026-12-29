@@ -133,12 +133,22 @@
         "venom": {
           "description": "Snakes only, and every snake needs it (tests/unit/venom.test.js). The note at the top of its Intel page (src/venom.js): how venomous it is and what a bite does to a person. Toxic venom and danger to people are not the same thing, so level follows what bites do. Never word a snake as harmless because nobody has written up a bite: say none was found. sources back this note.",
           "type": "object",
-          "required": ["level", "bite", "basis", "sources"],
+          "required": [
+            "level",
+            "bite",
+            "basis",
+            "sources"
+          ],
           "additionalProperties": false,
           "properties": {
             "level": {
               "description": "dangerous = a bite can kill or cause serious illness. moderate = venomous, not known to be deadly but a bite can be bad, or too little is known. weak = weak venom, mild effects at most for a healthy adult. none = no venom that matters to people.",
-              "enum": ["dangerous", "moderate", "weak", "none"]
+              "enum": [
+                "dangerous",
+                "moderate",
+                "weak",
+                "none"
+              ]
             },
             "bite": {
               "description": "What a bite does to a person, in one to three short plain sentences.",
@@ -147,9 +157,14 @@
             },
             "basis": {
               "description": "species = the sources describe this snake. related-species = nothing found on its own bites, so it leans on close relatives, and bite says so.",
-              "enum": ["species", "related-species"]
+              "enum": [
+                "species",
+                "related-species"
+              ]
             },
-            "sources": { "$ref": "#/$defs/sources" }
+            "sources": {
+              "$ref": "#/$defs/sources"
+            }
           }
         },
         "when": {
@@ -557,9 +572,10 @@
                   "read": {
                     "enum": [
                       "full",
-                      "abstract"
+                      "abstract",
+                      "partial"
                     ],
-                    "description": "Whether the source was read in full or only its abstract."
+                    "description": "full = whole source read; partial = only some sections read (say which in the fact's source title or a claim check); abstract = abstract only."
                   },
                   "source": {
                     "$ref": "#/$defs/source"

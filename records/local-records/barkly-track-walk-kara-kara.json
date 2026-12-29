@@ -1,0 +1,39 @@
+{
+  "id": "barkly-track-walk-kara-kara",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 15,
+  "species": [
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "shingleback",
+      "allTime": 10,
+      "last90": 1
+    },
+    {
+      "id": "southern-earless-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "thick-tailed-gecko",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.938&lng=143.239&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

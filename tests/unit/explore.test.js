@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, statSync } from 'node:fs';
-import { bestMonths, noticesFor, placesIn, seasonOf, sortRegions, spotsByRegion } from '../../src/explore-core.js';
+import { bestMonths, dotsAt, noticesFor, placesIn, seasonOf, sortRegions, spotsByRegion } from '../../src/explore-core.js';
 import { season } from '../../scripts/explore/counts.mjs';
 import { readJson } from './helpers.js';
 
@@ -83,4 +83,12 @@ test('a closed spot is counted as shut and its notice shows once', () => {
   const { shut, notices } = noticesFor([{ id: 'a' }, { id: 'b' }, { id: 'c' }], new Map([['a', { status: 'closed', alerts: [a] }], ['b', { status: 'alert', alerts: [a] }]]));
   assert.equal(shut, 1);
   assert.deepEqual(notices, [a]);
+});
+
+test('a tap on the region map means the nearest dot, or asks when dots sit together', () => {
+  const dots = [{ x: 0, y: 0, spot: 'a' }, { x: 6, y: 0, spot: 'b' }, { x: 60, y: 0, spot: 'c' }];
+  assert.deepEqual(dotsAt({ x: 1, y: 0 }, dots), ['a', 'b']);
+  assert.deepEqual(dotsAt({ x: 45, y: 0 }, dots), ['c']); // beside the dot still counts
+  assert.deepEqual(dotsAt({ x: 24, y: 0 }, dots), ['b', 'a']);
+  assert.deepEqual(dotsAt({ x: 0, y: 40 }, dots), []);
 });

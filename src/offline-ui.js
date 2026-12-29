@@ -6,7 +6,7 @@
 // something is saved, spins while downloading and has a tick once saved.
 // Tapping it while that map saves stops that (Lucas, 26 Dec 2026).
 import { forgetSave, keepStored, needsSave, netOk, readMeta, readMode, register, removeOffline, saveMode, saveOffline, serviceWorkerOk } from './offline.js';
-import { extrasOf, NET_KEY, SMALL_UPDATE, APP_ALONE, downloadLatest, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
+import { extrasOf, NET_KEY, WANT_KEY, SMALL_UPDATE, APP_ALONE, downloadLatest, fetchList, heldParts, packHolds, plan, readKept, readPack, removePacks } from './packs.js';
 import { mapNear } from './own-map-store.js';
 import { readLayers } from './own-map-style.js';
 import { OUTLINES, OUTLINE_BOX } from './state-outlines.js';
@@ -119,6 +119,20 @@ export function mountOffline(o) {
     return el('div', { class: 'off-bar', role: 'progressbar', 'aria-valuenow': String(pc), 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-label': 'Download' }, el('i', { style: `width:${pc}%` }));
   }
 
+  const wanted = (want) => { try { if (want) localStorage.setItem(WANT_KEY, JSON.stringify(want)); else localStorage.removeItem(WANT_KEY); } catch { /* private mode */ } };
+  const readWanted = () => { try { const w = JSON.parse(localStorage.getItem(WANT_KEY)); return Array.isArray(w?.packs) ? w : null; } catch { return null; } };
+
+  /** Where a download is up to, and when it tries next if the website is holding it back. */
+  function jobText() {
+    const done = job.share * job.bytes >= 1e6 ? `${mb(job.share * job.bytes)} of ${mb(job.bytes)} done. ` : '';
+    const wait = job.waiting;
+    if (!wait) return `${done}Keep the app open until it finishes.`;
+    const why = wait.asked ? 'The website has asked your connection to slow down' : 'The website is having trouble';
+    if (!wait.long) return `${done}${why}. It carries on by itself in a moment.`;
+    const at = new Date(wait.until).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+    return `${done}${why}. It tries again by itself at ${at}, or when you next open the app.${wait.asked ? ' Changing between Wi-Fi and mobile data may get it going sooner.' : ''}`;
+  }
+
   /** One state's card. */
   function stateCard(code) {
     const pack = readPack();
@@ -137,7 +151,7 @@ export function mountOffline(o) {
         toggle(key, title, extras[key], (on) => { extras = { ...extras, [key]: on }; if (have) startPack(pack.packs, code); else drawPage(); }, busy)));
     }
     if (mine) {
-      parts.push(bars(job.share), el('div', { class: 'meta', role: 'status' }, job.waiting ? 'The website is busy, so this is waiting a moment. It carries on by itself.' : 'Keep the app open until it finishes.'),
+      parts.push(bars(job.share), el('div', { class: 'meta', role: 'status' }, jobText()),
         button({ class: 'off-second', 'data-pack-cancel': '' }, 'Cancel download', cancelPack));
     } else {
       if (jobError) parts.push(el('p', { class: 'meta warn', role: 'status' }, `The download stopped: ${jobError}. ${held.size ? 'It carries on from where it was.' : ''}`));
@@ -215,7 +229,8 @@ export function mountOffline(o) {
 
   async function startPack(packs, code, quiet = false) {
     if (job || !list) return;
-    const mine = { ctl: new AbortController(), code, share: 0, quiet };
+    const mine = { ctl: new AbortController(), code, share: 0, bytes: 0, quiet };
+    if (!quiet) wanted({ packs, code, extras });
     job = mine;
     jobError = '';
     removing = null;
@@ -224,14 +239,16 @@ export function mountOffline(o) {
     try {
       const choice = { packs, ...extras, near: o.near?.() };
       const { bytes } = plan(list, choice, held);
+      mine.bytes = bytes;
       const { quota, usage } = await navigator.storage?.estimate?.() ?? {};
       if (quota && quota - usage < bytes * 1.1) throw new Error(`your phone needs ${mb(bytes)} free`);
-      list = await downloadLatest(list, choice, { signal: mine.ctl.signal, onProgress: (share) => { mine.share = share; if (!quiet) showShare(share); }, onWait: (waiting) => { mine.waiting = waiting; if (!quiet) drawPage(); } });
+      list = await downloadLatest(list, choice, { signal: mine.ctl.signal, patient: !quiet, onProgress: (share, all) => { mine.share = share; mine.bytes = all; if (!mine.quiet) showShare(share); }, onWait: (waiting) => { mine.waiting = waiting; if (!mine.quiet) drawPage(); } });
+      wanted(null);
     } catch (err) {
-      if (mine.ctl.signal.aborted) { if (!readKept()) await removePacks(); }
+      if (mine.ctl.signal.aborted) { wanted(null); if (!readKept()) await removePacks(); }
       else {
         console.info('[habitat-finder] state download', err.message);
-        if (!quiet) jobError = navigator.onLine === false || err.name === 'TypeError' ? 'no signal' : err.name === 'QuotaExceededError' ? 'your phone is full' : err.busy ? 'the website is too busy right now, so try again in a few minutes' : /^HTTP/.test(err.message) ? 'the website had a problem' : err.message;
+        if (!mine.quiet) jobError = navigator.onLine === false || err.name === 'TypeError' ? 'no signal' : err.name === 'QuotaExceededError' ? 'your phone is full' : err.busy ? 'the website is too busy right now, so try again in a few minutes' : /^HTTP/.test(err.message) ? 'the website had a problem' : err.message;
       }
     }
     held = await heldParts();
@@ -247,12 +264,14 @@ export function mountOffline(o) {
     if (!track) return;
     track.setAttribute('aria-valuenow', pc.slice(0, -1));
     track.firstChild.style.width = pc;
+    track.nextElementSibling.textContent = jobText();
   }
   function cancelPack() { job?.ctl.abort(); }
 
   async function dropPack(code) {
     if (removing !== code) { removing = code; drawPage(); return; }
     removing = null;
+    wanted(null);
     const left = readPack().packs.filter((k) => k !== code);
     // The saved map leaned on the state's files, so save it whole.
     if (!left.length) forgetSave();
@@ -269,6 +288,15 @@ export function mountOffline(o) {
     drawPage();
   }
 
+  /** Take up a download that was asked for and never finished. */
+  async function carryOn() {
+    const want = readWanted();
+    if (job || !list || !want?.packs.every((k) => list.packs[k])) return false;
+    extras = extrasOf(want.extras);
+    await startPack(want.packs, want.code);
+    return true;
+  }
+
   /**
    * Bring what the phone keeps up to date: by itself when small or on Wi-Fi,
    * else it waits for a tap. With no state downloaded that is the app and its
@@ -281,6 +309,7 @@ export function mountOffline(o) {
     checkedAt = Date.now();
     await askList();
     if (listError || job) return;
+    if (await carryOn()) return;
     const need = plan(list, pack, held);
     if (!need.missing.length && pack.v === list.v) return;
     const wifi = ['wifi', 'ethernet'].includes(navigator.connection?.type);
@@ -376,12 +405,14 @@ export function mountOffline(o) {
     close.addEventListener('click', shut);
     document.addEventListener('keydown', onKey);
     document.body.append(page);
+    if (job) job.quiet = false; // one that started by itself is shown while someone is looking
+    drawButton();
     drawPage();
     close.focus();
-    if (!job) askList();
+    if (!job) askList().then(carryOn);
   }
   btn.addEventListener('click', () => { if (saving && !job) cancel(); else open(); });
-  window.addEventListener('online', () => { draw(); if (page && !job) askList(); });
+  window.addEventListener('online', () => { draw(); if (page && !job) askList().then(carryOn); });
   window.addEventListener('offline', draw);
   draw();
   return { spotsChanged, saveNow, checkPack };

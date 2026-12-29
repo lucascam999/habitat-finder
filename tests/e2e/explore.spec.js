@@ -282,3 +282,120 @@ test('explore: a photo that fails to load is asked for again', async ({ page }) 
   await expect(tab(page).locator('.ex-pic img.waiting')).toHaveCount(0);
   await expect.poll(() => tab(page).locator('.ex-pic img').first().evaluate((i) => i.naturalWidth)).toBeGreaterThan(300);
 });
+
+/** Holds back the areas of a region and leaves its last listed spot out of them, as an old copy on a phone would. */
+async function slowRegion(page, region, which = (all) => all.at(-1).id) {
+  const { readFileSync } = await import('node:fs');
+  const { spotsByRegion } = await import('../../src/explore-core.js');
+  const { regions } = JSON.parse(readFileSync('data/explore-regions.json'));
+  const all = JSON.parse(readFileSync('data/spots.json')).spots;
+  const gone = which(spotsByRegion(regions, all).get(region));
+  let release;
+  const held = new Promise((done) => { release = done; });
+  await page.route(/data\/areas\/[a-z0-9-]+\.json/, async (route) => {
+    const area = JSON.parse(readFileSync(`data/areas/${route.request().url().match(/areas\/([a-z0-9-]+)\.json/)[1]}.json`));
+    if (!area.spots.some((s) => s.id === gone)) { await route.fallback(); return; }
+    await held;
+    for (const [k, v] of Object.entries(area)) if (Array.isArray(v)) area[k] = v.filter((x) => x.id !== gone);
+    await route.fulfill({ contentType: 'application/json', body: JSON.stringify(area) });
+  });
+  return { gone, release };
+}
+
+test('explore: a tap still opens its spot when the region fills in under the finger', async ({ page }) => {
+  const { gone, release } = await slowRegion(page, 'cairns-daintree');
+  await open(page);
+  await list(page);
+  await tab(page).locator('[data-region="cairns-daintree"]').click();
+  await expect(tab(page).locator(`[data-explore-spot="${gone}"]`)).toBeAttached();
+  await tab(page).locator('details.ex-more', { hasText: 'more walks' }).locator('summary').click();
+  const row = tab(page).locator('.ex-spot:visible').nth(9);
+  const id = await row.getAttribute('data-explore-spot');
+  await row.scrollIntoViewIfNeeded();
+  const box = await row.boundingBox();
+  const at = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const touch = await page.context().newCDPSession(page);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] });
+  release();
+  await page.waitForTimeout(1500); // the area has joined by now
+  await expect(tab(page).locator(`[data-explore-spot="${gone}"]`)).toBeAttached(); // not drawn over yet
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', id);
+  await expect(page.locator('#tab-spot h2').first()).toBeInViewport(); // opened at its top
+  // Back on the region: the fold is still open, and the spot this phone does not have is not offered.
+  await page.goBack();
+  await expect(tab(page).locator(`[data-explore-spot="${id}"]`)).toBeInViewport();
+  await expect(tab(page).locator(`[data-explore-spot="${gone}"]`)).toHaveCount(0);
+});
+
+test('explore: with no finger down the region fills in, and the row looked at stays put', async ({ page }) => {
+  const { gone, release } = await slowRegion(page, 'cairns-daintree');
+  await open(page);
+  await list(page);
+  await tab(page).locator('[data-region="cairns-daintree"]').click();
+  const row = tab(page).locator('.ex-spot').nth(3);
+  await row.scrollIntoViewIfNeeded();
+  const before = await row.boundingBox();
+  release();
+  await expect(tab(page).locator(`[data-explore-spot="${gone}"]`)).toHaveCount(0);
+  expect(Math.abs((await row.boundingBox()).y - before.y)).toBeLessThan(3);
+});
+
+test('explore: dots on top of each other ask which spot, and each choice opens', async ({ page }) => {
+  await open(page);
+  await list(page);
+  await tab(page).locator('[data-region="cairns-daintree"]').click();
+  await page.waitForLoadState('networkidle');
+  await tab(page).locator('.ex-map').scrollIntoViewIfNeeded();
+  await expect(tab(page).locator('.ex-map path').first()).toBeAttached();
+  const at = await tab(page).locator('.ex-map path').evaluateAll((all) => {
+    const c = all.map((p) => { const r = p.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    return c.find((a, i) => c.some((b, j) => i !== j && Math.hypot(a[0] - b[0], a[1] - b[1]) < 9));
+  });
+  expect(at).toBeTruthy();
+  await page.touchscreen.tap(...at);
+  const picks = tab(page).locator('.ex-pick .ex-spot');
+  await expect(picks.nth(1)).toBeVisible();
+  const id = await picks.nth(1).getAttribute('data-explore-spot');
+  await picks.nth(1).tap();
+  await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', id);
+});
+
+test('a spot this copy of the app does not have says so', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => { history.pushState(null, '', '#spot=not-a-real-spot'); dispatchEvent(new PopStateEvent('popstate')); });
+  await expect(page.locator('#map-note')).toContainText('not in the copy of the app');
+});
+
+test('explore: the list does not jump when the row at the top of the screen turns out to be gone', async ({ page }) => {
+  // The first row listed, read from the page itself.
+  await open(page);
+  await list(page);
+  await tab(page).locator('[data-region="cairns-daintree"]').click();
+  await page.waitForLoadState('networkidle');
+  const first = await tab(page).locator('.ex-spot').first().getAttribute('data-explore-spot');
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
+  const { release } = await slowRegion(page, 'cairns-daintree', () => first);
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await list(page);
+  await tab(page).locator('[data-region="cairns-daintree"]').click();
+  await tab(page).locator(`[data-explore-spot="${first}"]`).evaluate((n) => { const s = document.getElementById('sheet'); s.scrollTop += n.getBoundingClientRect().top - s.getBoundingClientRect().top - 20; });
+  const next = tab(page).locator('.ex-spot').nth(3);
+  const id = await next.getAttribute('data-explore-spot');
+  const before = (await next.boundingBox()).y;
+  release();
+  await expect(tab(page).locator(`[data-explore-spot="${first}"]`)).toHaveCount(0);
+  expect(Math.abs((await tab(page).locator(`[data-explore-spot="${id}"]`).boundingBox()).y - before)).toBeLessThan(3);
+});
+
+test('explore: a region that fills in while its top is on screen stays at the top', async ({ page }) => {
+  const { gone, release } = await slowRegion(page, 'cairns-daintree');
+  await open(page);
+  await list(page);
+  await tab(page).locator('[data-region="cairns-daintree"]').click();
+  release();
+  await expect(tab(page).locator(`[data-explore-spot="${gone}"]`)).toHaveCount(0);
+  expect(await page.locator('#sheet').evaluate((n) => n.scrollTop)).toBe(0);
+});

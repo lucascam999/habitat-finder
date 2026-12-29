@@ -1,0 +1,55 @@
+{
+  "id": "jerusalem-creek-road-cruise",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 16,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "marbled-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 3,
+      "last90": 2
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "plains-brown-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-brown-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.232&lng=145.929&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

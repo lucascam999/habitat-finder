@@ -1,0 +1,122 @@
+{
+  "note": "Hand settings for scripts/range-maps.py. gardNames: the name GARD 1.7 files one of our species under, where only the name has changed. useRecords: GARD's area for this name covers more than one animal, or misses country it lives in, so ours is drawn from Atlas records. names: the exact Atlas names to ask for, where the usual ones are wrong. cut: boxes (west, south, east, north) to leave out. sea: drawn over water. lastSeen: frogs thought to be extinct, with the year in data/species.json.",
+  "lastSeen": { "sharp-snouted-day-frog": 1997, "northern-gastric-brooding-frog": 1986 },
+  "seaFamilies": [
+    "Cheloniidae",
+    "Dermochelyidae"
+  ],
+  "sea": [
+    "yellow-bellied-sea-snake",
+    "elegant-sea-snake",
+    "turtle-headed-sea-snake",
+    "olive-headed-sea-snake",
+    "little-file-snake"
+  ],
+  "gardNames": {
+    "robust-velvet-gecko": "Nebulifera robusta",
+    "dwyers-snake": "Parasuta dwyeri",
+    "little-whip-snake": "Parasuta flagellum",
+    "mallee-black-backed-snake": "Parasuta nigriceps",
+    "mallee-black-headed-snake": "Parasuta spectabilis",
+    "goulds-hooded-snake": "Parasuta gouldii",
+    "monk-snake": "Parasuta monachus",
+    "prickly-forest-skink": "Concinnia queenslandiae",
+    "thornton-peak-calyptotis": "Calyptotis thorntonensis",
+    "speckled-worm-skink": "Anomalopus gowi",
+    "short-necked-worm-skink": "Anomalopus brevicollis",
+    "black-naped-burrowing-snake": "Simoselaps bimaculatus",
+    "lemon-barred-forest-skink": "Concinnia amplus",
+    "yellow-blotched-forest-skink": "Concinnia tigrinus",
+    "freshwater-crocodile": "Crocodylus johnsoni",
+    "slaty-grey-snake": "Stegonotus cucullatus",
+    "northern-snake-necked-turtle": "Chelodina oblonga",
+    "black-striped-burrowing-snake": "Neelaps calonotus",
+    "south-western-snake-necked-turtle": "Chelodina colliei"
+  },
+  "useRecords": [
+    "irwins-snapping-turtle",
+    "open-litter-rainbow-skink",
+    "horners-dragon",
+    "childrens-python",
+    "gilberts-dragon",
+    "north-western-sandslider",
+    "variable-fat-tailed-gecko",
+    "freshwater-crocodile",
+    "coastal-pebble-mimic-dragon",
+    "small-pilbara-spotted-rock-gehyra",
+    "inland-broad-blazed-slider",
+    "perons-snake-eyed-skink",
+    "storrs-monitor",
+    "pygmy-spiny-tailed-skink",
+    "pilbara-death-adder",
+    "border-beaked-gecko",
+    "jewelled-gecko",
+    "diamond-shielded-sunskink",
+    "border-ranges-leaf-tailed-gecko",
+    "yellow-tailed-slider",
+    "rufous-finesnout-ctenotus",
+    "large-disced-litter-skink",
+    "grey-snake",
+    "flat-shelled-turtle",
+    "border-thick-tailed-gecko",
+    "canberra-grassland-earless-dragon",
+    "asian-house-gecko",
+    "indo-pacific-house-gecko"
+  ],
+  "names": {},
+  "cut": {
+    "canberra-grassland-earless-dragon": [
+      [112, -45, 148.6, -9],
+      [149.8, -45, 155, -9],
+      [148, -34.6, 151, -9],
+      [148, -45, 151, -36]
+    ],
+    "childrens-python": [
+      [151, -36, 155, -25]
+    ],
+    "coastal-pebble-mimic-dragon": [
+      [130, -25, 140, -15]
+    ],
+    "flat-shelled-turtle": [
+      [129, -30, 140, -15]
+    ],
+    "freckled-monitor": [
+      [112, -45, 138, -19]
+    ],
+    "great-barred-frog": [
+      [144, -20.5, 150, -10]
+    ],
+    "green-and-golden-bell-frog": [
+      [138, -45, 147.9, -30],
+      [147, -45, 150, -39]
+    ],
+    "green-tree-frog": [
+      [140, -40, 150, -37]
+    ],
+    "jungle-carpet-python": [
+      [120, -20, 143, -9]
+    ],
+    "lesueurs-stony-creek-frog": [
+      [138, -32.5, 154.5, -10]
+    ],
+    "northern-spadefoot": [
+      [130, -25, 146, -20.8]
+    ],
+    "ornate-burrowing-frog": [
+      [128, -27, 136.5, -20.5]
+    ],
+    "perons-snake-eyed-skink": [
+      [112, -20, 140, -9],
+      [128.5, -30, 140, -9]
+    ],
+    "south-western-carpet-python": [
+      [118, -22, 129, -12]
+    ],
+    "southern-death-adder": [
+      [140.96, -40, 148.5, -35.2]
+    ],
+    "water-holding-frog": [
+      [112, -40, 134, -9]
+    ]
+  }
+}

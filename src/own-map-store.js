@@ -2,7 +2,7 @@
 // state on this phone, the copy saved near the start point, or the live site.
 import { siteFetch } from './easy-does-it.js';
 import { LEVELS, readIndex, readSlice, sliceOf, slicePath } from './own-map-tile.js';
-import { INSTALLED, PACK_CACHE, PART, heldParts } from './packs.js';
+import { PACK_CACHE, PART, heldFile, heldParts } from './packs.js';
 import { fromSavedCopy, spotBox, tileXY } from './offline.js';
 
 export const INDEX = 'data/map/index.json';
@@ -29,21 +29,6 @@ export async function fetchSlice(at, signal) {
 
 const packCache = async () => (typeof caches !== 'undefined' && await caches.has(PACK_CACHE) ? caches.open(PACK_CACHE) : null);
 
-/** The slice from an older download, when a newer map is out but not on this phone yet. */
-async function older(cache, path) {
-  const { where = {} } = await (await cache?.match(INSTALLED))?.json() ?? {};
-  const hit = where[path] && await cache.match(PART + where[path]);
-  if (!hit) return null;
-  const blob = await hit.blob();
-  const size = new DataView(await blob.slice(0, 4).arrayBuffer()).getUint32(0, true);
-  let at = 4 + size;
-  for (const [name, , length] of JSON.parse(await blob.slice(4, at).text())) {
-    if (name === path) return blob.slice(at, at + length);
-    at += length;
-  }
-  return null;
-}
-
 /**
  * Rejects when there is no map list to be had.
  * @param {object} [list]  The map list, where it has been read already (the worker is handed it).
@@ -64,11 +49,7 @@ export async function openStore(list) {
     const cache = await packCache();
     const mine = await cache?.match(PART + at.hash);
     const blob = mine ? (await mine.blob()).slice(at.start, at.start + at.length)
-      : await fromSavedCopy(savedKey(at)) ?? await fetchSlice(at, AbortSignal.timeout?.(STUCK_MS)).catch(async (err) => {
-        const old = await older(cache, slicePath(kind, level, sx, sy));
-        if (!old) throw err;
-        return old;
-      });
+      : await heldFile(slicePath(kind, level, sx, sy)) ?? await fromSavedCopy(savedKey(at)) ?? await fetchSlice(at, AbortSignal.timeout?.(STUCK_MS));
     return readSlice(new Uint8Array(await unzip(await blob.arrayBuffer())));
   }
 

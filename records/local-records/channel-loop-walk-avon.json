@@ -1,0 +1,43 @@
+{
+  "id": "channel-loop-walk-avon",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 22,
+  "species": [
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 9,
+      "last90": 1,
+      "visits": 5
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lesueurs-stony-creek-frog",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.812&lng=146.879&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

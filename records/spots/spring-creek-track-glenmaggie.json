@@ -1,0 +1,154 @@
+{
+  "id": "spring-creek-track-glenmaggie",
+  "name": "Spring Creek Track",
+  "subareaId": "macalister-mount-useful",
+  "location": {
+    "lat": -37.763,
+    "lng": 146.573,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Spring Creek Track, start of the walk",
+    "lat": -37.76622,
+    "lng": 146.58401,
+    "note": "Pull right off the road where it is wide, clear of the track.",
+    "nightGate": {
+      "status": "none",
+      "why": "No closing hours or night gate were found for this place, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.vic.gov.au/vehicle-use",
+        "title": "Conservation Regulator Victoria: some State forest roads close in the wetter months",
+        "checked": "2026-12-28"
+      },
+      "dirtKm": 13
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "central-gippsland-forests",
+  "route": {
+    "kind": "walking-track",
+    "name": "Spring Creek Track",
+    "source": {
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1",
+      "title": "Vicmap Transport, State of Victoria: Spring Creek Track is an open public track",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Department of Energy, Environment and Climate Action",
+    "publicLand": true,
+    "source": {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on State forest or other public land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-37.763&lng=146.573&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Damp gullies",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Eucalypt forest",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 5,
+    "ascentM": 217,
+    "surface": "Dirt vehicle track"
+  },
+  "howTo": [
+    "Warm, still nights suit snakes here. Walk slowly and check the track edges and leaf litter.",
+    "On sunny days look for skinks and dragons basking beside the track.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cars and trail bikes may use this track",
+    "Tell someone your plans",
+    "Ticks, and snakes on the track after dark",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1",
+        "title": "Vicmap Transport, State of Victoria: Spring Creek Track is an open public track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.vic.gov.au/recreational-activities",
+        "title": "Conservation Regulator Victoria: recreational activities in State forests",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+        "title": "Victorian public land map: route is on State forest or other public land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+        "title": "Esri World Imagery: parking and track seen from above",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-37.763&lng=146.573&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "suburb": "Glenmaggie",
+  "state": "VIC"
+}

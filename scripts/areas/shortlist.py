@@ -100,6 +100,15 @@ def to_check(r):
     return out + faults(r)
 
 
+# Never reasons to leave a walk out (Lucas, 29 Dec 2026): each goes on the page as a note or a warning.
+NOTES = {'mostly outside parks and reserves': 'who owns the land: most of it is outside parks and reserves',
+         'parking not on a road or car park': 'where to park: the nearest spot is off the mapped roads',
+         'gap between the car and the track': 'the way from the car to the track: no map joins them',
+         'walks along a main road': 'part of it runs along a main road: say so, or start somewhere else',
+         'mostly streets': 'much of it is on streets: look for a start closer to the bush',
+         'turns around beside a main road': 'it ends beside a main road'}
+
+
 def forest_road(r):
     """A forest road or four-wheel-drive track cars use: better driven than walked, and there are hundreds of them."""
     return any('State Forest' in (x or '') for x in r['land']) and bool(re.search(r'\b(road|rd|4wd)\b', r['name'], re.I))
@@ -111,6 +120,7 @@ def faults(r):
         out = ['a gate is mapped on this road: say when it shuts, with the big warning' if r.get('gateOnRoad') else 'whether a gate shuts at night', 'a safe place to stop']
         if r['throughRoad'] or r['topSpeed'] >= 80: out.append('how busy it is at night' + (f": signed {r['topSpeed']} km/h" if r['topSpeed'] else ''))
         if r.get('privateBushPct', 0) >= 25: out.append(f"{r['privateBushPct']}% of the bush beside it is private land: look from the road only, never step over a fence")
+        if r.get('pastHomes'): out.append(f"it passes homes ({r['homesPerKm']} a km): say so on the page")
         if rough(r): out.append('that an ordinary car is allowed and can get through: ' + ('part is a forest track' if r['forestTrack'] else 'the name says trail'))
         return out
     if not r['parking']['mappedCarPark']: out.append('which street to park on: no car park is mapped, which is normal')
@@ -118,6 +128,8 @@ def faults(r):
     if r['parking'].get('mainRoad'): out.append('where to stop: the track meets a main road and no car park is mapped there')
     elif r['fastRoad']: out.append('the start is on a main or fast road')
     if r['unprovenLandM'] > 60: out.append(f"who owns {r['unprovenLandM']} m of the route: " + ('only its conservation zoning is known' if state_of(tuple(r['path'][0])) == 'NSW' else 'the land map puts the track just inside a private lot, or a boundary is out'))
+    if r.get('privateM', 0) > 60: out.append(f"{r['privateM']} m crosses land no map shows as public: look for real access on foot. If there is none, mark it waiting")
+    out += [NOTES[n] for n in r.get('notes', []) if n in NOTES]
     pieces = r.get('notOnOsm', {}).get('pieces', [])
     if any(p.get('trust') != 'high' for p in pieces):
         out.append(f"that the trail is still there: {r['notOnOsm']['m']} m is only on a government map, so look at an aerial photo")
@@ -138,10 +150,11 @@ def rank(r):
     or a track missing from the government map, is something to confirm and never costs points."""
     s = r['habitatScore'] + 0.5 * (r.get('habitats', 1) - 1)
     if r['kind'] == 'cruise':
-        s += r['bushBothSidesPct'] / 50 + (r['distanceKm'] >= 4) - 1.5 * (r['throughRoad'] or r['topSpeed'] >= 80) - 1.5 * rough(r)
+        s += r['bushBothSidesPct'] / 50 + (r['distanceKm'] >= 4) - 1.5 * (r['throughRoad'] or r['topSpeed'] >= 80) - 1.5 * rough(r) - 1.5 * r.get('pastHomes', False)
     if r['kind'] == 'walk':
         s -= 1.5 * (r['fastRoad'] or r['parking'].get('mainRoad', False)) + 1.5 * (r['unprovenLandM'] > 60) + 1.5 * (r['level'] == 'hard') + (r['nearCliffM'] > 0)
-        s -= r['distanceKm'] < 1
+        s -= (r['distanceKm'] < 1) + (r['distanceKm'] < 0.6)
+        s -= min(3, len(r.get('notes', []))) + 1.5 * (r.get('privateM', 0) > 60)
         s -= 2 * any('State Forest' in (x or '') for x in r['land'])
         s -= 1.5 * forest_road(r)
     return round(s, 1)

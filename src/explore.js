@@ -3,7 +3,7 @@
 // each trip and region. The walks are
 // the app's own checked spots, found by where they are.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
-import { MONTHS, REACHES, SEASONS, SORTS, bestMonths, noticesFor, placeOf, placesIn, reachOf, seasonOf, sortRegions, spotsByRegion } from './explore-core.js';
+import { MONTHS, REACHES, SEASONS, SORTS, bestMonths, dotsAt, noticesFor, placeOf, placesIn, reachOf, seasonOf, sortRegions, spotsByRegion } from './explore-core.js';
 import { buildRegionIndex, regionsNear, samePlace, searchRegions } from './explore-search.js';
 import { kmBetween } from './data.js';
 import { savedMark, targetMark } from './marks.js';
@@ -18,6 +18,8 @@ import { BASIS, datesLabel, nightLabel, openWalks, PICKS, tripsToShow, timeOfYea
 
 /** Walks, or cruises, listed on a region page before the fold. */
 const SHOWN = 8;
+/** A tap's click comes just after the finger lifts: wait this long before drawing over it. */
+const TAP_MS = 350;
 const PHOTOS = 'data/explore';
 const VIEWS = [['trips', 'Trips'], ['regions', 'Regions'], ['calendar', 'Calendar']];
 
@@ -72,7 +74,15 @@ export function renderExplore(root, data, ctx) {
     if (document.body.dataset.view === 'explore') tops.set(page(), ctx.scroller.scrollTop);
   }, { passive: true });
 
-  const open = (region) => found.get(region.id).filter((s) => ctx.closures().get(s.id)?.status !== 'closed');
+  // A finger on the screen: the page is never redrawn under it, or the tap would land on nothing.
+  let held = false;
+  let lifted = 0;
+  addEventListener('pointerdown', () => { held = true; }, { capture: true, passive: true });
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, () => { held = false; lifted = Date.now(); }, { capture: true, passive: true });
+  const handsOff = async () => { while (held || Date.now() - lifted < TAP_MS) await new Promise((done) => { setTimeout(done, TAP_MS / 3); }); };
+
+  // A spot its area turned out not to have (an old copy on the phone) is not listed.
+  const open = (region) => { const here = new Set(data.spots); return found.get(region.id).filter((s) => here.has(s) && ctx.closures().get(s.id)?.status !== 'closed'); };
   const walksText = (spots) => {
     const walks = spots.filter((s) => matchesMode(s, 'walk')).length;
     const drives = spots.length - walks;
@@ -232,8 +242,19 @@ export function renderExplore(root, data, ctx) {
       map.fitBounds(L.latLngBounds(spots.map((s) => [s.location.lat, s.location.lng])), { padding: [26, 26], maxZoom: 12 });
       for (const s of spots) {
         L.circleMarker([s.location.lat, s.location.lng], { renderer: L.svg(), radius: 9, weight: 2, className: `ex-dot${matchesMode(s, 'walk') ? '' : ' drive'}` })
-          .bindTooltip(s.name).on('click', () => ctx.openSpot(s.id)).addTo(map);
+          .bindTooltip(s.name).addTo(map);
       }
+      const here = map;
+      here.on('click', (e) => {
+        const at = here.mouseEventToContainerPoint(e.originalEvent);
+        const near = dotsAt(at, spots.map((s) => ({ spot: s, ...here.latLngToContainerPoint([s.location.lat, s.location.lng]) })));
+        if (near.length === 1) ctx.openSpot(near[0].id);
+        else if (near.length) {
+          here.eachLayer((l) => l.closeTooltip?.());
+          L.popup({ className: 'ex-pick', maxHeight: 170, minWidth: 180, maxWidth: 260 }).setLatLng([near[0].location.lat, near[0].location.lng])
+            .setContent(el('div', { role: 'group', 'aria-label': 'Spots here' }, ...near.map(spotRow))).openOn(here);
+        }
+      });
     });
   }
 
@@ -436,7 +457,36 @@ export function renderExplore(root, data, ctx) {
     const coming = ctx.bring?.(found.get(region.id));
     if (!coming) return;
     asking = at;
-    coming.then(() => { asking = null; if (page() === at && document.body.dataset.view === 'explore') api.refresh(); });
+    const before = told(region);
+    coming.then(async () => {
+      asking = null;
+      if (told(region) === before) return; // nothing new to show
+      await handsOff();
+      if (page() === at && document.body.dataset.view === 'explore') redrawInPlace();
+    });
+  }
+  /** Everything on a region or trip page that comes with its area. */
+  const told = (region) => JSON.stringify([open(region).map((s) => [s.id, state.trip ? roadInNote(s) : null]), noticesFor(found.get(region.id), ctx.closures()).notices.map((a) => [a.park, a.title])]);
+  /** Drawn again with the same folds open. */
+  function redraw() {
+    const folds = [...root.querySelectorAll('details.ex-more')].map((d) => d.open);
+    draw();
+    const now = [...root.querySelectorAll('details.ex-more')];
+    if (now.length === folds.length) now.forEach((d, i) => { d.open = folds[i]; });
+  }
+  /** The same, and what is being looked at stays where it is on the screen. */
+  function redrawInPlace() {
+    const top = ctx.scroller.scrollTop;
+    const { top: edge, bottom } = ctx.scroller.getBoundingClientRect();
+    // Only what is on the screen: a walk's row before anything else, as that is what gets tapped. A row can go (its walk is shut), so the first still there is held.
+    const marks = () => [...root.querySelectorAll('[data-explore-spot], [data-species], h2, h3, .ex-map')].filter((n) => n.offsetParent)
+      .map((n) => ({ walk: 'exploreSpot' in n.dataset, key: n.dataset.exploreSpot ?? n.dataset.species ?? (n.matches('h2, h3') ? n.textContent : 'map'), y: n.getBoundingClientRect().top, end: n.getBoundingClientRect().bottom }));
+    const seen = marks().filter((m) => m.end > edge && m.y < bottom).sort((a, b) => b.walk - a.walk);
+    redraw();
+    ctx.scroller.scrollTop = top;
+    const now = new Map(marks().map((m) => [m.key, m.y]));
+    const held = seen.find((m) => now.has(m.key));
+    if (held) ctx.scroller.scrollTop += now.get(held.key) - held.y;
   }
   const land = () => { ctx.scroller.scrollTop = tops.get(page()) || 0; };
 
@@ -462,7 +512,7 @@ export function renderExplore(root, data, ctx) {
     show, close,
     isOpen: () => state.region !== null,
     /** The tab is on screen again: the start point, stars or closures may have changed. */
-    refresh() { const top = tops.get(page()) || 0; draw(); tops.set(page(), top); land(); },
+    refresh() { const top = tops.get(page()) || 0; redraw(); tops.set(page(), top); land(); },
     place: () => ({ ...state })
   };
   draw();

@@ -134,11 +134,13 @@ def roads(box):
         kind = ORDER.get(p['class_code'])
         if kind is None:
             return None
-        shut = p['road_status'] != 'O' or p['restrictions'] == PRIVATE_ROAD
+        # S is shut only from about mid June to the end of October: a walk or drive that uses one says so in its hazards.
+        shut = p['road_status'] not in ('O', 'S') or p['restrictions'] == PRIVATE_ROAD
         name = p['road_name'] if p['road_name'] not in (None, '', 'UNNAMED') else None
         return {'functionhierarchy': kind, 'surface': SEAL.get(p['road_seal'], 0), 'operationalstatus': 2 if shut else 1,
                 'roadontype': 7 if p['feature_type_code'] == 'ford' and kind == 9 else 1,
-                'roadnamebase': name, 'roadnametype': p['road_type'] if name else None, 'managementOnly': p['restrictions'] == '1'}
+                'roadnamebase': name, 'roadnametype': p['road_type'] if name else None, 'managementOnly': p['restrictions'] == '1',
+                'seasonal': p['road_status'] == 'S'}
     return made(shapes(ROADS, box, '1=1', 'class_code,feature_type_code,road_seal,road_status,restrictions,road_name,road_type'), props)
 
 
@@ -236,12 +238,13 @@ def land(box, kinds, offset_deg=None):
 
 
 # Parks renamed since the land map was drawn, or named another way there, by the name Parks Victoria uses now.
-RENAMED = {'LERDERDERG STATE PARK': 'WOMBAT-LERDERDERG NATIONAL PARK', 'BUCHAN (AT) CAVE RESERVE': 'BUCHAN CAVES RESERVE'}
+RENAMED = {'GLENMAGGIE (WATER AUTHORITY LAND) R.P.': 'GLENMAGGIE REGIONAL PARK', 'LERDERDERG STATE PARK': 'WOMBAT-LERDERDERG NATIONAL PARK', 'BUCHAN (AT) CAVE RESERVE': 'BUCHAN CAVES RESERVE'}
 
 
 def park_name(name):
-    """The land map shortens Nature Conservation Reserve to N.C.R."""
-    return re.sub(r'\bN\.C\.R\.?', 'NATURE CONSERVATION RESERVE', RENAMED.get(name, name) or '')
+    """The land map shortens Nature Conservation Reserve to N.C.R. Flora Reserve to F.R., and Regional Park to R.P."""
+    long = re.sub(r'\bN\.C\.R\.?', 'NATURE CONSERVATION RESERVE', RENAMED.get(name, name) or '')
+    return re.sub(r'\bR\.P\.?', 'REGIONAL PARK', re.sub(r'\bF\.R\.?', 'FLORA RESERVE', long))
 
 
 def estate(box):

@@ -1,0 +1,60 @@
+name: Draw missing range maps
+
+# When species are added, draw the range map each one still lacks
+# (scripts/range-maps.py). Then redeploy.
+
+on:
+  push:
+    branches: [main]
+    paths: [data/species.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: range-maps
+  cancel-in-progress: false
+
+jobs:
+  range-maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install numpy shapely pyshp
+      - name: Keep the big range file between runs
+        uses: actions/cache@v5
+        with:
+          path: |
+            /tmp/ranges/gard.*
+            /tmp/ranges/states.geojson
+          key: gard-1.7
+      - run: python scripts/range-maps.py /tmp/ranges --missing
+      - name: Range map tests
+        run: node --test tests/unit/range-maps.test.js
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          git add data/range-maps.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name "habitat-finder-range-maps"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Range maps for newly added species"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy (pushes from this job do not trigger other workflows)
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
