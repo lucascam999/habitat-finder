@@ -18,7 +18,6 @@
     },
     "roadIn": {
       "level": "unsealed",
-      "dirtKm": 1,
       "normalCar": "not-confirmed",
       "wet": "can-close",
       "source": {
@@ -66,7 +65,53 @@
     {
       "name": "Damp gullies",
       "habitat": "wet-forest-gully",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "trunk-climbing-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-forest-coolskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {

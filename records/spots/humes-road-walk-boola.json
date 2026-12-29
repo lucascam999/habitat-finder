@@ -18,14 +18,14 @@
     },
     "roadIn": {
       "level": "unsealed",
-      "dirtKm": 1,
       "normalCar": "not-confirmed",
       "wet": "can-close",
       "source": {
         "url": "https://www.vic.gov.au/vehicle-use",
         "title": "Conservation Regulator Victoria: some State forest roads close in the wetter months",
         "checked": "2026-12-28"
-      }
+      },
+      "dirtKm": 4
     }
   },
   "walkInKm": 0,
@@ -67,17 +67,45 @@
     {
       "name": "Heath",
       "habitat": "heath-rock",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lowland-copperhead",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Damp gullies",
       "habitat": "wet-forest-gully",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
     },
     {
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {

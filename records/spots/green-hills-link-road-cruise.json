@@ -18,14 +18,14 @@
     },
     "roadIn": {
       "level": "unsealed",
-      "dirtKm": 1,
       "normalCar": "not-confirmed",
       "wet": "can-close",
       "source": {
         "url": "https://www.vic.gov.au/vehicle-use",
         "title": "Conservation Regulator Victoria: some State forest roads close in the wetter months",
         "checked": "2026-12-28"
-      }
+      },
+      "dirtKm": 22
     }
   },
   "walkInKm": 0,
@@ -66,12 +66,34 @@
     {
       "name": "Damp gullies",
       "habitat": "wet-forest-gully",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
     },
     {
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
     }
   ],
   "difficulty": {

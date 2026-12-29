@@ -15,17 +15,6 @@
     "nightGate": {
       "status": "none",
       "why": "No closing hours or night gate were found for this place, and none is mapped on the drive in."
-    },
-    "roadIn": {
-      "level": "unsealed",
-      "dirtKm": 1,
-      "normalCar": "not-confirmed",
-      "wet": "can-close",
-      "source": {
-        "url": "https://www.vic.gov.au/vehicle-use",
-        "title": "Conservation Regulator Victoria: some State forest roads close in the wetter months",
-        "checked": "2026-12-28"
-      }
     }
   },
   "walkInKm": 0,
@@ -67,12 +56,29 @@
     {
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
     },
     {
       "name": "Grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
     }
   ],
   "difficulty": {

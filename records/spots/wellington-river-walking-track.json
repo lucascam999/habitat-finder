@@ -9,23 +9,12 @@
   },
   "parking": {
     "name": "Wellington River Walking Track, start of the walk",
-    "lat": -37.51096,
-    "lng": 146.64698,
+    "lat": -37.51156,
+    "lng": 146.64757,
     "note": "Pull right off the road where it is wide, clear of the track.",
     "nightGate": {
       "status": "none",
       "why": "No closing hours or night gate were found for this place, and none is mapped on the drive in."
-    },
-    "roadIn": {
-      "level": "unsealed",
-      "dirtKm": 1,
-      "normalCar": "not-confirmed",
-      "wet": "can-close",
-      "source": {
-        "url": "https://www.vic.gov.au/vehicle-use",
-        "title": "Conservation Regulator Victoria: some State forest roads close in the wetter months",
-        "checked": "2026-12-28"
-      }
     }
   },
   "walkInKm": 0,
@@ -67,17 +56,85 @@
     {
       "name": "Grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Creek edge",
       "habitat": "wetland-creek",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {

@@ -18,7 +18,6 @@
     },
     "roadIn": {
       "level": "unsealed",
-      "dirtKm": 1,
       "normalCar": "not-confirmed",
       "wet": "can-close",
       "source": {
@@ -66,7 +65,13 @@
     {
       "name": "Damp gullies",
       "habitat": "wet-forest-gully",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Eucalypt forest",
@@ -76,7 +81,7 @@
   ],
   "difficulty": {
     "level": "easy",
-    "distanceKm": 30.0,
+    "distanceKm": 30,
     "ascentM": 779,
     "surface": "Unsealed"
   },

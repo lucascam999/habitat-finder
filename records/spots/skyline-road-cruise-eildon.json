@@ -13,12 +13,11 @@
     "lng": 145.82898,
     "note": "Pull right off the road where it is wide, clear of gates.",
     "nightGate": {
-      "status": "none",
-      "why": "No closing hours or night gate were found for this public road, and none is mapped on the drive in."
+      "status": "unknown",
+      "why": "A gate is mapped on this road, and nothing read says when it is shut. Look for it on the way in."
     },
     "roadIn": {
       "level": "unsealed",
-      "dirtKm": 1,
       "normalCar": "not-confirmed",
       "wet": "can-close",
       "source": {
@@ -66,12 +65,49 @@
     {
       "name": "Grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bougainvilles-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {
@@ -130,7 +166,7 @@
   },
   "roadGate": {
     "status": "none",
-    "note": "Mapped by the State as an open public road. It can close in winter, or for fire, storms or works.",
+    "note": "Mapped by the State as an open public road, with one gate mapped on it. It can close in winter, or for fire, storms or works.",
     "source": {
       "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1",
       "title": "Vicmap Transport, State of Victoria: Skyline Road is an open public road",

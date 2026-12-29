@@ -1,0 +1,34 @@
+{
+  "id": "east-caledonia-track-walk",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 17,
+  "species": [
+    {
+      "id": "alpine-bog-skink",
+      "allTime": 7,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.31&lng=146.76&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
