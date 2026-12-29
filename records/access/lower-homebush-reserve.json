@@ -1,0 +1,28 @@
+{
+  "id": "lower-homebush-reserve",
+  "name": "Lower Homebush Bushland Reserve",
+  "landManager": "Parks Victoria",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Park off the road, clear of gates and tracks."
+  },
+  "notes": "Small public bushland reserve. No closing hours were found. It can close for fire, storms or works: check the signs the same day.",
+  "sources": [
+    {
+      "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
+      "title": "Victorian public land map: route is on State forest or other public land",
+      "checked": "2026-12-28"
+    },
+    {
+      "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1",
+      "title": "Vicmap Transport, State of Victoria: the roads and tracks in this reserve are mapped as open",
+      "checked": "2026-12-28"
+    }
+  ]
+}

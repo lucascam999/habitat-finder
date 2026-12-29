@@ -1,0 +1,47 @@
+{
+  "id": "mckenzie-river-rainforest-walk",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 20,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 3
+    },
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "narrow-fringed-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "weasel-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 10,
+      "last90": 2,
+      "visits": 9
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.631&lng=148.886&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

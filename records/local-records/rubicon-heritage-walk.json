@@ -1,0 +1,29 @@
+{
+  "id": "rubicon-heritage-walk",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 4,
+  "species": [
+    {
+      "id": "dark-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.369&lng=145.86&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

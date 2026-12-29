@@ -1,0 +1,39 @@
+{
+  "id": "skyline-road-cruise-eildon",
+  "asOf": "2026-12-29",
+  "radiusKm": 3,
+  "herpTotal": 9,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "eastern-short-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "three-toed-earless-skink",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.186&lng=145.819&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

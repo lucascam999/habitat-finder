@@ -167,7 +167,8 @@ def fire(route, cache):
         sev = []
         todo = [s for s in big if s in FESM_LAYERS]
         if todo:
-            burnt = unary_union([burnt_by_season[s] for s in todo])
+            # A fire that only touches the route leaves a point behind: keep the lines.
+            burnt = unary_union([part for s in todo for part in getattr(burnt_by_season[s], 'geoms', [burnt_by_season[s]]) if part.length])
             n = min(SEVERITY_MAX, max(1, int(burnt.length // SEVERITY_STEP)))
             where = [burnt.interpolate((i + 0.5) * burnt.length / n) for i in range(n)]
             samples = [identify(p.x / k[0], p.y / k[1], [FESM_LAYERS[s] for s in todo]) for p in where]
