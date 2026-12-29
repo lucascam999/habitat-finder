@@ -39,6 +39,7 @@ import { showWelcome } from './welcome.js';
 import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
+import { EFFORT_TEXT, MODE_TEXT, filtersText } from './filter-names.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
@@ -52,7 +53,8 @@ import { mountOffline } from './offline-ui.js';
 import { packedName } from './packed.js';
 import { cruiseRoads } from './cruise.js';
 import { createConfirm } from './confirm-ui.js';
-import { createRecce } from './recce-ui.js';
+import { createRecce, drawMyStops } from './recce-ui.js';
+import { createMyStops } from './my-stops.js';
 import { createSpotEdits } from './spot-edits.js';
 import { editsCard } from './spot-edits-ui.js';
 import { cruiseCard, showLoop } from './cruise-ui.js';
@@ -81,7 +83,7 @@ import { bestShown, closeBest, openBest } from './best-screen.js';
 import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay } from './scoring/average-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
-import { planDays, bestOutings, windowText, weatherLine, dayLabel, withoutVeto, vetoesFor, vetoText } from './planner.js';
+import { planDays, bestOutings, windowText, weatherLine, dayWords, dayLabel, ageWords, withoutVeto, vetoesFor, vetoText } from './planner.js';
 
 // Before anything reads or writes storage: is this phone new to the app?
 const askWelcome = setUpPhone();
@@ -305,8 +307,15 @@ function asOfLine() {
   const st = scorer.status();
   const t = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }) : null;
   const d = st.forecastAsOf ? new Date(st.forecastAsOf).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short' }) : null;
-  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d} (the latest could not be loaded)` : ''}. Sightings as of ${st.recordsAsOf ? dayText(st.recordsAsOf) : 'today'}.` : 'No forecast loaded.';
+  const text = t ? `Forecast from ${st.forecastSource}${st.forecastNote ? ` (Open-Meteo could not be reached: ${st.forecastNote})` : ''} as of ${t}${st.forecastStale ? ` ${d}` : ''}, ${ageWords(Date.now() - Date.parse(st.forecastAsOf))}${st.forecastStale ? ' (the latest could not be loaded)' : ''}. Sightings as of ${st.recordsAsOf ? dayText(st.recordsAsOf) : 'today'}.` : 'No forecast loaded.';
   return el('div', { class: 'meta as-of', 'data-forecast-as-of': st.forecastAsOf ?? '' }, text);
+}
+/** Plan's short version: when the weather was last updated. */
+function updatedLine() {
+  const at = scorer.status().forecastAsOf;
+  if (!at) return '';
+  const t = new Date(at).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' });
+  return el('div', { class: 'meta plan-updated', 'data-forecast-as-of': at }, `Weather updated ${t}, ${ageWords(Date.now() - Date.parse(at))}`);
 }
 /** Official warnings for the state being searched: that of the spot nearest the start point. */
 function warningsPage() {
@@ -315,11 +324,12 @@ function warningsPage() {
 }
 /** An old or stand-in forecast says so at the top; otherwise its time sits under the list. */
 const staleForecast = () => { const st = scorer.status(); return Boolean(st.forecastStale || st.forecastNote); };
+/** Hours like "3pm to 9pm" from a sorted list of whole hours. */
+const hourSpan = (hs) => { const clock = (h) => `${((h + 11) % 12) + 1}${h % 24 < 12 ? 'am' : 'pm'}`; return `${clock(hs[0])} to ${clock(hs.at(-1) + 1)}`; };
 /** Safety first: storms in the forecast and the official warnings stay at the top. */
 function warningsLine() {
   const { likely, possible } = scorer.stormHours(undefined, nightOnly() ? 15 : 6);
-  const clock = (h) => `${((h + 11) % 12) + 1}${h % 24 < 12 ? 'am' : 'pm'}`;
-  const span = (hs) => `${clock(hs[0])} to ${clock(hs.at(-1) + 1)}`;
+  const span = hourSpan;
   return el('div', { class: 'meta warnings-line' },
     likely.length ? el('b', { class: 'storm-note', 'data-storms': likely.join(',') }, ` Storms likely near some spots, ${span(likely)}. `)
       : possible.length ? el('span', { class: 'storm-note', 'data-storms-possible': possible.join(',') }, ` Storm possible near some spots, ${span(possible)} (1 of 3 forecasts). `) : '',
@@ -960,6 +970,12 @@ async function drawPlanner() {
   const closest = [...spots].sort((a, b) => kmFrom(origin, a) - kmFrom(origin, b))[0];
   const wxAt = (spot, d, day) => (spot ? scorer.weatherAt(spot, d)?.[day ? 'dusk' : 'night'] ?? null : null);
   const wxOn = (d) => wxAt(closest, d, byDay);
+  // Storms that touch the outing: for a night from 3pm, as on Today; a day until 6pm.
+  const stormsOn = (d) => {
+    const hours = scorer.stormHours(d, byDay ? 8 : 15);
+    const [likely, possible] = [hours.likely, hours.possible].map((hs) => (byDay ? hs.filter((h) => h < 18) : hs));
+    return { storm: likely.length ? 2 : possible.length ? 1 : 0, hours: likely.length ? likely : possible };
+  };
   const shutN = spotsInReach().filter((s) => isClosed(s.id)).length;
   const head = [el('h2', {}, 'Plan'), el('div', { class: 'meta' }, `Next 7 days, ${spots.length} spot${spots.length === 1 ? '' : 's'} ${within}.${shutN ? ` ${shutN} spot${shutN === 1 ? '' : 's'} closed by the park left out (closures have no end date in the feed, so check the alert).` : ''}`)];
   if (!scorer) {
@@ -1019,11 +1035,13 @@ async function drawPlanner() {
   const strip = el('div', { class: 'plan-strip', role: 'list' });
   for (const d of days) {
     const w = wxOn(d.date);
+    const words = dayWords(w, stormsOn(d.date));
     const lab = dayLabel(d.date, scorer.date);
     const b = el('button', { type: 'button', class: `plan-day${d.date === planDay ? ' on' : ''}${!d.rating?.safe ? ' lo' : ''}`, 'data-date': d.date, role: 'listitem' },
       el('b', {}, lab.day), el('span', {}, lab.num),
-      el('span', { class: 't' }, w?.tempWindow != null ? `${Math.round(w.tempWindow)}\u00b0` : ''),
-      el('span', { class: 'r' }, d.rating?.vetoes.length && !d.rating.safe ? vetoWord(d.rating.vetoes[0]) : !w ? 'no forecast' : w.rainDuring >= 0.5 ? 'rain' : w.rain72 >= 5 ? 'wet' : 'dry'),
+      el('span', { class: 't' }, words.temp, words.temp ? el('small', {}, byDay ? ' day' : ' night') : ''),
+      el('span', { class: 'r' }, d.rating?.vetoes.length && !d.rating.safe ? vetoWord(d.rating.vetoes[0]) : words.word),
+      el('span', { class: 'past' }, words.past),
       el('span', { class: `sc go-${d.rating?.go.level ?? 'na'}` }, d.rating?.go.word ?? ''),
       d.rating ? el('span', { class: `plan-bar go-${d.rating.go.level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${d.rating.ten * 10}%` })) : '');
     b.addEventListener('click', () => { planDay = d.date; drawPlanner(); });
@@ -1031,6 +1049,7 @@ async function drawPlanner() {
   }
 
   // The chosen day.
+  const stormWords = ({ storm, hours }) => (storm ? [' ', el('b', { class: 'storm-note' }, storm === 2 ? `Storms likely near some spots, ${hourSpan(hours)}.` : `Storm possible near some spots, ${hourSpan(hours)} (1 of 3 forecasts).`)] : []);
   const day = days.find((d) => d.date === planDay);
   const shown = day.best ? day.ranked : day.ifCalm;
   const dl = dayLabel(planDay, scorer.date);
@@ -1049,7 +1068,8 @@ async function drawPlanner() {
       el('div', { class: 'meta go-text' }, ...kindsHere.flatMap((g, i) => [i ? `, ${g.label.toLowerCase()} ` : day.best ? `${g.label} ` : `If it eases: ${g.label.toLowerCase()} `, pc(g)]))));
   }
   const dayCard = el('div', { class: 'card plan-daycard' },
-    el('div', { class: 'q-top' }, el('b', {}, `${dl.day}${dl.num ? ` ${dl.num}` : ''}`), el('span', { class: 'meta' }, weatherLine(wxOn(planDay)))),
+    el('div', { class: 'q-top' }, el('b', {}, `${dl.day}${dl.num ? ` ${dl.num}` : ''}`)),
+    el('div', { class: 'meta plan-wx' }, `${weatherLine(wxOn(planDay), { day: byDay })}.`, ...stormWords(stormsOn(planDay))),
     ...(day.ratings.length ? [el('div', { class: 'plan-rate' }, ...day.ratings.map((r) => el('div', { 'data-rate': r.part },
       `${r.part === 'day' ? 'By day' : 'After dark'} `, el('b', { class: `go-${r.go.level}` }, r.go.word), ratingWhy(r) ? `, ${ratingWhy(r)}` : '')))] : []),
     ...(!day.best && day.vetoes.length ? [el('div', { class: 'plan-veto' }, `Not ${byDay ? 'this day' : 'this night'} as forecast: ${day.vetoes.map((v) => v.label.toLowerCase()).join(', ')}. ${planDay === scorer.date ? '' : 'Forecasts this far out often change, so check again closer to the day. '}If it eases, these would be best:`)] : []),
@@ -1075,13 +1095,13 @@ async function drawPlanner() {
     outs.append(el('div', { class: 'plan-out', 'data-spot-id': r.spot.id },
       el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
       el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
-      el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay))}. ${v.finds.charAt(0).toUpperCase()}${v.finds.slice(1)}.`),
+      el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay), { day: d.best.part === 'day' || byDay })}. ${v.finds.charAt(0).toUpperCase()}${v.finds.slice(1)}.`),
       el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, speciesLink(x.id, x.name), ` ${x.pct}%`)))));
   }
   const metricName = chasing ? nameOf(planMetric) : [when === 'day' ? 'Day' : 'Night', kind?.label].filter(Boolean).join(', ');
   const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
     el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, ...keepChips()), pick));
-  root.replaceChildren(...head, goLegend(), chips, fold, strip, ...(fit ? [fit] : []), dayCard,
+  root.replaceChildren(...head, goLegend(), chips, fold, strip, updatedLine(), ...(fit ? [fit] : []), dayCard,
     el('div', { class: 'label' }, `Best this week: ${metricName}`),
     outs.childElementCount ? outs : el('div', { class: 'meta' }, !spots.length ? noFrogs ?? `No spots ${within} for this.` : days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
 }
@@ -1092,6 +1112,7 @@ let openSpotId = null;
 let recce = null;
 let confirmRow = null;
 let spotEdits = null;
+let myStops = null;
 let editsBox = null;
 let spotEditsShown = '';
 // Live walk and route drawer, over the same map (src/walk-map.js).
@@ -1181,6 +1202,7 @@ function openSpot(id, optionId, fit = true) {
   const row = scorer?.rows.get(id);
   const site = row ? siteAt(id, kmTo(spot)) : null;
   openSpotId = id;
+  const stopPlaces = new Map((appData['stop-places'] || []).map((r) => [r.id, r]));
   const waiting = !routeLines.has(id);
   if (linesFailed !== id || !waiting) linesFailed = null;
   renderSpotDetail(root, {
@@ -1196,6 +1218,7 @@ function openSpot(id, optionId, fit = true) {
     sightingsChecked: checkedWords(newSightings, sightingsChecked),
     today: localDate(),
     speciesById: species,
+    stopPlaces,
     rockTypes: appData['rock-types'] || [],
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
@@ -1221,6 +1244,7 @@ function openSpot(id, optionId, fit = true) {
     isSaved: loadSaved().includes(id),
     onToggleSave: () => { toggleSaved(id); savedChanged(); readyLines(); offlineApi?.spotsChanged(); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot),
+    myStopsCard: recce?.stopsCard(spot, (stop) => recce.start(mapCtl.map, spot, stop), { speciesById: species, places: stopPlaces, month: Number(localDate().slice(5, 7)) }),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
     confirmRow: confirmRow?.(id),
     editButton: recce && mapCtl ? recce.editButton(() => recce.start(mapCtl.map, spot), () => { showTab('me'); document.querySelector('[data-backup]')?.scrollIntoView({ block: 'center' }); }) : null
@@ -1431,12 +1455,8 @@ function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
 }
 
-const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road cruise' };
 /** How you get around a spot: the length of the whole walk, or a drive. */
 const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.difficulty.distanceKm} km walk` : 'road cruise');
-const TIME_TEXT = { day: 'day', night: 'night', all: 'day and night' };
-const GROUP_TEXT = { all: '', ...Object.fromEntries(FILTER_KINDS.map((k) => [k.id, `${k.label.toLowerCase()}, `])) };
-const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
 // Start point and radius: the place button in the top pill opens this panel.
 let showRadius = () => {};
@@ -1586,11 +1606,11 @@ function noSpotsForTarget(f, data) {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, `${f.savedOnly ? 'Saved' : `Top ${f.top}`}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
+  if (!sp) return el('div', { class: 'label' }, filtersText(f));
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', {}, el('div', { class: 'target-head' },
-    el('div', { class: 'label' }, `${sp.commonName} ${f.time === 'day' ? 'today' : 'tonight'}: ${f.savedOnly ? 'saved' : `top ${f.top}`}, ${MODE_TEXT[f.mode]}, ${EFFORT_TEXT[f.effort]}`),
+    el('div', { class: 'label' }, filtersText(f, sp)),
     change), heatKey());
 }
 
@@ -2484,15 +2504,18 @@ async function start() {
     routeFor: (id) => spotRoutes.get(id) || null,
     loadLines: (id) => routeLines.load(id),
     speciesById: new Map(data.species.map((s) => [s.id, s])),
+    drawOwn: (layer, spotId) => drawMyStops(layer, myStops.forSpot(spotId)),
     onEnter: () => { recce?.clear(); if (document.body.dataset.view !== 'me') showTab('me'); }
   });
   startBackup(data);
   let sendSoon = null;
+  const saveSoon = () => { clearTimeout(sendSoon); sendSoon = setTimeout(() => backup?.sync(), 1500); };
+  myStops = createMyStops({ changed: saveSoon });
   spotEdits = createSpotEdits({
     backup, spots: data.spots, species: data.species,
     isApprover: () => isOwner(getInatUser()),
     onChange: redrawEdits,
-    changed: () => { clearTimeout(sendSoon); sendSoon = setTimeout(() => backup?.sync(), 1500); }
+    changed: saveSoon
   });
   backup?.onSynced(() => spotEdits.sync());
   confirmRow = createConfirm({
@@ -2502,6 +2525,7 @@ async function start() {
   });
   recce = createRecce({
     edits: spotEdits,
+    myStops,
     onChange: (id) => { if (openSpotId === id) redrawSpot(); },
     decide: (fn) => fn().catch((err) => mapNote(explain(err), 6000))
   });

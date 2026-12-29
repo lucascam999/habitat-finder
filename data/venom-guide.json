@@ -1,0 +1,1732 @@
+{
+ "schemaVersion": 1,
+ "guides": [
+  {
+   "id": "pythons",
+   "name": "Pythons",
+   "snakes": [
+    "diamond-python",
+    "coastal-carpet-python",
+    "inland-carpet-python",
+    "jungle-carpet-python",
+    "south-western-carpet-python",
+    "spotted-python",
+    "childrens-python",
+    "pygmy-python",
+    "australian-scrub-python",
+    "water-python",
+    "olive-python",
+    "black-headed-python"
+   ],
+   "type": "No venom",
+   "venom": [
+    "Pythons squeeze their food instead. They have no venom to inject.",
+    "Traces of venom-like chemicals turn up in python mouths, but they are most likely ordinary body chemicals, not venom."
+   ],
+   "fangType": "No fangs: solid, backward-curving teeth",
+   "fangs": [
+    "All the teeth are solid, with no groove or tube to carry anything.",
+    "They curve backwards, so an animal that pulls away only hooks itself further on."
+   ],
+   "bite": [
+    "Most pythons have heat-sensing pits along the lips, which pick up warm-blooded animals in the dark.",
+    "It grabs with the teeth, then throws coils around the animal and tightens.",
+    "Squeezing stops the blood, not just the breath. In rats held by boas, which hunt the same way, blood pressure halved within 6 seconds. We found no test like that on an Australian python.",
+    "The same researchers think squeezing works less quickly on lizards and frogs."
+   ],
+   "own": [
+    {
+     "id": "black-headed-python",
+     "bite": [
+      "It has no heat-sensing pits, unlike most pythons.",
+      "It grabs with the teeth, then throws coils around the animal and tightens.",
+      "Squeezing stops the blood, not just the breath. In rats held by boas, which hunt the same way, blood pressure halved within 6 seconds.",
+      "The same researchers think squeezing works less quickly on cold-blooded animals such as lizards."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://environment.qld.gov.au/wildlife/animals/living-with/snakes/near-you/cairns-region",
+     "title": "Queensland Government: Snakes of the Cairns region",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://www.australianwildlife.org/news-and-resources/news/australias-snakes",
+     "title": "Australian Wildlife Conservancy: Australia's snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://cob.silverchair.com/jeb/article-pdf/218/14/2279/1912498/jeb121384.pdf",
+     "title": "Boback et al. 2015, How constriction kills, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4999846",
+     "title": "Junqueira-de-Azevedo et al. 2016, Colubrid venom composition, Toxins",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "rat-snakes",
+   "name": "Introduced constrictors",
+   "snakes": [
+    "california-kingsnake",
+    "red-cornsnake"
+   ],
+   "type": "No venom",
+   "venom": [
+    "These American snakes squeeze their food and have no working venom.",
+    "Their group came from snakes with venom glands. In rat snakes, the corn snake's group, the glands have shrunk away as squeezing took over."
+   ],
+   "fangType": "No fangs: solid teeth",
+   "fangs": [
+    "The teeth have no groove or tube to carry venom."
+   ],
+   "bite": [
+    "It bites to get a grip, then coils around the animal and squeezes.",
+    "Squeezing stops the blood, not just the breath: that was measured in rats held by boas, not in this snake."
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7346461",
+     "title": "Westeen et al. 2020, What makes a fang?, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4999846",
+     "title": "Junqueira-de-Azevedo et al. 2016, Colubrid venom composition, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://cob.silverchair.com/jeb/article-pdf/218/14/2279/1912498/jeb121384.pdf",
+     "title": "Boback et al. 2015, How constriction kills, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "solid-toothed",
+   "name": "Tree snakes, Keelback and Slaty-grey Snake",
+   "snakes": [
+    "common-tree-snake",
+    "northern-tree-snake",
+    "keelback",
+    "slaty-grey-snake"
+   ],
+   "type": "No venom that affects people",
+   "venom": [
+    "The Queensland Government lists this snake as non-venomous.",
+    "It belongs to a worldwide family where some snakes have solid teeth and no venom, and others have grooved back teeth and weak venom. This one is solid-toothed."
+   ],
+   "fangType": "No fangs: solid teeth",
+   "fangs": [
+    "The teeth are solid, with no groove to carry venom.",
+    "We found no published tooth measurements for it."
+   ],
+   "bite": [
+    "There is no venom to inject, so a bite is only small tooth marks.",
+    "It is easy to mistake for a dangerous snake, so treat any bite as venomous unless an expert has named the snake."
+   ],
+   "sources": [
+    {
+     "url": "https://environment.qld.gov.au/wildlife/animals/living-with/snakes/near-you/cairns-region",
+     "title": "Queensland Government: Snakes of the Cairns region",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7346461",
+     "title": "Westeen et al. 2020, What makes a fang?, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "brown-tree-snake",
+   "name": "Brown Tree Snake",
+   "snakes": [
+    "brown-tree-snake"
+   ],
+   "type": "Bird and lizard venom",
+   "venom": [
+    "About two thirds of the toxin recipes active in its venom glands are for small nerve toxins.",
+    "One of them, irditoxin, is very poisonous to birds and lizards, its main food, and far less so to mammals such as us."
+   ],
+   "fangType": "Grooved fangs at the back of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find."
+   },
+   "fangs": [
+    "These are enlarged teeth with an open groove down the side, not a closed tube.",
+    "It and a few northern water snakes are the only Australian snakes with fangs like this."
+   ],
+   "bite": [
+    "Venom is not injected. It runs down the groove and soaks in slowly while the snake chews.",
+    "It swallows small animals straight away, and coils around bigger ones to kill them.",
+    "A quick nip usually delivers little. Long chewing delivers more, and bigger snakes give more venom.",
+    "On Guam it has bitten sleeping babies and small children. Severe cases had swelling, blisters and trouble breathing, but nobody has died."
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6958663",
+     "title": "Tasoulis et al. 2020, Two key toxin groups in Australian elapid venoms, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4999846",
+     "title": "Junqueira-de-Azevedo et al. 2016, Colubrid venom composition, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://digitalcommons.usu.edu/cgi/viewcontent.cgi?article=1134&context=hwi",
+     "title": "Kahl et al. 2012, Brown treesnakes, Human-Wildlife Interactions",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "water-snake",
+   "name": "Macleay's Water Snake",
+   "snakes": [
+    "macleays-water-snake"
+   ],
+   "type": "Weak venom, hardly studied",
+   "venom": [
+    "Its venom has not been studied in detail. One study of its venom glands found recipes for some of the same kinds of proteins as other snake venoms."
+   ],
+   "fangType": "Grooved fangs at the back of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find."
+   },
+   "fangs": [
+    "The fangs are small, with an open groove rather than a closed tube.",
+    "Apart from the Brown Tree Snake, only the northern water snakes have fangs like this in Australia."
+   ],
+   "bite": [
+    "Venom runs down the groove and soaks in while the snake chews. It is not injected.",
+    "We found no written-up bite by this snake. A relative in Nepal, the Rainbow Water Snake, caused mild swelling around the bite."
+   ],
+   "sources": [
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4999846",
+     "title": "Junqueira-de-Azevedo et al. 2016, Colubrid venom composition, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11215255",
+     "title": "Pandey 2024, A Rainbow Water Snake bite in Nepal, Heliyon",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "blind-snakes",
+   "name": "Blind snakes",
+   "snakes": [
+    "blackish-blind-snake",
+    "proximus-blind-snake",
+    "brown-snouted-blind-snake",
+    "prong-snouted-blind-snake",
+    "robust-blind-snake",
+    "dark-spined-blind-snake",
+    "great-sandy-blind-snake",
+    "north-eastern-blind-snake",
+    "faint-striped-blind-snake",
+    "claw-snouted-blind-snake",
+    "rotund-blind-snake",
+    "beaked-blind-snake",
+    "southern-blind-snake",
+    "long-beaked-blind-snake",
+    "pale-headed-blind-snake",
+    "murchison-blind-snake",
+    "blunt-snouted-blind-snake",
+    "pilbara-sand-blind-snake"
+   ],
+   "type": "No venom",
+   "venom": [
+    "Blind snakes have no venom. They eat ants and termites, mostly the eggs and young."
+   ],
+   "fangType": "No fangs: tiny teeth in the top jaw only",
+   "fangs": [
+    "The bottom jaw has no teeth at all.",
+    "The few small teeth sit on a loose top jaw that swings in and out like a rake."
+   ],
+   "bite": [
+    "The top jaw rakes young ants into the mouth 3 to 5 times a second. It was filmed in African blind snakes from the same family.",
+    "Eating that fast means less time in a nest full of angry ants.",
+    "Its mouth is so small that it can't bite a person."
+   ],
+   "sources": [
+    {
+     "url": "https://medicine.stonybrookmedicine.edu/sites/default/files/anatomy/kleylab/Kley(2001).pdf",
+     "title": "Kley 2001, How blind snakes eat, American Zoologist",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://environment.qld.gov.au/wildlife/animals/living-with/snakes/near-you/cairns-region",
+     "title": "Queensland Government: Snakes of the Cairns region",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "file-snakes",
+   "name": "File snakes",
+   "snakes": [
+    "little-file-snake",
+    "arafura-file-snake"
+   ],
+   "type": "No venom",
+   "venom": [
+    "File snakes have no venom. They catch fish and other water animals with their grip."
+   ],
+   "fangType": "No fangs: small solid teeth",
+   "fangs": [
+    "The teeth are small and solid, with nothing to carry venom."
+   ],
+   "bite": [
+    "It grabs with its mouth, coils and tail all at once.",
+    "The loose skin is covered in rough, file-like scales that stop a slimy fish slipping out of the coils."
+   ],
+   "sources": [
+    {
+     "url": "https://animaldiversity.org/accounts/Acrochordus_arafurae/",
+     "title": "Animal Diversity Web: Arafura File Snake",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://animaldiversity.org/accounts/Acrochordus_granulatus/",
+     "title": "Animal Diversity Web: Little File Snake",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "brown-snakes",
+   "name": "Brown snakes",
+   "snakes": [
+  "eastern-brown-snake",
+  "strap-snouted-brown-snake",
+  "western-brown-snake",
+  "peninsula-brown-snake",
+  "dugite",
+  "speckled-brown-snake"
+],
+   "type": "Blood-clotting venom",
+   "venom": [
+    "Its main toxin is a ready-made blood-clotting machine. Only brown snakes and taipans have the complete version.",
+    "It sets off so much clotting that the body uses up its clotting supplies. After that the blood can't clot, and bleeding won't stop.",
+    "It also has nerve toxins, but they rarely show in people: 2 of 136 people in one hospital study."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "About 2.8 mm on average for brown snakes, and 2 to 4 mm overall.",
+    "mm": [
+     2,
+     4
+    ]
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are small for such a dangerous snake, and sit about 9 mm apart. A bite can be almost painless and hard to see."
+   ],
+   "bite": [
+    "It strikes fast, bites, and wraps coils around the animal while the venom works.",
+    "The dose is small, about 2 to 6 mg on average, but the venom is so strong that a little is enough.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "In people, the danger is sudden collapse: it hit 27 in every 100 people made ill by a brown snake, usually within the first hour."
+   ],
+   "own": [
+    {
+     "id": "eastern-brown-snake",
+     "venom": [
+      "Its main toxin is a ready-made blood-clotting machine. Only brown snakes and taipans have the complete version.",
+      "It sets off so much clotting that the body uses up its clotting supplies. After that the blood can't clot, and bleeding won't stop.",
+      "It also has nerve toxins, but they rarely show in people: 2 of 136 people in one hospital study.",
+      "Babies have a different venom, without the clotting part. It suits the sleeping skinks they eat.",
+      "Venom changes by place: South Australian snakes have more fast nerve toxins, Queensland snakes more of the clotting toxin."
+     ]
+    },
+    {
+     "id": "dugite",
+     "venom": [
+      "Its main toxin is a ready-made blood-clotting machine. Only brown snakes and taipans have the complete version.",
+      "It sets off so much clotting that the body uses up its clotting supplies. After that the blood can't clot, and bleeding won't stop.",
+      "It also has nerve toxins, but they rarely show in people: 2 of 136 people in one hospital study.",
+      "Babies have a different venom, without the clotting part. It suits the sleeping skinks they eat."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inchem.org/documents/pims/animal/pseunaja.htm",
+     "title": "International Programme on Chemical Safety: Brown snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://doi.org/10.1371/journal.pone.0063988",
+     "title": "Skejic and Hodgson 2013, Eastern Brown Snake venom by region, PLoS ONE",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3532501",
+     "title": "Allen et al. 2012, Brown snake envenoming, PLoS ONE",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11972595",
+     "title": "Isbister et al. 2025, Early collapse after snake bites in Australia, Medical Journal of Australia",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390032",
+     "title": "Morecroft et al. 2025, X Marks the Clot, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/archived-departments/pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/common-brown-snake",
+     "title": "Australian Venom Research Unit: Common brown snake",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "coastal-taipan",
+   "name": "Coastal Taipan",
+   "snakes": [
+    "coastal-taipan"
+   ],
+   "type": "Nerve, blood and muscle venom",
+   "venom": [
+    "It attacks three ways at once: nerves, blood clotting and muscle.",
+    "One toxin stops nerves passing on their signal, so muscles go limp. In the lab it takes an hour or more to show.",
+    "A clotting toxin, shared only with brown snakes in this complete form, uses up the body's clotting supplies so blood can't clot."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "7.9 to 12.1 mm.",
+    "mm": [
+     7.9,
+     12.1
+    ]
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "These are the longest fangs of any Australian snake.",
+    "They are long and slim, which suits getting through fur. Behind each one sits a single solid tooth."
+   ],
+   "bite": [
+    "It bites and lets go, often several times in a moment, then waits. That keeps it clear of a rat's teeth.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "An average milking gives 120 mg of venom, and the most recorded is 400 mg. A first bite in self-defence gave about 21 mg."
+   ],
+   "sources": [
+    {
+     "url": "https://www.inchem.org/documents/pims/animal/taipan.htm",
+     "title": "International Programme on Chemical Safety: Taipans",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12567702",
+     "title": "Paz et al. 2025, Venom of the two Australian taipans compared, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://doi.org/10.1007/s11692-023-09617-0",
+     "title": "Palci et al. 2023, Shape and size of elapid snake fangs, Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390032",
+     "title": "Morecroft et al. 2025, X Marks the Clot, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "inland-taipan",
+   "name": "Inland Taipan",
+   "snakes": [
+    "inland-taipan"
+   ],
+   "type": "Nerve, blood and muscle venom",
+   "venom": [
+    "It attacks three ways at once: nerves, blood clotting and muscle.",
+    "One toxin stops nerves passing on their signal, so muscles go limp. In the lab it takes an hour or more to show.",
+    "A clotting toxin, shared only with brown snakes in this complete form, uses up the body's clotting supplies so blood can't clot.",
+    "Nearly half of its venom is one family of enzymes that attack nerves and muscle, and about a third is small, fast nerve toxins. The Coastal Taipan has far less of the second kind."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "3.5 to 6.2 mm.",
+    "mm": [
+     3.5,
+     6.2
+    ]
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are about half as long as the Coastal Taipan's.",
+    "Behind each fang are several more teeth built like fangs. The Coastal Taipan has one solid tooth there."
+   ],
+   "bite": [
+    "It bites several times in quick succession.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "An average milking gives 44 mg of venom, and the most recorded is 110 mg. A first bite in self-defence gave about 17 mg."
+   ],
+   "sources": [
+    {
+     "url": "https://www.inchem.org/documents/pims/animal/taipan.htm",
+     "title": "International Programme on Chemical Safety: Taipans",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12567702",
+     "title": "Paz et al. 2025, Venom of the two Australian taipans compared, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390032",
+     "title": "Morecroft et al. 2025, X Marks the Clot, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "black-snakes",
+   "name": "Black snakes",
+   "snakes": [
+  "red-bellied-black-snake",
+  "blue-bellied-black-snake",
+  "mulga-snake",
+  "colletts-snake",
+  "eastern-dwarf-mulga-snake"
+],
+   "type": "Muscle-damaging venom",
+   "venom": [
+    "The main toxins are enzymes that break down muscle.",
+    "It also slows clotting, but the runaway clotting seen with brown snakes is not a feature.",
+    "No paralysis has been proven in people."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "About 3.5 mm on average.",
+    "mm": [
+     3.5,
+     3.5
+    ]
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "It tends to bite and hang on, chewing.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "In people, muscle damage can show up hours later as aching, weakness and dark urine."
+   ],
+   "own": [
+    {
+     "id": "red-bellied-black-snake",
+     "size": {
+      "text": "About 4 mm on average, 12 mm apart.",
+      "mm": [
+       4,
+       4
+      ]
+     },
+     "venom": [
+      "The main toxins are enzymes that break down muscle.",
+      "It also carries a clotting toxin that works better on the blood of frogs and reptiles, its food, than on ours.",
+      "No paralysis has been proven in people."
+     ],
+     "bite": [
+      "It grabs frogs and other animals and hangs on.",
+      "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+      "A bite in self-defence is often nearly a bluff: about 1.3 mg on average, from a snake that can hold 90 mg.",
+      "About 1 in 4 people made ill had muscle damage, and it showed up late. Early antivenom made it much less likely."
+     ]
+    },
+    {
+     "id": "mulga-snake",
+     "size": {
+      "text": "About 6.5 mm on average.",
+      "mm": [
+       6.5,
+       6.5
+      ]
+     },
+     "venom": [
+      "The main toxins are enzymes that break down muscle. In the lab the damage is quick and hard to undo.",
+      "It also slows clotting, but the runaway clotting seen with brown snakes is not a feature.",
+      "No paralysis has been proven in people."
+     ],
+     "bite": [
+      "It tends to bite and hang on, chewing.",
+      "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+      "It makes more venom than almost any other snake here: 180 mg on average and up to 600 mg. A bite in self-defence gave about 62 mg.",
+      "In the lab, antivenom given within 2 hours prevented the muscle damage."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.inchem.org/documents/pims/animal/pseechis.htm",
+     "title": "International Programme on Chemical Safety: Black snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "tiger-snakes",
+   "name": "Tiger Snake",
+   "snakes": [
+    "tiger-snake"
+   ],
+   "type": "Blood, nerve and muscle venom",
+   "venom": [
+    "A clotting toxin teams up with one of the victim's own clotting proteins and uses up the rest, so blood can't clot.",
+    "Nerve toxins such as notexin cause paralysis, and break down muscle as well."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "3.5 to 5 mm.",
+    "mm": [
+     3.5,
+     5
+    ]
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "It bites and may hang on, chewing more venom in.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "An average milking gives 35 mg of venom, and the most recorded is 180 mg.",
+    "About 9 in every 100 people made ill by a Tiger Snake or Rough-scaled Snake collapsed early."
+   ],
+   "sources": [
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/department-of-biochemistry-and-pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/tiger-snakes-emnotechisem-sp.",
+     "title": "Australian Venom Research Unit: Tiger snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390032",
+     "title": "Morecroft et al. 2025, X Marks the Clot, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11972595",
+     "title": "Isbister et al. 2025, Early collapse after snake bites in Australia, Medical Journal of Australia",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12582407",
+     "title": "Cleuren et al. 2025, Kinematics of strikes in venomous snakes, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "copperheads",
+   "name": "Copperheads",
+   "snakes": [
+    "highlands-copperhead",
+    "lowland-copperhead",
+    "pygmy-copperhead"
+   ],
+   "type": "Nerve venom, with muscle and blood toxins",
+   "venom": [
+    "The nerve toxins matter most. They block the signal on both sides of the gap between nerve and muscle.",
+    "It also has muscle and blood toxins, but nobody has recorded what they do to a person."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. The Tiger Snake, a relative, has fangs of 3.5 to 5 mm.",
+    "from": "tiger-snake"
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "Snakes in this family often bite, loosen the grip and bite again, which squeezes in more venom.",
+    "It is slow to bite people. One person had life-threatening paralysis and recovered after antivenom."
+   ],
+   "own": [
+    {
+     "id": "highlands-copperhead",
+     "venom": [
+      "The nerve toxins matter most in copperheads. They block the signal on both sides of the gap between nerve and muscle.",
+      "Its venom is packed with a family of enzymes that attack nerves and muscle: one of the highest levels in a test of Australian snakes."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/archived-departments/pharmacology/engage/avru/discover/snakes/copperhead-austrelaps-superbus",
+     "title": "Australian Venom Research Unit: Copperhead",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6958663",
+     "title": "Tasoulis et al. 2020, Two key toxin groups in Australian elapid venoms, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/department-of-biochemistry-and-pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/tiger-snakes-emnotechisem-sp.",
+     "title": "Australian Venom Research Unit: Tiger snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12582407",
+     "title": "Cleuren et al. 2025, Kinematics of strikes in venomous snakes, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "rough-scaled",
+   "name": "Rough-scaled Snake",
+   "snakes": [
+    "rough-scaled-snake"
+   ],
+   "type": "Blood and nerve venom",
+   "venom": [
+    "Its closest relative is the Tiger Snake, and the venom works much the same way.",
+    "A clotting toxin borrows one of the victim's own clotting proteins and uses up the rest, so blood can't clot.",
+    "Nerve toxins can cause paralysis."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. The Tiger Snake, its closest relative, has fangs of 3.5 to 5 mm.",
+    "from": "tiger-snake"
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "The Australian Museum calls its fangs relatively large."
+   ],
+   "bite": [
+    "It is quick to defend itself and may bite over and over.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "About 9 in every 100 people made ill by a Rough-scaled Snake or Tiger Snake collapsed early."
+   ],
+   "sources": [
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/rough-scaled-snake/",
+     "title": "Australian Museum: Rough-scaled Snake",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390032",
+     "title": "Morecroft et al. 2025, X Marks the Clot, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11972595",
+     "title": "Isbister et al. 2025, Early collapse after snake bites in Australia, Medical Journal of Australia",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/department-of-biochemistry-and-pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/tiger-snakes-emnotechisem-sp.",
+     "title": "Australian Venom Research Unit: Tiger snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "death-adders",
+   "name": "Death adders",
+   "snakes": [
+    "southern-death-adder",
+    "northern-death-adder",
+    "pilbara-death-adder"
+   ],
+   "type": "Nerve venom",
+   "venom": [
+    "It blocks the signal where nerves meet muscle, so muscles stop working.",
+    "It has almost no effect on blood clotting or muscle itself.",
+    "Of 29 people in a hospital study, 12 had nerve effects. Droopy eyelids came first, about 4 hours after the bite, and 2 people needed a breathing machine. Nobody died."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "6 to 8 mm.",
+    "mm": [
+     6,
+     8
+    ]
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are long for the snake's size, and move more than any other Australian snake's. That is close to how a viper's work."
+   ],
+   "bite": [
+    "It lies still under leaves and wriggles the tip of its tail like a worm to draw animals in.",
+    "Then it strikes. A northern relative was filmed hitting its target in about 30 thousandths of a second.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "An average milking gives 85 mg of venom, and the most recorded is 235 mg."
+   ],
+   "sources": [
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/archived-departments/pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/death-adders",
+     "title": "Australian Venom Research Unit: Death adders",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3459885",
+     "title": "Johnston et al. 2012, Death adder envenoming, PLoS Neglected Tropical Diseases",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12582407",
+     "title": "Cleuren et al. 2025, Kinematics of strikes in venomous snakes, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "hoplocephalus",
+   "name": "Broad-headed, Pale-headed and Stephens' Banded Snakes",
+   "snakes": [
+    "stephens-banded-snake",
+    "broad-headed-snake",
+    "pale-headed-snake"
+   ],
+   "type": "Blood-clotting venom",
+   "venom": [
+    "Bites by this snake and its two close relatives mostly stop blood clotting properly.",
+    "The clotting toxin borrows one of the victim's own clotting proteins and uses up the rest."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. The Tiger Snake, a relative, has fangs of 3.5 to 5 mm.",
+    "from": "tiger-snake"
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "Snakes in this family often bite, loosen the grip and bite again, which squeezes in more venom.",
+    "In a national hospital study, 36 people were made ill by this snake and its two close relatives, and 2 of them collapsed."
+   ],
+   "own": [
+    {
+     "id": "stephens-banded-snake",
+     "venom": [
+      "Half of it is big proteins that break down tissue: more than in any relative measured so far.",
+      "The part that harms people is tiny. A clotting toxin makes up only about 6% of the venom, yet causes nearly all the effects.",
+      "No paralysis or muscle damage has been seen in people."
+     ]
+    },
+    {
+     "id": "pale-headed-snake",
+     "venom": [
+      "Bites by this snake and its two close relatives mostly stop blood clotting properly.",
+      "It is high in enzymes that attack nerves and muscle. The Broad-headed Snake, its close relative, has almost none."
+     ]
+    },
+    {
+     "id": "broad-headed-snake",
+     "venom": [
+      "Bites by this snake and its two close relatives mostly stop blood clotting properly.",
+      "It has almost none of the muscle and nerve enzymes that its close relative the Pale-headed Snake is full of."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9147224",
+     "title": "Tasoulis et al. 2022, The venom of Stephens' Banded Snake, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/department-of-biochemistry-and-pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/other-venomous-australian-snakes",
+     "title": "Australian Venom Research Unit: Other venomous Australian snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11972595",
+     "title": "Isbister et al. 2025, Early collapse after snake bites in Australia, Medical Journal of Australia",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12582407",
+     "title": "Cleuren et al. 2025, Kinematics of strikes in venomous snakes, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6958663",
+     "title": "Tasoulis et al. 2020, Two key toxin groups in Australian elapid venoms, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390032",
+     "title": "Morecroft et al. 2025, X Marks the Clot, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/department-of-biochemistry-and-pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/tiger-snakes-emnotechisem-sp.",
+     "title": "Australian Venom Research Unit: Tiger snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "whipsnakes",
+   "name": "Whipsnakes",
+   "snakes": [
+  "yellow-faced-whipsnake",
+  "lesser-black-whipsnake",
+  "collared-whipsnake",
+  "greater-black-whipsnake",
+  "desert-whipsnake",
+  "reticulated-whipsnake",
+  "black-necked-whipsnake",
+  "rufous-whipsnake",
+  "soil-crack-whipsnake",
+  "sombre-whipsnake"
+],
+   "type": "Enzyme venom, unlike its relatives",
+   "venom": [
+    "Most of the family relies on small nerve toxins. In three whipsnakes tested, those were missing or barely there.",
+    "Instead the venom is full of enzymes, plus a clotting toxin. That may suit catching lizards that are awake and running."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "In this family, snakes that eat scaly prey tend to have blunter fangs than those that eat mammals."
+   ],
+   "bite": [
+    "It hunts by day, tracks lizards partly by sight and is fast enough to run them down.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "Snakes in this family often bite, loosen the grip and bite again, which squeezes in more venom."
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12390032",
+     "title": "Morecroft et al. 2025, X Marks the Clot, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://doi.org/10.1007/s11692-023-09617-0",
+     "title": "Palci et al. 2023, Shape and size of elapid snake fangs, Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12582407",
+     "title": "Cleuren et al. 2025, Kinematics of strikes in venomous snakes, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "suta",
+   "name": "Hooded, whip and curl snakes",
+   "snakes": [
+    "dwyers-snake",
+    "little-whip-snake",
+    "curl-snake",
+    "mallee-black-backed-snake",
+    "mallee-black-headed-snake",
+    "goulds-hooded-snake",
+    "rosens-snake",
+    "monk-snake",
+    "pilbara-hooded-snake",
+    "little-spotted-snake"
+   ],
+   "type": "Mixed venom",
+   "venom": [
+    "Snakes in this group have a surprisingly varied mix of toxins for their size.",
+    "Close relatives have a clotting toxin as well as nerve toxins. We found no detailed test of this species."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "In this family, snakes that eat scaly prey tend to have blunter fangs than those that eat mammals."
+   ],
+   "bite": [
+    "Most of the group hunt lizards at night.",
+    "Many small snakes in this family bite, hang on and coil round the animal, because it is hard to push a fang in between slippery skink scales.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs."
+   ],
+   "own": [
+    {
+     "id": "dwyers-snake",
+     "venom": [
+      "Snakes in this group have a surprisingly varied mix of toxins for their size.",
+      "Tests found a clotting toxin in it, the same general kind that Tiger Snakes have."
+     ]
+    },
+    {
+     "id": "mallee-black-headed-snake",
+     "venom": [
+      "Snakes in this group have a surprisingly varied mix of toxins for their size.",
+      "Tests found a clotting toxin in it, the same general kind that Tiger Snakes have."
+     ]
+    },
+    {
+     "id": "rosens-snake",
+     "venom": [
+      "Snakes in this group have a surprisingly varied mix of toxins for their size.",
+      "Tests found a clotting toxin in it, the same general kind that Tiger Snakes have."
+     ]
+    },
+    {
+     "id": "little-spotted-snake",
+     "venom": [
+      "Snakes in this group have a surprisingly varied mix of toxins for their size.",
+      "Tests found a clotting toxin in it, the same general kind that Tiger Snakes have."
+     ]
+    },
+    {
+     "id": "curl-snake",
+     "venom": [
+      "Snakes in this group have a surprisingly varied mix of toxins for their size.",
+      "Unlike its close relatives, no clotting toxin was found in it."
+     ],
+     "fangs": [
+      "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+      "It breaks a rule. Snakes that eat mammals usually have medium to large fangs, and this one eats mammals with very small ones."
+     ],
+     "bite": [
+      "It eats almost anything small: lizards, snakes, frogs and mammals.",
+      "Many small snakes in this family bite, hang on and coil round the animal, because it is hard to push a fang in between slippery skink scales.",
+      "As it bites, muscles squeeze the venom glands and push venom down through the fangs."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873703",
+     "title": "Jackson et al. 2013, Venom Down Under, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://doi.org/10.1007/s11692-023-09617-0",
+     "title": "Palci et al. 2023, Shape and size of elapid snake fangs, Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "denisonia",
+   "name": "De Vis' Banded and Ornamental Snakes",
+   "snakes": [
+    "de-vis-banded-snake",
+    "ornamental-snake"
+   ],
+   "type": "Mixed venom",
+   "venom": [
+    "It eats frogs almost entirely, yet has a complicated venom."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "It sits still at night and ambushes frogs.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs."
+   ],
+   "own": [
+    {
+     "id": "de-vis-banded-snake",
+     "venom": [
+      "One of the most varied venoms of 28 Australian snakes tested, from a small snake that eats almost nothing but frogs.",
+      "It has nerve toxins, a clotting toxin and a long list of enzymes."
+     ]
+    },
+    {
+     "id": "ornamental-snake",
+     "venom": [
+      "It is very high in enzymes that attack nerves and muscle: about 10 times as much as De Vis' Banded Snake, its closest relative.",
+      "Relatives also carry nerve toxins and a clotting toxin."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873703",
+     "title": "Jackson et al. 2013, Venom Down Under, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6958663",
+     "title": "Tasoulis et al. 2020, Two key toxin groups in Australian elapid venoms, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "cryptophis",
+   "name": "Small-eyed, Carpentaria and Black-striped Snakes",
+   "snakes": [
+    "small-eyed-snake",
+    "carpentaria-snake",
+    "black-striped-snake"
+   ],
+   "type": "Mixed venom",
+   "venom": [
+    "We found no detailed test of this species. Its relatives have nerve toxins and muscle-attacking enzymes."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "It hunts sleeping lizards at night.",
+    "Many small snakes in this family bite, hang on and coil round the animal, because it is hard to push a fang in between slippery skink scales.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs."
+   ],
+   "own": [
+    {
+     "id": "small-eyed-snake",
+     "type": "Muscle-damaging venom",
+     "venom": [
+      "In people, the danger is slow muscle damage. It has caused one death.",
+      "It also has nerve toxins and a clotting toxin."
+     ]
+    },
+    {
+     "id": "carpentaria-snake",
+     "venom": [
+      "It has nerve toxins and muscle-attacking enzymes.",
+      "Its relative the Small-eyed Snake has a clotting toxin, but none was found in this one."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://biomedicalsciences.unimelb.edu.au/departments/department-of-biochemistry-and-pharmacology/engage/avru/discover/snakes/dangerous-venomous-snakes-of-major-medical-importance/other-venomous-australian-snakes",
+     "title": "Australian Venom Research Unit: Other venomous Australian snakes",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "hemiaspis",
+   "name": "Marsh and Grey Snakes",
+   "snakes": [
+    "marsh-snake",
+    "grey-snake"
+   ],
+   "type": "Mixed venom",
+   "venom": [
+    "This small snake and its close relative have some of the most varied venoms of 28 Australian snakes tested.",
+    "It has nerve toxins, a clotting toxin and many enzymes."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "Snakes in this family often bite, loosen the grip and bite again, which squeezes in more venom."
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873703",
+     "title": "Jackson et al. 2013, Venom Down Under, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12582407",
+     "title": "Cleuren et al. 2025, Kinematics of strikes in venomous snakes, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "crowned-snakes",
+   "name": "Crowned and naped snakes",
+   "snakes": [
+    "golden-crowned-snake",
+    "dwarf-crowned-snake",
+    "white-crowned-snake",
+    "northern-dwarf-crowned-snake",
+    "red-naped-snake",
+    "brown-headed-snake",
+    "orange-naped-snake",
+    "yellow-naped-snake",
+    "dunmalls-snake"
+   ],
+   "type": "Nerve venom",
+   "venom": [
+    "Close relatives have a simple venom, mostly small nerve toxins, and no clotting toxin was found in them. We found no detailed test of this species."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "In this family, snakes that eat scaly prey tend to have blunter fangs than those that eat mammals."
+   ],
+   "bite": [
+    "It finds skinks asleep at night by smell, so the venom doesn't have to stop anything running.",
+    "Many small snakes in this family bite, hang on and coil round the animal, because it is hard to push a fang in between slippery skink scales.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs."
+   ],
+   "own": [
+    {
+     "id": "golden-crowned-snake",
+     "venom": [
+      "It has small nerve toxins and several enzymes, but no clotting toxin was found.",
+      "Snakes that eat sleeping prey mostly lack clotting toxins. Those that chase food mostly have them."
+     ]
+    },
+    {
+     "id": "orange-naped-snake",
+     "venom": [
+      "A simple venom, mostly small nerve toxins, with no clotting toxin found.",
+      "Snakes that eat sleeping prey mostly lack clotting toxins. Those that chase food mostly have them."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873703",
+     "title": "Jackson et al. 2013, Venom Down Under, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://doi.org/10.1007/s11692-023-09617-0",
+     "title": "Palci et al. 2023, Shape and size of elapid snake fangs, Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "small-southern",
+   "name": "Small southern snakes",
+   "snakes": [
+    "mustard-bellied-snake",
+    "white-lipped-snake",
+    "masters-snake",
+    "western-crowned-snake",
+    "short-nosed-snake",
+    "square-nosed-snake"
+   ],
+   "type": "Hardly studied",
+   "venom": [
+    "We found no detailed test of this snake's venom.",
+    "Its wider family carries small nerve toxins and enzymes, mixed differently in each species."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "Many small snakes in this family bite, hang on and coil round the animal, because it is hard to push a fang in between slippery skink scales."
+   ],
+   "own": [
+    {
+     "id": "white-lipped-snake",
+     "type": "Nerve venom",
+     "venom": [
+      "It has small nerve toxins, plus the tissue-breaking proteins that Stephens' Banded Snake is full of."
+     ]
+    },
+    {
+     "id": "western-crowned-snake",
+     "type": "Enzyme venom",
+     "venom": [
+      "For a tiny snake it has unusually strong enzyme activity, of two kinds. It stands out from its relatives."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873703",
+     "title": "Jackson et al. 2013, Venom Down Under, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9147224",
+     "title": "Tasoulis et al. 2022, The venom of Stephens' Banded Snake, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6958663",
+     "title": "Tasoulis et al. 2020, Two key toxin groups in Australian elapid venoms, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "bardick",
+   "name": "Bardick",
+   "snakes": [
+    "bardick"
+   ],
+   "type": "Nerve venom",
+   "venom": [
+    "It has lost something nearly every relative has: tests found no activity at all from the enzymes that attack nerves and muscle.",
+    "It still carries small nerve toxins."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. The Tiger Snake, a relative, has fangs of 3.5 to 5 mm.",
+    "from": "tiger-snake"
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "Snakes in this family often bite, loosen the grip and bite again, which squeezes in more venom."
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6958663",
+     "title": "Tasoulis et al. 2020, Two key toxin groups in Australian elapid venoms, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873703",
+     "title": "Jackson et al. 2013, Venom Down Under, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12582407",
+     "title": "Cleuren et al. 2025, Kinematics of strikes in venomous snakes, Journal of Experimental Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "bandy-bandies",
+   "name": "Bandy-bandies",
+   "snakes": [
+    "bandy-bandy",
+    "pilbara-bandy-bandy"
+   ],
+   "type": "Nerve venom",
+   "venom": [
+    "Its venom is one of the simplest: mostly small nerve toxins.",
+    "Of 28 Australian snakes tested, it was the only one without a common family of venom enzymes. A second study found almost no trace of them."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "They are fixed in place and short. The bone that holds them can tilt a little for a strike."
+   ],
+   "bite": [
+    "It eats only blind snakes, so the venom has just one job to do.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "Many small snakes in this family bite, hang on and coil round the animal, because it is hard to push a fang in between slippery skink scales."
+   ],
+   "own": [
+    {
+     "id": "pilbara-bandy-bandy",
+     "venom": [
+      "Nobody seems to have tested this species. The eastern Bandy-bandy has one of the simplest venoms: mostly small nerve toxins, for eating blind snakes."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6958663",
+     "title": "Tasoulis et al. 2020, Two key toxin groups in Australian elapid venoms, BMC Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "shovel-nosed",
+   "name": "Shovel-nosed snakes",
+   "snakes": [
+  "eastern-shovel-nosed-snake",
+  "southern-shovel-nosed-snake",
+  "north-western-shovel-nosed-snake",
+  "narrow-banded-snake",
+  "unbanded-shovel-nosed-snake"
+],
+   "type": "Nerve venom that may be fading",
+   "venom": [
+    "Lizard eggs don't fight back. In a northern relative that eats them, the nerve toxins have changed so much that they have probably stopped working on nerves.",
+    "It can still hurt: one bite by that relative gave a scientist arm pain for 12 hours."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "The northern relative has kept fangs about as big as other snakes of its kind, even though it eats eggs."
+   ],
+   "bite": [
+    "It digs for lizard eggs and sleeping skinks.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs."
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3873703",
+     "title": "Jackson et al. 2013, Venom Down Under, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://doi.org/10.1007/s11692-023-09617-0",
+     "title": "Palci et al. 2023, Shape and size of elapid snake fangs, Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "banded-burrowers",
+   "name": "Banded and burrowing snakes",
+   "snakes": [
+    "southern-desert-banded-snake",
+    "west-coast-banded-snake",
+    "black-naped-burrowing-snake",
+    "black-striped-burrowing-snake",
+    "north-eastern-plain-nosed-burrowing-snake"
+   ],
+   "type": "Nerve venom",
+   "venom": [
+    "We found no test of this species. Similar small burrowers have a simple venom, mostly small nerve toxins, with no clotting toxin."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. For scale, a brown snake is a much bigger animal and its fangs are only about 2.8 mm."
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "In this family, snakes that eat scaly prey tend to have blunter fangs than those that eat mammals."
+   ],
+   "bite": [
+    "It hunts small burrowing lizards in loose sand and soil.",
+    "Many small snakes in this family bite, hang on and coil round the animal, because it is hard to push a fang in between slippery skink scales.",
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs."
+   ],
+   "own": [
+    {
+     "id": "southern-desert-banded-snake",
+     "venom": [
+      "It has small nerve toxins and a few enzymes, with no clotting toxin found.",
+      "Snakes that eat sleeping prey mostly lack clotting toxins. Those that chase food mostly have them."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5127106",
+     "title": "Jackson et al. 2016, Evolution of Australian elapid snake venoms, Toxins",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://doi.org/10.1007/s11692-023-09617-0",
+     "title": "Palci et al. 2023, Shape and size of elapid snake fangs, Evolutionary Biology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "sea-snakes",
+   "name": "Sea snakes",
+   "snakes": [
+    "yellow-bellied-sea-snake",
+    "elegant-sea-snake",
+    "olive-headed-sea-snake"
+   ],
+   "type": "Muscle-damaging venom",
+   "venom": [
+    "In Australian hospital records, the serious effect was muscle breakdown, in 2 of the 8 people made ill.",
+    "No paralysis was seen in those bites."
+   ],
+   "fangType": "Hollow fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find. The Yellow-bellied Sea Snake's are about 1.5 mm.",
+    "from": "yellow-bellied-sea-snake"
+   },
+   "fangs": [
+    "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+    "Sea snakes come from the same family as brown and tiger snakes, and kept the same kind of fangs."
+   ],
+   "bite": [
+    "As it bites, muscles squeeze the venom glands and push venom down through the fangs.",
+    "It often doesn't bother: of 13 people bitten over 18 years, 5 were not made ill."
+   ],
+   "own": [
+    {
+     "id": "yellow-bellied-sea-snake",
+     "size": {
+      "text": "About 1.5 mm.",
+      "mm": [
+       1.5,
+       1.5
+      ]
+     },
+     "fangs": [
+      "Each fang is a tooth with a closed tube inside, like a hypodermic needle. A duct joins it to a venom gland behind the eye.",
+      "They are tiny, and it gives only a small dose of venom."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8977552",
+     "title": "Johnston et al. 2022, Australian sea snake envenoming, Frontiers in Pharmacology",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://www.nhm.ac.uk/discover/sea-snakes-sea-kraits-and-their-aquatic-adaptations.html",
+     "title": "Natural History Museum: Sea snakes and sea kraits",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/yellow-bellied-sea-snake/",
+     "title": "Australian Museum: Yellow-bellied Sea Snake",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://australian.museum/learn/animals/reptiles/fangs-of-deadly-venomous-snakes/",
+     "title": "Australian Museum: Fangs of deadly venomous snakes",
+     "checked": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "turtle-headed",
+   "name": "Turtle-headed Sea Snake",
+   "snakes": [
+    "turtle-headed-sea-snake"
+   ],
+   "type": "Venom it no longer needs",
+   "venom": [
+    "It eats nothing but fish eggs, so it has no use for venom. Its venom glands have shrunk to almost nothing."
+   ],
+   "fangType": "Tiny leftover fangs at the front of the mouth",
+   "size": {
+    "text": "Nobody has published a measurement that we could find."
+   },
+   "fangs": [
+    "Its family has hollow front fangs, but here they have shrunk to leftovers.",
+    "A big scale on the upper lip does the work instead."
+   ],
+   "bite": [
+    "It scrapes eggs off coral and rock with that lip scale, a bit like a turtle grazing.",
+    "We found no written-up bites by this species."
+   ],
+   "sources": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8501056",
+     "title": "Shine and others 2021, Head shape in the Turtle-headed Sea Snake, Scientific Reports",
+     "checked": "2026-12-28"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8526600",
+     "title": "Shine and others 2021, Turtle-headed Sea Snake numbers through time, Scientific Reports",
+     "checked": "2026-12-28"
+    }
+   ]
+  }
+ ]
+}

@@ -23,10 +23,16 @@ ROOT = Path(__file__).resolve().parents[2]
 SIZE = 0.5      # degrees, as in screen.py
 NEAR_KM = 0.5   # bush this close to a walk or drive that was looked at has been looked at too (judgement call)
 SAME_KM = 0.3
-# Why a place may be left out. Anything else leaves it waiting (Lucas's rules, project memory).
-ALLOWED = {'private land', 'no entry', 'closed now', 'gate stops you', 'beside houses', 'not enough bush', 'cliffs', 'rough 4wd', 'dangerous water', 'unsafe', 'no track', 'no parking', 'same as a live spot'}
+# The only reasons a place may be left out (Lucas, 29 Dec 2026). Anything else goes in with a note, or waits for him.
+ALLOWED = {'not enough bush', 'closed now'}
+ASK = 'look for real access first; if there is none mark it waiting, and Lucas decides by name'
 NEVER = {'crocodiles': 'crocodiles go in with a red warning', 'closing hours': 'closing hours never rule a place out', 'gate may lock': 'a gate that may lock the car in goes in with the big warning',
-         'aboriginal site': 'a public track is judged like any other', 'no car park mapped': 'find where to stop: a missing car park on the map is not a reason', 'few records': 'sightings are support only'}
+         'aboriginal site': 'a public track is judged like any other', 'no car park mapped': 'find where to stop: a missing car park on the map is not a reason', 'few records': 'sightings are support only',
+         'no parking': 'find any legal stop, even with a longer walk, and say so', 'no track': 'look again: OpenStreetMap, government maps, aerial photos; one on Google Maps means there is something to find',
+         'too short': 'short walks go in', 'near a live spot': 'near is fine; if it is the same path, write live with a link to that spot', 'same as a live spot': 'write live with a link to that spot',
+         'beside houses': 'goes in with a note when the bush is good', 'cliffs': 'goes in with the red warning', 'steep': 'goes in with the red warning', 'rough 4wd': 'goes in with the 4WD note',
+         'not confirmed open': 'goes in with a note', 'land owner not shown': 'an established track goes in with a note',
+         'private land': ASK, 'no entry': ASK, 'gate stops you': ASK, 'dangerous water': ASK, 'unsafe': ASK}
 
 
 def km(a, b): return math.hypot((a[0] - b[0]) * 110.574, (a[1] - b[1]) * 111.32 * math.cos(math.radians(a[0])))
@@ -59,7 +65,7 @@ def read_decisions(folder, today):
             fault = None
             if what not in ('live', 'left out', 'waiting'): fault = f'"{what}" is not a decision'
             elif what == 'left out' and why in NEVER: fault = NEVER[why]
-            elif what == 'left out' and why not in ALLOWED: fault = 'not an allowed reason: tell Lucas about a new kind of reason first'
+            elif what == 'left out' and why not in ALLOWED: fault = 'not an allowed reason: ask Lucas first'
             elif what == 'left out' and why == 'closed now' and not r.get('recheck'): fault = 'closed now needs a recheck date'
             elif what == 'left out' and r.get('recheck') and r['recheck'] <= today: fault = 'its recheck date has come'
             if fault: odd.append({**r, 'file': f.name, 'query': fault})

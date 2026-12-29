@@ -362,8 +362,8 @@ body[data-view="spot"] .topbar { display: none; }
 .map-note[hidden] { display: none; }
 
 /* Stop kinds: water stops blue, rock stops sandstone, notes plain. */
-.sd-pin.k-crossing, .sd-pin.k-road-crossing, .sd-pin.k-waterfall, .sd-pin.k-creekside,
-.hf-pin.k-crossing span, .hf-pin.k-road-crossing span, .hf-pin.k-waterfall span, .hf-pin.k-creekside span { color: var(--water); border-color: var(--water); }
+.sd-pin.k-crossing, .sd-pin.k-road-crossing, .sd-pin.k-waterfall, .sd-pin.k-creekside, .sd-pin.k-pond, .sd-pin.k-swamp,
+.hf-pin.k-crossing span, .hf-pin.k-road-crossing span, .hf-pin.k-waterfall span, .hf-pin.k-creekside span, .hf-pin.k-pond span, .hf-pin.k-swamp span { color: var(--water); border-color: var(--water); }
 .sd-pin.k-rock, .hf-pin.k-rock span { color: var(--accent-2); border-color: var(--accent-2); }
 .sd-pin.k-site, .hf-pin.k-site span { color: var(--on-site); border-color: var(--on-site); background: var(--site); }
 .sd-pin.k-walk, .hf-pin.k-walk span { color: var(--accent); border-color: var(--accent); background: var(--panel); font-weight: 700; }
@@ -373,6 +373,7 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-look { font-size: 0.78rem; color: var(--accent); margin-top: 3px; }
 /* Stop list and map pins point at each other: tap one, the other lights up. */
 .sd-stops li { cursor: pointer; border-radius: 10px; transition: background 0.2s; }
+.my-stops li { cursor: default; }
 .sd-stops li:not(.hot) .sd-stop-google { display: none; }
 .sd-stops li.hot { background: var(--hover); box-shadow: inset 3px 0 0 var(--accent); }
 .hf-pin.hot span { transform: scale(1.3); box-shadow: 0 0 0 3px var(--accent), 0 2px 8px var(--shadow); }
@@ -490,6 +491,8 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-day { flex: none; width: 70px; font: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 4px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 0.7rem; cursor: pointer; }
 .plan-day b { color: var(--text); font-size: 0.78rem; }
 .plan-day .t { color: var(--text); font-size: 0.8rem; margin-top: 3px; }
+.plan-day .t small { font-size: 0.66rem; color: var(--muted); }
+.plan-day .past { min-height: 1.2em; font-size: 0.62rem; white-space: nowrap; }
 .plan-day .sc { font-size: 0.78rem; line-height: 1.1; font-weight: 750; color: var(--accent); margin-top: auto; min-height: 2.2em; display: grid; place-items: center; }
 .plan-bar { width: 44px; height: 6px; border-radius: 4px; margin-top: 3px; overflow: hidden; background: color-mix(in srgb, var(--muted) 20%, transparent); }
 .plan-bar i { display: block; height: 100%; background: var(--go-bar); }
@@ -504,7 +507,7 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-out .name { margin-top: 2px; font-weight: 600; }
 .plan-out .tag { display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: var(--panel-2); margin: 5px 4px 0 0; }
 .plan-daycard .q-top, .plan-spots .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.plan-daycard > .q-top .meta { text-align: right; }
+.plan-wx { margin-top: 2px; line-height: 1.4; }
 
 /* Zone key and zone card: which herp groups each zone suits (research file) */
 .layers-panel { width: 264px; max-height: calc(100dvh - var(--topbar-h) - 220px); overflow-y: auto; }
@@ -691,11 +694,11 @@ body[data-cruise] .hf-spot { opacity: 0.3; }
 /* Gate or park hours: red, at the top of the spot page (Lucas, 22 Dec). */
 .gate-warn { background: var(--alert-tint); border: 1px solid var(--alert); border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px; font-size: 0.82rem; line-height: 1.4; color: var(--text); }
 .gate-warn .gate-title { color: var(--alert-text); font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
+.gate-warn a { color: inherit; }
 .gate-warn .gate-backup { display: block; margin-top: 6px; color: var(--accent); }
 /* Walks with closing hours: smaller yellow note, never the red warning. */
 .gate-warn.note { background: var(--warn-tint); border-color: var(--warn); padding: 6px 10px; font-size: 0.78rem; }
 .gate-warn.note .gate-title { color: var(--warn); font-size: 0.84rem; }
-.gate-warn.note a { color: inherit; }
 .gate-warn.note.plain { background: none; border-color: var(--line); }
 .gate-warn.note.plain .gate-title { color: var(--text); }
 
@@ -716,6 +719,8 @@ body::before { content: ""; position: fixed; z-index: 8; top: 0; left: 0; right:
 /* Edit spot details: what people add, never confirmed. Square, dashed and pink, so
    they cannot be mistaken for checked pins. */
 .hf-recce-pin span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 7px; background: var(--recce-soft); color: var(--recce); border: 2px dashed var(--recce); font-weight: 700; font-size: 12px; }
+.hf-my-stop span, .sd-pin.k-mine { background: var(--recce); color: var(--on-recce); border: 2px solid var(--on-recce); }
+.hf-my-stop span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; font-weight: 700; font-size: 13px; }
 .recce-card { background: var(--recce-soft); border: 1.5px dashed var(--recce); border-radius: 12px; padding: 8px 10px; margin: 6px 0 8px; font-size: 0.82rem; line-height: 1.4; }
 .recce-card .rc-title { color: var(--recce); font-weight: 700; font-size: 0.92rem; }
 .recce-card ul { list-style: none; margin: 4px 0; padding: 0; }
@@ -736,6 +741,7 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 .rc-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .rc-types button { font: inherit; font-size: 0.78rem; padding: 11px 2px; border-radius: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); }
 .rc-types button[aria-pressed="true"] { background: var(--recce); color: var(--on-recce); border-color: var(--recce); font-weight: 600; }
+.rc-types button:nth-child(5) { grid-column: 1 / -1; }
 .recce-panel input, .recce-panel select { font: inherit; font-size: 16px; width: 100%; min-width: 0; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); }
 .rc-row { display: flex; gap: 8px; }
 .rc-row .btn { font: inherit; font-size: 0.86rem; font-weight: 600; padding: 11px 6px; }
