@@ -39,7 +39,7 @@ import { showWelcome } from './welcome.js';
 import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
-import { EFFORT_TEXT, MODE_TEXT, filtersText } from './filter-names.js';
+import { EFFORT_TEXT, MODE_TEXT, animalsText, filtersText } from './filter-names.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
@@ -83,7 +83,7 @@ import { bestShown, closeBest, openBest } from './best-screen.js';
 import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay } from './scoring/average-times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
-import { planDays, bestOutings, windowText, weatherLine, dayWords, dayLabel, ageWords, withoutVeto, vetoesFor, vetoText } from './planner.js';
+import { planDays, bestOutings, windowText, weatherLine, dayWords, dayLabel, ageWords, vetoesFor, vetoText } from './planner.js';
 
 // Before anything reads or writes storage: is this phone new to the app?
 const askWelcome = setUpPhone();
@@ -441,7 +441,7 @@ function targetChance(score, id, key = 'today') {
 }
 
 /**
- * Why a spot scores 0 tonight and what it would be without the safety limit,
+ * What safety limit a spot is over tonight, as a warning beside its score,
  * for what the filter chases. Null when no limit is tripped.
  */
 function unsafeNote(score, site) {
@@ -449,8 +449,8 @@ function unsafeNote(score, site) {
   const vetoes = vetoesFor(score, currentFilter.speciesId ? { speciesId: currentFilter.speciesId } : { part: focus?.part ?? site?.part ?? partsNow()[0] });
   if (!vetoes.length) return null;
   const why = [...new Set(vetoes.map(vetoText))].join(', ');
-  const calm = focus ? `${wholePct(focusOf(withoutVeto(score)).chance)}%` : site?.ifCalm ? `${hundred(site.ifCalm.ten)}/100` : null;
-  return { why, calm, text: `Unsafe: ${why}.${calm ? ` ${calm} if it eases.` : ''}` };
+  // The score beside it is still the weather's real effect (Lucas, 29 Dec 2026), so this only warns.
+  return { why, text: `Not advised: ${why}.` };
 }
 /**
  * Rough weather box (Lucas, 24 Dec): when every listed spot is over a safety
@@ -462,9 +462,9 @@ function roughBox(list) {
   if (!rows.length || !rows.every((r) => unsafeNote(r.score, siteAt(r.spot.id, null)))) return null;
   const day = !nightOnly();
   return el('div', { class: 'rough', role: 'note', 'data-rough': '' },
-    el('b', {}, `Rough weather ${whenWord()}: not safe to go`),
+    el('b', {}, `Rough weather ${whenWord()}: going out is not advised`),
     ...scorer.roughWeather(rows.map((r) => r.spot), day ? DAY_GROUP : 'snakes').map((x) => el('span', {}, x)),
-    el('span', {}, 'That is why every spot here scores 0. Best first, if it eases. ',
+    el('span', {}, 'Scores show what this weather does to the animals. ',
       el('a', { href: warningsPage(), target: '_blank', rel: 'noopener' }, 'Check official BOM warnings')));
 }
 
@@ -921,6 +921,12 @@ let planMetric = 'all'; // all, a kind of animal (animals.js) or a species id
 let planDay = null;
 let planToken = 0;
 
+// The tile's word on a night over a safety limit: the main reason, with its number (gusts 50 km/h).
+const warnWord = (vs) => {
+  const v = vs.find((x) => /gust/i.test(x.id)) ?? vs[0];
+  if (!v) return 'not advised';
+  return /gust/i.test(v.id) && Number.isFinite(v.value) ? `gusts ${Math.round(v.value)} km/h` : vetoWord(v);
+};
 const vetoWord = (v) => (/gust/i.test(v.id) ? 'gusty' : /storm/i.test(v.id) ? 'storms' : /flood|rain/i.test(v.id) ? 'heavy rain' : 'unsafe');
 
 
@@ -972,7 +978,8 @@ async function drawPlanner() {
   const wxOn = (d) => wxAt(closest, d, byDay);
   // Storms that touch the outing: for a night from 3pm, as on Today; a day until 6pm.
   const stormsOn = (d) => {
-    const hours = scorer.stormHours(d, byDay ? 8 : 15);
+    // A night's storm word counts the evening on, not an afternoon storm that has passed by dark.
+    const hours = scorer.stormHours(d, byDay ? 8 : 18);
     const [likely, possible] = [hours.likely, hours.possible].map((hs) => (byDay ? hs.filter((h) => h < 18) : hs));
     return { storm: likely.length ? 2 : possible.length ? 1 : 0, hours: likely.length ? likely : possible };
   };
@@ -1037,10 +1044,10 @@ async function drawPlanner() {
     const w = wxOn(d.date);
     const words = dayWords(w, stormsOn(d.date));
     const lab = dayLabel(d.date, scorer.date);
-    const b = el('button', { type: 'button', class: `plan-day${d.date === planDay ? ' on' : ''}${!d.rating?.safe ? ' lo' : ''}`, 'data-date': d.date, role: 'listitem' },
+    const b = el('button', { type: 'button', class: `plan-day${d.date === planDay ? ' on' : ''}`, 'data-date': d.date, role: 'listitem' },
       el('b', {}, lab.day), el('span', {}, lab.num),
       el('span', { class: 't' }, words.temp, words.temp ? el('small', {}, byDay ? ' day' : ' night') : ''),
-      el('span', { class: 'r' }, d.rating?.vetoes.length && !d.rating.safe ? vetoWord(d.rating.vetoes[0]) : words.word),
+      el('span', { class: 'r' }, d.rating?.go.warn ? warnWord(d.rating.vetoes) : words.word),
       el('span', { class: 'past' }, words.past),
       el('span', { class: `sc go-${d.rating?.go.level ?? 'na'}` }, d.rating?.go.word ?? ''),
       d.rating ? el('span', { class: `plan-bar go-${d.rating.go.level}`, 'aria-hidden': 'true' }, el('i', { style: `width:${d.rating.ten * 10}%` })) : '');
@@ -1177,6 +1184,9 @@ function scoresFor(spot, full, site, species) {
   if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
   return {
     score, sites, taxonOf, bestOf: (table) => scorer.bestChance(spot, table), start: spotBox,
+    // The top row names what is scored (Lucas, 29 Dec 2026: not "All animals" with a filter on).
+    allLabel: ((t) => (t ? t[0].toUpperCase() + t.slice(1) : 'All animals'))(animalsText({ unseen: currentFilter.unseen, targetsOnly: currentFilter.targetsOnly, group: 'all' })),
+    weatherBestOf: (key) => scorer.weatherBest(spot, key),
     onPick: (box) => { spotBox = { id: spot.id, ...box, only: spotBox.only }; },
     onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
@@ -1610,7 +1620,7 @@ function noSpotsForTarget(f, data) {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, filtersText(f));
+  if (!sp) return el('div', { class: 'label' }, filtersText(f.targetsOnly ? { ...f, targetsInUse: targetsInUse(f).length, targetsAll: starred.length } : f));
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', {}, el('div', { class: 'target-head' },
@@ -1658,6 +1668,17 @@ function speciesRow(r) {
     if (currentFilter.targetsOnly) setKeep('targetsOnly', true);
   });
   const count = r.spots ? `${r.spots} spot${r.spots === 1 ? '' : 's'}` : r.known ? 'none in range' : 'no spots yet';
+  // With Targets only on: a tick says whether this target counts in this search.
+  const inRange = r.starred && currentFilter.targetsOnly && targetsInRange().includes(s.id);
+  const tick = !r.starred || !currentFilter.targetsOnly ? null : inRange
+    ? el('label', { class: 'target-tick', title: 'Count this target in this search (it stays a target either way)' },
+      el('input', { type: 'checkbox', 'data-in-search': s.id, ...(leftOut.has(s.id) ? {} : { checked: '' }) }), 'In this search')
+    : el('span', { class: 'target-tick off', 'data-in-search-off': s.id }, 'Not in your area');
+  tick?.querySelector?.('input')?.addEventListener('change', (e) => {
+    if (e.target.checked) leftOut.delete(s.id); else leftOut.add(s.id);
+    setKeep('targetsOnly', true);
+    fillTargets();
+  });
   // Any species can be picked, spots or not: the map still shows where it is
   // reported (Lucas, 27 Dec 2026). Escaped pets have no such map.
   const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots || !s.escapee ? {} : { disabled: '' }) },
@@ -1670,7 +1691,8 @@ function speciesRow(r) {
   }
   // Tap the selected target again to clear it.
   pick.addEventListener('click', () => { setTarget(on ? null : s); closeTargets(); });
-  return el('li', { class: [r.starred ? 'mine' : '', on ? 'on' : ''].filter(Boolean).join(' ') }, star, pick);
+  const using = inRange && !leftOut.has(s.id);
+  return el('li', { class: [r.starred ? 'mine' : '', on ? 'on' : '', using ? 'in-use' : '', r.starred && currentFilter.targetsOnly && !inRange ? 'out-of-area' : ''].filter(Boolean).join(' ') }, star, pick, ...(tick ? [tick] : []));
 }
 
 let targetData = { species: [], spots: [] };
@@ -1753,13 +1775,28 @@ function seenIds() {
 
 // Unseen only and Targets only (Lucas, 21 Dec) both drop species from every
 // score. Together they keep unseen targets.
+// Targets only uses the targets found within the search (Lucas, 29 Dec 2026: a
+// Queensland target must not change scores near home), less any he has unticked
+// for this search. Unticking never untargets: it lasts until the app is closed.
+const leftOut = new Set();
+/** Targets on the list of at least one open spot within the search. */
+function targetsInRange(f = currentFilter) {
+  const spots = (targetData.spots || []).filter((s) => !isClosed(s.id) && kmFrom(f.origin || START, s) <= (f.radiusKm || 30));
+  return starred.filter((id) => spots.some((s) => hasTarget(s, id)));
+}
+/** The targets Targets only is scoring now. */
+const targetsInUse = (f = currentFilter) => targetsInRange(f).filter((id) => !leftOut.has(id));
+let keptKey = '';
 function applyKeep(f) {
   const drop = new Set(f.unseen ? seenIds() : []);
+  let set = f.unseen ? { ids: null } : null;
   if (f.targetsOnly) {
-    const keep = new Set(starred);
+    const keep = new Set(targetsInUse(f));
     for (const id of speciesById.keys()) if (!keep.has(id)) drop.add(id);
+    set = { ids: [...keep].filter((id) => !drop.has(id)) };
   }
-  scorer?.setExclude([...drop]);
+  keptKey = `${f.unseen} ${f.targetsOnly} ${set?.ids?.join() ?? ''}`;
+  scorer?.setExclude([...drop], set);
   return drop.size;
 }
 
@@ -1774,7 +1811,8 @@ function setKeep(key, on) {
   const n = applyKeep(f);
   const note = document.querySelector('[data-unseen-note]');
   if (note) {
-    const bits = [f.unseen ? 'species already seen' : null, f.targetsOnly ? `species not starred as targets (${starred.length} targets)` : null].filter(Boolean);
+    const using = f.targetsOnly ? targetsInUse(f).length : 0;
+    const bits = [f.unseen ? 'species already seen' : null, f.targetsOnly ? `species that are not your targets in this search (${using} of ${starred.length} targets)` : null].filter(Boolean);
     note.textContent = bits.length ? `Leaving out ${n} species: ${bits.join(' and ')}. Colours compare what is left.` : '';
   }
   mapCtl?.setFilter({ [key]: on });
@@ -2567,6 +2605,8 @@ async function start() {
         showRadius(f.radiusKm);
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
         if (document.getElementById('target-panel')?.hidden === false) fillTargets();
+        // A new place or distance can bring targets into the search or take them out.
+        if (f.targetsOnly && `${f.unseen} ${f.targetsOnly} ${targetsInUse(f).filter((id) => !(f.unseen && seenIds().includes(id))).join()}` !== keptKey) applyKeep(f);
         drawSummary(f);
         drawTonight();
         spotSearch?.refresh();

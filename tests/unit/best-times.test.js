@@ -102,16 +102,16 @@ test('weather is read at the time: temperature between hours, gusts for their ow
 
 const oneSpot = (eve, value = (s, part) => (part === 'day' ? s.groups.dusk.today : s.today)) => ({ evening: eve, value });
 const series = (...eves) => averageRows(averageDay(eves.map((e) => oneSpot(e))), 'all').map((r) => ({ ...r, label: 'x' }));
-test('unsafe hours score 0, keep the calm value, and lead the headline on an unsafe night', () => {
+test('unsafe hours are marked, keep the calm value, and lead the headline on an unsafe night', () => {
   const om = forecast((h) => ({ wind_gusts_10m: h >= 21 && h <= 22 ? 60 : 10 }));
   const { eve } = night(om);
   const rows = series(eve);
   assert.deepEqual(rows.filter((r) => r.value === 0).map((r) => r.min), [1200, 1230, 1260, 1290]);
   assert.ok(rows.every((r) => r.calm > 0));
-  assert.equal(headline(rows, { nightUnsafe: true }).title, 'Not safe 8 to 10pm');
+  assert.equal(headline(rows, { nightUnsafe: true }).title, 'Not advised 8 to 10pm');
   const all = series(night(forecast(() => ({ wind_gusts_10m: 64 }))).eve);
   const h = headline(all, { nightUnsafe: true });
-  assert.equal(h.title, 'No safe time tonight');
+  assert.equal(h.title, 'Not advised tonight');
   assert.match(h.line, /gusts to 64 km\/h/);
   assert.deepEqual([h.lead, h.bests], [null, []]);
 });

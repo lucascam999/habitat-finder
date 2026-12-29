@@ -27,13 +27,35 @@ export function tenOf(value, ref) {
   return Math.min(10, Math.floor((100 * Math.max(0, value)) / ref + 1e-9) / 10);
 }
 
+/**
+ * Each kind out of 10 against Australia's best nights for it, then the outing as
+ * their average (Lucas, 29 Dec 2026). The curve (below 1) keeps cold places at a
+ * small real number, so their nights can still be told apart, and the night lift
+ * puts the best Sydney spots near 100 only on near-perfect nights while places
+ * full of animals get there more often. Both are judgement calls, set on the
+ * refit of every region (docs/research/scoring-model.md).
+ */
+export const KIND_CURVE = Object.freeze({ night: 0.7, day: 1 });
+export const BALANCE_LIFT = Object.freeze({ night: 1.15, day: 1 });
+/** The share of Australia's pooled nights (or days) under its reference: days are tighter, as more of them come near their best. */
+export const KIND_TOP = Object.freeze({ night: 0.98, day: 0.995 });
+export function kindTen(value, ref, part = 'night') {
+  if (!(ref > 0) || !Number.isFinite(value)) return 0;
+  return Math.min(10, Math.floor(100 * Math.pow(Math.max(0, value) / ref, KIND_CURVE[part]) + 1e-9) / 10);
+}
+/** The outing out of 10 from its kinds' scores out of 10. */
+export const balancedTen = (tens, part = 'night') => Math.min(10, Math.floor(BALANCE_LIFT[part] * 10 * tens.reduce((a, t) => a + t, 0) / Math.max(1, tens.length) + 1e-9) / 10);
+
 /** The go word for a score out of 10. */
 export function goForTen(ten, { vetoed = false, unit = 'night' } = {}) {
-  const t = vetoed ? 0 : ten;
-  const level = TEN_STEPS.filter((s) => t >= s).length - 1;
-  const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or flood rain)`
-    : t >= 10 ? `As good as it gets here: one of the best ${unit}s of the year`
-      : `${hundred(t)} out of 100, where 100 is about the best ${unit}s of the year at the best spots around here`;
+  const t = ten;
+  // Over a safety limit: the number, word and colour stay what the weather does to
+  // the animals, never higher than Good, with a warning beside them (Lucas, 29 Dec 2026).
+  const level = Math.min(vetoed ? TEN_STEPS.length - 2 : TEN_STEPS.length - 1, TEN_STEPS.filter((s) => t >= s).length - 1);
+  const base = t >= 10 ? `As good as it gets here: one of the best ${unit}s of the year`
+    : `${hundred(t)} out of 100, where 100 is about the best ${unit}s of the year at the best spots around here`;
+  const why = vetoed ? `${base}. Over a safety limit (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or heavy rain): going out is not advised` : base;
+  if (vetoed) return { level, word: WORDS[level], fill: t / 10, pct: t * 10, warn: true, why, unit };
   return { level, word: WORDS[level], fill: t / 10, pct: t * 10, why, unit };
 }
 
@@ -89,6 +111,13 @@ export function makeScale(records = [], referenceId = 'sydney', regions = [], be
       if (!b) return null;
       return key === 'night' || key === 'day' ? b[key] ?? null : b.groups?.[key] ?? null;
     },
+    /** Each kind's reference for Australia ({night|day: {kind: value}}), null before the first national fit. */
+    national: (regionId) => of(regionId)?.national ?? fallback?.national ?? null,
+    /** A spot's own best on the balanced scale, out of 10 (night or day), or its best value for a kind. */
+    spotBestTen: (regionId, spotId, part = 'night') => byId.get(regionId)?.best?.[spotId]?.ten?.[part] ?? null,
+    spotBestKinds: (regionId, spotId, part = 'night') => byId.get(regionId)?.best?.[spotId]?.kinds?.[part] ?? null,
+    /** How good the weather gets for a group's (or group/guild's) conditions on the region's best nights for it. */
+    weatherBest: (regionId, key) => of(regionId)?.weather?.[key] ?? null,
     /** Reference chance for a group or species. */
     chance: (regionId, { group = null, speciesId = null } = {}) => {
       const r = of(regionId);

@@ -328,17 +328,26 @@ export function createScorer(data, opts = {}) {
     if (!done.has(key)) done.set(key, siteScoreOf(spot, full, km, time, outings, parts));
     return done.get(key);
   }
+  // On the balanced scale (national references fitted) the best is already out of 10.
+  const bestsFor = (spot, part) => {
+    const r = region.get(spot.id);
+    const national = scale.national(r);
+    return national
+      ? { national, best: scale.spotBestTen(r, spot.id, part), kindBest: scale.spotBestKinds(r, spot.id, part) }
+      : { best: scale.spotBest(r, spot.id, part) };
+  };
   const siteScores = new WeakMap(); // score -> its site scores so far
   function siteScoreOf(spot, full, km, time, outings, parts) {
     // A road that is only open by day has no night out.
     const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
     const one = (part) => {
-      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part), best: scale.spotBest(region.get(spot.id), spot.id, part) });
+      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part), ...bestsFor(spot, part), set: keepSet && { ids: keepSet.ids, refOf: (id) => scale.chance(region.get(spot.id), { speciesId: id }) } });
       const s = of(score);
-      // Over a safety limit the score is 0; ifCalm is what it would be without it.
-      return { ...s, night: score.night, date: full.date, outings, ifCalm: s.vetoed ? of(withoutVeto(score)) : null };
+      // Over a safety limit the score is still the weather's real effect (Lucas, 29 Dec 2026), so nothing to ease to.
+      return { ...s, night: score.night, date: full.date, outings, ifCalm: null };
     };
-    return parts.map(one).reduce((a, b) => (b.value > a.value || (b.value === a.value && (b.ifCalm ?? b).value >= (a.ifCalm ?? a).value) ? b : a));
+    const r = (x) => (x.ten ?? 0) + (x.value ?? 0) * 1e-3;
+    return parts.map(one).reduce((a, b) => (r(b) > r(a) || (r(b) === r(a) && r(b.ifCalm ?? b) >= r(a.ifCalm ?? a)) ? b : a));
   }
 
   /** Site score (out of 10, see src/scoring/site.js) for a scored spot. */
@@ -346,6 +355,8 @@ export function createScorer(data, opts = {}) {
     const row = rows.get(spotId);
     return row ? siteOf(row.spot, row.score, km, time) : null;
   }
+  /** How good the weather gets on the best real nights of the spot's region, for a group's (or group/guild's) conditions. */
+  const weatherBest = (spot, key) => scale.weatherBest(region.get(spot.id), key);
   /** A chance as a score out of 10 against the best real nights for it in the spot's region (null: no reference). */
   const chanceTen = (spot, chance, { group = null, speciesId = null } = {}) => {
     const ref = scale.chance(region.get(spot.id), { group: group ?? (speciesId ? speciesGroup.get(speciesId) : null), speciesId });
@@ -360,6 +371,7 @@ export function createScorer(data, opts = {}) {
   const raw = new Map(); // spot id -> { spot, score } as scored
   const pending = new Map(); // spot id -> promise
   let drop = new Set(); // species left out (Unseen only: the life list)
+  let keepSet = null; // Targets only or Unseen only: score the set against its own best
   // Each shown score carries where its night sits among past nights (go colours).
   const shown = (row) => { const score = drop.size ? excludeSpecies(row.score, drop) : row.score; return { ...row, score: { ...score, night: nightOf(score) } }; };
   // Counted first: this is asked after every spot, and only the last one passes.
@@ -439,8 +451,13 @@ export function createScorer(data, opts = {}) {
   }
 
   /** Leave these species out of every score (empty set: show all). */
-  function setExclude(ids) {
+  /**
+   * @param {string[]} ids  species left out of every score
+   * @param {{ids: string[]|null}|null} [set]  Targets only (ids) or Unseen only (null ids: each spot's own list): the site score is then that set against its own best
+   */
+  function setExclude(ids, set = null) {
     drop = new Set(ids);
+    keepSet = set;
     for (const [id, row] of raw) rows.set(id, shown(row));
     for (const [key, row] of weekRaw) weekRows.set(key, shown(row));
     refresh();
@@ -521,11 +538,13 @@ export function createScorer(data, opts = {}) {
     return out;
   }
 
+  /** Spots rank on the score shown, ties on the value under it. */
+  const rankOf = (st) => (st.ten ?? 0) + Math.min(1, st.value ?? 0) * 1e-3;
   /**
    * Ranking value per spot id for a map filter, from the scoring engine.
    * Returns null until every given spot has a score.
    */
-  function values(spots, filter, scoreOf = (s) => rows.get(s.id).score, siteValue = (st) => st.value) {
+  function values(spots, filter, scoreOf = (s) => rows.get(s.id).score, siteValue = rankOf) {
     if (!resolved() || !spots.every((s) => rows.has(s.id) || unscored.has(s.id))) return null;
     if (spots.length && !spots.some((s) => rows.has(s.id))) return null;
     spots = spots.filter((s) => rows.has(s.id));
@@ -549,7 +568,7 @@ export function createScorer(data, opts = {}) {
    * be scored comes last. Null when values() is null.
    */
   function backups(spots, filter) {
-    const calm = values(spots, filter, (s) => withoutVeto(rows.get(s.id).score), (st) => (st.ifCalm ?? st).value);
+    const calm = values(spots, filter, (s) => withoutVeto(rows.get(s.id).score), (st) => rankOf(st.ifCalm ?? st));
     if (!calm) return null;
     const best = values(spots, filter, (s) => bestNight(rows.get(s.id).score), (st) => st.parts.place);
     return new Map(spots.map((s) => [s.id, rows.has(s.id) ? calm.get(s.id) || (best.get(s.id) ?? 0) * 1e-3 : 1e-9]));
@@ -639,5 +658,5 @@ export function createScorer(data, opts = {}) {
 
   /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
   const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
-  return { bestChance, chanceTen, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
 }

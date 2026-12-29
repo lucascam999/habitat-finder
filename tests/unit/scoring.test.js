@@ -130,14 +130,15 @@ test('tonight never beats the best-day potential, whatever the weather', () => {
   }
 });
 
-test('a perfect night beats a cold windy one, and a veto zeroes the night', () => {
+test('a perfect night beats a cold windy one, and a safety limit only warns', () => {
   const s = spot('test-a');
   const good = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(perfect), date: '2026-01-20' });
   const bad = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups(cold), date: '2026-01-20' });
   assert.ok(good.today > bad.today);
   assert.ok(Math.abs(good.today - good.bestDay) < 1e-9, 'perfect weather in peak season reaches best-day');
   const storm = scoreSpot({ spot: s, groupModels, profiles, inputs: allGroups({ ...perfect, gustMax: 60 }), date: '2026-01-20' });
-  assert.equal(storm.today, 0);
+  // Over a safety limit the night is still scored by the weather (Lucas, 29 Dec 2026: never 0).
+  assert.ok(storm.today > 0);
   assert.equal(storm.vetoes[0].id, 'gust-veto');
 });
 

@@ -251,7 +251,9 @@ export function scoreSpot({ spot, groupModels, profiles, inputs, date, local = {
     const p2 = 1 - Math.pow(1 - base, k);
     const vetoed = cond?.vetoes.length > 0;
     const weather = cond ? cond.activity * cond.detection : 1;
-    const exposure = vetoed ? 0 : season * weather;
+    // Past a safety limit the night still scores what the weather does to the
+    // animals; the limit only warns (Lucas, 29 Dec 2026: "dont make them 0").
+    const exposure = season * weather;
     g.species.push({
       speciesId: t.speciesId,
       likelihood: t.likelihood,

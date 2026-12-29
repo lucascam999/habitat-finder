@@ -48,23 +48,26 @@ export function idealRow(f) {
  * their own curves where they have some, else their group's.
  * @returns {{ rows: object[], fit: number, window: object|null } | null}  fit 1 = perfect weather
  */
-export function idealFor(score, part, test) {
-  const sets = new Map(); // conditions -> { weight, window }
+export function idealFor(score, part, test, bestOf = () => null) {
+  const sets = new Map(); // conditions -> { weight, window, key }
   for (const id of PART_GROUPS[part]) {
     const g = score.groups[id];
     for (const s of g?.species ?? []) {
       if (!test(s.speciesId)) continue;
       const cond = g.guilds?.[s.guild]?.conditions ?? g.conditions;
       if (!cond) continue;
-      const x = sets.get(cond) ?? { weight: 0, window: g.window };
+      const x = sets.get(cond) ?? { weight: 0, window: g.window, key: g.guilds?.[s.guild]?.conditions ? `${g.id}/${s.guild}` : g.id };
       x.weight += s.bestDay;
       sets.set(cond, x);
     }
   }
   const [top] = [...sets].sort((a, b) => b[1].weight - a[1].weight);
   if (!top) return null;
-  const [cond, { window }] = top;
+  const [cond, { window, key }] = top;
   const rows = cond.factors.map(idealRow).filter(Boolean).sort((a, b) => ORDER.indexOf(a.input) - ORDER.indexOf(b.input));
-  const best = cond.factors.reduce((m, f) => m * (f.missing || !f.points ? 1 : Math.max(...f.points.map((p) => p[1]))), 1);
-  return { rows, fit: Math.min(1, (cond.activity * cond.detection) / best), window };
+  // Against the best weather it really gets: the region's best real nights for
+  // these conditions (Lucas, 29 Dec 2026), so a near-best night reads near 100%.
+  // Before a region is fitted, every curve at its peak at once.
+  const best = bestOf(key) ?? cond.factors.reduce((m, f) => m * (f.missing || !f.points ? 1 : Math.max(...f.points.map((p) => p[1]))), 1);
+  return { rows, fit: Math.min(1, (cond.activity * cond.detection) / best), window, key };
 }

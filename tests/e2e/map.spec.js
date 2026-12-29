@@ -573,10 +573,10 @@ test('map: the line above the cards names every filter that is on', async ({ pag
   await page.locator('#unseen-only').click();
   await expect(label).toHaveText('Top 10: unseen species, walks and cruises, night, any difficulty');
   await page.locator('#targets-only').click();
-  await expect(label).toHaveText('Top 10: unseen target species, walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10: unseen target species (1), walks and cruises, night, any difficulty');
   await page.locator('#new-only').click();
   await page.locator('[data-toggle="group"] [data-value="frogs"]').click();
-  await expect(label).toHaveText('Top 10: new spots, unseen target frogs, walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10: new spots, unseen target frogs (1), walks and cruises, night, any difficulty');
   await page.locator('[data-filter-reset]').click();
   await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
 });
@@ -1181,8 +1181,9 @@ test('a stormy night leaves a good day alone: no red 0%, the reason once, bars m
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
   await page.getByRole('tab', { name: 'Today' }).click();
   const item = page.locator('#tab-tonight [data-score-id]').first();
-  // Night is unsafe; one tap on Day and the day has its own score.
-  await expect(item.locator('.q-pct')).toHaveText('0/100');
+  // The night is over a safety limit: it keeps its real score, with the warning beside it (Lucas, 29 Dec 2026).
+  await expect(item.locator('.q-pct')).toHaveText(/^\d+\/100$/);
+  await expect(item.locator('[data-unsafe]')).toContainText('Not advised: storms likely');
   await page.locator('#tab-tonight [data-when="day"]').click();
   await expect(item.locator('.q-pct')).toHaveText(/^[1-9]\d*\/100$/);
   await expect(page.locator('#tab-tonight .nv-top')).toHaveText([/^Today as a day/]);
@@ -1233,10 +1234,10 @@ test('one forecast of three with a storm: said as possible, and the night keeps 
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
 });
 
-test('audit: a gusty day and night never look like a go, and say why @site', async ({ page }) => {
+test('audit: a gusty day and night keep their scores, never say Definitely go, and say why @site', async ({ page }) => {
   await atHour(page, 7);
-  // Gusts over the limit everywhere: the best spots still show at 0 in red, with
-  // the reason and what they would score if it eased (Lucas, 24 Dec).
+  // Gusts over the limit everywhere: every spot keeps what the weather really does to
+  // the animals, with a warning beside it (Lucas, 29 Dec 2026: never 0, never red for that alone).
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
     const { fakeForecastBody } = await import('./fake-forecast.js');
     const body = JSON.parse(fakeForecastBody(route.request().url()));
@@ -1246,27 +1247,16 @@ test('audit: a gusty day and night never look like a go, and say why @site', asy
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '10');
-  await expect(page.locator('#map .hf-zero')).toHaveCount(10);
+  await expect(page.locator('#map .hf-zero')).toHaveCount(0);
   await expect(page.locator('#map-cards .spot-card')).toHaveCount(10);
-  await expect(page.locator('#map-cards [data-rough]')).toContainText('Rough weather tonight');
+  await expect(page.locator('#map-cards [data-rough]')).toContainText('going out is not advised');
   await expect(page.locator('#map-cards [data-rough]')).toContainText('gusts of 60 km/h');
   await expect(page.locator('#map-cards [data-rough] a')).toHaveAttribute('href', /bom\.gov\.au/);
   const card = page.locator('#map-cards .spot-card').first();
-  await expect(card.locator('.pct.go-0')).toHaveText('0/100');
-  await expect(card.locator('[data-unsafe]')).toHaveText(/^Unsafe: gusts to 60 km\/h\. \d{1,3}\/100 if it eases\.$/);
-  const order = await page.locator('#map-cards .spot-card').evaluateAll((c) => c.map((x) => Number(/(\d+)\/100 if/.exec(x.textContent)[1])));
-  expect(order).toEqual([...order].sort((a, b) => b - a));
-  if (process.env.SHOTS) {
-    await page.screenshot({ path: `${process.env.SHOTS}/map.png` });
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: `${process.env.SHOTS}/map-dark.png` });
-    await page.emulateMedia({ colorScheme: 'light' });
-  }
-  await page.evaluate(() => window.__hfMap.setFilter({ group: 'snakes' }));
-  await expect(card.locator('.pct.go-0')).toHaveText('0/100 0% chance');
-  await expect(card.locator('[data-unsafe]')).toContainText('% if it eases');
-  await page.evaluate(() => window.__hfMap.setFilter({ group: 'all' }));
+  await expect(card.locator('.pct')).toHaveText(/^[1-9]\d*\/100$/);
+  await expect(card.locator('[data-unsafe]')).toHaveText('Not advised: gusts to 60 km/h.');
+  await expect(page.locator('#map-cards .pct.go-4')).toHaveCount(0);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/map.png` });
   // Intel's wind strip marks gusts too, so it agrees with the map.
   const wind = await page.evaluate(async () => {
     const { conditionsChart } = await import('./src/intel.js');
@@ -1278,18 +1268,17 @@ test('audit: a gusty day and night never look like a go, and say why @site', asy
   expect(wind.text).toContain('steady 23 km/h, gusts 45 km/h (dashed), over the safety limit');
   expect(wind.left).toBe('90%');
   await page.getByRole('tab', { name: 'Plan' }).click();
-  await expect(page.locator('#tab-plan .plan-spots .q-pct.go-0').first()).toContainText('if it eases', { timeout: 15000 });
-  await expect(page.locator('#tab-plan .plan-day .sc').first()).toHaveText("Don't bother");
+  await expect(page.locator('#tab-plan .plan-day .r').first()).toHaveText('gusts 60 km/h', { timeout: 15000 });
+  await expect(page.locator('#tab-plan .plan-day .sc').first()).not.toHaveText('Definitely go');
+  await expect(page.locator('#tab-plan .plan-spots .q-pct').first()).toHaveText(/^[1-9]\d*/);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/plan.png` });
   await page.getByRole('tab', { name: 'Today' }).click();
-  await expect(page.locator('#tab-tonight [data-vetoed-count]')).toContainText('over a safety limit tonight');
-  await expect(page.locator('#tab-tonight [data-rough]')).toContainText('Rough weather tonight');
-  await expect(page.locator('#tab-tonight [data-bt-title]')).toContainText(/^(No safe time|Not safe)/);
-  await expect(page.locator('#tab-tonight .bt-calm')).not.toHaveCount(0);
+  await expect(page.locator('#tab-tonight [data-rough]')).toContainText('going out is not advised');
+  await expect(page.locator('#tab-tonight [data-bt-title]')).toContainText(/^Not advised/);
   await expect(page.locator('#tab-tonight details.q-item')).toHaveCount(10);
   await expect(page.locator('#tab-tonight details.q-item [data-unsafe]')).toHaveCount(10);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/tonight.png` });
-  await expect(page.locator('#tab-tonight .q-pct.go-2, #tab-tonight .q-pct.go-3, #tab-tonight .q-pct.go-4')).toHaveCount(0);
+  await expect(page.locator('#tab-tonight .q-pct.go-4')).toHaveCount(0);
 });
 
 test('audit: a walk with parking inside the West Head gate says so and links the outside parking @site', async ({ page }) => {
@@ -1450,9 +1439,9 @@ test('spot scores: three notable, three most likely, no doubles, nothing from th
   await page.waitForLoadState('networkidle');
 });
 
-test('spot scores: a night over the gust limit says so once and shows a safe night instead, and a species opens in Intel @site', async ({ page }) => {
+test('spot scores: a night over the gust limit says so once and keeps its real chances, and a species opens in Intel @site', async ({ page }) => {
   await atHour(page, 9);
-  // Over the limit it shows chances for a good night instead (never empty, in any season).
+  // Over the limit it keeps tonight's real chances, with the warning (Lucas, 29 Dec 2026).
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
     const body = JSON.parse(fakeForecastBody(route.request().url()));
     for (const om of [body].flat()) om.hourly.wind_gusts_10m = om.hourly.time.map(() => 60);
@@ -1462,10 +1451,10 @@ test('spot scores: a night over the gust limit says so once and shows a safe nig
   const card = page.locator('#tab-spot [data-spot-scores]');
   await expect(card).toBeVisible({ timeout: 15000 });
   await card.locator('[data-box="night-snakes"]').click();
-  await expect(card.locator('[data-box="night-snakes"]')).toContainText('0%');
   await expect(card.locator('[data-reason="veto"]')).toHaveCount(1);
   await expect(card.locator('[data-reason="veto"]')).toContainText('Gusts up to 60 km/h');
-  await expect(card.locator('.ss-under')).toContainText('Most likely on a safe night');
+  await expect(card.locator('[data-reason="veto"]')).toContainText('not advised');
+  await expect(card.locator('.ss-under')).not.toContainText('on a safe night');
   const first = card.locator('[data-notable]').first();
   const id = await first.getAttribute('data-notable');
   await first.click();
@@ -1535,4 +1524,25 @@ test('map: zoomed out, the live site\'s tiled habitat is drawn', async ({ page }
     await expect.poll(() => asked).toContain(tile);
     await expect.poll(drawn).toBe(1);
   }
+});
+
+test('Targets only uses the targets found within the search, and a tick leaves one out without untargeting it', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['golden-crowned-snake', 'monk-snake'])));
+  await openMap(page);
+  await page.locator('#filter-btn').click();
+  await page.locator('#targets-only').click();
+  await page.locator('[data-filter-done]').click();
+  await page.locator('#target-chip').click();
+  const panel = page.locator('#target-panel');
+  // In range: marked and ticked. Western Australia's Monk Snake: greyed, still a target.
+  const near = panel.locator('li', { has: page.locator('[data-species="golden-crowned-snake"]') }).first();
+  const far = panel.locator('li', { has: page.locator('[data-species="monk-snake"]') }).first();
+  await expect(near).toHaveClass(/in-use/);
+  await expect(near.locator('[data-in-search]')).toBeChecked();
+  await expect(far).toHaveClass(/out-of-area/);
+  await expect(far.locator('[data-in-search-off]')).toHaveText('Not in your area');
+  await near.locator('[data-in-search]').uncheck();
+  await expect(near).not.toHaveClass(/in-use/);
+  await expect(near.locator('.star')).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('hf-targets')))).toEqual(['golden-crowned-snake', 'monk-snake']);
 });

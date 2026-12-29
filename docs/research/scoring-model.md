@@ -545,3 +545,42 @@ Sydney, before and after (scorer run on 28 Dec): tonight's top spot 3.8 out of 1
 Lucas saw "Best night 100/100" on nearly every spot: the best line scored perfect weather and season for every animal at once, which real nights never reach, so 7 in 10 Sydney spots hit the cap. Now `fit-score-scale.mjs` also keeps each spot's own 98th percentile night and day value and group chances (`best` in each region of `data/score-scale.json`), and the best line and the per-animal best percentages use them (`bestTen` in src/scoring/site.js, `bestOf` in src/spot-scores.js). Sydney spots' own bests: median 63, tenth percentile 44, ninetieth 76, one spot at 100 (Red Hands Cave Track). Live scores do not bunch at 100: 3 in 10,000 spot-nights over 10 years. Scoring on interest itself instead of 1 - exp(-interest / 12) spread spots only a little (median best 56), so the curve stays.
 
 The same run writes `data/spot-best/<region>.json` for a spot's page only (never loaded at start): each species' own 98th percentile chance there, and when the spot's best nights and days fall, overall and for each kind of animal: how many of the top nights fell in each month, and the middle half of temperature, rain in the 3 days before, humidity and wind at 9pm (1pm by day) at the region's climate point. Kinds differ: at Red Hands Cave Track the best nights overall had 2 to 17 mm of rain in the 3 days before, its best frog nights 17 to 50 mm.
+
+## One scale for Australia, every kind counting (29 Dec 2026)
+
+Lucas, 29 Dec: with no filter, one group must never carry a spot to 100 (The Duckhole read 100 on common frogs alone, with snakes and lizards only middling); the best Sydney spots should come near 100 only on near-perfect nights; a poor area stays low even at its best; and anywhere animals really turn up a lot can reach 100 more often, whatever the region is called.
+
+- **Kinds.** By night frogs, lizards and snakes; by day lizards (with turtles) and snakes. Each kind's value is worked out as the whole score is (worth x chance for each species, `1 - exp(-interest / 4)`, 5.5 by day, times search time), from its own species only (`kinds` in `siteScore`, src/scoring/site.js).
+- **National references.** `scripts/fit-score-scale.mjs` keeps the 80th to 100th percentiles of each region's nightly best for each kind, and pools every fitted region, each counting the same, into one 98th percentile per kind (`national`, the same in every region record). A kind at or above it is 100.
+- **The score** is the average of its kinds. Frogs at their best with no snakes or lizards make 33.
+- **Best potential score** is each spot's own 98th percentile night on this scale, worked out from its nightly kind values in the same run (`best[spot].ten`), with how often it reaches 90 (`over90`).
+- **Go word and colour** still read the old number against the region's own best nights (`goTen`), so a good night here still says Good or Definitely go: they say whether to go, the number says how much there is to see against the best in Australia.
+- **Filters.** A kind (Frogs, Lizards, Snakes) and a picked species keep their scores against the region's best for them. Targets only and Unseen only are scored as a set against the best for that same set (`setScore`): every target found within the search counts, each capped at its region's best chance, so a target missing from a spot pulls it down. Targets only uses only the targets on the list of an open spot within the search; each can be unticked for a search without untargeting it.
+- **Rank.** Lists rank on the score shown, ties on the value under it.
+
+### Weather against its best real nights
+
+How close to its best nights (was How close to ideal) now compares tonight's weather (activity x detection of the conditions that count most) with the region's 98th percentile for the same conditions on real nights (`weather` in each region record). Before, it compared with every curve at its peak at once, which no real night reaches, so it read 30% for frogs on a night whose score was 93.
+
+### Is weather too weak for frogs? (29 Dec 2026)
+
+Tested on Sydney night records (iNaturalist, 7pm to midnight, frogs against all night records, the go-colour caches), fitted on 2016 to 2022 and checked on 2023 to 2026. If weather counted for too little, frog records per hour out would rise with the model's frog weather faster than the model says. They rise more slowly: the best exponent on the model's weather was 0.45 on 2016 to 2022 and 0 on held-out 2023 to 2026 nights (1 would be right). By rain in the 3 days before, the model has dry nights (under 1 mm) at 0.47 of a 15 to 30 mm night; records show 0.50 and 0.87. So weather does not count for too little. A dry night reads close to a spot's best for frogs mostly because the any-frog chance at a frog-rich spot is high on most warm nights (tree frogs hardly care about rain), not because rain is under-weighted. Caveat: people who look for frogs go out more on wet nights, which these counts cannot fully remove.
+
+## Safety limits warn, they never zero a score (Lucas, 29 Dec 2026)
+
+Gusts over 40 km/h, storms and flood rain used to set a night's score to 0. Lucas: "dont make them 0, thats boring", and he wants to see what wind or rain does to each animal. Now the score, chances, colour and go word come from each species' own weather curves as on any night, and the limit adds a warning beside them: going out is not advised. The only cap is the word: never Definitely go on such a night (`goLevel` and `goForTen`). The great-night alert stays quiet when the day's rating carries the warning (under half the spots near the start safe). Past the old limits the curves carry on flat from their last measured point, so those numbers are estimates. The 40 km/h gust limit is unchanged: the shared forecast scales its blended gusts by 1.15 so it calls about as many gusty nights as the stations record (docs/research/forecast-check.md). On Plan a tile over the limit names it ("gusts 50 km/h"), and the storm word counts storms from 6pm, not an afternoon storm that has passed.
+
+### The curve, the night lift and the day reference (29 Dec 2026, version 2)
+
+With each kind straight against Australia's best nights, the best Sydney spots topped out near 75 and cold places (alpine Tasmania, the WA karri) read 0 every night. Lucas wants the best Sydney spots near 100 on a near-perfect night, places full of animals there more often, and poor places low but still telling nights apart. So each kind is now `10 x (value / reference)^0.7` (capped at 10), and the night's average is lifted by 1.15 (`KIND_CURVE`, `BALANCE_LIFT` in `src/scoring/scale.js`). Days came out too generous (Red Hands Cave at 100 on 18% of days), so the day reference is the 99.5th percentile of pooled days, not the 98th (`KIND_TOP`). All three are judgement calls, read off the refit of all 91 regions:
+
+| Spot | Best potential, night | Nights at 90+ | Best potential, day |
+|---|---|---|---|
+| Red Hands Cave (Sydney) | 92 | 3.1% | 88 |
+| The Duckhole (Sydney) | 87 | 1.2% | 80 |
+| West Head Rd (Sydney) | 86 | 0.9% | 74 |
+| Jumrum Creek (Cairns) | 100 | 26% | 79 |
+| Davies Creek (Cairns) | 100 | 29% | 78 |
+| Arve Falls (Tasmania) | 3 | 0% | 10 |
+
+Snakes at The Duckhole read 100 on its best nights, the same as Cairns: snakes are hard to find everywhere, so a warm night at a Sydney spot with several snakes on its list reaches the top step too. Cairns gets there far more often (its usual night's snake value is about three times The Duckhole's).

@@ -46,7 +46,7 @@
 import { kmBetween } from '../data.js';
 import { DEFAULT_HOURS } from './model.js';
 import { PART_GROUPS, partVetoes } from './day.js';
-import { tenOf } from './scale.js';
+import { tenOf, kindTen, balancedTen } from './scale.js';
 
 /** Parts of the score. */
 export const PARTS = Object.freeze({ tonight: 1, place: 0, tripFloor: 0.75 });
@@ -57,6 +57,19 @@ export const NOVELTY = Object.freeze({ common: 0.05, rare: 0.001, min: 0.1 });
 
 /** Interest that gives a part of 1 - 1/e (about 0.63). The best verified spots on a perfect night (26 Dec 2026, interest 20 to 22) come to about 0.84. */
 export const SCALE = 12;
+/**
+ * The kinds of animal that make up an outing, balanced (Lucas, 29 Dec 2026:
+ * one group, like the common frogs at The Duckhole, must never carry a spot
+ * to 100; 100 is nearly sure to see things of every kind). By night frogs,
+ * lizards and snakes; by day lizards (with turtles) and snakes. Each kind is
+ * scored out of 1 against the best nights for that kind anywhere in Australia
+ * (`national` in data/score-scale.json), and the outing is their average.
+ */
+export const KIND_PARTS = Object.freeze({ night: ['frog', 'lizard', 'snake'], day: ['lizard', 'snake'] });
+/** Interest that gives a kind 1 - 1/e: the outing's SCALE shared by its kinds. */
+export const KIND_SCALE = Object.freeze({ night: 4, day: 5.5 });
+const kindOfTaxon = (taxon, part) => (part === 'day' && (taxon === 'turtle' || taxon === 'crocodile') ? 'lizard' : taxon);
+
 /** The same for a day outing: the best day spots (interest 17 to 19) come to about 0.8, as by night, so All leans to neither. */
 export const DAY_SCALE = 11;
 
@@ -131,16 +144,50 @@ export function worthOf(sp, profile, hours = DEFAULT_HOURS) {
  * @param {number|null} [opts.gateWalkKm]  One-way walk-in after the gate locks (gateWalkInKm); nights only.
  * @param {'night'|'day'} [opts.part]  Which outing.
  */
-export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night', ref = null, best = null }) {
+/**
+ * A set of species against the best for that same set: each species' interest
+ * tonight, and the same with each at its region's best real chance (`refOf`,
+ * score-scale species). Every species in `ids` counts, so a target missing
+ * from a spot pulls it down; with no ids, the species on the spot's own list.
+ * Best: each species at its perfect-weather chance here, never above its
+ * region's best. Null when the set has none of this outing's animals.
+ */
+export function setScore(score, { part, speciesById, profiles, set, tripF = 1, vetoed = false }) {
+  const here = new Map(PART_GROUPS[part].flatMap((g) => score.groups[g]?.species ?? []).map((s) => [s.speciesId, s]));
+  const day = part === 'day';
+  const ids = (set.ids ?? [...here.keys()]).filter((id) => (speciesById.get(id)?.group === 'dusk') === day);
+  let now = 0;
+  let top = 0;
+  let bestI = 0;
+  for (const id of ids) {
+    const ref = set.refOf(id);
+    if (!(ref > 0)) continue;
+    const w = worthOf(speciesById.get(id), profiles.get(id));
+    const s = here.get(id);
+    now += w * Math.min(ref, s?.today ?? 0);
+    bestI += w * Math.min(ref, s?.bestDay ?? 0);
+    top += w * ref;
+  }
+  if (!(top > 0)) return null;
+  const sc = KIND_SCALE[part];
+  const n = 1 - Math.exp(-top / sc);
+  const ten = tenOf((1 - Math.exp(-now / sc)) * tripF, n);
+  return { ten, best: Math.max(ten, tenOf((1 - Math.exp(-bestI / sc)) * tripF, n)), count: ids.length };
+}
+
+export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night', ref = null, best = null, national = null, kindBest = null, set = null }) {
   let tonightI = 0;
   let placeI = 0;
   const parts = [];
+  const kindI = Object.fromEntries(KIND_PARTS[part].map((k) => [k, 0]));
   for (const id of PART_GROUPS[part]) {
     const g = score.groups[id];
     for (const s of g?.species ?? []) {
       const w = worthOf(speciesById.get(s.speciesId), profiles.get(s.speciesId));
       tonightI += w * s.today;
       placeI += w * s.bestDay;
+      const k = kindOfTaxon(speciesById.get(s.speciesId)?.taxon, part);
+      if (k in kindI) kindI[k] += w * s.today;
       parts.push({ speciesId: s.speciesId, group: g.id, worth: w, today: s.today, adds: w * s.today, ...(s.recent ? { recent: s.recent } : {}) });
     }
   }
@@ -153,13 +200,29 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   const { drive } = searchHours(km, spot?.difficulty?.level, gateWalk ?? 0);
   const { walk, hours, level } = searchHours(null, spot?.difficulty?.level, gateWalk ?? 0);
   const trip = hours / TRIP.maxSearchHours;
-  // A safety veto (gusts, storm, heavy rain) makes it a no-go night: 0, not
-  // a score carried by the spot's potential alone.
+  // A safety limit (gusts, storm, heavy rain) only warns: the score is still
+  // what the weather does to the animals (Lucas, 29 Dec 2026).
   const vetoed = partVetoes(score, part).length > 0;
-  const value = vetoed ? 0 : (PARTS.tonight * tonight + PARTS.place * place) * (PARTS.tripFloor + (1 - PARTS.tripFloor) * trip);
+  const tripF = PARTS.tripFloor + (1 - PARTS.tripFloor) * trip;
+  const value = (PARTS.tonight * tonight + PARTS.place * place) * tripF;
+  // Each kind tonight (value, with search time as for the whole), and out of 10 against the best for it anywhere.
+  const kinds = Object.fromEntries(Object.entries(kindI).map(([k, i]) => {
+    const v = (1 - Math.exp(-i / KIND_SCALE[part])) * tripF;
+    const n = national?.[part]?.[k];
+    return [k, { value: v, ten: n ? kindTen(v, n, part) : null, best: kindBest?.[k] ?? null }];
+  }));
+  // A set of species (Targets only, Unseen only): against the best for that same set (Lucas, 29 Dec 2026).
+  const forSet = set ? setScore(score, { part, speciesById, profiles, set, tripF, vetoed }) : null;
+  const names = Object.keys(kinds);
+  const balanced = names.every((k) => kinds[k].ten !== null) ? balancedTen(names.map((k) => kinds[k].ten), part) : null;
+  // The old reading against the region's own best nights: the go word and colour still follow it, so they say whether to go there (Lucas, 29 Dec 2026).
+  const goTen = ref ? tenOf(value, ref) : Math.floor(value * 100 + 1e-9) / 10;
+  if (forSet) return { part, ten: forSet.ten, goTen: forSet.ten, set: forSet, kinds, ref, best: forSet.best, value, parts: { tonight, place, trip }, interest: { tonight: tonightI, place: placeI }, top: parts.slice(0, 3), fresh: [], hours: Math.round(hours * 10) / 10, drive: Math.round(drive * 10) / 10, vetoed, gateWalk: null };
   return {
     part,
-    ten: ref ? tenOf(value, ref) : Math.floor(value * 100 + 1e-9) / 10,
+    ten: balanced !== null ? balanced : goTen,
+    goTen,
+    kinds,
     ref,
     best,
     value,
@@ -183,6 +246,9 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
  */
 export const bestTen = (site) => {
   // Never below today's own score: the best is a 98th percentile, so a rare night can pass it.
+  if (site.set) return Math.max(site.ten ?? 0, site.set.best);
+  // On the balanced scale `best` is already out of 10.
+  if (site.kinds && Object.values(site.kinds).every((k) => k.ten !== null) && site.best !== null && site.best !== undefined) return Math.max(site.ten ?? 0, site.best);
   if (site.best !== null && site.best !== undefined && site.ref) return Math.max(site.ten ?? 0, tenOf(site.best, site.ref));
   const v = site.parts.place * (PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip);
   return site.ref ? tenOf(v, site.ref) : Math.floor(v * 100 + 1e-9) / 10;

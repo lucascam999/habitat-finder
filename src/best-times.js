@@ -61,9 +61,9 @@ export function headline(rows, { nightUnsafe = false, floor = 0, when = 'tonight
   const spans = unsafe.map(spanText).join(' and ');
   if (!best) {
     if (!unsafe.length) return { title: `Nothing likely ${when}`, line: `No time ${when === 'tonight' ? 'this evening' : 'today'} gives a real chance.`, lead, bests: [] };
-    return { title: `No safe time ${when}`, line: `Over a safety limit ${spans}: ${worst}. The dashed line is how it looks if it eases.`, lead, bests: [] };
+    return { title: `Not advised ${when}`, line: `Over a safety limit ${spans}: ${worst}. The dashed line is what this weather does to the animals.`, lead, bests: [] };
   }
-  if (unsafe.length && nightUnsafe) return { title: `Not safe ${spans}`, line: `${worst[0].toUpperCase()}${worst.slice(1)}. The dashed line is how it looks if it eases. Forecasts shift, so check warnings before trusting the calmer hours.`, lead, bests: [] };
+  if (unsafe.length && nightUnsafe) return { title: `Not advised ${spans}`, line: `${worst[0].toUpperCase()}${worst.slice(1)}. The dashed line is what this weather does to the animals. Forecasts shift, so check warnings before trusting the calmer hours.`, lead, bests: [] };
   return { title: null, line: unsafe.length ? `Not safe ${spans}: ${worst}.` : '', lead, bests: [best] };
 }
 
@@ -214,7 +214,7 @@ export function bestTimesCard({ day, over: averaged, time = 'night', metric, kin
       const some = !bad && r.safe < r.total ? `${r.total - r.safe} of ${r.total} spots over a safety limit then, left out.` : null;
       slider.setAttribute('aria-valuetext', `${clockText(r.min)}, ${bad ? 'not safe at most spots' : score}`);
       read.replaceChildren(
-        el('div', { class: 'bt-now-row' }, el('b', {}, clockText(r.min)), bad ? el('span', { class: 'bt-bad' }, `Not safe: ${r.vetoes.map(vetoText).join(', ')}${plain ? '' : `. ${score} if it eases`}`) : el('b', { class: 'bt-val' }, score)),
+        el('div', { class: 'bt-now-row' }, el('b', {}, clockText(r.min)), bad ? el('span', { class: 'bt-bad' }, `Not advised: ${r.vetoes.map(vetoText).join(', ')}${plain ? '' : `. ${score}`}`) : el('b', { class: 'bt-val' }, score)),
         el('div', { class: 'meta' }, weatherText(r.point.inputs)),
         ...(some ? [el('div', { class: 'meta', 'data-bt-left-out': '' }, some)] : []),
         el('div', { class: 'meta' }, ...(who.length ? ['Most likely, chance at an average spot: ', ...speciesLinks(who)] : ['Nothing likely at this time'])));

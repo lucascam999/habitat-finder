@@ -14,7 +14,7 @@ import { anyOf, seasonOn } from './model.js';
 import { worthOf } from './site.js';
 import { DAY_GROUP } from './day.js';
 import { pct as shownPct } from './view.js';
-import { goForTen } from './scale.js';
+import { goForTen, hundred } from './scale.js';
 
 export const BANDS = [
   { fromPercentile: 0, word: "Don't bother" },
@@ -40,11 +40,16 @@ export function percentileIn(q, x, ps = null) {
 /** Band for a percentile (null: no forecast). */
 export function goLevel(pct, vetoed = false, unit = 'night') {
   if (pct === null || pct === undefined) return { level: 'na', word: 'No forecast', fill: 0, pct: null, why: 'No forecast yet' };
-  const p = vetoed ? 0 : pct;
-  const level = BANDS.filter((b) => p >= b.fromPercentile).length - 1;
+  const p = pct;
+  // Past a safety limit (wind, storm, heavy rain) the colour and word still come
+  // from the weather's real effect, never higher than Good, with a warning beside
+  // them (Lucas, 29 Dec 2026: not 0, not red).
+  const level = Math.min(vetoed ? BANDS.length - 2 : BANDS.length - 1, BANDS.filter((b) => p >= b.fromPercentile).length - 1);
   // Rounded down: 85 is better than 8 in 10, never 9 in 10 (that is Definitely go).
   const tens = p >= 95 ? 10 : Math.floor(p / 10 + 1e-9);
-  const why = vetoed ? `Safety veto ${unit === 'day' ? 'today' : 'tonight'} (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or flood rain)` : tens >= 10 ? `Among the best ${unit}s of the year` : `Better than ${tens} in 10 ${unit}s`;
+  const why = (tens >= 10 ? `Among the best ${unit}s of the year` : `Better than ${tens} in 10 ${unit}s`)
+    + (vetoed ? `. Over a safety limit (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or heavy rain): going out is not advised` : '');
+  if (vetoed) return { level, word: BANDS[level].word, fill: p / 100, pct: p, warn: true, why };
   return { level, word: BANDS[level].word, fill: p / 100, pct: p, why };
 }
 
@@ -102,20 +107,20 @@ export function nightOf(score) {
     if (!cond) continue;
     const vetoed = cond.vetoes.length > 0;
     const band = ctx.bands.get(gid);
-    const x = vetoed ? 0 : cond.activity * cond.detection * groupSeason(gid, score.date, profs);
+    const x = cond.activity * cond.detection * groupSeason(gid, score.date, profs);
     out.groups[gid] = { pct: band ? percentileIn(band.q, x) : null, vetoed };
     for (const s of g.species) {
       const sb = ctx.bands.get(s.speciesId) ?? band;
-      const pct = sb ? percentileIn(sb.q, vetoed ? 0 : s.season * s.weather) : null;
+      const pct = sb ? percentileIn(sb.q, s.season * s.weather) : null;
       out.species[s.speciesId] = { pct, vetoed, basis: ctx.bands.get(s.speciesId)?.basis ?? 'group' };
       if (pct === null) continue;
       const w = Math.max(1e-6, s.bestDay * worthOf(ctx.speciesById.get(s.speciesId), profs.get(s.speciesId)));
       if (gid === DAY_GROUP) {
         dayW += w;
-        dayP += w * (vetoed ? 0 : pct);
+        dayP += w * pct;
       } else if (NIGHT.includes(gid)) {
         wSum += w;
-        pSum += w * (vetoed ? 0 : pct);
+        pSum += w * pct;
         if (!vetoed) vetoedAll = false;
       }
     }
@@ -208,7 +213,7 @@ export function combine(night, spotPct, where = 'spots in range') {
   const tens = Math.floor(spotPct / 10 + 1e-9);
   const spotWhy = spotPct >= 90 ? `one of the best ${where}` : `better than ${tens} in 10 ${where}`;
   const level = Math.min(night.level, spot.level);
-  return { level, word: BANDS[level].word, fill: Math.min(night.fill, spotPct / 100), pct: Math.min(night.pct, spotPct), nightPct: night.pct, spotPct, why: `${night.unit === 'day' ? 'Day' : 'Night'}: ${night.why.charAt(0).toLowerCase()}${night.why.slice(1)}. Spot: ${spotWhy}` };
+  return { level, word: BANDS[level].word, fill: Math.min(night.fill, spotPct / 100), pct: Math.min(night.pct, spotPct), nightPct: night.pct, spotPct, ...(night.warn ? { warn: true } : {}), why: `${night.unit === 'day' ? 'Day' : 'Night'}: ${night.why.charAt(0).toLowerCase()}${night.why.slice(1)}. Spot: ${spotWhy}` };
 }
 
 /**
@@ -221,7 +226,9 @@ export function goFor(_chance, { group, speciesId, part = 'night', table = group
   const byDay = speciesId ? ctx.speciesById.get(speciesId)?.group === DAY_GROUP : group ? group === DAY_GROUP : part === 'day';
   const scale = speciesId || group ? scaleFor(night.date) : null;
   const own = speciesId ? night.species[speciesId] : group ? night.groups[group] : byDay ? night.day : { pct: night.overall, vetoed: night.overallVetoed };
-  const v = own && scale ? scale.night({ group, speciesId }) ?? own : own;
+  const fromScale = own && scale ? scale.night({ group, speciesId }) : null;
+  // A safety limit on the night itself always carries through (warning, never Definitely go).
+  const v = fromScale ? { ...fromScale, vetoed: Boolean(fromScale.vetoed || own?.vetoed) } : own;
   const g = { ...goLevel(v?.pct ?? null, v?.vetoed, byDay ? 'day' : 'night'), unit: byDay ? 'day' : 'night' };
   // No chance at all is never worth going, whatever the night (audit, 22 Dec).
   if (_chance === 0 && own?.vetoed) return { ...goLevel(0, true, byDay ? 'day' : 'night') };
@@ -244,7 +251,15 @@ export function goFor(_chance, { group, speciesId, part = 'night', table = group
 export function siteGo(site) {
   const part = site?.part ?? 'night';
   const placePct = spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place);
-  return { ...goForTen(site?.ten ?? 0, { vetoed: Boolean(site?.vetoed), unit: part }), placePct };
+  // The word and colour follow the number shown, so the same score is always the
+  // same colour (PR 279). The lifted national scale (scale.js) keeps the best Sydney
+  // nights high, so they did not drop when it came in (Lucas, 29 Dec 2026).
+  const vetoed = Boolean(site?.vetoed);
+  const go = goForTen(site?.ten ?? 0, { vetoed, unit: part });
+  const ten = site?.ten ?? 0;
+  const why = vetoed ? go.why : site?.set ? `${hundred(ten)} out of 100 for the species picked, where 100 is about their best ${part}s around here`
+    : `${hundred(ten)} out of 100, where 100 is about the best ${part}s in Australia for every kind of animal at once`;
+  return { ...go, fill: ten / 10, pct: ten * 10, why, placePct };
 }
 
 /**

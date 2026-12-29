@@ -35,7 +35,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Score past nights in every region
-        run: node scripts/fit-score-scale.mjs --minutes 150 ${{ github.event_name == 'push' && '--missing' || '' }}
+        run: node scripts/fit-score-scale.mjs --minutes 150 --national ${{ github.event_name == 'push' && '--missing' || '' }}
       - name: Unit and data tests
         run: npm run test:unit
       - name: Commit if anything changed

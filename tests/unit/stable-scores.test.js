@@ -192,7 +192,8 @@ for (const [clock, now, dayFits] of [['midday', NOW - 7 * 3600000, true], ['7pm,
     // All leaves the day out once a day trip no longer fits before sunset.
     const [day, night] = [f.time === 'day' || (f.time === 'all' && (dayFits || gateOpen)), f.time !== 'day'];
     if (f.group !== 'all') return Math.max(day ? kind(['dusk']) : 0, night && !(gateOpen && !dayFits && f.time === 'all') ? kind(['frogs', 'snakes', 'geckos']) : 0);
-    const site = (time) => scorer.site(s.id, kmBetween(f.origin, s.location), time).value;
+    // Ranked on the score shown, ties on the value under it.
+    const site = (time) => { const x = scorer.site(s.id, kmBetween(f.origin, s.location), time); return x.ten + Math.min(1, x.value) * 1e-3; };
     return Math.max(day ? site('day') : 0, night && !(s.openHoursOnly && f.time === 'all') ? site('night') : 0);
   };
   const filters = [

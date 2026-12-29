@@ -20,3 +20,9 @@ test('a picked species leads, with the other filters after it', () => {
 });
 
 test('no animal filter, no words for it', () => assert.equal(animalsText(F), ''));
+
+test('Targets only says how many targets count in this search', () => {
+  assert.equal(animalsText({ targetsOnly: true, group: 'all', targetsInUse: 4, targetsAll: 6 }), 'target species (4 of 6)');
+  assert.equal(animalsText({ targetsOnly: true, group: 'snakes', targetsInUse: 2, targetsAll: 2 }), 'target snakes (2)');
+  assert.equal(animalsText({ group: 'all', targetsInUse: 2 }), '');
+});
