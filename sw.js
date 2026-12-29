@@ -55,9 +55,11 @@ async function sameOrigin(req) {
     const hit = await savedAnswer(req);
     if (hit) return hit;
   }
+  let asked;
   try {
     for (const wait of [...REFUSED_MS, 0]) {
-      const res = await withTimeout(fetch(req), STALL_MS);
+      asked = fetch(req);
+      const res = await withTimeout(asked, STALL_MS);
       if (res.status !== 429 && res.status < 500) return res;
       const hit = await savedAnswer(req, true);
       if (hit || !wait) return hit || res;
@@ -68,6 +70,8 @@ async function sameOrigin(req) {
     const hit = await savedAnswer(req);
     if (hit) return hit;
     if (req.mode === 'navigate' && self.location.search === '?app') return noSignalPage();
+    // A slow photo with no copy here: let it finish. Giving up left a broken picture on the page.
+    if (err.message === 'stalled' && req.destination === 'image') return asked;
     throw err;
   }
 }

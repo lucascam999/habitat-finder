@@ -115,15 +115,35 @@ export function daySpan(score) {
 /** Search hours for a day or a night out. */
 export const windowText = (part, score = null) => (part === 'day' ? daySpan(score) : '8 to 11pm');
 
-/** Short weather line for a night, from nightInputs (frogs window). */
-export function weatherLine(w) {
+/** Gusts from here up are named on the day strip; the app's safety limit is the same number. */
+const GUSTY = 40;
+const RAIN_MM_H = 0.2; // matched rain reported at airports best (docs/research/forecast-check.md)
+const PAST_MM = 5; // three days' rain worth a mention
+
+/**
+ * The day strip's few words: what the weather does while out, and rain already
+ * on the ground, kept apart so a rainless night after rain never reads as wet.
+ * @param {object|null} w  nightInputs for the hours out
+ * @param {{ storm?: number }} o  storms likely (2) or possible (1) near some spots; a night they rule out says so itself
+ * @returns {{ temp: string, word: string, past: string }}
+ */
+export function dayWords(w, { storm = 0 } = {}) {
+  if (!w) return { temp: '', word: 'no forecast', past: '' };
+  const wet = w.rainDuring != null && w.rainDuring >= RAIN_MM_H;
+  const word = storm ? 'storm risk' : wet ? 'rain' : w.gustMax >= GUSTY ? 'gusty' : 'dry';
+  return { temp: w.tempWindow != null ? `${Math.round(w.tempWindow)}\u00b0` : '', word, past: w.rain72 >= PAST_MM ? `${Math.round(w.rain72)} mm lately` : '' };
+}
+
+/** Weather for the hours out, in words that say what each number is. w: nightInputs. */
+export function weatherLine(w, { day = false } = {}) {
   if (!w) return 'No forecast';
   const bits = [];
-  if (w.tempWindow != null) bits.push(`${Math.round(w.tempWindow)} C`);
+  const deg = (t) => `${Math.round(t)}\u00b0`;
+  if (w.tempWindow != null) bits.push(`${deg(w.tempWindow)} ${day ? 'while out' : 'after dark'}${w.dayMax != null ? ` (${deg(w.dayMax)} at its hottest)` : ''}`);
+  if (w.rainDuring != null) bits.push(w.rainDuring >= RAIN_MM_H ? `rain up to ${w.rainDuring} mm an hour` : 'dry while out');
+  if (w.rain72 != null && w.rain72 >= PAST_MM) bits.push(`${Math.round(w.rain72)} mm in the 3 days before`);
+  if (w.gustMax != null) bits.push(`gusts ${Math.round(w.gustMax)} km/h`);
   if (w.rhWindow != null && w.rhWindow >= 80) bits.push('humid');
-  if (w.rainDuring != null && w.rainDuring >= 0.5) bits.push(`rain ${w.rainDuring} mm/h`);
-  if (w.rain72 != null && w.rain72 >= 5) bits.push(`${Math.round(w.rain72)} mm in 3 days`);
-  if (w.gustMax != null && w.gustMax >= 40) bits.push(`gusts ${Math.round(w.gustMax)} km/h`);
   return bits.join(', ');
 }
 
@@ -132,4 +152,12 @@ export function dayLabel(date, today) {
   if (date === today) return { day: 'Today', num: '' };
   const d = new Date(`${date}T12:00:00Z`);
   return { day: d.toLocaleDateString('en-AU', { weekday: 'short', timeZone: 'UTC' }), num: String(d.getUTCDate()) };
+}
+
+/** How old a forecast is, in words. */
+export function ageWords(ms) {
+  const min = Math.max(0, Math.round(ms / 60000));
+  if (min < 50) return min < 2 ? 'just now' : `${min} minutes ago`;
+  const h = Math.round(min / 60);
+  return h < 48 ? `${h} hour${h === 1 ? '' : 's'} ago` : `${Math.round(h / 24)} days ago`;
 }

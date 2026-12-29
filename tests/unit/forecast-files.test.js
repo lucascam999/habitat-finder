@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cellsToAsk, layStorms, packFeed, stormEveryHours, stormsFrom, stormsIn, sunsetLabel, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
+import { cellsToAsk, layStorms, packFeed, runLabel, stormEveryHours, stormsFrom, stormsIn, sunsetLabel, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
 import { stormLevel } from '../../src/scoring/storms.js';
 
 const DIR = fileURLToPath(new URL('../../scripts/forecast', import.meta.url));
@@ -24,17 +24,57 @@ test('a spot reads the nearest square unless that is sea or far off its height',
   assert.equal(pick([-999, -999, -999], 0), 0);
 });
 
-test('heights, humidity and rounding follow the web service', () => {
-  const a = py(`n = 48
-raw = {'temperature_2m': [20.0] * n, 'dew_point_2m': [10.0] * n, 'precipitation': [0.25] * n, 'wind_u_component_10m': [3.0] * n, 'wind_v_component_10m': [4.0] * n, 'wind_gusts_10m': [10.0] * n, 'cloud_cover': [55.0] * n, 'temperature_2m_min': [19.0] * n}
+const RAW = `n = 48
+main = {'temperature_2m': [20.0] * n, 'dew_point_2m': [10.0] * n, 'precipitation': [0.25] * n, 'wind_u_component_10m': [3.0] * n, 'wind_v_component_10m': [4.0] * n, 'wind_gusts_10m': [10.0] * n, 'temperature_2m_min': [19.0] * n}
+other = {'temperature_2m': [22.0] * n, 'relative_humidity_2m': [73.0] * n, 'precipitation': [0.75] * n, 'wind_gusts_10m': [12.0] * n}
 labels = [f'2026-12-{26 + i // 24}T{i % 24:02d}:00' for i in range(n)]
-print(json.dumps(answer(raw, 300, 100, labels, 39600)))`);
+night = [22.0] * n
+show = lambda b: print(json.dumps(answer(b, [55.0] * n, 100, labels, 39600)))
+`;
+
+test('one forecast alone: heights, humidity and rounding follow the web service', () => {
+  const a = py(`${RAW}show(blend([series(main, 300, 100)], night))`);
   assert.equal(a.hourly.temperature_2m[0], 21.3); // 200 m lower than its square
   assert.equal(a.hourly.relative_humidity_2m[0], 53);
   assert.equal(a.hourly.wind_speed_10m[0], 18);
   assert.equal(a.hourly.wind_gusts_10m[0], 36);
   assert.equal(a.hourly.precipitation[0], 0.3);
   assert.deepEqual(a.daily, { time: ['2026-12-26', '2026-12-27'], temperature_2m_min: [20.3, 20.3], precipitation_sum: [6, 6] });
+});
+
+test('several forecasts are averaged, with gusts brought back up and cool days warmed', () => {
+  const a = py(`${RAW}show(blend([series(main, 100, 100), series(other, 100, 100)], night))`);
+  assert.equal(a.hourly.temperature_2m[0], 21);
+  assert.equal(a.hourly.relative_humidity_2m[0], 63); // 53 and 73
+  assert.equal(a.hourly.precipitation[0], 0.5);
+  assert.equal(a.hourly.wind_speed_10m[0], 18); // ICON's wind is not used
+  assert.equal(a.hourly.wind_gusts_10m[0], 45.5); // 36 and 43.2, times 1.15
+  assert.equal(a.daily.temperature_2m_min[0], 20);
+  const noon = py(`${RAW}show(blend([series(main, 100, 100), series(other, 100, 100)], [12.0] * n))`);
+  assert.equal(noon.hourly.temperature_2m[0], 21.5);
+});
+
+test('hours another forecast does not reach, and gusts ECMWF gives for 3 hours at once', () => {
+  const a = py(`${RAW}other = {k: xs[:24] + [math.nan] * 24 for k, xs in other.items()}\nshow(blend([series(main, 100, 100), series(other, 100, 100)], night, 9))`);
+  assert.equal(a.hourly.temperature_2m[30], 20);
+  assert.equal(a.hourly.wind_gusts_10m[9], 45.5);
+  assert.equal(a.hourly.wind_gusts_10m[10], 49.7); // the other one's 43.2 alone, times 1.15
+  assert.equal(a.hourly.wind_gusts_10m[30], 36);
+});
+
+test('both sides name the model runs alike, and a forecast that has stopped coming is left out', () => {
+  const now = Date.parse('2026-12-29T07:00:00Z');
+  const [a, b, old] = ['2026-12-29T00:00Z', '2026-12-28T18:00Z', '2026-11-30T12:00Z'].map((t) => Date.parse(t) / 1000);
+  assert.equal(runLabel([a, a, b], now), '2026-12-29T00:00Z 2026-12-29T00:00Z 2026-12-28T18:00Z');
+  assert.equal(runLabel([a, old, null], now), '2026-12-29T00:00Z none none');
+  assert.equal(runLabel([null, a, b], now), null);
+  assert.equal(py(`print(json.dumps(runs_of({MAIN: {'last_run_initialisation_time': ${a}}, UK: {'last_run_initialisation_time': ${b}}})))`), '2026-12-29T00:00Z none 2026-12-28T18:00Z');
+});
+
+test('an even grid finds the points round a place', () => {
+  const around = py('print(json.dumps(on_grid(UK_GRID, 2560, -33.7, 151.1)))');
+  assert.equal(new Set(around.map((q) => q[0])).size, 9);
+  assert.ok(Math.min(...around.map((q) => q[1])) < 9);
 });
 
 const time = ['2026-12-26T19:00', '2026-12-26T20:00', '2026-12-26T21:00'];

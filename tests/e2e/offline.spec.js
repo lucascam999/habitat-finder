@@ -227,3 +227,17 @@ test('offline: with a signal too weak to answer, the saved app opens after one w
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   expect(Date.now() - from).toBeLessThan(13000);
 });
+
+test('a slow photo with no copy on the phone still arrives', async ({ page, context }) => {
+  await context.route(/data\/explore\/slow\.png/, async (r) => { await new Promise((done) => setTimeout(done, 8500)); await r.fulfill({ contentType: 'image/png', body: BLANK_PNG }); });
+  await page.goto('/index.html?data=tests/fixtures/good');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  expect(await page.evaluate(() => new Promise((done) => {
+    const img = new Image();
+    img.onload = () => done('there');
+    img.onerror = () => done('broken');
+    img.src = 'data/explore/slow.png';
+  }))).toBe('there');
+});

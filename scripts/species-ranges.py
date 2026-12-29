@@ -96,12 +96,14 @@ BOXES = [
     (-23.0, -21.6001, 113.4, 114.5999),  # Western Australia: Cape Range (28 Dec)
     (-23.2, -21.0001, 116.4, 119.1999),  # Western Australia: Karijini and Millstream (28 Dec)
     (-29.2, -28.2001, 143.6, 145.1999),  # Currawinya and Hungerford (28 Dec)
+    (-23.0, -22.2001, 142.4, 143.5999),  # Bladensburg, Winton (28 Dec)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
 ASK = 25  # boxes in one question: the Atlas refuses a longer address
 # Names the Atlas still files some of our species under.
 ALSO = {
+    'colletts-snake': ['Pseudechis collettii'],  # the Atlas spells it with a double i
     'spotted-thighed-frog': ['Litoria cyclorhyncha'], 'diamond-python': ['Morelia spilota'], 'whites-skink': ['Liopholis whitii'],
     'southern-stuttering-frog': ['Mixophyes balbus'], 'three-toed-earless-skink': ['Hemiergis decresiensis'],
     'screaming-tree-frog': ['Litoria dentata'], 'snake-eyed-skink': ['Cryptoblepharus virgatus'],

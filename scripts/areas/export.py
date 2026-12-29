@@ -26,7 +26,7 @@ def main(src, out):
     table(out + '-published-not-found.csv', 'name,park,lat,lng,km_from_centre,distance,grade,url',
           [[r['name'], r.get('park'), r['lat'], r['lng'], min(r['kmFrom']), r.get('distance'), r.get('grade'), r['url']] for r in d.get('publishedNotFound', [])])
     table(out + '-coverage.csv', 'name,kind,status,why_left_out,lat,lng,km_from_centre,track_m,track_in_bush_m,habitat_score,band',
-          [[p['name'], p['kind'], p['status'], p.get('why', '') if p['status'] == 'left out' else '', *p['at'], min(p['kmFrom']), p['trackM'], p['bushTrackM'], p['habitatScore'], band(p['at'])] for p in d['places']])
+          [[p['name'], p['kind'], p['status'], p.get('why', '') if p['status'] in ('left out', 'waiting') else '', *p['at'], min(p['kmFrom']), p['trackM'], p['bushTrackM'], p['habitatScore'], band(p['at'])] for p in d['places']])
     # Named tracks and quiet roads the search saw but made no spot from, for a person to look down.
     table(out + '-trails-not-listed.csv', 'name,lat,lng,bush_m,cliff_m,meets_road', [[t['name'], *t['at'], t['bushM'], t.get('cliffM', ''), t.get('meetsRoad', '')] for t in d.get('trailsNotListed', [])])
     table(out + '-roads-not-listed.csv', 'name,lat,lng,km,bush_pct,both_sides_pct', [[x['name'], *x['at'], x['km'], x['bushPct'], x['bothSidesPct']] for x in d.get('roadsNotListed', [])])

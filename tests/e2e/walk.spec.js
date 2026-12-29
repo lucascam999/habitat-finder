@@ -55,6 +55,8 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -33.7193, longitude: 151.1501, accuracy: 6 });
   await openLog(page);
+  // A stop of my own at this spot shows while I walk it.
+  await page.evaluate(() => localStorage.setItem('hf.myStops.v1', JSON.stringify({ a: { spotId: 'darri-track', type: 'flip', name: '', lat: -33.7195, lng: 151.1503, via: 'gps', seenOn: '2026-12-29', at: 1 } })));
   await pickWhere(page, 'darri-track');
   await page.getByRole('button', { name: 'Start walk' }).click();
   const panel = page.locator('.wk-panel');
@@ -63,6 +65,7 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   await expect(page.locator('#map .hf-me')).toHaveCount(1);
   await expect(page.locator('#map .hf-route.on')).toHaveCount(1);
   expect(await page.locator('#map .hf-pin.stop').count()).toBeGreaterThan(3);
+  await expect(page.locator('#map .hf-my-stop')).toHaveText('A');
   await expect(page.locator('#wk-gps')).toContainText('good to 6 m');
   // The dot sits in the part of the map left showing.
   const dot = await page.locator('#map .hf-me').boundingBox();
@@ -90,6 +93,7 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   await expect(page.locator('#wk-gps')).toContainText('good to 8 m');
   await expect(page.locator('[data-wk-finish]')).toHaveText('Tap again');
   await page.locator('[data-wk-finish]').click();
+  await expect(page.locator('#map .hf-my-stop')).toHaveCount(0);
   await expect(page.locator('[data-rv="score"] .rv-g')).not.toHaveCount(0);
   await expect(page.locator('[data-rv="score"]')).toContainText('when you set out');
   // A walk just finished asks what it was like.
