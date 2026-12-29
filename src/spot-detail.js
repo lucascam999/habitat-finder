@@ -7,10 +7,12 @@
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
 import { speciesLink, speciesLinks } from './species-link.js';
+import { stopLooks } from './stops.js';
 import { outByMin, sydneyDst } from './gate-hours.js';
 import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
 import { crocodileWarning } from './crocodiles.js';
+import { cautionsFor } from './cautions.js';
 import { hasLines } from './route-lines.js';
 import { directionsUrl, pinUrl, routeMapUrl } from './google-maps.js';
 import { kmBetween } from './data.js';
@@ -132,27 +134,6 @@ export function speciesByZone(spot, speciesById) {
 
 const STOP_KIND = { walk: 'Walk', crossing: 'Creek crossing', 'road-crossing': 'Creek under the road', waterfall: 'Waterfall', creekside: 'Creekside', rock: 'Rock walls', habitat: 'Habitat', site: 'Aboriginal site', note: 'Note' };
 
-/**
- * Night targets worth looking for at a stop: the spot's targets in zones of
- * the stop's habitat, likely first. Creek stops also take frogs from any zone,
- * since frogs call from the water wherever the zone line falls.
- */
-export function stopTargets(spot, stop, speciesById, max = 4) {
-  if (stop.kind === 'note' || stop.kind === 'site') return [];
-  const seen = new Map();
-  for (const z of spot.zones) {
-    for (const t of z.targets) {
-      if (t.group === 'dusk') continue;
-      const fits = z.habitat === stop.habitat || (stop.habitat === 'wetland-creek' && t.group === 'frogs');
-      if (!fits) continue;
-      const rank = LIKELY_ORDER[t.likelihood];
-      if (!seen.has(t.speciesId) || seen.get(t.speciesId) > rank) seen.set(t.speciesId, rank);
-    }
-  }
-  return [...seen.entries()].sort((a, b) => a[1] - b[1]).slice(0, max)
-    .map(([id]) => ({ id, name: speciesById.get(id)?.commonName ?? id }));
-}
-
 /** Highlight one stop in the list (from a list tap or a map pin tap). */
 export function markStop(root, n, scroll = false) {
   let hit = null;
@@ -167,7 +148,7 @@ export function markStop(root, n, scroll = false) {
   return hit;
 }
 
-const STOP_COUNT = { walk: ['walk to park and do', 'walks to park and do'], crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'], site: ['place to stop and look', 'places to stop and look'] };
+const STOP_COUNT = { walk: ['walk to park and do', 'walks to park and do'], crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'], pond: ['pond or lake', 'ponds or lakes'], swamp: ['swamp', 'swamps'], habitat: ['stretch of bush', 'stretches of bush'], site: ['place to stop and look', 'places to stop and look'] };
 
 /** "2 creek crossings, 3 rock walls": what the route's stops add up to. Notes are left out. */
 export function stopSummary(stops) {
@@ -522,6 +503,12 @@ export function renderSpotDetail(root, ctx) {
     el('div', { class: 'gate-title' }, croc.title),
     el('div', {}, croc.where),
     el('div', {}, `${croc.text} `, el('a', { href: croc.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'))));
+  const cautions = cautionsFor(spot);
+  const cautionLine = (c) => `${c.where}${c.text ? ` ${c.text}` : ''} `;
+  const cautionLink = (c) => (c.source ? el('a', { href: c.source.url, target: '_blank', rel: 'noopener' }, 'Source') : null);
+  for (const c of cautions.dangers) parts.push(el('div', { class: 'gate-warn', role: 'note', 'data-caution': c.kind },
+    el('div', { class: 'gate-title' }, c.title),
+    el('div', {}, cautionLine(c), cautionLink(c))));
   const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
@@ -530,6 +517,9 @@ export function renderSpotDetail(root, ctx) {
       ctx.outside.walked && ctx.onShowAfterGate ? afterGateButton(ctx) : null,
       el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate')) : null,
     gate.level === 'warn' ? gateBackup(ctx) : null));
+  // One box for all of these, so the page stays short.
+  if (cautions.notes.length) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-cautions': '' },
+    ...cautions.notes.map((c) => el('div', { 'data-caution': c.kind }, el('b', {}, `${c.title}. `), cautionLine(c), cautionLink(c)))));
   const road = roadInNote(spot);
   if (road) parts.push(el('div', { class: `gate-warn note${road.strong ? '' : ' plain'}`, role: 'note', 'data-road-in': spot.parking.roadIn.level },
     el('div', { class: 'gate-title' }, road.title),
@@ -604,13 +594,13 @@ export function renderSpotDetail(root, ctx) {
       const list = el('ol', { class: 'sd-stops' });
       const said = new Map(); // text already shown, so repeat stops stay short
       for (const st of stops) {
-        const look = stopTargets(spot, st, speciesById);
+        const looks = stopLooks(spot, st, { mode: o.mode, speciesById, places: ctx.stopPlaces, month: ctx.today ? Number(ctx.today.slice(5, 7)) : null });
         const li = el('li', { 'data-stop': String(st.n), 'data-kind': st.kind || 'note', tabindex: '0', role: 'button', 'aria-label': `Show stop ${st.n} on the map: ${st.title}` },
           el('span', { class: `sd-pin k-${st.kind || 'note'}` }, String(st.n)),
           el('div', {},
             el('div', { class: 'name' }, st.title),
             el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
-            look.length ? el('div', { class: 'sd-look' }, 'Look for: ', ...speciesLinks(look)) : null,
+            ...looks.map((l) => el('div', { class: 'sd-look' }, `${l.label}: `, ...speciesLinks(l.animals))),
             st.source ? stopLink(st.source.url, 'About this place') : null,
             st.walkId ? walkStopExtra(st, ctx) : null,
             // Shown on the chosen stop only, so a long list stays easy to read (styles.css).
@@ -621,7 +611,7 @@ export function renderSpotDetail(root, ctx) {
         li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
         list.append(li);
       }
-      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Creek stops come from mapped watercourses, rock stops from steep ground on the contour map. Check on the night.`), list));
+      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Water stops come from mapped creeks, ponds and swamps, rock stops from steep ground on the contour map, bush stops from the habitat map. Nobody has checked for logs or leaves there: look on the night.`), list));
     }
   } else {
     parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },
