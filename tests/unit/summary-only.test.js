@@ -1,7 +1,7 @@
-// A source we have only a summary of (its abstract, or a summary of a report that
-// would not open whole) says "summary only" where it is listed: on a species page
-// and in the park lists of Species expected at this site. The label goes once the
-// whole text is read and the facts are marked read: full (29 Dec 2026).
+// Which sources we have only a summary of (its abstract, or a summary of a report
+// that would not open whole) is kept in the data and counted here, but not shown in
+// the app (Lucas, 29 Dec 2026). It clears once the whole text is read and the facts
+// are marked read: full.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';

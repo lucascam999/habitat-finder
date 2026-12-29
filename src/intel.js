@@ -780,7 +780,7 @@ export function renderIntel(root, data, ctx = {}) {
     const guide = venomGuide(id, data['venom-guide']);
     const venomPart = guide && section('Venom and fangs', ...venomAndFangs(id, guide));
     venomPart?.classList.add('in-venom-part');
-    const sources = el('ul', { class: 'in-sources' }, ...lifeSources(p, allSources(p, sp, guide)).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, `${s.summaryOnly ? ' summary only,' : ''} checked ${s.checked}`))));
+    const sources = el('ul', { class: 'in-sources' }, ...lifeSources(p, allSources(p, sp, guide)).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
     const isTarget = targets.has(id);
     const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, targetIcon(), isTarget ? ' Target' : ' Make it a target');
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });

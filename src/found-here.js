@@ -209,7 +209,7 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
           meta(`${nightsLine(f, 'atlas')} From `, link(ATLAS_PAGE, 'state wildlife atlases and museums'), ', shared through the Atlas of Living Australia.')) : null,
         f.park.length ? fold('park', 'Park and reserve lists', `Somewhere in the park, not always near this ${beside}`, f.park.length,
           ...blocks.map((rows) => el('div', { class: 'fh-block' },
-            meta(`${rows[0].place}, from `, link(rows[0].source.url, rows[0].source.title), rows[0].source.summaryOnly ? ' (summary only)' : ''),
+            meta(`${rows[0].place}, from `, link(rows[0].source.url, rows[0].source.title)),
             list(rows.map((r) => row(r, partOf(r), word(yearWords(r))))))),
           doubted.length ? el('div', { class: 'fh-block' }, el('div', { class: 'label' }, 'Older records in doubt'), list(doubted.map((r) => row(r, partOf(r), word(yearWords(r)), quote(r))))) : null) : null,
         failed ? meta('No signal to load the park survey lists.') : null
