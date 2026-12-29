@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { keepUp, toRecord, feedFor, matchSpecies, daysBack, besideWalk, forScores } from '../../scripts/sightings-feed.mjs';
 import { areaUrl, newBySpot } from '../../scripts/new-sightings.mjs';
-import { turnOf } from '../../scripts/sightings-turn.mjs';
+import { turnOf, unread } from '../../scripts/sightings-turn.mjs';
 import { feedText } from '../../scripts/records/carry-over.mjs';
 import { troubles } from '../../scripts/sightings-health.mjs';
 import { feedBySpecies, speciesLine, ago, clock, readNew, withNew, checkedWords } from '../../src/sightings.js';
@@ -173,4 +173,12 @@ test('daily read: the file has a line for each spot and reads the same', () => {
   assert.deepEqual(JSON.parse(feedText(file)), file);
   assert.equal(feedText(file).trimEnd().split('\n').length, 4);
   assert.deepEqual(JSON.parse(feedText({ ...file, spots: [] })).spots, []);
+});
+
+test('daily read: spots with no sightings yet are found, and many of them raise the alarm', () => {
+  assert.deepEqual(unread([{ id: 'a' }, { id: 'b' }], [{ id: 'a' }]), ['b']);
+  const now = Date.parse('2026-12-27T02:00:00Z');
+  const fine = { checkedAt: '2026-12-27T00:00:00Z', daily: '2026-12-27', now, spots: 1000 };
+  assert.deepEqual(troubles({ ...fine, missing: 40 }), []);
+  assert.match(troubles({ ...fine, missing: 600 })[0], /600 of 1000 spots/);
 });

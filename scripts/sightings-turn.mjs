@@ -5,7 +5,13 @@
 // changed since the day before, from a few requests for the whole country, and
 // are read in full when their turn comes: every 3 days at 3,000 spots, every
 // 10 at 10,000.
-import { readFileSync } from 'node:fs';
+//
+// The job works through its turn a batch at a time and saves each one
+// (sightings-daily.sh), so a run that is cut off loses one batch, not the day.
+//
+//   node scripts/sightings-turn.mjs --out <ids.json> [--count 150] [--before-today]   the next batch
+//   node scripts/sightings-turn.mjs --out <ids.json> --missing       only spots with no feed yet
+import { readFileSync, writeFileSync } from 'node:fs';
 
 /** Judgement call: about 8,500 requests, which leaves room for the other jobs that ask iNaturalist. */
 export const SPOTS_A_DAY = 1150;
@@ -21,5 +27,27 @@ export function turnOf(spots, read, count = SPOTS_A_DAY) {
   return new Set([...spots].sort((a, b) => (at(a) < at(b) ? -1 : at(a) > at(b) ? 1 : a.id < b.id ? -1 : 1)).slice(0, count).map((s) => s.id));
 }
 
-/** Today's turn, the same for each script of the job: the last of them (local-records.mjs) is what moves it on. */
-export const readTurn = (spots, root = new URL('../', import.meta.url)) => turnOf(spots, JSON.parse(readFileSync(new URL('data/local-records.json', root), 'utf8')).spots);
+/** Spots data/sightings.json has nothing for: added since it was last read. */
+export const unread = (spots, feeds) => { const have = new Set(feeds.map((f) => f.id)); return spots.filter((s) => !have.has(s.id)).map((s) => s.id); };
+
+const json = (f, root) => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
+/** The spots to read in full now, the same for each script of the job: the batch the job picked, else a whole day's. */
+export const readTurn = (spots, root = new URL('../', import.meta.url)) => (process.env.SIGHTINGS_TURN
+  ? new Set(JSON.parse(readFileSync(process.env.SIGHTINGS_TURN, 'utf8')))
+  : turnOf(spots, json('data/local-records.json', root).spots));
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const { sync } = await import('./records/sync.mjs');
+  sync();
+  const arg = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : null);
+  const root = new URL('../', import.meta.url);
+  const spots = json('data/spots.json', root).spots;
+  const missing = unread(spots, json('data/sightings.json', root).spots);
+  const read = json('data/local-records.json', root).spots;
+  // On a small list the day's turns would come round again: --before-today leaves out what was read today.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+  const done = new Set(process.argv.includes('--before-today') ? read.filter((r) => r.asOf >= today).map((r) => r.id) : []);
+  const ids = process.argv.includes('--missing') ? missing : [...turnOf(spots.filter((s) => !done.has(s.id)), read, Number(arg('--count') ?? SPOTS_A_DAY))];
+  writeFileSync(arg('--out'), JSON.stringify(ids));
+  console.log(`${ids.length} spots picked of ${spots.length}, ${missing.length} have no sightings yet`);
+}
