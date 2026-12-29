@@ -573,10 +573,10 @@ test('map: the line above the cards names every filter that is on', async ({ pag
   await page.locator('#unseen-only').click();
   await expect(label).toHaveText('Top 10: unseen species, walks and cruises, night, any difficulty');
   await page.locator('#targets-only').click();
-  await expect(label).toHaveText('Top 10: unseen target species, walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10: unseen target species (1), walks and cruises, night, any difficulty');
   await page.locator('#new-only').click();
   await page.locator('[data-toggle="group"] [data-value="frogs"]').click();
-  await expect(label).toHaveText('Top 10: new spots, unseen target frogs, walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10: new spots, unseen target frogs (1), walks and cruises, night, any difficulty');
   await page.locator('[data-filter-reset]').click();
   await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
 });

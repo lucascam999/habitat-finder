@@ -39,7 +39,7 @@ import { showWelcome } from './welcome.js';
 import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
-import { EFFORT_TEXT, MODE_TEXT, filtersText } from './filter-names.js';
+import { EFFORT_TEXT, MODE_TEXT, animalsText, filtersText } from './filter-names.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
@@ -1178,7 +1178,7 @@ function scoresFor(spot, full, site, species) {
   return {
     score, sites, taxonOf, bestOf: (table) => scorer.bestChance(spot, table), start: spotBox,
     // The top row names what is scored (Lucas, 29 Dec 2026: not "All animals" with a filter on).
-    allLabel: currentFilter.targetsOnly ? (currentFilter.unseen ? 'Unseen targets' : 'Your targets') : currentFilter.unseen ? 'Unseen species' : 'All animals',
+    allLabel: ((t) => (t ? t[0].toUpperCase() + t.slice(1) : 'All animals'))(animalsText({ unseen: currentFilter.unseen, targetsOnly: currentFilter.targetsOnly, group: 'all' })),
     weatherBestOf: (key) => scorer.weatherBest(spot, key),
     onPick: (box) => { spotBox = { id: spot.id, ...box, only: spotBox.only }; },
     onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
@@ -1606,7 +1606,7 @@ function noSpotsForTarget(f, data) {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, filtersText(f));
+  if (!sp) return el('div', { class: 'label' }, filtersText(f.targetsOnly ? { ...f, targetsInUse: targetsInUse(f).length, targetsAll: starred.length } : f));
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', {}, el('div', { class: 'target-head' },

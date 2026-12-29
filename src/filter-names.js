@@ -6,11 +6,17 @@ export const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road
 export const TIME_TEXT = { day: 'day', night: 'night', all: 'day and night' };
 export const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
-/** Which animals the scores are for: "unseen target snakes". Empty when it is every animal. */
+/**
+ * Which animals the scores are for: "unseen target snakes". Empty when it is
+ * every animal. With `targetsInUse` (the targets found within the search and
+ * ticked), Targets only says how many: "target species (4 of 6)".
+ */
 export function animalsText(f) {
   const kind = FILTER_KINDS.find((k) => k.id === f.group);
   const only = [f.unseen && 'unseen', f.targetsOnly && 'target'].filter(Boolean);
-  return kind || only.length ? [...only, kind ? kind.label.toLowerCase() : 'species'].join(' ') : '';
+  const text = kind || only.length ? [...only, kind ? kind.label.toLowerCase() : 'species'].join(' ') : '';
+  const n = f.targetsOnly && Number.isFinite(f.targetsInUse) ? ` (${f.targetsInUse}${Number.isFinite(f.targetsAll) && f.targetsAll !== f.targetsInUse ? ` of ${f.targetsAll}` : ''})` : '';
+  return text + n;
 }
 
 /** Every filter that is on, in one line. `species` is the one picked with Target, if any. */
