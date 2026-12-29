@@ -1,0 +1,61 @@
+name: Recently
+
+# What the last-7-nights card on Today needs from before (scripts/recently.mjs):
+# every afternoon the score each spot is given for tonight and by day tomorrow,
+# before anyone goes out, and the weather of the nights just gone. The files live
+# alone on the `recently` branch, one per area, one commit, replaced each time,
+# so nothing is added to main and nothing deploys. No AI, no secrets, nobody's walks.
+#
+# Set for 3:17pm Sydney because GitHub starts this repo's scheduled jobs 30 to 50
+# minutes late, and a run after 7pm can't keep tonight's scores any more.
+
+on:
+  schedule:
+    - cron: '17 15 * * *'
+      timezone: 'Australia/Sydney'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recently
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PUB: ${{ github.workspace }}/../recently
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: What was kept before
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          mkdir -p "$PUB/areas"
+          # Only a branch that isn't there yet starts empty: a failed read must stop here.
+          branch=$(git ls-remote --heads "$url" recently)
+          if [ -n "$branch" ]; then
+            git clone -q --depth 1 --branch recently "$url" "$RUNNER_TEMP/old"
+            cp "$RUNNER_TEMP"/old/areas/*.json "$PUB/areas/"
+          fi
+      - name: Keep today's scores and the last nights' weather
+        run: node scripts/recently.mjs --dir "$PUB/areas"
+      - name: Publish to the recently branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$PUB"
+          printf 'Scores Herp Finder gave before each night and day, and the weather they had, written by .github/workflows/recently.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/, CC BY 4.0), averaged by us from forecasts by ECMWF (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0) and the UK Met Office (CC BY-SA 4.0). Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n' > README.md
+          git init -q -b recently
+          git config user.name "habitat-finder-recently"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add areas README.md
+          git commit -qm "Recently $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" recently

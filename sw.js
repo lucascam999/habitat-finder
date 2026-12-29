@@ -17,6 +17,8 @@ const FORECAST = 'hf-forecast-v1';
 const SHARED_FORECAST = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/';
 // Newest sightings (src/sightings.js NEW_URL), kept the same way.
 const TRIP_PLANS = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/trips/';
+// What the last nights were like (src/recently.js), kept the same way.
+const RECENTLY = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/recently/';
 const NEW_SIGHTINGS = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/sightings/';
 // Weak signal can hang a request for a minute: give up and use the saved copy.
 const STALL_MS = 7000;
@@ -175,5 +177,5 @@ self.addEventListener('fetch', (e) => {
   if (url.origin === self.location.origin && /\/packs\/\w+\.bin$/.test(url.pathname)) return;
   if (url.origin === self.location.origin) e.respondWith(sameOrigin(req));
   else if (url.hostname === 'inaturalist-open-data.s3.amazonaws.com') e.respondWith(photo(req));
-  else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS) || req.url.startsWith(TRIP_PLANS)) e.respondWith(forecast(req));
+  else if (url.hostname === 'api.open-meteo.com' || req.url.startsWith(SHARED_FORECAST) || req.url.startsWith(NEW_SIGHTINGS) || req.url.startsWith(TRIP_PLANS) || req.url.startsWith(RECENTLY)) e.respondWith(forecast(req));
 });
