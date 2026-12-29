@@ -40,7 +40,7 @@ const PHOTO_GROUPS = 8; // for each set of states that share species, so a chang
 export const WHOLE = DATASETS.filter((d) => !AREA_SETS.includes(d)).map((d) => `data/${d}.json`);
 // App files and data a phone asks for besides those.
 const APP = ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor'];
-export const EXTRA = [INDEX, SEARCH_FILE, PARK_SPECIES, 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json', 'data/map/index.json'];
+export const EXTRA = [INDEX, SEARCH_FILE, PARK_SPECIES, 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json', 'data/map/index.json', 'data/range-maps.json'];
 
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
 /** The same group for the same id every time, whatever else is added. */

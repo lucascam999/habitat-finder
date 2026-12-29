@@ -2283,6 +2283,7 @@ const RENDERERS = {
   intel(root, data) {
     intelApi = renderIntel(root, data, {
       place: keptIntel,
+      rangeMaps: dataDir() === 'data',
       lines: routeLines,
       openSpot: (id) => openSpot(id),
       kmTo,
