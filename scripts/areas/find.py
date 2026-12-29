@@ -502,14 +502,21 @@ class Area:
             elif bush is None and dist[u] - clear >= H['clearM']: bush = clear
             beside[u] = (by, clear, bush)
             # Land boundaries are a few metres out, so a short gap is a map error; a longer one is someone's land.
+<<<<<<< HEAD
             if dist[u] < self.lim['minOneWayM'] or cum[u][3] > self.lim['gapM']:
+=======
+            if dist[u] < self.lim['minOneWayM'] or cum[u][3] > L['gapM']:
+>>>>>>> origin/main
                 continue
             # Extra habitats are worth a bonus: each one brings a different set of animals.
             s = cum[u][0] * (1 + 0.15 * (len(cum[u][2]) - 1)) if cum[u][2] else 0
             good = by <= H['maxShare'] * dist[u] and bush is not None and bush <= H['bushStartM']
             s *= 1 - 0.25 * bush / H['bushStartM'] if good else 0.4
             if cum[u][1] > L['cliffTotalM']: s *= 0.4  # a clear walk from the same start wins; cliffs never drop one (Lucas, 29 Dec 2026)
+<<<<<<< HEAD
             if cum[u][3] > L['gapM']: s *= CFG['flaggedWorth']  # the same goes for one that stays on public land
+=======
+>>>>>>> origin/main
             if best is None or (good, s) > (best[2], best[3]):
                 if self.near_cliff(self.xy[u], L['turnaroundCliffM']):
                     if edge is None or (good, s) > (edge[2], edge[3]): edge = (s, u, good, s)

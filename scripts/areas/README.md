@@ -78,11 +78,15 @@ C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
 A gap in the maps never costs a place anything: no mapped car park means "confirm
 which street", and a track on OpenStreetMap counts as a track. Named council
 reserves come from OpenStreetMap (`reserves.py`) and count as public land.
+<<<<<<< HEAD
 Since 29 Dec 2026 only hardly any real bush, or closed right now, keeps a walk
 out (Lucas), so short walks (150 m each way), cliffs, steep climbs, houses, main
 roads, unshown land owners and up to 500 m over a private lot are kept too. Each
 costs rank and is said in `check` (`NOTES` in `shortlist.py`). No-entry areas are
 still not searched: look for real access by hand and ask Lucas. The rank in
+=======
+Cliffs and steep ground are marked for the red warning, never dropped. Private land and no-entry areas are not searched. The rank in
+>>>>>>> origin/main
 `shortlist.py` is a judgement call. The app never reads the list.
 
 The `places` part of the result is a coverage check: every named park, forest and
