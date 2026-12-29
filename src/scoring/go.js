@@ -251,10 +251,11 @@ export function goFor(_chance, { group, speciesId, part = 'night', table = group
 export function siteGo(site) {
   const part = site?.part ?? 'night';
   const placePct = spotPercentile(part === 'day' ? spotTables.siteDay : spotTables.site, site?.parts?.place);
-  // The word and colour say whether to go: against the region's own best nights
-  // (goTen), so they do not drop because the number is now out of Australia's best (Lucas, 29 Dec 2026).
+  // The word and colour follow the number shown, so the same score is always the
+  // same colour (PR 279). The lifted national scale (scale.js) keeps the best Sydney
+  // nights high, so they did not drop when it came in (Lucas, 29 Dec 2026).
   const vetoed = Boolean(site?.vetoed);
-  const go = goForTen(site?.goTen ?? site?.ten ?? 0, { vetoed, unit: part });
+  const go = goForTen(site?.ten ?? 0, { vetoed, unit: part });
   const ten = site?.ten ?? 0;
   const why = vetoed ? go.why : site?.set ? `${hundred(ten)} out of 100 for the species picked, where 100 is about their best ${part}s around here`
     : `${hundred(ten)} out of 100, where 100 is about the best ${part}s in Australia for every kind of animal at once`;
