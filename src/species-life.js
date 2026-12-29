@@ -78,8 +78,15 @@ export function lifeGroups(p, record) {
 
 /** Every source behind the page, each once: `first` (the page's own list), then those behind How it lives. */
 export function lifeSources(p, first = []) {
-  const list = [...first, ...(p.ecology?.facts || []).map((f) => f.source), ...(p.movement?.figures || []).map((f) => f.source), ...(p.fire?.sources || [])];
-  // Whether we read all of it is our own record (`read` in the data), not part of its title.
+  const cited = [...(p.ecology?.facts || []), ...(p.movement?.figures || [])].filter((f) => f.source);
+  const list = [...first, ...cited.map((f) => f.source), ...(p.fire?.sources || [])];
+  // How much of each we read is our own record (`read` on each fact), shown as a short note, not part of the title.
+  const reads = new Map();
+  for (const f of cited) if (f.read) reads.set(f.source.url, [...(reads.get(f.source.url) || []), f.read]);
   return list.filter((s, i) => list.findIndex((o) => o.url === s.url) === i)
-    .map((s) => ({ ...s, title: s.title.replace(/\s*\((?:abstract|full text)[^()]*\)/gi, '') }));
+    .map((s) => {
+      const r = reads.get(s.url) || [];
+      const said = /\(abstract[^()]*\)/i.test(s.title);
+      return { ...s, title: s.title.replace(/\s*\((?:abstract|full text)[^()]*\)/gi, ''), summaryOnly: !r.includes('full') && (r.includes('abstract') || said) };
+    });
 }

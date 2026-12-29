@@ -55,14 +55,17 @@ export function parkSpecies(text) {
   const sources = [];
   const at = new Map();
   const places = {};
-  for (const r of JSON.parse(text).records) {
-    if (r.read === 'snippet') continue;
+  const records = JSON.parse(text).records.filter((r) => r.read !== 'snippet');
+  // A list we have only a summary of says so: any record from it not read in full.
+  const part = new Set(records.filter((r) => r.read !== 'full').map((r) => r.source.url));
+  const whole = new Set(records.map((r) => r.source.url).filter((u) => !part.has(u)));
+  for (const r of records) {
     for (const key of keysOf(r)) {
       const old = (places[key] ??= {})[r.speciesId];
       // The newest word on each species. A year the animal was found beats a year of printing.
       const newer = !old || (r.year ?? 0) > (old.year ?? 0) || ((r.year ?? 0) === (old.year ?? 0) && r.yearIs === 'record' && !old.found);
       if (!newer) continue;
-      if (!at.has(r.source.url)) { at.set(r.source.url, sources.length); sources.push({ title: r.source.title, url: r.source.url }); }
+      if (!at.has(r.source.url)) { at.set(r.source.url, sources.length); sources.push({ title: r.source.title, url: r.source.url, ...(whole.has(r.source.url) ? {} : { summaryOnly: true }) }); }
       places[key][r.speciesId] = {
         place: r.place,
         ...(r.year ? { year: r.year } : {}),
