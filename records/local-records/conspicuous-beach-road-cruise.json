@@ -1,29 +1,26 @@
 {
   "id": "conspicuous-beach-road-cruise",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
-  "herpTotal": 40,
+  "herpTotal": 27,
   "species": [
     {
       "id": "dugite",
       "allTime": 7,
       "last90": 3,
-      "visits": 1
-    },
-    {
-      "id": "moaning-frog",
-      "allTime": 2,
-      "last90": 0
+      "visits": 4
     },
     {
       "id": "motorbike-frog",
-      "allTime": 10,
-      "last90": 0
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "red-legged-ctenotus",
       "allTime": 3,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "shingleback",
@@ -32,13 +29,14 @@
     },
     {
       "id": "slender-tree-frog",
-      "allTime": 7,
+      "allTime": 1,
       "last90": 0
     },
     {
       "id": "south-western-crevice-skink",
       "allTime": 5,
-      "last90": 1
+      "last90": 1,
+      "visits": 5
     },
     {
       "id": "ticking-frog",
@@ -54,8 +52,9 @@
     {
       "id": "western-three-lined-skink",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.021&lng=116.864&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.03&lng=116.861&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

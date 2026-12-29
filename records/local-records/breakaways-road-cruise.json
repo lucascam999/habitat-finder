@@ -1,8 +1,8 @@
 {
   "id": "breakaways-road-cruise",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-30",
   "radiusKm": 3,
-  "herpTotal": 15,
+  "herpTotal": 16,
   "species": [
     {
       "id": "central-bearded-dragon",
@@ -15,6 +15,11 @@
       "allTime": 2,
       "last90": 0,
       "visits": 1
+    },
+    {
+      "id": "helmeted-gecko",
+      "allTime": 1,
+      "last90": 0
     },
     {
       "id": "perentie",
@@ -44,5 +49,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.845&lng=134.722&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.856&lng=134.721&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
