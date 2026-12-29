@@ -1,0 +1,275 @@
+{
+  "id": "coachwood-glen-nature-trail",
+  "name": "Coachwood Glen Nature Trail",
+  "subareaId": "blackheath-glen",
+  "location": {
+    "lat": -33.662,
+    "lng": 150.272,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Roadside bay at Coachwood Glen, Megalong Road",
+    "lat": -33.66244,
+    "lng": 150.271,
+    "note": "Small bay beside the track entrance, room for a handful of cars.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "blue-mountains-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Coachwood Glen Nature Trail",
+    "source": {
+      "url": "https://sydneyuncovered.com/coachwood-glen-nature-trail/",
+      "title": "Sydney Uncovered: Coachwood Glen Nature Trail, roadside parking on Megalong Road, creek crossings",
+      "checked": "2026-12-29"
+    }
+  },
+  "tenure": {
+    "landManager": "Blue Mountains City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning layer: the glen is zoned C2 Environmental Conservation",
+      "checked": "2026-12-29"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.662&lng=150.272&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-29"
+    },
+    "radiusKm": 3,
+    "allTime": 135,
+    "last90Days": 20,
+    "checked": "2026-12-29"
+  },
+  "zones": [
+    {
+      "name": "Tall wet forest",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dry woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "broad-headed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "highlands-copperhead",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "sheoak-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 0.7,
+    "ascentM": 33,
+    "surface": "Formed track, slippery at the creek"
+  },
+  "howTo": [
+    "Stand still by the creek for a few minutes and listen before you look.",
+    "Check mossy trunks, logs and rock faces from the track. Look only.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Slippery creek crossings and wet rock",
+    "Cold nights for much of the year",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://sydneyuncovered.com/coachwood-glen-nature-trail/",
+        "title": "Sydney Uncovered: Coachwood Glen Nature Trail, roadside parking on Megalong Road, creek crossings",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning layer: the glen is zoned C2 Environmental Conservation",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.662&lng=150.272&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-29"
+      }
+    ]
+  },
+  "suburb": "Blackheath"
+}

@@ -1,0 +1,281 @@
+{
+  "id": "alston-drive-track-berowra",
+  "name": "Alston Drive track",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.596,
+    "lng": 151.128,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "End of Alston Drive (street)",
+    "lat": -33.6,
+    "lng": 151.13148,
+    "note": "Park on the street near its end, clear of driveways and the turning area.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "hornsby-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Alston Drive track to the Great North Walk",
+    "source": {
+      "url": "https://hikingtheworld.blog/2020/06/21/berowra-heights-circuit/",
+      "title": "Hiking the World: Berowra Heights circuit, the track up the boulders at the end of Alston Drive",
+      "checked": "2026-12-29"
+    }
+  },
+  "tenure": {
+    "landManager": "Hornsby Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning layer: the bush is zoned RE1 Public Recreation",
+      "checked": "2026-12-29"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.596&lng=151.128&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-29"
+    },
+    "radiusKm": 3,
+    "allTime": 254,
+    "last90Days": 33,
+    "checked": "2026-12-29"
+  },
+  "zones": [
+    {
+      "name": "Sandstone woodland",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "thick-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 2.3,
+    "ascentM": 98,
+    "surface": "Rocky bush track"
+  },
+  "howTo": [
+    "Check cracks and ledges in the sandstone for geckos. Look only, never lift rock.",
+    "Scan low branches and the track edge slowly."
+  ],
+  "hazards": [
+    "Metal rungs and boulders to climb at the street end",
+    "Ticks, and snakes on the track after dark"
+  ],
+  "verified": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://hikingtheworld.blog/2020/06/21/berowra-heights-circuit/",
+        "title": "Hiking the World: Berowra Heights circuit, the track up the boulders at the end of Alston Drive",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning layer: the bush is zoned RE1 Public Recreation",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.596&lng=151.128&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-29"
+      }
+    ]
+  },
+  "suburb": "Berowra Heights",
+  "cautions": [
+    {
+      "kind": "cliffs",
+      "where": "The ridge has rocky drops beside it, and high cliffs start where it meets the Great North Walk.",
+      "source": {
+        "url": "https://hikingtheworld.blog/2020/06/21/berowra-heights-circuit/",
+        "title": "Hiking the World: Berowra Heights circuit, the track up the boulders at the end of Alston Drive",
+        "checked": "2026-12-29"
+      }
+    },
+    {
+      "kind": "steep",
+      "where": "The first part climbs straight up boulders from the street, with metal rungs in places.",
+      "source": {
+        "url": "https://hikingtheworld.blog/2020/06/21/berowra-heights-circuit/",
+        "title": "Hiking the World: Berowra Heights circuit, the track up the boulders at the end of Alston Drive",
+        "checked": "2026-12-29"
+      }
+    }
+  ]
+}
