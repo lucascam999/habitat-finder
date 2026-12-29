@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { localUrls, parseLocal, since90, visitsUrl, countVisits, VISIT_YEARS } from '../src/scoring/local.js';
 import { sync } from './records/sync.mjs';
-import { turnOf } from './sightings-turn.mjs';
+import { readTurn } from './sightings-turn.mjs';
 
 sync();
 
@@ -53,7 +53,7 @@ async function get(url) {
   return null;
 }
 
-const turn = turnOf(spots, old.spots);
+const turn = readTurn(spots);
 const out = [];
 let fresh = 0;
 for (const spot of spots) {
