@@ -491,7 +491,7 @@ class Area:
                     heapq.heappush(pq, (nd, v))
         cum = {head: (0.0, 0.0, frozenset(), 0.0)}
         beside = {head: (0.0, 0.0, None)}  # metres beside houses, where the clear stretch began, where the bush starts
-        best = None
+        best = edge = None  # edge: the best that turns around near a cliff, used only when no other does
         for u in order[1:]:
             p, k = prev[u]
             val, cliff, zones, gap = cum[p]
@@ -502,17 +502,20 @@ class Area:
             elif bush is None and dist[u] - clear >= H['clearM']: bush = clear
             beside[u] = (by, clear, bush)
             # Land boundaries are a few metres out, so a short gap is a map error; a longer one is someone's land.
-            if dist[u] < self.lim['minOneWayM'] or cum[u][1] > self.lim['cliffTotalM'] or cum[u][3] > self.lim['gapM']:
+            if dist[u] < self.lim['minOneWayM'] or cum[u][3] > self.lim['gapM']:
                 continue
             # Extra habitats are worth a bonus: each one brings a different set of animals.
             s = cum[u][0] * (1 + 0.15 * (len(cum[u][2]) - 1)) if cum[u][2] else 0
             good = by <= H['maxShare'] * dist[u] and bush is not None and bush <= H['bushStartM']
             s *= 1 - 0.25 * bush / H['bushStartM'] if good else 0.4
-            if cum[u][3] > L['gapM'] or cum[u][1] > L['cliffTotalM']: s *= CFG['flaggedWorth']  # the same walk without the trouble wins
+            if cum[u][1] > L['cliffTotalM']: s *= 0.4  # a clear walk from the same start wins; cliffs never drop one (Lucas, 29 Dec 2026)
+            if cum[u][3] > L['gapM']: s *= CFG['flaggedWorth']  # the same goes for one that stays on public land
             if best is None or (good, s) > (best[2], best[3]):
-                if self.near_cliff(self.xy[u], self.lim['turnaroundCliffM']):
+                if self.near_cliff(self.xy[u], L['turnaroundCliffM']):
+                    if edge is None or (good, s) > (edge[2], edge[3]): edge = (s, u, good, s)
                     continue
                 best = (s, u, good, s)
+        best = best or edge
         if not best:
             return None
         path, u = [], best[1]
@@ -633,7 +636,7 @@ class Area:
         return [n for n, _ in found.most_common()]
 
     def steepness(self, walks):
-        """Climb from heights every 100 m. Too steep in the dark is left out of a strict search, and noted on the shortlist."""
+        """Climb from heights every 100 m. Steep ground or a cliff is marked, never dropped: the page gets the red warning."""
         pts, spans, ring = [], [], np.array([(40, 0), (-40, 0), (0, 40), (0, -40), (28, 28), (28, -28), (-28, 28), (-28, -28)])
         for r in walks:
             line = LineString([(b * self.K[0], a * self.K[1]) for a, b in r['path']])
@@ -653,15 +656,10 @@ class Area:
             r['climbM'] = int(np.abs(step).sum())  # out and back climbs every rise and every drop once
             r['heightM'] = [int(h[i:j].min()), int(h[i:j].max())]
             r['steepBeside'] = round(float(beside[i:j].mean()), 2)
-            r['steepEnd'] = bool(beside[j - 1])
+            r['cliffEnd'] = self.near_cliff(np.array(r['path'][-1][::-1]) * self.K, L['turnaroundCliffM'])
             rate = r['climbM'] / (r['distanceKm'] / 2)
-            steep = 'too steep for a night walk' if rate > L['maxClimbPerKm'] else ''
-            if r.pop('steepEnd') or r['steepBeside'] > L['maxSteepBeside']: steep = steep or 'beside a cliff or very steep ground'
-            if steep and not self.shortlist:
-                self.why[steep] += 1
-                continue
-            if steep: r['notes'].append(steep)
-            r['level'] = 'hard' if rate > 100 or r['climbM'] > 200 else 'moderate' if rate > 50 or r['distanceKm'] > 3 else 'easy'
+            r['steep'] = rate > L['maxClimbPerKm'] or r['steepBeside'] > L['maxSteepBeside'] or bool(beside[j - 1])
+            r['level'] = 'hard' if r['steep'] or rate > 100 or r['climbM'] > 200 else 'moderate' if rate > 50 or r['distanceKm'] > 3 else 'easy'
             out.append(r)
         return out
 
@@ -759,7 +757,6 @@ def coverage(area, spots):
         elif size(t['refused'][k]) > 0.6 * total: rec['why'] = 'track names say no entry, canyon or climbing'
         elif size(bush) < 150: rec['why'] = 'no mapped bush along its tracks'
         elif size(bush) < 300: rec['why'] = 'under 300 m of track in bush'
-        elif size(bush & t['cliff'][k]) > 0.5 * size(bush): rec['why'] = 'tracks run beside cliffs'
         elif not any(t['a'][i] in reach for i in k[bush]): rec['why'] = 'no road mapped to the track'
         else: rec['why'] = whys.most_common(1)[0][0] if whys else 'no single walk long enough'
         out.append(rec)
@@ -832,8 +829,6 @@ def main():
     t = time.time()
     walks = area.walks()
     found = area.steepness(walks)
-    flat = {r['id'] for r in found}
-    area.failed += [('too steep for a night walk', shapely.points([(b * area.K[0], a_ * area.K[1]) for a_, b in r['path']])) for r in walks if r['id'] not in flat]
     area.took['walks'] = round(time.time() - t)
     found += area.cruises()
     alerts = [x for f in ('park-alerts', 'state-alerts') for x in json.loads((ROOT / 'data' / f'{f}.json').read_text())['alerts']]
