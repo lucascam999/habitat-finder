@@ -122,18 +122,18 @@ test('own map: drawn from small pieces, each layer has its switch, and past its 
   expect(errors).toEqual([]);
 });
 
-/** Where the made-up track crosses the middle of the screen, top to bottom, and how much of the screen a layer covers. Read off the canvases as they are. */
+/** Where the made-up track crosses the middle of the screen, top to bottom, and how much of the screen a layer covers. Read off the canvas as it is shown: it is a little larger than the screen, and pushed along or stretched. */
 const seen = (page) => page.evaluate(() => {
   const view = document.querySelector('#map').getBoundingClientRect();
   const c = document.querySelector('.leaflet-own-detail-pane canvas');
   const r = c.getBoundingClientRect();
-  const copy = Object.assign(document.createElement('canvas'), { width: Math.round(r.width), height: Math.round(r.height) });
+  const copy = Object.assign(document.createElement('canvas'), { width: Math.round(view.width), height: Math.round(view.height) });
   const g = copy.getContext('2d');
-  g.drawImage(c, 0, 0, copy.width, copy.height);
+  g.drawImage(c, r.x - view.x, r.y - view.y, r.width, r.height);
   const a = g.getImageData(0, 0, copy.width, copy.height).data;
   let bare = 0; // squares of 40 dots with nothing in them: hill shape is on, so there are none
   for (let y = 0; y + 40 <= copy.height; y += 40) for (let x = 0; x + 40 <= copy.width; x += 40) if (![5, 20, 35].some((d) => a[((y + d) * copy.width + x + d) * 4 + 3])) bare++;
-  return { bare, fits: Math.abs(r.x - view.x) < 1 && Math.abs(r.y - view.y) < 1 && Math.abs(r.width - view.width) < 1 && Math.abs(r.height - view.height) < 1 };
+  return { bare, fits: r.x < view.x + 1 && r.y < view.y + 1 && r.right > view.right - 1 && r.bottom > view.bottom - 1 };
 });
 const everything = { shade: true, lines: true, creeks: true, tracks: true, roads: true, gates: true, names: true };
 
@@ -349,13 +349,14 @@ test('own map: labels keep their own size all through a pinch, and roads are sof
     const { map } = window.__hfMap;
     const c = document.querySelector('.leaflet-own-detail-pane canvas');
     const view = document.querySelector('#map').getBoundingClientRect();
-    const k = c.width / view.width;
+    const at = c.getBoundingClientRect();
+    const k = c.width / at.width;
     const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
     const most = [0, 0];
     for (let x = 4; x < view.width; x += 3) {
       const share = (((map.containerPointToLatLng([x, 0]).lng + 180) / 360) * 4096) % 1;
       if (Math.abs(share - 0.5) < 0.05 || share < 0.05 || share > 0.95) continue;
-      for (let y = 0; y < c.height; y++) { const v = a[(y * c.width + Math.round(x * k)) * 4 + 3]; if (v > most[+(share > 0.5)]) most[+(share > 0.5)] = v; }
+      for (let y = 0; y < c.height; y++) { const v = a[(y * c.width + Math.round((x + view.x - at.x) * k)) * 4 + 3]; if (v > most[+(share > 0.5)]) most[+(share > 0.5)] = v; }
     }
     return most;
   });
@@ -381,7 +382,7 @@ test('own map: labels keep their own size all through a pinch, and roads are sof
   await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
   expect(await page.evaluate(() => [window.__drawn, [...window.__sizes]])).toEqual([expect.any(Number), ['1.000']]);
   expect(await page.evaluate(() => window.__drawn)).toBeGreaterThan(before);
-  expect(await page.evaluate(() => { const r = document.querySelector('.leaflet-own-names-pane canvas').getBoundingClientRect(); return Math.round(r.width) === Math.round(document.querySelector('#map').getBoundingClientRect().width); })).toBe(true);
+  expect(await page.evaluate(() => { const c = document.querySelector('.leaflet-own-names-pane canvas'); return Math.round(c.getBoundingClientRect().width) === c.offsetWidth; })).toBe(true);
   expect(errors).toEqual([]);
 });
 
