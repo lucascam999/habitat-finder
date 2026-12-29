@@ -39,6 +39,7 @@ import { showWelcome } from './welcome.js';
 import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
+import { EFFORT_TEXT, MODE_TEXT, filtersText } from './filter-names.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
 import { localDate } from './scoring/live.js';
@@ -1428,12 +1429,8 @@ function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
 }
 
-const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road cruise' };
 /** How you get around a spot: the length of the whole walk, or a drive. */
 const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.difficulty.distanceKm} km walk` : 'road cruise');
-const TIME_TEXT = { day: 'day', night: 'night', all: 'day and night' };
-const GROUP_TEXT = { all: '', ...Object.fromEntries(FILTER_KINDS.map((k) => [k.id, `${k.label.toLowerCase()}, `])) };
-const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
 // Start point and radius: the place button in the top pill opens this panel.
 let showRadius = () => {};
@@ -1583,11 +1580,11 @@ function noSpotsForTarget(f, data) {
 
 function targetHead(f) {
   const sp = f.speciesId && speciesById.get(f.speciesId);
-  if (!sp) return el('div', { class: 'label' }, `${f.savedOnly ? 'Saved' : `Top ${f.top}`}${f.newOnly ? ' new' : ''}: ${GROUP_TEXT[f.group] || ''}${MODE_TEXT[f.mode]}, ${TIME_TEXT[f.time]}, ${EFFORT_TEXT[f.effort]}`);
+  if (!sp) return el('div', { class: 'label' }, filtersText(f));
   const change = el('button', { type: 'button', class: 'link', 'data-target-change': '' }, 'Change');
   change.addEventListener('click', openTargets);
   return el('div', {}, el('div', { class: 'target-head' },
-    el('div', { class: 'label' }, `${sp.commonName} ${f.time === 'day' ? 'today' : 'tonight'}: ${f.savedOnly ? 'saved' : `top ${f.top}`}, ${MODE_TEXT[f.mode]}, ${EFFORT_TEXT[f.effort]}`),
+    el('div', { class: 'label' }, filtersText(f, sp)),
     change), heatKey());
 }
 
