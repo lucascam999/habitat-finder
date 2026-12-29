@@ -75,10 +75,10 @@
         }
       ],
       "movement": {
-        "fidelity": "low",
-        "basis": "group-default",
-        "summary": "No home-range figures read. A 3-month spool-tracking study and a 5-lizard radio-tracking study exist, but their fulls give no distances. Dragons default to low fidelity.",
-        "unknown": "Radio-tracking distances in Rummery et al. 1995 (Copeia) not read; Copeia is paywalled. Home ranges over a full year are unknown."
+        "fidelity": "high",
+        "basis": "species",
+        "summary": "Stays put: spool tracking near Coffs Harbour found male territories of about 300 to 700 square metres, with the same core area kept over time, and daily moves of 2.4 to 80 m (Manning and Ehmann 1991).",
+        "unknown": "Home ranges over a full year, and females' ranges, are unknown."
       },
       "claimChecks": [
         {
@@ -43910,9 +43910,8 @@
       },
       "fire": {
         "prefers": "none",
-        "avoidsSevere": true,
         "basis": "species",
-        "why": "Letnic et al. 2023 (full text): 10 to 23 months after the 2019 to 2020 fires, abundance was consistently lower on high-severity sites than on low-severity or unburnt sites. Driscoll et al. 2025 (162 sites, full text) found fire severity did not predict its occurrence or abundance, which they put down to less drought before the fires than at Letnic's sites; frequent fire lowered numbers only where logs were scarce. Macdonald et al. 2025 found burnt sites lowest only in a dry year without fox baiting.",
+        "why": "Letnic et al. 2023 (full text): 10 to 23 months after the 2019 to 2020 fires, abundance was consistently lower on high-severity sites than on low-severity or unburnt sites. Driscoll et al. 2025 (162 sites, full text) found fire severity did not predict its occurrence or abundance, which they put down to less drought before the fires than at Letnic's sites; frequent fire lowered numbers only where logs were scarce. Macdonald et al. 2025 found burnt sites lowest only in a dry year without fox baiting. Severity is left out of scoring: Driscoll et al. 2025 found no effect, and put Letnic's lower numbers down to more drought before the fires at Letnic's sites.",
         "sources": [
           {
             "url": "https://doi.org/10.1111/aec.13410",
@@ -62481,7 +62480,7 @@
       },
       "triggers": {
         "text": "In the Conondale Ranges, calling males were found at air temperatures of 13.9 to 24.8 C, and calling increased on warm nights during and just after rain (McDonald and Davies 1990).",
-        "basis": "group"
+        "basis": "species"
       },
       "where": {
         "text": "Near streams in wet eucalypt forest and rainforest (FrogID). A 1997-98 survey of 54 rainforest stream sites in north-east NSW found it at 38 of them (Goldingay et al. 1999).",
