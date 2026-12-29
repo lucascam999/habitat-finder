@@ -146,10 +146,11 @@ async function main() {
   const before = new Map(daily.spots.map((f) => [f.id, f]));
   const rest = spots.filter((s) => !turn.has(s.id) && before.has(s.id));
   const more = rest.length ? (await fetchNew(rest, daily, species, { routes, threatened, today })).bySpot : {};
-  console.log(`${spots.length - rest.length} spots read in full, ${rest.length} brought up to date`);
+  console.log(`${spots.length - rest.length} spots to read in full or still unread, ${rest.length} brought up to date`);
   const out = [];
   for (const spot of spots) {
-    if (!turn.has(spot.id) && before.has(spot.id)) { out.push(keepUp(before.get(spot.id), more[spot.id], today)); continue; }
+    // A new spot whose turn is still to come stays out: the app then says it has not been read, never "none".
+    if (!turn.has(spot.id)) { if (before.has(spot.id)) out.push(keepUp(before.get(spot.id), more[spot.id], today)); continue; }
     const params = new URLSearchParams({
       lat: spot.location.lat, lng: spot.location.lng, radius: spot.sightings?.radiusKm ?? 2,
       taxon_id: HERPS, quality_grade: 'research,needs_id', captive: 'false', verifiable: 'true',

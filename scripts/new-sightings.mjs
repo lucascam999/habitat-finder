@@ -19,6 +19,7 @@ import { kmBetween } from '../src/data.js';
 import { taxonMap } from '../src/scoring/local.js';
 import { sync } from './records/sync.mjs';
 import { daysBack, forScores, toRecord } from './sightings-feed.mjs';
+import { unread } from './sightings-turn.mjs';
 
 const API = 'https://api.inaturalist.org/v1/observations';
 const HERPS = '20978,26036'; // Amphibia, Reptilia
@@ -111,6 +112,9 @@ async function main() {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
   const { count, bySpot } = await fetchNew(spots, daily, species, { routes, threatened, today });
   writeFileSync(process.argv[at + 1], `${JSON.stringify({ schemaVersion: 1, checkedAt, base: daily.checked, spots: bySpot })}\n`);
+  const missing = unread(spots, daily.spots).length;
+  // Finds near these can't be told from old ones: the daily job reads them first, and sightings-health.mjs says so when there are many.
+  if (missing) console.log(`::warning::${missing} of ${spots.length} spots have no daily sightings yet, so this check leaves them out`);
   const urls = new Set(Object.values(bySpot).flat().map((r) => r.url));
   console.log(`${count} records added or changed since ${daily.checked}; ${urls.size} of them new near ${Object.keys(bySpot).length} spots`);
 }

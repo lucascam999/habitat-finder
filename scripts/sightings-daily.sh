@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# The daily sightings job (.github/workflows/sightings.yml), saved as it goes.
+# It used to save only at the very end, so when spots grew and it ran out of
+# time, three days of reading were lost and new spots had no sightings at all.
+#
+# First every spot with no sightings yet, one request each. Then batches of
+# spots in full, those read longest ago first, until the time or the day's
+# share is used. Each step is tested and put on main before the next begins.
+#
+# Usage: scripts/sightings-daily.sh   (needs RUNNER_TEMP, and git able to push)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+BATCH=${BATCH:-150}
+# No new batch after this long: a batch takes about 40 minutes, and the job is stopped at 300.
+LAST_START_MIN=${LAST_START_MIN:-220}
+export SIGHTINGS_TURN="$RUNNER_TEMP/turn.json" HF_DAILY_REFRESH=1
+
+save() { # what this step read, onto the newest main (see carry-over.mjs)
+  npm run test:unit
+  git add data/sightings.json records
+  if git diff --cached --quiet; then git reset -q; return; fi
+  local base read="$RUNNER_TEMP/read"
+  base=$(git rev-parse HEAD)
+  rm -rf "$read"; mkdir -p "$read/data"
+  cp data/sightings.json "$read/data/"; cp -r records "$read/records"
+  for i in 1 2 3 4 5; do
+    git fetch -q origin main
+    git reset -q --hard origin/main
+    node scripts/records/carry-over.mjs "$read" "$base"
+    git add data/sightings.json records
+    git commit -qm "Sightings feed: daily iNaturalist refresh ($1)"
+    if git push -q origin HEAD:main; then echo changed=true >> "${GITHUB_OUTPUT:-/dev/null}"; return; fi
+    sleep 10
+  done
+  echo "Could not save: main kept moving"; exit 1
+}
+
+node scripts/sightings-turn.mjs --out "$SIGHTINGS_TURN" --missing
+if [ "$(cat "$SIGHTINGS_TURN")" != "[]" ]; then
+  node scripts/sightings-feed.mjs
+  save "new spots"
+fi
+done=0
+while [ "$SECONDS" -lt $((LAST_START_MIN * 60)) ] && [ "$done" -lt 1150 ]; do
+  node scripts/sightings-turn.mjs --out "$SIGHTINGS_TURN" --count "$BATCH" --before-today
+  [ "$(cat "$SIGHTINGS_TURN")" != "[]" ] || break
+  node scripts/sightings-feed.mjs
+  node scripts/refresh-sightings.mjs
+  node scripts/local-records.mjs
+  done=$((done + BATCH))
+  save "$done spots in full"
+done
+echo "$done spots read in full in $((SECONDS / 60)) minutes"

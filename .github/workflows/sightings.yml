@@ -3,7 +3,8 @@ name: Sightings feed
 # Daily, about 5am Sydney: pull the newest wild iNaturalist herp records near
 # every spot into data/sightings.json, refresh each spot's record counts in
 # records/spots and the per-species records the scores use
-# (records/local-records), test the data, commit and redeploy. Runs with no AI.
+# (records/local-records), test the data, commit and redeploy. Saved a batch at a
+# time, so a run that is cut off keeps what it read. Runs with no AI.
 
 on:
   schedule:
@@ -21,47 +22,22 @@ concurrency:
 jobs:
   sightings:
     runs-on: ubuntu-latest
-    # 7 or 8 requests a spot, for up to 1,150 spots a day (scripts/sightings-turn.mjs): about 9 seconds each, under 3 hours.
+    # No batch starts after 220 minutes (scripts/sightings-daily.sh), so this only stops a stuck one.
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Read iNaturalist
+      - name: Read iNaturalist, testing and saving a batch at a time
+        id: read
         run: |
-          node scripts/sightings-feed.mjs
-          node scripts/refresh-sightings.mjs
-          node scripts/local-records.mjs
-      - name: Unit and data tests
-        run: npm run test:unit
-        env:
-          HF_DAILY_REFRESH: '1'
-      - name: Commit if anything changed
-        id: commit
-        run: |
-          git add data/sightings.json records
-          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name "habitat-finder-sightings"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Spots are added, changed and taken out while this runs, so put what
-          # was read onto the newest main rather than rebase. See carry-over.mjs.
-          BASE=$(git rev-parse HEAD)
-          READ="$RUNNER_TEMP/read"
-          mkdir -p "$READ/data" && cp data/sightings.json "$READ/data/" && cp -r records "$READ/records"
-          for i in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard origin/main
-            node scripts/records/carry-over.mjs "$READ" "$BASE"
-            git add data/sightings.json records
-            git commit -m "Sightings feed: daily iNaturalist refresh"
-            git push origin HEAD:main && break
-            if [ "$i" = 5 ]; then exit 1; fi
-            sleep 10
-          done
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          scripts/sightings-daily.sh
       - name: Redeploy (pushes from this job do not trigger other workflows)
-        if: steps.commit.outputs.changed == 'true'
+        # Even when a later batch failed: what was saved before it goes live.
+        if: ${{ always() && steps.read.outputs.changed == 'true' }}
         run: gh workflow run ci.yml --ref main
         env:
           GH_TOKEN: ${{ github.token }}
