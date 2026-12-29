@@ -53,7 +53,8 @@ import { mountOffline } from './offline-ui.js';
 import { packedName } from './packed.js';
 import { cruiseRoads } from './cruise.js';
 import { createConfirm } from './confirm-ui.js';
-import { createRecce } from './recce-ui.js';
+import { createRecce, drawMyStops } from './recce-ui.js';
+import { createMyStops } from './my-stops.js';
 import { createSpotEdits } from './spot-edits.js';
 import { editsCard } from './spot-edits-ui.js';
 import { cruiseCard, showLoop } from './cruise-ui.js';
@@ -1111,6 +1112,7 @@ let openSpotId = null;
 let recce = null;
 let confirmRow = null;
 let spotEdits = null;
+let myStops = null;
 let editsBox = null;
 let spotEditsShown = '';
 // Live walk and route drawer, over the same map (src/walk-map.js).
@@ -1197,6 +1199,7 @@ function openSpot(id, optionId, fit = true) {
   const row = scorer?.rows.get(id);
   const site = row ? siteAt(id, kmTo(spot)) : null;
   openSpotId = id;
+  const stopPlaces = new Map((appData['stop-places'] || []).map((r) => [r.id, r]));
   const waiting = !routeLines.has(id);
   if (linesFailed !== id || !waiting) linesFailed = null;
   renderSpotDetail(root, {
@@ -1212,7 +1215,7 @@ function openSpot(id, optionId, fit = true) {
     sightingsChecked: checkedWords(newSightings, sightingsChecked),
     today: localDate(),
     speciesById: species,
-    stopPlaces: new Map((appData['stop-places'] || []).map((r) => [r.id, r])),
+    stopPlaces,
     rockTypes: appData['rock-types'] || [],
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
@@ -1238,6 +1241,7 @@ function openSpot(id, optionId, fit = true) {
     isSaved: loadSaved().includes(id),
     onToggleSave: () => { toggleSaved(id); savedChanged(); readyLines(); offlineApi?.spotsChanged(); meApi?.refresh(); drawTonight(); openSpot(id, selected, false); },
     onShare: () => shareSpot(spot),
+    myStopsCard: recce?.stopsCard(spot, (stop) => recce.start(mapCtl.map, spot, stop), { speciesById: species, places: stopPlaces, month: Number(localDate().slice(5, 7)) }),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
     confirmRow: confirmRow?.(id),
     editButton: recce && mapCtl ? recce.editButton(() => recce.start(mapCtl.map, spot), () => { showTab('me'); document.querySelector('[data-backup]')?.scrollIntoView({ block: 'center' }); }) : null
@@ -2469,15 +2473,18 @@ async function start() {
     routeFor: (id) => spotRoutes.get(id) || null,
     loadLines: (id) => routeLines.load(id),
     speciesById: new Map(data.species.map((s) => [s.id, s])),
+    drawOwn: (layer, spotId) => drawMyStops(layer, myStops.forSpot(spotId)),
     onEnter: () => { recce?.clear(); if (document.body.dataset.view !== 'me') showTab('me'); }
   });
   startBackup(data);
   let sendSoon = null;
+  const saveSoon = () => { clearTimeout(sendSoon); sendSoon = setTimeout(() => backup?.sync(), 1500); };
+  myStops = createMyStops({ changed: saveSoon });
   spotEdits = createSpotEdits({
     backup, spots: data.spots, species: data.species,
     isApprover: () => isOwner(getInatUser()),
     onChange: redrawEdits,
-    changed: () => { clearTimeout(sendSoon); sendSoon = setTimeout(() => backup?.sync(), 1500); }
+    changed: saveSoon
   });
   backup?.onSynced(() => spotEdits.sync());
   confirmRow = createConfirm({
@@ -2487,6 +2494,7 @@ async function start() {
   });
   recce = createRecce({
     edits: spotEdits,
+    myStops,
     onChange: (id) => { if (openSpotId === id) redrawSpot(); },
     decide: (fn) => fn().catch((err) => mapNote(explain(err), 6000))
   });
