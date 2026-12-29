@@ -605,9 +605,9 @@
         {
           "field": "ecology",
           "claim": "Fire link",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Congener only, abstract only (CSU full text behind a bot check). Insight kept weak.",
+          "note": "Congener only; full text read. Insight kept weak.",
           "source": {
             "url": "https://doi.org/10.3724/sp.j.1245.2014.00049",
             "title": "McDonald & Luck 2014, Habitat preferences of the Centralian Bandy Bandy (Vermicella vermiformis) in central Australia, Asian Herpetological Research 5 (abstract via OpenAlex)",
@@ -643,7 +643,7 @@
           "claim": "Preference for unburnt habitat (related species)",
           "status": "relative",
           "changed": true,
-          "note": "Abstract only; the CSU copy returned a bot-check page. 'long-unburnt' here means not burnt in the latest wildfire; the paper gives no years.",
+          "note": "Full text read. 'long-unburnt' here means not burnt in the 2002 wildfires; the effect showed within 50 m, not 500 m.",
           "source": {
             "url": "https://doi.org/10.3724/sp.j.1245.2014.00049",
             "title": "Preliminary insights into the habitat preferences of the Centralian Bandy Bandy (Vermicella vermiformis) in central Australia, Asian Herpetological Research 2014",
@@ -794,7 +794,7 @@
               "title": "McDonald & Luck 2014, Habitat preferences of the Centralian Bandy Bandy (Vermicella vermiformis) in central Australia, Asian Herpetological Research 5 (abstract via OpenAlex)",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "MacDonnell Ranges, Northern Territory",
             "studied": "Vermicella vermiformis"
           },
@@ -863,7 +863,7 @@
       "fire": {
         "prefers": "long-unburnt",
         "basis": "related-species",
-        "why": "From the Centralian Bandy-bandy (Vermicella vermiformis), a burrowing congener that also eats only blind snakes: road cruising in the MacDonnell Ranges found 16 snakes in a year, with a preference for habitat not burnt in the most recent wildfires, which the authors link to blind snake numbers (Asian Herpetological Research 2014, abstract only). No study on Vermicella annulata.",
+        "why": "From the Centralian Bandy-bandy (Vermicella vermiformis), a burrowing congener that also eats only blind snakes: road cruising in the MacDonnell Ranges found 16 snakes in a year, with a preference for habitat not burnt in the most recent wildfires, which the authors link to blind snake numbers (Asian Herpetological Research 2014: burnt cover within 50 m was 11% where snakes were found against 49% at random points, after the 2002 wildfires; the blind snake link was not tested). No study on Vermicella annulata.",
         "sources": [
           {
             "url": "https://doi.org/10.3724/sp.j.1245.2014.00049",
@@ -1325,7 +1325,7 @@
         "figures": [
           {
             "measure": "activity-area",
-            "value": "Mean 5237 m2 (SE 2556) during floods",
+            "value": "Mean 5237 m2 (SE 2556), median 475 m2, during floods",
             "metres": 5237,
             "studied": "Limnodynastes fletcheri",
             "what": "Radio-tracking of 27 frogs through and after a flood",
@@ -1338,7 +1338,7 @@
           },
           {
             "measure": "activity-area",
-            "value": "Mean 639 m2 (SE 247) after the flood",
+            "value": "Mean 639 m2 (SE 247), median 475 m2, after the flood",
             "metres": 639,
             "studied": "Limnodynastes fletcheri",
             "what": "Radio-tracking of 27 frogs through and after a flood",
@@ -1436,7 +1436,7 @@
         {
           "field": "movement",
           "claim": "Group default high fidelity",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
           "note": "Replaced with Ocock et al. 2014 radio-tracking of 27 frogs: mean activity area 5237 m2 during floods and 639 m2 after. Set to medium.",
           "source": {
@@ -10623,8 +10623,8 @@
         },
         {
           "field": "ecology.facts",
-          "claim": "Nine genetically distinct regional lineages were found across its eastern Australian range, split by dry habitat barriers since the late Miocene to Pliocene.",
-          "status": "abstract",
+          "claim": "Nine genetically distinct regional lineages were found across its eastern Australian range, split mostly by dry habitat or high elevation barriers since the late Miocene to Pliocene.",
+          "status": "full",
           "changed": true,
           "note": "New life-history fact; only the abstract was readable.",
           "source": {
@@ -10741,13 +10741,13 @@
           },
           {
             "topic": "genetics",
-            "text": "Nine genetically distinct regional lineages were found across its eastern Australian range, split by dry habitat barriers since the late Miocene to Pliocene.",
+            "text": "Nine genetically distinct regional lineages were found across its eastern Australian range, split mostly by dry habitat or high elevation barriers since the late Miocene to Pliocene.",
             "source": {
               "url": "https://doi.org/10.1186/1471-2148-11-191",
               "title": "Phylogeographic divergence in the delicate skink corresponds to dry habitat barriers in eastern Australia (BMC Evolutionary Biology 2011)",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "fire-and-clearing",
@@ -14116,7 +14116,7 @@
               "title": "Rowley & Callaghan 2023, Tracking the spread of the eastern dwarf tree frog (Litoria fallax) in Australia using citizen science, Australian Journal of Zoology",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Australia"
           },
           {
@@ -14143,14 +14143,14 @@
           },
           {
             "topic": "other",
-            "text": "In coastal wallum country, adult numbers were highest at artificial lakes compared with road ditches, golf course ponds and natural waterbodies.",
+            "text": "In coastal wallum country, adult numbers were highest at artificial lakes, though the difference between waterbody types was not significant; it was found at only two natural waterbodies.",
             "source": {
               "url": "https://doi.org/10.1071/pc20098",
               "title": "Battling habitat loss: suitability of anthropogenic waterbodies for amphibians of naturally acidic, oligotrophic environments, Pacific Conservation Biology 2021",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
-            "region": "Coastal wallum, south-east Queensland"
+            "read": "full",
+            "region": "Coastal wallum, Bribie Island (Qld) and Tyagarah (far north NSW)"
           },
           {
             "topic": "shelter",
@@ -14537,7 +14537,7 @@
         {
           "field": "ecology.facts",
           "claim": "Murray River populations showed heavy ageing almost everywhere, possibly from foxes destroying nests.",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
           "note": "New life-history fact; only the abstract was readable.",
           "source": {
@@ -14572,8 +14572,8 @@
         },
         {
           "field": "ecology.facts",
-          "claim": "Its drive to bask and thermoregulate was intermediate among three Murray-Darling turtles, below the long-necked turtle.",
-          "status": "abstract",
+          "claim": "Its drive to bask and thermoregulate was intermediate among three south-eastern Australian turtles, below the long-necked turtle.",
+          "status": "full",
           "changed": true,
           "note": "New life-history fact; only the abstract was readable.",
           "source": {
@@ -14683,7 +14683,7 @@
               "title": "Conservation implications of turtle declines in Australia's Murray River system (Scientific Reports 2019)",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Murray River system"
           },
           {
@@ -14710,13 +14710,13 @@
           },
           {
             "topic": "other",
-            "text": "Its drive to bask and thermoregulate was intermediate among three Murray-Darling turtles, below the long-necked turtle.",
+            "text": "Its drive to bask and thermoregulate was intermediate among three south-eastern Australian turtles, below the long-necked turtle.",
             "source": {
               "url": "https://doi.org/10.1071/ZO20004",
               "title": "Behavioural thermoregulation by Australian freshwater turtles (Australian Journal of Zoology 2020)",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "detection",
@@ -15103,8 +15103,8 @@
         },
         {
           "field": "ecology.facts",
-          "claim": "Of three Murray-Darling turtles it had the strongest drive to bask and thermoregulate, and it can aestivate on land in sheltered spots.",
-          "status": "abstract",
+          "claim": "Of three south-eastern Australian turtles it had the strongest drive to bask and thermoregulate, and it can aestivate on land in sheltered spots.",
+          "status": "full",
           "changed": true,
           "note": "New life-history fact; only the abstract was readable.",
           "source": {
@@ -15260,13 +15260,13 @@
           },
           {
             "topic": "other",
-            "text": "Of three Murray-Darling turtles it had the strongest drive to bask and thermoregulate, and it can aestivate on land in sheltered spots.",
+            "text": "Of three south-eastern Australian turtles it had the strongest drive to bask and thermoregulate, and it can aestivate on land in sheltered spots.",
             "source": {
               "url": "https://doi.org/10.1071/ZO20004",
               "title": "Behavioural thermoregulation by Australian freshwater turtles (Australian Journal of Zoology 2020)",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "density",
@@ -15515,7 +15515,7 @@
           "claim": "fire response",
           "status": "judgement",
           "changed": false,
-          "note": "No species fire study found; recorded in ecology.unknown.",
+          "note": "No study of this species and fire; one weak lead: in south-east Queensland dry forest all 6 caught were in sites burnt by wildfire 4 to 7 years before (Virkki 2014, Griffith PhD, p. 128), too few to set a preference.",
           "source": {
             "url": "https://api.openalex.org/works?search=Diplodactylus+vittatus+fire",
             "title": "OpenAlex search: Diplodactylus vittatus fire",
@@ -17878,7 +17878,7 @@
           "claim": "prefers none, avoidsSevere true",
           "status": "judgement",
           "changed": true,
-          "note": "none here means no time-since-fire preference is known: Penman et al. 2008 found little direct fire effect, but no field study compared fire ages. Severity rests on the Penman et al. 2015 model (abstract only; the ANU copy is restricted) and the NSW determination.",
+          "note": "none here means no time-since-fire preference is known: Penman et al. 2008 found little direct fire effect, but no field study compared fire ages. Severity rests on the Penman et al. 2015 model (full text read from the CORE repository copy) and the NSW determination.",
           "source": {
             "url": "https://doi.org/10.1016/j.biocon.2015.05.020",
             "title": "Penman et al. 2015, Interactive effects of climate change and fire on metapopulation viability of a forest-dependent frog in south-eastern Australia, Biological Conservation",
@@ -18083,8 +18083,8 @@
           },
           {
             "topic": "fire-and-clearing",
-            "text": "Models of the species across its range found that more frequent low-intensity fire cut expected minimum numbers by less than 5%, while more frequent high-intensity fire cut them by up to 40%, compared with no fire. Climate change had the larger effect.",
-            "read": "abstract",
+            "text": "Models of the species across its range found that more frequent low-intensity fire cut expected minimum numbers by less than 5%, while high-intensity fire every 10 years cut them by about 40%, compared with no fire. Climate change had the larger effect.",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1016/j.biocon.2015.05.020",
               "title": "Penman et al. 2015, Interactive effects of climate change and fire on metapopulation viability of a forest-dependent frog in south-eastern Australia, Biological Conservation",
@@ -18182,7 +18182,7 @@
         "prefers": "none",
         "avoidsSevere": true,
         "basis": "species",
-        "why": "No study has measured time since fire for this frog. Penman et al. 2008 (review of field work) judged that fire is unlikely to have major direct effects because frogs burrow about 10 cm deep, and that the effects of fire regimes on habitat are unknown. Penman et al. 2015 modelled that frequent high-intensity fire cuts numbers by up to 40%, against under 5% for low-intensity fire.",
+        "why": "No study has measured time since fire for this frog. Penman et al. 2008 (review of field work) judged that fire is unlikely to have major direct effects because frogs burrow about 10 cm deep, and that the effects of fire regimes on habitat are unknown. Penman et al. 2015 modelled that high-intensity fire every 10 years cuts expected minimum numbers by about 40% (about 10% at 40-year intervals), against under 5% for low-intensity fire; the model left out indirect effects on habitat and food.",
         "sources": [
           {
             "url": "https://www.int-res.com/articles/esr2008/5/n005p045.pdf",
@@ -18929,13 +18929,13 @@
           },
           {
             "topic": "breeding",
-            "text": "Tadpoles overwinter in streams; in autumn some carried the chytrid fungus, so they can carry the disease between seasons. The species is described as common, stable and widespread in Queensland.",
+            "text": "Tadpoles overwinter in streams; in autumn 4 of 24 newly emerging young frogs carried the chytrid fungus, suggesting tadpoles carry it between seasons. The species is described as common, stable and widespread in Queensland.",
             "source": {
               "url": "https://doi.org/10.1371/journal.pone.0092499",
               "title": "Over-wintering tadpoles of Mixophyes fasciolatus act as reservoir host for Batrachochytrium dendrobatidis, PLOS ONE 2014",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "South-east Queensland"
           },
           {
@@ -19411,7 +19411,7 @@
               "title": "Evaluating monitoring methods to guide adaptive management of a threatened amphibian (Litoria aurea), Ecology and Evolution 2014",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Sydney Olympic Park"
           },
           {
@@ -19977,7 +19977,7 @@
         "figures": [
           {
             "measure": "activity-area",
-            "value": "Mean 207 m2 (SE 68) during the flood",
+            "value": "Mean 207 m2 (SE 68), median 96 m2, during the flood",
             "metres": 207,
             "studied": "Litoria caerulea",
             "what": "Radio-tracking of 25 frogs through and after a flood (abstract only; full text not open)",
@@ -19990,7 +19990,7 @@
           },
           {
             "measure": "activity-area",
-            "value": "Mean 1946 m2 (SE 530) after the flood",
+            "value": "Mean 1946 m2 (SE 530), median 1375 m2, after the flood",
             "metres": 1946,
             "studied": "Litoria caerulea",
             "what": "Same radio-tracking study (abstract only)",
@@ -20111,7 +20111,7 @@
         {
           "field": "movement",
           "claim": "Group default: high fidelity, not studied",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
           "note": "Activity areas from the Ocock et al. 2014 abstract (Crossref and OpenAlex); 226 m nightly maximum from the lead researcher's Australian Museum blog. Fidelity set to medium: areas of 0.02 to 0.2 ha with moves up to 226 m in a night.",
           "source": {
@@ -20182,13 +20182,13 @@
           },
           {
             "topic": "seasonal-activity",
-            "text": "Radio-tracked frogs on an inland floodplain moved farther with more rain and warmer nights, rarely used flooded areas, and showed no breeding during the flood.",
+            "text": "Radio-tracked frogs on an inland floodplain moved farther with more rain over the previous week and warmer nights, rarely used flooded areas, and showed no breeding during the flood.",
             "source": {
               "url": "https://doi.org/10.1111/aec.12158",
               "title": "Frogs during the flood: differential behaviours of two amphibian species in a dryland floodplain wetland, Austral Ecology 2014",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Inland NSW floodplain"
           },
           {
@@ -20641,8 +20641,8 @@
         },
         {
           "field": "ecology.facts",
-          "claim": "At Booderee, frog species richness did not fall where fires were frequent; burrowing and climbing species may be more disadvantaged by frequent fire than surface-dwelling frogs. Species were not named",
-          "status": "abstract",
+          "claim": "At Booderee, frog species richness did not fall where fires were frequent; burrowing and climbing species may be more disadvantaged by frequent fire than surface-dwelling frogs. Haswell's Froglet was named among three ground frogs found less often where the longest unburnt gap was short (weak evidence)",
+          "status": "full",
           "changed": true,
           "note": "New fire-and-clearing fact.",
           "source": {
@@ -20730,13 +20730,13 @@
           },
           {
             "topic": "fire-and-clearing",
-            "text": "At Booderee, frog species richness did not fall where fires were frequent; burrowing and climbing species may be more disadvantaged by frequent fire than surface-dwelling frogs. Species were not named in the abstract.",
+            "text": "At Booderee, frog species richness did not fall where fires were frequent; burrowing and climbing species may be more disadvantaged by frequent fire than surface-dwelling frogs. Haswell's Froglet was one of three ground frogs found less often at ponds where the longest unburnt gap was short (weak evidence, P = 0.07).",
             "source": {
               "url": "https://doi.org/10.1111/j.1600-0706.2011.19863.x",
               "title": "Westgate et al. 2012, Can the intermediate disturbance hypothesis and information on species traits predict anuran responses to fire?, Oikos (abstract)",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Jervis Bay"
           }
         ],
@@ -24376,13 +24376,13 @@
           },
           {
             "topic": "fire-and-clearing",
-            "text": "Bush-rock removal for gardens and overgrowth of outcrops by vegetation are named as the two threats that could push small gecko populations to extinction. People disturbed 8 of 22 built rock outcrops within 15 months, up to 450 m from a track or road; 20 of the 22 were colonised by velvet geckos.",
+            "text": "In Royal National Park, loose rock outcrops are disturbed by people even apart from bush-rock collecting. People disturbed 8 of 22 built rock outcrops within 15 months, up to 450 m from a track or road; 20 of the 22 were colonised by velvet geckos.",
             "source": {
               "url": "https://doi.org/10.1111/j.1523-1739.2000.99458.x",
               "title": "Goldingay & Newell 2000, Conservation Biology 14: 1908-1912, experimental rock outcrops reveal continuing habitat disturbance for an endangered Australian snake (abstract)",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "A national park near Sydney"
           },
           {
@@ -28482,13 +28482,13 @@
           {
             "topic": "fire-and-clearing",
             "text": "Body condition was lowest straight after prescribed burning and highest at sites over 20 years since fire, recovering after about six months; recaptures were highest at unburnt sites.",
-            "read": "abstract",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1016/j.foreco.2025.122683",
               "title": "Scott, de Barros Lopes, Gibbs & Petit 2025, Effects of prescribed fire on body condition, injury frequency, and recapture of reptiles in Mediterranean-type eucalypt forests, Forest Ecology and Management",
               "checked": "2026-12-26"
             },
-            "region": "southern Australia"
+            "region": "southern Mount Lofty Ranges, South Australia"
           },
           {
             "topic": "fire-and-clearing",
@@ -29281,13 +29281,13 @@
           },
           {
             "topic": "genetics",
-            "text": "It can interbreed with Tyler's Tree Frog in trials, and males more genetically similar to the female sired more young in sperm competition, possibly as a guard against hybridising.",
+            "text": "Its eggs were fertilised by Tyler's Tree Frog sperm in lab crosses, and males more genetically similar to the female sired more young in sperm competition, possibly as a guard against hybridising.",
             "source": {
               "url": "https://doi.org/10.1098/rspb.2007.1626",
               "title": "Sherman et al. 2008, Males with high genetic similarity to females sire more offspring in sperm competition in Peron's tree frog, Proceedings of the Royal Society B 275",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "fire-and-clearing",
@@ -36354,7 +36354,7 @@
         {
           "field": "movement",
           "claim": "No movement or home-range study on Acanthophis antarcticus",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
           "note": "Not quite true: a 5-snake, 5 to 33 day radio-tracking pilot on Magnetic Island exists (abstract only, no distances). Unknown updated; fidelity left at the group default because no figure could be read.",
           "source": {
@@ -36467,7 +36467,7 @@
               "title": "Allen et al. 2018, Royal Society Open Science 5: 171901, first records of facultative parthenogenesis in elapid snakes (abstract)",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Captivity"
           },
           {
@@ -36516,13 +36516,13 @@
           },
           {
             "topic": "diet-and-prey",
-            "text": "The tail lure changes with growth, from grey and black matte bands in young snakes to glossy black with a yellow stripe in large ones; both young and adults lure.",
+            "text": "The tail lure changes with growth, from grey and black matte bands in young snakes through a stage with a yellow side stripe to glossy, all-black lures in adults; both young and adults lure.",
             "source": {
               "url": "https://doi.org/10.1093/biolinnean/blaa218",
               "title": "Crowe-Riddell et al. 2021, Biological Journal of the Linnean Society 132: 666-675, colour change in the caudal lures of southern death adders (abstract)",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "shelter",
@@ -36564,7 +36564,7 @@
               "title": "Clemann et al. 2018, Memoirs of Museum Victoria 77: The death adder in Victoria: historical records and contemporary uncertainty (abstract)",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Victoria"
           },
           {
@@ -38176,7 +38176,7 @@
           {
             "topic": "fire-and-clearing",
             "text": "High fire frequency led to low abundance where logs were scarce, but abundance rose with fire frequency where logs were plentiful.",
-            "read": "abstract",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1016/j.biocon.2025.111206",
               "title": "Driscoll, Walker, Whisson, Ritchie et al. 2025, Megafire severity, fire frequency and their interactions with habitat affect post-fire responses of small mammal and reptile species, Biological Conservation",
@@ -38233,7 +38233,7 @@
         "prefers": "none",
         "avoidsSevere": true,
         "basis": "species",
-        "why": "Letnic et al. 2023 (full text): 10 to 23 months after the 2019 to 2020 fires, abundance was consistently lower on high-severity sites than on low-severity or unburnt sites. Driscoll et al. 2025 found frequent fire lowered numbers only where logs were scarce. Macdonald et al. 2025 found burnt sites lowest only in a dry year without fox baiting.",
+        "why": "Letnic et al. 2023 (full text): 10 to 23 months after the 2019 to 2020 fires, abundance was consistently lower on high-severity sites than on low-severity or unburnt sites. Driscoll et al. 2025 (162 sites, full text) found fire severity did not predict its occurrence or abundance, which they put down to less drought before the fires than at Letnic's sites; frequent fire lowered numbers only where logs were scarce. Macdonald et al. 2025 found burnt sites lowest only in a dry year without fox baiting.",
         "sources": [
           {
             "url": "https://doi.org/10.1111/aec.13410",
@@ -39669,13 +39669,13 @@
           },
           {
             "topic": "size-and-growth",
-            "text": "In the lab, tadpoles grew fastest but survived least at 26 C compared with 18 and 22 C; unpredictable food slowed growth and stalled metamorphosis.",
+            "text": "In the lab, tadpoles grew fastest but survived least at 26 C compared with 18 and 22 C; unpredictable food slowed growth but raised survival, and no tadpole on it reached metamorphosis in 14 weeks.",
             "source": {
               "url": "https://doi.org/10.1093/conphys/cov029",
               "title": "Long-term changes in food availability mediate the effects of temperature on striped marsh frog larvae, Conservation Physiology 3, 2015",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "detection",
@@ -40902,7 +40902,7 @@
         {
           "field": "ecology",
           "claim": "Life history facts and insights",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
           "note": "Added 1 facts from the sources listed; each fact records whether the full text or only the abstract was read. Insights are our estimates.",
           "source": {
@@ -40929,7 +40929,7 @@
           {
             "topic": "fire-and-clearing",
             "text": "Across 18 grassland and grassy woodland properties, it was less likely to be detected where kangaroo grazing was intense and grass short.",
-            "read": "abstract",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1371/journal.pone.0105966",
               "title": "Howland et al. 2014, Eaten out of house and home: impacts of grazing on ground-dwelling reptiles, PLoS ONE 9: e0105966 (abstract)",
@@ -41176,8 +41176,8 @@
         },
         {
           "field": "ecology.facts",
-          "claim": "A viviparous female laid eggs instead of live young, the first known clutch with both birth modes in a vertebrate, showing egg-laying and live-bearing can switch within the species.",
-          "status": "abstract",
+          "claim": "In a lab colony, one live-bearing female from a northern highland population (Mummel Gulf) laid three eggs and then gave birth to one live young, the first known clutch with both birth modes in a vertebrate, suggesting birth mode can switch even within one female's clutch.",
+          "status": "full",
           "changed": true,
           "note": "New life-history fact; only the abstract was readable.",
           "source": {
@@ -41265,13 +41265,13 @@
         "facts": [
           {
             "topic": "breeding",
-            "text": "A viviparous female laid eggs instead of live young, the first known clutch with both birth modes in a vertebrate, showing egg-laying and live-bearing can switch within the species.",
+            "text": "In a lab colony, one live-bearing female from a northern highland population (Mummel Gulf) laid three eggs and then gave birth to one live young, the first known clutch with both birth modes in a vertebrate, suggesting birth mode can switch even within one female's clutch.",
             "source": {
               "url": "https://doi.org/10.1098/rsbl.2018.0827",
               "title": "Laird, Thompson & Whittington 2019, Facultative oviparity in a viviparous skink, Saiphos equalis (Biology Letters 2019)",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "predators",
@@ -44007,13 +44007,13 @@
           },
           {
             "topic": "genetics",
-            "text": "It lives alongside Peron's Tree Frog and the two can interbreed in trials.",
+            "text": "It lives alongside Peron's Tree Frog and in three lab crosses its sperm fertilised about 55% of Peron's Tree Frog eggs and gave viable young.",
             "source": {
               "url": "https://doi.org/10.1098/rspb.2007.1626",
               "title": "Sherman et al. 2008, Males with high genetic similarity to females sire more offspring in sperm competition in Peron's tree frog, Proceedings of the Royal Society B 275",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "shelter",
@@ -45403,13 +45403,13 @@
           },
           {
             "topic": "genetics",
-            "text": "City park populations as little as 0.9 km apart showed as much trait divergence as riverside populations up to 114.5 km apart, suggesting urban parks act like islands.",
+            "text": "In Brisbane, city park populations as little as 0.9 km apart showed as much trait divergence as riverside populations up to 114.5 km apart, suggesting urban parks act like islands.",
             "source": {
               "url": "https://doi.org/10.1111/evo.14596",
               "title": "Selection in the city: rapid and fine-scale evolution of urban eastern water dragons, Evolution 2022",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Brisbane"
           },
           {
@@ -50711,13 +50711,13 @@
           },
           {
             "topic": "fire-and-clearing",
-            "text": "After the 2019 to 2020 fires it reached high abundance only where there had been fewer than two fires in the past 80 years and moss cover was high; it declined as weed cover rose.",
+            "text": "After the 2019 to 2020 fires it reached high abundance only where there had been fewer than two fires in the past 80 years and moss cover was high; it was found at fewer sites where weed cover was higher.",
             "source": {
               "url": "https://doi.org/10.1016/j.biocon.2025.111206",
               "title": "Megafire severity, fire frequency and their interactions with habitat affect post-fire responses of small mammal and reptile species, Biological Conservation 2025",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "South-east Australian high country"
           },
           {
@@ -50736,7 +50736,7 @@
           {
             "text": "Mossy bogs that have rarely burnt are the best bet; frequently burnt or weedy swamps are much less likely.",
             "strength": "moderate",
-            "basedOn": "2025 megafire study: high abundance needed fewer than two fires in 80 years and high moss cover; BioNet lists more frequent and severe fire as a threat.",
+            "basedOn": "2025 megafire study: high abundance needed fewer than two fires in 80 years and high moss cover; Fire severity in 2019 to 2020 did not predict its occurrence or abundance. BioNet lists more frequent and severe fire as a threat.",
             "scoring": true
           }
         ],
@@ -50745,7 +50745,7 @@
       "fire": {
         "prefers": "long-unburnt",
         "basis": "species",
-        "why": "Biological Conservation 2025 (megafire study, abstract): 'The threatened Eulamprus kosciuskoi needed fewer than two fires in the past 80 years as well as high moss cover to achieve high abundance.' BioNet lists increased fire frequency and severity as a threat.",
+        "why": "Driscoll et al. 2025, Biological Conservation (megafire study, full text): 'The threatened Eulamprus kosciuskoi needed fewer than two fires in the past 80 years as well as high moss cover to achieve high abundance.' Fire severity in 2019 to 2020 did not predict its occurrence or abundance. BioNet lists increased fire frequency and severity as a threat.",
         "sources": [
           {
             "url": "https://doi.org/10.1016/j.biocon.2025.111206",
@@ -50934,13 +50934,13 @@
           },
           {
             "topic": "shelter",
-            "text": "More likely to be detected where grass was moderately grazed by kangaroos than where it was lightly or heavily grazed.",
+            "text": "Pooled with the Striped Legless Lizard (too few records to model alone), more likely to be detected where grass was moderately grazed by kangaroos than where it was lightly or heavily grazed.",
             "source": {
               "url": "https://doi.org/10.1371/journal.pone.0105966",
               "title": "Howland et al. 2014, Eaten out of house and home: impacts of grazing on ground-dwelling reptiles in Australian grasslands and grassy woodlands, PLOS ONE 9",
               "checked": "2026-12-26"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "ACT region grasslands"
           },
           {
