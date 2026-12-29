@@ -11,6 +11,7 @@ import { outByMin, sydneyDst } from './gate-hours.js';
 import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
 import { crocodileWarning } from './crocodiles.js';
+import { cautionsFor } from './cautions.js';
 import { hasLines } from './route-lines.js';
 import { directionsUrl, pinUrl, routeMapUrl } from './google-maps.js';
 import { kmBetween } from './data.js';
@@ -522,6 +523,12 @@ export function renderSpotDetail(root, ctx) {
     el('div', { class: 'gate-title' }, croc.title),
     el('div', {}, croc.where),
     el('div', {}, `${croc.text} `, el('a', { href: croc.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'))));
+  const cautions = cautionsFor(spot);
+  const cautionLine = (c) => `${c.where}${c.text ? ` ${c.text}` : ''} `;
+  const cautionLink = (c) => (c.source ? el('a', { href: c.source.url, target: '_blank', rel: 'noopener' }, 'Source') : null);
+  for (const c of cautions.dangers) parts.push(el('div', { class: 'gate-warn', role: 'note', 'data-caution': c.kind },
+    el('div', { class: 'gate-title' }, c.title),
+    el('div', {}, cautionLine(c), cautionLink(c))));
   const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
@@ -530,6 +537,9 @@ export function renderSpotDetail(root, ctx) {
       ctx.outside.walked && ctx.onShowAfterGate ? afterGateButton(ctx) : null,
       el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate')) : null,
     gate.level === 'warn' ? gateBackup(ctx) : null));
+  // One box for all of these, so the page stays short.
+  if (cautions.notes.length) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-cautions': '' },
+    ...cautions.notes.map((c) => el('div', { 'data-caution': c.kind }, el('b', {}, `${c.title}. `), cautionLine(c), cautionLink(c)))));
   const road = roadInNote(spot);
   if (road) parts.push(el('div', { class: `gate-warn note${road.strong ? '' : ' plain'}`, role: 'note', 'data-road-in': spot.parking.roadIn.level },
     el('div', { class: 'gate-title' }, road.title),

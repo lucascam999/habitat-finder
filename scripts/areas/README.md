@@ -78,17 +78,17 @@ C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
 A gap in the maps never costs a place anything: no mapped car park means "confirm
 which street", and a track on OpenStreetMap counts as a track. Named council
 reserves come from OpenStreetMap (`reserves.py`) and count as public land.
-Private land, no-entry areas and cliffs still do. The rank in
+Cliffs and steep ground are marked for the red warning, never dropped. Private land and no-entry areas are not searched. The rank in
 `shortlist.py` is a judgement call. The app never reads the list.
 
 The `places` part of the result is a coverage check: every named park, forest and
 reserve with 150 m or more of mapped track, marked live, listed, put back or left
-out. Only the reasons in `REAL` (`shortlist.py`) leave a place out. Any other
+out. Only the reasons in `REAL` (`shortlist.py`) leave a place out, and `ASK` marks it waiting for a person. Any other
 reason is a fault in the search, so the place goes on the list as kind `place`.
 
 `second_names.py` checks that list against a second source: about 10,000 parks
 named on the NSW government map. Ones OpenStreetMap does not name go through the
-same test, and named reserves with no mapped track are listed as left out.
+same test, and named reserves with no mapped track are listed as waiting: look on other maps.
 
 Last, `terrain.py rank` measures the lie of the land beside every walk and cruise
 with the same script as every spot's check (`scripts/spot-habitat/trailwater.py`,
@@ -127,7 +127,7 @@ walks, moves them up, and lists the published walks the finder missed.
 ## The whole country: how much has been looked at
 
 No area is a standard for another and there is no number of spots to reach (Lucas, 28 Dec 2026). An area is done when all
-its reachable good bush has been looked at, and every place found is live or left out for an allowed reason.
+its reachable good bush has been looked at, and every place found is live or left out for one of the two allowed reasons (not enough bush, closed now).
 
 1. `screen.py measure <squares.json>` reads the public land and OpenStreetMap roads and tracks of all of Australia in
    0.5 degree squares (about 50 km), to choose where to run the finder next.

@@ -209,6 +209,26 @@ test('gate warning: an open-hours-only cruise links its backup walk', async ({ p
   await expect(detail.locator('.gate-warn')).toHaveCount(0);
 });
 
+test('cautions: cliffs get a red box, the rest share one short note', async ({ page }) => {
+  const source = { url: 'https://example.org/cliffs', title: 'Made-up page', checked: '2026-01-01' };
+  await page.route(/fixtures\/good\/spots\.json/, async (route) => {
+    const res = await route.fetch();
+    const file = await res.json();
+    file.spots.find((s) => s.id === 'test-gully-walk').cautions = [
+      { kind: 'houses', where: 'The first 300 m runs behind homes.' },
+      { kind: 'land', where: 'No map shows who owns the first 80 m.', source },
+      { kind: 'cliffs', where: 'The lookout at the far end has an unfenced edge.', source }];
+    await route.fulfill({ response: res, json: file });
+  });
+  await ready(page, '?data=tests/fixtures/good#spot=test-gully-walk');
+  const detail = page.locator('#tab-spot');
+  await expect(detail.locator('.gate-warn:not(.note)[data-caution="cliffs"]')).toContainText('Danger: cliffs');
+  await expect(detail.locator('[data-caution="cliffs"] a')).toHaveAttribute('href', source.url);
+  await expect(detail.locator('[data-cautions]')).toHaveCount(1);
+  await expect(detail.locator('[data-cautions] [data-caution]')).toHaveText([/^Land owner not confirmed/, /^Beside houses/]);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+});
+
 test('cruise loop: Today card draws the loop on the map with stops', async ({ page }) => {
   await page.route(/fixtures\/good\/routes\.json/, async (route) => {
     const res = await route.fetch();
