@@ -36,7 +36,16 @@ test('explore: regions, calendar and the state buttons show the same regions @si
   expect(n).toBeGreaterThan(3);
   // The photo is really there, and says whose it is.
   await expect.poll(() => cards.first().locator('img').evaluate((i) => i.naturalWidth)).toBeGreaterThan(300);
-  await expect(cards.first().locator('.ex-credit')).toContainText('CC');
+  await expect(cards.first().locator('.ex-credit')).toHaveText(/\w/);
+  expect((await cards.locator('.ex-credit').allTextContents()).filter((t) => /CC[ 0]/.test(t))).toEqual([]);
+  // Its licence and the original are behind a tap on the name, on the region's own page.
+  await cards.first().click();
+  const by = tab(page).locator('.ex-photos .by').first();
+  await expect(by.locator('a').first()).toBeHidden();
+  await by.locator('summary').click();
+  await expect(by.locator('a').first()).toHaveAttribute('href', /creativecommons\.org/);
+  await expect(by.locator('a').nth(1)).toBeVisible();
+  await tab(page).locator('[data-explore-back]').click();
   await tab(page).getByRole('button', { name: 'Calendar' }).click();
   await expect(tab(page).locator('.ex-row')).toHaveCount(n);
   await expect(tab(page).locator('.ex-row').first().locator('.ex-strip i')).toHaveCount(12);
@@ -261,4 +270,15 @@ test('trips: with no plans to be had it says so, and the regions are still there
   await expect(tab(page)).toContainText('could not be loaded');
   await tab(page).getByRole('button', { name: 'Regions' }).click();
   await expect(tab(page).locator('.ex-card').first()).toBeVisible();
+});
+
+test('explore: a photo that fails to load is asked for again', async ({ page }) => {
+  await open(page);
+  let asked = 0;
+  await page.route(/data\/explore\/.+\.jpg/, (r) => (asked++ ? r.fallback() : r.fulfill({ status: 200, contentType: 'image/jpeg', body: 'cut off' })));
+  await list(page);
+  // Until it comes there is a plain box, not a broken picture with words over it.
+  await expect(tab(page).locator('.ex-pic img.waiting')).toHaveCSS('opacity', '0');
+  await expect(tab(page).locator('.ex-pic img.waiting')).toHaveCount(0);
+  await expect.poll(() => tab(page).locator('.ex-pic img').first().evaluate((i) => i.naturalWidth)).toBeGreaterThan(300);
 });

@@ -17,6 +17,7 @@ import { kmBetween } from './data.js';
 import { targetMark } from './marks.js';
 import { levelOf, levelTag } from './status.js';
 import { goFor } from './scoring/go.js';
+import { chanceText } from './scoring/view.js';
 import { ROCK_COLOURS, loadRock, rockMix } from './rock.js';
 import { pollutionView, waterView } from './spot-habitat.js';
 import { clockNote, stateOf } from './states.js';
@@ -309,19 +310,19 @@ function logButton(onLog) {
  * relative likelihood"). Shows `first` rows, the rest behind a tap.
  * @param {object[]} items  spotView().allSpecies
  */
-export function speciesChanceList(items, first = 6, night = undefined) {
+export function speciesChanceList(items, first = 6, night = undefined, more = `All ${items.length} potential species`) {
   // The bar is the number; the colour says how good that is for the species (Lucas, 26 Dec).
   // An animal of the other outing at 0% is plain, not red: it does not count against the spot.
   const some = items.some((s) => s.chance > 0);
   const row = (s) => { const go = goFor(s.chance, { speciesId: s.id, spotBest: s.best }, night); return el('li', { class: `sc-row g-${s.group} go-${s.chance > 0 || !some ? go.level : 'na'}` },
     el('div', { class: 'sc-top' },
       el('span', { class: 'sc-name' }, ...[targetMark(s.id)].filter(Boolean), speciesLink(s.id, s.name), s.level ? levelTag(s.level) : ''),
-      el('b', { title: `${go.word}: ${go.why}` }, `${s.pct}%`)),
+      el('b', { title: `${go.word}: ${go.why}` }, chanceText(s))),
     el('div', { class: 'sc-bar' }, el('i', { style: `width: ${s.pct}%` })),
     el('small', {}, [s.kind, s.estimate ? `${s.likelihood}, estimate from its habitat` : s.likelihood, s.walks, s.drive, s.threatened ? 'threatened, area level only' : null].filter(Boolean).join(', '))); };
   const list = el('ul', { class: 'sc-list' }, ...items.slice(0, first).map(row));
   if (items.length <= first) return list;
-  const rest = el('details', { class: 'sc-more' }, el('summary', {}, `All ${items.length} potential species`), el('ul', { class: 'sc-list' }, ...items.slice(first).map(row)));
+  const rest = el('details', { class: 'sc-more' }, el('summary', {}, more), el('ul', { class: 'sc-list' }, ...items.slice(first).map(row)));
   return first ? el('div', {}, list, rest) : rest;
 }
 
@@ -550,7 +551,7 @@ export function renderSpotDetail(root, ctx) {
   const untracked = untrackedNote(spot, tracking);
   if (untracked) parts.push(untracked);
   // The night for the colours is the spot's own, as on every list.
-  const scores = ctx.scores ? spotScores({ ...ctx.scores, chanceList: (items, first) => speciesChanceList(items, first, ctx.night), photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }) : null;
+  const scores = ctx.scores ? spotScores({ ...ctx.scores, moreList: (items) => speciesChanceList(items, 0, ctx.night, `${items.length} more species`), photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }) : null;
   if (scores) parts.push(scores);
   // What people using the app added: unconfirmed, so kept apart from the checked access data.
   if (ctx.recceCard) parts.push(ctx.recceCard);

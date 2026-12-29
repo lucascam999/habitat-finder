@@ -403,6 +403,40 @@ test('switching apps and back refreshes nothing, an hour away does', async ({ pa
   await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
 });
 
+test('back after 5 minutes, a new version is picked up on the same screen', async ({ page }) => {
+  let live = 'aaa';
+  let asked = 0;
+  await page.route(/\/version\.json/, (r) => { asked++; return r.fulfill({ json: { v: live } }); });
+  await openMap(page);
+  await page.getByRole('tab', { name: 'Plan' }).click();
+  await page.evaluate(() => {
+    window.stillHere = true;
+    document.querySelectorAll('script[src*="?v="]').forEach((s) => s.remove());
+    document.head.append(Object.assign(document.createElement('script'), { type: 'text/plain' }));
+    document.head.lastChild.setAttribute('src', 'src/main.js?v=aaa');
+    let seen = 'visible';
+    let extra = 0;
+    const real = Date.now.bind(Date);
+    Date.now = () => real() + extra;
+    Object.defineProperty(document, 'visibilityState', { get: () => seen });
+    const say = (v) => { seen = v; document.dispatchEvent(new Event('visibilitychange')); };
+    window.away = (minutes) => { say('hidden'); extra += minutes * 60000; say('visible'); };
+  });
+  const here = () => page.evaluate(() => window.stillHere === true).catch(() => false);
+  await page.evaluate(() => window.away(6));
+  await expect.poll(() => asked).toBe(1);
+  await page.waitForTimeout(500);
+  expect(await here(), 'nothing new').toBe(true);
+  live = 'bbb';
+  await page.evaluate(() => window.away(4));
+  await page.waitForTimeout(500);
+  expect(asked, 'a quick look away asks nothing').toBe(1);
+  await page.evaluate(() => window.away(6));
+  await expect.poll(here).toBe(false);
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'plan');
+});
+
 test('pulling down refreshes, a short, sideways or scrolled pull does not', async ({ page }) => {
   await openMap(page);
   await page.evaluate(() => { window.stillHere = true; });
@@ -1363,6 +1397,39 @@ test('spot scores: a grid of day and night by animal, each box with its reasons,
   await page.locator('#tab-spot .sd-save').click();
   await expect(card.locator('[data-box="night-frogs"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(under.locator('h3')).toHaveText('Frogs after dark');
+  await page.waitForLoadState('networkidle');
+});
+
+test('spot scores: three notable, three most likely, no doubles, nothing from the life list, and a filter over each row @site', async ({ page }) => {
+  await atHour(page, 21);
+  await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'made-up', date: '2026-12-01', spotId: null, place: { name: 'Made up' }, hours: 1, method: 'walk', found: [{ speciesId: 'broad-tailed-gecko', how: 'seen' }] }])));
+  await page.goto('/index.html#spot=mill-creek-track-dharug');
+  const card = page.locator('#tab-spot [data-spot-scores]');
+  await expect(card).toBeVisible({ timeout: 15000 });
+  await card.locator('[data-box="night-all"]').click();
+  const row = (name) => card.locator(`[data-photos="${name}"]`);
+  const idsIn = (name) => row(name).locator('.why-row [data-notable]').evaluateAll((all) => all.map((x) => x.dataset.notable));
+  const noDoubles = async () => { const all = [...await idsIn('notable'), ...await idsIn('likely')]; expect(new Set(all).size).toBe(all.length); };
+  expect(await idsIn('notable')).toHaveLength(3);
+  expect(await idsIn('likely')).toHaveLength(3);
+  expect(await idsIn('notable')).not.toContain('broad-tailed-gecko');
+  await noDoubles();
+  await expect(row('likely').locator('summary')).toHaveText(/^\d+ more species$/);
+  // Snakes over the top row changes that row only.
+  await row('notable').getByRole('button', { name: 'Snakes', exact: true }).click();
+  await expect(row('notable').locator('[data-only="notable-snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(row('likely').locator('[data-only="likely-all"]')).toHaveAttribute('aria-pressed', 'true');
+  const taxa = await page.evaluate(async (ids) => { const { species } = await (await fetch('/data/species.json')).json(); return ids.map((id) => species.find((s) => s.id === id).taxon); }, await idsIn('notable'));
+  expect(taxa).toEqual(['snake', 'snake', 'snake']);
+  await noDoubles();
+  await row('likely').getByRole('button', { name: 'Snakes', exact: true }).click();
+  await noDoubles();
+  // A redraw of the page keeps the filters; a Frogs box needs none.
+  await page.locator('#tab-spot .sd-save').click();
+  await expect(row('notable').locator('[data-only="notable-snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  await card.locator('[data-box="night-frogs"]').click();
+  await expect(card.locator('.ss-kinds')).toHaveCount(0);
+  await expect(row('notable').locator('.why-row [data-notable]')).toHaveCount(3);
   await page.waitForLoadState('networkidle');
 });
 

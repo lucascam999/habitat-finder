@@ -49,6 +49,23 @@ test('lists every species with search and group filters', async ({ page }) => {
   await expect(page.locator('#tab-intel [data-species-id="red-bellied-black-snake"] .in-when.dusk')).toHaveText('Day');
 });
 
+test('a snake says how venomous it is right under its name, and a frog does not', async ({ page }) => {
+  await openIntel(page, '#species=eastern-brown-snake');
+  const note = page.locator('#tab-intel .in-venom');
+  await expect(note).toContainText('Dangerously venomous');
+  await expect(note).toContainText('Can kill');
+  await expect(note).toContainText('call 000');
+  // Its heading is on the screen without scrolling.
+  await expect(note.locator('b').first()).toBeInViewport();
+  await openIntel(page, '#species=diamond-python');
+  await page.reload();
+  await expect(note).toContainText('Not venomous');
+  await openIntel(page, '#species=red-crowned-toadlet');
+  await page.reload();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
+  await expect(note).toHaveCount(0);
+});
+
 test('lookalikes: side by side, open the other one, and back again', async ({ page }) => {
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
@@ -77,9 +94,9 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   await expect(page.locator('#tab-intel')).toContainText('How to find it');
   await expect(page.locator('#tab-intel')).toContainText('Best months');
   // Studied facts kept apart from our estimates, and fire response where a study gives one.
-  await expect(page.locator('#tab-intel')).toContainText('Life history');
-  await expect(page.locator('#tab-intel')).toContainText('What this suggests (our estimates)');
-  await expect(page.locator('#tab-intel')).toContainText('Studies found no clear preference for time since fire.');
+  const lives = page.locator('#tab-intel .in-sec', { has: page.getByRole('heading', { name: 'How it lives', includeHidden: true }) });
+  await expect(lives.locator('h4')).toHaveText(['Food', 'Breeding', 'Shelter', 'Getting around', 'After a fire', 'What this suggests our estimate']);
+  await expect(page.locator('#tab-intel')).not.toContainText('abstract');
   await expect(page.locator('#tab-intel')).toContainText('Sources');
   expect(page.url()).toContain('#species=red-crowned-toadlet');
   await page.goBack();
@@ -140,6 +157,7 @@ test('species page: four tabs, tips first, and a new species starts on Find it',
   await pane(page, 'About');
   await expect(how).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Good to know' })).toBeVisible();
+  await expect(page.locator('.in-sec', { has: page.getByRole('heading', { name: 'Interesting facts' }) }).locator('li').first()).toContainText('strikes with its mouth shut');
   await pane(page, 'Season');
   await expect(page.getByRole('heading', { name: 'Best months' })).toBeVisible();
   // Time of year lives here, not under where to look.
@@ -369,10 +387,17 @@ test('ID photos: swipe between views, full screen, back closes it', async ({ pag
   const strip = page.locator('#tab-intel .ph-dot');
   expect(await strip.count()).toBeGreaterThanOrEqual(3);
   await page.getByRole('button', { name: /^Head, photo 2 of/ }).click();
-  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Head.*Photo: .+, CC.*via iNaturalist/);
+  await expect(page.locator('#tab-intel .in-hero figcaption')).toHaveText(/^Head\w/);
+  await expect(page.locator('#tab-intel .in-hero figcaption')).not.toContainText(/CC|iNaturalist/);
   await page.locator('#tab-intel .ph-open').nth(1).click();
   const viewer = page.getByRole('dialog', { name: 'Bandy-bandy photos' });
   await expect(viewer).toContainText('2 of');
+  // Only the name shows; its licence and iNaturalist's page are behind a tap on it.
+  const by = viewer.locator('.pv-slide').nth(1).locator('.by');
+  await expect(by.locator('a').first()).toBeHidden();
+  await by.locator('summary').click();
+  await expect(by.locator('a').first()).toHaveAttribute('href', /creativecommons\.org/);
+  await expect(by.locator('a').nth(1)).toHaveAttribute('href', /inaturalist\.org/);
   await page.keyboard.press('ArrowRight');
   await expect(viewer).toContainText('3 of');
   await page.goBack();
@@ -394,7 +419,7 @@ test('ID photos: a feature photo says what to look for and zooms in on it', asyn
   await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/svg+xml', body: svg }));
   await openIntel(page, '#species=giant-burrowing-frog');
   await page.locator('#tab-intel').getByRole('button', { name: /^Look for: .+, photo 4 of/ }).click();
-  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Look for: .+Photo: .+, CC/);
+  await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Look for: .+/);
   const shot = page.locator('#tab-intel .ph-open').nth(3);
   await expect(shot).toHaveClass(/zoomed/);
   const [frame, img, first] = await Promise.all([shot.boundingBox(), shot.locator('img').boundingBox(), page.locator('#tab-intel .ph-open').first().boundingBox()]);

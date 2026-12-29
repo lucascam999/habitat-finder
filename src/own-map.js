@@ -21,11 +21,13 @@ const HILLS_FROM = 10.7;
 const AT_ONCE = 3; // squares asked for together: few, so what the screen needs now is never behind what it needed before
 const AROUND = 0.35; // of a screen, painted past each edge of it once all of it is there
 const PATIENCE_MS = 1200; // wait for hill shape and height lines this long before showing a square without them
-const AGAIN_MS = [300, 1000, 2000, 4000, 8000, 15000]; // between tries for what has not come
+const AGAIN_MS = [300, 1000, 2000, 4000, 4000, 4000, 8000, 15000]; // between tries for what has not come
 const PLAN_MS = 60; // while moving, how often what to paint is worked out again
 const NAMES_MS = 140; // names are placed once the map has rested this long
+const NAMES_WAIT = 300; // then they go on with what has come, and the rest as it comes
 const NAMES_PAD = 120; // dots past each edge of the screen that names are placed in
 const LACKING = 2; // after so many tries a square that lacks something is shown as it is, rather than one from another zoom
+const FLOOR = 8; // squares this far out are few and always kept, with a wide edge: whatever else is still coming, there is something to show
 const KEEP_MB = (globalThis.navigator?.deviceMemory ?? 8) >= 6 ? 300 : 150;
 
 /** A numbered pin, a plain dot, the distance on the ring or the start point. Not the ring: a circle is a dot to Leaflet too. */
@@ -96,7 +98,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   let bushMade = 0;
   let bushKey = '';
   let [gone, abroad, clock, told] = [false, false, 0, -1];
-  let names = null; // the picture on its canvas: { left, top, w, tall, zoom, made, pins }
+  let names = null; // the names there are: { left, top, w, tall, zoom: the view they were placed for, sheet, labels, ratio, key, late }
   let [asked, pause, namesPause, retry, frame] = [null, null, null, null, null];
 
   // --- Where the map is -----------------------------------------------------
@@ -190,7 +192,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     if (key === last && !anew) return;
     last = key;
     clock++;
-    for (const name of ['ground', 'bush', 'detail']) L.DomUtil.setPosition(canvas[name], L.point(-pane.x, -pane.y));
+    for (const [name] of PANES) L.DomUtil.setPosition(canvas[name], L.point(-pane.x, -pane.y));
     const z = ownZoom(view.zoom);
     const seen = abroad ? [] : cover(view, z);
     const [under, uDots, uw, uh] = sized('ground', view);
@@ -228,23 +230,37 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
   const bushZoom = (zoom) => Math.min(BUSH_ZOOM, ownZoom(zoom));
 
-  /** One picture, moved and stretched with the map until the names are placed again. */
-  function placeNames(view, pane = map._getMapPanePos()) {
+  /** Each name where its place is now, always at its own size. Zoomed out since they were placed, the less useful make room. */
+  function placeNames(view) {
     canvas.names.hidden = !names || abroad;
     if (canvas.names.hidden) return;
+    const [g, dots, w, h] = sized('names', view);
+    g.clearRect(0, 0, w, h);
+    if (!names.sheet) return;
     const k = 2 ** (view.zoom - names.zoom);
-    const at = L.point(names.left * k - view.left - pane.x, names.top * k - view.top - pane.y);
-    L.DomUtil.setTransform(canvas.names, k === 1 ? at.round() : at, k);
+    const taken = [];
+    for (const { x, y, box: b, sx, sy, sw, sh } of names.labels) {
+      const [px, py] = [(names.left + x) * k - view.left, (names.top + y) * k - view.top];
+      const at = [px + b[0], py + b[1], px + b[2], py + b[3]];
+      if (at[2] < 0 || at[3] < 0 || at[0] > view.w || at[1] > view.tall) continue;
+      if (k < 0.97) {
+        if (taken.some((t) => at[0] < t[2] && at[2] > t[0] && at[1] < t[3] && at[3] > t[1])) continue;
+        taken.push(at);
+      }
+      const size = dots / names.ratio;
+      g.drawImage(names.sheet, sx, sy, sw, sh, Math.round(at[0] * dots), Math.round(at[1] * dots), sw * size, sh * size);
+    }
   }
 
   // --- Painting -------------------------------------------------------------
 
   const madeNow = (sort) => (sort === 'bush' ? bushMade : made);
+  let soonest = Infinity; // when the first square of the last plan that was just tried may be tried again
   const due = (sort, { z, x, y }, sharp) => {
     const name = nameOf(sort, z, x, y);
     const q = squares.get(name);
     if (going.get(name) === madeNow(sort)) return false;
-    if (q?.tried === madeNow(sort) && q.next > performance.now()) return false; // just tried
+    if (q?.tried === madeNow(sort) && q.next > performance.now()) { soonest = Math.min(soonest, q.next); return false; } // just tried
     return !q || q.made !== madeNow(sort) || (sharp && !q.sharp) || q.late;
   };
   const moving = () => map._animatingZoom || map.touchZoom?._zooming || map.dragging?.moving() || map._panAnim?._inProgress;
@@ -252,6 +268,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   /** Works out what to paint, in the order it is needed. */
   function plan() {
     pause = null;
+    clearTimeout(retry);
+    soonest = Infinity;
     if (gone || !map._loaded) return;
     const view = flat(viewNow());
     look(view);
@@ -270,20 +288,24 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     for (const [sort, on_] of [['map', seen], ['bush', bushes]]) {
       const at = on_[0]?.z;
       if (!at) continue;
-      if (at > 6 && bare(sort, on_)) add(sort, cover(view, at - 2), false);
+      if (at > 6 && bare(sort, on_)) add(sort, cover(view, sort === 'bush' ? Math.max(at - 2, Math.min(at, FLOOR)) : at - 2), false);
+      if (at > FLOOR) add(sort, cover(view, FLOOR, sort === 'bush' ? 0 : 0.5), false);
       add(sort, on_);
       if (sort === 'map' && top !== z) add('map', cover(view, top), false);
       if (!moving()) {
         // Ready before the fingers are: what zooming in shows first, then the same country from further and further away.
         if (sort === 'map' && !store.far && top < HILLS && view.zoom > HILLS_FROM - 1) add('map', cover(view, HILLS, -0.2), false);
-        for (const up of [1, 2]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
+        for (const up of [1, 2]) if (at - up >= (sort === 'bush' ? Math.min(at, FLOOR) : 4)) add(sort, cover(view, at - up, 0.5), false);
         if (at < (sort === 'bush' ? BUSH_ZOOM : 19)) add(sort, cover(view, at + 1, -0.15), false);
       }
       add(sort, cover(view, at, AROUND));
-      if (!moving()) for (const up of [4, 6]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
+      // Not the habitat colours: one square that far out needs the shapes of half the country (116 files on opening, 28 Dec 2026).
+      if (!moving() && sort === 'map') for (const up of [4, 6]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
     }
     if (!moving() && !queue.map.length && !going.size) rest(view);
     ready(seen, bushes);
+    // One clock for all of them: each used to set its own over the last, and a square could wait for a touch that never came.
+    if (soonest < Infinity) retry = setTimeout(plan, soonest - performance.now() + 5);
     run();
   }
   const planSoon = (ms = PLAN_MS) => { pause ??= setTimeout(plan, ms); };
@@ -347,10 +369,9 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
 
   function keep(name, sort, done, { now, sharp }) {
     const was = squares.get(name);
-    const got = sort === 'bush' ? !done.late : done.pictures.under;
+    const got = sort === 'bush' ? done.pictures.bush || !done.late : done.pictures.under;
     const tries = done.late ? (was?.tried === now ? was.tries : 0) + 1 : 0;
     const next = done.late ? performance.now() + AGAIN_MS[Math.min(tries, AGAIN_MS.length) - 1] : 0;
-    if (done.late) { clearTimeout(retry); retry = setTimeout(plan, next - performance.now() + 5); }
     // A new square that lacks something never takes the place of a whole one.
     if (!got || (was?.pictures && was.made === now && !was.late && done.late)) { squares.set(name, { ...was, made: was?.pictures ? was.made : now, late: true, tried: now, tries, next, used: clock, parts: was?.parts ?? [], mb: was?.mb ?? 0 }); return; }
     if (was?.pictures) for (const p of Object.values(was.pictures)) p.close?.();
@@ -369,7 +390,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const wanted = new Set(Object.values(queue).flat().map(({ sort, z, x, y }) => nameOf(sort, z, x, y)));
     for (const [name, q] of [...squares].sort(([a, p], [b, q]) => p.used - q.used || (Number(b.split('/')[1]) - Number(a.split('/')[1])))) {
       if (all < KEEP_MB * 0.85) return;
-      if (q.used >= clock || wanted.has(name)) continue;
+      if (q.used >= clock || wanted.has(name) || (Number(name.split('/')[1]) === FLOOR && clock - q.used < 5000)) continue;
       for (const p of Object.values(q.pictures ?? {})) p.close?.();
       squares.delete(name);
       all -= q.mb;
@@ -394,33 +415,42 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   const pinKey = () => { const at = []; map.eachLayer((l) => { if (isPin(l)) { const p = l.getLatLng(); at.push(`${p.lat.toFixed(4)},${p.lng.toFixed(4)}`); } }); return at.sort().join(' '); };
 
   let naming = 0;
-  async function drawNames() {
+  let asking = false;
+  let lacking = 0; // how many times in a row some of the map under the names had not come yet
+  /** A long scroll runs past the names there are: the next ones are placed on the way. */
+  function namesAhead() {
+    if (asking || !names || map._animatingZoom || map.touchZoom?._zooming || names.zoom !== map.getZoom()) return;
+    const { left, top } = viewNow();
+    if (Math.max(Math.abs(left - names.left - NAMES_PAD), Math.abs(top - names.top - NAMES_PAD)) > NAMES_PAD * 0.5) drawNames(true);
+  }
+  async function drawNames(onTheWay = false) {
     if (gone || abroad || !map._loaded) return;
-    if (moving()) { namesSoon(); return; }
+    if (moving() && !onTheWay) { namesSoon(); return; }
     const { inks, on } = style();
-    if (!on.names && !on.gates) { if (names) { names = null; place(true); } return; }
+    if (!on.names && !on.gates) { naming++; asking = false; if (names) { names = null; place(true); } return; }
     const view = flat(viewNow());
     const at = { left: Math.round(view.left) - NAMES_PAD, top: Math.round(view.top) - NAMES_PAD, w: view.w + NAMES_PAD * 2, tall: view.tall + NAMES_PAD * 2, zoom: view.zoom };
     const key = JSON.stringify([at, made, pinKey()]);
-    if (names?.key === key && !names.late) return;
+    if (names?.key !== key) lacking = 0;
+    else if (!names.late) return;
     const mine = ++naming;
-    const done = await brushes.map.paint({ sort: 'names', ...at, inks, on, ratio: Math.min(2.5, window.devicePixelRatio || 1), patience: 4000, pins: pins(at) }).catch(() => null);
+    asking = true;
+    const ratio = Math.min(PANES.find(([n]) => n === 'names')[2], window.devicePixelRatio || 1);
+    const done = await brushes.map.paint({ sort: 'names', ...at, inks, on, ratio, patience: NAMES_WAIT, pins: pins(at) }).catch(() => null);
+    if (mine === naming) asking = false;
     if (!done || gone || mine !== naming) return;
-    const { names: picture } = done.pictures;
-    const el = canvas.names;
-    Object.assign(el, { width: picture.width, height: picture.height });
-    Object.assign(el.style, { width: `${at.w}px`, height: `${at.tall}px`, transformOrigin: '0 0' });
-    ink.names.drawImage(picture, 0, 0);
-    picture.close?.();
-    names = { ...at, key, late: done.late };
-    if (done.late) namesSoon(2000);
+    lacking = done.late ? lacking + 1 : 0;
+    if (done.late) namesSoon(Math.min(300 * 2 ** lacking, 10000));
+    if (done.late && !done.labels.length && names) return; // the ones there are will do until some come
+    names?.sheet?.close?.();
+    names = { ...at, key, ratio, sheet: done.pictures.names, labels: done.labels, late: done.late };
     place(true);
   }
-  function namesSoon(ms = NAMES_MS) { clearTimeout(namesPause); namesPause = setTimeout(drawNames, ms); }
+  function namesSoon(ms = NAMES_MS) { clearTimeout(namesPause); namesPause = setTimeout(() => drawNames(), ms); }
 
   // --- Following the map ----------------------------------------------------
 
-  const follow = () => { place(); planSoon(); namesSoon(); };
+  const follow = () => { place(); planSoon(); namesAhead(); namesSoon(); };
   function animate(e) {
     probe.zoom = map.getZoom();
     const from = probe.at = map.getPixelOrigin();
@@ -438,7 +468,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
   function settled() { place(true); clearTimeout(pause); pause = null; plan(); namesSoon(); }
   let pinned = null;
-  const onPin = ({ layer }) => { if (isPin(layer)) { clearTimeout(pinned); pinned = setTimeout(drawNames, 150); } };
+  const onPin = ({ layer }) => { if (isPin(layer)) { clearTimeout(pinned); pinned = setTimeout(() => drawNames(), 150); } };
   const afresh = () => { for (const q of squares.values()) q.next = 0; settled(); };
   const events = { move: follow, zoom: follow, viewreset: follow, zoomanim: animate, moveend: settled, zoomend: settled, resize: afresh, 'layeradd layerremove': onPin };
   for (const [name, run_] of Object.entries(events)) map.on(name, run_);

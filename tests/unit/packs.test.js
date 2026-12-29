@@ -37,6 +37,7 @@ function site(v, app, own = {}, photos = {}) {
   };
   const all = (x) => Object.entries(x).map(([id, c]) => part(id, c));
   const list = { format: FORMAT, v, app: all(app), packs: { NSW: { name: 'NSW', spots: 1, parts: all(own), photos: all(photos) } } };
+  list.photos = Object.fromEntries(list.packs.NSW.photos.map((p) => [p.hash, p.files.map((f) => f.replace('photo/', ''))]));
   files.set('packs/index.json', Buffer.from(JSON.stringify(list)));
   return { files, list };
 }
@@ -289,4 +290,80 @@ test('an area is kept by a phone near it, answered from there, and its new spots
   assert.equal(await w.get('records/routes/near-walk.json'), 'line near');
   assert.equal(await w.get('data/areas/far.json'), null);
   assert.deepEqual(w.asked, [`packs/${w.live.list.areas[0].parts[0].hash}.bin`]);
+});
+
+/** The live site refuses `n` requests for parts, as GitHub Pages does after too many (HTTP 429). */
+function refuse(w, n) {
+  const real = globalThis.fetch;
+  const seen = { asked: 0, refused: 0 };
+  globalThis.fetch = async (input) => {
+    if (!String(input.url ?? input).split('?')[0].endsWith('.bin')) return real(input);
+    seen.asked++;
+    if (seen.refused >= n) return real(input);
+    seen.refused++;
+    return new Response('', { status: 429 });
+  };
+  return seen;
+}
+
+test('told to slow down, a download waits and finishes by itself', async (t) => {
+  const w = setup(t, first());
+  const seen = refuse(w, 6);
+  const waits = [];
+  const began = Date.now();
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [30, 30, 30], onWait: (on) => waits.push(on) });
+  assert.deepEqual(packs.readPack().packs, ['NSW']);
+  assert.equal(seen.refused, 6);
+  assert.ok(Date.now() - began >= 30);
+  assert.equal(waits[0], true);
+  assert.equal(waits.at(-1), false);
+  // Refused for good, it ends, says why, and can still be cancelled while it waits.
+  await packs.removePacks();
+  refuse(w, Infinity);
+  await assert.rejects(packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [5, 5] }), (err) => err.busy === true);
+  const ctl = new AbortController();
+  setTimeout(() => ctl.abort(), 20);
+  await assert.rejects(packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [60000], signal: ctl.signal }), { name: 'AbortError' });
+});
+
+test('told to slow down while the app opens, the phone keeps to one version of the app', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.live = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
+  const seen = refuse(w, Infinity);
+  assert.equal(await w.open(), null);
+  assert.equal(await w.get('data/spots.json'), null);
+  assert.equal(seen.asked, 1, 'once refused, it stops asking for a while');
+  const last = async (path, mode) => (await w.worker.lastResort({ url: SITE + path, mode }, true))?.text() ?? null;
+  assert.equal(await last('', 'navigate'), 'page 1');
+  assert.equal(await last('src/main.js?v=1', 'cors'), 'main 1');
+  assert.equal(await last('src/main.js?v=2', 'cors'), null);
+  assert.equal(await last('data/spots.json', 'cors'), '["a","b"]');
+});
+
+test('photos moved to other parts are put together on the phone, and only a new or changed one is fetched', async (t) => {
+  const [a, b, c] = ['frog', 'gecko', 'python'].map((x) => Buffer.from(`${x} \u0000\u00ff`, 'latin1'));
+  const w = setup(t, site('1', { app: { 'index.html': 'one' } }, {}, { one: { 'photo/1': a, 'photo/2': b }, two: { 'photo/3': c } }));
+  await w.install();
+  // Regrouped, as when an animal turns up in one more state: nothing to download.
+  w.live = site('2', { app: { 'index.html': 'one' } }, {}, { one: { 'photo/2': b }, two: { 'photo/1': a, 'photo/3': c } });
+  assert.equal(packs.plan(w.live.list, packs.readKept(), await packs.heldParts()).bytes, 0);
+  w.asked.length = 0;
+  await w.install();
+  assert.deepEqual(w.asked, ['packs/index.json']);
+  for (const { hash } of w.live.list.packs.NSW.photos) {
+    const kept = await (await (await w.caches.open(packs.PACK_CACHE)).match(packs.PART + hash)).arrayBuffer();
+    assert.deepEqual(Buffer.from(kept), w.live.files.get(`packs/${hash}.bin`));
+  }
+  assert.equal([...await packs.heldParts()].filter((x) => !x.startsWith('photo/')).length, 3, 'the old parts are cleared');
+  w.online = false;
+  assert.equal(await w.get('photo/1'), a.toString());
+  w.online = true;
+  // One new photo: only the part it is in. One redone under the same number: noticed, and fetched.
+  w.live = site('3', { app: { 'index.html': 'one' } }, {}, { one: { 'photo/2': b, 'photo/4': a }, two: { 'photo/1': c, 'photo/3': c } });
+  w.asked.length = 0;
+  await w.install();
+  assert.deepEqual(w.asked.slice(1).sort(), w.live.list.packs.NSW.photos.map((p) => `packs/${p.hash}.bin`).sort());
+  w.online = false;
+  assert.equal(await w.get('photo/1'), c.toString());
 });

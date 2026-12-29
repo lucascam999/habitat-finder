@@ -94,10 +94,23 @@
 .pv-slide figcaption { padding: 10px 16px calc(env(safe-area-inset-bottom) + 14px); font-size: 0.8rem; color: var(--muted); }
 .pv-slide figcaption b { display: block; font-size: 1rem; color: var(--text); }
 .pv-slide a { color: var(--accent); }
+/* Whose photo it is: only the name, with its licence behind a tap (src/photo-credit.js). */
+.by summary { display: inline-block; padding: 4px 10px 4px 0; color: var(--muted); cursor: pointer; list-style: none; }
+.by summary::-webkit-details-marker { display: none; }
+.by span { display: block; padding-bottom: 4px; }
+.by a { color: var(--accent); }
 .in-hero.none { aspect-ratio: 16 / 7; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 800; color: var(--thumb-ink); }
 .in-title { margin: 0 4px 6px; }
 .in-title h2 { margin: 0; font-size: 1.3rem; }
 .in-title h2:focus { outline: none; }
+/* How venomous a snake is, right under its name (src/venom.js). */
+.in-venom { margin: 8px 4px 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 0.86rem; line-height: 1.4; color: var(--text); }
+.in-venom.dangerous { background: var(--alert-tint); border-color: var(--alert); }
+.in-venom.moderate { background: var(--warn-tint); border-color: var(--warn); }
+.in-venom p { margin: 0 0 4px; }
+.in-venom p:first-child { font-size: 0.98rem; }
+.in-venom .in-venom-aid { margin: 0; font-size: 0.8rem; }
+.in-venom a { color: inherit; text-decoration: underline; }
 .in-summary { margin: 6px 4px 12px; font-size: 0.92rem; line-height: 1.5; color: var(--text-soft); }
 .in-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; margin-bottom: 8px; }
 .in-facts div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 9px 6px; text-align: center; }
@@ -208,10 +221,10 @@
 
 /* Lookalikes: side-by-side photos, then one feature per row. */
 .lk { border-top: 1px solid var(--line); }
-.lk summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; list-style: none; }
-.lk summary::-webkit-details-marker { display: none; }
-.lk summary::after { content: '+'; margin-left: auto; font-size: 1.2rem; color: var(--muted); }
-.lk[open] summary::after { content: '\2212'; }
+.lk > summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; list-style: none; }
+.lk > summary::-webkit-details-marker { display: none; }
+.lk > summary::after { content: '+'; margin-left: auto; font-size: 1.2rem; color: var(--muted); }
+.lk[open] > summary::after { content: '\2212'; }
 .lk-name { font-weight: 600; }
 .lk-hard { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
 .lk-tell { margin: 0 0 10px; }
@@ -274,5 +287,13 @@
 .ft-facts li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.88rem; line-height: 1.45; color: var(--text-soft); }
 :is(.ft-tips, .ft-facts, .ft-checks) small { font-size: 0.74rem; color: var(--muted); }
 :is(.ft-tips, .ft-facts, .ft-checks) small a { display: inline-block; padding: 5px 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-ul.in-facts { display: block; margin: 0; padding-left: 18px; font-size: 0.84rem; line-height: 1.5; }
-ul.in-facts li { margin-bottom: 5px; }
+/* How it lives: a small heading and a few bullets per topic (29 Dec 2026) */
+.in-life-group { padding: 11px 0; border-top: 1px solid var(--line); }
+h3 + .in-life-group { border-top: 0; padding-top: 2px; }
+.in-life-group h4 { margin: 0 0 4px; font-size: 0.94rem; font-weight: 700; color: var(--text); }
+.in-life-group h4 .meta { font-weight: 400; margin-left: 4px; }
+.in-life-group ul { margin: 0; padding-left: 17px; font-size: 0.86rem; line-height: 1.45; color: var(--text-soft); }
+.in-life-group li + li { margin-top: 5px; }
+.in-life-group li::marker { color: var(--accent); }
+.in-life-group p { margin: 0; line-height: 1.45; }
+.in-life-group.est { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }

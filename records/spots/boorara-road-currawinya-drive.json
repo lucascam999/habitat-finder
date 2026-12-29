@@ -1,0 +1,246 @@
+{
+  "id": "boorara-road-currawinya-drive",
+  "name": "Boorara Road, Currawinya",
+  "subareaId": "currawinya",
+  "location": {
+    "lat": -28.854,
+    "lng": 144.459,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Start of Boorara Road",
+    "lat": -28.866324,
+    "lng": 144.469992,
+    "note": "Where the drive starts, at the turn-off from the Hungerford to Eulo road. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "4wd-advised",
+      "source": {
+        "url": "https://parks.qld.gov.au/parks/currawinya/visiting-safely",
+        "title": "Queensland Parks: visiting Currawinya safely (open 24 hours a day, 4WD recommended)",
+        "checked": "2026-12-28"
+      },
+      "wet": "can-close"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "currawinya-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Boorara Road",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/currawinya/things-to-do",
+      "title": "Queensland Parks: walks and drives at Currawinya",
+      "checked": "2026-12-28"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-28.854&lng=144.459&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-28"
+    },
+    "radiusKm": 3,
+    "allTime": 4,
+    "last90Days": 1,
+    "checked": "2026-12-28"
+  },
+  "zones": [
+    {
+      "name": "Mulga and red sand",
+      "habitat": "saltbush-mulga",
+      "targets": [
+        {
+          "speciesId": "desert-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-holding-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mulga-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-beaked-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "barred-wedge-snout",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-knob-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "box-patterned-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "curl-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "crucifix-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "hooded-scaly-foot",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-backed-sand-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Granite outcrops",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "bynoes-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "inland-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-banded-sand-swimmer",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 26.7,
+    "ascentM": 40,
+    "surface": "Unsealed, 4WD recommended"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for geckos, snakes and dragons crossing.",
+    "After good rain, stop where there is room and listen for frogs at claypans and creek crossings."
+  ],
+  "hazards": [
+    "Summer days are dangerously hot: go out after sunset with plenty of water",
+    "Very remote, with no phone signal in most places: carry water, food, spare fuel and a way to call for help",
+    "Even a little rain can make the roads impassable: leave early if rain is coming",
+    "Kangaroos and stock on the road after dark: go slowly",
+    "Little or no phone signal: save an offline map",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-28",
+    "sources": [
+      {
+        "url": "https://parks.qld.gov.au/parks/currawinya/things-to-do",
+        "title": "Queensland Parks: walks and drives at Currawinya",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/parks/currawinya/visiting-safely",
+        "title": "Queensland Parks: visiting Currawinya safely (open 24 hours a day, 4WD recommended)",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://parks.qld.gov.au/park-alerts",
+        "title": "Queensland Parks: no alert that closes this track",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-28.854&lng=144.459&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-28"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road. No gate is named on it.",
+    "source": {
+      "url": "https://parks.qld.gov.au/parks/currawinya/things-to-do",
+      "title": "Queensland Parks: walks and drives at Currawinya",
+      "checked": "2026-12-28"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Hungerford"
+}

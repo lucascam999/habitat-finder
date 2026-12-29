@@ -227,6 +227,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
   const livesIn = new Map(); // species id -> the states with it, whether or not they are filled yet
   if (photos) for (const k of Object.keys(STATES)) if (!STATES[k].packWith) for (const id of codesOf(k).flatMap((c) => [...stateSpecies(borders[c], ranges, lookalikes)])) livesIn.set(id, (livesIn.get(id) ?? new Set()).add(k));
   const photoParts = new Map(); // made once, by name
+  const photosIn = {};
   const packs = {};
   for (const [code_, state] of Object.entries(STATES)) {
     if (!inPack([code_, state])) continue;
@@ -271,7 +272,10 @@ export async function build({ site, version, photos, map, states, out = join(sit
       }
       for (const [name, list] of [...groups].sort(([a], [b]) => (a < b ? -1 : 1))) {
         if (!photoParts.has(name)) photoParts.set(name, await part(name, await Promise.all(list.map((p) => read(`photo/${p.photoId}`, 'id', p.photoId)))));
-        pics.push(photoParts.get(name));
+        const made = photoParts.get(name);
+        pics.push(made);
+        // What is in it, so a phone with all of them puts it together itself (src/packs.js).
+        if (made) photosIn[made.hash] = made.files.map((path) => path.slice('photo/'.length));
       }
       for (const r of regions.filter(covers)) {
         pics.push(await part(`explore-${r.id}`, await Promise.all(r.photos.map((p) => read(`data/explore/${p.file}`, 'explore', p.file.replace(/\.\w+$/, ''))))));
@@ -283,7 +287,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
     packs[code_] = { name: state.packName ?? state.name, spots: mine.length, parts: [...parts.filter(Boolean).map(slim), ...areas.filter((a) => ownAreas.has(a.id)).flatMap((a) => a.parts), ...ground('m'), ...ground('t')], photos: pics.filter(Boolean).map(slim), shade: ground('s'), lines: ground('c') };
   }
 
-  const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), areas, packs };
+  const list = { format: FORMAT, v: version, app: app.filter(Boolean).map(({ id, hash, size, files }) => ({ id, hash, size, files })), areas, packs, photos: photosIn };
   await writeFile(join(out, 'index.json'), JSON.stringify(list));
   if (plain) console.warn(`${plain} habitat tiles did not pack exactly, so they are only zipped`);
   if (missing.length) console.warn(`${missing.length} files not found, left out: ${missing.slice(0, 5).join(', ')}`);

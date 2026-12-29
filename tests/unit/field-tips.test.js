@@ -11,7 +11,8 @@ const { data, issues } = checkAll(loadFiles('data'), loadSchemas());
 const lines = records.flatMap((r) => [
   ...(r.lead ? [[r.id, r.lead]] : []),
   ...r.tips.map((t) => [r.id, `${t.title}. ${t.text}`]),
-  ...(r.facts || []).map((f) => [r.id, f.text])
+  ...(r.facts || []).map((f) => [r.id, f.text]),
+  ...(r.odd || []).map((f) => [r.id, f.text])
 ]);
 
 test('every tip record passes its checks', () => {
@@ -86,5 +87,12 @@ test('no advice to handle animals or turn over rocks and logs', () => {
   const not = /\b(do not|don't|never|without|leave|no need)\b/i;
   for (const [id, text] of lines) for (const s of text.split(/(?<=[.!?])\s+/)) {
     assert.ok(!bad.test(s) || not.test(s), `${id}: ${s}`);
+  }
+});
+
+test('interesting facts never repeat Good to know, and leave venom to its own box', () => {
+  for (const r of records) for (const f of r.odd || []) {
+    assert.ok(!(r.facts || []).some((g) => g.text === f.text), `${r.id}: ${f.text}`);
+    assert.doesNotMatch(f.text, /venom|fang/i, `${r.id}: ${f.text}`);
   }
 });

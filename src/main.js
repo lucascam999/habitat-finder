@@ -17,7 +17,7 @@ import { breather } from './breathe.js';
 import { prefetchShared } from './scoring/forecast.js';
 import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { LAYERS, readLayers, readStyle, saveLayers, saveStyle } from './own-map-style.js';
-import { onReturn } from './away.js';
+import { NEW_VERSION_MS, newerVersion, onReturn } from './away.js';
 import { mountPull } from './pull.js';
 import { ROCK_COLOURS } from './rock.js';
 import { dayText, localIso } from './sydney-time.js';
@@ -44,6 +44,7 @@ import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, pa
 import { localDate } from './scoring/live.js';
 import { betterRating, dayRating, ratingWhy, SAFE_SHARE } from './scoring/day-rating.js';
 import { whySpot } from './scoring/why.js';
+import { pickNotable } from './scoring/notable.js';
 import { whyList } from './why-card.js';
 import { renderSpotDetail, defaultOption, markStop, ROUTE_COLOURS, speciesChanceList, closureNote, outsideParking } from './spot-detail.js';
 import { closuresFor, trackingOf } from './closures.js';
@@ -109,7 +110,8 @@ function setSheet(state) {
 // Left open past midnight, the app would keep calling yesterday "today".
 // Opening the map, Today or Plan on a new day loads that day. Coming back after
 // a long time away starts afresh too, for newer weather, sightings, closures and
-// app version. A quick look at another app never does (Lucas, 28 Dec 2026).
+// app version. A quick look at another app never does (Lucas, 28 Dec 2026), and
+// from 5 minutes away only when a new version is out, on the same screen.
 // Never from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
 /** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
@@ -509,7 +511,7 @@ function siteWorking(site, km, species, view, night) {
 }
 
 function whyFor(spot, score, site, km, species) {
-  return whySpot({ spot, score: scoreShown(spot, score), site, speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData?.['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { speciesId: currentFilter.speciesId, group: currentFilter.group, parts: partsNow() } });
+  return whySpot({ spot, score: scoreShown(spot, score), site, speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData?.['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { speciesId: currentFilter.speciesId, group: currentFilter.group, parts: partsNow() } });
 }
 
 function overview(spot, view, site, km, species, score) {
@@ -1154,10 +1156,12 @@ function scoresFor(spot, full, site, species) {
   if (spotBox?.id !== spot.id) spotBox = { id: spot.id, part: target ? targetTime(target) : focusOf(score, spot)?.part ?? site.part, kind: kindId };
   return {
     score, sites, taxonOf, bestOf: (table) => scorer.bestChance(spot, table), start: spotBox,
-    onPick: (box) => { spotBox = { id: spot.id, ...box }; },
+    onPick: (box) => { spotBox = { id: spot.id, ...box, only: spotBox.only }; },
     onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
-    whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, targets: starred, filter: { group: kind, parts: [part] } })
+    // Life list as it is now: everything found, seen or heard.
+    notableOf: (items) => pickNotable(items, { speciesById: species, profiles: scorer.profilesAt(spot), life: new Set((intelApi?.getLife?.() ?? new Map()).keys()), targets: new Set(starred) }),
+    whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { group: kind, parts: [part] } })
   };
 }
 
@@ -1956,6 +1960,7 @@ function spotCard(p) {
 let cardObserver = null;
 // Fill the spot cards with today's picks, or the tapped zone.
 function showZone(info, data) {
+  if (!info) mapCtl?.dropZone();
   const box = document.getElementById('map-info');
   if (!box) return;
   box.classList.toggle('zone', Boolean(info));
@@ -2385,7 +2390,16 @@ async function start() {
   if (takeJoinLink()) first = 'me';
   window.addEventListener('hashchange', () => { if (takeJoinLink()) { showTab('me'); shareBox?.draw(); } });
   showTab(back.view ? first : /^#(species=|tips$)/.test(location.hash) ? 'intel' : location.hash === '#setup' ? 'me' : REGION_HASH.test(location.hash) ? 'explore' : first);
-  onReturn((long) => { if (long) newDay(document.body.dataset.view, true); });
+  onReturn(async (long, ms) => {
+    if (long) { newDay(document.body.dataset.view, true); return; }
+    const free = () => !busy() && ['map', 'tonight', 'plan'].includes(document.body.dataset.view);
+    if (ms < NEW_VERSION_MS || !free()) return;
+    let using = false; // already at it again: leave them be until next time
+    const touched = () => { using = true; };
+    document.addEventListener('pointerdown', touched, { capture: true, once: true });
+    if (await newerVersion() && !using && free()) location.reload(); // comes back to the same screen (src/reopen.js)
+    document.removeEventListener('pointerdown', touched, { capture: true });
+  });
   mountPull({ sheet: document.getElementById('sheet'), bar: document.querySelector('.topbar'), blocked: busy, refresh: () => location.reload() });
 
   let routesSchema = null;

@@ -16,3 +16,5 @@ mkdir -p "$OUT/scripts/backup"
 cp scripts/backup/firestore.rules "$OUT/scripts/backup/"
 touch "$OUT/.nojekyll"
 scripts/stamp.sh "$OUT" "$2"
+# What an open app asks for on coming back, to see whether there is a newer one (src/away.js).
+printf '{"v":"%s"}' "$2" > "$OUT/version.json"

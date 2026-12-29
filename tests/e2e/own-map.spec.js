@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
@@ -72,6 +72,7 @@ test('own map: drawn from small pieces, each layer has its switch, and past its 
   await expect(page.locator('.leaflet-own-names-pane canvas')).toBeHidden();
   await layer('names').click();
   await expect(page.locator('.leaflet-own-names-pane canvas')).toBeVisible();
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.72, 151.1263], 14, { animate: false }); }); // a name's best place on its line is on the screen here
   await expect.poll(() => painted('names')).toBeGreaterThan(0);
   await expect(box).toHaveAttribute('data-own-map-parts', '');
   await layer('lines').click();
@@ -218,6 +219,19 @@ test('own map: a touch on colours whose shapes are still coming opens the card o
   expect(errors).toEqual([]);
 });
 
+test('own map: a long loss of signal mends itself soon after, with no touch', async ({ page }) => {
+  test.slow();
+  const { box } = await openMap(page);
+  let down = true;
+  await page.route(/\/packs\/\w+\.bin/, (r) => (down ? r.abort() : r.fallback()));
+  await page.evaluate((on) => { window.__hfMap.setLayers(on); }, everything);
+  await page.waitForTimeout(3500);
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.7, 151.1], 13.3, { animate: false }); }); // new squares fail for the first time while others have waited longer
+  await page.waitForTimeout(6000);
+  down = false;
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true', { timeout: 9000 });
+});
+
 test('own map: after quick moves every layer comes by itself, also when the signal fails for a moment', async ({ page }) => {
   test.slow();
   const { box, errors } = await openMap(page);
@@ -241,6 +255,8 @@ test('own map: a touch on a habitat zone opens its card, at every zoom that show
   const zone = () => patch(page);
   for (const zoom of [13, 14, 15.5]) {
     await page.evaluate((z) => { window.__hfMap.map.setView([-33.72, 151.15], z, { animate: false }); }, zoom);
+    // Once the colours are their own: those standing in from another zoom reach a few dots past a zone's edge, where there is none to open.
+    await expect(box).toHaveAttribute('data-own-map-whole', 'true');
     await expect.poll(zone, { message: `a zone at zoom ${zoom}` }).not.toBeNull();
     const at = await zone();
     await page.touchscreen.tap(at.x, at.y);
@@ -255,9 +271,159 @@ test('own map: a touch on a habitat zone opens its card, at every zoom that show
   await touch('touchEnd');
   await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
   await expect(box).toHaveAttribute('data-zone-mode', 'zones');
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
   await expect.poll(zone).not.toBeNull();
   const at = await zone();
   await page.touchscreen.tap(at.x, at.y);
   await expect(card).toBeVisible();
+  // The same one again closes it, like the x does, and after either a touch opens it again (Lucas, 29 Dec 2026).
+  await page.touchscreen.tap(at.x, at.y);
+  await expect(card).toHaveCount(0);
+  await page.touchscreen.tap(at.x, at.y);
+  await expect(card).toBeVisible();
+  await card.getByRole('button', { name: /close/i }).click();
+  await expect(card).toHaveCount(0);
+  await page.touchscreen.tap(at.x, at.y);
+  await expect(card).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('own map: when a new habitat map goes live while the app is open, zones and names are never a mix of the two', async ({ page }) => {
+  const { box } = await openMap(page);
+  /** Every zone and community tile in one part, the way scripts/packs/build.mjs writes it. `shift` is what this build adds to its numbers. */
+  const part = (shift) => {
+    const files = ['zones', 'communities'].flatMap((kind) => readdirSync(`data/habitat/${kind}`).map((name) => {
+      const fc = JSON.parse(readFileSync(`data/habitat/${kind}/${name}`, 'utf8'));
+      if (kind === 'zones') for (const f of fc.features) f.properties.g += shift;
+      return [`data/habitat/${kind}/${name}`, Buffer.from(JSON.stringify(fc))];
+    }));
+    const list = Buffer.from(JSON.stringify(files.map(([p, b]) => [p, 0, b.length])));
+    const size = Buffer.alloc(4);
+    size.writeUInt32LE(list.length);
+    return { front: 4 + list.length, bytes: Buffer.concat([size, list, ...files.map(([, b]) => b)]) };
+  };
+  const parts = { aaaa: part(0), bbbb: part(1000000) };
+  const real = JSON.parse(readFileSync('data/habitat/index.json', 'utf8'));
+  const squares = [...new Set(readdirSync('data/habitat/zones').map((n) => n.replace('.json', '').split('_').map((v) => v >> 3).join('_')))];
+  let live = 'aaaa';
+  await page.route(/\/data\/habitat\/index\.json/, (r) => r.fulfill({ json: { ...real, bushlandZoom: 8, bushlandTiles: ['235_153'], communities: real.communities.map((n) => `${live} ${n}`), parts: Object.fromEntries(squares.map((q) => [q, [live, parts[live].front]])) } }));
+  await page.route(/\/packs\/(aaaa|bbbb)\.bin/, (r) => {
+    const id = r.request().url().slice(-8, -4);
+    if (id !== live) return r.fulfill({ status: 404, body: '' });
+    const [, from, to] = /bytes=(\d+)-(\d+)/.exec(r.request().headers().range).map(Number);
+    return r.fulfill({ status: 206, headers: { 'content-range': `bytes ${from}-${to}/${parts[id].bytes.length}` }, body: parts[id].bytes.subarray(from, to + 1) });
+  });
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Map' }).click();
+  const go = (lat, lng) => page.evaluate((at) => { window.__hfMap.map.setView(at, 14, { animate: false }); }, [lat, lng]);
+  const builds = () => page.evaluate(() => { const g = new Set(); window.__hfMap.map.eachLayer((l) => { if (l.feature?.properties.g) g.add(l.feature.properties.g >= 1000000 ? 'new' : 'old'); }); return [...g].join(); });
+  await go(-33.72, 151.15);
+  await expect.poll(builds).toBe('old');
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  const card = page.locator('#map-cards .zone-card');
+  let at = await patch(page);
+  await page.touchscreen.tap(at.x, at.y);
+  await expect(card).toContainText('aaaa ');
+  live = 'bbbb';
+  await go(-33.62, 151.25);
+  await expect.poll(builds).toBe('new');
+  await go(-33.72, 151.15);
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  await expect.poll(builds).toBe('new');
+  await page.evaluate(() => { window.__hfMap.map.fire('click', { latlng: { lat: 0, lng: 0 } }); });
+  await expect(card).toHaveCount(0);
+  at = await patch(page);
+  await page.touchscreen.tap(at.x, at.y);
+  await expect(card).toContainText('bbbb ');
+  await expect(card).not.toContainText('aaaa ');
+});
+
+test('own map: labels keep their own size all through a pinch, and roads are softer in town than in the bush', async ({ page }) => {
+  const { box, errors } = await openMap(page);
+  await page.evaluate(() => { window.__hfMap.setLayers({ roads: true, names: true, shade: false, lines: false, creeks: false, tracks: false, gates: false }); window.__hfMap.map.setView([-33.72, 151.1263], 14, { animate: false }); });
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  /** How solid the roads are, over the built-up left half of a tile and over its right half. */
+  const solid = () => page.evaluate(() => {
+    const { map } = window.__hfMap;
+    const c = document.querySelector('.leaflet-own-detail-pane canvas');
+    const view = document.querySelector('#map').getBoundingClientRect();
+    const k = c.width / view.width;
+    const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    const most = [0, 0];
+    for (let x = 4; x < view.width; x += 3) {
+      const share = (((map.containerPointToLatLng([x, 0]).lng + 180) / 360) * 4096) % 1;
+      if (Math.abs(share - 0.5) < 0.05 || share < 0.05 || share > 0.95) continue;
+      for (let y = 0; y < c.height; y++) { const v = a[(y * c.width + Math.round(x * k)) * 4 + 3]; if (v > most[+(share > 0.5)]) most[+(share > 0.5)] = v; }
+    }
+    return most;
+  });
+  await expect.poll(async () => (await solid())[1]).toBeGreaterThan(220);
+  const [town, bush] = await solid();
+  expect(town).toBeGreaterThan(60);
+  expect(town).toBeLessThan(bush * 0.8);
+
+  await page.evaluate(() => {
+    window.__sizes = new Set();
+    window.__drawn = 0;
+    const g = document.querySelector('.leaflet-own-names-pane canvas').getContext('2d');
+    const { drawImage } = g;
+    g.drawImage = function (img, sx, sy, sw, sh, x, y, w, h) { window.__drawn++; window.__sizes.add((w / sw).toFixed(3)); return drawImage.call(this, img, sx, sy, sw, sh, x, y, w, h); };
+  });
+  await expect.poll(async () => { await page.evaluate(() => { window.__hfMap.map.panBy([3, 0], { animate: false }); }); return page.evaluate(() => window.__drawn); }).toBeGreaterThan(0);
+  const before = await page.evaluate(() => window.__drawn);
+  const finger = await page.context().newCDPSession(page);
+  const touch = (type, d) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: d ? [{ x: 150 - d, y: 330 - d, id: 0 }, { x: 170 + d, y: 370 + d, id: 1 }] : [] });
+  await touch('touchStart', 30);
+  for (let d = 30; d <= 80; d += 5) await touch('touchMove', d);
+  await touch('touchEnd');
+  await expect(page.locator('.leaflet-map-pane')).not.toHaveClass(/leaflet-zoom-anim/);
+  expect(await page.evaluate(() => [window.__drawn, [...window.__sizes]])).toEqual([expect.any(Number), ['1.000']]);
+  expect(await page.evaluate(() => window.__drawn)).toBeGreaterThan(before);
+  expect(await page.evaluate(() => { const r = document.querySelector('.leaflet-own-names-pane canvas').getBoundingClientRect(); return Math.round(r.width) === Math.round(document.querySelector('#map').getBoundingClientRect().width); })).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('own map: habitat pieces the site refuses are drawn from rougher shapes with clean edges, and not asked for over and over', async ({ page }) => {
+  let refused = 0;
+  await page.route(/\/data\/habitat\/(zones|overview|private)\//, (r) => { refused++; return r.fulfill({ status: 429, body: '' }); });
+  await openMap(page);
+  await page.waitForTimeout(4000); // long enough for several tries
+  /** Of all the habitat colour on screen, the share that is a smeared edge. A far-out picture stretched over the gap is mostly that (Lucas, 28 Dec 2026). */
+  const smeared = () => page.evaluate(() => {
+    const c = document.querySelector('.leaflet-own-bush-pane canvas');
+    const a = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let [any, half] = [0, 0];
+    for (let i = 3; i < a.length; i += 4) if (a[i]) { any++; if (a[i] < 250) half++; }
+    return any > 1000 ? half / any : 1;
+  });
+  expect(await smeared()).toBeLessThan(0.15); // 0.05 is the smoothing along clean edges, 0.42 the stretched picture
+  expect(refused).toBeLessThan(60); // the page and the worker each ask once for what is in view, then wait
+});
+
+test('loading line: creeps forward once while the app opens, and moving the map never sets it off', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.hfLine = [];
+    const look = () => {
+      const line = document.getElementById('loading-line');
+      if (line) window.hfLine.push(line.classList.contains('on') ? parseFloat(line.firstElementChild.style.width) : -1);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  const { box } = await openMap(page);
+  await expect(page.locator('#loading-line')).toHaveAttribute('data-busy', 'false');
+  const { x, y, width, height } = await box.boundingBox();
+  await page.waitForTimeout(1500);
+  const before = await page.evaluate(() => window.hfLine.length);
+  for (const way of [-1, 1, -1]) {
+    await page.mouse.move(x + width / 2, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + width / 2 + way * 140, y + height / 2 + 90, { steps: 6 });
+    await page.mouse.up();
+    await page.waitForTimeout(400);
+  }
+  const line = await page.evaluate(() => window.hfLine);
+  expect(line.slice(before).filter((w) => w >= 0)).toEqual([]);
+  expect(line.filter((w, i) => w >= 0 && line[i - 1] > w)).toEqual([]);
 });
