@@ -85,7 +85,7 @@ export function unpackFeed(feed) {
   for (const [k, p] of Object.entries(feed.places)) {
     byKey[k] = { timezone: feed.timezone, utc_offset_seconds: p.o, elevation: p.e, hourly: { time: feed.hourlyTime, ...p.h }, daily: { time: feed.dailyTime, ...p.d } };
   }
-  return { asOf: feed.asOf, everyH: feed.everyH, source: feed.source || SOURCE.name, byKey };
+  return { asOf: feed.asOf, newsAt: feed.newsAt, everyH: feed.everyH, source: feed.source || SOURCE.name, byKey };
 }
 
 /** Grid key for a place. */

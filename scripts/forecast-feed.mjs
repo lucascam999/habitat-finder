@@ -8,8 +8,11 @@
 // and the great-night alert read. Same forecast for everyone: same answers.
 //
 // Since 28 Dec the weather comes from Open-Meteo's own data files
-// (scripts/forecast/open_data.py), the same numbers with no daily limit, so it is
-// read again as soon as a new model run is out, however many spots there are.
+// (scripts/forecast/open_data.py), with no daily limit, so it is read again as
+// soon as a new model run is out, however many spots there are. Since 29 Dec it
+// is the average of three forecasts, which came closer to Australian weather
+// stations than one: docs/research/forecast-check.md. `newsAt` is when a new run
+// was last read, which is the age the app shows.
 // Only the storm check still asks the web service: one call per 10 km square.
 // If the files can't be read, every spot is asked of the web service as before.
 //
@@ -143,11 +146,22 @@ function openData(keys, prev) {
   return { run, byKey: places };
 }
 
-/** The newest model run in the data files, or null. */
+/** The forecasts averaged, main one first (scripts/forecast/open_data.py, which writes the same label). */
+const MODELS = ['ecmwf_ifs', 'dwd_icon_global_native', 'ukmo_global_deterministic_10km'];
+const TOO_OLD_H = 30;
+
+/** The newest model runs as one label, from each one's start in seconds (null when it can't be read); null without the main one. */
+export function runLabel(starts, now = Date.now()) {
+  if (!starts[0]) return null;
+  return starts.map((s, i) => (s && (i === 0 || now - s * 1000 <= TOO_OLD_H * 3600000) ? `${new Date(s * 1000).toISOString().slice(0, 16)}Z` : 'none')).join(' ');
+}
+
+/** The newest model runs in the data files, or null. */
 async function newestRun() {
-  const res = await fetch('https://openmeteo.s3.amazonaws.com/data/ecmwf_ifs/static/meta.json').catch(() => null);
-  const at = res?.ok ? (await res.json().catch(() => null))?.last_run_initialisation_time : null;
-  return at ? `${new Date(at * 1000).toISOString().slice(0, 16)}Z` : null;
+  return runLabel(await Promise.all(MODELS.map(async (m) => {
+    const res = await fetch(`https://openmeteo.s3.amazonaws.com/data/${m}/static/meta.json`).catch(() => null);
+    return res?.ok ? (await res.json().catch(() => null))?.last_run_initialisation_time ?? null : null;
+  })));
 }
 
 async function main() {
@@ -181,7 +195,7 @@ async function main() {
       const old = newRun ? {} : Object.fromEntries(keys.filter((k) => prev.places[k]).map((k) => [k, unpackFeed(prev).byKey[k]]));
       const fresh = Object.fromEntries(Object.entries(got.byKey).map(([k, om]) => [k, trimPast(om)]));
       const feed = packFeed(layStorms({ ...old, ...fresh }, storms), new Date().toISOString(), RUN_EVERY_H);
-      writeFileSync(out, JSON.stringify({ ...feed, run: got.run, stormAsOf: all ? feed.asOf : (prev?.stormAsOf ?? null) }));
+      writeFileSync(out, JSON.stringify({ ...feed, run: got.run, newsAt: newRun ? feed.asOf : (prev.newsAt ?? prev.asOf), stormAsOf: all ? feed.asOf : (prev?.stormAsOf ?? null) }));
       console.log(`${keys.length} places from the ${got.run} run, ${ask.length} storm squares asked, every ${stormEveryHours(cells.length)} h`);
       return;
     }

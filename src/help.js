@@ -67,7 +67,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.')),
       p('Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person. Tracks, gates, parking and weather can change, so check conditions and follow the signs. You go at your own risk.')]],
     ['data', 'Where the information comes from', () => [el('ul', { class: 'help-list' },
-      el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo')),
+      el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo'), ', the average of ECMWF, DWD and UK Met Office forecasts (', link('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'), ')'),
       el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
       el('li', {}, el('b', {}, 'Frog calls'), ' ', link('https://doi.org/10.15468/wazqft', 'FrogID, Australian Museum'), ' (CC BY-NC 4.0), through the Atlas of Living Australia'),
       el('li', {}, el('b', {}, 'Wildlife surveys'), ' ', link(ATLAS_PAGE, 'State wildlife atlases, museums and survey groups'), ', through the Atlas of Living Australia'),
