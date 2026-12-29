@@ -5,7 +5,8 @@ import { loadSchemas, loadFiles } from './helpers.js';
 import { driveMin, sydneyDst, timeLeft } from '../../src/gate-hours.js';
 import { directionsUrl, pinUrl, routeMapUrl } from '../../src/google-maps.js';
 import { metresToLine } from '../../src/nearest-trail.js';
-import { stopTargets, orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, accessLegLine, gateClock } from '../../src/spot-detail.js';
+import { orderedOptions, defaultOption, routeStats, habitatLine, profilePoints, speciesByZone, accessLine, stopSummary, gateWarning, outsideParking, accessLegLine, gateClock } from '../../src/spot-detail.js';
+import { STOP_PLACES } from '../../src/stops.js';
 
 const schemas = loadSchemas();
 const { data, issues } = checkAll(loadFiles('data'), schemas);
@@ -161,16 +162,6 @@ test('every walking route of 1 km or more has stops', () => {
   }
 });
 
-test('stop targets: creek stops take frogs from any zone, rock stops their own zone, no dusk species', () => {
-  const spot = { zones: [
-    { name: 'Gully', habitat: 'wet-forest-gully', targets: [{ speciesId: 'frog1', group: 'frogs', likelihood: 'possible' }, { speciesId: 'rbbs', group: 'dusk', likelihood: 'likely' }] },
-    { name: 'Rock', habitat: 'heath-rock', targets: [{ speciesId: 'gecko1', group: 'geckos', likelihood: 'likely' }] }] };
-  const names = new Map([['frog1', { commonName: 'Frog One' }], ['gecko1', { commonName: 'Gecko One' }]]);
-  assert.deepEqual(stopTargets(spot, { kind: 'crossing', habitat: 'wetland-creek' }, names).map((t) => t.name), ['Frog One']);
-  assert.deepEqual(stopTargets(spot, { kind: 'rock', habitat: 'heath-rock' }, names).map((t) => t.name), ['Gecko One']);
-  assert.deepEqual(stopTargets(spot, { kind: 'note', habitat: 'heath-rock' }, names), []);
-});
-
 test('stopSummary counts stops by kind and skips notes', () => {
   const stops = [{ kind: 'rock' }, { kind: 'crossing' }, { kind: 'rock' }, { kind: 'note' }, { kind: 'waterfall' }];
   assert.equal(stopSummary(stops), '1 creek crossing, 1 waterfall, 2 rock walls');
@@ -268,7 +259,7 @@ test('a place to stop and look is published, sits beside a walk, and is never a 
   for (const st of sites) {
     assert.match(st.source?.url ?? '', /^https:\/\/(www\.nationalparks\.nsw\.gov\.au|[\w.-]+\.nsw\.gov\.au|www\.parks\.vic\.gov\.au|parks\.qld\.gov\.au|www\.parks\.sa\.gov\.au|visitcanberra\.com\.au)\//, `${st.id}: only sites National Parks (NSW, Queensland or SA), Parks Victoria, a council or the ACT Government publishes for visitors`);
     assert.match(st.text, /never touch/i, `${st.id}: says not to touch`);
-    assert.deepEqual(stopTargets({ zones: [{ habitat: st.habitat, targets: [{ speciesId: 'diamond-python', group: 'snakes', likelihood: 'likely' }] }] }, st, 'night'), []);
+    assert.equal(STOP_PLACES[st.kind], undefined, 'a site names no animals');
   }
 });
 

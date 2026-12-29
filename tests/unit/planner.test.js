@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { kindChance, kindOf, newKind } from '../../src/animals.js';
-import { planDays, bestOutings, metricValue, weatherLine } from '../../src/planner.js';
+import { planDays, bestOutings, metricValue, weatherLine, dayWords, ageWords } from '../../src/planner.js';
 
 const taxonOf = (id) => (/frog/.test(id) ? 'frog' : /skink/.test(id) ? 'lizard' : 'snake');
 const kindFor = (r, metric) => kindChance(r.score, kindOf(metric), ['day', 'night'], taxonOf);
@@ -29,8 +29,19 @@ test('planner can chase one species', () => {
   assert.equal(metricValue(r, 'all', siteFor).label, '20');
 });
 
+test('day strip: past rain never makes a dry night wet, and storms and gusts are never called dry', () => {
+  const w = { tempWindow: 20.4, rainDuring: 0, rain72: 12, gustMax: 15 };
+  assert.deepEqual(dayWords(w), { temp: '20°', word: 'dry', past: '12 mm lately' });
+  assert.equal(dayWords(w, { storm: 1 }).word, 'storm risk');
+  assert.equal(dayWords(w, { storm: 2 }).word, 'storm risk');
+  assert.equal(dayWords({ ...w, gustMax: 45 }).word, 'gusty');
+  assert.deepEqual(dayWords({ ...w, rainDuring: 1, rain72: 1 }), { temp: '20°', word: 'rain', past: '' });
+  assert.equal(dayWords(null).word, 'no forecast');
+});
+
 test('weather line is short and plain', () => {
-  assert.equal(weatherLine({ tempWindow: 25.6, rhWindow: 85, rainDuring: 1.2, rain72: 14, gustMax: 20 }), '26 C, humid, rain 1.2 mm/h, 14 mm in 3 days');
+  assert.equal(weatherLine({ tempWindow: 21.4, dayMax: 36.2, rhWindow: 85, rainDuring: 1.2, rain72: 14, gustMax: 20 }), '21° after dark (36° at its hottest), rain up to 1.2 mm an hour, 14 mm in the 3 days before, gusts 20 km/h, humid');
+  assert.equal(weatherLine({ tempWindow: 28, rainDuring: 0, rain72: 0, gustMax: 12 }, { day: true }), '28° while out, dry while out, gusts 12 km/h');
   assert.equal(weatherLine(null), 'No forecast');
 });
 
@@ -59,4 +70,9 @@ test('a kind of animal is ranked on its better outing, and night alone never cou
 
 test('choices kept under the old names come back as the new ones', () => {
   assert.deepEqual(['geckos', 'dusk', 'snakes', 'all', 'some-species'].map(newKind), ['lizards', 'lizards', 'snakes', 'all', 'some-species']);
+});
+
+test('a forecast says how old it is', () => {
+  const min = 60000;
+  assert.deepEqual([0, 20 * min, 55 * min, 170 * min, 72 * 60 * min].map(ageWords), ['just now', '20 minutes ago', '1 hour ago', '3 hours ago', '3 days ago']);
 });

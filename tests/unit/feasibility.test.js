@@ -42,7 +42,7 @@ test('every spot has a route that was checked as it is now', () => {
 test('no walk or cruise breaks a limit without a written reason', () => {
   const bad = spots.flatMap((s) => {
     const check = checks.get(s.id);
-    return check ? unsettled(problems(s, routes.get(s.id), check), check.reviewed).map((p) => `${s.id} ${p.option || ''}: ${p.text}`) : [];
+    return check ? unsettled(problems(s, routes.get(s.id), check), check.reviewed, s.cautions).map((p) => `${s.id} ${p.option || ''}: ${p.text}`) : [];
   });
   assert.deepEqual(bad, []);
 });

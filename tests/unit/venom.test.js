@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSchemas, readJson } from './helpers.js';
-import { FIRST_AID, VENOM_TITLE, allSources, venomNote } from '../../src/venom.js';
+import { FIRST_AID, VENOM_TITLE, allSources, longestFang, venomGuide, venomNote } from '../../src/venom.js';
 
 const species = readJson('data/species.json').species;
 const profiles = new Map(readJson('data/species-profiles.json').profiles.map((p) => [p.id, p]));
@@ -45,4 +45,46 @@ test('the note tells you what to do, and its sources are listed once', () => {
   assert.match(venomNote({ venom: { ...p.venom, level: 'none' } }).aid, /Treat it as venomous: keep still, call 000/);
   assert.deepEqual(allSources(p, {}).map((s) => s.url), [src.url, FIRST_AID.url]);
   assert.deepEqual(allSources({ sources: [src] }, {}), [src]);
+});
+
+const guides = readJson('data/venom-guide.json').guides;
+
+test('every snake is in exactly one record of Venom and fangs, and nothing else is', () => {
+  const count = new Map(snakes.map((s) => [s.id, 0]));
+  const strangers = [];
+  for (const g of guides) {
+    for (const id of g.snakes) if (count.has(id)) count.set(id, count.get(id) + 1); else strangers.push(id);
+    strangers.push(...(g.own || []).filter((o) => !g.snakes.includes(o.id)).map((o) => `${g.id}: ${o.id}`));
+  }
+  assert.deepEqual(strangers, []);
+  assert.deepEqual([...count].filter(([, n]) => n !== 1), [], 'add it to the snakes of one record in data/venom-guide.json');
+});
+
+test('a fang nobody has measured says so, and names whose size it gives', () => {
+  const bad = [];
+  for (const s of snakes) {
+    const { size, fangType } = venomGuide(s.id, guides);
+    if (!size) { if (!/^No fangs/.test(fangType)) bad.push(`${s.id}: no size`); continue; }
+    if (size.mm ? size.from || size.mm[0] > size.mm[1] : !/^Nobody has published a measurement/.test(size.text)) bad.push(s.id);
+    if (size.from && !size.text.includes(species.find((x) => x.id === size.from)?.commonName)) bad.push(`${s.id}: does not name ${size.from}`);
+  }
+  assert.deepEqual(bad, []);
+  assert.deepEqual(longestFang(guides), ['coastal-taipan', 12.1]);
+});
+
+test('the note and the guide agree on which snakes have no venom', () => {
+  const none = snakes.filter((s) => profiles.get(s.id).venom.level === 'none').map((s) => s.id);
+  assert.deepEqual(snakes.filter((s) => /^No venom/.test(venomGuide(s.id, guides).type)).map((s) => s.id), none);
+});
+
+test('no source of either was only read as an abstract', () => {
+  const all = [...guides.flatMap((g) => g.sources), ...snakes.flatMap((s) => profiles.get(s.id).venom.sources)];
+  assert.deepEqual(all.filter((s) => /abstract/i.test(s.title)).map((s) => s.url), []);
+});
+
+test("one snake's own facts take the place of its group's", () => {
+  const list = [{ id: 'g', snakes: ['a', 'b'], type: 'X', bite: ['one'], own: [{ id: 'b', bite: ['two'] }] }];
+  assert.deepEqual(venomGuide('a', list), { id: 'g', snakes: ['a', 'b'], type: 'X', bite: ['one'] });
+  assert.deepEqual(venomGuide('b', list).bite, ['two']);
+  assert.equal(venomGuide('c', list), null);
 });

@@ -1,0 +1,62 @@
+{
+  "$id": "venom-guide",
+  "title": "Venom and fangs",
+  "description": "What the Venom and fangs section of a snake's page says: the type of venom, the fangs and how a bite works. One record serves snakes that share the same facts; every snake is in exactly one, and own holds what differs for one of them. Sources must have been read in full, never only the abstract.",
+  "file": {
+    "key": "guides"
+  },
+  "$defs": {
+    "points": {
+      "description": "Short, plain bullets.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 10 }
+    },
+    "size": {
+      "description": "Fang length. mm is the shortest and longest measured in this species or its genus (the same number twice for an average); left out when nobody has measured it, and text then says so. from is the relative whose size text gives instead.",
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 5 },
+        "mm": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": 0.1, "maximum": 30 } },
+        "from": { "$ref": "#/$defs/id" }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "snakes", "type", "venom", "fangType", "fangs", "bite", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "snakes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } },
+        "type": { "description": "The kind of venom in a few words.", "type": "string", "minLength": 1 },
+        "venom": { "$ref": "#/$defs/points" },
+        "fangType": { "type": "string", "minLength": 1 },
+        "size": { "$ref": "#/$defs/size" },
+        "fangs": { "$ref": "#/$defs/points" },
+        "bite": { "$ref": "#/$defs/points" },
+        "own": {
+          "description": "For one snake of the group: whatever is given here takes the place of the group's.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "type": { "type": "string", "minLength": 1 },
+              "venom": { "$ref": "#/$defs/points" },
+              "size": { "$ref": "#/$defs/size" },
+              "fangs": { "$ref": "#/$defs/points" },
+              "bite": { "$ref": "#/$defs/points" }
+            }
+          }
+        },
+        "sources": { "$ref": "#/$defs/sources" }
+      }
+    }
+  }
+}

@@ -42,12 +42,14 @@ test('the finder has a worth for every kind of habitat on the map, so a new one 
   for (const k of kinds) assert.equal(typeof cfg.zoneWeight[k], 'number', k);
 });
 
-test('crocodiles, hours, gates, Aboriginal sites and unmapped car parks never count as a reason to leave a place out', () => {
+test('only too little real bush, or being closed now, may leave a place out (Lucas, 29 Dec 2026)', () => {
   const src = readFileSync(new URL('../../scripts/areas/progress.py', import.meta.url), 'utf8');
-  const allowed = src.match(/^ALLOWED = \{(.*?)\}/ms)[1];
+  const allowed = [...src.match(/^ALLOWED = \{(.*?)\}/ms)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(allowed, ['not enough bush', 'closed now']);
   const never = src.match(/^NEVER = \{(.*?)\}/ms)[1];
-  for (const r of ['crocodiles', 'closing hours', 'gate may lock', 'aboriginal site', 'no car park mapped', 'few records']) {
+  for (const r of ['crocodiles', 'closing hours', 'gate may lock', 'aboriginal site', 'no car park mapped', 'few records', 'no parking', 'no track', 'too short', 'near a live spot', 'beside houses', 'cliffs', 'steep', 'rough 4wd', 'not confirmed open', 'land owner not shown', 'private land', 'no entry', 'unsafe']) {
     assert.ok(never.includes(`'${r}'`), r);
-    assert.ok(!allowed.includes(`'${r}'`), r);
   }
+  const real = readFileSync(new URL('../../scripts/areas/shortlist.py', import.meta.url), 'utf8').match(/^REAL = \{(.*?)\}/ms)[1];
+  assert.deepEqual([...real.matchAll(/'([^']+)'/g)].map((m) => m[1]), ['no mapped bush along its tracks', 'named in a current NPWS closure notice']);
 });
