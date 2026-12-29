@@ -474,17 +474,19 @@ export function renderExplore(root, data, ctx) {
     const now = [...root.querySelectorAll('details.ex-more')];
     if (now.length === folds.length) now.forEach((d, i) => { d.open = folds[i]; });
   }
-  /** The same, and the row being looked at stays where it is on the screen. */
+  /** The same, and what is being looked at stays where it is on the screen. */
   function redrawInPlace() {
     const top = ctx.scroller.scrollTop;
-    const edge = ctx.scroller.getBoundingClientRect().top;
-    const spotAt = () => [...root.querySelectorAll('[data-explore-spot]')];
-    const row = spotAt().find((b) => b.getBoundingClientRect().bottom > edge && b.offsetParent);
-    const was = row?.getBoundingClientRect().top;
+    const { top: edge, bottom } = ctx.scroller.getBoundingClientRect();
+    // Only what is on the screen: a walk's row before anything else, as that is what gets tapped. A row can go (its walk is shut), so the first still there is held.
+    const marks = () => [...root.querySelectorAll('[data-explore-spot], [data-species], h2, h3, .ex-map')].filter((n) => n.offsetParent)
+      .map((n) => ({ walk: 'exploreSpot' in n.dataset, key: n.dataset.exploreSpot ?? n.dataset.species ?? (n.matches('h2, h3') ? n.textContent : 'map'), y: n.getBoundingClientRect().top, end: n.getBoundingClientRect().bottom }));
+    const seen = marks().filter((m) => m.end > edge && m.y < bottom).sort((a, b) => b.walk - a.walk);
     redraw();
     ctx.scroller.scrollTop = top;
-    const same = row && spotAt().find((b) => b.dataset.exploreSpot === row.dataset.exploreSpot);
-    if (same) ctx.scroller.scrollTop += same.getBoundingClientRect().top - was;
+    const now = new Map(marks().map((m) => [m.key, m.y]));
+    const held = seen.find((m) => now.has(m.key));
+    if (held) ctx.scroller.scrollTop += now.get(held.key) - held.y;
   }
   const land = () => { ctx.scroller.scrollTop = tops.get(page()) || 0; };
 
