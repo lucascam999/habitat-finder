@@ -362,8 +362,8 @@ body[data-view="spot"] .topbar { display: none; }
 .map-note[hidden] { display: none; }
 
 /* Stop kinds: water stops blue, rock stops sandstone, notes plain. */
-.sd-pin.k-crossing, .sd-pin.k-road-crossing, .sd-pin.k-waterfall, .sd-pin.k-creekside,
-.hf-pin.k-crossing span, .hf-pin.k-road-crossing span, .hf-pin.k-waterfall span, .hf-pin.k-creekside span { color: var(--water); border-color: var(--water); }
+.sd-pin.k-crossing, .sd-pin.k-road-crossing, .sd-pin.k-waterfall, .sd-pin.k-creekside, .sd-pin.k-pond, .sd-pin.k-swamp,
+.hf-pin.k-crossing span, .hf-pin.k-road-crossing span, .hf-pin.k-waterfall span, .hf-pin.k-creekside span, .hf-pin.k-pond span, .hf-pin.k-swamp span { color: var(--water); border-color: var(--water); }
 .sd-pin.k-rock, .hf-pin.k-rock span { color: var(--accent-2); border-color: var(--accent-2); }
 .sd-pin.k-site, .hf-pin.k-site span { color: var(--on-site); border-color: var(--on-site); background: var(--site); }
 .sd-pin.k-walk, .hf-pin.k-walk span { color: var(--accent); border-color: var(--accent); background: var(--panel); font-weight: 700; }
