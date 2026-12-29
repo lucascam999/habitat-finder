@@ -46,7 +46,7 @@
 import { kmBetween } from '../data.js';
 import { DEFAULT_HOURS } from './model.js';
 import { PART_GROUPS, partVetoes } from './day.js';
-import { tenOf } from './scale.js';
+import { tenOf, kindTen, balancedTen } from './scale.js';
 
 /** Parts of the score. */
 export const PARTS = Object.freeze({ tonight: 1, place: 0, tripFloor: 0.75 });
@@ -209,18 +209,18 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   const kinds = Object.fromEntries(Object.entries(kindI).map(([k, i]) => {
     const v = (1 - Math.exp(-i / KIND_SCALE[part])) * tripF;
     const n = national?.[part]?.[k];
-    return [k, { value: v, ten: n ? tenOf(v, n) : null, best: kindBest?.[k] ?? null }];
+    return [k, { value: v, ten: n ? kindTen(v, n, part) : null, best: kindBest?.[k] ?? null }];
   }));
   // A set of species (Targets only, Unseen only): against the best for that same set (Lucas, 29 Dec 2026).
   const forSet = set ? setScore(score, { part, speciesById, profiles, set, tripF, vetoed }) : null;
   const names = Object.keys(kinds);
-  const balanced = names.every((k) => kinds[k].ten !== null) ? names.reduce((a, k) => a + kinds[k].ten, 0) / names.length : null;
+  const balanced = names.every((k) => kinds[k].ten !== null) ? balancedTen(names.map((k) => kinds[k].ten), part) : null;
   // The old reading against the region's own best nights: the go word and colour still follow it, so they say whether to go there (Lucas, 29 Dec 2026).
   const goTen = ref ? tenOf(value, ref) : Math.floor(value * 100 + 1e-9) / 10;
   if (forSet) return { part, ten: forSet.ten, goTen: forSet.ten, set: forSet, kinds, ref, best: forSet.best, value, parts: { tonight, place, trip }, interest: { tonight: tonightI, place: placeI }, top: parts.slice(0, 3), fresh: [], hours: Math.round(hours * 10) / 10, drive: Math.round(drive * 10) / 10, vetoed, gateWalk: null };
   return {
     part,
-    ten: balanced !== null ? Math.floor(balanced * 10 + 1e-9) / 10 : goTen,
+    ten: balanced !== null ? balanced : goTen,
     goTen,
     kinds,
     ref,

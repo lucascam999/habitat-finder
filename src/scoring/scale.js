@@ -27,6 +27,25 @@ export function tenOf(value, ref) {
   return Math.min(10, Math.floor((100 * Math.max(0, value)) / ref + 1e-9) / 10);
 }
 
+/**
+ * Each kind out of 10 against Australia's best nights for it, then the outing as
+ * their average (Lucas, 29 Dec 2026). The curve (below 1) keeps cold places at a
+ * small real number, so their nights can still be told apart, and the night lift
+ * puts the best Sydney spots near 100 only on near-perfect nights while places
+ * full of animals get there more often. Both are judgement calls, set on the
+ * refit of every region (docs/research/scoring-model.md).
+ */
+export const KIND_CURVE = Object.freeze({ night: 0.7, day: 1 });
+export const BALANCE_LIFT = Object.freeze({ night: 1.15, day: 1 });
+/** The share of Australia's pooled nights (or days) under its reference: days are tighter, as more of them come near their best. */
+export const KIND_TOP = Object.freeze({ night: 0.98, day: 0.995 });
+export function kindTen(value, ref, part = 'night') {
+  if (!(ref > 0) || !Number.isFinite(value)) return 0;
+  return Math.min(10, Math.floor(100 * Math.pow(Math.max(0, value) / ref, KIND_CURVE[part]) + 1e-9) / 10);
+}
+/** The outing out of 10 from its kinds' scores out of 10. */
+export const balancedTen = (tens, part = 'night') => Math.min(10, Math.floor(BALANCE_LIFT[part] * 10 * tens.reduce((a, t) => a + t, 0) / Math.max(1, tens.length) + 1e-9) / 10);
+
 /** The go word for a score out of 10. */
 export function goForTen(ten, { vetoed = false, unit = 'night' } = {}) {
   const t = ten;

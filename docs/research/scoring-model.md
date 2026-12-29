@@ -569,3 +569,18 @@ Tested on Sydney night records (iNaturalist, 7pm to midnight, frogs against all 
 ## Safety limits warn, they never zero a score (Lucas, 29 Dec 2026)
 
 Gusts over 40 km/h, storms and flood rain used to set a night's score to 0. Lucas: "dont make them 0, thats boring", and he wants to see what wind or rain does to each animal. Now the score, chances, colour and go word come from each species' own weather curves as on any night, and the limit adds a warning beside them: going out is not advised. The only cap is the word: never Definitely go on such a night (`goLevel` and `goForTen`). The great-night alert stays quiet when the day's rating carries the warning (under half the spots near the start safe). Past the old limits the curves carry on flat from their last measured point, so those numbers are estimates. The 40 km/h gust limit is unchanged: the shared forecast scales its blended gusts by 1.15 so it calls about as many gusty nights as the stations record (docs/research/forecast-check.md). On Plan a tile over the limit names it ("gusts 50 km/h"), and the storm word counts storms from 6pm, not an afternoon storm that has passed.
+
+### The curve, the night lift and the day reference (29 Dec 2026, version 2)
+
+With each kind straight against Australia's best nights, the best Sydney spots topped out near 75 and cold places (alpine Tasmania, the WA karri) read 0 every night. Lucas wants the best Sydney spots near 100 on a near-perfect night, places full of animals there more often, and poor places low but still telling nights apart. So each kind is now `10 x (value / reference)^0.7` (capped at 10), and the night's average is lifted by 1.15 (`KIND_CURVE`, `BALANCE_LIFT` in `src/scoring/scale.js`). Days came out too generous (Red Hands Cave at 100 on 18% of days), so the day reference is the 99.5th percentile of pooled days, not the 98th (`KIND_TOP`). All three are judgement calls, read off the refit of all 91 regions:
+
+| Spot | Best potential, night | Nights at 90+ | Best potential, day |
+|---|---|---|---|
+| Red Hands Cave (Sydney) | 92 | 3.1% | 88 |
+| The Duckhole (Sydney) | 87 | 1.2% | 80 |
+| West Head Rd (Sydney) | 86 | 0.9% | 74 |
+| Jumrum Creek (Cairns) | 100 | 26% | 79 |
+| Davies Creek (Cairns) | 100 | 29% | 78 |
+| Arve Falls (Tasmania) | 3 | 0% | 10 |
+
+Snakes at The Duckhole read 100 on its best nights, the same as Cairns: snakes are hard to find everywhere, so a warm night at a Sydney spot with several snakes on its list reaches the top step too. Cairns gets there far more often (its usual night's snake value is about three times The Duckhole's).

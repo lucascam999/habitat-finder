@@ -109,7 +109,8 @@ test('one kind of animal never carries a spot to 100: the score is the average o
   const opts = { spot: { difficulty: { level: 'easy' } }, speciesById, profiles, national, ref: 0.1 };
   const frogsOnly = siteScore(score(1, 0, 0), opts);
   assert.equal(frogsOnly.kinds.frog.ten, 10);
-  assert.ok(frogsOnly.ten <= 3.4, `frogs alone ${frogsOnly.ten}`);
+  // About a third, with the night lift (BALANCE_LIFT).
+  assert.ok(frogsOnly.ten <= 3.9, `frogs alone ${frogsOnly.ten}`);
   const every = siteScore(score(1, 1, 1), opts);
   assert.equal(every.ten, 10);
   // The go word still reads the region's own best nights, so it does not drop with the number.

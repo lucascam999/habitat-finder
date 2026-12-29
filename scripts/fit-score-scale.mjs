@@ -28,7 +28,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createScorer } from '../src/scores.js';
 import { DATASETS, kmBetween } from '../src/data.js';
 import { regionFor } from '../src/scoring/regions.js';
-import { NEAR_KM } from '../src/scoring/scale.js';
+import { NEAR_KM, kindTen, balancedTen, KIND_TOP } from '../src/scoring/scale.js';
 import { DAY_GROUP } from '../src/scoring/day.js';
 
 const DAY_TAXA = ['snake', 'lizard', 'turtle']; // as in src/scores.js
@@ -106,7 +106,7 @@ export function nationalOf(records) {
       let hi = Math.max(...tails.map((t) => t.at(-1)));
       for (let i = 0; i < 40; i++) {
         const mid = (lo + hi) / 2;
-        if (tails.reduce((a, t) => a + below(t, mid), 0) / tails.length < TOP) lo = mid; else hi = mid;
+        if (tails.reduce((a, t) => a + below(t, mid), 0) / tails.length < KIND_TOP[part]) lo = mid; else hi = mid;
       }
       out[part][k] = r4(hi);
     }
@@ -115,10 +115,10 @@ export function nationalOf(records) {
 }
 
 /** A spot's balanced score out of 10 on each of its nights: the average of its kinds, each against the national reference. */
-export function balancedNights(kinds, refs) {
+export function balancedNights(kinds, refs, part = 'night') {
   const names = Object.keys(refs ?? {});
   const n = Math.max(0, ...names.map((k) => kinds[k]?.length ?? 0));
-  return Array.from({ length: n }, (_, i) => names.reduce((a, k) => a + Math.min(10, Math.floor((100 * (kinds[k]?.[i] ?? 0)) / refs[k] + 1e-9) / 10), 0) / names.length);
+  return Array.from({ length: n }, (_, i) => balancedTen(names.map((k) => kindTen(kinds[k]?.[i] ?? 0, refs[k], part)), part));
 }
 
 export function top(xs, p = TOP) {
@@ -342,7 +342,7 @@ async function main() {
     for (const [id, f] of fresh) {
       const b = kept.get(f.region)?.best?.[id];
       if (!b) continue;
-      const nights = Object.fromEntries(['night', 'day'].map((part) => [part, balancedNights(f.kinds[part], national[part])]));
+      const nights = Object.fromEntries(['night', 'day'].map((part) => [part, balancedNights(f.kinds[part], national[part], part)]));
       b.ten = Object.fromEntries(['night', 'day'].map((part) => [part, r1(top(nights[part]))]));
       // How often it reaches 90 or more: the share of its nights.
       b.over90 = Object.fromEntries(['night', 'day'].map((part) => [part, r4(nights[part].filter((x) => x >= 9).length / Math.max(1, nights[part].length))]));
