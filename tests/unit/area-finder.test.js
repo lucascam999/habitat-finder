@@ -46,8 +46,18 @@ test('crocodiles, hours, gates, Aboriginal sites and unmapped car parks never co
   const src = readFileSync(new URL('../../scripts/areas/progress.py', import.meta.url), 'utf8');
   const allowed = src.match(/^ALLOWED = \{(.*?)\}/ms)[1];
   const never = src.match(/^NEVER = \{(.*?)\}/ms)[1];
-  for (const r of ['crocodiles', 'closing hours', 'gate may lock', 'aboriginal site', 'no car park mapped', 'few records']) {
+  for (const r of ['crocodiles', 'closing hours', 'gate may lock', 'aboriginal site', 'no car park mapped', 'few records', 'cliffs', 'beside houses', 'no track', 'private land']) {
     assert.ok(never.includes(`'${r}'`), r);
     assert.ok(!allowed.includes(`'${r}'`), r);
   }
+});
+
+test('every note the finder puts on a walk is worded for the person checking it', () => {
+  const find = readFileSync(new URL('../../scripts/areas/find.py', import.meta.url), 'utf8');
+  const list = readFileSync(new URL('../../scripts/areas/shortlist.py', import.meta.url), 'utf8');
+  const named = [...find.matchAll(/notes\.append\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(named.length > 5);
+  const worded = list.match(/^NOTES = \{(.*?)\}/ms)[1];
+  for (const n of named.filter((x) => x !== 'unnamed track on one map only')) assert.ok(worded.includes(`'${n}'`), n); // that one already has its own line
+  assert.match(list, /^REAL = \{'no entry', 'no mapped bush along its tracks', 'named in a current NPWS closure notice'\}$/m);
 });

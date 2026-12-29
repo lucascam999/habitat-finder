@@ -5,7 +5,8 @@
   "minNamed": 0.5, "minTwoMaps": 0.7, "lotM": 70,
   "cliffM": 12, "cliffTotalM": 60, "turnaroundCliffM": 40, "cruiseMinM": 2000, "cruiseMaxM": 15000, "cruiseMinBothSides": 0.5, "cruiseTooFast": 90, "cruiseHomeM": 100, "cruiseHomesPerKm": 3, "maxClimbPerKm": 160, "steepRiseM": 28, "maxSteepBeside": 0.1
  },
- "shortlistLimits": { "minOneWayM": 250, "minValue": 150, "kerbM": 15 },
+ "shortlistLimits": { "minOneWayM": 150, "minValue": 90, "kerbM": 15, "minHabitat": 0.4, "gapM": 500, "cliffTotalM": 100000, "turnaroundCliffM": 0 },
+ "flaggedWorth": 0.6,
  "houses": { "besideM": 50, "stripM": 150, "clearM": 150, "zoneM": 25, "minHomeM2": 60, "maxShare": 0.25, "bushStartM": 250, "worth": 0.3, "notHomes": ["shed", "garage", "garages", "carport", "roof", "toilets", "greenhouse", "hut", "barn"] },
  "looseBoundaryM": 50, "patchyBushMin": 0.4,
  "feasibility": { "busyRoadM": 60, "streetM": 250, "streetShare": 0.35, "parkingToRoadM": 40, "parkingToStartM": 75, "endToBusyRoadM": 30 },

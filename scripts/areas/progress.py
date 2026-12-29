@@ -24,9 +24,11 @@ SIZE = 0.5      # degrees, as in screen.py
 NEAR_KM = 0.5   # bush this close to a walk or drive that was looked at has been looked at too (judgement call)
 SAME_KM = 0.3
 # Why a place may be left out. Anything else leaves it waiting (Lucas's rules, project memory).
-ALLOWED = {'private land', 'no entry', 'closed now', 'gate stops you', 'beside houses', 'not enough bush', 'cliffs', 'rough 4wd', 'dangerous water', 'unsafe', 'no track', 'no parking', 'same as a live spot'}
+ALLOWED = {'not enough bush', 'closed now'}  # Lucas, 29 Dec 2026: nothing else keeps a place out
+ASK = 'goes in with a note or warning, or stays waiting for Lucas to decide by name'
 NEVER = {'crocodiles': 'crocodiles go in with a red warning', 'closing hours': 'closing hours never rule a place out', 'gate may lock': 'a gate that may lock the car in goes in with the big warning',
-         'aboriginal site': 'a public track is judged like any other', 'no car park mapped': 'find where to stop: a missing car park on the map is not a reason', 'few records': 'sightings are support only'}
+         'aboriginal site': 'a public track is judged like any other', 'no car park mapped': 'find where to stop: a missing car park on the map is not a reason', 'few records': 'sightings are support only',
+         **dict.fromkeys(['private land', 'no entry', 'gate stops you', 'beside houses', 'cliffs', 'rough 4wd', 'dangerous water', 'unsafe', 'no track', 'no parking'], ASK)}
 
 
 def km(a, b): return math.hypot((a[0] - b[0]) * 110.574, (a[1] - b[1]) * 111.32 * math.cos(math.radians(a[0])))
