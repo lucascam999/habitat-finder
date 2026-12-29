@@ -584,3 +584,25 @@ With each kind straight against Australia's best nights, the best Sydney spots t
 | Arve Falls (Tasmania) | 3 | 0% | 10 |
 
 Snakes at The Duckhole read 100 on its best nights, the same as Cairns: snakes are hard to find everywhere, so a warm night at a Sydney spot with several snakes on its list reaches the top step too. Cairns gets there far more often (its usual night's snake value is about three times The Duckhole's).
+
+## Wind, gusts and rain while out, against held-out records (29 Dec 2026)
+
+Lucas wants to see what strong wind or rain does to each animal now that a safety limit only warns. The question: past about 25 km/h the wind curves are judgement calls, and night snakes have no wind factor at all. Test: Sydney night records per night of iNaturalist effort, 2016 to 2026 (the bands cache of `fit-night-bands.mjs`), each night's season taken out, the model's weather fitted on 2016 to 2022 and checked on 2023 to 2026. Each row is the share of finds against calm (or dry) nights, model and records side by side.
+
+| Held out, 2023 to 2026 | Gusts 0-25 / 25-35 / 35-45 / 45+ km/h | Rain while out 0 / 0.1-1 / 1-4 / 4+ mm an hour |
+|---|---|---|
+| Frogs, model | 1 / 0.83 / 0.75 / 0.74 | 1 / 1.18 / 1.20 / 1.19 |
+| Frogs, records | 1 / 0.85 / 1.08 / 0.72 | 1 / 1.39 / 1.27 / 1.27 |
+| Night snakes, model | 1 / 1.38 / 1.74 / 1.35 | 1 / 0.72 / 0.46 / 0.15 |
+| Night snakes, records | 1 / 1.76 / 1.87 / 1.61 | 1 / 0.72 / 0.66 / 0.55 |
+| Geckos, model | 1 / 1.13 / 1.24 / 1.05 | 1 / 0.92 / 0.95 / 0.81 |
+| Geckos, records | 1 / 1.16 / 1.28 / 1.14 | 1 / 1.02 / 0.77 / 0.37 |
+
+Gusty nights around Sydney are mostly warm northwesterly nights, so the warmth lifts snakes and geckos more than the wind takes off. The model already follows the records on gusts for every group, including 45 km/h and over (41 nights held out). Night snakes show no drop with wind, so they still get no wind factor. Nothing changed:
+
+- **Frogs in light rain** read a little higher in the records than in the model (1.39 against 1.18). People who look for frogs go out on wet nights, which lifts frog records more than the effort count can take out, so this is not taken as a fault (the same caveat as the frog rain test above).
+- **Geckos in steady rain** (1 to 4 mm an hour) read lower in the records (0.77 against 0.95 held out, 0.55 against 0.93 before), but on 39 finds in both periods together, short of a fit. Watch it at the next refit.
+- **Heavy rain** (4 mm an hour and over) came on only 13 nights in 11 years, too few to test. Past the old flood limit every curve carries on flat from its last measured point, so those numbers are estimates.
+- Day reptiles were not in this test: the cache holds night records only.
+
+Each species' wind and rain are already drawn in Intel's Best conditions to find it (the wind strip, with gusts dashed and the safety limit marked), so nothing new is needed on screen.
