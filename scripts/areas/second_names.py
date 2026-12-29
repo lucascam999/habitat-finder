@@ -107,8 +107,8 @@ def main(src, reserves, habitat, cache, out):
                'habitatScore': round(10 * sum(g.area * weight[z] for z, g in bits) / area, 1)}
         if len(live.query(at, predicate='dwithin', distance=reach)): rec['status'] = 'live'
         elif len(listed.query(at, predicate='dwithin', distance=reach)): rec['status'] = 'listed'
-        elif track < MIN_TRACK_M: rec.update(status='left out', why=f'under {MIN_TRACK_M} m of track in bush on any map')
-        elif shut(find.states, lat, lng): rec.update(status='left out', why='no entry')
+        elif track < MIN_TRACK_M: rec.update(status='waiting', why=f'under {MIN_TRACK_M} m of track in bush on any map')
+        elif shut(find.states, lat, lng): rec.update(status='waiting', why='no entry')
         elif in_park(find.states, lat, lng): added['inside a national park, already checked as part of it'] += 1; continue
         else:
             rec.update(status='put back', why='its name is only on the government map' if key.startswith('gov') else 'no walk found on its land')

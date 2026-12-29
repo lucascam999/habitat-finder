@@ -55,9 +55,10 @@ def plan(inner, radius, centres):
     return {'cells': cells, 'tiles': tiles}
 
 
-# Reasons that keep a named place off the list. Any other reason is ours, not the place's, so it goes back on.
-REAL = {'no entry', 'track names say no entry, canyon or climbing', 'no mapped bush along its tracks', 'under 300 m of track in bush', 'tracks run beside cliffs', 'too steep for a night walk',
-        'beside a cliff or very steep ground', 'named in a current NPWS closure notice'}
+# The only finds that keep a named place off the list (Lucas, 29 Dec 2026). Any other goes back on for a person to look at.
+REAL = {'no mapped bush along its tracks', 'named in a current NPWS closure notice'}
+# Not the script's call and not a reason by itself: someone looks for real access, else Lucas decides by name.
+ASK = {'no entry', 'track names say no entry, canyon or climbing'}
 
 
 def points(path):
@@ -121,7 +122,8 @@ def faults(r):
     if any(p.get('trust') != 'high' for p in pieces):
         out.append(f"that the trail is still there: {r['notOnOsm']['m']} m is only on a government map, so look at an aerial photo")
     if any(p['public'] != 'yes' for p in pieces): out.append('that people may walk the trail: the government map it comes from does not say')
-    if r['nearCliffM']: out.append(f"{r['nearCliffM']} m runs near a mapped cliff")
+    if r['nearCliffM'] or r.get('cliffEnd'): out.append((f"{r['nearCliffM']} m runs near a mapped cliff" if r['nearCliffM'] else 'it turns around near a mapped cliff') + ': the red warning goes on the page')
+    if r.get('steep'): out.append('steep ground on or beside the track: the red warning goes on the page')
     if r['namedPct'] < 50 and r['twoMapsPct'] < 70: out.append('what the track is called: it has no name on the map')
     if any('State Forest' in (x or '') for x in r['land']): out.append('forest closures, logging and bike tracks')
     if r["kind"] == "walk" and state_of(tuple(r["path"][0])) != "NSW" and r["land"][:1] == ["council or Crown reserve"]: out.append("what this reserve is for and who looks after it")
@@ -190,6 +192,7 @@ def join(inner, radius, results, out, centres):
         p['status'] = 'live' if p['live'] or 'live' in got else 'listed' if 'listed' in got else 'left out'
         p['kmFrom'] = [round(km(p['at'], c), 1) for c in centres]
         if p['status'] != 'left out': p.pop('why', None)
+        elif p['why'] in ASK: p['status'] = 'waiting'
         elif p['why'] not in REAL: p['status'] = 'put back'
     Path(out).write_text(json.dumps({'schemaVersion': 1, 'built': date.today().isoformat(), 'status': 'UNCHECKED: private shortlist, never for the app until fully checked',
                                      'centres': centres, 'fromKm': inner, 'radiusKm': radius, 'squares': len(files), 'finderSeconds': seconds, 'trailsNotListed': sorted((t for t in trails.values() if not t.pop('listed')), key=lambda t: -t['bushM']), 'roadsNotListed': sorted((x for x in patchy.values() if not any(k['kind'] == 'cruise' and k['road'] == x['name'] and km(k['path'][0], x['at']) < 20 for k in kept)), key=lambda x: -x['km'] * x['bushPct']), 'bushTrack': sorted(bush), 'dropped': dict(drops), 'leftOut': dict(left.most_common()),

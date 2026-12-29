@@ -16,8 +16,8 @@ The measures are scripts/spot-habitat/trailwater.py (the same as every spot's ch
 water, and land (ridge, valley, rockFace, sunny, flat) from the NSW 5 m ground model. Each kind of animal gets a
 fit from 0 to 10 (GROUPS below); the rank goes up by up to BONUS for the best fit and a little for the second, so a
 place good for two kinds of animals beats one good for one. A place that fails the bush rule
-(scripts/feasibility/bush-rule.json: under 40% real bush within 100 m either side, or the backs of houses with no
-creek, gully or rock to check) drops BUSH_OFF points and says why in `check`, so parks and suburban strips fall away. Where the ground model could only be read at 10 or 20 m
+(scripts/feasibility/bush-rule.json: under 40% real bush within 100 m either side) drops BUSH_OFF points and says why in
+`check`, so parks and suburban strips fall away. Where the ground model could only be read at 10 or 20 m
 the fit is less certain, never lower. Where nothing could be read the place gets the middle bonus and says so.
 All weights are judgement calls. The list stays private: a good fit does not say an animal is there.
 """
@@ -95,10 +95,6 @@ def bush_faults(t, r):
     b, out = t.get('bushBeside'), []
     if not b or r['kind'] != 'walk': return out  # the rule is for walks: a road through private bush reads as none
     if b['m100'] < RULE['minBeside100']: out.append(f"only {b['m100']}% real bush within 100 m either side: likely park or built-up ground")
-    land, f = t.get('land') or {}, RULE['features']
-    feature = t.get('near', 0) >= f['near'] or t.get('gully', 0) >= f['gully'] or land.get('rockFace', 0) >= f['rockFace']
-    if r.get('housesPct', 0) >= RULE['housesFrom'] and b['m100'] < RULE['goodBeside100'] and not feature:
-        out.append(f"{r['housesPct']}% beside houses with no creek, gully or rock face beside the trail")
     return out
 
 
