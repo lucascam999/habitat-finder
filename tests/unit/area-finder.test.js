@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { LIMITS } from '../../src/feasibility.js';
 
@@ -42,12 +43,29 @@ test('the finder has a worth for every kind of habitat on the map, so a new one 
   for (const k of kinds) assert.equal(typeof cfg.zoneWeight[k], 'number', k);
 });
 
-test('crocodiles, hours, gates, Aboriginal sites and unmapped car parks never count as a reason to leave a place out', () => {
+test('only too little real bush, or being closed now, may leave a place out (Lucas, 29 Dec 2026)', () => {
   const src = readFileSync(new URL('../../scripts/areas/progress.py', import.meta.url), 'utf8');
-  const allowed = src.match(/^ALLOWED = \{(.*?)\}/ms)[1];
+  const allowed = [...src.match(/^ALLOWED = \{(.*?)\}/ms)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.deepEqual(allowed, ['not enough bush', 'closed now']);
   const never = src.match(/^NEVER = \{(.*?)\}/ms)[1];
-  for (const r of ['crocodiles', 'closing hours', 'gate may lock', 'aboriginal site', 'no car park mapped', 'few records']) {
+  for (const r of ['crocodiles', 'closing hours', 'gate may lock', 'aboriginal site', 'no car park mapped', 'few records', 'no parking', 'no track', 'too short', 'near a live spot', 'beside houses', 'cliffs', 'steep', 'rough 4wd', 'not confirmed open', 'land owner not shown', 'private land', 'no entry', 'unsafe']) {
     assert.ok(never.includes(`'${r}'`), r);
-    assert.ok(!allowed.includes(`'${r}'`), r);
   }
+  const real = readFileSync(new URL('../../scripts/areas/shortlist.py', import.meta.url), 'utf8').match(/^REAL = \{(.*?)\}/ms)[1];
+  assert.deepEqual([...real.matchAll(/'([^']+)'/g)].map((m) => m[1]), ['no mapped bush along its tracks', 'named in a current NPWS closure notice']);
+});
+
+test('every note the finder puts on a walk is worded for the person checking it', () => {
+  const find = readFileSync(new URL('../../scripts/areas/find.py', import.meta.url), 'utf8');
+  const list = readFileSync(new URL('../../scripts/areas/shortlist.py', import.meta.url), 'utf8');
+  const named = [...find.matchAll(/notes\.append\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(named.length > 5);
+  const worded = list.match(/^NOTES = \{(.*?)\}/ms)[1];
+  for (const n of named.filter((x) => x !== 'unnamed track on one map only')) assert.ok(worded.includes(`'${n}'`), n); // that one already has its own line
+});
+
+test('every area finder script is whole: Python can read it', () => {
+  const dir = new URL('../../scripts/areas/', import.meta.url).pathname;
+  const run = spawnSync('python3', ['-I', '-c', 'import ast, pathlib, sys\nfor f in pathlib.Path(sys.argv[1]).glob("*.py"): ast.parse(f.read_text(), str(f))', dir], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
 });

@@ -11,7 +11,7 @@ import { frogMatcher, frogidRows, readFrogid } from './frogid.js';
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
-import { FIRST_AID, allSources, venomNote } from './venom.js';
+import { FIRST_AID, allSources, longestFang, venomGuide, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear } from './species-range.js';
 import { rangeBox } from './range-map.js';
@@ -642,6 +642,21 @@ export function renderIntel(root, data, ctx = {}) {
       points.length > 1 ? el('ul', {}, ...points.map((t) => el('li', {}, t))) : el('p', {}, points[0])));
   }
 
+  /** Type of venom, fangs (with their length beside the longest here) and how a bite works. */
+  function venomAndFangs(id, g) {
+    const list = (points) => el('ul', {}, ...points.map((t) => el('li', {}, t)));
+    const part = (title, ...body) => el('div', { class: 'in-life-group' }, el('h4', {}, title), ...body.filter(Boolean));
+    const [longestId, longest] = longestFang(data['venom-guide']) || [];
+    const bar = (name, mm) => el('div', { class: 'in-fang' }, el('span', {}, name), el('i', { style: `width: ${Math.round((mm / longest) * 100)}%` }), el('span', { class: 'meta' }, `${mm} mm`));
+    const mm = g.size?.mm?.[1];
+    const bars = mm && id !== longestId ? el('div', { class: 'in-fangs' }, bar(byId.get(id).commonName, mm), bar(byId.get(longestId).commonName, longest)) : null;
+    return [
+      part('Type of venom', el('p', { class: 'in-venom-kind' }, g.type), list(g.venom)),
+      part(/^No fangs/.test(g.fangType) ? 'Teeth' : 'Fangs', el('p', { class: 'in-venom-kind' }, g.fangType), g.size && el('p', { class: 'in-fang-size' }, el('b', {}, 'Length: '), g.size.text), bars, list(g.fangs)),
+      part(g.type === 'No venom' ? 'How it catches food' : 'How a bite works', list(g.bite))
+    ];
+  }
+
   function section(title, ...body) {
     const content = body.filter(Boolean);
     if (!content.length) return null;
@@ -762,7 +777,10 @@ export function renderIntel(root, data, ctx = {}) {
     const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
     const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
-    const sources = el('ul', { class: 'in-sources' }, ...lifeSources(p, allSources(p, sp)).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
+    const guide = venomGuide(id, data['venom-guide']);
+    const venomPart = guide && section('Venom and fangs', ...venomAndFangs(id, guide));
+    venomPart?.classList.add('in-venom-part');
+    const sources = el('ul', { class: 'in-sources' }, ...lifeSources(p, allSources(p, sp, guide)).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
     const isTarget = targets.has(id);
     const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, targetIcon(), isTarget ? ' Target' : ' Make it a target');
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
@@ -792,6 +810,7 @@ export function renderIntel(root, data, ctx = {}) {
         section('Good to know', tips?.facts),
         section('Interesting facts', tips?.odd),
         section('How it lives', ...howItLives(id, p)),
+        venomPart,
         section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
         section('Notes', para(p.notes || sp.notes)),
         section('Sources', sources),
@@ -818,10 +837,18 @@ export function renderIntel(root, data, ctx = {}) {
     }
     show(state.pane);
     const v = venomNote(p);
+    const more = venomPart && el('button', { type: 'button', class: 'in-venom-more' }, 'Find out more');
+    more?.addEventListener('click', () => {
+      show('about');
+      const head = venomPart.querySelector('h3');
+      head.tabIndex = -1;
+      head.focus({ preventScroll: true });
+      venomPart.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
     const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
       el('p', {}, el('b', {}, v.title)),
       el('p', {}, el('b', {}, 'A bite: '), v.bite),
-      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('a', { href: FIRST_AID.url, target: '_blank', rel: 'noopener' }, 'First aid steps')));
+      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('a', { href: FIRST_AID.url, target: '_blank', rel: 'noopener' }, 'First aid steps')), more);
     return [
       back,
       hero, noPhotos,

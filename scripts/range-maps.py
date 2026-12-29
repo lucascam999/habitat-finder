@@ -4,8 +4,10 @@ species page in Intel.
 
   python scripts/range-maps.py <cacheDir>               every species
   python scripts/range-maps.py <cacheDir> <id> <id>     only these, the rest kept
+  python scripts/range-maps.py <cacheDir> --missing     only species with no map yet
 
-Needs shapely and pyshp (pip install shapely pyshp). Run it for a new species.
+Needs numpy, shapely and pyshp. A new species gets its map by itself, from
+.github/workflows/range-maps.yml.
 
 Lizards, snakes and freshwater turtles use the expert-checked ranges of the
 Global Assessment of Reptile Distributions, GARD 1.7 (public domain, 850 MB,
@@ -185,6 +187,11 @@ def main():
     args = sys.argv[1:]
     cache = pathlib.Path(args[0])
     want = set(args[1:])
+    if '--missing' in want:
+        have = {r['id'] for r in json.loads(OUT.read_text())['ranges']}
+        want = {s['id'] for s in json.loads((ROOT / 'data' / 'species.json').read_text())['species'] if not s.get('escapee')} - have
+        if not want:
+            return print('every species has a map')
     cache.mkdir(parents=True, exist_ok=True)
 
     raw = json.loads(fetch(STATES_URL, cache / 'states.geojson').read_text())

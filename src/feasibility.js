@@ -2,6 +2,9 @@
 // tests/unit/feasibility.test.js on data/feasibility.json. The limits are
 // judgement calls: tight enough that a street or highway walk cannot pass.
 // The scores use searchedShare() from the same file.
+// A limit is never a reason to leave a walk out (Lucas, 29 Dec 2026): fix the route
+// or pin where that is the better walk, else say it on the page (`cautions`).
+import { ANSWERS } from './cautions.js';
 
 export const LIMITS = {
   busyRoadM: 60, // room to cross a main road, never to walk along one
@@ -64,9 +67,10 @@ export function problems(spot, route, check, limits = LIMITS) {
   return out;
 }
 
-/** Problems with no written review. A review without an option covers every option. */
-export function unsettled(found, reviewed = []) {
-  return found.filter((p) => !reviewed.some((r) => r.issue === p.issue && (!r.option || r.option === p.option)));
+/** Problems with no written review and no caution on the page. A review without an option covers every option. */
+export function unsettled(found, reviewed = [], cautions = []) {
+  const said = new Set(cautions.flatMap((c) => ANSWERS[c.kind] || []));
+  return found.filter((p) => !said.has(p.issue) && !reviewed.some((r) => r.issue === p.issue && (!r.option || r.option === p.option)));
 }
 
 /**

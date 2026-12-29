@@ -564,6 +564,23 @@ test('intel: lists what lives near the start point, and search still finds the r
   await expect(intel).toContainText('2 of 2 species');
 });
 
+test('map: the line above the cards names every filter that is on', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['test-night-frog'])));
+  await openMap(page, '?data=tests/fixtures/good');
+  const label = page.locator('#map-info .cards-head .label');
+  await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
+  await page.locator('#filter-btn').click();
+  await page.locator('#unseen-only').click();
+  await expect(label).toHaveText('Top 10: unseen species, walks and cruises, night, any difficulty');
+  await page.locator('#targets-only').click();
+  await expect(label).toHaveText('Top 10: unseen target species, walks and cruises, night, any difficulty');
+  await page.locator('#new-only').click();
+  await page.locator('[data-toggle="group"] [data-value="frogs"]').click();
+  await expect(label).toHaveText('Top 10: new spots, unseen target frogs, walks and cruises, night, any difficulty');
+  await page.locator('[data-filter-reset]').click();
+  await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
+});
+
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'x', date: '2026-01-01', spotId: 'test-gully-walk' }])));
   await openMap(page, '?data=tests/fixtures/good');

@@ -70,6 +70,7 @@ BOXES = [
     (-278, -270, 1508, 1514),  # Lake Broadwater
     (-260, -254, 1508, 1514),  # Auburn River
     (-290, -284, 1442, 1450),  # Currawinya and Hungerford (28 Dec)
+    (-228, -222, 1428, 1434),  # Bladensburg, Winton (28 Dec)
     (-188, -182, 1454, 1460),  # Wallaman Falls
     (-174, -170, 1442, 1448),  # Chillagoe
     (-278, -272, 1514, 1524),  # Toowoomba
