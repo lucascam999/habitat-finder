@@ -37,6 +37,7 @@ import { recentFinds, recentAt } from './scoring/recent.js';
 import { kindChance, kindOf } from './animals.js';
 import { localRecords } from './frogid-records.js';
 import { isLight } from './areas.js';
+import { pastWeather } from './recently.js';
 
 const CONCURRENCY = 4;
 const DAY_TAXA = ['snake', 'lizard', 'turtle'];
@@ -246,6 +247,9 @@ export function createScorer(data, opts = {}) {
     const at = (id) => { try { return inputsAt(om, day, groupModels.get(id), spot); } catch { return null; } };
     return om ? { night: at('snakes'), dusk: at('dusk') } : null;
   }
+
+  /** The weather a past night or day had at a spot, while the forecast in hand still reaches back to it (src/recently.js). */
+  const pastWeatherAt = (spot, day, part) => pastWeather(forecastAt(snap, spot), day, part);
 
   /** Today at a scored spot, half hour by half hour (scoring/times.js), for a Day / Night / All choice; null without a score. */
   function eveningAt(spot, time = 'night') {
@@ -658,5 +662,5 @@ export function createScorer(data, opts = {}) {
 
   /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
   const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
-  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, eveningAt, roughWeather, stormHours };
+  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
 }

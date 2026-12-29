@@ -77,6 +77,7 @@ import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
+import { readKept, RECENTLY_URL, recentlyCard, recentNights } from './recently.js';
 import { bestsFor, loadSpotBest } from './spot-best.js';
 import { scoreBoxes } from './spot-scores.js';
 import { bestShown, closeBest, openBest } from './best-screen.js';
@@ -687,6 +688,47 @@ function timesCard(all, savedSpots) {
   });
 }
 
+// The last 7 nights (Lucas, 29 Dec 2026), src/recently.js. What was kept of them
+// comes by area once Today is drawn, and only that card is drawn again for it.
+const recentlyState = { open: false };
+const keptAreas = new Map(); // area id -> its file, null while it is coming or could not be had
+function askKept(ids) {
+  if (!location.hostname.endsWith('github.io') || dataDir() !== 'data') return;
+  const fresh = ids.filter((id) => !keptAreas.has(id));
+  if (!fresh.length) return;
+  for (const id of fresh) keptAreas.set(id, null);
+  Promise.all(fresh.map((id) => fetchJson(`${RECENTLY_URL}areas/${id}.json`).then((f) => keptAreas.set(id, f), () => {}))).then(() => {
+    const at = tonightRoot?.querySelector('[data-recently]');
+    if (at) at.replaceWith(recently() ?? '');
+  });
+}
+function recently() {
+  if (!scorer) return null;
+  try {
+    const f = currentFilter;
+    const part = f.speciesId ? targetTime(speciesById.get(f.speciesId)) : f.time;
+    const spots = f.savedOnly ? candidates(appData.spots, { ...f, speciesId: null, effort: 'any', newOnly: false }).filter((s) => !isLight(s)) : spotsInReach();
+    if (!spots.length) return null;
+    askKept(areas?.areasOf(spots.map((s) => s.id)) ?? []);
+    const seen = f.unseen ? new Set(seenIds()) : null;
+    const wanted = f.targetsOnly ? new Set(targetsInUse(f)) : null;
+    const kind = kindOf(f.group);
+    // Kept scores are for every animal, so they only stand beside every animal.
+    const scores = !f.speciesId && !kind && !seen && !wanted;
+    const parks = new Map((appData.access ?? []).map((a) => [a.id, a.npwsPark ?? null]));
+    const kept = readKept([...keptAreas.values()].filter(Boolean));
+    const feeds = appData.sightings ?? [];
+    const read = new Set(feeds.map((x) => x.id));
+    const rows = recentNights({
+      today: scorer.date, part, spots, kept, feeds, speciesById, profilesAt: scorer.profilesAt, targets: new Set(starred),
+      want: (sp) => (scores ? true : Boolean(sp) && (!f.speciesId || sp.id === f.speciesId) && (!kind || sp.taxon === kind.taxon) && !seen?.has(sp.id) && (!wanted || wanted.has(sp.id))),
+      parkOf: (s) => parks.get(s.accessId) ?? null, weatherAt: scorer.pastWeatherAt,
+      scored: scores ? (s) => matchesMode(s, f.mode) : null
+    });
+    return recentlyCard({ rows, part, scores, spots: spots.length, read: spots.filter((s) => read.has(s.id)).length, since: kept.since, state: recentlyState, checked: checkedWords(newSightings, sightingsChecked)?.text ?? '', mark: (id) => targetMark(id, starred) });
+  } catch (err) { console.warn('[habitat-finder] recently', err); return null; }
+}
+
 function drawTonight() {
   const root = tonightRoot;
   const data = tonightData;
@@ -807,6 +849,7 @@ function drawTonight() {
     ...(rough ? [rough] : []),
     spots.length ? list : emptyCard(savedIds ? noSavedText() : noFrogsByDay() ?? 'No spots match the map filters.'),
     ...(vetoLine ? [vetoLine] : []),
+    ...[recently()].filter(Boolean),
     ...(cruise && !savedIds ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : []),

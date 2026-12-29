@@ -369,3 +369,17 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .find-why { margin-top: 4px; font-size: 0.8rem; line-height: 1.4; }
 .find-why b { font-weight: 600; }
 .find-more { display: block; width: 100%; min-height: 46px; margin-top: 10px; }
+
+/* The last 7 nights on Today (Lucas, 29 Dec 2026): one line, a row a night when opened. */
+.l7 { margin-top: 12px; }
+.l7 > summary { cursor: pointer; min-height: 40px; }
+.l7 > summary .meta { display: block; margin-top: 3px; }
+.l7 > summary .meta b { color: var(--text); }
+.l7-row { padding: 12px 0; border-top: 1px solid var(--line); }
+.l7 > summary + .l7-row { margin-top: 10px; }
+.l7-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.l7-top .meta { margin: 0; }
+.l7-score b { font-size: 1rem; color: var(--go); }
+.l7-finds { list-style: none; margin: 7px 0 0; padding: 0; font-size: 0.88rem; line-height: 1.5; }
+.l7-finds li + li { margin-top: 3px; }
+.l7 a { color: var(--accent); }
