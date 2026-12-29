@@ -1,0 +1,146 @@
+{
+  "id": "kurkowski-road-drive",
+  "name": "Kurkowski Road",
+  "subareaId": "proserpine-bowen",
+  "location": {
+    "lat": -20.491,
+    "lng": 148.436,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Kurkowski Road, start of the drive",
+    "lat": -20.492317,
+    "lng": 148.419357,
+    "note": "Where the drive starts. Stop only where there is room right off the road.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "The state land map shows this as public road. Nothing published says whether a gate on it is ever shut at night. Leave any gate as you found it, and do not pass one marked private or locked."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "source": {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Transportation/RoadsAndTracks/MapServer/10",
+        "title": "Queensland Government roads and tracks map",
+        "checked": "2026-12-29"
+      },
+      "normalCar": "not-confirmed"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "whitsunday-roads",
+  "route": {
+    "kind": "public-road",
+    "name": "Kurkowski Road",
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-29"
+    }
+  },
+  "tenure": {
+    "landManager": "Whitsunday Regional Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-29"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-20.491&lng=148.436&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-29"
+    },
+    "radiusKm": 3,
+    "allTime": 0,
+    "last90Days": 0,
+    "checked": "2026-12-29"
+  },
+  "zones": [
+    {
+      "name": "Dry woodland",
+      "habitat": "woodland-ridge",
+      "targets": []
+    },
+    {
+      "name": "Creeks",
+      "habitat": "wetland-creek",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1,
+    "ascentM": 0,
+    "surface": "Not on the map: expect dirt"
+  },
+  "howTo": [
+    "Drive slowly with low beam on the edges of the road, and watch for snakes, geckos, dragons and frogs crossing.",
+    "On warm, wet nights stop where there is room and listen for frogs at each creek.",
+    "Stop only where the road is wide enough for others to pass.",
+    "Turn back where this map line ends."
+  ],
+  "hazards": [
+    "Cattle and kangaroos on the road",
+    "Creeks can cover the road after rain: never drive through moving water",
+    "Stay on the road: the land beside it is mostly private",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge",
+    "Wildlife on the road",
+    "Little or no phone signal: save an offline map"
+  ],
+  "verified": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+        "title": "Queensland land register map: this road is public road land, not private land",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Mackay-Whitsunday.html",
+        "title": "Queensland Traffic, Mackay and Whitsunday: no closures on 29 December 2026",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Transportation/RoadsAndTracks/MapServer/10",
+        "title": "Queensland Government roads and tracks map",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-20.491&lng=148.436&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-29"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road. No gate is named on it.",
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-29"
+    }
+  },
+  "state": "QLD",
+  "suburb": "Pauls Pocket"
+}

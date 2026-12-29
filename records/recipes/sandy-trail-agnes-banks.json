@@ -1,52 +1,52 @@
 {
-    "spotId": "sandy-trail-agnes-banks",
-    "options": [
-      {
-        "id": "track",
-        "label": "Sandy Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From Rickards Road east along Sandy Trail through the sand heath and back.",
-        "waypoints": [
-          [
-            150.687126,
-            -33.640264
-          ],
-          [
-            150.689824,
-            -33.64075
-          ],
-          [
-            150.697578,
-            -33.641831
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      },
-      {
-        "id": "dixons-east",
-        "label": "On to the east side",
-        "mode": "walk",
-        "pick": "long",
-        "summary": "All of Sandy Trail, then on through the woodland on the Dixons trail to the east side, and back.",
-        "waypoints": [
-          [
-            150.687126,
-            -33.640264
-          ],
-          [
-            150.69729,
-            -33.64132
-          ],
-          [
-            150.70102,
-            -33.63991
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "sandy-trail-agnes-banks",
+ "options": [
+  {
+   "id": "track",
+   "label": "Sandy Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From Rickards Road east along Sandy Trail through the sand heath and back.",
+   "waypoints": [
+    [
+     150.687126,
+     -33.640264
     ],
-    "noBestHabitat": true
+    [
+     150.689824,
+     -33.64075
+    ],
+    [
+     150.697578,
+     -33.641831
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "dixons-east",
+   "label": "On to the east side",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "All of Sandy Trail, then on through the woodland on the Dixons trail to the east side, and back.",
+   "waypoints": [
+    [
+     150.687126,
+     -33.640264
+    ],
+    [
+     150.69729,
+     -33.64132
+    ],
+    [
+     150.70102,
+     -33.63991
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
   }
+ ],
+ "noBestHabitat": true
+}

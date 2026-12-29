@@ -1,52 +1,52 @@
 {
-    "spotId": "longneck-lagoon-track-dusk",
-    "options": [
-      {
-        "id": "track",
-        "label": "Longneck Lagoon walking track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the stile on Cattai Road south along the lagoon's west bank and back the same way.",
-        "waypoints": [
-          [
-            150.89013,
-            -33.57273
-          ],
-          [
-            150.89092,
-            -33.57914
-          ],
-          [
-            150.89135,
-            -33.5804
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      },
-      {
-        "id": "west-link",
-        "label": "West along the link trail",
-        "mode": "walk",
-        "pick": "long",
-        "summary": "Along the lagoon, then west on the park link trail through grassy woodland, and back.",
-        "waypoints": [
-          [
-            150.89013,
-            -33.57273
-          ],
-          [
-            150.88735,
-            -33.58037
-          ],
-          [
-            150.88338,
-            -33.57987
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "longneck-lagoon-track-dusk",
+ "options": [
+  {
+   "id": "track",
+   "label": "Longneck Lagoon walking track",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From the stile on Cattai Road south along the lagoon's west bank and back the same way.",
+   "waypoints": [
+    [
+     150.89013,
+     -33.57273
     ],
-    "noBestHabitat": true
+    [
+     150.89092,
+     -33.57914
+    ],
+    [
+     150.89135,
+     -33.5804
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "west-link",
+   "label": "West along the link trail",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "Along the lagoon, then west on the park link trail through grassy woodland, and back.",
+   "waypoints": [
+    [
+     150.89013,
+     -33.57273
+    ],
+    [
+     150.88735,
+     -33.58037
+    ],
+    [
+     150.88338,
+     -33.57987
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
   }
+ ],
+ "noBestHabitat": true
+}

@@ -1,0 +1,127 @@
+{
+  "id": "hazelwood-road-diggings",
+  "name": "Hazelwood Road, Crediton",
+  "subareaId": "eungella",
+  "location": {
+    "lat": -21.199,
+    "lng": 148.491,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Eungella Dam Road",
+    "lat": -21.1958,
+    "lng": 148.49857,
+    "note": "Room beside the road at the start of the track. Keep the track and any gate clear.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "Nothing published says whether a gate on the way in is ever shut at night. Leave any gate as you found it, and do not pass one marked private or locked."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "crediton-sf",
+  "route": {
+    "kind": "walking-track",
+    "name": "Hazelwood Road, Crediton",
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/2",
+      "title": "Queensland Parks map of park roads and tracks: this track is marked public and open",
+      "checked": "2026-12-29"
+    }
+  },
+  "tenure": {
+    "landManager": "Queensland Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+      "title": "Queensland protected areas and forests map: route is on public park land",
+      "checked": "2026-12-28"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-21.199&lng=148.491&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-29"
+    },
+    "radiusKm": 3,
+    "allTime": 10,
+    "last90Days": 0,
+    "checked": "2026-12-29"
+  },
+  "zones": [
+    {
+      "name": "Rainforest",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    },
+    {
+      "name": "Tall wet forest",
+      "habitat": "woodland-ridge",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1,
+    "ascentM": 0,
+    "surface": "Old vehicle track"
+  },
+  "howTo": [
+    "Scan big trunks and buttress roots for leaf-tailed geckos. Hold the light to one side so the outline throws a shadow.",
+    "On warm, damp nights walk slowly and watch the track ahead for small snakes.",
+    "After rain, listen at gullies and small creek crossings before you look. Search from the track.",
+    "The park service asks for a light of 30 watts or less with a red or orange filter on wildlife."
+  ],
+  "hazards": [
+    "Leeches and ticks, more so after rain",
+    "Stinging trees beside rainforest tracks: never touch the big heart-shaped leaves",
+    "Little or no phone signal: save an offline map",
+    "Queensland treats every waterway up here as crocodile country: keep out of the water and stay more than 5 m from the edge"
+  ],
+  "verified": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/2",
+        "title": "Queensland Parks map of park roads and tracks: this track is marked public and open",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://data.qldtraffic.qld.gov.au/htmlreports/district-Mackay-Whitsunday.html",
+        "title": "Queensland Traffic, Mackay and Whitsunday: no closures on 29 December 2026",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://www.qld.gov.au/environment/plants-animals/animals/living-with/crocodiles/becrocwise/be-crocwise-top-tips",
+        "title": "Queensland Government: Be Crocwise top tips",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Environment/ParksTerrestrialProtectedAreas/MapServer/10",
+        "title": "Queensland protected areas and forests map: route is on public park land",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://spatial-img.information.qld.gov.au/arcgis/rest/services/Basemaps/LatestStateProgram_AllUsers/ImageServer",
+        "title": "Queensland Government aerial imagery: parking and track seen from above",
+        "checked": "2026-12-28"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-27"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-21.199&lng=148.491&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-29"
+      }
+    ]
+  },
+  "state": "QLD",
+  "suburb": "Crediton"
+}

@@ -1,38 +1,38 @@
 {
-    "spotId": "couridjah-corridor-walk",
-    "options": [
-        {
-            "id": "track",
-            "label": "Couridjah Corridor walk (W41 Trail)",
-            "mode": "walk",
-            "pick": "main",
-            "summary": "From the track head west along the Couridjah Corridor through forest between the parks, then back the same way.",
-            "waypoints": [
-                [
-                    150.53349,
-                    -34.22266
-                ],
-                [
-                    150.52762,
-                    -34.22468
-                ],
-                [
-                    150.52426,
-                    -34.22647
-                ],
-                [
-                    150.51999,
-                    -34.22482
-                ],
-                [
-                    150.51595,
-                    -34.22329
-                ]
-            ],
-            "return": "same-way",
-            "source": "osm",
-            "allowOffBushland": true
-        }
+ "spotId": "couridjah-corridor-walk",
+ "options": [
+  {
+   "id": "track",
+   "label": "Couridjah Corridor walk (W41 Trail)",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From the track head west along the Couridjah Corridor through forest between the parks, then back the same way.",
+   "waypoints": [
+    [
+     150.53349,
+     -34.22266
     ],
-    "noBestHabitat": true
+    [
+     150.52762,
+     -34.22468
+    ],
+    [
+     150.52426,
+     -34.22647
+    ],
+    [
+     150.51999,
+     -34.22482
+    ],
+    [
+     150.51595,
+     -34.22329
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": true
+  }
+ ],
+ "noBestHabitat": true
 }

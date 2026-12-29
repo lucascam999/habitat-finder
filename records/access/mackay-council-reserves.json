@@ -1,0 +1,23 @@
+{
+  "id": "mackay-council-reserves",
+  "name": "Mackay council reserves",
+  "landManager": "Mackay Regional Council",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Park on the street, clear of driveways."
+  },
+  "notes": "Council reserves on the state land map. No page gives opening hours for them.",
+  "sources": [
+    {
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework/MapServer/4",
+      "title": "Queensland land register map: this road is public road land, not private land",
+      "checked": "2026-12-29"
+    }
+  ]
+}
