@@ -5,7 +5,9 @@
 // storage and sending in spot-edits.js.
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { addFix } from './log-core.js';
-import { directionsUrl } from './google-maps.js';
+import { directionsUrl, pinUrl } from './google-maps.js';
+import { speciesLinks } from './species-link.js';
+import { MY_KINDS, looksAt } from './my-stops.js';
 import { KINDS, SIGNS, makeRecord, newId, pathKm, pointOf, recordProblems } from './recce-core.js';
 
 const DRAFT_KEY = 'hf.recceDraft.v1';
@@ -20,6 +22,8 @@ export const button = (text, attrs, fn) => { const b = el('button', { type: 'but
 export const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
 export const niceDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
+const STOP = 'stop'; // a person's own stop to check: private, never sent (src/my-stops.js)
+const TYPES = { ...KINDS, [STOP]: { label: 'Stop to check', hint: 'Under the big fig, left side (optional)' } };
 const STATE = {
   live: 'Everyone can see it.',
   waiting: 'Only you can see it until it has been looked over.',
@@ -34,11 +38,21 @@ const PLACED = (rec) => (rec.via === 'gps' ? 'by GPS on site' : 'placed by hand 
 export const describe = (rec) => [el('b', {}, `${KINDS[rec.kind].label}: `), rec.name, '. ', rec.signs ? `${SIGNS[rec.signs]}. ` : '', rec.path ? `About ${pathKm(rec.path)} km. ` : ''];
 export const addedOn = (rec) => `${niceDate(rec.seenOn)}, ${PLACED(rec)}.`;
 
+/** Lettered pins for a person's own stops. The live walk map draws them too. */
+export function drawMyStops(layer, stops) {
+  for (const s of stops) {
+    L.marker([s.lat, s.lng], {
+      title: `Your stop ${s.letter}: ${MY_KINDS[s.type].label}${s.name ? `, ${s.name}` : ''}`, keyboard: false, zIndexOffset: 500,
+      icon: L.divIcon({ className: 'hf-my-stop', html: `<span>${s.letter}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] })
+    }).addTo(layer);
+  }
+}
+
 /**
- * @param {object} o { edits: createSpotEdits(), onChange(spotId), decide(fn) runs an approver's
+ * @param {object} o { edits: createSpotEdits(), myStops: createMyStops(), onChange(spotId), decide(fn) runs an approver's
  *   choice and shows what went wrong }
  */
-export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
+export function createRecce({ edits, myStops, onChange, decide = (fn) => fn() }) {
   const listFor = (spotId) => edits.forSpot(spotId);
 
   // ---- Pins and roads on the spot map ----
@@ -47,6 +61,7 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
     layer?.remove();
     layer = L.layerGroup().addTo(map);
     const renderer = L.svg({ padding: 0.5 });
+    drawMyStops(layer, myStops.forSpot(spotId).filter((s) => s.id !== skipId));
     for (const { rec } of listFor(spotId)) {
       if (rec.id === skipId) continue;
       const title = `${rec.name} (added by hand, not confirmed)`;
@@ -61,6 +76,31 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
     }
   }
   function clear() { layer?.remove(); layer = null; }
+
+  // ---- Their own stops, on the spot page ----
+  /** @param {{ speciesById: Map, places: Map, month: number }} o  as stopLooks() in src/stops.js */
+  function stopsCard(spot, onEdit, o) {
+    const mine = myStops.forSpot(spot.id);
+    if (!mine.length) return null;
+    const tool = (label, name, fn) => button(label, { class: 'linkish', [`data-my-stop-${name}`]: '' }, fn);
+    return el('div', { class: 'card sd-section', 'data-my-stops': String(mine.length) },
+      el('div', { class: 'label' }, 'Your stops'),
+      el('div', { class: 'meta' }, 'Only you can see these.'),
+      el('ol', { class: 'sd-stops my-stops' }, ...mine.map((s) => {
+        const look = looksAt(s, spot, o);
+        return el('li', { 'data-my-stop': s.id },
+          el('span', { class: 'sd-pin k-mine' }, s.letter),
+          el('div', {},
+            el('div', { class: 'name' }, MY_KINDS[s.type].label),
+            s.name ? el('div', { class: 'meta' }, s.name) : null,
+            look.length ? el('div', { class: 'sd-look' }, 'Look for: ', ...speciesLinks(look)) : null,
+            el('div', { class: 'meta' }, `Added ${addedOn(s)}`),
+            el('div', { class: 'rc-links' },
+              el('a', { href: pinUrl(s.lat, s.lng), target: '_blank', rel: 'noopener' }, 'Open in Google Maps'),
+              tool('Edit', 'edit', () => onEdit({ ...s, kind: STOP })),
+              tool('Remove', 'remove', () => { myStops.remove(s.id); onChange(spot.id); }))));
+      })));
+  }
 
   // ---- The warning card on the spot page ----
   function card(spotId, onEdit) {
@@ -94,7 +134,7 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
     stop?.();
     draw(map, spot.id, edit?.id);
     document.body.dataset.recce = 'on';
-    const d = { kind: edit?.kind || 'parking', name: edit?.name || '', signs: edit?.signs || 'not-checked', via: edit?.via || 'map', path: edit?.path ? edit.path.map((p) => [...p]) : [] };
+    const d = { kind: edit?.kind || 'parking', name: edit?.name || '', signs: edit?.signs || 'not-checked', type: edit?.type || 'rock', via: edit?.via || 'map', path: edit?.path ? edit.path.map((p) => [...p]) : [] };
     if (!edit) {
       try {
         const kept = JSON.parse(localStorage.getItem(DRAFT_KEY));
@@ -182,12 +222,12 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
       const road = d.kind === 'road';
       const rec = watch !== null;
       const types = el('div', { class: 'rc-types', role: 'group', 'aria-label': 'What is here' },
-        ...Object.entries(KINDS).map(([k, v]) => {
+        ...Object.entries(TYPES).filter(([k]) => !edit || (k === STOP) === (edit.kind === STOP)).map(([k, v]) => {
           const b = button(v.label, { 'data-kind': k, 'aria-pressed': String(k === d.kind) }, () => { d.kind = k; fill(); });
           b.disabled = rec;
           return b;
         }));
-      const name = el('input', { type: 'text', maxlength: '80', placeholder: KINDS[d.kind].hint, 'aria-label': 'Short description', 'data-recce-name': '' });
+      const name = el('input', { type: 'text', maxlength: '80', placeholder: TYPES[d.kind].hint, 'aria-label': 'Short description', 'data-recce-name': '' });
       name.value = d.name;
       name.addEventListener('input', () => { d.name = name.value; keepDraft(); });
       let signs = null;
@@ -196,7 +236,13 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
         signs.value = d.signs;
         signs.addEventListener('change', () => { d.signs = signs.value; });
       }
-      const save = button(edit ? 'Save changes' : `Save ${KINDS[d.kind].label.toLowerCase()}`, { class: 'btn pri', 'data-recce-save': '' }, saveIt);
+      let type = null;
+      if (d.kind === STOP) {
+        type = el('select', { 'aria-label': 'What to check', 'data-recce-type': '' }, ...Object.entries(MY_KINDS).map(([v, k]) => el('option', { value: v }, k.label)));
+        type.value = d.type;
+        type.addEventListener('change', () => { d.type = type.value; });
+      }
+      const save = button(edit ? 'Save changes' : `Save ${TYPES[d.kind].label.toLowerCase()}`, { class: 'btn pri', 'data-recce-save': '' }, saveIt);
       let tools;
       if (road) {
         const undo = button('Undo', { class: 'btn', 'data-recce-undo': '' }, () => { d.path.pop(); keepDraft(); drawPath(); fill(); });
@@ -218,8 +264,8 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
       }
       cross.hidden = rec;
       const gps = road ? null : button('Use my GPS', { class: 'btn', 'data-recce-gps': '' }, (e) => useGps(e.currentTarget));
-      panel.replaceChildren(types, ...tools, name, ...(signs ? [signs] : []), msg, el('div', { class: 'rc-row' }, gps, save),
-        el('div', { class: 'meta rc-foot' }, 'You see it straight away. Everyone else sees it once it has been looked over, marked as not confirmed. Leave out animal finds.'));
+      panel.replaceChildren(types, ...tools, ...(type ? [type] : []), name, ...(signs ? [signs] : []), msg, el('div', { class: 'rc-row' }, gps, save),
+        el('div', { class: 'meta rc-foot' }, d.kind === STOP ? 'Only you can see your stops. They are saved with your account.' : 'You see it straight away. Everyone else sees it once it has been looked over, marked as not confirmed. Leave out animal finds.'));
       drawPath();
       placeCross();
     }
@@ -227,14 +273,26 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
     function saveIt() {
       stopRecording();
       const seenOn = edit?.seenOn || today();
+      if (d.kind === STOP) {
+        const at = atCross();
+        const wrong = myStops.save({ id: edit?.id, spot, type: d.type, name: d.name, at, via: d.via, seenOn });
+        if (wrong) { fill(); say(`Not saved: ${wrong}.`); return; }
+        finish();
+        showSaved(at);
+        const card = document.querySelector('details[data-my-stops]');
+        if (card) card.open = true;
+        return;
+      }
       const rec = makeRecord({ id: edit?.id || newId(d.kind, seenOn), spotId: spot.id, kind: d.kind, name: d.name, at: atCross(), path: latLngs(), signs: d.signs, via: d.via, seenOn });
       const bad = recordProblems(rec, spot);
       if (bad.length) { fill(); say(`Not saved: this ${bad[0]}.`); return; }
       if (!edits.save(rec)) { fill(); say('Not saved: this phone is out of storage or blocks it.'); return; }
       if (!edit) { try { localStorage.removeItem(DRAFT_KEY); } catch { /* nothing kept */ } }
       finish();
-      // Show what was just saved, in the strip of map above the half-height sheet.
-      const p = pointOf(rec);
+      showSaved(pointOf(rec));
+    }
+    /** Show what was just saved, in the strip of map above the half-height sheet. */
+    function showSaved(p) {
       const size = map.getSize();
       map.panBy(map.latLngToContainerPoint([p.lat, p.lng]).subtract([size.x / 2, size.y * 0.22]), { animate: false });
     }
@@ -263,7 +321,7 @@ export function createRecce({ edits, onChange, decide = (fn) => fn() }) {
   }
 
   /** Changes when what is shown at a spot does. */
-  const print = (spotId) => JSON.stringify([listFor(spotId), edits.correct(spotId), edits.canEdit()]);
+  const print = (spotId) => JSON.stringify([listFor(spotId), myStops.forSpot(spotId), edits.correct(spotId), edits.canEdit()]);
 
-  return { print, draw, clear() { stop?.(); clear(); }, card, editButton, start, isOpen: () => stop !== null };
+  return { print, draw, clear() { stop?.(); clear(); }, card, stopsCard, editButton, start, isOpen: () => stop !== null };
 }

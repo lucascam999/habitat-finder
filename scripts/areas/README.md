@@ -27,7 +27,7 @@ release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
    about half of 59 near Sydney still showed (28 Dec 2026), so a person looks first.
 2. **Public land**: NPWS land, State Forests, land zoned RE1, Crown land that is
    not leased, licensed or fenced in, and road reserves. More than 60 m in total
-   on anything else drops the walk. Council bushland zoned C2 but not Crown is
+   on anything else drops the walk in a strict search; the shortlist allows 500 m and says so. Council bushland zoned C2 but not Crown is
    missed, because no public layer shows who owns it.
 3. **No entry**: WaterNSW Schedule 1 Special and Controlled Areas, nature
    reserves, military land, the parks in `config.json`, and tracks whose names say
@@ -78,7 +78,11 @@ C2, nature reserves, starts on fast roads. Closing hours never drop a walk.
 A gap in the maps never costs a place anything: no mapped car park means "confirm
 which street", and a track on OpenStreetMap counts as a track. Named council
 reserves come from OpenStreetMap (`reserves.py`) and count as public land.
-Cliffs and steep ground are marked for the red warning, never dropped. Private land and no-entry areas are not searched. The rank in
+Since 29 Dec 2026 only hardly any real bush, or closed right now, keeps a walk
+out (Lucas), so short walks (150 m each way), cliffs, steep climbs, houses, main
+roads, unshown land owners and up to 500 m over a private lot are kept too. Each
+costs rank and is said in `check` (`NOTES` in `shortlist.py`). No-entry areas are
+still not searched: look for real access by hand and ask Lucas. The rank in
 `shortlist.py` is a judgement call. The app never reads the list.
 
 The `places` part of the result is a coverage check: every named park, forest and

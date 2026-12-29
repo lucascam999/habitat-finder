@@ -7,7 +7,7 @@
 // The pure helpers at the top have no DOM, so Node tests check them directly.
 
 import { speciesLink, speciesLinks } from './species-link.js';
-import { stopTargets } from './stops.js';
+import { stopLooks } from './stops.js';
 import { outByMin, sydneyDst } from './gate-hours.js';
 import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
@@ -148,7 +148,7 @@ export function markStop(root, n, scroll = false) {
   return hit;
 }
 
-const STOP_COUNT = { walk: ['walk to park and do', 'walks to park and do'], crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'], site: ['place to stop and look', 'places to stop and look'] };
+const STOP_COUNT = { walk: ['walk to park and do', 'walks to park and do'], crossing: ['creek crossing', 'creek crossings'], 'road-crossing': ['creek under the road', 'creeks under the road'], waterfall: ['waterfall', 'waterfalls'], creekside: ['creekside stretch', 'creekside stretches'], rock: ['rock wall', 'rock walls'], pond: ['pond or lake', 'ponds or lakes'], swamp: ['swamp', 'swamps'], habitat: ['stretch of bush', 'stretches of bush'], site: ['place to stop and look', 'places to stop and look'] };
 
 /** "2 creek crossings, 3 rock walls": what the route's stops add up to. Notes are left out. */
 export function stopSummary(stops) {
@@ -594,13 +594,13 @@ export function renderSpotDetail(root, ctx) {
       const list = el('ol', { class: 'sd-stops' });
       const said = new Map(); // text already shown, so repeat stops stay short
       for (const st of stops) {
-        const look = stopTargets(spot, st, { speciesById, places: ctx.stopPlaces, month: ctx.today ? Number(ctx.today.slice(5, 7)) : null });
+        const looks = stopLooks(spot, st, { mode: o.mode, speciesById, places: ctx.stopPlaces, month: ctx.today ? Number(ctx.today.slice(5, 7)) : null });
         const li = el('li', { 'data-stop': String(st.n), 'data-kind': st.kind || 'note', tabindex: '0', role: 'button', 'aria-label': `Show stop ${st.n} on the map: ${st.title}` },
           el('span', { class: `sd-pin k-${st.kind || 'note'}` }, String(st.n)),
           el('div', {},
             el('div', { class: 'name' }, st.title),
             el('div', { class: 'meta' }, said.has(st.text) ? `Same as stop ${said.get(st.text)}.` : st.text),
-            look.length ? el('div', { class: 'sd-look' }, 'Look for: ', ...speciesLinks(look)) : null,
+            ...looks.map((l) => el('div', { class: 'sd-look' }, `${l.label}: `, ...speciesLinks(l.animals))),
             st.source ? stopLink(st.source.url, 'About this place') : null,
             st.walkId ? walkStopExtra(st, ctx) : null,
             // Shown on the chosen stop only, so a long list stays easy to read (styles.css).
@@ -611,7 +611,7 @@ export function renderSpotDetail(root, ctx) {
         li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
         list.append(li);
       }
-      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Creek stops come from mapped watercourses, rock stops from steep ground on the contour map. Check on the night.`), list));
+      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Water stops come from mapped creeks, ponds and swamps, rock stops from steep ground on the contour map, bush stops from the habitat map. Nobody has checked for logs or leaves there: look on the night.`), list));
     }
   } else {
     parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },
@@ -619,6 +619,8 @@ export function renderSpotDetail(root, ctx) {
       el('div', { class: 'meta' }, `${spot.route.name}. ${ctx.noRouteReason || 'This track is not in the mapped track data yet.'} Follow the source below.`),
       el('a', { href: spot.route.source.url, target: '_blank', rel: 'noopener' }, spot.route.source.title)));
   }
+
+  if (ctx.myStopsCard) parts.push(ctx.myStopsCard);
 
   // How to herp it: the spot's own sourced steps.
   const how = el('ol', { class: 'sd-how' });

@@ -225,3 +225,34 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
   await expect(guest.page.locator('.recce-card')).toHaveCount(0);
   for (const x of [boss, ann, guest]) await x.ctx.close();
 });
+
+test('own stop: a pile to flip is kept, lettered on the map, and never joins the shared edits', async ({ page }) => {
+  await openSpot(page);
+  await page.locator('[data-recce-open]').click();
+  await page.locator('.rc-types [data-kind="stop"]').click();
+  await expect(page.locator('.rc-foot')).toContainText('Only you can see your stops');
+  await page.locator('[data-recce-type]').selectOption({ label: 'Logs or rocks to flip' });
+  await page.locator('[data-recce-name]').fill('Old tin by the gate');
+  await page.locator('[data-recce-save]').click();
+  const card = page.locator('[data-my-stops]');
+  // It opens to show what was just saved.
+  await expect(card.locator('.name')).toBeVisible();
+  await page.reload();
+  await expect(card).toContainText('Logs or rocks to flip');
+  await expect(card).toContainText('Old tin by the gate');
+  await expect(card).not.toContainText('Look for');
+  await expect(page.locator('#map .hf-my-stop')).toHaveText('A');
+  await expect(page.locator('.recce-card')).toHaveCount(0);
+  expect(await store(page)).toBeNull();
+
+  // Editing keeps it a stop: it can't be turned into parking, which is shared.
+  await card.locator('summary').click();
+  await card.locator('[data-my-stop-edit]').click();
+  await expect(page.locator('.rc-types button')).toHaveCount(1);
+  await page.locator('[data-recce-type]').selectOption('rock');
+  await page.locator('[data-recce-save]').click();
+  await expect(card.locator('.name')).toHaveText(['Rock wall or ledge']);
+  await card.locator('[data-my-stop-remove]').click();
+  await expect(card).toHaveCount(0);
+  await expect(page.locator('#map .hf-my-stop')).toHaveCount(0);
+});

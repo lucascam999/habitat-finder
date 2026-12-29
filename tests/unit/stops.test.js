@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STOP_PLACES, isTidal, stopTargets, usesPlace } from '../../src/stops.js';
+import { CHECKS, STOP_PLACES, isTidal, stopLooks, stopTargets, usesPlace } from '../../src/stops.js';
 import { loadSchemas, readJson } from './helpers.js';
 import { stopPlaceProblems } from '../../scripts/stop-places.mjs';
 
@@ -19,6 +19,8 @@ test('every kind of stop says which places it stands for', () => {
   const real = loadSchemas()['stop-places'].$defs.place.enum;
   const kinds = loadSchemas().routes.$defs.stop.properties.kind.enum;
   for (const k of kinds) assert.ok(LINKED.has(k) || STOP_PLACES[k]?.length, `${k} has no places in src/stops.js`);
+  for (const c of CHECKS) for (const p of c.places) assert.ok(STOP_PLACES.habitat.includes(p), p);
+  assert.deepEqual(CHECKS.flatMap((c) => c.places).sort(), [...STOP_PLACES.habitat].sort());
   for (const [k, list] of Object.entries(STOP_PLACES)) for (const p of list) assert.ok(real.includes(p), `${k}: ${p}`);
 });
 
@@ -63,4 +65,28 @@ test('an animal with no record is left out, months are kept to, and a stretch of
   assert.deepEqual(ids(stopOf('rock'), 1), ['b']);
   assert.deepEqual(ids(stopOf('habitat', 'heath-rock'), 1), ['a']);
   assert.deepEqual(ids(stopOf('habitat', 'wet-forest-gully'), 1), []);
+});
+
+test('a stretch of bush lists what to check, each animal once under the place its record puts first', () => {
+  const t = (speciesId, likelihood = 'likely') => ({ speciesId, group: 'snakes', likelihood });
+  const spot = { zones: [{ habitat: 'heath-rock', targets: [t('a', 'possible'), t('b'), t('c')] }] };
+  const use = (...list) => ({ uses: list.map((place) => ({ place })) });
+  const list = new Map([['a', use('leaf-litter', 'road')], ['b', use('leaf-litter')], ['c', use('creek', 'road', 'trees')]]);
+  const o = { speciesById: new Map(), places: list };
+  const lines = (mode) => stopLooks(spot, stopOf('habitat', 'heath-rock'), { ...o, mode }).map((l) => [l.label, l.animals.map((x) => x.id).join()]);
+  assert.deepEqual(lines('walk'), [['Leaf litter at the edge', 'b,a'], ['Bare ground and the track itself', 'c']]);
+  assert.deepEqual(lines('cruise'), [['On the road', 'c,a']]);
+});
+
+test('stops from the maps: every new kind is used, numbered in order, and a long walk through one bush says what to check there', () => {
+  const kinds = new Set();
+  const bad = [];
+  for (const r of routes) for (const o of r.options) {
+    (o.stops || []).forEach((s, i) => { kinds.add(s.kind); if (s.n !== i + 1) bad.push(`${r.id}/${o.id}: stop ${s.n} is out of order`); });
+    const [z, pct] = Object.entries(o.habitatMix || {}).sort((a, b) => b[1] - a[1])[0] || [];
+    if (o.mode !== 'walk' || o.lengthKm < 2 || pct < 90 || z === 'none' || z === 'wetland-creek' || (o.stops || []).some((s) => s.kind === 'habitat')) continue;
+    if (stopLooks(spots.get(r.id), stopOf('habitat', z), { speciesById: species, places }).length) bad.push(`${r.id}/${o.id}: no bush stop. Run scripts/routes/bush_stops.py`);
+  }
+  assert.deepEqual(bad, []);
+  for (const k of ['pond', 'swamp', 'habitat']) assert.ok(kinds.has(k), k);
 });
