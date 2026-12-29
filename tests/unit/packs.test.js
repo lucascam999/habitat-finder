@@ -311,12 +311,13 @@ test('told to slow down, a download waits and finishes by itself', async (t) => 
   const seen = refuse(w, 6);
   const waits = [];
   const began = Date.now();
-  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [30, 30, 30], onWait: (on) => waits.push(on) });
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [30, 30, 30], onWait: (wait) => waits.push(wait) });
   assert.deepEqual(packs.readPack().packs, ['NSW']);
   assert.equal(seen.refused, 6);
   assert.ok(Date.now() - began >= 30);
-  assert.equal(waits[0], true);
-  assert.equal(waits.at(-1), false);
+  assert.equal(waits[0].asked, true);
+  assert.ok(waits[0].until > began);
+  assert.equal(waits.at(-1), null);
   // Refused for good, it ends, says why, and can still be cancelled while it waits.
   await packs.removePacks();
   refuse(w, Infinity);
@@ -366,4 +367,36 @@ test('photos moved to other parts are put together on the phone, and only a new 
   assert.deepEqual(w.asked.slice(1).sort(), w.live.list.packs.NSW.photos.map((p) => `packs/${p.hash}.bin`).sort());
   w.online = false;
   assert.equal(await w.get('photo/1'), c.toString());
+});
+
+test('a download someone asked for keeps trying for as long as it is refused, and at once on another network', async (t) => {
+  const w = setup(t, first());
+  const seen = refuse(w, 12);
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [1, 2], patient: true });
+  assert.equal(seen.refused, 12);
+  assert.deepEqual(packs.readPack().packs, ['NSW']);
+  await packs.removePacks();
+  refuse(w, 1);
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  globalThis.window = new EventTarget();
+  t.after(() => { if (had) Object.defineProperty(globalThis, 'window', had); else delete globalThis.window; });
+  const began = Date.now();
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { busyWait: [60000], patient: true, onWait: (wait) => { if (wait) setTimeout(() => window.dispatchEvent(new Event('online')), 20); } });
+  assert.ok(Date.now() - began < 30000);
+});
+
+test('a request that hangs is given up and asked for again', async (t) => {
+  const w = setup(t, first());
+  const real = globalThis.fetch;
+  const hung = { before: 0, half: 0 };
+  globalThis.fetch = async (input, o) => {
+    if (!String(input).endsWith('.bin')) return real(input);
+    const never = new Promise((_, reject) => { o.signal.addEventListener('abort', () => reject(o.signal.reason)); });
+    if (!hung.before) { hung.before++; return never; } // no answer at all
+    if (!hung.half) { hung.half++; return new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(3)); never.catch((err) => c.error(err)); } })); }
+    return real(input);
+  };
+  await packs.download(w.live.list, { packs: ['NSW'], photos: true }, { retryWait: 0, stuck: 50 });
+  assert.deepEqual(hung, { before: 1, half: 1 });
+  assert.deepEqual(packs.readPack().packs, ['NSW']);
 });

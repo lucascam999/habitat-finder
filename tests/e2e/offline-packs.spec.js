@@ -180,3 +180,22 @@ test('nothing downloaded: the app still opens with no signal, on any spot page',
   await context.setOffline(false);
   expect(errors).toEqual([]);
 });
+
+test('offline map: an update the website keeps refusing says when it tries next, and carries on when the app is opened again', async ({ page, context }) => {
+  test.setTimeout(120000);
+  const world = {};
+  await setUp(context, page, world);
+  await page.clock.install();
+  const card = page.locator('#offline-page [data-pack="NSW"]');
+  await page.locator('#offline-btn').click();
+  world.refuse = Infinity;
+  await card.locator('[data-pack-get="NSW"]').click();
+  await expect(async () => { await page.clock.fastForward(61000); await expect(card).toContainText(/tries again by itself at \d+:\d\d/, { timeout: 500 }); }).toPass({ timeout: 40000 });
+  await expect(card).toContainText('asked your connection to slow down');
+  await page.screenshot({ path: 'test-results/waiting.png' });
+  world.refuse = 0;
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.locator('#offline-btn').click();
+  await expect(card).toContainText('On your phone and up to date', { timeout: 60000 });
+});
