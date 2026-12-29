@@ -111,6 +111,14 @@
 .in-venom p:first-child { font-size: 0.98rem; }
 .in-venom .in-venom-aid { margin: 0; font-size: 0.8rem; }
 .in-venom a { color: inherit; text-decoration: underline; }
+.in-venom-part { scroll-margin-top: calc(var(--topbar-h) + 22px + env(safe-area-inset-top)); }
+.in-venom-part h3:focus { outline: none; }
+.in-venom-more { margin: 8px 0 2px; min-height: 40px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.in-life-group .in-venom-kind { margin-bottom: 5px; font-weight: 700; color: var(--accent); }
+.in-life-group .in-fang-size { margin-bottom: 6px; font-size: 0.86rem; }
+.in-fangs { display: grid; gap: 4px; margin: 0 0 8px; font-size: 0.8rem; }
+.in-fang { display: grid; grid-template-columns: 8.5rem 1fr 3.6rem; align-items: center; gap: 8px; }
+.in-fang i { height: 8px; min-width: 3px; border-radius: 0 999px 999px 0; background: var(--accent); }
 .in-summary { margin: 6px 4px 12px; font-size: 0.92rem; line-height: 1.5; color: var(--text-soft); }
 .in-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; margin-bottom: 8px; }
 .in-facts div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 9px 6px; text-align: center; }
