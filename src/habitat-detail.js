@@ -6,7 +6,7 @@
 import { siteFetch } from './easy-does-it.js';
 import { readTile } from './habitat-tile.js';
 import { fetchSlice } from './own-map-store.js';
-import { PACK_CACHE, PART } from './packs.js';
+import { PACK_CACHE, PART, heldFile } from './packs.js';
 import { unzipped } from './packed.js';
 
 /** Zoom of the squares the parts go by, and how far that is from a tile's own. */
@@ -30,6 +30,8 @@ export function readList(bytes) {
 async function fromPart(path, [hash, front], signal) {
   const mine = typeof caches !== 'undefined' && await caches.has(PACK_CACHE) ? await (await caches.open(PACK_CACHE)).match(PART + hash) : null;
   const whole = mine && await mine.blob();
+  const older = whole ? null : await heldFile(path);
+  if (older) return older;
   const read = (start, length) => (whole ? whole.slice(start, start + length) : fetchSlice({ hash, start, length }, signal));
   if (!lists.has(hash)) {
     const list = Promise.resolve(read(0, front)).then((b) => b.arrayBuffer()).then((b) => readList(new Uint8Array(b)));

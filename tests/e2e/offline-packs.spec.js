@@ -199,3 +199,36 @@ test('offline map: an update the website keeps refusing says when it tries next,
   await page.locator('#offline-btn').click();
   await expect(card).toContainText('On your phone and up to date', { timeout: 60000 });
 });
+
+test('offline map: with NSW on the phone and an update waiting, a website that refuses everything changes nothing on the screen', async ({ page, context }) => {
+  test.setTimeout(120000);
+  const world = {};
+  await setUp(context, page, world);
+  const explore = async () => {
+    await page.getByRole('tab', { name: 'Explore' }).click();
+    const img = page.locator('.ex-pic img').first();
+    await expect.poll(() => img.evaluate((x) => x.complete && x.naturalWidth)).toBeGreaterThan(0);
+    return img.getAttribute('src');
+  };
+  await page.locator('#offline-btn').click();
+  await page.locator('#offline-page [data-pack-get="NSW"]').click();
+  await expect(page.locator('#offline-page [data-pack="NSW"]')).toContainText('On your phone and up to date', { timeout: 60000 });
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  const first = await explore();
+  // A new version is out, every piece of NSW is new, and the website turns this phone away (Lucas, 29 Dec 2026).
+  const other = (p) => ({ ...p, hash: p.hash.split('').reverse().join('') });
+  world.list = { ...list, v: 'next', app: list.app.map((p) => (p.id === 'app' ? other(p) : p)), packs: { ...list.packs, NSW: { ...list.packs.NSW, parts: list.packs.NSW.parts.map(other) } } };
+  let asked = 0;
+  await context.route((url) => /^(localhost|127\.0\.0\.1)$/.test(url.hostname) && !url.pathname.endsWith('packs/index.json'), (r) => { asked++; return r.fulfill({ status: 429, body: '' }); });
+  await page.reload();
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  expect(await explore()).toBe(first);
+  await page.getByRole('tab', { name: 'Map' }).click();
+  for (const zoom of [11, 13, 14]) {
+    await page.evaluate((z) => { window.__hfMap.map.setView([-33.68, 151.15], z, { animate: false }); }, zoom);
+    await expect(page.locator('#map')).toHaveAttribute('data-own-map-whole', 'true');
+    if (zoom >= 13) await expect.poll(() => page.evaluate(() => { let n = 0; window.__hfMap.map.eachLayer((l) => { if (l.feature?.properties.z) n++; }); return n; }), { message: `habitat at zoom ${zoom}` }).toBeGreaterThan(5);
+  }
+  expect(asked).toBeLessThan(25);
+});

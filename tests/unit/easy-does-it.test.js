@@ -6,9 +6,10 @@ test('after a refusal nothing is asked for until the pause has passed, and each 
   let clock = 0;
   let asked = 0;
   let answer = { status: 429, ok: false, headers: new Headers() };
-  const go = easyFetch({ now: () => clock, get: async () => { asked++; return answer; } });
+  const go = easyFetch({ now: () => clock, get: async (url, o) => { if (o?.cache === 'only-if-cached') return { ok: url === 'on the phone' }; asked++; return answer; } });
   await Promise.all([go('a'), go('b'), go('c')]); // on their way together: one refusal
   await assert.rejects(go('d'), /pause/);
+  assert.equal((await go('on the phone')).ok, true, 'what the phone holds still comes');
   assert.equal(asked, 3);
   clock = 5001;
   await go('d'); // refused again: twice as long

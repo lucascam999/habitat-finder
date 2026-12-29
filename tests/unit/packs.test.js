@@ -151,13 +151,52 @@ test('no signal: everything comes from the last complete download, one version t
   assert.equal(await w.get('data/nowhere.json'), null);
 });
 
-test('a tile that changed is not shown old while there is signal, only when the network fails', async (t) => {
+test('a habitat tile that changed is still read from the phone until its state is updated', async (t) => {
   const w = setup(t, first());
   await w.install();
   w.live = site('2', { app: { 'index.html': 'page 2' } }, { h: { 'data/habitat/zones/1_1.json': 'new zone' } });
+  w.asked.length = 0;
   await w.open();
-  assert.equal(await w.get('data/habitat/zones/1_1.json'), null);
-  assert.equal(await (await w.worker.lastResort({ url: `${SITE}data/habitat/zones/1_1.json`, mode: 'cors' })).text(), 'zone');
+  assert.equal(await w.get('data/habitat/zones/1_1.json'), 'zone');
+  assert.equal(await (await packs.heldFile('data/habitat/zones/1_1.json')).size > 0, true);
+  assert.equal(await packs.heldFile('data/habitat/zones/9_9.json'), null);
+  assert.ok(!w.asked.some((p) => p.includes('habitat')));
+  await w.install();
+  assert.equal(await w.get('data/habitat/zones/1_1.json'), 'new zone');
+});
+
+test('the phone never goes back to an older version of the app than one it has opened (Lucas, 29 Dec 2026)', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  const two = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
+  w.live = two;
+  assert.equal(await w.open(), 'page 2');
+  // From here on the website answers nothing, and the worker has been restarted.
+  w.online = false;
+  w.worker = null;
+  const again = loadReader();
+  const read = async (path, mode = 'cors') => (await again.respond({ url: SITE + path, mode }))?.text() ?? null;
+  assert.equal(await read('data/spots.json'), '["b"]', 'also before the next opening');
+  assert.equal(await read('', 'navigate'), 'page 2');
+  assert.equal(await read('src/main.js?v=2'), 'main 2');
+  assert.equal(await read('src/main.js?v=1'), 'main 1', 'a page still open on the version before');
+  assert.equal(await read('data/habitat/zones/1_1.json'), 'zone');
+});
+
+test('a new version is opened whole or not at all', async (t) => {
+  const w = setup(t, first());
+  await w.install();
+  w.live = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
+  const spots = w.live.list.app.find((p) => p.id === 'spots');
+  const kept = w.live.files.get(`packs/${spots.hash}.bin`);
+  w.live.files.delete(`packs/${spots.hash}.bin`); // the app itself arrives, one of its lists does not
+  assert.equal(await w.open(), 'page 1');
+  assert.equal(await w.get('src/main.js?v=1'), 'main 1');
+  assert.equal(await w.get('data/spots.json'), '["a","b"]');
+  w.live.files.set(`packs/${spots.hash}.bin`, kept);
+  w.asked.length = 0;
+  assert.equal(await w.open(), 'page 2');
+  assert.deepEqual(w.asked, ['packs/index.json', `packs/${spots.hash}.bin`], 'the rest was here already');
 });
 
 test('a download cut off half way changes nothing, and carries on where it stopped', async (t) => {
@@ -332,13 +371,13 @@ test('told to slow down while the app opens, the phone keeps to one version of t
   await w.install();
   w.live = site('2', { app: { 'index.html': 'page 2', 'src/main.js': 'main 2' }, spots: { 'data/spots.json': '["b"]' } });
   const seen = refuse(w, Infinity);
-  assert.equal(await w.open(), null);
-  assert.equal(await w.get('data/spots.json'), null);
-  assert.equal(seen.asked, 1, 'once refused, it stops asking for a while');
-  const last = async (path, mode) => (await w.worker.lastResort({ url: SITE + path, mode }, true))?.text() ?? null;
+  assert.equal(await w.open(), 'page 1');
+  assert.equal(await w.get('data/spots.json'), '["a","b"]');
+  assert.equal(await w.get('src/main.js?v=1'), 'main 1');
+  assert.equal(await w.get('src/main.js?v=2'), null);
+  assert.ok(seen.asked <= 2, 'once refused, it stops asking for a while');
+  const last = async (path, mode) => (await w.worker.lastResort({ url: SITE + path, mode }))?.text() ?? null;
   assert.equal(await last('', 'navigate'), 'page 1');
-  assert.equal(await last('src/main.js?v=1', 'cors'), 'main 1');
-  assert.equal(await last('src/main.js?v=2', 'cors'), null);
   assert.equal(await last('data/spots.json', 'cors'), '["a","b"]');
 });
 

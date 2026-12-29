@@ -4,10 +4,14 @@
 //
 // The live site has a small list, packs/index.json, that names every part by
 // its contents. When the app opens, that list is asked for first:
-//   - a part the phone already holds is read from the phone, nothing is fetched
-//   - a part of the app or its data that changed is fetched once and kept
-//   - with no signal, or too weak a signal, the last complete download answers
-// So the app is never older than the live site while there is signal.
+//   - the parts of the app and its lists that changed are fetched, and once ALL of
+//     them are here the phone moves to that version, in one step
+//   - refused, no signal, or too slow: the app opens as the newest version it has
+//     had. It used to drop back to the one from the last whole download, a day old,
+//     and mix old and new (Lucas, 29 Dec 2026)
+//   - what a state brought (habitat, map, photos) is always read from the phone. A
+//     newer copy comes with the state's next update, never piece by piece
+// So a refusal by the website changes nothing on the screen.
 //
 // With no pack on the phone, nothing here does anything.
 (function () {
@@ -17,10 +21,12 @@
   const SCOPE = self.registration?.scope ?? new URL('./', self.location.href).href;
   const INSTALLED = 'https://pack.invalid/installed';
   const keyOf = (hash) => `https://pack.invalid/part/${hash}`;
+  const NEWEST = 'https://pack.invalid/newest'; // the newest version of the app that is here whole: { v, where, areas }
+  const OPEN_WAIT_MS = 5000; // opening waits this long for a new version. It carries on arriving, for the next time
+  const AT_ONCE = 6;
   const LIST_WAIT_MS = 4000; // weak signal: use the phone's copy after this
   const PART_WAIT_MS = 20000;
   const REFUSED_MS = 15000; // the website said to slow down: no part is asked for in this time
-  const ASK_AGAIN_MS = 60000; // no answer: how long before the list is asked for again
   const TYPES = {
     html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8',
     svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json', woff2: 'font/woff2'
@@ -29,7 +35,8 @@
 
   let installed; // undefined until read; null when there is no pack
   let refusedUntil = 0;
-  let live = null; // { list: Promise<object|null>, at }
+  let newest; // the same, for NEWEST
+  let using = null; // the version the app was last opened as
   const parts = new Map(); // hash -> Promise<{ blob, files }>, the parts used so far
 
   // --- Reading a part -------------------------------------------------------
@@ -107,25 +114,47 @@
     });
   }
 
+  async function readNewest() {
+    const hit = await (await caches.open(CACHE)).match(NEWEST);
+    return hit ? hit.json() : null;
+  }
   async function askList() {
     try {
       const got = await within(fetch(new URL('packs/index.json', SCOPE).href, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)), LIST_WAIT_MS);
       if (got?.format !== FORMAT) return null;
-      const where = new Map();
-      for (const p of got.app) for (const f of p.files) where.set(f, p.hash);
-      const hashes = new Set([...Object.values(got.packs).flatMap((p) => [...p.parts, ...p.photos]), ...(got.areas ?? []).flatMap((a) => a.parts)].map((x) => x.hash));
+      const where = {};
+      for (const p of got.app) for (const f of p.files) where[f] = p.hash;
       // An area's spots change daily: its new part, for a phone that keeps that area.
-      const areas = new Map((got.areas ?? []).map((a) => [`data/areas/${a.id}.json`, a.parts[0].hash]));
-      return { v: got.v, where, hashes, areas };
+      const areas = Object.fromEntries((got.areas ?? []).map((a) => [`data/areas/${a.id}.json`, a.parts[0].hash]));
+      return { v: got.v, where, areas };
     } catch { return null; }
   }
-  function liveList(fresh) {
-    if (fresh || !live) live = { list: askList(), at: Date.now() };
-    else if (Date.now() - live.at > ASK_AGAIN_MS) {
-      const was = live;
-      live = { list: was.list.then((got) => got || askList()), at: Date.now() };
+
+  /** The live version, once every part of the app is on this phone. Null when it can't be had now. */
+  async function bringNewest() {
+    const list = await askList();
+    if (!list) return null;
+    const cache = await caches.open(CACHE);
+    const here = (hash) => cache.match(keyOf(hash));
+    const queue = [...new Set(Object.values(list.where))];
+    let whole = true;
+    await Promise.all(Array.from({ length: AT_ONCE }, async () => {
+      while (whole && queue.length) {
+        const hash = queue.shift();
+        // Looked for again after: a full phone can't keep it.
+        if (!(await here(hash)) && !(await part(hash, true).catch(() => null) && await here(hash))) whole = false;
+      }
+    }));
+    if (!whole) return null;
+    if (list.v !== newest?.v) {
+      // Parts only the version before last needed can go. A state's next update clears the rest.
+      const used = new Set([...Object.values(list.where), ...Object.values(installed?.where ?? {})]);
+      for (const hash of newest?.drop ?? []) if (!used.has(hash)) await cache.delete(keyOf(hash));
+      list.drop = [...new Set(Object.values(newest?.where ?? {}))].filter((hash) => !used.has(hash));
+      await cache.put(NEWEST, new Response(JSON.stringify(list)));
+      newest = list;
     }
-    return live.list;
+    return newest;
   }
 
   /** A part from the phone, else (with `get`) from the site, kept for next time. */
@@ -195,35 +224,50 @@
       }
       return mine ? fromPart(mine, path) : null;
     }
-    const now = await liveList(req.mode === 'navigate');
-    // Scripts say which version of the app they belong to. Never mix two.
-    const v = url.searchParams.get('v');
-    if (v !== null && req.mode !== 'navigate' && v !== now?.v) return mine && v === installed.v ? fromPart(mine, path) : null;
-    if (!now) return mine ? fromPart(mine, path) : null;
-    if (now.where.has(path)) return fromPart(now.where.get(path), path, true);
-    if (mine && now.hashes.has(mine)) return fromPart(mine, path);
-    if (mine && now.areas.has(path)) return fromPart(now.areas.get(path), path, true);
-    return null;
+    if (req.mode === 'navigate') {
+      newest = await readNewest();
+      using = await within(bringNewest(), OPEN_WAIT_MS).catch(() => null) ?? newest ?? installed;
+    }
+    return fromVersion(path, url, true);
   }
 
-  /**
-   * The phone's copy even if it is out of date: for when the network has failed.
-   * With `oneVersion`, never a script of another version of the app than the page asked for.
-   */
-  async function lastResort(req, oneVersion = false) {
+  /** A file as the version in use has it, else as the last whole download had it. */
+  async function fromVersion(path, url, get) {
+    if (newest === undefined) newest = await readNewest(); // this worker was put to sleep and started again
+    const now = using ?? newest ?? installed;
+    const mine = installed.where[path];
+    // Scripts say which version of the app they belong to. Never mix two.
+    const v = url.searchParams.get('v');
+    if (v !== null && path !== 'index.html') {
+      const own = [now, newest, installed].find((x) => x?.v === v)?.where[path];
+      return own ? fromPart(own, path, get) : null;
+    }
+    const hash = now.where[path] ?? (mine && now.areas?.[path]);
+    return (hash && await fromPart(hash, path, get)) || (mine && mine !== hash ? fromPart(mine, path) : null);
+  }
+
+  /** The same with nothing asked of the website: for when it has refused or the signal has gone. */
+  async function lastResort(req) {
     const url = new URL(req.url);
     const path = pathOf(req, url);
-    const mine = path !== null && installed?.where[path];
-    const v = url.searchParams.get('v');
-    if (oneVersion && v !== null && req.mode !== 'navigate' && v !== installed?.v) return null;
-    return mine ? fromPart(mine, path) : null;
+    return path !== null && installed ? fromVersion(path, url, false) : null;
   }
 
   /** The page downloaded, updated or removed a pack. */
   function changed() {
     installed = undefined;
+    newest = undefined;
+    using = null;
     parts.clear();
   }
 
-  self.hfPack = { respond, lastResort, changed, unpackGeo, filesIn };
+  /** This worker has just taken over from an older one: note the version of the app that is here, so the phone never goes back past it. */
+  async function settle() {
+    installed = await readInstalled();
+    if (!installed) return;
+    newest = await readNewest();
+    await bringNewest();
+  }
+
+  self.hfPack = { settle, respond, lastResort, changed, unpackGeo, filesIn };
 }());

@@ -1,3 +1,4 @@
+import { createServer } from 'node:http';
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -385,8 +386,11 @@ test('own map: labels keep their own size all through a pinch, and roads are sof
 });
 
 test('own map: habitat pieces the site refuses are drawn from rougher shapes with clean edges, and not asked for over and over', async ({ page }) => {
+  // A real website, so that what the map asks only the phone for (cache: only-if-cached) is not counted: it never gets there.
   let refused = 0;
-  await page.route(/\/data\/habitat\/(zones|overview|private)\//, (r) => { refused++; return r.fulfill({ status: 429, body: '' }); });
+  const site = createServer((req, res) => { refused++; res.writeHead(429, { 'access-control-allow-origin': '*', connection: 'close' }).end(); }).listen(0, '127.0.0.1');
+  await new Promise((r) => { site.once('listening', r); });
+  await page.route(/\/data\/habitat\/(zones|overview|private)\//, (r) => r.continue({ url: `http://127.0.0.1:${site.address().port}/` }));
   await openMap(page);
   await page.waitForTimeout(4000); // long enough for several tries
   /** Of all the habitat colour on screen, the share that is a smeared edge. A far-out picture stretched over the gap is mostly that (Lucas, 28 Dec 2026). */
@@ -398,6 +402,8 @@ test('own map: habitat pieces the site refuses are drawn from rougher shapes wit
     return any > 1000 ? half / any : 1;
   });
   expect(await smeared()).toBeLessThan(0.15); // 0.05 is the smoothing along clean edges, 0.42 the stretched picture
+  site.close();
+  expect(refused).toBeGreaterThan(0);
   expect(refused).toBeLessThan(60); // the page and the worker each ask once for what is in view, then wait
 });
 
