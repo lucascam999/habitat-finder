@@ -43,7 +43,7 @@
     }
   },
   "tenure": {
-    "landManager": "Parks Victoria",
+    "landManager": "Department of Energy, Environment and Climate Action",
     "publicLand": true,
     "source": {
       "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
@@ -78,6 +78,16 @@
           "likelihood": "occasional"
         },
         {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
           "speciesId": "narrow-fringed-frog",
           "group": "frogs",
           "likelihood": "occasional"
@@ -91,6 +101,11 @@
           "speciesId": "water-dragon",
           "group": "dusk",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
         },
         {
           "speciesId": "mccoys-skink",
@@ -109,6 +124,11 @@
       "habitat": "woodland-ridge",
       "targets": [
         {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
           "speciesId": "southern-brown-tree-frog",
           "group": "frogs",
           "likelihood": "possible"
@@ -120,11 +140,6 @@
         },
         {
           "speciesId": "dark-flecked-garden-skink",
-          "group": "dusk",
-          "likelihood": "likely"
-        },
-        {
-          "speciesId": "weasel-skink",
           "group": "dusk",
           "likelihood": "likely"
         },
@@ -148,7 +163,7 @@
   ],
   "difficulty": {
     "level": "easy",
-    "distanceKm": 10.0,
+    "distanceKm": 10,
     "ascentM": 245,
     "surface": "Unsealed"
   },

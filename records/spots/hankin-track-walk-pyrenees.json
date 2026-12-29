@@ -44,7 +44,7 @@
     }
   },
   "tenure": {
-    "landManager": "Parks Victoria",
+    "landManager": "Department of Energy, Environment and Climate Action",
     "publicLand": true,
     "source": {
       "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
@@ -67,12 +67,49 @@
     {
       "name": "Grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sudells-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {

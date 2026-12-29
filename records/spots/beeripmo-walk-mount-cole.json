@@ -44,7 +44,7 @@
     }
   },
   "tenure": {
-    "landManager": "Parks Victoria",
+    "landManager": "Department of Energy, Environment and Climate Action",
     "publicLand": true,
     "source": {
       "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
@@ -69,7 +69,17 @@
       "habitat": "wet-forest-gully",
       "targets": [
         {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
           "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-toadlet",
           "group": "frogs",
           "likelihood": "occasional"
         },
@@ -77,6 +87,16 @@
           "speciesId": "southern-water-skink",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "trunk-climbing-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -84,6 +104,11 @@
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
       "targets": [
+        {
+          "speciesId": "southern-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
         {
           "speciesId": "pale-flecked-garden-skink",
           "group": "dusk",
@@ -93,6 +118,16 @@
           "speciesId": "shingleback",
           "group": "dusk",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }

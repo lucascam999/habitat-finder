@@ -68,6 +68,11 @@
       "habitat": "woodland-ridge",
       "targets": [
         {
+          "speciesId": "plains-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
           "speciesId": "jacky-dragon",
           "group": "dusk",
           "likelihood": "possible"
@@ -82,7 +87,13 @@
     {
       "name": "Grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Damp gullies",
@@ -94,9 +105,24 @@
           "likelihood": "likely"
         },
         {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
           "speciesId": "lace-monitor",
           "group": "dusk",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
         },
         {
           "speciesId": "yellow-bellied-water-skink",

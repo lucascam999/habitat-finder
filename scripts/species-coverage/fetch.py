@@ -44,6 +44,9 @@ BOXES = [
     (-372, -360, 1436, 1449),  # Victoria: the Goldfields, Terrick Terrick to Castlemaine
     (-382, -372, 1482, 1502),  # Victoria: Cape Conran to Mallacoota
     (-380, -374, 1470, 1476),  # Victoria: Mitchell River
+    (-384, -364, 1452, 1480),  # Victoria: Lake Eildon, the high country, Walhalla and Macalister (29 Dec)
+    (-380, -364, 1422, 1442),  # Victoria: the Pyrenees and Mount Cole (29 Dec)
+    (-384, -368, 1476, 1502),  # Victoria: East Gippsland forests up to the border (29 Dec)
     (-378, -366, 1418, 1428),  # Victoria: the Grampians and Mount Arapiles
     (-368, -362, 1414, 1424),  # Victoria: Little Desert
     (-196, -186, 1460, 1472),  # Townsville, Paluma and Magnetic Island

@@ -42,7 +42,7 @@
     }
   },
   "tenure": {
-    "landManager": "Parks Victoria",
+    "landManager": "Department of Energy, Environment and Climate Action",
     "publicLand": true,
     "source": {
       "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
@@ -67,6 +67,16 @@
       "habitat": "woodland-ridge",
       "targets": [
         {
+          "speciesId": "plains-brown-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
           "speciesId": "blotched-blue-tongue",
           "group": "dusk",
           "likelihood": "likely"
@@ -80,6 +90,11 @@
           "speciesId": "pale-flecked-garden-skink",
           "group": "dusk",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "likely"
         }
       ]
     },
@@ -89,6 +104,11 @@
       "targets": [
         {
           "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
           "group": "frogs",
           "likelihood": "occasional"
         },

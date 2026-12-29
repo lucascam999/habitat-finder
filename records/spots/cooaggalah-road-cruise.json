@@ -3,8 +3,8 @@
   "name": "Cooaggalah Road cruise",
   "subareaId": "cann-valley-forests",
   "location": {
-    "lat": -37.47,
-    "lng": 149.279,
+    "lat": -37.421,
+    "lng": 149.342,
     "precision": "area"
   },
   "parking": {
@@ -43,7 +43,7 @@
     }
   },
   "tenure": {
-    "landManager": "Parks Victoria",
+    "landManager": "Department of Energy, Environment and Climate Action",
     "publicLand": true,
     "source": {
       "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
@@ -53,7 +53,7 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-37.47&lng=149.279&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-37.421&lng=149.342&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-28"
     },
@@ -71,6 +71,16 @@
           "speciesId": "common-eastern-froglet",
           "group": "frogs",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
         },
         {
           "speciesId": "eastern-smooth-froglet",
@@ -93,6 +103,11 @@
           "likelihood": "likely"
         },
         {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
           "speciesId": "dark-flecked-garden-skink",
           "group": "dusk",
           "likelihood": "likely"
@@ -106,11 +121,6 @@
           "speciesId": "yellow-bellied-water-skink",
           "group": "dusk",
           "likelihood": "occasional"
-        },
-        {
-          "speciesId": "mccoys-skink",
-          "group": "dusk",
-          "likelihood": "occasional"
         }
       ]
     },
@@ -118,6 +128,11 @@
       "name": "Eucalypt forest",
       "habitat": "woodland-ridge",
       "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
         {
           "speciesId": "southern-brown-tree-frog",
           "group": "frogs",
@@ -127,11 +142,6 @@
           "speciesId": "verreauxs-tree-frog",
           "group": "frogs",
           "likelihood": "possible"
-        },
-        {
-          "speciesId": "weasel-skink",
-          "group": "dusk",
-          "likelihood": "likely"
         },
         {
           "speciesId": "pale-flecked-garden-skink",
@@ -189,7 +199,7 @@
         "checked": "2026-12-27"
       },
       {
-        "url": "https://www.inaturalist.org/observations?lat=-37.47&lng=149.279&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "url": "https://www.inaturalist.org/observations?lat=-37.421&lng=149.342&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
         "title": "iNaturalist: research-grade herp records within 3000 m",
         "checked": "2026-12-28"
       }

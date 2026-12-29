@@ -120,7 +120,6 @@
   ],
   "hazards": [
     "Cold, wet and foggy weather comes in fast up here",
-    "Cliffs near the summit: turn back before the rock edge",
     "Tell someone your plans",
     "Ticks, and snakes on the track after dark",
     "Little or no phone signal: save an offline map"
@@ -161,5 +160,16 @@
     ]
   },
   "suburb": "Wabonga",
-  "state": "VIC"
+  "state": "VIC",
+  "cautions": [
+    {
+      "kind": "cliffs",
+      "where": "There are cliffs near the summit. Turn back before the rock edge.",
+      "source": {
+        "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1",
+        "title": "Vicmap Transport, State of Victoria: Mount Cobbler Walking Track is an open public track",
+        "checked": "2026-12-28"
+      }
+    }
+  ]
 }

@@ -78,12 +78,28 @@
     {
       "name": "Grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Creek edge",
       "habitat": "wetland-creek",
       "targets": [
+        {
+          "speciesId": "eastern-smooth-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dendys-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
         {
           "speciesId": "southern-water-skink",
           "group": "dusk",
@@ -105,7 +121,6 @@
     "Few people search here at night, so low record counts mean few observers, not few animals."
   ],
   "hazards": [
-    "Cliffs further on in the gorge: turn back where this line ends",
     "Tell someone your plans",
     "Ticks, and snakes on the track after dark",
     "Little or no phone signal: save an offline map"
@@ -146,5 +161,16 @@
     ]
   },
   "suburb": "Moroka",
-  "state": "VIC"
+  "state": "VIC",
+  "cautions": [
+    {
+      "kind": "cliffs",
+      "where": "The gorge has cliffs further on, past where this line ends.",
+      "source": {
+        "url": "https://services-ap1.arcgis.com/P744lA0wf4LlBZ84/arcgis/rest/services/Vicmap_Transport/FeatureServer/1",
+        "title": "Vicmap Transport, State of Victoria: Moroka Gorge Walking Track is an open public track",
+        "checked": "2026-12-28"
+      }
+    }
+  ]
 }

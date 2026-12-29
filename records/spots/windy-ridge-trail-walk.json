@@ -44,7 +44,7 @@
     }
   },
   "tenure": {
-    "landManager": "Parks Victoria",
+    "landManager": "Department of Energy, Environment and Climate Action",
     "publicLand": true,
     "source": {
       "url": "https://enterprise.mapshare.vic.gov.au/server/rest/services/Hosted/Public_Land_Great_Outoors/FeatureServer/0",
@@ -69,6 +69,11 @@
       "habitat": "woodland-ridge",
       "targets": [
         {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
           "speciesId": "southern-brown-tree-frog",
           "group": "frogs",
           "likelihood": "possible"
@@ -77,11 +82,6 @@
           "speciesId": "verreauxs-tree-frog",
           "group": "frogs",
           "likelihood": "possible"
-        },
-        {
-          "speciesId": "weasel-skink",
-          "group": "dusk",
-          "likelihood": "likely"
         },
         {
           "speciesId": "pale-flecked-garden-skink",
@@ -98,6 +98,16 @@
           "speciesId": "common-eastern-froglet",
           "group": "frogs",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
         },
         {
           "speciesId": "eastern-smooth-froglet",
@@ -120,6 +130,11 @@
           "likelihood": "likely"
         },
         {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
           "speciesId": "dark-flecked-garden-skink",
           "group": "dusk",
           "likelihood": "likely"
@@ -131,11 +146,6 @@
         },
         {
           "speciesId": "yellow-bellied-water-skink",
-          "group": "dusk",
-          "likelihood": "occasional"
-        },
-        {
-          "speciesId": "mccoys-skink",
           "group": "dusk",
           "likelihood": "occasional"
         }
