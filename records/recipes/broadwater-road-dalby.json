@@ -1,49 +1,49 @@
 {
- "spotId": "broadwater-road-dalby",
- "options": [
-  {
-   "id": "track",
-   "label": "Broadwater Road",
-   "mode": "cruise",
-   "pick": "main",
-   "summary": "Quiet country road from the lake along the edge of the conservation park, then back the same way.",
-   "waypoints": [
-    [
-     151.093088,
-     -27.354444
+    "spotId": "broadwater-road-dalby",
+    "options": [
+      {
+        "id": "track",
+        "label": "Broadwater Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "Quiet country road from the lake along the edge of the conservation park, then back the same way.",
+        "waypoints": [
+          [
+            151.093088,
+            -27.354444
+          ],
+          [
+            151.092714,
+            -27.353465
+          ],
+          [
+            151.092412,
+            -27.352389
+          ],
+          [
+            151.093403,
+            -27.345004
+          ],
+          [
+            151.094635,
+            -27.338646
+          ],
+          [
+            151.095564,
+            -27.333851
+          ],
+          [
+            151.095772,
+            -27.332587
+          ],
+          [
+            151.099026,
+            -27.312815
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     151.092714,
-     -27.353465
-    ],
-    [
-     151.092412,
-     -27.352389
-    ],
-    [
-     151.093403,
-     -27.345004
-    ],
-    [
-     151.094635,
-     -27.338646
-    ],
-    [
-     151.095564,
-     -27.333851
-    ],
-    [
-     151.095772,
-     -27.332587
-    ],
-    [
-     151.099026,
-     -27.312815
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

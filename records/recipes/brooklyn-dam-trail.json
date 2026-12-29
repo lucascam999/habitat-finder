@@ -1,45 +1,45 @@
 {
- "spotId": "brooklyn-dam-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Brooklyn Dam Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Brooklyn Road up the Brooklyn Dam Trail through sandstone woodland to the old dam, then back the same way.",
-   "waypoints": [
-    [
-     151.22451,
-     -33.54811
+    "spotId": "brooklyn-dam-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Brooklyn Dam Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From Brooklyn Road up the Brooklyn Dam Trail through sandstone woodland to the old dam, then back the same way.",
+        "waypoints": [
+          [
+            151.22451,
+            -33.54811
+          ],
+          [
+            151.2211,
+            -33.54911
+          ],
+          [
+            151.21762,
+            -33.55116
+          ],
+          [
+            151.21349,
+            -33.55148
+          ],
+          [
+            151.2108,
+            -33.55297
+          ],
+          [
+            151.20862,
+            -33.55516
+          ],
+          [
+            151.20674,
+            -33.55527
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     151.2211,
-     -33.54911
-    ],
-    [
-     151.21762,
-     -33.55116
-    ],
-    [
-     151.21349,
-     -33.55148
-    ],
-    [
-     151.2108,
-     -33.55297
-    ],
-    [
-     151.20862,
-     -33.55516
-    ],
-    [
-     151.20674,
-     -33.55527
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

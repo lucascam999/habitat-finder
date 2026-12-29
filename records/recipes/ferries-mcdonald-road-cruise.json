@@ -1,25 +1,25 @@
 {
- "spotId": "ferries-mcdonald-road-cruise",
- "options": [
-  {
-   "id": "track",
-   "label": "Ferries McDonald Road",
-   "mode": "cruise",
-   "pick": "main",
-   "summary": "Short, slow drive through one of the last big blocks of mallee near Murray Bridge.",
-   "waypoints": [
-    [
-     139.132108,
-     -35.223404
+    "spotId": "ferries-mcdonald-road-cruise",
+    "options": [
+      {
+        "id": "track",
+        "label": "Ferries McDonald Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "Short, slow drive through one of the last big blocks of mallee near Murray Bridge.",
+        "waypoints": [
+          [
+            139.132108,
+            -35.223404
+          ],
+          [
+            139.131435,
+            -35.242627
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     139.131435,
-     -35.242627
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

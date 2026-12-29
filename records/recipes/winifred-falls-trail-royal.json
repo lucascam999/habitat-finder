@@ -1,45 +1,45 @@
 {
- "spotId": "winifred-falls-trail-royal",
- "options": [
-  {
-   "id": "track",
-   "label": "Winifred Falls Fire Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Audley east along the Winifred Falls fire trail over the ridge, across Warumbul Road and down to the falls, then back the same way.",
-   "waypoints": [
-    [
-     151.05568,
-     -34.07575
+    "spotId": "winifred-falls-trail-royal",
+    "options": [
+      {
+        "id": "track",
+        "label": "Winifred Falls Fire Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From Audley east along the Winifred Falls fire trail over the ridge, across Warumbul Road and down to the falls, then back the same way.",
+        "waypoints": [
+          [
+            151.05568,
+            -34.07575
+          ],
+          [
+            151.05651,
+            -34.07537
+          ],
+          [
+            151.05863,
+            -34.07553
+          ],
+          [
+            151.06117,
+            -34.07779
+          ],
+          [
+            151.06546,
+            -34.07876
+          ],
+          [
+            151.07254,
+            -34.08412
+          ],
+          [
+            151.07282,
+            -34.08947
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     151.05651,
-     -34.07537
-    ],
-    [
-     151.05863,
-     -34.07553
-    ],
-    [
-     151.06117,
-     -34.07779
-    ],
-    [
-     151.06546,
-     -34.07876
-    ],
-    [
-     151.07254,
-     -34.08412
-    ],
-    [
-     151.07282,
-     -34.08947
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

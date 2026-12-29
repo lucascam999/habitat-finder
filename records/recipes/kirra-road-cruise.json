@@ -1,37 +1,37 @@
 {
- "spotId": "kirra-road-cruise",
- "options": [
-  {
-   "id": "track",
-   "label": "Kirra Road",
-   "mode": "cruise",
-   "pick": "main",
-   "summary": "Slow drive through unbroken mallee heath in the middle of Ngarkat.",
-   "waypoints": [
-    [
-     140.7966587,
-     -35.7655427
+    "spotId": "kirra-road-cruise",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kirra Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "Slow drive through unbroken mallee heath in the middle of Ngarkat.",
+        "waypoints": [
+          [
+            140.7966587,
+            -35.7655427
+          ],
+          [
+            140.8053814,
+            -35.7643663
+          ],
+          [
+            140.8070914,
+            -35.7641357
+          ],
+          [
+            140.8089367,
+            -35.7641357
+          ],
+          [
+            140.8392779,
+            -35.7645884
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     140.8053814,
-     -35.7643663
-    ],
-    [
-     140.8070914,
-     -35.7641357
-    ],
-    [
-     140.8089367,
-     -35.7641357
-    ],
-    [
-     140.8392779,
-     -35.7645884
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

@@ -1,65 +1,65 @@
 {
- "spotId": "mount-pilot-summit-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Mt Pilot Summit Walking Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "A short climb over bare granite to the summit, back the same way.",
-   "waypoints": [
-    [
-     146.670794,
-     -36.253622
+    "spotId": "mount-pilot-summit-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Mt Pilot Summit Walking Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "A short climb over bare granite to the summit, back the same way.",
+        "waypoints": [
+          [
+            146.670794,
+            -36.253622
+          ],
+          [
+            146.670857,
+            -36.25335
+          ],
+          [
+            146.670854,
+            -36.253136
+          ],
+          [
+            146.671086,
+            -36.252918
+          ],
+          [
+            146.671157,
+            -36.252704
+          ],
+          [
+            146.671186,
+            -36.252477
+          ],
+          [
+            146.671256,
+            -36.252234
+          ],
+          [
+            146.671195,
+            -36.252027
+          ],
+          [
+            146.670932,
+            -36.251936
+          ],
+          [
+            146.670674,
+            -36.25188
+          ],
+          [
+            146.670565,
+            -36.251693
+          ],
+          [
+            146.670548,
+            -36.251622
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     146.670857,
-     -36.25335
-    ],
-    [
-     146.670854,
-     -36.253136
-    ],
-    [
-     146.671086,
-     -36.252918
-    ],
-    [
-     146.671157,
-     -36.252704
-    ],
-    [
-     146.671186,
-     -36.252477
-    ],
-    [
-     146.671256,
-     -36.252234
-    ],
-    [
-     146.671195,
-     -36.252027
-    ],
-    [
-     146.670932,
-     -36.251936
-    ],
-    [
-     146.670674,
-     -36.25188
-    ],
-    [
-     146.670565,
-     -36.251693
-    ],
-    [
-     146.670548,
-     -36.251622
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

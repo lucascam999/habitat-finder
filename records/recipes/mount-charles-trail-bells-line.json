@@ -1,41 +1,41 @@
 {
- "spotId": "mount-charles-trail-bells-line",
- "options": [
-  {
-   "id": "track",
-   "label": "Mount Charles Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Across Bells Line of Road from the shoulder onto the Mount Charles Trail, then north along the ridge through woodland and heath, and back the same way.",
-   "waypoints": [
-    [
-     150.37479,
-     -33.55644
+    "spotId": "mount-charles-trail-bells-line",
+    "options": [
+      {
+        "id": "track",
+        "label": "Mount Charles Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Across Bells Line of Road from the shoulder onto the Mount Charles Trail, then north along the ridge through woodland and heath, and back the same way.",
+        "waypoints": [
+          [
+            150.37479,
+            -33.55644
+          ],
+          [
+            150.37595,
+            -33.55419
+          ],
+          [
+            150.37824,
+            -33.55338
+          ],
+          [
+            150.37916,
+            -33.54998
+          ],
+          [
+            150.3779,
+            -33.54622
+          ],
+          [
+            150.3786,
+            -33.54177
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     150.37595,
-     -33.55419
-    ],
-    [
-     150.37824,
-     -33.55338
-    ],
-    [
-     150.37916,
-     -33.54998
-    ],
-    [
-     150.3779,
-     -33.54622
-    ],
-    [
-     150.3786,
-     -33.54177
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

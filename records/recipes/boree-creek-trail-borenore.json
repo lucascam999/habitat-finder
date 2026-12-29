@@ -1,41 +1,41 @@
 {
- "spotId": "boree-creek-trail-borenore",
- "options": [
-  {
-   "id": "track",
-   "label": "Boree Creek Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the picnic area north along Boree Creek Trail through woodland and limestone, then back the same way.",
-   "waypoints": [
-    [
-     148.93649,
-     -33.25333
+    "spotId": "boree-creek-trail-borenore",
+    "options": [
+      {
+        "id": "track",
+        "label": "Boree Creek Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From the picnic area north along Boree Creek Trail through woodland and limestone, then back the same way.",
+        "waypoints": [
+          [
+            148.93649,
+            -33.25333
+          ],
+          [
+            148.93657,
+            -33.25168
+          ],
+          [
+            148.93534,
+            -33.24875
+          ],
+          [
+            148.93473,
+            -33.24647
+          ],
+          [
+            148.93415,
+            -33.24473
+          ],
+          [
+            148.93256,
+            -33.24369
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     148.93657,
-     -33.25168
-    ],
-    [
-     148.93534,
-     -33.24875
-    ],
-    [
-     148.93473,
-     -33.24647
-    ],
-    [
-     148.93415,
-     -33.24473
-    ],
-    [
-     148.93256,
-     -33.24369
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

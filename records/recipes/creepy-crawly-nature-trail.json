@@ -1,53 +1,53 @@
 {
- "spotId": "creepy-crawly-nature-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Creepy Crawly Nature Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "A tiny boarded track through mossy rainforest.",
-   "waypoints": [
-    [
-     146.384591,
-     -42.832268
+    "spotId": "creepy-crawly-nature-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Creepy Crawly Nature Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "A tiny boarded track through mossy rainforest.",
+        "waypoints": [
+          [
+            146.384591,
+            -42.832268
+          ],
+          [
+            146.384643,
+            -42.832109
+          ],
+          [
+            146.384391,
+            -42.831914
+          ],
+          [
+            146.384238,
+            -42.831889
+          ],
+          [
+            146.384093,
+            -42.831882
+          ],
+          [
+            146.383906,
+            -42.831896
+          ],
+          [
+            146.383868,
+            -42.831982
+          ],
+          [
+            146.38376,
+            -42.83209
+          ],
+          [
+            146.38361,
+            -42.832103
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     146.384643,
-     -42.832109
-    ],
-    [
-     146.384391,
-     -42.831914
-    ],
-    [
-     146.384238,
-     -42.831889
-    ],
-    [
-     146.384093,
-     -42.831882
-    ],
-    [
-     146.383906,
-     -42.831896
-    ],
-    [
-     146.383868,
-     -42.831982
-    ],
-    [
-     146.38376,
-     -42.83209
-    ],
-    [
-     146.38361,
-     -42.832103
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

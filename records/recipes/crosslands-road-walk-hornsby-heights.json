@@ -1,33 +1,33 @@
 {
- "spotId": "crosslands-road-walk-hornsby-heights",
- "options": [
-  {
-   "id": "track",
-   "label": "Crosslands Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Walk down Crosslands Road from the last houses into the Berowra Valley, through sandstone forest, and back up.",
-   "waypoints": [
-    [
-     151.085,
-     -33.6483
+    "spotId": "crosslands-road-walk-hornsby-heights",
+    "options": [
+      {
+        "id": "track",
+        "label": "Crosslands Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Walk down Crosslands Road from the last houses into the Berowra Valley, through sandstone forest, and back up.",
+        "waypoints": [
+          [
+            151.085,
+            -33.6483
+          ],
+          [
+            151.08624,
+            -33.64806
+          ],
+          [
+            151.09266,
+            -33.64287
+          ],
+          [
+            151.09757,
+            -33.63866
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     151.08624,
-     -33.64806
-    ],
-    [
-     151.09266,
-     -33.64287
-    ],
-    [
-     151.09757,
-     -33.63866
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

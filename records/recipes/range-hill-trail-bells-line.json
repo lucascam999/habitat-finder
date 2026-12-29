@@ -1,45 +1,45 @@
 {
- "spotId": "range-hill-trail-bells-line",
- "options": [
-  {
-   "id": "track",
-   "label": "Range Hill Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the trail entrance on Bells Line of Road north along the ridge through woodland and heath, and back the same way.",
-   "waypoints": [
-    [
-     150.36806,
-     -33.56241
+    "spotId": "range-hill-trail-bells-line",
+    "options": [
+      {
+        "id": "track",
+        "label": "Range Hill Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From the trail entrance on Bells Line of Road north along the ridge through woodland and heath, and back the same way.",
+        "waypoints": [
+          [
+            150.36806,
+            -33.56241
+          ],
+          [
+            150.36853,
+            -33.5591
+          ],
+          [
+            150.36923,
+            -33.55741
+          ],
+          [
+            150.36838,
+            -33.55575
+          ],
+          [
+            150.36909,
+            -33.55404
+          ],
+          [
+            150.3701,
+            -33.55139
+          ],
+          [
+            150.37103,
+            -33.54873
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     150.36853,
-     -33.5591
-    ],
-    [
-     150.36923,
-     -33.55741
-    ],
-    [
-     150.36838,
-     -33.55575
-    ],
-    [
-     150.36909,
-     -33.55404
-    ],
-    [
-     150.3701,
-     -33.55139
-    ],
-    [
-     150.37103,
-     -33.54873
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

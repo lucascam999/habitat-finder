@@ -1,61 +1,61 @@
 {
- "spotId": "riverside-track-lane-cove",
- "options": [
-  {
-   "id": "track",
-   "label": "Riverside Walking Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the car park near the weir north-west along the Riverside track on the river bank, then back the same way.",
-   "waypoints": [
-    [
-     151.15124,
-     -33.79158
+    "spotId": "riverside-track-lane-cove",
+    "options": [
+      {
+        "id": "track",
+        "label": "Riverside Walking Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From the car park near the weir north-west along the Riverside track on the river bank, then back the same way.",
+        "waypoints": [
+          [
+            151.15124,
+            -33.79158
+          ],
+          [
+            151.15123,
+            -33.79267
+          ],
+          [
+            151.14957,
+            -33.79423
+          ],
+          [
+            151.1473,
+            -33.79328
+          ],
+          [
+            151.14684,
+            -33.78995
+          ],
+          [
+            151.14743,
+            -33.78774
+          ],
+          [
+            151.14683,
+            -33.78608
+          ],
+          [
+            151.14438,
+            -33.7858
+          ],
+          [
+            151.14327,
+            -33.78332
+          ],
+          [
+            151.14071,
+            -33.78265
+          ],
+          [
+            151.13847,
+            -33.78296
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     151.15123,
-     -33.79267
-    ],
-    [
-     151.14957,
-     -33.79423
-    ],
-    [
-     151.1473,
-     -33.79328
-    ],
-    [
-     151.14684,
-     -33.78995
-    ],
-    [
-     151.14743,
-     -33.78774
-    ],
-    [
-     151.14683,
-     -33.78608
-    ],
-    [
-     151.14438,
-     -33.7858
-    ],
-    [
-     151.14327,
-     -33.78332
-    ],
-    [
-     151.14071,
-     -33.78265
-    ],
-    [
-     151.13847,
-     -33.78296
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

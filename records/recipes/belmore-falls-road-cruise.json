@@ -1,28 +1,28 @@
 {
- "spotId": "belmore-falls-road-cruise",
- "options": [
-  {
-   "id": "track",
-   "label": "Belmore Falls Road",
-   "mode": "cruise",
-   "pick": "main",
-   "summary": "From the Belmore Falls car park slowly north-west along Belmore Falls Road beside Morton National Park, then back the same way.",
-   "waypoints": [
-    [
-     150.55719,
-     -34.6436
+    "spotId": "belmore-falls-road-cruise",
+    "options": [
+      {
+        "id": "track",
+        "label": "Belmore Falls Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "From the Belmore Falls car park slowly north-west along Belmore Falls Road beside Morton National Park, then back the same way.",
+        "waypoints": [
+          [
+            150.55719,
+            -34.6436
+          ],
+          [
+            150.56085,
+            -34.64016
+          ],
+          [
+            150.54848,
+            -34.62027
+          ]
+        ],
+        "return": "same-way"
+      }
     ],
-    [
-     150.56085,
-     -34.64016
-    ],
-    [
-     150.54848,
-     -34.62027
-    ]
-   ],
-   "return": "same-way"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

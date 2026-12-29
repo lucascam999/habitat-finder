@@ -1,41 +1,41 @@
 {
- "spotId": "south-link-trail-yengo",
- "options": [
-  {
-   "id": "track",
-   "label": "South Link Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the junction with Howes Trail east along the South Link Trail through ridge woodland and heath, and back the same way.",
-   "waypoints": [
-    [
-     150.87878,
-     -32.88936
+    "spotId": "south-link-trail-yengo",
+    "options": [
+      {
+        "id": "track",
+        "label": "South Link Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From the junction with Howes Trail east along the South Link Trail through ridge woodland and heath, and back the same way.",
+        "waypoints": [
+          [
+            150.87878,
+            -32.88936
+          ],
+          [
+            150.88412,
+            -32.89006
+          ],
+          [
+            150.88839,
+            -32.88795
+          ],
+          [
+            150.89305,
+            -32.8824
+          ],
+          [
+            150.9015,
+            -32.87983
+          ],
+          [
+            150.90602,
+            -32.87813
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     150.88412,
-     -32.89006
-    ],
-    [
-     150.88839,
-     -32.88795
-    ],
-    [
-     150.89305,
-     -32.8824
-    ],
-    [
-     150.9015,
-     -32.87983
-    ],
-    [
-     150.90602,
-     -32.87813
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

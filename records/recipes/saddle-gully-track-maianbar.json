@@ -1,45 +1,45 @@
 {
- "spotId": "saddle-gully-track-maianbar",
- "options": [
-  {
-   "id": "track",
-   "label": "Red Jacks Firetrail and Saddle Gully Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the end of Newcombe Street onto the Red Jacks fire trail, then west along the Saddle Gully Track through heath and woodland, and back the same way.",
-   "waypoints": [
-    [
-     151.12414,
-     -34.08286
+    "spotId": "saddle-gully-track-maianbar",
+    "options": [
+      {
+        "id": "track",
+        "label": "Red Jacks Firetrail and Saddle Gully Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From the end of Newcombe Street onto the Red Jacks fire trail, then west along the Saddle Gully Track through heath and woodland, and back the same way.",
+        "waypoints": [
+          [
+            151.12414,
+            -34.08286
+          ],
+          [
+            151.12073,
+            -34.08354
+          ],
+          [
+            151.11865,
+            -34.0822
+          ],
+          [
+            151.1184,
+            -34.08225
+          ],
+          [
+            151.11526,
+            -34.08408
+          ],
+          [
+            151.11202,
+            -34.08673
+          ],
+          [
+            151.10428,
+            -34.08769
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     151.12073,
-     -34.08354
-    ],
-    [
-     151.11865,
-     -34.0822
-    ],
-    [
-     151.1184,
-     -34.08225
-    ],
-    [
-     151.11526,
-     -34.08408
-    ],
-    [
-     151.11202,
-     -34.08673
-    ],
-    [
-     151.10428,
-     -34.08769
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

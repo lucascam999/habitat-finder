@@ -1,33 +1,33 @@
 {
- "spotId": "gulguer-trail-bents-basin",
- "options": [
-  {
-   "id": "track",
-   "label": "Gulguer Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the car park south along the Gulguer Trail through dry forest above the Nepean gorge, then back the same way.",
-   "waypoints": [
-    [
-     150.63345,
-     -33.93281
+    "spotId": "gulguer-trail-bents-basin",
+    "options": [
+      {
+        "id": "track",
+        "label": "Gulguer Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "From the car park south along the Gulguer Trail through dry forest above the Nepean gorge, then back the same way.",
+        "waypoints": [
+          [
+            150.63345,
+            -33.93281
+          ],
+          [
+            150.63297,
+            -33.93283
+          ],
+          [
+            150.62846,
+            -33.94171
+          ],
+          [
+            150.6199,
+            -33.95351
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     150.63297,
-     -33.93283
-    ],
-    [
-     150.62846,
-     -33.94171
-    ],
-    [
-     150.6199,
-     -33.95351
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}

@@ -1,120 +1,120 @@
 {
- "note": "Waypoints are [lng, lat]. The builder routes between them along mapped tracks only. cutAtM turns back part way. stops.atM is metres from the start.",
- "routes": [],
- "notMapped": {},
- "outsideParking": [
-  {
-   "name": "Roadside pull-off at the bottom of Centre Trail, Liberator General San Martin Dr (outside the West Head gate)",
-   "lat": -33.65234,
-   "lng": 151.25568,
-   "accessId": "kcnp-west-head",
-   "note": "A roadside gravel pull-off, checked on the ground and visible on NSW aerial imagery. It is not signed official parking, so check for signs.",
-   "sources": [
+  "note": "Waypoints are [lng, lat]. The builder routes between them along mapped tracks only. cutAtM turns back part way. stops.atM is metres from the start.",
+  "routes": [],
+  "notMapped": {},
+  "outsideParking": [
     {
-     "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
-     "title": "NSW Spatial Services aerial imagery (CC BY): gravel shoulder where Centre Trail meets Liberator General San Martin Dr",
-     "checked": "2026-12-23"
+      "name": "Roadside pull-off at the bottom of Centre Trail, Liberator General San Martin Dr (outside the West Head gate)",
+      "lat": -33.65234,
+      "lng": 151.25568,
+      "accessId": "kcnp-west-head",
+      "note": "A roadside gravel pull-off, checked on the ground and visible on NSW aerial imagery. It is not signed official parking, so check for signs.",
+      "sources": [
+        {
+          "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+          "title": "NSW Spatial Services aerial imagery (CC BY): gravel shoulder where Centre Trail meets Liberator General San Martin Dr",
+          "checked": "2026-12-23"
+        },
+        {
+          "url": "https://www.openstreetmap.org/copyright",
+          "title": "OpenStreetMap via Overture Maps: gate on West Head Rd just past the Liberator General San Martin Dr junction",
+          "checked": "2026-12-23"
+        }
+      ],
+      "confirmedBy": "Checked on the ground, 23 Dec 2026: a decent, safe pull-off"
     },
     {
-     "url": "https://www.openstreetmap.org/copyright",
-     "title": "OpenStreetMap via Overture Maps: gate on West Head Rd just past the Liberator General San Martin Dr junction",
-     "checked": "2026-12-23"
+      "name": "Bruce Rd parking area, outside the Glenbrook gate",
+      "lat": -33.776926,
+      "lng": 150.62201,
+      "accessId": "blue-mountains-np-glenbrook",
+      "note": "Gravel parking area beside Bruce Rd, before the park gate. Check the signs.",
+      "sources": [
+        {
+          "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+          "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+          "checked": "2026-12-27"
+        },
+        {
+          "url": "https://www.openstreetmap.org/copyright",
+          "title": "OpenStreetMap: free gravel parking area on Bruce Rd before the gate",
+          "checked": "2026-12-27"
+        }
+      ]
     }
-   ],
-   "confirmedBy": "Checked on the ground, 23 Dec 2026: a decent, safe pull-off"
-  },
-  {
-   "name": "Bruce Rd parking area, outside the Glenbrook gate",
-   "lat": -33.776926,
-   "lng": 150.62201,
-   "accessId": "blue-mountains-np-glenbrook",
-   "note": "Gravel parking area beside Bruce Rd, before the park gate. Check the signs.",
-   "sources": [
+  ],
+  "closedAtNight": [
     {
-     "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
-     "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
-     "checked": "2026-12-27"
+      "road": "WEST HEAD",
+      "gate": [
+        151.25935,
+        -33.65363
+      ],
+      "beyond": [
+        151.26186,
+        -33.64326
+      ],
+      "bbox": [
+        151.24,
+        -33.67,
+        151.31,
+        -33.57
+      ],
+      "note": "West Head Rd past the gate just beyond the Liberator General San Martin Dr junction (gate from OpenStreetMap; the pull-off beside it was checked on the ground, 23 Dec). Shut to cars 8:30pm to 6am in daylight saving, 6pm to 6am otherwise."
     },
     {
-     "url": "https://www.openstreetmap.org/copyright",
-     "title": "OpenStreetMap: free gravel parking area on Bruce Rd before the gate",
-     "checked": "2026-12-27"
+      "road": "DRY LAKES",
+      "gate": [
+        150.54346,
+        -34.20877
+      ],
+      "beyond": [
+        150.54916,
+        -34.21749
+      ],
+      "bbox": [
+        150.535,
+        -34.225,
+        150.56,
+        -34.2
+      ],
+      "note": "Dry Lakes Road between its two gates in Thirlmere Lakes National Park (both on OpenStreetMap; the southern one is tagged locked, private to cars). On the NSW aerial photo cars park outside the northern gate and only a sandy trail runs beyond it."
+    },
+    {
+      "road": "THE OAKS TRAIL",
+      "gate": [
+        150.620813,
+        -33.77794
+      ],
+      "beyond": [
+        150.6175,
+        -33.7805
+      ],
+      "bbox": [
+        150.61,
+        -33.79,
+        150.625,
+        -33.774
+      ],
+      "note": "The park road down to Glenbrook Causeway, behind the Bruce Rd gate. Shut to cars 7pm to 8.30am from October to April, 6pm to 8.30am otherwise (NPWS)."
+    },
+    {
+      "road": "LAKE MORRIS",
+      "gate": [
+        145.71731,
+        -16.92149
+      ],
+      "beyond": [
+        145.7146436,
+        -16.9410622
+      ],
+      "bbox": [
+        145.67,
+        -16.985,
+        145.73,
+        -16.9205
+      ],
+      "note": "Lake Morris Road past the gate above the last driveway (gate on OpenStreetMap and plain on the Queensland aerial photo). Shut to cars 8pm to 8am since April 2021, open to walkers and cyclists at all hours (Tropic Now, 31 March 2021)."
     }
-   ]
-  }
- ],
- "closedAtNight": [
-  {
-   "road": "WEST HEAD",
-   "gate": [
-    151.25935,
-    -33.65363
-   ],
-   "beyond": [
-    151.26186,
-    -33.64326
-   ],
-   "bbox": [
-    151.24,
-    -33.67,
-    151.31,
-    -33.57
-   ],
-   "note": "West Head Rd past the gate just beyond the Liberator General San Martin Dr junction (gate from OpenStreetMap; the pull-off beside it was checked on the ground, 23 Dec). Shut to cars 8:30pm to 6am in daylight saving, 6pm to 6am otherwise."
-  },
-  {
-   "road": "DRY LAKES",
-   "gate": [
-    150.54346,
-    -34.20877
-   ],
-   "beyond": [
-    150.54916,
-    -34.21749
-   ],
-   "bbox": [
-    150.535,
-    -34.225,
-    150.56,
-    -34.2
-   ],
-   "note": "Dry Lakes Road between its two gates in Thirlmere Lakes National Park (both on OpenStreetMap; the southern one is tagged locked, private to cars). On the NSW aerial photo cars park outside the northern gate and only a sandy trail runs beyond it."
-  },
-  {
-   "road": "THE OAKS TRAIL",
-   "gate": [
-    150.620813,
-    -33.77794
-   ],
-   "beyond": [
-    150.6175,
-    -33.7805
-   ],
-   "bbox": [
-    150.61,
-    -33.79,
-    150.625,
-    -33.774
-   ],
-   "note": "The park road down to Glenbrook Causeway, behind the Bruce Rd gate. Shut to cars 7pm to 8.30am from October to April, 6pm to 8.30am otherwise (NPWS)."
-  },
-  {
-   "road": "LAKE MORRIS",
-   "gate": [
-    145.71731,
-    -16.92149
-   ],
-   "beyond": [
-    145.7146436,
-    -16.9410622
-   ],
-   "bbox": [
-    145.67,
-    -16.985,
-    145.73,
-    -16.9205
-   ],
-   "note": "Lake Morris Road past the gate above the last driveway (gate on OpenStreetMap and plain on the Queensland aerial photo). Shut to cars 8pm to 8am since April 2021, open to walkers and cyclists at all hours (Tropic Now, 31 March 2021)."
-  }
- ]
+  ]
 }

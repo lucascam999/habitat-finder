@@ -1,52 +1,52 @@
 {
- "spotId": "wollangambe-ridge-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Wollangambe Entry Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Northern Fire Trail and the ridge part of the Wollangambe track, turning back before the drop to the river.",
-   "waypoints": [
-    [
-     150.36444,
-     -33.50541
+    "spotId": "wollangambe-ridge-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Wollangambe Entry Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Northern Fire Trail and the ridge part of the Wollangambe track, turning back before the drop to the river.",
+        "waypoints": [
+          [
+            150.36444,
+            -33.50541
+          ],
+          [
+            150.36583,
+            -33.50051
+          ],
+          [
+            150.36356,
+            -33.4948
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      },
+      {
+        "id": "west-track",
+        "label": "West track through the gully",
+        "mode": "walk",
+        "pick": "long",
+        "summary": "Down the ridge track, then onto the west track through wet forest, and back.",
+        "waypoints": [
+          [
+            150.36444,
+            -33.50541
+          ],
+          [
+            150.36492,
+            -33.49713
+          ],
+          [
+            150.36645,
+            -33.4997
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
     ],
-    [
-     150.36583,
-     -33.50051
-    ],
-    [
-     150.36356,
-     -33.4948
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  },
-  {
-   "id": "west-track",
-   "label": "West track through the gully",
-   "mode": "walk",
-   "pick": "long",
-   "summary": "Down the ridge track, then onto the west track through wet forest, and back.",
-   "waypoints": [
-    [
-     150.36444,
-     -33.50541
-    ],
-    [
-     150.36492,
-     -33.49713
-    ],
-    [
-     150.36645,
-     -33.4997
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
+    "noBestHabitat": true
   }
- ],
- "noBestHabitat": true
-}
