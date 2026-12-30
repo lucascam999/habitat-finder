@@ -74,6 +74,13 @@ test('recently: the rarest for the region are picked out, everyday ones wait for
   assert.deepEqual(run([{ id: 'a', radiusKm: 2, records: records.slice(0, 2) }], more)[1].best.map((b) => b.id), ['skink']);
 });
 
+test('recently: an animal people brought here is never picked out over a native one', () => {
+  const house = { ...skink, id: 'house', commonName: 'House Gecko', scientificName: 'Hemidactylus fictus', family: 'Gekkonidae' };
+  const more = { speciesById: new Map([...speciesById, ['house', house]]), profilesAt: () => new Map([['house', { share: 0.0001, p2: 0.05 }], ['skink', { share: 0.2, p2: 0.4 }]]) };
+  const row = run([{ id: 'a', radiusKm: 2, records: [rec('house', '2026-12-28', '20:00'), rec('skink', '2026-12-28', '11:00')] }], more)[1];
+  assert.deepEqual([row.best.map((b) => b.id), row.everything().map((g) => g.id)], [['skink'], ['skink', 'house']]);
+});
+
 test('recently: in See all a hidden find comes last and a threatened one keeps to its park', () => {
   const records = [rec('snake', '2026-12-28', '20:00', { obscured: true }), rec('snake', '2026-12-29', '01:00'), rec('snake', '2026-12-28', '21:00'), rec('rare', '2026-12-28', '21:05')];
   const all = run([{ id: 'a', radiusKm: 2, records }], { kmTo: () => 5 })[1].everything();

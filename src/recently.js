@@ -1,6 +1,6 @@
 // Recently, on Today (Lucas, 29 and 30 Dec 2026): the last 7 dates within the
 // search distance, one row each: the weather, the best score and the few coolest
-// or rarest finds for around there, with "See all" for the rest. Score and finds follow the animal filter. The score and weather
+// or rarest native finds for around there, with "See all" for the rest. Score and finds follow the animal filter. The score and weather
 // are for the outing picked (day or night), the finds are always both, each with
 // its time, place and distance. Closed it is one line.
 //
@@ -37,6 +37,8 @@ export const BEST = 3;
  * an animal counts against an exciting one. `unsure`: the same for an ID nobody has confirmed.
  */
 export const COOL = Object.freeze({ from: 0.9, plain: 0.5, unsure: 0.7 });
+/** Animals people brought to Australia and that live wild here: never picked out, however rarely one is reported. */
+const BROUGHT_HERE = /^(Rhinella|Hemidactylus|Indotyphlops)\b/;
 /** The kinds with a score of their own, in the order the kept files list them. By day there is none for frogs. */
 export const SCORED_KINDS = ['frogs', 'lizards', 'snakes'];
 /** Kept scores and past weather, by area (.github/workflows/recently.yml). */
@@ -163,14 +165,14 @@ export function findsOn({ dates, spots, feeds, speciesById, want = () => true })
 export function recentNights({ today, part, kind = 'all', kmTo = () => null, spots, feeds, speciesById, profilesAt, targets, want = () => true, parkOf = () => null, kept, weatherAt = () => null, scored = () => true }) {
   const dates = Array.from({ length: NIGHTS }, (_, i) => addDays(today, -1 - i));
   const finds = findsOn({ dates, spots, feeds, speciesById, want });
-  // Worth picking out first (0), then the everyday ones, then toads, then what has no species. Rarest first in each.
+  // Worth picking out first (0), then the everyday ones, then the ones people brought here, then what has no species. Rarest first in each.
   const rank = ({ r, sp, spot }) => {
     if (!sp) return [3, 0, 0, 0, 0]; // only narrowed down to a genus, or has no profile
     const profile = profilesAt(spot).get(sp.id);
     const interest = novelty(profile) * Math.sqrt(worthOf(sp, profile));
     const exciting = isNotable(sp, profile) || targets.has(sp.id);
     const cool = interest * (exciting ? 1 : COOL.plain) * (targets.has(sp.id) ? NOTABLE.target : 1) * (r.grade === 'research' ? 1 : COOL.unsure);
-    return [sp.family === 'Bufonidae' ? 2 : exciting || sp.threatened || interest >= COOL.from ? 0 : 1, -cool, r.obscured ? 1 : 0, r.nearWalk ? 0 : 1, 0];
+    return [BROUGHT_HERE.test(sp.scientificName) ? 2 : exciting || sp.threatened || interest >= COOL.from ? 0 : 1, -cool, r.obscured ? 1 : 0, r.nearWalk ? 0 : 1, 0];
   };
   return dates.map((date, i) => {
     const all = [...finds.get(date).values()].map((f) => ({ ...f, name: f.sp?.commonName ?? f.r.commonName ?? f.r.name, rank: rank(f) })).sort((a, b) => order(a.rank, b.rank));
