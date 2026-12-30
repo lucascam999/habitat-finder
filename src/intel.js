@@ -852,7 +852,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl)),
-      tipsLink(data['field-tips'], openTips), (boxEl = findBox()), el('h3', { class: 'in-listhead' }, 'Species list'), search, groups, fold,
+      tipsLink(data['field-tips'], openTips), quizLink(), (boxEl = findBox()), el('h3', { class: 'in-listhead' }, 'Species list'), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
     ];
@@ -1122,6 +1122,51 @@ export function renderIntel(root, data, ctx = {}) {
     if (sheet) sheet.scrollTop = 0;
   }
 
+  // Name that herp (Lucas, 31 Dec 2026; quiz.js). One node for as long as it is
+  // open, so a redraw, or a look at an animal's page, does not lose the question.
+  const quizLink = () => {
+    const b = el('button', { type: 'button', class: 'card ft-link' }, el('b', {}, 'Name that herp'), el('span', { class: 'meta' }, 'A photo quiz on the animals near you.'));
+    b.addEventListener('click', openQuiz);
+    return b;
+  };
+  let quizNode = null;
+  function quizView() {
+    const back = el('button', { type: 'button', class: 'in-back' }, '\u2039 Intel');
+    back.addEventListener('click', () => {
+      if (history.state?.quiz) { history.back(); return; }
+      history.replaceState(null, '', location.pathname + location.search);
+      state.quizView = false;
+      quizNode = null;
+      draw({ focus: true });
+    });
+    if (!quizNode) {
+      quizNode = el('div', {}, el('p', { class: 'meta', role: 'status' }, 'Getting the photos ready.'));
+      const node = quizNode;
+      import('./quiz.js').then(({ quizPage }) => {
+        const asks = (sp) => photosFor.get(sp.id)?.length && !notSought(sp.id);
+        const mine = near ? all.filter((sp) => near.has(sp.id) && asks(sp)) : [];
+        const some = mine.length >= 10;
+        node.replaceChildren(quizPage({
+          pool: some ? mine : all.filter(asks), where: some ? `near ${ctx.getStart().label}` : 'in Australia',
+          photosFor, profiles, pairs: data.lookalikes || [], venomOf: (id) => profiles.get(id)?.venom?.level, store, open
+        }));
+      }, () => {
+        if (quizNode === node) quizNode = null; // asked for again next time
+        node.replaceChildren(el('p', { class: 'card empty muted' }, 'The quiz needs signal the first time.'));
+      });
+    }
+    return [el('div', { class: 'qz-top' }, back, el('h2', { tabindex: '-1' }, 'Name that herp')), quizNode];
+  }
+  function openQuiz() {
+    const sheet = root.closest('.sheet');
+    state.listScroll = sheet?.scrollTop || 0;
+    state.quizView = true;
+    quizNode = null;
+    history.pushState({ quiz: true }, '', '#quiz');
+    draw({ focus: true });
+    if (sheet) sheet.scrollTop = 0;
+  }
+
   // Full life list: every species found on a walk, newest first.
   function lifeView() {
     const back = el('button', { type: 'button', class: 'in-back', 'aria-label': 'Back to all species' }, '\u2039 All species');
@@ -1189,6 +1234,10 @@ export function renderIntel(root, data, ctx = {}) {
     } else if (state.tipsView) {
       root.replaceChildren(...tipsView());
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
+    } else if (state.quizView) {
+      findNear();
+      root.replaceChildren(...quizView());
+      if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else if (state.lifeView) {
       root.replaceChildren(...lifeView());
       if (focus) { root.querySelector('h2')?.focus({ preventScroll: true }); showLast(); }
@@ -1204,7 +1253,7 @@ export function renderIntel(root, data, ctx = {}) {
     const sheet = root.closest('.sheet');
     const from = state.open; // set when a lookalike is opened from another species
     if (!from || back) state.pane = 'about'; // a lookalike opens on the tab he was on
-    if (!from && !back) state.listScroll = sheet?.scrollTop || 0;
+    if (!from && !back && !state.quizView) state.listScroll = sheet?.scrollTop || 0;
     state.open = id;
     state.swiped = null;
     history.pushState({ species: id, from: back ? null : from, back }, '', `#species=${id}`);
@@ -1216,9 +1265,11 @@ export function renderIntel(root, data, ctx = {}) {
     const m = location.hash.match(/^#species=([a-z0-9-]+)$/);
     const next = m && byId.has(m[1]) ? m[1] : null;
     const tipsNow = location.hash === '#tips';
-    if (next === state.open && tipsNow === Boolean(state.tipsView)) return;
+    const quizNow = location.hash === '#quiz';
+    if (next === state.open && tipsNow === Boolean(state.tipsView) && (next || quizNow === Boolean(state.quizView))) return;
     state.open = next;
     state.tipsView = tipsNow;
+    if (!next) state.quizView = quizNow; // still there under an animal opened from it
     if (!next) state.pushed = false;
     draw({ focus: true });
   });
@@ -1246,6 +1297,7 @@ export function renderIntel(root, data, ctx = {}) {
   const deep = location.hash.match(/^#species=([a-z0-9-]+)$/);
   if (deep && byId.has(deep[1])) state.open = deep[1];
   if (location.hash === '#tips' && data['field-tips']?.length) state.tipsView = true;
+  if (location.hash === '#quiz') state.quizView = true;
   draw();
   return {
     open,
@@ -1267,6 +1319,6 @@ export function renderIntel(root, data, ctx = {}) {
     // The life list for the Me tab, without Intel's back button. Rows open
     // the species overview here in Intel.
     lifeNodes: () => { life = allLife(inatRows()); return lifeView().slice(1); },
-    showLife: () => { state.open = null; state.tipsView = false; state.lifeView = true; draw(); }
+    showLife: () => { state.open = null; state.tipsView = false; state.quizView = false; state.lifeView = true; draw(); }
   };
 }
