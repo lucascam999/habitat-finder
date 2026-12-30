@@ -55,13 +55,14 @@ export function placesIn(regions) {
 }
 
 export const SORTS = [['season', 'Best time now'], ['near', 'Nearest first'], ['species', 'Most species']];
-/** @param {{region: object, km: number}[]} rows  @param {number} month  0 to 11 */
-export function sortRegions(rows, sort, month) {
+/** @param {{region: object, km: number}[]} rows  @param {number} month  0 to 11
+ *  @param {(region: object) => number} [speciesIn]  the species count shown for a region */
+export function sortRegions(rows, sort, month, speciesIn = (region) => region.counts.total) {
   const season = (r) => SEASONS.indexOf(seasonOf(r.region.season[month]));
   const by = {
     season: (a, b) => season(a) - season(b) || a.km - b.km,
     near: (a, b) => a.km - b.km,
-    species: (a, b) => b.region.counts.total - a.region.counts.total || a.km - b.km
+    species: (a, b) => speciesIn(b.region) - speciesIn(a.region) || a.km - b.km
   };
   return [...rows].sort(by[sort] || by.season);
 }

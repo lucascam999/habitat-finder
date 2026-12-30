@@ -40,7 +40,8 @@ function sections({ spotCount, speciesCount, warnings }) {
       list([
         ['Percentages', 'are the chance of finding at least one in about 2 hours of looking. Frogs 40% means about 4 trips in 10 would find a frog.'],
         ['Good, Fair or Poor', 'on Today and Plan is about the day or night across your whole area, not one spot. It compares it with past years.'],
-        ['Colours', 'go from red (don\u2019t bother) to green (go) and follow the score: 80 or more is Definitely go, 60 Good, 40 Fair, 20 Poor. Pick one animal and it gets its own score out of 100, with its chance beside it.']]),
+        ['Colours', 'go from red (don\u2019t bother) to green (go) and follow the score: 80 or more is Definitely go, 60 Good, 40 Fair, 20 Poor. Pick one animal and it gets its own score out of 100, with its chance beside it.'],
+        ['120 species', 'under the place name, or beside a spot or region, is how many kinds could live there, day and night, all year. It counts those on record and those the habitat suits, so nobody finds them all.']]),
       p('To see why a spot scored what it did, open it and tap any of its scores. They are all estimates, never a guarantee.')]],
     ['tabs', 'What each tab does', () => [list([
       ['Map', 'The best spots near you, numbered. The switch under Filter goes between day and night. Tap the coloured bush to see what grows there.'],

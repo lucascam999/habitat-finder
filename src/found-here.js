@@ -88,7 +88,9 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
     recorded: seen.length + inPark.length,
     park: inPark,
     threatened: [...threatened.values()].sort(byName),
-    expected
+    expected,
+    /** Every animal in the parts above, once each: the number shown for the spot. */
+    count: seen.length + inPark.length + threatened.size + expected.length
   };
 }
 
@@ -160,7 +162,7 @@ const partOf = (r) => (r.night ? 'After dark' : 'By day');
  * The section for a spot page. `park` is loadParkSpecies or null; the park
  * lists come a moment later and the section is drawn again with them.
  */
-export function foundCard({ spot, record, speciesById, park = null, suited = null, zones = null, photosOf = () => [], onOpenSpecies }) {
+export function foundCard({ spot, record, speciesById, park = null, suited = null, zones = null, photosOf = () => [], count = null, onOpenSpecies }) {
   if (opened.spot !== spot.id) { opened.spot = spot.id; opened.keys = new Set(); }
   const beside = spot.route.kind === 'public-road' && spot.methods.includes('road-cruise') ? 'road' : 'walk';
   const body = el('div', {});
@@ -227,5 +229,5 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
     draw(null);
     got.then((d) => draw(d, !d));
   } else draw(got);
-  return el('div', { class: 'card sd-section', 'data-found-here': '' }, el('div', { class: 'label' }, 'Species expected at this site'), body);
+  return el('div', { class: 'card sd-section', 'data-found-here': '', ...(count ? { 'data-count': count } : {}) }, el('div', { class: 'label' }, 'Species expected at this site'), body);
 }

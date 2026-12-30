@@ -77,7 +77,8 @@ import { stateOf, warningsUrl } from './states.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
-import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
+import { speciesWithin } from './species-range.js';
+import { placeKm, savedMark, setSpeciesCounts, speciesCountAt, speciesWords, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
 import { NIGHTS, readKept, RECENTLY_URL, recentlyCard, recentNights, SCORED_KINDS } from './recently.js';
 import { bestsFor, loadSpotBest } from './spot-best.js';
@@ -1384,6 +1385,7 @@ function openSpot(id, optionId, fit = true) {
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
     localRecord: localRecords(appData).get(id) || null,
+    speciesCount: speciesCountAt(id),
     parkSpecies: dataDir() === 'data' ? loadParkSpecies : null,
     suited: row ? Object.values(row.score.groups).flatMap((g) => g.species) : null,
     night: row?.score.night,
@@ -1623,6 +1625,24 @@ function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
 }
 
+/**
+ * How many species could turn up within the search distance (Lucas, 30 Dec 2026):
+ * the small number under the place name and by the distance slider, the same as
+ * Intel's My range list. It follows the ring while it is dragged.
+ */
+let speciesReach = { key: null, at: null };
+function sayReach(km = currentFilter.radiusKm) {
+  const o = currentFilter.origin || START;
+  const key = `${o.lat},${o.lng}`;
+  if (speciesReach.key !== key) speciesReach = { key, at: speciesWithin(appData, o, RADIUS_MAX) };
+  const n = speciesReach.at?.(km).size;
+  for (const [node, words] of [[document.querySelector('.place-species'), `${n} species`], [document.querySelector('.km-species'), `${n} species possible within ${km} km`]]) {
+    if (!node) continue;
+    node.hidden = !n; // not worked out this far from our spots
+    node.textContent = n ? words : '';
+  }
+}
+
 /** How you get around a spot: the length of the whole walk, or a drive. */
 const wayIn = (s) => (matchesMode(s, 'walk') ? `${s.difficulty.distanceKm} km walk` : 'road cruise');
 
@@ -1703,7 +1723,7 @@ function startPanel(data) {
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, homeBtn, gps, recent),
-    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), el('label', { class: 'km-type' }, radiusText, ' km')), radius);
+    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), el('label', { class: 'km-type' }, radiusText, ' km')), radius, el('p', { class: 'meta km-species', hidden: '' }));
   document.body.append(panel);
   const close = closeStart;
   place.setAttribute('aria-expanded', 'false');
@@ -2172,7 +2192,7 @@ function spotCard(p) {
       el('small', {}, `${p.km} km away \u00b7 ${wayIn(s)} \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
       ...(unsafe ? [el('small', { class: 'unsafe', 'data-unsafe': '' }, unsafe.text)] : []),
       ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${focus ? (focusTen(focus, row.score) ?? wholePct(focus.chance) / 10) * 10 : hundred(site.ten)}%` }))] : [])),
-    el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number));
+    el('span', { class: 'end' }, el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number), speciesWords(s.id) ? el('small', { class: 'sp-n' }, speciesWords(s.id)) : ''));
   card.addEventListener('click', () => openSpot(s.id));
   // On a laptop the mouse shows which pin a card is.
   card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mapCtl?.focusSpot(s.id, false); });
@@ -2483,7 +2503,6 @@ const RENDERERS = {
       lines: routeLines,
       openSpot: (id) => openSpot(id),
       kmTo,
-      inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
       getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: { 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point') }; },
       // The state of the nearest spot; none when that is too far off to say.
       getState: () => { const near = nearestSpot(); return near && near.km <= 300 ? near.state ?? 'NSW' : null; },
@@ -2649,6 +2668,7 @@ async function start() {
     });
     data = result.data;
     appData = data;
+    setSpeciesCounts(data.speciesCounts?.spots);
     alertsChecked = result.alertsChecked;
     alertStates = result.alertStates;
     sightingsChecked = result.sightingsChecked;
@@ -2667,6 +2687,7 @@ async function start() {
   }
 
   appData = data;
+  setSpeciesCounts(data.speciesCounts?.spots);
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
   const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
@@ -2753,6 +2774,7 @@ async function start() {
       scorer,
       bring: (f) => (areas ? bringFor(f) : null),
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
+      onReach: sayReach,
       onZoneTap: (info) => {
         if (walkMap?.isOpen()) return;
         if (document.body.dataset.view === 'spot') { zoneToast(info); return; }
@@ -2766,7 +2788,8 @@ async function start() {
         currentFilter = f;
         keepFilter(f);
         const place = document.getElementById('place-btn');
-        if (place) place.replaceChildren(shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`));
+        if (place) place.replaceChildren(el('span', { class: 'place-name' }, shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`)), el('span', { class: 'place-species', hidden: '' }));
+        sayReach();
         document.getElementById('gps-btn')?.classList.toggle('on', f.origin.name === 'My location');
         showRadius(f.radiusKm);
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);

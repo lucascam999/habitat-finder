@@ -14,7 +14,7 @@ import { CLEAN_BOOTS } from './cautions.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { allSources, longestFang, venomGuide, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
-import { speciesNear } from './species-range.js';
+import { speciesNear, speciesWithin } from './species-range.js';
 import { rangeBox, loadRangeMaps } from './range-map.js';
 import { mountSwipe } from './pull.js';
 import { taxonMap } from './scoring/local.js';
@@ -440,10 +440,8 @@ export function renderIntel(root, data, ctx = {}) {
   let near = null;
   function findNear() {
     const start = ctx.getStart?.();
-    near = speciesNear(data['species-ranges'], start, start?.radiusKm);
+    near = speciesWithin(data, start, start?.radiusKm)?.(start.radiusKm) ?? null;
     findAreas(start);
-    if (!near) return;
-    for (const [id, spots] of spotsFor) if ([...spots.values()].some((s) => ctx.inRange?.(s))) near.add(id);
   }
   // Where to list animals from (Lucas, 30 Dec 2026): his range, the region or
   // the state round the start point, or everywhere. Only the ones that can be

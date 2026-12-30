@@ -208,10 +208,18 @@ export function createScorer(data, opts = {}) {
     }
     return { score: scoreOn(spot, day, inputs, rec) };
   }
+  function listedAt(spot, rec) {
+    if (!listed.has(spot.id)) listed.set(spot.id, spotSpecies({ spot, profiles: profilesAt(spot), local: rec.local, herpTotal: rec.herpTotal, threatened, habitat: habitatFor(spot), speciesGroup, runoff: runoff.has(spot.id), lift }));
+    return listed.get(spot.id);
+  }
+  /** The species a spot is scored on, whatever the day: [{speciesId, likelihood}], or null without records. */
+  function suitedAt(spot) {
+    const rec = recordsFromFile(fileRecords.get(spot.id));
+    return rec ? listedAt(spot, rec).map(({ t }) => t).filter((t) => groupModels.has(t.group)) : null;
+  }
   /** A spot's score on a date, from weather inputs and records already in hand. */
   function scoreOn(spot, day, inputs, rec) {
-    if (!listed.has(spot.id)) listed.set(spot.id, spotSpecies({ spot, profiles: profilesAt(spot), local: rec.local, herpTotal: rec.herpTotal, threatened, habitat: habitatFor(spot), speciesGroup, runoff: runoff.has(spot.id), lift }));
-    const score = scoreSpot({ listed: listed.get(spot.id), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs, rec.local), recent: recentAt(fresh, spot.id, day, (id) => speciesGroup.get(id)), lift });
+    const score = scoreSpot({ listed: listedAt(spot, rec), spot, groupModels: modelsAt(spot, day), profiles: profilesAt(spot), inputs, date: day, local: rec.local, herpTotal: rec.herpTotal, calibration, threatened, habitat: habitatFor(spot), speciesGroup, mix: mixFor(spot), runoff: runoff.has(spot.id), searched: searchedAt(spot.id, inputs, rec.local), recent: recentAt(fresh, spot.id, day, (id) => speciesGroup.get(id)), lift });
     return { ...score, region: regionAt(spot)?.id ?? null };
   }
   /**
@@ -670,5 +678,5 @@ export function createScorer(data, opts = {}) {
 
   /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
   const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
-  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, wholeNight, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
+  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, wholeNight, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, suitedAt, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
 }
