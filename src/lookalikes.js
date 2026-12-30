@@ -1,6 +1,7 @@
 // Lookalikes on each Intel species page: the two animals side by side with a
 // ring on the one thing to check, then the other differences. Pairs live in data/lookalikes.json; one
 // record serves both pages, with the open species always on the left.
+import { sciName } from './species-link.js';
 import { VIEW, openViewer, photoCredit, photoUrl, zoomTo } from './species-photos.js';
 
 /** Pairs for one species, turned so it comes first. */
@@ -58,7 +59,7 @@ function side(sp, s, photos) {
   const photo = photos?.[at];
   const open = photo && el('button', { type: 'button', class: 'lk-open', 'aria-label': `${sp.commonName}. See the whole photo` }, framed(sp, photo, s));
   open?.addEventListener('click', () => openViewer(sp, photos, at));
-  return el('figure', {}, open, el('figcaption', {}, el('b', {}, sp.commonName), el('span', { class: 'lk-says' }, s.says), photo ? photoCredit(photo, sp) : null));
+  return el('figure', {}, open, el('figcaption', {}, el('b', {}, sp.commonName, sciName(sp.id, { block: true })), el('span', { class: 'lk-says' }, s.says), photo ? photoCredit(photo, sp) : null));
 }
 
 /** Said on every pair with a snake in it. A match is never a reason to relax. */

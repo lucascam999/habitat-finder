@@ -580,6 +580,7 @@ export function renderIntel(root, data, ctx = {}) {
       return el('li', { class: 'in-row nx-row' }, thumb(sp, photosFor.get(r.id)?.[0]),
         el('span', { class: 'in-row-body' },
           el('span', { class: 'in-row-top' }, b, heard ? el('span', { class: 'in-life heard' }, 'Heard') : null, statusTag(sp)),
+          el('span', { class: 'meta in-sci' }, sp.scientificName),
           walk ?? el('span', { class: 'nx-park' }, r.park ?? `Somewhere ${within}`),
           el('span', { class: 'meta' }, r.wait)),
         el('b', { class: 'nx-pct' }, pct(r.chance)));
@@ -620,6 +621,7 @@ export function renderIntel(root, data, ctx = {}) {
         thumb(r.sp, photosFor.get(r.sp.id)?.[0]),
         el('span', { class: 'in-row-body' },
           el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName), statusTag(r.sp)),
+          el('span', { class: 'meta in-sci' }, r.sp.scientificName),
           targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (by day)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
           monthStrip(r, nowMonth)));
       b.addEventListener('click', () => { listed('data-peak-id', boxEl); open(r.sp.id); });

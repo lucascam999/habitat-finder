@@ -82,11 +82,11 @@ test('recently: See all lists every find of a date, stays open through a redraw,
   const errors = await openToday(page, null, false, null, [['21:10', 'perons-tree-frog'], ['20:05', 'perons-tree-frog'], ['12:00', 'eastern-water-dragon'], ['22:00', 'golden-crowned-snake']]);
   await page.locator('[data-recently] summary').click();
   const row = page.locator('[data-recently] .l7-row').first();
-  await expect(row.locator('.l7-finds > li').first()).toContainText('Golden-crowned Snake 10:00pm');
+  await expect(row.locator('.l7-finds > li').first()).toContainText('Golden-crowned Snake Cacophis squamulosus10:00pm');
   await expect(row).not.toContainText('Eastern Water Dragon');
   await row.locator('[data-see-all]').click();
   await expect(row.locator('[data-all-finds] > li')).toHaveCount(3);
-  await expect(row.locator('[data-all-finds]')).toContainText("Peron's Tree Frog, 2 finds");
+  await expect(row.locator('[data-all-finds]')).toContainText("Peron's Tree Frog Pengilleyia peronii, 2 finds");
   await page.locator('#tab-tonight [data-when="day"]').click();
   await expect(row.locator('[data-all-finds]')).toBeVisible();
   await row.locator('[data-see-all]').click();

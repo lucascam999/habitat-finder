@@ -4,6 +4,7 @@
 import { targetMark } from './marks.js';
 import { levelTag } from './status.js';
 import { photoUrl } from './species-photos.js';
+import { sciName } from './species-link.js';
 import { chanceText } from './scoring/view.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -39,6 +40,7 @@ export function speciesPics(species, { photosOf = () => [], onOpenSpecies } = {}
     const b = el('button', { type: 'button', class: 'why-sp', 'data-notable': s.id },
       picture(s.name, photosOf(s.id)[0]),
       el('span', { class: 'why-name' }, targetMark(s.id), s.name, s.level ? levelTag(s.level) : null),
+      sciName(s.id, { block: true }),
       el('b', s.go ? { class: `go-${s.go.level}`, title: `${s.go.word}: ${s.go.why}` } : {}, chanceText(s)),
       s.threatened ? el('small', {}, 'threatened, area level only') : null);
     b.addEventListener('click', () => onOpenSpecies?.(s.id));
