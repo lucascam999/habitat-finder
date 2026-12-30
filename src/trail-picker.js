@@ -2,6 +2,7 @@
 // tap the arrow for the whole list, A to Z. Stands in for a <select>: it has a
 // value and fires "change" when a person picks something.
 import { searchSpots, searchText } from './spot-search.js';
+import { isWide } from './wide.js';
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -76,7 +77,7 @@ export function trailPicker({ rows, first = [], other = null, value = '', name =
     const view = globalThis.visualViewport;
     const bottom = view ? view.offsetTop + view.height : innerHeight;
     const dock = document.querySelector('.dock')?.getBoundingClientRect();
-    const floor = dock?.height && dock.top < bottom ? dock.top : bottom;
+    const floor = dock?.height && !isWide() && dock.top < bottom ? dock.top : bottom;
     const room = () => floor - input.getBoundingClientRect().bottom - 16;
     if (room() < 260) node.scrollIntoView({ block: 'start' });
     list.style.maxHeight = `${Math.max(140, Math.min(380, room()))}px`;

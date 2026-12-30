@@ -1,6 +1,8 @@
 // A mouse and a keyboard, for laptops (Lucas, 30 Dec 2026). Rows that slide
 // sideways under a finger could not be moved with a mouse at all, and the page
 // did not answer to the arrow or Page Down keys. A finger never comes here.
+import { isWide } from './wide.js';
+
 const FAR = 6; // px before a press is a drag and not a click
 
 const slides = (n) => n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX);
@@ -69,7 +71,8 @@ function keys(sheet, bars) {
     if (at && at !== document.body && !onBar) return;
     if (onBar && e.key === ' ') return; // presses the button
     if (document.querySelector('.help, .welcome, .find, dialog[open], .wk-panel, .recce-panel, .target-panel:not([hidden])')) return;
-    const by = keyScroll(e.key, sheet.clientHeight - bars.reduce((n, b) => n + b.offsetHeight, 0), e.shiftKey);
+    // On a big screen the bars sit beside the page, not over it.
+    const by = keyScroll(e.key, sheet.clientHeight - (isWide() ? [] : bars).reduce((n, b) => n + b.offsetHeight, 0), e.shiftKey);
     if (by === null) return;
     e.preventDefault();
     if (Number.isFinite(by)) sheet.scrollBy({ top: by, behavior: e.repeat ? 'auto' : 'smooth' });
