@@ -13,6 +13,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Herp Finder">
   <script>
+    // Offline saving (src/offline.js) goes by the browser's list of files this page loaded.
+    // It stops at 250 unless asked, so any file after that was missing from the saved copy.
+    try { performance.setResourceTimingBufferSize(5000); } catch (e) { /* old browser */ }
     // Pick light or dark before the first paint. The rest is in src/theme.js.
     (function () {
       var c = null;
@@ -27,7 +30,6 @@
   <link rel="stylesheet" href="src/intel.css">
   <link rel="stylesheet" href="src/explore.css">
   <link rel="stylesheet" href="src/polish.css">
-  <link rel="stylesheet" href="src/wide.css">
   <script type="module" src="src/main.js"></script>
 </head>
 <body>

@@ -39,6 +39,12 @@ test('pages keep to the middle and the ideal weather chart fits on the screen', 
   }
 });
 
+test('the list of files an offline copy is made from has every script', async ({ page }) => {
+  // The browser keeps 250 names unless asked for more, and the app loads more than that.
+  const n = await page.evaluate(() => performance.getEntriesByType('resource').length);
+  expect(n).toBeGreaterThan(250);
+});
+
 test('each tab keeps its own place, and the keyboard scrolls it', async ({ page }) => {
   await tab(page, 'Today');
   await expect(page.locator('#tab-tonight .bt-svg')).toBeVisible();
