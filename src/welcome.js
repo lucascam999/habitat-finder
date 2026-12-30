@@ -21,7 +21,7 @@ export function showWelcome(o) {
     el('div', { class: 'card' },
       el('img', { src: 'icons/logo.svg', alt: '', width: '44', height: '44' }),
       el('h2', {}, 'Welcome to Herp Finder'),
-      el('p', {}, 'Find out when and where to look for wild frogs, snakes and lizards, by day or after dark, across NSW, the ACT, Victoria, Queensland, South Australia and Western Australia.'),
+      el('p', {}, 'Find out when and where to look for wild frogs, snakes and lizards, by day or after dark, across NSW, the ACT, Victoria, Queensland, South Australia, Tasmania and Western Australia.'),
       el('div', { class: 'label' }, 'Where do your trips start from?'),
       gps, input, results, status,
       el('p', { class: 'meta' }, 'This is your home. You can change it on Me.'), skip));
