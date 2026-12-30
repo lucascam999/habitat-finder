@@ -9,7 +9,7 @@
 import { onReturn } from './away.js';
 import { frogMatcher, frogidRows, readFrogid } from './frogid.js';
 import { photoGallery, photoUrl } from './species-photos.js';
-import { lookalikeCards } from './lookalikes.js';
+import { lookalikeCards, lookalikeRow } from './lookalikes.js';
 import { CLEAN_BOOTS } from './cautions.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { allSources, longestFang, venomGuide, venomNote } from './venom.js';
@@ -773,7 +773,7 @@ export function renderIntel(root, data, ctx = {}) {
     const tips = speciesTips(id, data['field-tips'], { weather, day: byDay, place: ctx.getStart?.()?.label });
     // Some day-group lizards are also out around dark.
     const whenNow = sp.activity === 'nocturnal' ? 'tonight' : sp.activity === 'diurnal' ? 'today' : 'today or tonight';
-    const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
+    const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open, venomOf: (other) => profiles.get(other)?.venom?.level });
     const ways = (p.how?.methods || []).filter((m) => m !== 'not-a-field-target');
     const methods = ways.length ? el('div', { class: 'in-tags' }, ...ways.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
@@ -846,6 +846,15 @@ export function renderIntel(root, data, ctx = {}) {
       head.focus({ preventScroll: true });
       venomPart.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
+    const alike = lookalikeRow(sp, data.lookalikes, { byId, photosFor, go: () => {
+      show('identify');
+      const part = pairs[0].closest('.in-sec');
+      part.classList.add('in-alike');
+      const head = part.querySelector('h3');
+      head.tabIndex = -1;
+      head.focus({ preventScroll: true });
+      part.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    } });
     const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
       el('p', {}, el('b', {}, v.title)),
       el('p', {}, el('b', {}, 'A bite: '), v.bite),
@@ -856,7 +865,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('div', { class: 'in-title' },
         el('div', { class: 'in-name' }, el('h2', { tabindex: '-1' }, sp.commonName), statusTag(sp)),
         el('div', { class: 'meta' }, el('i', {}, sp.scientificName), levelOf(sp) ? ` · ${LEVEL_NAME[levelOf(sp)]}` : '')),
-      venom,
+      alike, venom,
       el('div', { class: 'in-actions' }, targetBtn),
       lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),

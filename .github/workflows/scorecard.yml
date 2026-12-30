@@ -3,8 +3,8 @@ name: Scorecard
 # Do the app's chances come true? Every afternoon this saves what the app says
 # for tonight and tomorrow, before anyone goes out. On Mondays it compares
 # saved days with the finds posted since (scripts/scorecard/). Everything goes
-# on the `scorecard` branch: no commit to main, no deploy, nothing shown in the
-# app, and no score changes by itself. No AI, no secrets and nobody's walks.
+# on the `scorecard` branch: no commit to main, no deploy, and no score changes
+# by itself. The app shows only the saved chances, in How did we go? (recently.yml). No AI, no secrets and nobody's walks.
 #
 # Set for 3:07pm Sydney because GitHub starts this repo's scheduled jobs 30 to
 # 50 minutes late, and a save that starts after 7pm leaves tonight out.

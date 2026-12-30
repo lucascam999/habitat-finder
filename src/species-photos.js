@@ -47,10 +47,11 @@ export const captionFor = (photo) => (photo.shows ? `Look for: ${photo.shows}` :
  * Where to put a photo in the 4:3 frame so the feature fills it, in percent of
  * the frame. Kept inside the photo, so no blank edge shows.
  * @param {number[]} focus  across, down and width, in percent of the photo
+ * @param {number} [tall]  the frame's height over its width
  */
-export function zoomTo([across, down, width], w, h) {
-  const cutH = Math.min((width / 100) * w * 0.75, h);
-  const cutW = cutH / 0.75;
+export function zoomTo([across, down, width], w, h, tall = 0.75) {
+  const cutH = Math.min((width / 100) * w * tall, h);
+  const cutW = cutH / tall;
   const start = (at, size, cut) => Math.min(Math.max(0, (at / 100) * size - cut / 2), size - cut);
   return { width: (w / cutW) * 100, left: (-start(across, w, cutW) / cutW) * 100, top: (-start(down, h, cutH) / cutH) * 100 };
 }
@@ -101,7 +102,7 @@ export function photoGallery(sp, photos) {
 }
 
 /** Full screen, uncropped, swipe between views. The phone's back button closes it. */
-function openViewer(sp, photos, start, onMove) {
+export function openViewer(sp, photos, start, onMove = () => {}) {
   let index = start;
   const track = el('div', { class: 'pv-track', tabindex: '0', 'aria-label': 'Photos, swipe or use the arrow keys' }, ...photos.map((p) => el('figure', { class: 'pv-slide' },
     el('img', { src: photoUrl(p, 'large'), alt: altFor(p, sp), decoding: 'async' }),

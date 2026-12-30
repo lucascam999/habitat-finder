@@ -54,15 +54,24 @@ jobs:
           fi
       - name: Keep today's scores and the last nights' weather
         run: node scripts/recently.mjs --dir "$PUB/areas"
+      # The chances the scorecard saved before each date, for How did we go? (src/how-went.js). They
+      # run about 10 minutes earlier; one still running is picked up tomorrow. Without them the page says so.
+      - name: The animal chances given before the last nights
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 --branch scorecard "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/scorecard"
+          node scripts/recently-chances.mjs --from "$RUNNER_TEMP/scorecard/predictions" --dir "$PUB/chances"
+        continue-on-error: true
       - name: Publish to the recently branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$PUB"
-          printf 'Scores Herp Finder gave before each night and day (s), ones worked out afterwards where none was kept (b), and the weather they had (w), written by .github/workflows/recently.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/, CC BY 4.0), averaged by us from forecasts by ECMWF (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0) and the UK Met Office (CC BY-SA 4.0). Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n' > README.md
+          printf 'Scores Herp Finder gave before each night and day (s), ones worked out afterwards where none was kept (b), and the weather they had (w). chances/ holds the chance of each animal as saved before each date (thousandths), split from the scorecard branch. Written by .github/workflows/recently.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/, CC BY 4.0), averaged by us from forecasts by ECMWF (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0) and the UK Met Office (CC BY-SA 4.0). Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n' > README.md
           git init -q -b recently
           git config user.name "habitat-finder-recently"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add areas README.md
+          git add -A
           git commit -qm "Recently $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" recently

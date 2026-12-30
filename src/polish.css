@@ -395,6 +395,44 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .l7-finds { list-style: none; margin: 7px 0 0; padding: 0; font-size: 0.88rem; line-height: 1.5; }
 .l7-finds li + li { margin-top: 3px; }
 .l7 a { color: var(--accent); }
+.l7-how { display: block; width: 100%; min-height: 48px; margin: 10px 0 12px; padding: 9px 14px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft); color: var(--on-accent-soft); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.l7-how small { display: block; margin-top: 1px; font-size: 0.78rem; font-weight: 400; }
+
+/* How did we go? (src/how-went.js), over the app like the help page. */
+.hw .card { margin: 0 0 12px; }
+.hw h3 { margin: 0; font-size: 1.02rem; }
+.hw p { margin: 4px 0 0; font-size: 0.88rem; }
+.hw .help-body > p { margin: 0 4px 10px; font-size: 0.78rem; }
+.hw-date { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 12px; text-align: center; }
+.hw-date .meta { margin: 0; }
+.hw-go { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--accent); font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.hw-go:disabled { opacity: 0.35; cursor: default; }
+.hw-head { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+.hw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.hw-two > div { padding: 11px 12px; border-radius: 14px; background: var(--panel-2); }
+.hw-two b { display: block; font-size: 1.7rem; line-height: 1.1; }
+.hw-two span { display: block; margin-top: 3px; font-size: 0.79rem; line-height: 1.35; color: var(--text-soft); }
+.hw-n { color: var(--go); }
+.hw-an { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+.hw-an:first-child { border: 0; padding-top: 2px; }
+.hw-an:last-child { padding-bottom: 2px; }
+.hw-an > div { flex: 1; min-width: 0; }
+.hw-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.hw-an .hw-row b { flex: none; color: var(--hw); }
+.hw-ic { flex: none; width: 26px; height: 26px; }
+.hw-ic circle { fill: var(--hw); }
+.hw-ic path { fill: none; stroke: var(--panel); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hw-right { --hw: var(--go-4); }
+.hw-mixed { --hw: var(--go-2); }
+.hw-wrong { --hw: var(--coral); }
+.hw-unknown { --hw: var(--muted); }
+.hw .hw-miss { border-left: 4px solid var(--coral); }
+.hw-list { list-style: none; margin: 6px 0 0; padding: 0; font-size: 0.88rem; line-height: 1.42; }
+.hw-list li { padding: 9px 0; border-top: 1px solid var(--line); }
+.hw-list li:first-child { border: 0; }
+.hw-list li:last-child { padding-bottom: 0; }
+.hw .hw-wait { margin: 40px 0; font-size: 0.95rem; text-align: center; color: var(--muted); }
+.hw-said { flex: none; }
 
 /* Snakebite help (src/snakebite.js): the button on the map, a spot page and a walk, then the page. */
 .snakebite-btn { display: none; position: fixed; z-index: 4; right: 12px; top: calc(var(--topbar-h) + 72px + env(safe-area-inset-top)); height: 40px; padding: 0 14px; border: 1.5px solid var(--st-e); border-radius: 20px; background: var(--panel); color: var(--alert-text); font: inherit; font-size: 0.82rem; font-weight: 700; box-shadow: 0 4px 14px var(--shadow); cursor: pointer; }

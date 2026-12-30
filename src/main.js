@@ -22,7 +22,7 @@ import { NEW_VERSION_MS, newerVersion, onReturn } from './away.js';
 import { mountPull } from './pull.js';
 import { mountMouse } from './mouse.js';
 import { ROCK_COLOURS } from './rock.js';
-import { dayText, localIso } from './sydney-time.js';
+import { addDays, dayText, localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
 import { mountSplit } from './split.js';
 import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, useSpecies, useSaved, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates } from './spot-filter.js';
@@ -81,10 +81,11 @@ import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
-import { readKept, RECENTLY_URL, recentlyCard, recentNights, SCORED_KINDS } from './recently.js';
+import { NIGHTS, readKept, RECENTLY_URL, recentlyCard, recentNights, SCORED_KINDS } from './recently.js';
 import { bestsFor, loadSpotBest } from './spot-best.js';
 import { scoreBoxes } from './spot-scores.js';
 import { bestShown, closeBest, openBest } from './best-screen.js';
+import { chancesUrl, closeHow, howShown, howWent, openHow, REACH_KM, readChances } from './how-went.js';
 import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay, averageRows } from './scoring/average-times.js';
 import { runs, spanText } from './scoring/times.js';
@@ -177,15 +178,17 @@ function openSpecies(id) {
   if (!intelApi) return;
   const tab = document.body.dataset.view;
   const best = bestShown(); // tapped on a spot's best potential score screen, which comes back with it
+  const how = howShown(); // and so does How did we go?
   closeBest();
+  closeHow();
   if (tab !== 'intel') {
-    speciesFrom = { tab, best, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+    speciesFrom = { tab, best, how, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
   }
   intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
   showTab('intel');
 }
 function backFromSpecies() {
-  const { tab, top, folds, spotFrom, search, route, best } = speciesFrom;
+  const { tab, top, folds, spotFrom, search, route, best, how } = speciesFrom;
   speciesFrom = null;
   const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
   if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; fromSearch = search; } else if (REGION_HASH.test(location.hash)) openRegionLink();
@@ -196,6 +199,7 @@ function backFromSpecies() {
     if (now.length === folds.length) now.forEach((d, i) => { d.open = folds[i]; });
     document.getElementById('sheet').scrollTop = top;
     if (best && openSpotId) showBest(openSpotId, best);
+    if (how) showHow(how);
   });
 }
 
@@ -727,11 +731,11 @@ function timesCard(all, savedSpots) {
 const recentlyState = { open: false };
 const keptAreas = new Map(); // area id -> its file, null while it is coming or could not be had
 function askKept(ids) {
-  if (!location.hostname.endsWith('github.io') || dataDir() !== 'data') return;
+  if (!location.hostname.endsWith('github.io') || dataDir() !== 'data') return null;
   const fresh = ids.filter((id) => !keptAreas.has(id));
-  if (!fresh.length) return;
+  if (!fresh.length) return null;
   for (const id of fresh) keptAreas.set(id, null);
-  Promise.all(fresh.map((id) => fetchJson(`${RECENTLY_URL}areas/${id}.json`).then((f) => keptAreas.set(id, f), () => {}))).then(() => {
+  return Promise.all(fresh.map((id) => fetchJson(`${RECENTLY_URL}areas/${id}.json`).then((f) => keptAreas.set(id, f), () => {}))).then(() => {
     const at = tonightRoot?.querySelector('[data-recently]');
     if (at) at.replaceWith(recently() ?? '');
   });
@@ -760,8 +764,44 @@ function recently() {
       parkOf: (s) => parks.get(s.accessId) ?? null, weatherAt: scorer.pastWeatherAt,
       scored: scores ? (s) => matchesMode(s, f.mode) : null
     });
-    return recentlyCard({ rows, part, scores, kind: kind?.label ?? null, spots: spots.length, read: spots.filter((s) => read.has(s.id)).length, state: recentlyState, checked: checkedWords(newSightings, sightingsChecked)?.text ?? '', mark: (id) => targetMark(id, starred) });
+    return recentlyCard({ rows, part, scores, kind: kind?.label ?? null, spots: spots.length, read: spots.filter((s) => read.has(s.id)).length, state: recentlyState, checked: checkedWords(newSightings, sightingsChecked)?.text ?? '', mark: (id) => targetMark(id, starred), onHow: read.size ? () => showHow({ date: addDays(scorer.date, -1), part: part === 'day' ? 'day' : 'night' }) : null });
   } catch (err) { console.warn('[habitat-finder] recently', err); return null; }
+}
+
+/**
+ * "How did we go?" (src/how-went.js): a past night or day against what was posted.
+ * Over REACH_KM however short the search is: near home there are often no finds at
+ * all on a night, and this judges the scores, it doesn't pick where to go.
+ */
+const keptChances = new Map(); // "date/area" -> its file
+function showHow(start) {
+  try {
+    const origin = currentFilter.origin || START;
+    const radiusKm = Math.max(REACH_KM, currentFilter.radiusKm || 0);
+    const inReach = () => appData.spots.filter((s) => kmBetween(origin, s.location) <= radiusKm);
+    const ids = areas?.areasOf(inReach().map((s) => s.id)) ?? [];
+    const live = location.hostname.endsWith('github.io') && dataDir() === 'data';
+    const parks = new Map((appData.access ?? []).map((a) => [a.id, a.npwsPark ?? null]));
+    const targets = new Set(starred);
+    openHow({
+      start, dates: Array.from({ length: NIGHTS }, (_, i) => addDays(scorer.date, -1 - i)),
+      load(date) {
+        const fresh = live ? ids.filter((id) => !keptChances.has(`${date}/${id}`)) : [];
+        const away = areas?.waiting(ids) ?? [];
+        const kept = askKept(ids);
+        // A failed one is asked for again next time: it may only have been the signal.
+        return fresh.length || away.length || kept ? Promise.all([kept, away.length ? areas.bring(away) : null,
+          ...fresh.map((id) => fetchJson(chancesUrl(date, id)).then((f) => { keptChances.set(`${date}/${id}`, f); }, () => {}))]) : null;
+      },
+      work: (date, part) => ({
+        h: howWent({ today: scorer.date, date, part, spots: inReach().filter((s) => !isLight(s)), feeds: appData.sightings ?? [], speciesById, targets, parkOf: (s) => parks.get(s.accessId) ?? null,
+          kept: readKept([...keptAreas.values()].filter(Boolean)), chances: readChances(ids.map((id) => keptChances.get(`${date}/${id}`)).filter(Boolean)) }),
+        where: `within ${radiusKm} km of ${{ 'My location': 'you', Home: 'home' }[origin.name] || shortName(origin.name || 'your start point')}`,
+        part: ids.some((id) => areas && !areas.here.has(id)), checked: checkedWords(newSightings, sightingsChecked)?.text ?? '', mark: (id) => targetMark(id, starred)
+      })
+    });
+    checkBack();
+  } catch (err) { console.warn('[habitat-finder] how did we go', err); }
 }
 
 function drawTonight() {
@@ -2530,7 +2570,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#snakebite .help-x'), tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#snakebite .help-x'), tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.

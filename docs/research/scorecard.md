@@ -1,6 +1,6 @@
 # Do the chances come true? (28 Dec 2026)
 
-An ongoing check that runs by itself in the background, with no AI and nothing on screen. It reports; it never changes a score.
+An ongoing check that runs by itself in the background, with no AI. The app shows only the saved chances, in "How did we go?"; the verdicts below stay off screen. It reports; it never changes a score.
 
 ## What runs
 
