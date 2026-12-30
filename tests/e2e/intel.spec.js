@@ -664,3 +664,91 @@ test('First aid steps on a snake opens the snakebite part of the ? page, as plai
   await page.keyboard.press('Escape');
   await expect(page.locator('#help')).toHaveCount(0);
 });
+
+/** A real finger: down, along in steps, up. */
+async function finger(page) {
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at });
+  return async (x, y, dx, dy = 0, { steps = 8, hold = 0, up = true } = {}) => {
+    await touch('touchStart', { x, y });
+    for (let i = 1; i <= steps; i++) await touch('touchMove', { x: x + (dx * i) / steps, y: y + (dy * i) / steps });
+    if (hold) await page.waitForTimeout(hold);
+    if (up) await touch('touchEnd');
+  };
+}
+const openName = (page) => page.locator('#tab-intel > .in-title h2');
+const listNames = (page) => page.locator('#tab-intel .in-list:not(.pk-card *) .in-row .name').allTextContents();
+
+test('swiping a species page goes through the list as it is filtered and sorted', async ({ page }) => {
+  await openIntel(page);
+  await page.locator('#tab-intel .in-groups').getByRole('button', { name: 'Snakes' }).click();
+  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.getByLabel('Sort species by').selectOption('family');
+  const names = await listNames(page);
+  expect(names.length).toBeGreaterThan(12);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').first().click();
+  await expect(openName(page)).toHaveText(names[0]);
+  await pane(page, 'Season');
+  const swipe = await finger(page);
+  const y = 560;
+  // Down the page a little: the next one opens at its top, on the same tab.
+  await page.locator('#sheet').evaluate((s) => { s.scrollTop = 300; });
+  await swipe(330, y, -260);
+  await expect(openName(page)).toHaveText(names[1]);
+  expect(await page.locator('#sheet').evaluate((s) => s.scrollTop)).toBe(0);
+  await expect(page.locator('[data-intel-pane="season"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.swipe-page')).toHaveCount(0);
+  await swipe(80, y, 260);
+  await expect(openName(page)).toHaveText(names[0]);
+  // Nothing before the first: it springs back. Nor does a small nudge or a scroll turn the page.
+  await swipe(80, y, 260);
+  await swipe(330, y, -60, 0, { hold: 200 });
+  await swipe(330, y, -120, -300);
+  await page.waitForTimeout(400);
+  await expect(openName(page)).toHaveText(names[0]);
+  await expect(page.locator('.swipe-page')).toHaveCount(0);
+  // Quickly, several in a row, without waiting for each to land.
+  for (let i = 0; i < 12; i++) await swipe(330, y, -260, 0, { steps: 4 });
+  await expect(openName(page)).toHaveText(names[12]);
+  await expect(page).toHaveURL(/#species=/);
+  // One back leads to the list, at the animal he stopped on.
+  await page.goBack();
+  await expect(page.getByRole('searchbox', { name: 'Search species' })).toBeVisible();
+  await expect(page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(12)).toBeInViewport({ ratio: 1 });
+});
+
+test('photos keep their own swipe, and arrow keys turn the page', async ({ page }) => {
+  await openIntel(page);
+  const names = await listNames(page);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(1).click();
+  const swipe = await finger(page);
+  const photo = await page.locator('#tab-intel .ph-track').boundingBox();
+  await swipe(330, photo.y + 100, -260);
+  await expect(page.locator('#tab-intel .ph-dot').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(openName(page)).toHaveText(names[1]);
+  await page.keyboard.press('ArrowRight');
+  await expect(openName(page)).toHaveText(names[2]);
+  await page.keyboard.press('ArrowLeft');
+  await expect(openName(page)).toHaveText(names[1]);
+  await expect(page.locator('#tab-intel .ph-dot').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(openName(page)).toHaveText(names[0]);
+});
+
+test('swiping from a target goes through the targets, also after taking one off', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['bandy-bandy', 'southern-death-adder', 'golden-crowned-snake'])));
+  await openIntel(page);
+  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.locator('[data-filter="targets"]').click();
+  const names = await listNames(page);
+  expect(names.length).toBeGreaterThan(2);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').first().click();
+  await page.locator('.in-target').click();
+  await expect(page.locator('.in-target')).toHaveAttribute('aria-pressed', 'false');
+  const swipe = await finger(page);
+  await swipe(330, 600, -260);
+  await expect(openName(page)).toHaveText(names[1]);
+  await swipe(330, 600, -260);
+  await expect(openName(page)).toHaveText(names[2]);
+});

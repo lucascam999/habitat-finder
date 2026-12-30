@@ -64,6 +64,10 @@
 .in-hero { margin: 0 0 10px; border-radius: 18px; overflow: hidden; position: relative; background: var(--panel); }
 .in-hero img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .in-hero figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 10px 6px; font-size: 0.66rem; color: var(--photo-ink); background: linear-gradient(transparent, var(--photo-shade)); }
+/* Swiping between species (src/pull.js): the next page waits beside this one. */
+.sheet.swiping { overflow-x: hidden; }
+.swiping #tab-intel { position: relative; will-change: transform; }
+.swipe-page { position: absolute; width: 100%; overflow: hidden; }
 /* Photo gallery: swipe between views, dots underneath. */
 .in-hero figcaption { pointer-events: none; }
 .in-hero figcaption b { display: block; font-size: 0.85rem; }
