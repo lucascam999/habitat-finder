@@ -559,9 +559,8 @@ test('intel: lists what lives near the start point, and search still finds the r
   await expect(other).toHaveCount(1);
   await intel.getByRole('searchbox').fill('');
   await intel.locator('.tool-fold > summary').click();
-  const near = intel.locator('[data-filter="spots"]');
-  await expect(near).toHaveAttribute('aria-pressed', 'true');
-  await near.click();
+  await expect(intel.locator('[data-area="range"]')).toHaveAttribute('aria-pressed', 'true');
+  await intel.locator('[data-area="all"]').click();
   await expect(intel).toContainText('2 of 2 species');
 });
 
