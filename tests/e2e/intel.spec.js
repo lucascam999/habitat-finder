@@ -752,3 +752,23 @@ test('swiping from a target goes through the targets, also after taking one off'
   await swipe(330, 600, -260);
   await expect(openName(page)).toHaveText(names[2]);
 });
+
+test('the species number by the place name follows the distance and is the one in Intel @site', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  const top = page.locator('.place-species');
+  await expect(top).toHaveText(/^\d+ species$/);
+  const number = async () => parseInt(await top.textContent(), 10);
+  const before = await number();
+  await page.locator('#place-btn').click();
+  // While the slider is still moving, before it is let go.
+  await page.locator('#radius-slide').evaluate((s) => { s.value = '100'; s.dispatchEvent(new Event('input')); });
+  await expect(page.locator('.km-species')).toHaveText(/^\d+ species possible within 100 km$/);
+  const wide = await number();
+  expect(wide).toBeGreaterThan(before);
+  await page.locator('#radius-slide').evaluate((s) => s.dispatchEvent(new Event('change')));
+  await page.locator('#place-btn').click();
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await expect(page.locator('#tab-intel')).toContainText(`${wide} of `);
+  await expect(top).toHaveText(`${wide} species`);
+});

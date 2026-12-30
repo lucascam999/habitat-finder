@@ -15,22 +15,23 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { fileURLToPath } from 'node:url';
 import { AREA_SETS, INDEX } from '../../src/areas.js';
 import { closuresFor } from '../../src/closures.js';
-import { PARK_SPECIES } from '../../src/found-here.js';
+import { PARK_SPECIES, foundHere } from '../../src/found-here.js';
 import { localRecords } from '../../src/frogid-records.js';
 import { recordCounts } from '../../src/forecast-fit.js';
 import { optionBounds } from '../../src/route-lines.js';
-import { recordsFromFile } from '../../src/scores.js';
+import { createScorer, recordsFromFile } from '../../src/scores.js';
 import { FORMAT, numbered, packSpot } from '../../src/spot-index.js';
 import { SEARCH_FILE, packMore } from '../../src/spot-search.js';
 import { notFieldTargets, profileNeeds, profileZones, regionalPriors, regionsOf } from '../../src/scoring/habitat-prior.js';
 import { bestAnywhere, standIns } from '../../src/scoring/scale.js';
 import { fireShare, landShare, waterNeed } from '../../src/spot-habitat.js';
+import { speciesInRegion } from '../../src/species-range.js';
 import { ROOT, sync } from './sync.mjs';
 
 export const AREAS = 'data/areas/';
 const STAMP = 'data/areas/.made.json';
 /** What the files are made from, apart from the code. */
-const FROM = [...AREA_SETS.map((s) => (s === 'routes' ? 'routes-light' : s)), 'species', 'species-profiles', 'species-ranges', 'park-alerts', 'state-alerts'];
+const FROM = [...AREA_SETS.map((s) => (s === 'routes' ? 'routes-light' : s)), 'species', 'species-profiles', 'species-ranges', 'park-alerts', 'state-alerts', 'activity-profiles', 'scoring-model', 'explore-regions'];
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
 /** The list in a data file, whatever it is called there. */
@@ -62,6 +63,11 @@ export function makeAreas(root = ROOT) {
   const groupOf = new Map(species.map((s) => [s.id, s.group]));
   const year = new Date().getFullYear();
   const reference = regions.find((r) => r.reference);
+  const park = JSON.parse(readFileSync(`${root}${PARK_SPECIES}`, 'utf8'));
+  // The number shown for each spot is how many animals its own page lists.
+  const speciesById = new Map(species.map((s) => [s.id, s]));
+  const scorer = createScorer(data, { storage: null, sharedUrl: null, learn: false });
+  const countAt = (spot) => foundHere({ spot, record: local.get(spot.id) ?? null, speciesById, park, suited: scorer.suitedAt(spot) }).count;
   const index = {
     format: FORMAT,
     sightingsChecked: files.sightings.checked ?? null,
@@ -77,10 +83,11 @@ export function makeAreas(root = ROOT) {
       // By years since a fire, for this year and, until the next build, the next.
       usualFire: Object.fromEntries([year, year + 1].map((y) => [y, fireShare(data['spot-habitat'], routes, profiles, y).usual()]))
     },
+    speciesCounts: { spots: spots.map(countAt), regions: Object.fromEntries(data['explore-regions'].map((r) => [r.id, speciesInRegion(data, r)])) },
     spots: list
   };
 
-  const search = packMore(data, { records: local, park: JSON.parse(readFileSync(`${root}${PARK_SPECIES}`, 'utf8')) });
+  const search = packMore(data, { records: local, park });
 
   // Which areas each record belongs in: a park or a subarea can be in more than one.
   const areasOf = { access: new Map(), subareas: new Map() };
@@ -104,7 +111,7 @@ export function syncAreas(root = ROOT) {
   const hash = createHash('sha1');
   for (const name of [...FROM.map((n) => `data/${n}.json`), PARK_SPECIES]) hash.update(readFileSync(root + name));
   // The code that makes them counts too.
-  for (const f of ['scripts/records/areas.mjs', 'src/spot-index.js', 'src/areas.js', 'src/scoring/habitat-prior.js', 'src/scoring/scale.js', 'src/spot-habitat.js', 'src/frogid-records.js', 'src/closures.js', 'src/spot-search.js', 'src/found-here.js']) hash.update(readFileSync(`${root}${f}`));
+  for (const f of ['scripts/records/areas.mjs', 'src/spot-index.js', 'src/areas.js', 'src/scoring/habitat-prior.js', 'src/scoring/scale.js', 'src/spot-habitat.js', 'src/frogid-records.js', 'src/closures.js', 'src/spot-search.js', 'src/found-here.js', 'src/species-range.js', 'src/scores.js', 'src/scoring/model.js', 'src/scoring/regions.js']) hash.update(readFileSync(`${root}${f}`));
   const now = hash.update(String(new Date().getFullYear())).digest('hex');
   let was = null;
   try { was = JSON.parse(readFileSync(root + STAMP, 'utf8')); } catch { /* never made */ }

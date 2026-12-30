@@ -710,6 +710,7 @@ export function mountMap(el, options = {}) {
     if (km !== dragKm) { dragKm = km; redrawHabitat(); }
     const n = handle.getElement()?.querySelector('span');
     if (n) n.textContent = `${km} km`;
+    options.onReach?.(km);
   }
   handle.on('drag', () => previewRadius(handleKm()));
   handle.on('dragend', () => {

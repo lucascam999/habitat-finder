@@ -38,11 +38,28 @@ export function targetMark(speciesId, targets = loadTargets()) {
   return s;
 }
 
+let speciesAt = new Map();
+/** @param {Map<string, number>} counts  spot id to how many species its page lists (scripts/records/areas.mjs) */
+export const setSpeciesCounts = (counts) => { speciesAt = counts ?? new Map(); };
+/** How many species could be at a spot, or null when it isn't known. */
+export const speciesCountAt = (spotId) => speciesAt.get(spotId) ?? null;
+/** "54 species", or null. */
+export const speciesWords = (spotId) => (speciesAt.has(spotId) ? `${speciesAt.get(spotId)} species` : null);
+
 // The suburb, small and grey under a spot's name, with the distance when known
-// (Lucas, 26 Dec: keep the suburb in view, out of the bold name).
+// (Lucas, 26 Dec: keep the suburb in view, out of the bold name), and how many
+// species could be there (Lucas, 30 Dec 2026).
 export function placeKm(spot, km) {
   const s = document.createElement('small');
   s.className = 'q-km q-place';
-  s.textContent = [spot.suburb, km != null ? `${km} km` : null].filter(Boolean).join(', ');
+  s.append([spot.suburb, km != null ? `${km} km` : null].filter(Boolean).join(', '));
+  const words = speciesWords(spot.id);
+  if (words) {
+    // Wraps as one piece beside a long score.
+    const n = document.createElement('span');
+    n.className = 'q-sp';
+    n.textContent = words;
+    s.append(s.textContent ? ', ' : '', n);
+  }
   return s;
 }

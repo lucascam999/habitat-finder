@@ -10,7 +10,7 @@ import { lightSchema } from '../../src/route-lines.js';
 import { createScorer } from '../../src/scores.js';
 import { areaUrl, gridKey } from '../../src/scoring/forecast.js';
 import { standIns } from '../../src/scoring/scale.js';
-import { PARK_SPECIES } from '../../src/found-here.js';
+import { PARK_SPECIES, foundHere } from '../../src/found-here.js';
 import { SEARCH_FILE, animalLine, buildSpotIndex, findSpots, readMore } from '../../src/spot-search.js';
 import { byArea } from '../../scripts/forecast/by-area.mjs';
 import { syncAreas } from '../../scripts/records/areas.mjs';
@@ -136,6 +136,22 @@ test('scores by area are the same as with every spot loaded, at home and on a tr
   }
   assert.ok(asked.some((u) => u.includes('/areas/')), 'weather by area');
   assert.ok(part.rows.size < full.rows.size / 2, 'only the spots in reach were scored');
+});
+
+test('the species number for a spot is how many animals its page lists', () => {
+  const all = whole();
+  const { data } = phone();
+  const local = localRecords(all);
+  const speciesById = new Map(all.species.map((s) => [s.id, s]));
+  const scorer = createScorer(all, { storage: null, sharedUrl: null });
+  const park = read(PARK_SPECIES);
+  assert.equal(data.speciesCounts.spots.size, all.spots.length);
+  for (const spot of all.spots.filter((_, i) => i % 25 === 0)) {
+    const f = foundHere({ spot, record: local.get(spot.id) ?? null, speciesById, park, suited: scorer.suitedAt(spot) });
+    assert.equal(data.speciesCounts.spots.get(spot.id), f.recorded + f.expected.length + f.threatened.length, spot.id);
+  }
+  for (const n of data.speciesCounts.spots.values()) assert.ok(n > 0);
+  for (const r of all['explore-regions']) assert.ok(data.speciesCounts.regions.get(r.id) >= r.counts.total, r.id);
 });
 
 test('search finds the same spots for the same reasons with only the short list', () => {

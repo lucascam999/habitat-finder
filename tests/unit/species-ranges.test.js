@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
-import { speciesNear } from '../../src/species-range.js';
+import { speciesNear, speciesWithin } from '../../src/species-range.js';
 
 const ranges = readJson('data/species-ranges.json').ranges;
 const species = readJson('data/species.json').species.filter((s) => !s.escapee);
@@ -32,4 +32,18 @@ test('mountain species stay out of a coastal list, and the reverse', () => {
 test('a start point outside the covered area lists everything', () => {
   assert.equal(at(-12.4, 130.9), null);
   assert.equal(speciesNear([], { lat: -33.7, lng: 151.1 }, 30), null);
+});
+
+test('the count for a distance grows with it, takes in the spots there and leaves escaped pets out', () => {
+  const squares = [[-33.8, 151]];
+  const data = {
+    species: [{ id: 'near' }, { id: 'pet', escapee: true }, { id: 'far' }, { id: 'at-spot' }],
+    'species-ranges': [{ id: 'near', squares }, { id: 'pet', squares }, { id: 'far', squares: [[-33.4, 151]] }],
+    spots: [{ location: { lat: -33.7, lng: 151.35 }, zones: [{ targets: [{ speciesId: 'at-spot' }] }] }]
+  };
+  const within = speciesWithin(data, { lat: -33.7, lng: 151.1 }, 100);
+  assert.deepEqual([...within(5)], ['near']);
+  assert.deepEqual([...within(30)].sort(), ['at-spot', 'near']);
+  assert.deepEqual([...within(60)].sort(), ['at-spot', 'far', 'near']);
+  assert.equal(speciesWithin(data, { lat: -20, lng: 120 }, 100), null);
 });

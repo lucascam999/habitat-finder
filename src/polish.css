@@ -117,7 +117,18 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 
 /* Question mark page (src/help.js) and the first-open welcome (src/welcome.js). */
 .help-btn { flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: var(--accent); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
-.topbar .place { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.topbar .place { min-width: 0; line-height: 1.25; text-align: right; }
+.topbar .place-name { display: block; overflow: hidden; text-overflow: ellipsis; }
+/* How many species could be within the search distance (Lucas, 30 Dec 2026). */
+.place-species { display: block; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.place-species[hidden] { display: none; }
+.start-panel .km-species { margin: 0; font-variant-numeric: tabular-nums; }
+.q-sp { white-space: nowrap; }
+.sd-count { margin: 0 10px 0 auto; color: var(--accent); font-size: 0.86rem; }
+/* Beside the bar, so the line above keeps its room and the card its height. */
+.spot-card .sp-n { position: absolute; right: 14px; bottom: 9px; white-space: nowrap; }
+.spot-card { position: relative; }
+.spot-card .end:has(.sp-n) { min-width: 62px; text-align: right; }
 /* The name shows whole beside a short place, or steps aside for a long one and leaves the logo:
    it wraps to a second line that is never seen (Lucas, 28 Dec 2026, when search joined the bar). */
 .topbar h1 { flex: 1 1 26px; min-width: 26px; height: 26px; flex-wrap: wrap; overflow: hidden; }

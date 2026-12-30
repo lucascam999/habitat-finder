@@ -646,7 +646,7 @@ export function renderSpotDetail(root, ctx) {
       list));
   }
   // What is on record here all year, apart from today's chances (Lucas, 27 Dec).
-  parts.push(foundCard({ spot, record: ctx.localRecord, speciesById, park: ctx.parkSpecies, suited: ctx.suited, zones, photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }));
+  parts.push(foundCard({ spot, record: ctx.localRecord, speciesById, park: ctx.parkSpecies, suited: ctx.suited, zones, photosOf: ctx.photosOf, count: ctx.speciesCount, onOpenSpecies: ctx.onOpenSpecies }));
 
   const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked, spot.location.lat);
   if (seen) parts.push(seen);
@@ -761,7 +761,7 @@ export function foldSections(parts, spotId) {
     const box = el('details', { class: part.className, 'data-fold': name });
     for (const a of part.attributes) if (a.name !== 'class') box.setAttribute(a.name, a.value);
     if (openSections.names.has(name)) box.open = true;
-    box.append(el('summary', { class: 'label' }, name), el('div', { class: 'sd-body' }, ...[...part.childNodes].slice(1)));
+    box.append(el('summary', { class: 'label' }, name, part.dataset.count ? el('b', { class: 'sd-count' }, part.dataset.count) : null), el('div', { class: 'sd-body' }, ...[...part.childNodes].slice(1)));
     box.addEventListener('toggle', () => {
       if (box.open) openSections.names.add(name); else openSections.names.delete(name);
       syncAll();
