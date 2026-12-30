@@ -13,7 +13,7 @@ import { FORMAT, unpackSpots } from './spot-index.js';
 export const INDEX = 'data/spot-index.json';
 export const areaFile = (id) => `data/areas/${id}.json`;
 /** The lists that come by area. */
-export const AREA_SETS = ['spots', 'routes', 'access', 'subareas', 'feasibility', 'spot-habitat', 'local-records', 'frogid-records', 'atlas-records', 'sightings', 'regional-profiles', 'score-scale'];
+export const AREA_SETS = ['spots', 'routes', 'access', 'subareas', 'feasibility', 'spot-habitat', 'local-records', 'frogid-records', 'atlas-records', 'known-here', 'sightings', 'regional-profiles', 'score-scale'];
 /** Areas of the last visit, fetched beside the short list so opening the app waits for neither. */
 export const LAST_KEY = 'hf.areas.v1';
 /** With no signal, an area is asked for again after this. */
@@ -65,7 +65,7 @@ export function createAreas({ data, schemas, get, early = new Map(), onIssues = 
     const got = {};
     for (const set of AREA_SETS) {
       const schema = schemas[set];
-      const r = checkDataset(set, { schemaVersion: SCHEMA_VERSION, [schema.file.key]: area[set] }, schema);
+      const r = checkDataset(set, { schemaVersion: SCHEMA_VERSION, [schema.file.key]: area[set] ?? [] }, schema);
       got[set] = r.records;
       issues.push(...r.issues);
     }

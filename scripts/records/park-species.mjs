@@ -29,6 +29,8 @@ export const PLACE_SPOTS = {
   'Hunts Creek bushland corridor (including Lake Parramatta Reserve)': ['upper-lake-track-lake-parramatta'],
   'Lake Parramatta Reserve': ['upper-lake-track-lake-parramatta'],
   'Irrawong Reserve': ['irrawong-reserve-mullet-creek'],
+  // The wetlands surveyed on Kooragang Island are on its Ash Island side, in the national park.
+  'Kooragang Island': ['rainforest-walk-ash-island'],
   'Lime Kiln Bay Wetland': ['lime-kiln-bay-wetlands-oatley'],
   'Lime Kiln Bay Wetlands': ['lime-kiln-bay-wetlands-oatley'],
   'Oatley Park and Lime Kiln Bay Reserve': ['lime-kiln-bay-wetlands-oatley'],
@@ -42,7 +44,7 @@ export const PLACE_SPOTS = {
 };
 
 /** The source itself doubts the animal is still there. */
-const DOUBT = /no longer|locally extinct|historically occurred|not found|not detected|but not in the|failed to find|unsure whether|status there is uncertain/i;
+const DOUBT = /no longer|locally extinct|historically occurred|not found|not detected|but not in the|did not find|did not detect|failed to find|unsure whether|status there is uncertain/i;
 
 /** Keys a published record counts for: access ids and spot ids. */
 function keysOf(r) {
@@ -79,4 +81,54 @@ export function parkSpecies(text) {
     }
   }
   return `${JSON.stringify({ schemaVersion: 1, sources, places })}\n`;
+}
+
+/**
+ * How likely a threatened animal is to live beside a walk in a park where it is
+ * published as living, when the source gives no share of sites (judgement call:
+ * one walk in ten with the right habitat). A park list says it is somewhere in
+ * the park, so this stays low.
+ */
+export const IN_PARK = 0.1;
+/** Older than this, a record no longer says the animal is there (judgement call). */
+export const KNOWN_SINCE = 2000;
+
+/**
+ * Threatened animals known from published surveys to live in each spot's own
+ * park or reserve, for the scores: spot id to species id to the chance it lives
+ * beside a walk there in its own habitat. iNaturalist hides where these animals
+ * are, so their records can neither lift nor add them, and until 31 Dec 2026 the
+ * Green and Golden Bell Frog at Sydney Olympic Park sat at a bare "occasional"
+ * beside one of the best studied populations in the country. Where a survey says
+ * what share of the sites it checked held the animal (`sitesPct`), that is the
+ * chance. src/scoring/model.js checks the walk has its habitat.
+ */
+export function knownHere(text, spots, species) {
+  const threatened = new Set(species.filter((s) => s.threatened).map((s) => s.id));
+  const places = new Map();
+  for (const r of JSON.parse(text).records) {
+    if (r.read === 'snippet' || !threatened.has(r.speciesId)) continue;
+    for (const key of keysOf(r)) {
+      if (!places.has(key)) places.set(key, new Map());
+      const at = places.get(key);
+      const old = at.get(r.speciesId) ?? { year: null, pct: null, pctYear: 0 };
+      // Any source that doubts it is still there settles it, unless a survey has found it since.
+      if (DOUBT.test(r.summary)) old.doubtYear = Math.max(old.doubtYear ?? 0, r.year ?? 0);
+      else old.year = Math.max(old.year ?? 0, r.year ?? KNOWN_SINCE);
+      if (r.sitesPct !== undefined && (r.year ?? 0) > old.pctYear) Object.assign(old, { pct: r.sitesPct, pctYear: r.year });
+      at.set(r.speciesId, old);
+    }
+  }
+  const list = [];
+  for (const s of spots) {
+    const known = {};
+    for (const key of [s.accessId, s.id]) {
+      for (const [id, x] of places.get(key) ?? []) {
+        if (x.year === null || x.year < KNOWN_SINCE || (x.doubtYear !== undefined && x.doubtYear >= x.year)) continue;
+        known[id] = Math.max(known[id] ?? 0, x.pct === null ? IN_PARK : x.pct / 100);
+      }
+    }
+    if (Object.keys(known).length) list.push({ id: s.id, species: Object.entries(known).sort(([a], [b]) => (a < b ? -1 : 1)).map(([id, chance]) => ({ id, chance })) });
+  }
+  return `${JSON.stringify({ schemaVersion: 1, known: list })}\n`;
 }

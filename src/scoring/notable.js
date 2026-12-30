@@ -9,6 +9,7 @@ export const NOTABLE = Object.freeze({
   count: 3,
   frogNovelty: 0.5, // frogs met less often than this are ones you would tell a mate about
   everydayShare: 0.1, // a species making up this much of all records is no surprise
+  rareChance: 0.01, // from this chance up, a threatened animal is a real chance and goes first
   target: 1.5, // a starred target counts this much more
   otherKind: 1 / 3 // a second kind of animal gets a place from this share of the best one's interest
 });
@@ -30,10 +31,18 @@ export function isNotable(sp, profile) {
 }
 
 /**
- * The notable species of an outing, most interesting first: its chance there,
+ * A rare animal with a real chance here (Lucas, 31 Dec 2026: "if theres a chance
+ * of something really rare/interesting like that, prioritise it"). Rare means on
+ * a threatened list: being hardly recorded in a region also fits common frogs
+ * near its edge, which put Tyler's Tree Frog ahead of a bell frog.
+ */
+export const isRareFind = (item, sp) => Boolean(sp?.threatened) && !sp.escapee && item.chance >= NOTABLE.rareChance;
+
+/**
+ * The notable species of an outing, a rare one with a real chance first, then the most interesting: its chance there,
  * times how rarely it is recorded, times (square root) how hard it is to find
  * even where it lives. So a rare animal with a fair chance for its kind beats a
- * common one that is simply easy to see.
+ * common one that is simply easy to see. The chances themselves never change.
  * @param {{id: string, chance: number}[]} items  The outing's species, with the chance that is on screen.
  * @param {object} o
  * @param {Map<string, object>} o.speciesById
@@ -49,10 +58,14 @@ export function pickNotable(items, { speciesById, profiles, life = new Set(), ta
     const starred = targets.has(s.id);
     // New and exciting, then new, then exciting but found before, then the rest. Pests and escapees go last.
     const pest = !sp || sp.escapee || sp.family === 'Bufonidae';
-    const rank = pest ? 4 : (life.has(s.id) ? 2 : 0) + (isNotable(sp, profile) || starred ? 0 : 1);
-    return { s, taxon: sp?.taxon, rank, interest: s.chance * novelty(profile) * Math.sqrt(worthOf(sp, profile)) * (starred ? NOTABLE.target : 1) };
+    const rare = isRareFind(s, sp);
+    const rank = pest ? 4 : (life.has(s.id) ? 2 : 0) + (rare || isNotable(sp, profile) || starred ? 0 : 1);
+    return { s, taxon: sp?.taxon, rank, rare, interest: s.chance * novelty(profile) * Math.sqrt(worthOf(sp, profile)) * (starred ? NOTABLE.target : 1) };
   }).sort((a, b) => a.rank - b.rank || b.interest - a.interest);
   if (!of.length) return [];
+  // The best rare one leads, whatever else is about. One already found waits its turn.
+  const lead = of.find((x) => x.rare && x.rank === of[0].rank);
+  if (lead) of.unshift(...of.splice(of.indexOf(lead), 1));
   // One of each kind of animal where it is interesting enough, then the best of what is left.
   const best = of.filter((x) => x.rank === of[0].rank);
   const kinds = best.filter((x, i) => best.findIndex((y) => y.taxon === x.taxon) === i && x.interest >= best[0].interest * NOTABLE.otherKind);

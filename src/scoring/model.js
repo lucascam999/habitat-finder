@@ -169,15 +169,18 @@ export const BLANK_FLOOR = 0.5;
  *                             places, so a blank nearby proves nothing.
  * @param {number|null} [rate] Habitat rate across the region (habitat-prior.js).
  * @param {boolean} [near]     Recorded at another spot within 5 km.
+ * @param {number} [known]     Threatened species: how likely published surveys of this park make it (park-species.mjs knownHere()).
  */
-export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscured = false, rate = null, near = false) {
+export function presence(likelihood, local = {}, herpTotal = 0, share = 0, obscured = false, rate = null, near = false, known = 0) {
   const h = HABITAT_USE[likelihood] ?? 0;
   if (obscured) {
     // Threatened: iNaturalist shifts their public positions by up to tens of
     // km, so counts in a 1 to 2 km circle are not local and neither lift nor
     // lower them (23 Dec). The researched label or the habitat rate decides,
-    // the same for neighbouring spots of the same habitat.
-    return { psi: Math.max(h, rate ?? 0), landscape: 1, habitat: h, basis: 'obscured' };
+    // the same for neighbouring spots of the same habitat, unless surveys of
+    // this very park say more.
+    const psi = Math.max(h, rate ?? 0);
+    return known > psi ? { psi: known, landscape: 1, habitat: h, basis: 'published' } : { psi, landscape: 1, habitat: h, basis: 'obscured' };
   }
   const prior = rate ?? h;
   if ((local.allTime ?? 0) > 0 || near) {
@@ -371,6 +374,23 @@ export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threate
       else if (prev.inferred) targets.set(key, { ...prev, inferred: false, recorded: true });
     }
   }
+  // Threatened animals that published surveys place in this park, where the
+  // walk has their habitat and ground (31 Dec 2026). Their iNaturalist places
+  // are hidden, so nothing above can add them.
+  const knownAt = (id, group) => {
+    const chance = habitat?.known?.get(id) ?? 0;
+    if (!chance || habitat.lacks?.(id) || (runoff && CLEAN_WATER_FROGS.has(id))) return 0;
+    return habitats.some((h) => habitat.uses(h, id) && (group !== 'frogs' || freshHabitats.has(h))) ? chance : 0;
+  };
+  if (speciesGroup) {
+    for (const id of habitat?.known?.keys() ?? []) {
+      const group = speciesGroup.get(id);
+      const key = `${group}:${id}`;
+      if (!group || targets.has(key) || (spot.openHoursOnly && group !== 'dusk') || !knownAt(id, group)) continue;
+      const h = habitats.find((x) => habitat.uses(x, id) && (group !== 'frogs' || freshHabitats.has(x)));
+      targets.set(key, { speciesId: id, group, likelihood: 'occasional', zone: spot.zones.find((z) => z.habitat === h)?.name ?? 'Mapped along the route', habitat: h, published: true });
+    }
+  }
   // Prior for a target: the best habitat rate across the spot's habitats.
   const rateFor = (t) => {
     if (!habitat || (runoff && CLEAN_WATER_FROGS.has(t.speciesId))) return null;
@@ -384,7 +404,7 @@ export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threate
     if (!prof) continue;
     const r = rateFor(t);
     const secret = threatened.has(t.speciesId);
-    const pres = presence(t.inferred ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, secret, r, !secret && Boolean(habitat?.near?.(spot, t.speciesId)));
+    const pres = presence(t.inferred || t.published ? null : t.likelihood, local[t.speciesId], herpTotal, prof.share, secret, r, !secret && Boolean(habitat?.near?.(spot, t.speciesId)), secret ? knownAt(t.speciesId, t.group) : 0);
     // Found again and again beside the walk, by different people or on
     // different days: animals that stay put are very likely still there
     // (fidelity.js). Never for hidden threatened records or tidal listings.
@@ -393,7 +413,7 @@ export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threate
     // Listed only on salt water: never above its (capped) label.
     if (t.tidal) pres.psi = Math.min(pres.psi, HABITAT_USE[t.likelihood]);
     // The label shown follows the habitat, not the count of records behind it.
-    if (!secret && !t.tidal && r !== null) {
+    if ((!secret && !t.tidal && r !== null) || pres.basis === 'published') {
       const word = labelFor(pres.psi);
       if (word !== t.likelihood) t = { ...t, likelihood: word };
     }
