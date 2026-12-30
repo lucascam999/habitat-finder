@@ -11,7 +11,7 @@ const AREA = 'sydney';
 
 test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
 
-async function openToday(page, kept, unread = false) {
+async function openToday(page, kept, unread = false, chances = null) {
   const errors = [];
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
@@ -28,6 +28,7 @@ async function openToday(page, kept, unread = false) {
     else await route.fulfill({ response });
   });
   if (kept) await page.route(`${RAW}/recently/areas/${AREA}.json`, (route) => route.fulfill({ json: kept }));
+  if (chances) await page.route(`${RAW}/recently/chances/**`, (route) => (route.request().url().endsWith(chances.path) ? route.fulfill({ json: chances.file }) : route.fulfill({ json: { schemaVersion: 1, species: [] } })));
   await page.goto(`${LIVE}/index.html`);
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true', { timeout: 30000 });
   await page.locator('.dock [data-tab="tonight"]').click();
@@ -83,5 +84,32 @@ test('recently: still works when nothing was kept', async ({ page }) => {
   await page.locator('[data-recently] summary').click();
   await expect(page.locator('[data-recently] .l7-row')).toHaveCount(7);
   await expect(page.locator('[data-recently] .l7-score')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('how did we go: opens from Last 7 days, says what was saved, walks through the nights and closes', async ({ page }) => {
+  const kept = await made(page);
+  const [id] = Object.keys(kept.spots);
+  const file = { schemaVersion: 1, date: kept.since, species: ['perons-tree-frog'], night: { savedAt: `${kept.since}T05:00:00Z`, spots: { [id]: [0, 300] } } };
+  const errors = await openToday(page, kept, false, { path: `chances/${kept.since}/${AREA}.json`, file });
+  await page.locator('[data-recently] summary').click();
+  await page.locator('[data-how]').click();
+  const how = page.locator('#how-went');
+  await expect(how.locator('[data-answer]')).toHaveCount(3);
+  await expect(how.locator('.hw-two')).toContainText('83');
+  await expect(how).toContainText('The animal chances were saved at 4:00pm on ');
+  await expect(how).toContainText('The scores are the ones we gave before the night');
+  await expect(how.locator('[data-how-go="1"]')).toBeDisabled();
+  // A night with no chances saved says so, and never guesses.
+  await how.locator('[data-how-go="-1"]').click();
+  await expect(how).toContainText('We have no animal chances saved for this night.');
+  await expect(how).toContainText('We have no score for this night.');
+  for (let i = 0; i < 5; i++) await how.locator('[data-how-go="-1"]').click();
+  await expect(how.locator('[data-how-go="-1"]')).toBeDisabled();
+  // Nothing runs off the side of a phone.
+  expect(await how.evaluate((x) => x.scrollWidth - x.clientWidth)).toBe(0);
+  await page.keyboard.press('Escape');
+  await expect(how).toHaveCount(0);
+  await expect(page.locator('[data-recently]')).toHaveAttribute('open', '');
   expect(errors).toEqual([]);
 });
