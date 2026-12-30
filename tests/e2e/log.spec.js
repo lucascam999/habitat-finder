@@ -50,6 +50,44 @@ test('log shows the walks already in the data', async ({ page }) => {
   await expect(page.locator('#tab-log [data-log-id="2026-11-14-acron-oval-garigal"]')).toContainText('Acron Oval');
 });
 
+test('your year in herping: makes a picture, takes your own photo and shares only that', async ({ page }) => {
+  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: BLANK_PNG }));
+  await page.addInitScript(() => {
+    navigator.canShare = () => true;
+    navigator.share = async (x) => { window.shared_ = { title: x.title, text: x.text, name: x.files[0].name, size: x.files[0].size }; };
+  });
+  await openLog(page);
+  await page.locator('[data-year]').click();
+  const box = page.locator('#year');
+  const pic = box.locator('.yr-pic');
+  await expect(pic).toHaveAttribute('alt', /^My year in herping, 2026.*Favourite find: .*nights out/);
+  await expect(pic).toHaveJSProperty('naturalWidth', 1080);
+  await expect(pic).toHaveJSProperty('naturalHeight', 1350);
+  await box.locator('#yr-find').selectOption('broad-tailed-gecko');
+  await expect(pic).toHaveAttribute('alt', /Favourite find: Broad-tailed Gecko/);
+  // A place he named himself, or a walk, is never on it.
+  expect(await pic.getAttribute('alt')).not.toMatch(/Acron|Darri/);
+  const was = await pic.getAttribute('src');
+  await box.locator('input[type=file]').setInputFiles({ name: 'mine.png', mimeType: 'image/png', buffer: BLANK_PNG });
+  await expect(pic).not.toHaveAttribute('src', was);
+  await box.locator('[data-yr-share]').click();
+  await expect.poll(() => page.evaluate(() => window.shared_?.name)).toBe('my-year-in-herping-2026.png');
+  expect(await page.evaluate(() => window.shared_.text)).toBeUndefined();
+  await page.keyboard.press('Escape');
+  await expect(box).toHaveCount(0);
+});
+
+test('your year in herping: a photo that will not load says so, and the picture can still be saved', async ({ page }) => {
+  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: 'not a picture' }));
+  await openLog(page);
+  await page.locator('[data-year]').click();
+  await expect(page.locator('#year [role=status]')).toContainText('load');
+  const save = page.locator('#year [data-yr-share]');
+  await expect(save).toHaveText('Save picture');
+  const [file] = await Promise.all([page.waitForEvent('download'), save.click()]);
+  expect(file.suggestedFilename()).toBe('my-year-in-herping-2026.png');
+});
+
 test('live walk: tap species, survives a reload, finish saves it', async ({ page }) => {
   await openLog(page);
   await pickWhere(page, 'darri-track');

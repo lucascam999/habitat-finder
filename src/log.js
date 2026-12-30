@@ -34,7 +34,7 @@ import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 import * as photoStore from './photo-store.js';
-import { cachedFindObs, getInatUser, isOwner, refreshInatLife, repoWalksFor } from './inat-life.js';
+import { cachedFindObs, cachedInatLife, getInatUser, isOwner, refreshInatLife, repoWalksFor } from './inat-life.js';
 import { assign, pendingCard, toAssign } from './inat-assign.js';
 import { placedFinds, spotsNearFinds } from './inat-finds.js';
 import { addFromInat, cachedWalkObs, readPicks, readWalkOf, refreshWalkObs, setPick, setWalkOf, walkOf, walkSightings } from './inat-walks.js';
@@ -42,6 +42,7 @@ import { backupOn, logsChanged } from './backup.js';
 import { home as startPoint } from './home.js';
 import { JOINED_KEY, readJoined } from './shared-core.js';
 import { joinedCard, peopleCard } from './sharing-ui.js';
+import { openYear, parkName, yearsWith } from './year.js';
 import { nearestTrail } from './nearest-trail.js';
 import { trailPicker, trailRows } from './trail-picker.js';
 import * as L from '../vendor/leaflet/leaflet.esm.js';
@@ -1226,6 +1227,13 @@ export function renderLog(root, data, ctx = {}) {
     const patterns = el('button', { type: 'button', class: 'btn', 'data-patterns': '' }, 'Patterns across your walks');
     patterns.addEventListener('click', () => { view = 'patterns'; flashMsg = null; draw({ top: true }); fillPatterns(); });
     const logs = everyLog();
+    const yearly = { logs, observations: cachedInatLife(storage)?.observations ?? [], frogid: readFrogid(storage) };
+    const year = el('button', { type: 'button', class: 'btn', 'data-year': '' }, 'Your year in herping');
+    year.addEventListener('click', () => {
+      const parks = new Map((data.access || []).map((a) => [a.id, parkName(a.name)]));
+      openYear({ ...yearly, logs: everyLog(), today: localDate(), speciesByTaxon: taxonMap(data.species), frogOf: frogMatcher(data.species), speciesById: species, targets: new Set(targets()),
+        parkOf: (id) => parks.get(spots.get(id)?.accessId) ?? null, own: cachedFindObs(storage), photos: new Map((data['species-photos'] || []).map((r) => [r.id, r.photos])) });
+    });
     const sights = new Map(allLogs().map((l) => [l.id, sightingsFor(l)]));
     const list = el('div', { class: 'lg-list' });
     let month = '';
@@ -1256,6 +1264,7 @@ export function renderLog(root, data, ctx = {}) {
       ctx.needsLogin?.() ? el('div', { class: 'card empty muted', 'data-needs-login': '' }, 'Log in at the top of this page to record a walk.') : el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
         where.node, hint, method, start, el('div', { class: 'lg-past-link' }, past)),
+      yearsWith(yearly).length ? year : null,
       allLogs().length > 1 ? patterns : null,
       logs.length ? list : ctx.needsLogin?.() ? null : el('div', { class: 'card empty muted' }, 'No walks yet.'),
       !logs.length ? null : el('details', { class: 'lg-export' }, el('summary', {}, 'Export walks'), csv, json, el('p', { class: 'meta' }, backedUp() ? 'Saved to your account and on this phone.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))

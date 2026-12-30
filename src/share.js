@@ -67,7 +67,7 @@ function cardColours() {
   return { bg: v('--bg'), panel2: v('--panel-2'), text: v('--text'), muted: v('--muted'), accent: v('--accent'), gold: v('--accent-2') };
 }
 
-function wrap(ctx, text, maxW) {
+export function wrap(ctx, text, maxW) {
   const words = text.split(/\s+/);
   const lines = [];
   let line = '';
@@ -133,10 +133,25 @@ export async function cardImage(c) {
   x.fillStyle = C.muted;
   x.font = font(26, 400);
   x.fillText('Potential, never a guarantee.', L, H - 70);
+  return pngOf(cv);
+}
+
+/** A canvas as a PNG. */
+export function pngOf(cv) {
   // Not toBlob: Chrome encodes that when the page is idle, which on a busy map
   // can take over 5 seconds, longer than a tap is allowed to open the share sheet.
   const bytes = atob(cv.toDataURL('image/png').split(',')[1]);
   return new Blob([Uint8Array.from(bytes, (ch) => ch.charCodeAt(0))], { type: 'image/png' });
+}
+
+/** Whether this phone or browser has a share sheet that takes a picture. */
+export function canSharePicture() {
+  try { return Boolean(navigator.share && navigator.canShare?.({ files: [new File([''], 'a.png', { type: 'image/png' })] })); } catch { return false; }
+}
+
+/** Open the share sheet with a picture alone. @returns {Promise<'shared'|'cancelled'|'failed'>} */
+export async function sharePicture(file, title) {
+  try { await navigator.share({ files: [file], title }); return 'shared'; } catch (err) { return err?.name === 'AbortError' ? 'cancelled' : 'failed'; }
 }
 
 /**
