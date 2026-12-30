@@ -3,37 +3,68 @@
 // look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder>
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
 
 const [url, sim, out] = process.argv.slice(2);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const note = (o) => { console.log(JSON.stringify(o)); appendFileSync(`${out}/notes.jsonl`, `${JSON.stringify(o)}\n`); };
-async function call(method, path, body) {
-  const res = await fetch(`http://localhost:5555${path}`, { method, body: method === 'POST' ? JSON.stringify(body ?? {}) : undefined, signal: AbortSignal.timeout(120000) });
-  const { value } = await res.json();
-  if (!res.ok) throw new Error(`${value?.error}: ${value?.message}`);
-  return value;
-}
-const start = () => call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'Safari', platformName: 'iOS', pageLoadStrategy: 'none', 'safari:useSimulator': true, 'safari:deviceUDID': sim } } });
-let made;
-for (let i = 0; !made; i += 1) try { made = await start(); } catch (e) { note({ session: e.message }); if (i === 4) throw e; await wait(20000); }
-const { sessionId, capabilities } = made;
+// Not fetch: it gives up after 5 minutes, and a borrowed Mac can take longer to start.
+const call = (method, path, body) => new Promise((done, fail) => {
+  const req = request({ host: '127.0.0.1', port: 5555, method, path, headers: { 'content-type': 'application/json' }, timeout: path === '/session' ? 1500000 : 120000 }, (res) => {
+    let text = '';
+    res.setEncoding('utf8').on('data', (d) => { text += d; }).on('end', () => {
+      const { value } = JSON.parse(text);
+      if (res.statusCode < 400) done(value); else fail(new Error(`${value?.error}: ${value?.message}`.slice(0, 500)));
+    });
+  });
+  req.on('error', fail).on('timeout', () => req.destroy(new Error('no answer')));
+  req.end(method === 'POST' ? JSON.stringify(body ?? {}) : undefined);
+});
+const { sessionId, capabilities } = await call('POST', '/session', { capabilities: { alwaysMatch: { platformName: 'iOS', browserName: 'Safari', 'appium:automationName': 'XCUITest', 'appium:udid': sim, 'appium:noReset': true, 'appium:safariInitialUrl': url, 'appium:wdaLaunchTimeout': 900000, 'appium:wdaConnectionTimeout': 900000, 'appium:simulatorStartupTimeout': 300000, 'appium:newCommandTimeout': 600, 'appium:webviewConnectTimeout': 60000, 'appium:showSafariConsoleLog': true } }, firstMatch: [{}] });
 note({ capabilities });
+const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const S = `/session/${sessionId}`;
 const js = (script, ...args) => call('POST', `${S}/execute/sync`, { script, args });
-const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 /** The first one on screen that matches, by its words when given. */
 const find = (css, text) => js(`return [...document.querySelectorAll(arguments[0])].find((n) => n.getClientRects().length && (!arguments[1] || new RegExp(arguments[1], 'i').test(n.textContent + ' ' + (n.getAttribute('aria-label') || ''))))`, css, text ?? null);
 const touch = (id, ...actions) => ({ type: 'pointer', id, parameters: { pointerType: 'touch' }, actions });
 const at = (x, y, duration = 0) => ({ type: 'pointerMove', duration, x: Math.round(x), y: Math.round(y) });
 const down = { type: 'pointerDown', button: 0 };
 const up = { type: 'pointerUp', button: 0 };
-const act = (...fingers) => call('POST', `${S}/actions`, { actions: fingers });
+const hold = (duration) => ({ type: 'pause', duration });
+const context = (name) => call('POST', `${S}/context`, { name });
+let page = await call('GET', `${S}/context`);
+if (!page.startsWith('WEBVIEW')) { page = (await call('GET', `${S}/contexts`)).find((c) => c.startsWith('WEBVIEW')); await context(page); }
+/** On the phone itself, outside the page: touches, Safari's buttons, the phone's questions. */
+async function native(what) { await context('NATIVE_APP'); try { return await what(); } finally { await context(page); } }
+const act = (...fingers) => native(() => call('POST', `${S}/actions`, { actions: fingers }));
+/** Taps one of the phone's own buttons; false when there is none. Only inside native(). */
+async function press(label, ms = 6000) {
+  for (const end = Date.now() + ms; ;) {
+    const [el] = await call('POST', `${S}/elements`, { using: '-ios predicate string', value: `label LIKE[c] "${label}" AND visible == 1` });
+    if (el) { await call('POST', `${S}/element/${el[ELEMENT]}/click`); await wait(1500); return true; }
+    if (Date.now() > end) return false;
+    await wait(500);
+  }
+}
+let top = 0; // where the page starts on the glass
+/** Learns that from one real touch, which the page reports back. */
+async function measure() {
+  await js(`window.__at = null; addEventListener('touchstart', (e) => { window.__at = [e.touches[0].clientX, e.touches[0].clientY]; }, { once: true, capture: true })`);
+  await act(touch('a', at(195, 130), down, hold(60), up));
+  const got = await js('return window.__at');
+  if (got) top = 130 - got[1];
+  note({ pageStartsAt: top, touched: got });
+}
 async function tap(css, text) {
   const el = await find(css, text);
   if (!el) throw new Error(`nothing on screen for ${css} ${text ?? ''}`);
-  await js(`arguments[0].scrollIntoView({ block: 'center' })`, el);
+  const [x, y] = await js(`
+    const n = arguments[0]; let r = n.getBoundingClientRect();
+    if (r.top < 130 || r.bottom > innerHeight - 100) { if (!n.closest('.dock, .topbar, .leaflet-container')) n.scrollIntoView({ block: 'center' }); r = n.getBoundingClientRect(); }
+    const v = visualViewport; return [(r.left + r.width / 2 - v.offsetLeft) * v.scale, (r.top + r.height / 2 - v.offsetTop) * v.scale];`, el);
   await wait(300);
-  await call('POST', `${S}/element/${el[ELEMENT]}/click`);
+  await act(touch('a', at(x, y + top), down, hold(70), up));
   await wait(1200);
 }
 async function type(css, words) {
@@ -41,6 +72,7 @@ async function type(css, words) {
   await call('POST', `${S}/element/${el[ELEMENT]}/value`, { text: words });
   await wait(2500);
 }
+const drag0 = (x, y, x2, y2) => call('POST', `${S}/actions`, { actions: [touch('a', at(x, y), down, at(x2, y2, 300), up)] });
 const drag = (x, y, x2, y2, ms = 300) => act(touch('a', at(x, y), down, at(x2, y2, ms), up));
 const pinch = (x, y, from, to, ms = 400) => act(touch('a', at(x - from, y), down, at(x - to, y, ms), up), touch('b', at(x + from, y), down, at(x + to, y, ms), up));
 
@@ -82,8 +114,15 @@ const tab = (name) => tap(`.dock [data-tab="${name}"]`);
 
 try {
   await openPage(url);
+  await native(() => press('Close', 2000)); // Safari's own tip
   await shot('welcome');
+  await measure();
   note({ has: await js(`return { ua: navigator.userAgent, worker: 'serviceWorker' in navigator, offscreen: typeof OffscreenCanvas, wake: 'wakeLock' in navigator, share: typeof navigator.share, unzip: typeof DecompressionStream, geo: 'geolocation' in navigator, watcher: typeof CloseWatcher, idle: typeof requestIdleCallback, insets: getComputedStyle(document.body, '::before').height }`) });
+  await step('welcome-gps-asks', () => tap('#welcome button', 'my location'), 2500);
+  await step('welcome-gps-asks-again', () => native(() => press('Allow While Using App')), 1500);
+  await step('welcome-gps-done', () => native(() => press('Allow')), 5000);
+  note({ start: await js('return document.getElementById("place-btn").textContent') });
+  await step('welcome-again', async () => { await js('localStorage.clear()'); await openPage(url); }, 1000);
   await step('welcome-typing', async () => { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); });
   await step('welcome-picked', () => tap('#welcome button', 'Katoomba'), 6000);
   await step('today', () => tab('tonight'), 8000);
@@ -119,7 +158,15 @@ try {
   });
   await step('opened-again', () => openPage(url), 6000);
   await step('map-again', () => tab('map'), 5000);
+  // Kept on the home screen, as someone would.
+  await step('home-share', () => native(async () => { await press('More') || await press('Page Menu') || await press('*more*'); await press('Share'); }), 2000);
+  await step('home-add', () => native(async () => { await drag0(195, 700, 195, 250); await press('Add to Home Screen') || (await press('View More') && await press('Add to Home Screen')); }), 2000);
+  writeFileSync(`${out}/share.xml`, await native(() => call('GET', `${S}/source`)));
+  await step('home-added', () => native(() => press('Add')), 3000);
+  await step('home-opened', () => native(async () => { await call('POST', `${S}/execute/sync`, { script: 'mobile: activateApp', args: [{ bundleId: 'com.apple.springboard' }] }); await wait(2000); await press('Herp Finder'); }), 25000);
+  await shot('home-opened-later');
 } finally {
   writeFileSync(`${out}/last.html`, await js('return document.documentElement.outerHTML').catch(() => ''));
+  writeFileSync(`${out}/console.json`, JSON.stringify(await call('POST', `${S}/se/log`, { type: 'safariConsole' }).catch((e) => e.message), null, 1));
   await call('DELETE', S).catch(() => {});
 }

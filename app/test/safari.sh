@@ -12,11 +12,7 @@ r = all[-1][0]
 d = next((d for q, d in all if q == r and d["name"] in ("iPhone 17", "iPhone 16", "iPhone 16e", "iPhone 17e")), all[-1][1])
 print(d["udid"], r.split(".")[-1], d["name"])')
 echo "$NAME" | tee "$OUT/phone.txt"
-# safaridriver looks for the Simulator app itself, which a fresh Mac has not met yet.
-APP="$(xcode-select -p)/Applications/Simulator.app"
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" || true
 xcrun simctl boot "$SIM"
-open -a "$APP" --args -CurrentDeviceUDID "$SIM" || true
 xcrun simctl bootstatus "$SIM" -b > /dev/null
 xcrun simctl location "$SIM" set -- -33.8688,151.2093 || xcrun simctl location "$SIM" set "-33.8688,151.2093" || true
 # First as it opens by itself, with nobody driving: Safari's own bars and questions show.
@@ -27,8 +23,11 @@ for i in $(seq 1 30); do
   [ "$(stat -f %z "$OUT/00-opened.png")" -gt 150000 ] && break
 done
 sleep 30; xcrun simctl io "$SIM" screenshot "$OUT/00-opened-later.png"
-sudo safaridriver --enable || true
-safaridriver -p 5555 & DRIVER=$!
+# Appium drives Safari with the phone's own touches. Kept out of the repo: only this check uses it.
+LOG="$PWD/$OUT/appium.log"
+export APPIUM_HOME=/tmp/appium
+mkdir -p "$APPIUM_HOME" && (cd "$APPIUM_HOME" && npm init -y > /dev/null && npm install --silent --no-fund --no-audit appium@4.2.0 appium-xcuitest-driver@13.17.3)
+(cd "$APPIUM_HOME" && npx appium --port 5555 --log-level error:info --log "$LOG" > /dev/null) & DRIVER=$!
 trap 'kill $DRIVER || true' EXIT
-sleep 3
+for _ in $(seq 1 60); do curl -sf http://127.0.0.1:5555/status > /dev/null && break; sleep 2; done
 node app/test/safari.mjs "$URL" "$SIM" "$OUT"
