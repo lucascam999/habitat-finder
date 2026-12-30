@@ -12,7 +12,7 @@ import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
 import { CLEAN_BOOTS } from './cautions.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
-import { FIRST_AID, allSources, longestFang, venomGuide, venomNote } from './venom.js';
+import { allSources, longestFang, venomGuide, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear } from './species-range.js';
 import { rangeBox } from './range-map.js';
@@ -849,7 +849,7 @@ export function renderIntel(root, data, ctx = {}) {
     const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
       el('p', {}, el('b', {}, v.title)),
       el('p', {}, el('b', {}, 'A bite: '), v.bite),
-      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('a', { href: FIRST_AID.url, target: '_blank', rel: 'noopener' }, 'First aid steps')), more);
+      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('button', { type: 'button', class: 'sb-link', 'data-snakebite': '' }, 'First aid steps')), more);
     return [
       back,
       hero, noPhotos,
