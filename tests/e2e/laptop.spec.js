@@ -45,10 +45,11 @@ test('the tabs run down the side, and Today and Plan put the spots beside the we
   expect(dock.height).toBeGreaterThan(500);
   for (const [name, left, right] of [['Today', '#tab-tonight > .bt', '#tab-tonight > .q-body-list'], ['Plan', '#tab-plan > .plan-strip', '#tab-plan > .plan-daycard']]) {
     await tab(page, name);
-    await expect(page.locator(left)).toBeVisible();
-    const [l, r] = [await page.locator(left).boundingBox(), await page.locator(right).boundingBox()];
-    expect(r.x, name).toBeGreaterThan(l.x + l.width);
-    expect(r.y, name).toBeLessThan(110);
+    // The lists are drawn again as scores arrive, so ask until both are there.
+    await expect.poll(async () => {
+      const [l, r] = [await page.locator(left).boundingBox(), await page.locator(right).boundingBox()];
+      return Boolean(l && r && r.x > l.x + l.width && r.y < 110);
+    }, name).toBe(true);
   }
 });
 
