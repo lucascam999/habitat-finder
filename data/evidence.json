@@ -5,8 +5,8 @@
       "id": "thompson-2022-frogid",
       "citation": "Thompson, M.M., Rowley, J.J.L., Poore, A.G.B. & Callaghan, C.T. (2022). Citizen science reveals meteorological determinants of frog calling at a continental scale. Diversity and Distributions 28(11), 2375-2387.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "Australia-wide, 100 species, about 150,000 FrogID records over 3 years",
+      "status": "full-text",
+      "region": "Australia-wide, 100 species, 152,534 FrogID records, 11 Nov 2017 to 30 Nov 2020",
       "findings": [
         {
           "text": "Day of year was the strongest predictor of calling in 67 of 100 species.",
@@ -39,21 +39,58 @@
           ]
         },
         {
-          "text": "Species did not fall into distinct groups by which weather drove their calling, so one weight set for all frogs is defensible, with species seasons doing the rest.",
+          "text": "Species did not fall into distinct groups by which weather drove their calling: they sat along a continuum, each with its own responses. One weight set for all frogs is therefore a simplification, with species seasons doing much of the work.",
           "groups": [
             "frogs"
           ],
           "factors": [
             "season"
           ]
+        },
+        {
+          "text": "Variable importance across the year (mean over species, 1 = top predictor): day of year 0.878, 10-day mean maximum 0.532, 10-day mean minimum 0.473, rain over the past 10 days 0.334, humidity 0.322, same-day minimum 0.299, same-day maximum 0.298, moon 0.253, rain over the past 3 days 0.123, rain on the day 0.008.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season",
+            "warmth",
+            "temp",
+            "rain",
+            "humidity",
+            "sky"
+          ]
+        },
+        {
+          "text": "Within each species' breeding season (67 species): 10-day mean minimum 0.772, 10-day mean maximum 0.716, rain over the past 10 days 0.651, humidity 0.557, same-day maximum 0.505, same-day minimum 0.487, moon 0.429, rain over the past 3 days 0.238, rain on the day 0.018. Rain over the past 10 days was the top predictor for 15% of species.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "warmth",
+            "temp",
+            "rain",
+            "humidity",
+            "sky"
+          ]
+        },
+        {
+          "text": "Rain mattered more in subtropical climate zones and humidity more in temperate ones.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "humidity"
+          ]
         }
       ],
-      "caveats": "Measures calling (detection by ear), not total activity. Records are pooled into 10 km grid cells across the continent. The variable importance numbers in the old model (10-day rain 0.651, 3-day 0.238) could not be checked against the full text and should not be used until they are.",
+      "caveats": "Measures calling (detection by ear), not total activity. Records are pooled into 10 km grid cells across the continent, and the models are boosted regression trees (mean cross-validated AUC 0.888). Importance says how strongly a factor predicts calling, not in which direction, so it cannot say whether a bright moon helps or hurts. Wind was left out because the weather data were too coarse. The importance numbers were checked against the full text on 30 Dec 2026.",
       "sources": [
         {
           "url": "https://doi.org/10.1111/ddi.13634",
           "title": "Thompson et al. 2022, Diversity and Distributions",
-          "checked": "2026-12-19"
+          "checked": "2026-12-30"
         },
         {
           "url": "https://australian.museum/learn/news/blog/its-a-date/",
@@ -643,11 +680,11 @@
       "id": "cheng-2026-moonlight",
       "citation": "Cheng, Y., Prugh, L.R., Jiang, Z., Zhao, Y., Chen, Q., Li, Y., Liao, J. & Li, Z. (2026). Fear and opportunity in moonlight: the dynamic effects of lunar illumination on the behaviour of terrestrial vertebrate species. Global Ecology and Biogeography 35(11), e70354.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "Global meta-analysis, 231 studies, 950 observations, 1974 to 2024",
+      "status": "full-text",
+      "region": "Global meta-analysis, 231 studies, 295 species, 950 effect sizes, 1974 to 2024 (amphibians 20 studies, 21 species, 145 effects; reptiles 14 studies, 13 species, 71 effects)",
       "findings": [
         {
-          "text": "Amphibians and reptiles showed no significant overall change in activity with moonlight. Birds became more active and mammals less.",
+          "text": "Across groups, amphibians showed no significant overall change in activity with moonlight (frogs a small positive trend, not significant) and reptiles a non-significant fall. Birds became more active and mammals less.",
           "groups": [
             "frogs",
             "snakes",
@@ -658,23 +695,31 @@
           ]
         },
         {
-          "text": "Habitat openness, sensory mode, reproduction and migration explained some of the variation, so a small context-dependent moon effect is possible but not a reliable penalty.",
+          "text": "Strictly nocturnal reptiles were significantly less active under bright moonlight (log response ratio -0.307, about 26% less, 95% interval about 8% to 41% less); reptiles active at other times were more active. Lizards and snakes taken separately were not significant.",
           "groups": [
-            "frogs",
             "snakes",
             "geckos"
           ],
           "factors": [
             "sky"
           ]
+        },
+        {
+          "text": "Burrowing amphibians were markedly more active on moonlit nights (log response ratio 0.903), non-burrowing ones much less so; larger-bodied and carnivorous amphibians were also more active, consistent with moonlight timing breeding movements.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "sky"
+          ]
         }
       ],
-      "caveats": "Confirmed to exist (it was marked unverified in the brief). Supports keeping moon as a small negative modifier at most.",
+      "caveats": "Read in full (main text, tables and figure captions; the online supporting tables were not part of the copy read). The reptile sample is small (13 squamate species, 59 of 71 effects from forest species) and the amphibian and reptile models had no phylogenetic correction, so the authors treat these results cautiously. Supports a moon penalty for strictly nocturnal snakes and geckos, and none for burrowing frogs.",
       "sources": [
         {
           "url": "https://doi.org/10.1111/geb.70354",
           "title": "Cheng et al. 2026, Global Ecology and Biogeography",
-          "checked": "2026-12-19"
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -2049,7 +2094,7 @@
       "id": "survey-guidelines-frogs-2010-road",
       "citation": "Australian Government (2010). Survey guidelines for Australia's threatened frogs.",
       "kind": "guideline",
-      "status": "abstract",
+      "status": "full-text",
       "region": "Australia",
       "findings": [
         {
@@ -2079,14 +2124,45 @@
             "detection",
             "rain"
           ]
+        },
+        {
+          "text": "Night drives should be slow, on roads through suitable habitat, before midnight and during or soon after rain on mild, humid nights. Animals are easiest to see on sealed roads; gravel and dirt roads still work if driven more slowly. Busy roads are not suitable.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "detection",
+            "rain",
+            "humidity",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Species accounts: road transects are effective after heavy rain for the Stuttering Frog (Mixophyes balbus) but not effective for the Giant Barred Frog (Mixophyes iteratus), which is surveyed by walking stream banks with spotlight and call playback. For the Giant Burrowing Frog the guide suggests up to 30 km of road transects in the local area, repeating sections after about an hour, within a week of heavy rain (over 50 mm in seven days).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "detection",
+            "rain"
+          ]
+        },
+        {
+          "text": "Visual searches of 500 to 1,000 m or more along a creek detect rare frogs far better than searches of 100 to 200 m (Holloway 1997, cited), and single low-effort visits are inadequate for rare species.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "detection"
+          ]
         }
       ],
-      "caveats": "Read in part, through an automated page reader (pp. 6, 25 to 26 and 35 checked on 28 Dec 2026). Gives no detection rates for driving against walking, so the size of the mark-down is our judgement.",
+      "caveats": "Read in full on 30 Dec 2026. Gives no detection rates for driving against walking, so the size of the mark-down is our judgement. Published 2010; its calling-season table and its species accounts disagree for some frogs (Giant Burrowing Frog: calling February to April in the table, surveys September to March in the account).",
       "sources": [
         {
           "url": "https://www.agriculture.gov.au/sites/default/files/documents/survey-guidelines-frogs.pdf",
           "title": "Survey guidelines for Australia's threatened frogs",
-          "checked": "2026-12-24"
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -2177,25 +2253,36 @@
       "id": "persons-2006-road-vs-foot",
       "citation": "Persons, T.B., Nowak, E.M. & Hillard, S. (2006). Inventory of Amphibians and Reptiles at Manzanar National Historic Site, California. USGS Open-File Report 2006-1232.",
       "kind": "reference",
-      "status": "abstract",
+      "status": "full-text",
       "region": "Desert, eastern California",
       "findings": [
         {
-          "text": "Night drives found 4 snakes in 80.6 person-hours (0.050 an hour). All walking surveys together found 3 or 4 in about 143 person-hours (0.021 to 0.028 an hour), so driving found about 2 times as many an hour (our sums).",
+          "text": "Night drives found 4 snakes in 80.6 person-hours (0.050 an hour; 0.48 snakes per 100 km). All walking surveys together (142.6 person-hours) found 4 (0.028 an hour): 2 on 1 ha plot searches and 2 on lizard transects, all daytime methods. So driving found about 1.8 times as many an hour (our sums from Tables 3 and 4).",
           "groups": [
             "snakes"
           ],
           "factors": [
             "detection"
           ]
+        },
+        {
+          "text": "The authors put the low road rate down to a dry spell and unpaved roads, which hide small snakes and hold less heat, and say that in their Arizona work night drives on paved roads were by far the best way to find snakes and frogs. Comparable desert counts were 0.36 live snakes per 100 km here, 0.62 at Death Valley, 0.67 at Organ Pipe, 0.94 at Wupatki and 5.8 in Klauber's Anza-Borrego drives. They advise driving on warm, humid nights, above all after summer storms.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "detection",
+            "humidity",
+            "rain"
+          ]
         }
       ],
-      "caveats": "Only 8 snakes in all; the 4 on night drives were 3 live Glossy Snakes and 1 dead Coachwhip. Drives were at 20 to 30 km/h on dirt roads, and most animals on them were lizards seen around sunset. Many walks were daytime lizard counts. Read in part, through an automated page reader.",
+      "caveats": "Only 8 snakes in all. The 4 on night drives were 3 live Glossy Snakes and 1 dead Coachwhip; the 4 found on foot were 2 Coachwhips (a strictly daytime snake, the report says) and 2 Gopher Snakes, all on daytime lizard counts, so the two rates compare different snakes at different times. Drives were at 20 to 30 km/h on dirt roads and most animals on them were lizards seen around sunset. Read in full on 30 Dec 2026.",
       "sources": [
         {
           "url": "https://npshistory.com/publications/manz/ofr-2006-1232.pdf",
           "title": "USGS Open-File Report 2006-1232",
-          "checked": "2026-12-26"
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -2314,7 +2401,17 @@
       "region": "Northern Sydney",
       "findings": [
         {
-          "text": "Reference creeks in bush read pH 5.5 to 7.0 and 85 to 210 microsiemens per cm. Creeks with 5% or more of the catchment built up read pH 6.7 to 7.8 and mostly 200 to 700.",
+          "text": "Ku-ring-gai's six bush reference creeks (Deep, Keirans, McCarrs, Little Cattai, Salvation and Tree Fern Gully creeks), 1998 to 2025: pH from 4.0 to 8.0 in single readings, mostly 5 to 7; conductivity mostly 120 to 260 microsiemens per cm (Tree Fern Gully once 680 and once 420); faecal bacteria mostly under 50 per 100 mL.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "habitat",
+            "presence"
+          ]
+        },
+        {
+          "text": "Its 24 built-up creeks mostly read pH 6.6 to 7.8 and 200 to 700 microsiemens per cm (Quarry Creek up to 1,817), with faecal bacteria often in the hundreds or thousands per 100 mL (250,000 at Blackbutt Creek in March 2024) and lower water-bug scores (SIGNAL2 mostly 3 to 4.5, against about 4.3 to 6 at reference creeks). Salts separate the two kinds far better than pH does.",
           "groups": [
             "frogs"
           ],
@@ -2324,12 +2421,12 @@
           ]
         }
       ],
-      "caveats": "Built-up share is the app's own estimate from satellite land cover.",
+      "caveats": "Built-up share is the app's own estimate from satellite land cover. The Ku-ring-gai data (the 1998 to April 2025 edition) were read in full on 30 Dec 2026; the earlier wording here (bush creeks pH 5.5 to 7.0, 85 to 210) did not match it and was replaced. The Hornsby review has not been read in full. Readings are single samples, a few with obvious typing slips (for example conductivity 6.83 at Tree Fern Gully in 2017).",
       "sources": [
         {
           "url": "https://www.krg.nsw.gov.au/files/assets/public/v/1/hptrim/information-management-publications-public-website-ku-ring-gai-council-website-environment/stream-health-data-1998-present.pdf",
           "title": "Ku-ring-gai Council: Stream health data 1998 to present",
-          "checked": "2026-12-24"
+          "checked": "2026-12-30"
         },
         {
           "url": "https://www.hornsby.nsw.gov.au/__data/assets/pdf_file/0020/145118/Waterway-Health-Review_Final-reduced.pdf",

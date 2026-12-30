@@ -17,7 +17,7 @@ Each piece of land is given to its nearest mapped creek, with no height model, s
 
 ## Is the estimate any good?
 
-Compared with council tests (council-creek-tests): every tested creek with 5% or more built up was above pH 6.7, and the clean reference creeks (McCarrs 1.7%, Smugglers in Marramarra) sat at pH 5.5 to 5.7. Tippler et al. 2012 put the same step at 5% effective imperviousness. The exact percentage is a weak guide to how bad a creek is (rank correlation with conductivity 0.44 over 23 creeks), so it is only used as clean or not clean. Rural creeks (Tunks, Colah) also read off the clean range, so 10% or more cleared land counts as not clean too (judgement call).
+Compared with council tests (council-creek-tests; Ku-ring-gai's stream data 1998 to 2025 read in full on 30 Dec 2026): pH separates bush and built-up creeks only loosely. Ku-ring-gai's bush reference creeks ranged from pH 4.0 (Salvation Creek) to 8.0 (McCarrs Creek, once), and Keirans Creek and Tree Fern Gully have read near pH 7 in recent years, while built-up creeks mostly read 6.6 to 7.8 (a few below 6.7, such as Ku-ring-gai Creek at 6.3 to 6.6). Salts separate them better: reference creeks mostly read 120 to 260 microsiemens per cm, built-up creeks mostly 200 to 700, and Quarry Creek up to 1,817. Tippler et al. 2012 put the same step at 5% effective imperviousness. The exact percentage is a weak guide to how bad a creek is (rank correlation with conductivity 0.44 over 23 creeks), so it is only used as clean or not clean. Rural creeks (Tunks, Colah) also read off the clean range, so 10% or more cleared land counts as not clean too (judgement call).
 
 ## What it changes in the scores
 
