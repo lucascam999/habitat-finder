@@ -1014,9 +1014,9 @@ function readyAlerts(data) {
   alertsAt = setTimeout(() => setAlerts(data, phone, origin, radiusKm, () => key === alertsFor).catch((err) => { console.warn('[habitat-finder] great-night alerts', err?.message); if (key === alertsFor) alertsFor = null; }), 3000);
 }
 async function setAlerts(data, phone, origin, radiusKm, wanted) {
-  // Never the phone's question on top of ours: a home picked there starts this again.
-  if (document.querySelector('[data-welcome-skip]')) { alertsFor = null; return; }
-  if (!await phone.allowed()) return;
+  // Never the phone's question over a walk being recorded, our own welcome or a half-filled form: the next opening asks.
+  const mayAsk = () => !busy() && !document.querySelector('[data-welcome-skip]') && !readStore(localStorage, ACTIVE_KEY, null);
+  if (!await phone.allowed(mayAsk)) { if (!mayAsk()) alertsFor = null; return; }
   const away = areas ? areas.needed({ origin, radiusKm }).filter((id) => !scoredAreas.has(id)) : [];
   if (away.length) await joinAreas(away);
   // Without all of home's spots the night can't be rated: what the phone holds stays.

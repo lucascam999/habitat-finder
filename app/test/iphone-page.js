@@ -5,6 +5,9 @@ const tell = (what) => fetch('http://localhost:4174/', { method: 'POST', body: J
 const say = (what) => tell({ ...what, at: new Date().toISOString() });
 addEventListener('error', (e) => say({ error: e.message }));
 addEventListener('unhandledrejection', (e) => say({ error: String(e.reason?.message || e.reason) }));
+// Nobody is here to answer the phone's question about notifications, which would sit over the walk.
+const phone = window.Capacitor?.nativePromise;
+if (phone) window.Capacitor.nativePromise = (plugin, method, o) => (plugin === 'LocalNotifications' && method === 'requestPermissions' ? Promise.resolve({ display: 'denied' }) : phone.call(window.Capacitor, plugin, method, o));
 (async () => {
   while (document.body?.dataset.ready !== 'true') await wait(500);
   await say({ ready: true, app: document.documentElement.dataset.app, plugins: window.Capacitor?.PluginHeaders?.map((p) => p.name), share: typeof navigator.share, worker: 'serviceWorker' in navigator, workerOn: Boolean(await Promise.race([navigator.serviceWorker?.ready, wait(8000)])) });

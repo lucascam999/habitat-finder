@@ -19,7 +19,8 @@ test.beforeEach(async ({ page }) => {
       isNativePlatform: () => true, getPlatform: () => 'android', PluginHeaders: [{ name: 'LocalNotifications' }],
       addListener: (_, name, f) => { if (name === 'localNotificationActionPerformed') globalThis.tapNotice = (id) => f({ notification: { id } }); },
       async nativePromise(_, method, o) {
-        if (method === 'checkPermissions') return { display: 'granted' };
+        if (method === 'checkPermissions') return { display: localStorage.getItem('made-up-answer') || 'granted' };
+        if (method === 'requestPermissions') { globalThis.asked = (globalThis.asked || 0) + 1; localStorage.setItem('made-up-answer', 'granted'); return { display: 'granted' }; }
         if (method === 'getPending') return { notifications: read() };
         if (method === 'getDeliveredNotifications') { globalThis.noticesRead = (globalThis.noticesRead || 0) + 1; return { notifications: [] }; }
         if (method === 'cancel') save(read().filter((n) => !o.notifications.some((x) => x.id === n.id)));
@@ -73,4 +74,27 @@ test('the alert follows the forecast, none is set for a gusty night, and it matc
   // Tapping a notice opens Today.
   await page.evaluate((n) => globalThis.tapNotice(n), id(b));
   await expect(page.locator('body')).toHaveAttribute('data-view', 'tonight');
+});
+
+test.describe('a new phone', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+  test('is asked about notifications, but never over the welcome or a walk', async ({ page }) => {
+    test.setTimeout(150000);
+    const asked = () => page.evaluate(() => globalThis.asked || 0);
+    const scored = async () => { await expect(page.locator('#map-cards [data-card] .pct small').first()).toBeAttached({ timeout: 40000 }); await page.waitForTimeout(5000); };
+    await page.addInitScript(() => { if (!localStorage.getItem('made-up-answer')) localStorage.setItem('made-up-answer', 'prompt'); });
+    await page.goto('/index.html');
+    await expect(page.locator('[data-welcome-skip]')).toBeVisible();
+    await scored();
+    expect(await asked()).toBe(0);
+    await page.locator('[data-welcome-skip]').click();
+    // Opened again with a walk being recorded.
+    await page.evaluate((at) => localStorage.setItem('hf.activeWalk.v1', JSON.stringify({ gps: false, startedAt: at, track: [], found: [], spotId: 'step-track-bradley-reserve' })), new Date().toISOString());
+    await forecastNow(page, {});
+    await scored();
+    expect(await asked()).toBe(0);
+    await page.evaluate(() => localStorage.removeItem('hf.activeWalk.v1'));
+    await forecastNow(page, {});
+    await expect.poll(asked, { timeout: 60000 }).toBe(1);
+  });
 });

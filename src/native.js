@@ -198,10 +198,10 @@ export function phoneNotices() {
   if (!inApp() || !has('LocalNotifications')) return null;
   const channelId = 'great-nights';
   return {
-    /** Asks the person once, the first time. A no is never asked about again. */
-    async allowed() {
+    /** Asks the person once, the first time mayAsk() says it is a good moment. A no is never asked about again. */
+    async allowed(mayAsk = () => true) {
       let { display } = await call('LocalNotifications', 'checkPermissions');
-      if (display === 'prompt') ({ display } = await call('LocalNotifications', 'requestPermissions'));
+      if (display === 'prompt' && mayAsk()) ({ display } = await call('LocalNotifications', 'requestPermissions'));
       return display === 'granted';
     },
     /** Every notice the phone holds, still to come or already shown. */

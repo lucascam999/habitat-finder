@@ -82,6 +82,9 @@ test('yesterday\u2019s notice goes, and other notices are never touched', async 
 
 test('the phone asks once, a no is left alone, and a browser has none of it', async () => {
   let p = madeUpPhone('prompt');
+  assert.equal(await phoneNotices().allowed(() => false), false); // a walk is being recorded
+  assert.deepEqual(p.calls, ['checkPermissions']);
+  p = madeUpPhone('prompt');
   assert.equal(await phoneNotices().allowed(), true);
   assert.deepEqual(p.calls, ['checkPermissions', 'requestPermissions']);
   for (const no of ['denied', 'prompt-with-rationale']) {
