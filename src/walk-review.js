@@ -90,6 +90,7 @@ function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWal
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
  *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box),
  *   fit: fitNodes() result or null, loc {lat, lng}, openFinds Set, sightings, onPick(obsIds, 'remove'), onAdd(obsIds), onGpx() or null,
+ *   photos node, remove button (Delete, or Undo edits) or null,
  *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags),
  *   day: true for a walk all in daylight, asking { open, onOpen(bool), onChange(conditions) -> false when not saved } }
  */
@@ -241,7 +242,8 @@ export function reviewNodes(o) {
     items.length ? null : el('p', { class: 'meta' }, o.busy ? 'Working it out...' : 'Nothing stands out yet. Times and a route give it more to go on.'),
     mine ? note : null,
     el('p', { class: 'meta' }, 'One night is a small sample. It never proves an animal is or is not at a spot.')));
-  if (mine) out.push(button('Edit walk details', { class: 'btn ghost', 'data-rv-edit': '' }, o.onEdit));
+  if (o.photos) out.push(o.photos);
+  if (mine) out.push(el('div', { class: 'rv-foot' }, button('Edit walk details', { class: 'btn ghost', 'data-rv-edit': '' }, o.onEdit), o.remove));
   if (o.onGpx) out.push(button('Download GPS track (GPX)', { class: 'linkish lg-gpx' }, o.onGpx));
   return out;
 }

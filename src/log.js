@@ -930,6 +930,8 @@ export function renderLog(root, data, ctx = {}) {
           });
         },
         joined: log.joined || null,
+        photos: photoStrip(log.id),
+        remove: removeButton(log),
         day: byDay(log, spot?.location || log.place),
         asking: { open: asking, onOpen: (yes) => { asking = yes; }, onChange: (conditions) => patchWalk(log.id, { conditions }) },
         people: ctx.sharing ? peopleNode(log) : null,
@@ -1113,6 +1115,26 @@ export function renderLog(root, data, ctx = {}) {
     ];
   }
 
+  // At the end of a walk's Review: Delete for a walk of theirs, Undo edits for one from the data.
+  function removeButton(log) {
+    if (log.origin !== 'phone' && log.origin !== 'edited') return null;
+    const undo = log.origin === 'edited';
+    const words = undo ? 'Undo edits' : 'Delete walk';
+    const b = el('button', { type: 'button', class: 'lg-del', 'data-rv-remove': '' }, words);
+    b.addEventListener('click', () => {
+      if (!undo && !b.dataset.confirm) {
+        b.dataset.confirm = '1';
+        b.textContent = 'Tap again to delete';
+        setTimeout(() => { if (b.isConnected) { delete b.dataset.confirm; b.textContent = words; } }, 4000);
+        return;
+      }
+      saveLocal(localLogs().filter((l) => l.id !== log.id));
+      if (!undo) photoStore.removePhotos(log.id).catch(() => {});
+      leaveReview();
+    });
+    return b;
+  }
+
   function walkCard(log, s) {
     const chips = el('div', { class: 'lg-chips' });
     for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesLink(species.has(f.speciesId) ? f.speciesId : null, speciesName(f.speciesId)), el('small', {}, ` ${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}`)));
@@ -1130,38 +1152,15 @@ export function renderLog(root, data, ctx = {}) {
     const also = [log.otherFinds, ...s.others.map((x) => x.name)].filter(Boolean).join(', ');
     const extra = [log.found.length ? chips : null, also ? el('div', { class: 'meta' }, `Also: ${also}`) : null,
       weather ? el('div', { class: 'meta' }, weather) : null, log.notes ? el('p', {}, log.notes) : null].filter(Boolean);
-    const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
+    // Edit, delete and photos are inside Review (Lucas, 31 Dec 2026). Only a walk with no other copy says where it is.
+    const kept = backedUp() ? null : { phone: 'Saved on this phone', edited: 'Edited on this phone' }[log.origin];
+    const noWeather = log.origin === 'phone' && !weather && (spots.has(log.spotId) || log.place) ? (log.weatherTried ? 'No weather yet' : 'Adding the weather...') : null;
+    return el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, whereName(log)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
       log.joined ? el('div', { class: 'meta lg-joined' }, el('span', { class: 'chip' }, 'Joined'), ` ${log.joined.by}\u2019s walk`) : null,
       el('div', { class: 'meta' }, meta),
-      log.origin === 'phone' && !weather && (spots.has(log.spotId) || log.place) ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
-      extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null, review);
-    const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${whereName(log)} on ${longDate(log.date)}` }, 'Edit');
-    edit.addEventListener('click', () => { editing = log; view = 'past'; flashMsg = null; draw({ top: true }); });
-    if (log.origin === 'repo') card.append(el('div', { class: 'lg-walk-foot slim' }, el('span', { class: 'meta' }, ''), edit));
-    if (log.origin === 'edited') {
-      const undo = el('button', { type: 'button', class: 'lg-del' }, 'Undo edits');
-      undo.addEventListener('click', () => { saveLocal(localLogs().filter((l) => l.id !== log.id)); draw(); });
-      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, backedUp() ? 'Edited' : 'Edited on this phone'), el('span', { class: 'lg-foot-btns' }, edit, undo)));
-    }
-    if (log.origin === 'joined') card.append(photoStrip(log.id));
-    if (log.origin === 'phone') {
-      card.append(photoStrip(log.id));
-      const del = el('button', { type: 'button', class: 'lg-del', 'aria-label': `Delete walk at ${whereName(log)}` }, 'Delete');
-      del.addEventListener('click', () => {
-        if (!del.dataset.confirm) {
-          del.dataset.confirm = '1';
-          del.textContent = 'Tap again to delete';
-          setTimeout(() => { if (del.isConnected) { delete del.dataset.confirm; del.textContent = 'Delete'; } }, 4000);
-          return;
-        }
-        saveLocal(localLogs().filter((l) => l.id !== log.id));
-        photoStore.removePhotos(log.id).catch(() => {});
-        draw();
-      });
-      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, backedUp() ? 'Saved' : 'Saved on this phone'), el('span', { class: 'lg-foot-btns' }, edit, del)));
-    }
-    return card;
+      kept || noWeather ? el('div', { class: 'meta' }, [kept, noWeather].filter(Boolean).join(' \u00b7 ')) : null,
+      el('div', { class: 'lg-walk-foot' }, extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null, review));
   }
 
   // Walks saved offline get their weather the next time the Log opens online.

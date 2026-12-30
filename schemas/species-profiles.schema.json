@@ -303,6 +303,11 @@
               "type": "string",
               "minLength": 1
             },
+            "names": {
+              "description": "Other or older names, and names it was split from, in one or two short sentences.",
+              "type": "string",
+              "minLength": 1
+            },
             "lookAlikes": {
               "type": "array",
               "items": {

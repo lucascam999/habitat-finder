@@ -194,9 +194,9 @@ export function accessLine(spot, access) {
   const cruise = spot.methods.includes('road-cruise') && spot.route.kind === 'public-road';
   if (cruise && access.closure === 'vehicle-gate') return 'Road cruising only until the gate locks.';
   if (cruise) return access.roadCruiseLegal ? 'Road cruising legal at night.' : 'Road cruising not allowed at night.';
-  const gate = spot.parking?.nightGate?.status;
-  if (access.closure === 'none') return `Walk-in legal at night. ${gate === 'locks' ? 'The car gate has set hours.' : gate === 'unknown' ? 'Not known if a gate shuts.' : 'No closing time.'}`;
-  if (access.closure === 'vehicle-gate') return 'Walk-in legal at night. Only a vehicle gate closes.';
+  // Where nobody official says a place is open, the caution says so, and this never says more.
+  if (spot.cautions?.some((c) => c.kind === 'open')) return 'No official opening hours found.';
+  if (access.closure === 'none' || access.closure === 'vehicle-gate') return 'Open all night on foot.';
   return access.nightWalkInLegal ? 'Walk-in legal at night.' : 'Park closes at night: no walk-ins after dark.';
 }
 
@@ -230,8 +230,7 @@ export function sightingsCard(feed, speciesById, today, checked, lat) {
   const head = total
     ? `${total} record${total === 1 ? '' : 's'} within ${feed.radiusKm} km in 90 days, ${g.last7Days} this week.${checked ? ` ${checked.text}` : ''}`
     : `No herp records within ${feed.radiusKm} km in the last 90 days.${checked ? ` ${checked.text}` : ''}`;
-  return el('div', { class: 'card sd-section sd-sightings', 'data-sightings': '' },
-    el('div', { class: 'label' }, 'Seen nearby lately'),
+  return el('div', { class: 'sd-sightings', 'data-sightings': '', 'data-total': total },
     el('div', { class: 'meta' }, head),
     checked?.stale ? el('div', { class: 'meta', 'data-sightings-stale': '' }, 'New sightings have not come in since then, so newer finds may be missing.') : null,
     g.night.length ? el('div', { class: 'sf-list' }, ...g.night.map(row)) : null,
@@ -354,6 +353,15 @@ export function outsideParking(spot, spots = [], route = null) {
     if (!best || km < best.km) best = { parking: s.parking, km: Math.round(km * 10) / 10 };
   }
   return best;
+}
+
+/** "Park at X. No gate locks it.": in a line, under the length and grade. `boxed`: a box above has the gate already. */
+export function parkLine(spot, o, boxed = false) {
+  const own = o?.parking && o.parking.name !== spot.parking.name;
+  const status = spot.parking.nightGate?.status;
+  // A route's own parking has no gate record of its own, so nothing is said about one.
+  const gate = own || boxed ? '' : status === 'none' ? ' No gate locks it.' : status === 'unknown' ? ' Not known if a gate shuts at night.' : '';
+  return { name: (own ? o.parking : spot.parking).name, gate };
 }
 
 /** For a spot whose gate nobody could settle: what was found, in one line. */
@@ -486,11 +494,14 @@ export function renderSpotDetail(root, ctx) {
   const waiting = Boolean(o) && !hasLines(route);
   const waitText = (what) => el('div', { class: 'meta' }, ctx.linesFailed ? `No signal to load ${what}.` : `Loading ${what}...`);
 
+  const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
+  // Closing times are said once: in the yellow box when the walk is affected, else here (Lucas, 31 Dec 2026).
+  const where = [spot.suburb, gate ? '' : accessLine(spot, access).replace(/\.$/, '')].filter(Boolean).join('. ');
   const head = el('div', { class: 'sd-head' },
     el('button', { type: 'button', class: 'sd-back', 'aria-label': 'Back' }, '\u2039'),
     el('div', { class: 'sd-title' },
       el('h2', {}, spot.name),
-      el('div', { class: 'meta' }, `${spot.tenure.landManager}. ${accessLine(spot, access)}`)));
+      el('div', { class: 'meta' }, where ? `${where}.` : spot.tenure.landManager)));
   head.querySelector('.sd-back').addEventListener('click', () => ctx.onClose?.());
   if (ctx.onToggleSave) {
     const on = !!ctx.isSaved;
@@ -511,7 +522,6 @@ export function renderSpotDetail(root, ctx) {
   for (const c of cautions.dangers) parts.push(el('div', { class: 'gate-warn', role: 'note', 'data-caution': c.kind },
     el('div', { class: 'gate-title' }, c.title),
     el('div', {}, cautionLine(c), cautionLink(c))));
-  const gate = gateWarning(spot, access, ctx.now || new Date(), ctx.outside);
   if (gate) parts.push(el('div', { class: `gate-warn ${gate.kind} ${gate.level}`, role: gate.level === 'warn' ? 'alert' : 'note', 'data-gate': gate.kind, 'data-level': gate.level },
     el('div', { class: 'gate-title' }, gate.title),
     el('div', {}, gate.text),
@@ -519,6 +529,42 @@ export function renderSpotDetail(root, ctx) {
       ctx.outside.walked && ctx.onShowAfterGate ? afterGateButton(ctx) : null,
       el('a', { href: directionsUrl(ctx.outside.parking), target: '_blank', rel: 'noopener', 'data-outside-parking': '' }, 'Directions to the parking outside the gate')) : null,
     gate.level === 'warn' ? gateBackup(ctx) : null));
+  const closed = closureNote(ctx.closure, ctx.tracking ? ctx.tracking.checked : ctx.alertsChecked, true);
+  const tracking = ctx.tracking ?? null;
+  const stale = tracking?.tracked ? staleAlertsNote(tracking.checked, ctx.today, stateOf(spot).closures.who)
+    : access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
+  if (stale) parts.push(stale);
+  // Alerts that don't touch this walk, and what the notices leave out, are under Access.
+  const aside = [];
+  const untracked = untrackedNote(spot, tracking);
+  for (const n of [closed, untracked]) if (n) (n.matches('.other') ? aside : parts).push(n);
+  // What someone said is wrong here: a lead, dated and unconfirmed.
+  if (ctx.reportCard) parts.push(ctx.reportCard);
+  // What a person needs to decide and to set off, before any score (Lucas, 31 Dec 2026).
+  const park = o?.parking || spot.parking;
+  if (options.length) {
+    const chips = el('div', { class: 'sd-chips', role: 'group', 'aria-label': 'Route options' });
+    for (const x of options) {
+      const b = el('button', { type: 'button', 'data-route': x.id, 'aria-pressed': String(x.id === o.id) },
+        el('i', { style: `background: ${ROUTE_COLOURS[x.pick]}` }), `${PICK_LABEL[x.pick]}: ${x.label}`);
+      b.addEventListener('click', () => ctx.onSelect?.(x.id));
+      chips.append(b);
+    }
+    if (options.length > 1) parts.push(chips); // one route is no choice
+    // Keep the chosen chip in view when the row scrolls sideways.
+    // Scroll only the row: scrollIntoView also moved the sheet and hid the title.
+    requestAnimationFrame(() => { const on = chips.querySelector('[aria-pressed="true"]'); if (on) chips.scrollLeft = on.offsetLeft - chips.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2; });
+
+    const stats = el('div', { class: 'sd-stats' });
+    for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
+    parts.push(stats);
+  }
+  const parkAt = parkLine(spot, o, Boolean(gate));
+  parts.push(el('p', { class: 'meta sd-park' }, el('b', {}, 'Park at '), `${parkAt.name}.${parkAt.gate}`));
+  parts.push(el('div', { class: 'sd-buttons sd-go' },
+    el('a', { class: 'btn pri', href: directionsUrl(park), target: '_blank', rel: 'noopener', 'data-directions': '' }, 'Directions'),
+    ctx.onLog ? logButton(ctx.onLog) : null,
+    ctx.onShare ? shareButton(ctx.onShare) : null));
   // One box for all of these, so the page stays short.
   if (cautions.notes.length) parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-cautions': '' },
     ...cautions.notes.map((c) => el('div', { 'data-caution': c.kind }, el('b', {}, `${c.title}. `), cautionLine(c), cautionLink(c)))));
@@ -534,42 +580,17 @@ export function renderSpotDetail(root, ctx) {
   if (pollution?.warning && spot.route.kind !== 'public-road') parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-pollution': '' },
     el('div', { class: 'gate-title' }, 'Water may be polluted'),
     el('div', {}, pollution.warning)));
-  const closed = closureNote(ctx.closure, ctx.tracking ? ctx.tracking.checked : ctx.alertsChecked, true);
-  const tracking = ctx.tracking ?? null;
-  const stale = tracking?.tracked ? staleAlertsNote(tracking.checked, ctx.today, stateOf(spot).closures.who)
-    : access?.npwsPark ? staleAlertsNote(ctx.alertsChecked, ctx.today) : null;
-  if (stale) parts.push(stale);
-  if (closed) parts.push(closed);
-  const untracked = untrackedNote(spot, tracking);
-  if (untracked) parts.push(untracked);
-  // What someone said is wrong here: a lead, dated and unconfirmed.
-  if (ctx.reportCard) parts.push(ctx.reportCard);
   // The night for the colours is the spot's own, as on every list.
   const scores = ctx.scores ? spotScores({ ...ctx.scores, moreList: (items) => speciesChanceList(items, 0, ctx.night, `${items.length} more species`), photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }) : null;
   if (scores) parts.push(scores);
   // What people using the app added: unconfirmed, so kept apart from the checked access data.
   if (ctx.recceCard) parts.push(ctx.recceCard);
-  if (ctx.editButton) parts.push(ctx.editButton);
 
   if (options.length) {
-    const chips = el('div', { class: 'sd-chips', role: 'group', 'aria-label': 'Route options' });
-    for (const x of options) {
-      const b = el('button', { type: 'button', 'data-route': x.id, 'aria-pressed': String(x.id === o.id) },
-        el('i', { style: `background: ${ROUTE_COLOURS[x.pick]}` }), `${PICK_LABEL[x.pick]}: ${x.label}`);
-      b.addEventListener('click', () => ctx.onSelect?.(x.id));
-      chips.append(b);
-    }
-    parts.push(chips);
-    // Keep the chosen chip in view when the row scrolls sideways.
-    // Scroll only the row: scrollIntoView also moved the sheet and hid the title.
-    requestAnimationFrame(() => { const on = chips.querySelector('[aria-pressed="true"]'); if (on) chips.scrollLeft = on.offsetLeft - chips.offsetLeft - (chips.clientWidth - on.offsetWidth) / 2; });
-
-    const stats = el('div', { class: 'sd-stats' });
-    for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
     const google = routeMapUrl(o);
-    parts.push(el('p', { class: 'sd-summary' }, o.summary), stats,
-      google ? el('div', { class: 'sd-buttons' },
-        el('a', { class: 'btn', href: google, target: '_blank', rel: 'noopener', 'data-google-route': '' }, `${o.mode === 'cruise' ? 'Road' : 'Trail'} on Google Maps`)) : '');
+    parts.push(el('p', { class: 'sd-summary' }, o.summary), el('div', { class: 'sd-buttons' },
+      google ? el('a', { class: 'btn', href: google, target: '_blank', rel: 'noopener', 'data-google-route': '' }, `${o.mode === 'cruise' ? 'Road' : 'Trail'} on Google Maps`) : null,
+      el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info')));
     if (waiting && ctx.linesFailed) {
       const again = el('button', { type: 'button', class: 'linkish', 'data-lines-again': '' }, 'Try again');
       again.addEventListener('click', () => ctx.onRetryLines?.());
@@ -583,17 +604,18 @@ export function renderSpotDetail(root, ctx) {
     const mix = habitatLine(o);
     const bar = el('div', { class: 'sd-mix' });
     for (const m of mix) bar.append(el('i', { style: `width: ${m.pct}%; background: var(--zone-${m.zone})` }));
-    parts.push(
-      el('div', { class: 'card sd-section', 'data-section': 'climb' },
-        el('div', { class: 'label' }, o.return === 'same-way' ? 'Climb profile, there and back' : 'Climb profile'),
+    const stops = o.stops || [];
+    const walk = el('div', { class: 'card sd-section', 'data-section': 'climb', 'data-fold': 'Climb and stops' },
+        el('div', { class: 'label' }, stops.length ? 'Climb and stops' : 'Climb and habitat'),
+        el('div', { class: 'label sd-sub' }, o.return === 'same-way' ? 'Climb, there and back' : 'Climb'),
         waiting ? el('div', { class: 'profile-wait' }, waitText('the climb')) : profileSvg(o, ROUTE_COLOURS[o.pick]),
         el('div', { class: 'label sd-gap' }, 'Habitat along this route'),
         bar,
-        el('div', { class: 'meta' }, mix.map((m) => `${m.label} ${m.pct}%`).join(', '))));
-
-    const stops = o.stops || [];
+        el('div', { class: 'meta' }, mix.map((m) => `${m.label} ${m.pct}%`).join(', ')));
+    parts.push(walk);
+    const stopsHead = () => el('div', { class: 'label sd-gap' }, 'Stops along this route');
     if (stops.length && waiting) {
-      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), waitText('the stops')));
+      walk.append(stopsHead(), waitText('the stops'));
     } else if (stops.length) {
       const list = el('ol', { class: 'sd-stops' });
       const said = new Map(); // text already shown, so repeat stops stay short
@@ -615,7 +637,7 @@ export function renderSpotDetail(root, ctx) {
         li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
         list.append(li);
       }
-      parts.push(el('div', { class: 'card sd-section' }, el('div', { class: 'label' }, 'Stops along this route'), stopSummary(stops) ? el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops)) : null, el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Water stops come from mapped creeks, ponds and swamps, rock stops from steep ground on the contour map, bush stops from the habitat map. Nobody has checked for logs or leaves there: look on the night.`), list));
+      walk.append(stopsHead(), ...(stopSummary(stops) ? [el('div', { class: 'sd-stop-sum', 'data-stop-summary': '' }, stopSummary(stops))] : []), el('div', { class: 'meta' }, `Tap a stop to find it on the map. ${stops.some((x) => x.walkId) ? 'Walk stops are walks in this app with parking on or just off this road. ' : ''}Water stops come from mapped creeks, ponds and swamps, rock stops from steep ground on the contour map, bush stops from the habitat map. Nobody has checked for logs or leaves there: look on the night.`), list);
     }
   } else {
     parts.push(el('div', { class: 'card sd-note', 'data-no-route': '' },
@@ -648,17 +670,17 @@ export function renderSpotDetail(root, ctx) {
       list));
   }
   // What is on record here all year, apart from today's chances (Lucas, 27 Dec).
-  parts.push(foundCard({ spot, record: ctx.localRecord, speciesById, park: ctx.parkSpecies, suited: ctx.suited, zones, photosOf: ctx.photosOf, count: ctx.speciesCount, onOpenSpecies: ctx.onOpenSpecies }));
-
-  const seen = sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked, spot.location.lat);
-  if (seen) parts.push(seen);
+  parts.push(foundCard({ spot, record: ctx.localRecord, speciesById, park: ctx.parkSpecies, suited: ctx.suited, zones, photosOf: ctx.photosOf, count: ctx.speciesCount, onOpenSpecies: ctx.onOpenSpecies,
+    lately: sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked, spot.location.lat) }));
 
   // Water beside the chosen route: fresh or tidal, what drains into it, and
   // any published test.
   const water = waterView(habitatCheck, o?.id, ctx.waterTests);
+  const ground = el('div', { class: 'card sd-section', 'data-section': 'ground' }, el('div', { class: 'label' }, water ? 'Water and rock' : 'Rock underfoot'));
+  parts.push(ground);
   if (water) {
-    parts.push(el('div', { class: 'card sd-section', 'data-water': water.kind },
-      el('div', { class: 'label' }, 'Water'),
+    ground.append(el('div', { 'data-water': water.kind },
+      el('div', { class: 'label sd-sub' }, 'Water'),
       el('p', { class: 'sd-water-head' }, water.headline),
       water.frogs ? el('p', { class: 'meta' }, water.frogs) : null,
       el('div', { class: 'sd-zones' },
@@ -680,14 +702,13 @@ pollution ? el('div', { class: 'sd-pollution' },
   // Rock underfoot along the chosen route (or at the spot), from NSW Seamless
   // Geology, with what the research says each rock means for herps.
   const rockBody = el('div', {}, el('div', { class: 'meta' }, 'Loading the rock map...'));
-  const rockBox = el('div', { class: 'card sd-section sd-rock', 'data-rock': 'loading' },
-    el('div', { class: 'label' }, 'Rock underfoot'), rockBody);
-  parts.push(rockBox);
+  const rockBox = el('div', { class: 'sd-rock', 'data-rock': 'loading' }, water ? el('div', { class: 'label sd-gap' }, 'Rock underfoot') : null, rockBody);
+  ground.append(rockBox);
   const points = o?.path?.length ? o.path : [[spot.location.lat, spot.location.lng]];
   // While the line is on its way the page is about to be drawn again, so wait for it.
   if (!waiting || ctx.linesFailed) loadRock().then((fc) => {
     const mix = rockMix(fc, points);
-    (rockBox.fold || rockBox).dataset.rock = mix.length ? 'ready' : 'none';
+    rockBox.dataset.rock = mix.length ? 'ready' : 'none';
     if (!mix.length) {
       rockBody.textContent = 'No rock type mapped here.';
       return;
@@ -714,28 +735,24 @@ pollution ? el('div', { class: 'sd-pollution' },
     : 'No closing hours listed.';
   const hazards = el('ul', { class: 'sd-hazards' });
   for (const h of spot.hazards) hazards.append(el('li', {}, h));
-  const park = o?.parking || spot.parking;
   parts.push(el('div', { class: 'card sd-section' },
     el('div', { class: 'label' }, 'Access, parking and hazards'),
-    el('div', { class: 'meta' }, `${access?.name ?? spot.accessId}. ${hours}`),
+    el('div', { class: 'meta' }, `${access?.name ?? spot.accessId}, ${spot.tenure.landManager}.${gate ? '' : ` ${hours}`}`),
     el('div', { class: 'meta' }, `Park: ${spot.parking.name}. ${spot.parking.note ?? ''}`),
     el('div', {}, el('a', { href: pinUrl(park.lat, park.lng), target: '_blank', rel: 'noopener', 'data-google-parking': '' }, 'Parking on Google Maps')),
     gateUnknown(spot) ? el('div', { class: 'meta', 'data-gate-unknown': '' }, gateUnknown(spot)) : null,
     access?.parking?.rule ? el('div', { class: 'meta' }, access.parking.rule) : null,
     ctx.confirmRow || null,
     hazards,
+    ...aside,
     ...(access?.sources || []).map((s) => el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title))));
-
-  parts.push(el('div', { class: 'sd-buttons' },
-    el('a', { class: 'btn pri', href: directionsUrl(park), target: '_blank', rel: 'noopener', 'data-directions': '' }, 'Directions'),
-    el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info'),
-    ctx.onLog ? logButton(ctx.onLog) : null,
-    ctx.onShare ? shareButton(ctx.onShare) : null));
 
   if (route?.sources) {
     parts.push(el('details', { class: 'meta sd-sources' }, el('summary', {}, 'Map credits'),
       ...route.sources.flatMap((s, i) => [i ? '; ' : '', el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
   }
+  // For whoever wants to add or fix something, so it is out of the way of everyone else.
+  if (ctx.editButton) parts.push(ctx.editButton);
   root.replaceChildren(...foldSections(parts, spot.id));
 }
 
@@ -759,16 +776,16 @@ export function foldSections(parts, spotId) {
   };
   for (const part of parts) {
     if (!(part instanceof Element) || !part.matches('.card.sd-section') || !part.firstElementChild?.matches('.label')) { folded.push(part); continue; }
-    const name = part.firstElementChild.textContent;
+    const label = part.firstElementChild.textContent;
+    const name = part.dataset.fold ?? label; // stays the same when the heading changes with the route
     const box = el('details', { class: part.className, 'data-fold': name });
     for (const a of part.attributes) if (a.name !== 'class') box.setAttribute(a.name, a.value);
     if (openSections.names.has(name)) box.open = true;
-    box.append(el('summary', { class: 'label' }, name, part.dataset.count ? el('b', { class: 'sd-count' }, part.dataset.count) : null), el('div', { class: 'sd-body' }, ...[...part.childNodes].slice(1)));
+    box.append(el('summary', { class: 'label' }, label, part.dataset.count ? el('b', { class: 'sd-count' }, part.dataset.count) : null), el('div', { class: 'sd-body' }, ...[...part.childNodes].slice(1)));
     box.addEventListener('toggle', () => {
       if (box.open) openSections.names.add(name); else openSections.names.delete(name);
       syncAll();
     });
-    part.fold = box; // later updates (the rock map loads after) reach the dropdown
     if (!boxes.length) folded.push(allBtn);
     boxes.push(box);
     folded.push(box);

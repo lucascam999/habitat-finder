@@ -122,7 +122,7 @@ export function renderMe(root, data, ctx = {}) {
     }
     parts.push(el('p', { class: 'meta' }, 'Your public frog and reptile finds on iNaturalist fill your life list. No password needed.'));
     parts.push(frogidBox(), themePicker());
-    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), isNew ? el('p', {}, canCheckFrogid() ? 'Use iNaturalist or FrogID? Add yours below and your finds come in by themselves. Both are optional.' : 'Use iNaturalist? Add your username below and your finds come in by themselves. It is optional.') : null, ...parts, ctx.olderWalks?.()));
+    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), isNew ? el('p', {}, canCheckFrogid() ? 'Use iNaturalist or FrogID? Add yours below and your finds come in by themselves. Both are optional.' : 'Use iNaturalist? Add your username below and your finds come in by themselves. It is optional.') : null, ctx.homeCard?.(), ...parts, ctx.olderWalks?.()));
   }
 
   // A FrogID file, picked here or opened from another app (src/open-file.js).
@@ -320,7 +320,7 @@ export function renderMe(root, data, ctx = {}) {
     const fill = { saved: fillSaved, targets: fillTargets, life: fillLife }[pane];
     fill?.();
     for (const [id, p] of Object.entries(paneEls)) p.hidden = id !== pane;
-    root.replaceChildren(...[head(), ctx.inatCard?.(), ctx.homeCard?.(), ctx.accountCard?.(), ctx.shareCard?.(), ctx.editsCard?.(), editOpen ? personalise() : null, ctx.yearCard?.(), seg(), ...Object.values(paneEls)].filter(Boolean));
+    root.replaceChildren(...[head(), ctx.inatCard?.(), ctx.accountCard?.(), ctx.shareCard?.(), ctx.editsCard?.(), editOpen ? personalise() : null, ctx.yearCard?.(), seg(), ...Object.values(paneEls)].filter(Boolean));
   }
 
   draw();

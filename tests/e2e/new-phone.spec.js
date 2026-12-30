@@ -52,6 +52,7 @@ test('set home on Me: the place picker shows only Home, GPS and recent searches'
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/picker-new.png` });
   await page.keyboard.press('Escape');
   await page.getByRole('tab', { name: 'Me' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
   const card = page.locator('.me-home');
   await expect(card).toContainText('Not set');
   await card.getByRole('button', { name: 'Set home' }).click();

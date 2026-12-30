@@ -1,4 +1,4 @@
-// "Set home" on Me: one line that opens a place search. Home is where trips
+// "Set home" in Settings on Me: one line that opens a place search. Home is where trips
 // start from. It is saved with the account and goes from the phone on log out.
 import { clearHome, saveHome, savedHome } from './home.js';
 import { placeLabel } from './geocode.js';
@@ -16,7 +16,7 @@ function el(tag, attrs = {}, ...children) {
  * @returns {{ node: HTMLElement, draw() }}
  */
 export function homeCard(o) {
-  const node = el('section', { class: 'card me-home', 'aria-label': 'Home' });
+  const node = el('section', { class: 'me-home', 'aria-label': 'Home' });
   let open = false;
   let shown = null;
 

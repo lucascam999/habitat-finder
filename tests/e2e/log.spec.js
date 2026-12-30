@@ -150,9 +150,10 @@ test('past walk form validates, saves a blank night, and delete needs two taps',
   await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' });
   await expect(card).toContainText(/nothing found/i);
-  const del = card.getByRole('button', { name: /Delete walk/ });
+  await card.locator('[data-review]').click();
+  const del = page.locator('[data-rv-remove]');
   await del.click();
-  await expect(card).toHaveCount(1);
+  await expect(del).toHaveText('Tap again to delete');
   await del.click();
   await expect(card).toHaveCount(0);
 });
@@ -183,9 +184,9 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
   await page.getByRole('button', { name: 'Finish walk' }).click();
   await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' }).first();
-  await expect(card.locator('.lg-photos img')).toHaveCount(1);
   const download = page.waitForEvent('download');
   await card.locator('[data-review]').click();
+  await expect(page.locator('#tab-log .lg-photos img')).toHaveCount(1);
   await page.getByRole('button', { name: /GPX/ }).click();
   expect((await download).suggestedFilename()).toMatch(/\.gpx$/);
 });
@@ -193,7 +194,8 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
 test('edit a walk from the data: heard becomes seen, shows in Intel, undo restores it', async ({ page }) => {
   await openLog(page);
   const id = '2026-11-27-darri-track';
-  await page.locator(`#tab-log [data-edit="${id}"]`).click();
+  await page.locator(`#tab-log [data-review="${id}"]`).click();
+  await page.locator('[data-rv-edit]').click();
   await expect(page.locator('#tab-log h2')).toHaveText('Edit walk');
   const tile = page.locator('#tab-log [data-species="red-crowned-toadlet"]');
   await expect(tile).toContainText('heard');
@@ -207,10 +209,11 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
   await expect(card).toContainText('Red-crowned Toadlet seen');
   await expect(card).toContainText('Edited on this phone');
   await page.getByRole('tab', { name: 'Intel' }).click();
-  await page.locator('#tab-intel .in-lifecount').click();
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('red-crowned toadlet');
   await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Me' }).click(); await page.locator('[data-me-pane="walks"]').click();
-  await card.getByRole('button', { name: 'Undo edits' }).click();
+  await card.locator('[data-review]').click();
+  await page.getByRole('button', { name: 'Undo edits' }).click();
   await expect(card).toContainText('Red-crowned Toadlet heard');
 });
 
