@@ -332,6 +332,9 @@ details.wf-row > summary::-webkit-details-marker { display: none; }
 .wm-day > summary { cursor: pointer; min-height: 40px; }
 .wm-day { margin-top: 12px; }
 .wm-day > summary .meta { display: block; margin-top: 3px; }
+/* A finger on the heading closes the chart: the name under it takes no taps above its own line. */
+.wm-day > summary .sp-link { margin-top: 0; padding-top: 0; }
+.wm-day > summary b:first-child { position: relative; cursor: pointer; }
 
 /* After-walk checklist (src/after-walk.js): tick boxes in tiles, Lucas's pick. */
 .rv-card.aw { scroll-margin-top: 90px; }
