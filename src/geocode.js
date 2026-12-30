@@ -14,7 +14,7 @@ const FULL_NAMES = {
 const norm = (t) => t.toLowerCase().replace(/\./g, '').replace(/[\s,]+/g, ' ').trim();
 const sayState = (id) => STATES[id]?.name ?? (id === 'NT' ? 'the Northern Territory' : FULL_NAMES[id]);
 
-/** The state that is the whole of the text. Two letters may be the start of a suburb: Wahroonga. */
+/** The state that is the whole of the text. Two letters may be the start of a suburb: Warriewood. */
 const wholeState = (q) => Object.keys(FULL_NAMES).find((id) => q === FULL_NAMES[id].toLowerCase() || (id.length > 2 && q === id.toLowerCase()));
 
 /** "newcastle nsw" as the name and the state, or null when no state is on the end. */

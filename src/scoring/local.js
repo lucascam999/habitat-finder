@@ -26,7 +26,7 @@ export function since90(date) {
 /**
  * iNaturalist taxon id to our species id. Counts come grouped by species, so a
  * species we list as a subspecies (Diamond Python) also answers to its parent.
- * Within 30 km of Wahroonga 904 of 938 Morelia spilota records are named as
+ * Around northern Sydney 904 of 938 Morelia spilota records are named as
  * the Diamond Python subspecies and the rest only to species (24 Dec 2026).
  * Two of ours can share a parent (Diamond and Coastal Carpet Python), so the
  * parent goes to the one whose `inatRollupLat` covers the place. Without a

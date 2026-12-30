@@ -7,8 +7,8 @@ name: Area shortlist
 on:
   workflow_dispatch:
     inputs:
-      centres: { description: 'lat,lng pairs, space between', default: '-33.7186,151.117 -33.51,150.37' }
-      radius_km: { description: 'Radius in km, or a ring such as 100-200', default: '100' }
+      centres: { description: 'lat,lng pairs, space between', default: '-33.8688,151.2093 -33.51,150.37' }
+      radius_km: { description: 'Radius in km, or a ring such as 100-200', default: '120' }
       tiles_run: { description: 'Run id to reuse habitat tiles from (same centres, under 7 days old); empty builds them', default: '' }
       tile_shards: { description: 'With tiles_run: numbers of the habitat jobs that failed there, to build again, e.g. "1 32"', default: '' }
 

@@ -29,7 +29,7 @@ test('a picked place stays the next day; home and GPS start from home', () => {
   assert.equal(nextDayStart({ ...far, name: 'Home, Old place' }, HOME), HOME);
   assert.equal(nextDayStart(undefined, HOME), HOME);
   // Start points the app itself used before anyone set a home.
-  for (const name of ['Sydney', 'Wahroonga']) assert.equal(nextDayStart({ ...far, name }, HOME), HOME);
-  const searched = { ...far, name: 'Wahroonga, New South Wales, AU' };
+  for (const name of ['Sydney', 'Home']) assert.equal(nextDayStart({ ...far, name }, HOME), HOME);
+  const searched = { ...far, name: 'Testville, New South Wales, AU' };
   assert.equal(nextDayStart(searched, HOME), searched);
 });

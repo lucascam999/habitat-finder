@@ -9,13 +9,13 @@ function phone(start = {}) {
   return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } };
 }
 
-test('a phone already in use keeps its targets and data, and its first start point as home', () => {
-  for (const [used, own] of [[{ 'hf.mapFilter.v1': '{}' }, false], [{ 'hf-targets': '["test-snake"]' }, false], [{ 'hf.walkLogs.v1': '[{"id":"a"}]' }, true], [{ 'hf.phone.v1': 'before', 'hf.inatUser.v1': 'someone' }, true], [{ 'hf.phone.v1': 'new', 'hf.inatUser.v1': 'someone' }, false]]) {
+test('a phone already in use keeps its targets and data, and starts from the middle of Sydney until a home is set', () => {
+  for (const used of [{ 'hf.mapFilter.v1': '{}' }, { 'hf-targets': '["test-snake"]' }, { 'hf.walkLogs.v1': '[{"id":"a"}]' }, { 'hf.phone.v1': 'before', 'hf.inatUser.v1': 'someone' }, { 'hf.phone.v1': 'new', 'hf.inatUser.v1': 'someone' }]) {
     const s = phone(used);
     assert.equal(setUpPhone(s), false);
     assert.equal(setUpPhone(s), false);
-    assert.equal(Boolean(savedHome(s)), own, JSON.stringify(used));
-    if (!own) assert.deepEqual(home(s), START);
+    assert.equal(savedHome(s), null, JSON.stringify(used));
+    assert.deepEqual(home(s), START);
     if (!used['hf.phone.v1']) assert.deepEqual(loadTargets(s), used['hf-targets'] ? ['test-snake'] : [...DEFAULT_TARGETS]);
     for (const [k, v] of Object.entries(used)) if (k !== 'hf.phone.v1') assert.equal(s.getItem(k), v);
   }

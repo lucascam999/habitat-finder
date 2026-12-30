@@ -23,7 +23,7 @@ def km(a, b):
 
 
 def square(at):
-    return math.floor((at[0] + 33.7186) * KM_LAT / SQUARE_KM), math.floor((at[1] - 151.117) * KM_LNG / SQUARE_KM)
+    return math.floor((at[0] + 33.8688) * KM_LAT / SQUARE_KM), math.floor((at[1] - 151.2093) * KM_LNG / SQUARE_KM)
 
 
 def closed_note(points, boxes):

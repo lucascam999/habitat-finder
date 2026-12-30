@@ -42,7 +42,7 @@ export function rememberPlace(place, store = globalThis.localStorage) {
 }
 
 /** Not a place someone picked: home, or the start point the app used before one was set. */
-export const isHomeStart = (p) => !good(p) || p.name === START.name || p.name === 'Wahroonga' || p.name === 'Home' || p.name.startsWith('Home, ');
+export const isHomeStart = (p) => !good(p) || p.name === START.name || p.name === 'Home' || p.name.startsWith('Home, ');
 
 /**
  * The start point for a new day. A place you picked stays until you change it.

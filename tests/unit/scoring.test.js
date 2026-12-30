@@ -622,7 +622,7 @@ test('regions: habitat evidence never crosses from one far-off area to another',
 test('regions: filling the gap between Sydney and the mountains never merges them (25 Dec)', async () => {
   const { regionsOf } = await import('../../src/scoring/habitat-prior.js');
   const regions = readJson('data/regional-profiles.json').regions;
-  // Made-up spots every 10 km or so on the line from Wahroonga to Mount Wilson.
+  // Made-up spots every 10 km or so on the line from northern Sydney to Mount Wilson.
   const from = { lat: -33.72, lng: 151.12 };
   const to = { lat: -33.5, lng: 150.38 };
   const line = Array.from({ length: 8 }, (_, i) => ({ id: `step-${i}`, location: { lat: from.lat + ((to.lat - from.lat) * i) / 7, lng: from.lng + ((to.lng - from.lng) * i) / 7 } }));

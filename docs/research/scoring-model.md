@@ -186,7 +186,7 @@ Record share measures how often people meet and photograph a species, not true a
 
 **Judgement calls, marked as such**: the novelty bounds, the x5 snake bonus, the scales, the 3-hour evening, 40 km/h and the difficulty factors. The road factor of 1.35 is a little under the about 1.4 that Boscoe, Henry and Zdeb 2012 (https://doi.org/10.1080/00330124.2011.583586) report for US driving versus straight-line distance. Only the title was checked here, so treat it as unverified.
 
-**First results (20 Dec, a cool 19.6 C night for snakes, from Wahroonga)**: Bobbin Head roads 7.7, West Head Rd 7.2, the Duckhole 6.6, Darri 6.3. Frog-heavy spots with few rarities now sit low even with a 99% frog chance: Frog Hollow 3.6, Warriewood Wetlands 2.6. Refuge Rock is lowest at 0.3. The biggest contributors are Red-crowned Toadlet, Giant Burrowing Frog, Thick-tailed Gecko, Wallum Rocket Frog, Golden-crowned Snake and Bandy-bandy.
+**First results (20 Dec, a cool 19.6 C night for snakes, from northern Sydney)**: Bobbin Head roads 7.7, West Head Rd 7.2, the Duckhole 6.6, Darri 6.3. Frog-heavy spots with few rarities now sit low even with a 99% frog chance: Frog Hollow 3.6, Warriewood Wetlands 2.6. Refuge Rock is lowest at 0.3. The biggest contributors are Red-crowned Toadlet, Giant Burrowing Frog, Thick-tailed Gecko, Wallum Rocket Frog, Golden-crowned Snake and Bandy-bandy.
 
 ### Why this spot (Lucas, 26 Dec 2026)
 

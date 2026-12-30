@@ -7,7 +7,7 @@ in data/habitat/sources.json.
 import json, os, sys, time, urllib.parse, urllib.request
 
 BASE = 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services'
-# 30 km around Wahroonga, plus a margin. Wahroonga is about -33.718, 151.116.
+# Sydney and its northern bushland, plus a margin.
 BBOX = (150.78, -33.99, 151.45, -33.44)
 LAYERS = {
     'veg': ('VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2',
