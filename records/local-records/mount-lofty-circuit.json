@@ -1,8 +1,8 @@
 {
   "id": "mount-lofty-circuit",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 138,
+  "herpTotal": 144,
   "species": [
     {
       "id": "blotched-blue-tongue",
@@ -12,14 +12,13 @@
     },
     {
       "id": "dark-flecked-garden-skink",
-      "allTime": 5,
+      "allTime": 6,
       "last90": 0
     },
     {
       "id": "eastern-banjo-frog",
-      "allTime": 9,
-      "last90": 0,
-      "visits": 1
+      "allTime": 8,
+      "last90": 0
     },
     {
       "id": "eastern-blue-tongue",
@@ -30,11 +29,12 @@
     {
       "id": "eastern-brown-snake",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-dwarf-tree-frog",
-      "allTime": 6,
+      "allTime": 5,
       "last90": 0,
       "visits": 1
     },
@@ -50,7 +50,7 @@
     },
     {
       "id": "eastern-snake-necked-turtle",
-      "allTime": 6,
+      "allTime": 9,
       "last90": 0,
       "visits": 1
     },
@@ -61,9 +61,9 @@
     },
     {
       "id": "jacky-dragon",
-      "allTime": 14,
+      "allTime": 15,
       "last90": 1,
-      "visits": 1
+      "visits": 4
     },
     {
       "id": "lace-monitor",
@@ -82,14 +82,15 @@
     },
     {
       "id": "pale-flecked-garden-skink",
-      "allTime": 7,
+      "allTime": 8,
       "last90": 3,
       "visits": 1
     },
     {
       "id": "perons-tree-frog",
-      "allTime": 7,
-      "last90": 0
+      "allTime": 6,
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "small-eyed-snake",
@@ -103,14 +104,19 @@
     },
     {
       "id": "southern-water-skink",
-      "allTime": 20,
+      "allTime": 21,
       "last90": 3,
       "visits": 3
     },
     {
       "id": "spotted-marsh-frog",
-      "allTime": 2,
+      "allTime": 3,
       "last90": 0
+    },
+    {
+      "id": "swamp-skink",
+      "allTime": 1,
+      "last90": 1
     },
     {
       "id": "tiger-snake",
@@ -124,5 +130,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.713&lng=145.287&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.704&lng=145.286&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
