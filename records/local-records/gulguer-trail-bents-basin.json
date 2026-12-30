@@ -1,6 +1,6 @@
 {
   "id": "gulguer-trail-bents-basin",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
   "herpTotal": 55,
   "species": [
@@ -17,7 +17,8 @@
     {
       "id": "broad-palmed-rocket-frog",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-blue-tongue",
@@ -32,27 +33,32 @@
     {
       "id": "eastern-short-necked-turtle",
       "allTime": 6,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-snake-necked-turtle",
       "allTime": 4,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-stony-creek-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-water-skink",
       "allTime": 4,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "jacky-dragon",
       "allTime": 7,
-      "last90": 2
+      "last90": 2,
+      "visits": 1
     },
     {
       "id": "lace-monitor",
@@ -63,12 +69,13 @@
       "id": "pale-flecked-garden-skink",
       "allTime": 2,
       "last90": 0,
-      "visits": 1
+      "visits": 2
     },
     {
       "id": "red-bellied-black-snake",
       "allTime": 4,
-      "last90": 2
+      "last90": 1,
+      "visits": 1
     },
     {
       "id": "snake-eyed-skink",
@@ -84,7 +91,8 @@
     {
       "id": "water-dragon",
       "allTime": 12,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "weasel-skink",
@@ -94,7 +102,8 @@
     {
       "id": "yellow-faced-whipsnake",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     }
   ],
   "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.94&lng=150.629&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"

@@ -1,6 +1,6 @@
 {
   "id": "italowie-gorge-road-cruise",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
   "herpTotal": 30,
   "species": [
@@ -63,6 +63,11 @@
       "id": "thick-tailed-gecko",
       "allTime": 4,
       "last90": 1
+    },
+    {
+      "id": "western-netted-dragon",
+      "allTime": 1,
+      "last90": 0
     }
   ],
   "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.541&lng=139.278&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
