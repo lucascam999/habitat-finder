@@ -187,6 +187,44 @@ export function onAppLeft(callback) {
   if (inApp() && has('App')) cap().addListener('App', 'pause', callback);
 }
 
+// ---- Notices the phone shows by itself -------------------------------------------
+
+/**
+ * The phone's own notices, for src/night-alert.js, or null in a browser. They
+ * have a channel of their own, so Android's settings for the app can turn them
+ * off, and they never use the alarm sound as the plugin's own channel does.
+ */
+export function phoneNotices() {
+  if (!inApp() || !has('LocalNotifications')) return null;
+  const channelId = 'great-nights';
+  return {
+    /** Asks the person once, the first time. A no is never asked about again. */
+    async allowed() {
+      let { display } = await call('LocalNotifications', 'checkPermissions');
+      if (display === 'prompt') ({ display } = await call('LocalNotifications', 'requestPermissions'));
+      return display === 'granted';
+    },
+    /** Every notice the phone holds, still to come or already shown. */
+    waiting: async () => {
+      const [a, b] = await Promise.all(['getPending', 'getDeliveredNotifications'].map((m) => call('LocalNotifications', m)));
+      return [...new Set([...a.notifications, ...b.notifications].map((n) => Number(n.id)))];
+    },
+    async remove(ids) {
+      await call('LocalNotifications', 'cancel', { notifications: ids.map((id) => ({ id })) });
+      await call('LocalNotifications', 'removeDeliveredNotificationsById', { ids });
+    },
+    async set(notices) {
+      if (cap().getPlatform() === 'android') await call('LocalNotifications', 'createChannel', { id: channelId, name: 'Great nights', description: 'One in the afternoon of a great night near home', vibration: true });
+      await call('LocalNotifications', 'schedule', { notifications: notices.map((n) => ({ ...n, channelId, isExactNotification: false })) }); // exact would open a settings page
+    }
+  };
+}
+
+/** Calls back with the number of a notice the person tapped. One that started the app waits until this listens. */
+export function onNoticeTapped(callback) {
+  if (inApp() && has('LocalNotifications')) cap().addListener('LocalNotifications', 'localNotificationActionPerformed', ({ notification }) => callback(Number(notification?.id)));
+}
+
 // ---- A second copy on the phone ------------------------------------------------
 
 /** Android's own files for src/phone-copy.js (KeptPlugin.java), or null. */

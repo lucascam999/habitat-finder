@@ -23,9 +23,11 @@ What the app adds, all of it doing nothing in a browser (`src/native.js`):
   answers phone apps but not other websites, so the link field shows only here.
 - Links to the site open in the app, once the person allows it in the phone's own
   settings for the app (Open by default). Android only.
-- Notifications the phone shows by itself at a set time (Capacitor's
-  LocalNotifications). Built in so the site can use it later; nothing does yet.
-  Always send `isExactNotification: false`, or Android opens a settings page first.
+- The great-night alert (`src/night-alert.js`): each time the app opens it leaves the
+  phone a notice for 3pm on every night Plan rates Definitely go near home, and takes
+  back those the forecast has dropped (Capacitor's LocalNotifications). The phone can't
+  check the forecast by itself, so the notice says how old its forecast is. Always
+  send `isExactNotification: false`, or Android opens a settings page first.
 - `web/index.html`: what shows with no signal and no saved copy of the site.
 
 The app shares the site's address, so logins, the offline copy (`sw.js`) and

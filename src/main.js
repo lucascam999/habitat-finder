@@ -1,4 +1,5 @@
-import { appOpenedLink, inApp, onAppBack, setUpApp } from './native.js';
+import { appOpenedLink, inApp, onAppBack, onNoticeTapped, phoneNotices, setUpApp } from './native.js';
+import { nightAlerts, tellPhone } from './night-alert.js';
 import { onOpenedFile } from './open-file.js';
 import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
@@ -990,6 +991,39 @@ function readyPlan(data) {
     if (document.visibilityState !== 'visible' || planReadied !== scorer) return;
     scorer.scoreWeek(data.spots.filter((s) => !isLight(s) && !isClosed(s.id)), scorer.nextDates(7), { quiet: true }).catch((err) => console.warn('[habitat-finder] week ahead', err));
   }, 4000);
+}
+
+/**
+ * Great-night alerts on the phone (night-alert.js), in the app only: set again
+ * from the newest forecast once Today is up, and when home or the distance changes.
+ * They are about nights near home, or the start point while no home is set.
+ */
+let alertsFor = null;
+let alertsAt = 0;
+function readyAlerts(data) {
+  const phone = scorer && dataDir() === 'data' ? phoneNotices() : null;
+  if (!phone) return;
+  const origin = savedHome() || currentFilter.origin || START;
+  const radiusKm = currentFilter.radiusKm || 30;
+  const key = `${origin.lat},${origin.lng},${radiusKm}`;
+  if (key === alertsFor) return;
+  alertsFor = key;
+  clearTimeout(alertsAt);
+  alertsAt = setTimeout(() => setAlerts(data, phone, origin, radiusKm, () => key === alertsFor).catch((err) => { console.warn('[habitat-finder] great-night alerts', err?.message); if (key === alertsFor) alertsFor = null; }), 3000);
+}
+async function setAlerts(data, phone, origin, radiusKm, wanted) {
+  // Never the phone's question on top of ours: a home picked there starts this again.
+  if (document.querySelector('[data-welcome-skip]')) { alertsFor = null; return; }
+  if (!await phone.allowed()) return;
+  const away = areas ? areas.needed({ origin, radiusKm }).filter((id) => !scoredAreas.has(id)) : [];
+  if (away.length) await joinAreas(away);
+  // Without all of home's spots the night can't be rated: what the phone holds stays.
+  if (away.some((id) => !scoredAreas.has(id))) return;
+  const near = data.spots.filter((s) => !isLight(s) && !isClosed(s.id) && matchesTime(s, 'night') && !s.openHoursOnly)
+    .map((spot) => ({ spot, id: spot.id, name: spot.name, km: kmBetween(origin, spot.location) })).filter((s) => s.km <= radiusKm);
+  const dates = scorer.nextDates(7);
+  await scorer.scoreWeek(near.map((s) => s.spot), dates, { quiet: true });
+  if (wanted()) await tellPhone(phone, nightAlerts({ spots: near, dates, scoreOf: (s, date) => scorer.wholeNight(s.spot, date), radiusKm, asOf: scorer.status().forecastAsOf }));
 }
 
 async function drawPlanner() {
@@ -2658,7 +2692,7 @@ async function start() {
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
         if (document.body.dataset.view === 'plan') drawPlanner();
-        if (ranking === 'tonight') { readyPlan(data); readyLines(); areas?.remember(wantedAreas()); }
+        if (ranking === 'tonight') { readyAlerts(data); readyPlan(data); readyLines(); areas?.remember(wantedAreas()); }
       },
       onIssue: (m) => console.warn('[habitat-finder] map', m)
     });
@@ -2712,6 +2746,7 @@ async function start() {
     const [, kind, id] = hash.match(/^#(species|spot)=([a-z0-9-]+)$/) || [];
     if (kind === 'species') { if (data.species.some((s) => s.id === id)) openSpecies(id); } else if (kind === 'spot') { if (data.spots.some((s) => s.id === id)) openSpot(id); } else if (REGION_HASH.test(hash)) { history.pushState(null, '', hash); openRegionLink(); } else location.hash = hash;
   });
+  onNoticeTapped(() => showTab('tonight')); // a great-night alert
   onOpenedFile((file) => { showTab('me'); meApi?.openFile(file); });
   if (backup) {
     watchBackup(backup);
