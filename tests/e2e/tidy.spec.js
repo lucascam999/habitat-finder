@@ -23,6 +23,7 @@ test('a common species and a big region list a few spots, with the rest one tap 
   await page.getByRole('tab', { name: 'Intel' }).click();
   await page.locator('#tab-intel .in-search').fill('Diamond Python');
   await page.locator('#tab-intel .in-row[data-species-id="diamond-python"]').first().click();
+  await page.locator('[data-intel-pane="find"]').click();
   const near = page.locator('#tab-intel .in-spots:visible li');
   await expect(near).toHaveCount(8);
   await page.locator('.in-rest summary', { hasText: 'further away' }).click();

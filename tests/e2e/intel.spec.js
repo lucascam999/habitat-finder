@@ -199,12 +199,15 @@ test('field tips: ticks reset 12 hours after the last one, with the page left op
   await expect(note).toHaveCount(0);
 });
 
-test('species page: four tabs, tips first, and a new species starts on Find it', async ({ page }) => {
+test('species page: four tabs, About first, and a new species starts on it', async ({ page }) => {
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
-  await expect(page.locator('.in-tabs button')).toHaveText(['Find it', 'Identify', 'About', 'Season']);
+  await expect(page.locator('.in-tabs button')).toHaveText(['About', 'Find it', 'Identify', 'Season']);
+  await expect(page.locator('.in-tabs').getByRole('button', { name: 'About' })).toHaveAttribute('aria-pressed', 'true');
   const how = page.locator('.in-sec', { has: page.getByRole('heading', { name: 'Where to look tonight' }) });
+  await expect(how).toBeHidden();
+  await pane(page, 'Find it');
   await expect(how).toBeVisible();
   expect(await how.locator('.ft-tips li').count()).toBeGreaterThan(1);
   await pane(page, 'About');
@@ -223,7 +226,8 @@ test('species page: four tabs, tips first, and a new species starts on Find it',
   await expect(page.getByRole('heading', { name: 'Best months' })).toBeVisible();
   await page.getByRole('button', { name: 'Back to all species' }).click();
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
-  await expect(how).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Good to know' })).toBeVisible();
+  await expect(how).toBeHidden();
 });
 
 test('where to look follows the forecast, even when it lands after the page opens', async ({ page }) => {
@@ -234,6 +238,7 @@ test('where to look follows the forecast, even when it lands after the page open
     return r.fulfill({ contentType: 'application/json', body: JSON.stringify(body) });
   });
   await openIntel(page, '#species=golden-crowned-snake');
+  await pane(page, 'Find it');
   const look = page.locator('.in-sec', { has: page.getByRole('heading', { name: 'Where to look tonight' }) });
   await expect(look).toContainText(/Near .+ tonight: about \d+ .C, \d+ mm of rain in the last 3 days/);
   await expect(look.locator('.ft-if').first()).toHaveText('After rain or when it is warm');

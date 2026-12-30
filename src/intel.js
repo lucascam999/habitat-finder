@@ -1006,8 +1006,19 @@ export function renderIntel(root, data, ctx = {}) {
     const lifeLine = found ? el('p', { class: 'in-lifeline on' }, `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'walk' ? ` at ${lifeWhere(found)}` : ` (${lifeWhere(found)})`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`) : null;
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
     const range = ctx.rangeMaps && !sp.escapee ? section('Range', rangeBox(id, { threatened: sp.threatened }, () => range.remove())) : null;
+    // About is first and the one a page opens on (Lucas, 31 Dec 2026).
     // Four tabs under the photo, so no page is one long scroll. A tab with nothing in it is left out.
     const panes = [
+      ['about', 'About', [
+        facts.childElementCount ? facts : null,
+        range,
+        section('Good to know', tips?.facts),
+        section('Interesting facts', tips?.odd),
+        section('How it lives', ...howItLives(id, p)),
+        venomPart,
+        section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
+        el('details', { class: 'card tile in-sec in-src' }, el('summary', {}, el('h3', { class: 'label' }, `Sources (${sources.childElementCount})`)), sources),
+        inat]],
       ['find', 'Find it', [
         ...(tips?.look ? [
           section(`Where to look ${whenNow}`, tips.weather && el('p', { class: 'meta' }, tips.weather), tips.look),
@@ -1021,16 +1032,6 @@ export function renderIntel(root, data, ctx = {}) {
         section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`), p.identification?.names && el('p', { class: 'meta' }, p.identification.names)),
         pairs || look ? section('Easily confused with', ...(pairs || []), look && pairs ? el('div', { class: 'label in-sub' }, 'Also') : null, look) : null,
         section('Call', para(p.call))]],
-      ['about', 'About', [
-        facts.childElementCount ? facts : null,
-        range,
-        section('Good to know', tips?.facts),
-        section('Interesting facts', tips?.odd),
-        section('How it lives', ...howItLives(id, p)),
-        venomPart,
-        section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
-        el('details', { class: 'card tile in-sec in-src' }, el('summary', {}, el('h3', { class: 'label' }, `Sources (${sources.childElementCount})`)), sources),
-        inat]],
       ['season', 'Season', [
         months,
         section('When', ...shortPara(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
@@ -1185,7 +1186,7 @@ export function renderIntel(root, data, ctx = {}) {
   function open(id, back = null) {
     const sheet = root.closest('.sheet');
     const from = state.open; // set when a lookalike is opened from another species
-    if (!from || back) state.pane = 'find'; // a lookalike opens on the tab he was on
+    if (!from || back) state.pane = 'about'; // a lookalike opens on the tab he was on
     if (!from && !back) state.listScroll = sheet?.scrollTop || 0;
     state.open = id;
     state.swiped = null;
