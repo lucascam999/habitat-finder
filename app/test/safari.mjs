@@ -13,7 +13,10 @@ async function call(method, path, body) {
   if (!res.ok) throw new Error(`${value?.error}: ${value?.message}`);
   return value;
 }
-const { sessionId, capabilities } = await call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'Safari', platformName: 'iOS', pageLoadStrategy: 'none', 'safari:useSimulator': true, 'safari:deviceUDID': sim } } });
+const start = () => call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'Safari', platformName: 'iOS', pageLoadStrategy: 'none', 'safari:useSimulator': true, 'safari:deviceUDID': sim } } });
+let made;
+for (let i = 0; !made; i += 1) try { made = await start(); } catch (e) { note({ session: e.message }); if (i === 4) throw e; await wait(20000); }
+const { sessionId, capabilities } = made;
 note({ capabilities });
 const S = `/session/${sessionId}`;
 const js = (script, ...args) => call('POST', `${S}/execute/sync`, { script, args });
