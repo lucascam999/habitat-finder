@@ -21,7 +21,14 @@ const call = (method, path, body, ms = 120000) => new Promise((done, fail) => {
   req.on('error', fail).on('timeout', () => req.destroy(new Error('no answer')));
   req.end(method === 'POST' ? JSON.stringify(body ?? {}) : undefined);
 });
-const { sessionId, capabilities } = await call('POST', '/session', { capabilities: { alwaysMatch: { platformName: 'iOS', browserName: 'Safari', 'appium:automationName': 'XCUITest', 'appium:udid': sim, 'appium:noReset': true, 'appium:safariInitialUrl': url, 'appium:usePreinstalledWDA': true, 'appium:prebuiltWDAPath': process.env.WDA, 'appium:isHeadless': true, 'appium:wdaLaunchTimeout': 400000, 'appium:wdaConnectionTimeout': 400000, 'appium:simulatorStartupTimeout': 300000, 'appium:newCommandTimeout': 600, 'appium:webviewConnectTimeout': 300000, 'appium:showSafariConsoleLog': true }, firstMatch: [{}] } });
+const wanted = { capabilities: { alwaysMatch: { platformName: 'iOS', browserName: 'Safari', 'appium:automationName': 'XCUITest', 'appium:udid': sim, 'appium:noReset': true, 'appium:safariInitialUrl': url, 'appium:usePreinstalledWDA': true, 'appium:prebuiltWDAPath': process.env.WDA, 'appium:isHeadless': true, 'appium:wdaLaunchTimeout': 400000, 'appium:wdaConnectionTimeout': 400000, 'appium:simulatorStartupTimeout': 300000, 'appium:newCommandTimeout': 600, 'appium:webviewConnectTimeout': 300000, 'appium:showSafariConsoleLog': true }, firstMatch: [{}] } };
+/** A slow Mac often misses the first start of the helper on the phone. */
+async function start() {
+  for (let i = 1; ; i += 1) {
+    try { return await call('POST', '/session', wanted); } catch (e) { note({ noStart: i, why: e.message }); if (i === 3) throw e; await wait(20000); }
+  }
+}
+const { sessionId, capabilities } = await start();
 note({ capabilities });
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const S = `/session/${sessionId}`;
