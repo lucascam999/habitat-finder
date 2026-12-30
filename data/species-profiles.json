@@ -716,9 +716,9 @@
         {
           "field": "triggers.text",
           "claim": "Follows Blackish Blind Snake scent trails",
-          "status": "abstract",
+          "status": "full",
           "changed": false,
-          "note": "Greenlees et al. 2005 abstract: all bandy-bandys followed blindsnake trails (mean 0.93 m, range 0.2 to 1.4 m), ignored Saiphos and Cacophis trails. UTS full text offline (library shutdown page).",
+          "note": "Greenlees et al. 2005 read in full 30 Dec 2026: all 8 snakes followed blindsnake trails (mean 0.93 m, range 0.2 to 1.4 m) and ignored Saiphos and Cacophis trails, in night trials at 20 C.",
           "source": {
             "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
             "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (abstract; UTS full text offline)",
@@ -728,9 +728,9 @@
         {
           "field": "when.text",
           "claim": "Nocturnal and burrowing",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Greenlees et al. 2005 abstract also calls it nocturnal and an active forager. Added the late-summer laying season from Shine 1980.",
+          "note": "Greenlees et al. 2005 (read in full) call it nocturnal and an active forager; its snakes were caught on a road after dark in dry sclerophyll forest around Sydney. Added the late-summer laying season from Shine 1980.",
           "source": {
             "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
             "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (abstract; UTS full text offline)",
@@ -1013,7 +1013,7 @@
               "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (abstract; UTS full text offline)",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "fire-and-clearing",
@@ -13696,8 +13696,8 @@
             "effect": "window",
             "basis": "related-species",
             "studied": "Cacophis squamulosus",
-            "why": "Pooled with Small-eyed and Marsh Snakes in the abstract. Same genus, similar habits (small, nocturnal, eats sleeping skinks).",
-            "read": "abstract",
+            "why": "Same genus, similar habits (small, nocturnal, eats sleeping skinks). The 18.1 to 23.4 C range spans three species; the Golden-crowned Snake itself chose about 20 C (3 snakes).",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1071/ZO04037",
               "title": "Llewelyn, Shine & Webb 2005, Thermal regimes and diel activity patterns of four species of small elapid snakes from south-eastern Australia, Australian Journal of Zoology 53: 1-8 (abstract via OpenAlex)",
@@ -20062,7 +20062,7 @@
         ]
       },
       "triggers": {
-        "text": "Moves to breeding sites just before or after heavy rain and stays up to 10 days (BioNet). Tracked frogs moved on the night of, or within 10 days of, more than 20 mm of rain (Penman et al. 2008). General activity rose with rain of at least 5 mm, temperatures above 8°C, humidity above 60% and still or light wind (Penman et al. 2006, abstract). The survey guide says search within a week of heavy rain, for example more than 50 mm in 24 hours or more than 100 mm over three days. Calls mostly on warm nights after intense rain (Daly 1996, cited in Stauber 2006). Both tracking studies are from southern NSW.",
+        "text": "Moves to breeding sites just before or after heavy rain and stays up to 10 days (BioNet). Tracked frogs moved on the night of, or within 10 days of, more than 20 mm of rain (Penman et al. 2008). General activity rose with rain, humidity and warmth and fell with wind: over 5 mm of rain usually meant movement and over 10 mm always did, though frogs also moved on dry nights; in summer they were generally active only with humidity above 60% and a minimum above 10°C, and below 8°C movement was rare (Penman et al. 2006). The survey guide says search within a week of heavy rain, for example more than 50 mm in 24 hours or more than 100 mm over three days. Calls mostly on warm nights after intense rain (Daly 1996, cited in Stauber 2006). Both tracking studies are from southern NSW.",
         "basis": "species",
         "rain": "More than 20 mm in the past 10 days for moves to breeding sites; at least 5 mm for general activity.",
         "minTempC": 8,
@@ -20373,13 +20373,13 @@
         {
           "field": "triggers.minTempC",
           "claim": "Activity thresholds",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Added 5 mm rain, above 8°C, humidity above 60%, light wind from the abstract; full text blocked (UOW repository returned an empty challenge page).",
+          "note": "Read in full 30 Dec 2026: the 5 mm, 8°C and 60% figures are the authors' survey advice; the model found rain, humidity and minimum temperature raise activity and wind lowers it, with summer needing a minimum above 10°C. The models explain little (AUC 0.62 to 0.67).",
           "source": {
             "url": "https://doi.org/10.1071/WR04081",
             "title": "Penman, Lemckert & Mahony 2006, Wildlife Research 33: 35-40, Meteorological effects on the activity of the giant burrowing frog",
-            "checked": "2026-12-26"
+            "checked": "2026-12-30"
           }
         },
         {
@@ -21127,7 +21127,7 @@
         ]
       },
       "when": {
-        "text": "Nocturnal and very secretive; shelters by day under stones, logs and leaf litter (Australian Museum). Active mostly at night in outdoor enclosures and selected low body temperatures, 18.1 to 23.4 C, in a lab gradient (Llewelyn et al. 2005, abstract). Eggs laid in January, hatching in March; pregnant females have been seen lying on warm roads at night (Australian Museum). Feeds in all months (Shine 1980). Records around Sydney (iNaturalist, 390 research-grade within 50 km) are most numerous in Feb, Mar, Apr, not corrected for how many people were out; 49% of 385 timed records were made between 7pm and 5am.",
+        "text": "Nocturnal and very secretive; shelters by day under stones, logs and leaf litter (Australian Museum). Active mostly at night in outdoor enclosures and selected low body temperatures, 18.1 to 23.4 C, in a lab gradient (Llewelyn et al. 2005). Eggs laid in January, hatching in March; pregnant females have been seen lying on warm roads at night (Australian Museum). Feeds in all months (Shine 1980). Records around Sydney (iNaturalist, 390 research-grade within 50 km) are most numerous in Feb, Mar, Apr, not corrected for how many people were out; 49% of 385 timed records were made between 7pm and 5am.",
         "peakMonths": [
           2,
           3,
@@ -21217,9 +21217,9 @@
         {
           "field": "when.text",
           "claim": "Lab-selected body temperature 18.1 to 23.4 C (llewelyn-shine-webb-2005)",
-          "status": "abstract",
+          "status": "full",
           "changed": false,
-          "note": "Confirmed in the abstract (range covers golden-crowned, small-eyed and marsh snakes together). Full text paywalled (CSIRO unreachable, not open access). Not an air-temperature threshold.",
+          "note": "Read in full 30 Dec 2026: pooled range of mean selected temperatures in a lab gradient for three nocturnal species (Marsh Snake about 22 C, the other two about 20 C), from 3 to 5 snakes each. Not an air-temperature threshold.",
           "source": {
             "url": "https://doi.org/10.1071/ZO04037",
             "title": "Llewelyn, Shine & Webb 2005, Australian Journal of Zoology 53: 1-8 (abstract via OpenAlex)",
@@ -21439,13 +21439,13 @@
           },
           {
             "topic": "seasonal-activity",
-            "text": "Selected low body temperatures, 18.1 to 23.4 C, in a lab gradient (pooled with two other night snakes), and chose warmer temperatures at night than by day.",
+            "text": "Chose a mean body temperature of about 20 C in a lab gradient, warmer at night than by day, and in summer outdoor enclosures was active mostly at night, some just before sunset (3 snakes).",
             "source": {
               "url": "https://doi.org/10.1071/ZO04037",
               "title": "Llewelyn, Shine & Webb 2005, Australian Journal of Zoology 53: 1-8 (abstract via OpenAlex)",
               "checked": "2026-12-26"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "range-and-climate",
@@ -29375,7 +29375,7 @@
         ]
       },
       "when": {
-        "text": "Sources disagree. Llewelyn et al. 2005 (abstract) found it active mostly at night in outdoor enclosures, at low body temperatures; Snake Catchers says diurnal, active at night in hot weather; UOW calls it nocturnal. In New England most were found under cover, and of 4 active snakes 3 were out by day and 1 at 9 pm (Shine 1979). Shine 1981 likens the day-and-night foraging of the White-lipped Snake to that of the Marsh Snake. Records around Sydney lean to daytime. Records around Sydney (iNaturalist, 150 research-grade within 50 km) are most numerous in Jan, Feb, Mar, Sep, Nov, Dec, not corrected for how many people were out; 19% of 145 timed records were made between 7pm and 5am.",
+        "text": "Sources disagree. Llewelyn et al. 2005 found it most active at night in summer outdoor enclosures, but often active by day too, the only one of their four species active both ways; Snake Catchers says diurnal, active at night in hot weather; UOW calls it nocturnal. In New England most were found under cover, and of 4 active snakes 3 were out by day and 1 at 9 pm (Shine 1979). Shine 1981 likens the day-and-night foraging of the White-lipped Snake to that of the Marsh Snake. Records around Sydney lean to daytime. Records around Sydney (iNaturalist, 150 research-grade within 50 km) are most numerous in Jan, Feb, Mar, Sep, Nov, Dec, not corrected for how many people were out; 19% of 145 timed records were made between 7pm and 5am.",
         "peakMonths": [
           1,
           2,
@@ -29386,7 +29386,7 @@
         ]
       },
       "triggers": {
-        "text": "Active at night in hot weather (Snake Catchers). Selects low body temperatures, 18.1 to 23.4 C, in a lab gradient (pooled with golden-crowned and small-eyed snakes; Llewelyn et al. 2005, abstract). No field threshold found.",
+        "text": "Active at night in hot weather (Snake Catchers). Selects low body temperatures, 18.1 to 23.4 C, in a lab gradient (pooled with golden-crowned and small-eyed snakes; Llewelyn et al. 2005). No field threshold found.",
         "basis": "species"
       },
       "where": {
@@ -29830,13 +29830,13 @@
         "inputs": [
           {
             "input": "body-temp",
-            "value": "Active mostly at night in outdoor enclosures at low body temperatures; chose 18.1 to 23.4 C in a lab gradient.",
+            "value": "Most active at night in summer outdoor enclosures but often by day too; chose a mean of about 22 C in a lab gradient.",
             "min": 18.1,
             "max": 23.4,
             "effect": "window",
             "basis": "species",
-            "why": "Pooled with Golden-crowned and Small-eyed Snakes; the abstract does not split it by species.",
-            "read": "abstract",
+            "why": "The 18.1 to 23.4 C range spans the day and night means of three species; the paper gives about 22 C for this one (5 snakes).",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1071/ZO04037",
               "title": "Llewelyn, Shine & Webb 2005, Thermal regimes and diel activity patterns of four species of small elapid snakes from south-eastern Australia, Australian Journal of Zoology 53: 1-8 (abstract via OpenAlex)",
@@ -37363,7 +37363,7 @@
             "value": "Probably prefers low body temperatures like other small nocturnal skink-eating elapids, about 18 to 23 C.",
             "basis": "estimate",
             "why": "Small (under 50 cm), nocturnal, eats sleeping skinks, like the Golden-crowned and Small-eyed Snakes, which chose 18.1 to 23.4 C (Llewelyn et al. 2005). Not measured for Furina.",
-            "read": "abstract",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1071/ZO04037",
               "title": "Llewelyn, Shine & Webb 2005, Thermal regimes and diel activity patterns of four species of small elapid snakes from south-eastern Australia, Australian Journal of Zoology 53: 1-8 (abstract via OpenAlex)",
@@ -39917,7 +39917,7 @@
         ]
       },
       "when": {
-        "text": "Nocturnal: usually on the surface only at night and under cover by day, in the wild and in captivity (Australian Museum). Active mostly at night in outdoor enclosures, selecting low body temperatures of 18.1 to 23.4 C in a lab gradient (Llewelyn et al. 2005, abstract). Brumates in winter in rock crevices southwest of Sydney, sometimes up to 29 together (Australian Museum). Male combat seen on a bitumen road at night in October; births February to March (Australian Museum; Shine 1984). Records around Sydney (iNaturalist, 34 research-grade within 50 km) are most numerous in Feb, Mar, Apr, Sep, Dec, not corrected for how many people were out; 45% of 31 timed records were made between 7pm and 5am.",
+        "text": "Nocturnal: usually on the surface only at night and under cover by day, in the wild and in captivity (Australian Museum). Active mostly at night in outdoor enclosures, selecting low body temperatures of 18.1 to 23.4 C in a lab gradient (Llewelyn et al. 2005). Brumates in winter in rock crevices southwest of Sydney, sometimes up to 29 together (Australian Museum). Male combat seen on a bitumen road at night in October; births February to March (Australian Museum; Shine 1984). Records around Sydney (iNaturalist, 34 research-grade within 50 km) are most numerous in Feb, Mar, Apr, Sep, Dec, not corrected for how many people were out; 45% of 31 timed records were made between 7pm and 5am.",
         "peakMonths": [
           2,
           3,
@@ -40051,9 +40051,9 @@
         {
           "field": "when.text",
           "claim": "Lab-selected body temperature 18.1 to 23.4 C",
-          "status": "abstract",
+          "status": "full",
           "changed": false,
-          "note": "Llewelyn abstract confirmed; pooled range for three nocturnal species.",
+          "note": "Read in full 30 Dec 2026: pooled range of mean selected temperatures in a lab gradient for three nocturnal species (Marsh Snake about 22 C, the other two about 20 C), from 3 to 5 snakes each. Not an air-temperature threshold.",
           "source": {
             "url": "https://doi.org/10.1071/ZO04037",
             "title": "Llewelyn, Shine & Webb 2005, Australian Journal of Zoology 53: 1-8 (abstract via OpenAlex)",
@@ -40409,8 +40409,8 @@
             "max": 23.4,
             "effect": "window",
             "basis": "species",
-            "why": "Range pooled for Small-eyed, Golden-crowned and Marsh Snakes in outdoor enclosures and a gradient; the abstract does not split it by species.",
-            "read": "abstract",
+            "why": "The 18.1 to 23.4 C range spans the day and night means of three species; this species chose about 20 C (3 to 5 snakes). Body temperature, not air.",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1071/ZO04037",
               "title": "Llewelyn, Shine & Webb 2005, Thermal regimes and diel activity patterns of four species of small elapid snakes from south-eastern Australia, Australian Journal of Zoology 53: 1-8 (abstract via OpenAlex)",
@@ -54141,7 +54141,7 @@
         ]
       },
       "when": {
-        "text": "Active during the day (Australian Museum); whipsnakes are primarily diurnal, though crepuscular or nocturnal in very warm weather (Shine 1980). Active only in daylight in outdoor enclosures, selecting high body temperatures of 31.3 C by day and 33.2 C at night in a lab gradient (Llewelyn et al. 2005, abstract). Shelters under rocks in winter, sometimes several together (Australian Museum). Lays eggs in early summer in the south (Australian Museum). Records around Sydney (iNaturalist, 263 research-grade within 50 km) are most numerous in Feb, Mar, Apr, May, Jul, Aug, Sep, Oct, Nov, not corrected for how many people were out; 7% of 253 timed records were made between 7pm and 5am.",
+        "text": "Active during the day (Australian Museum); whipsnakes are primarily diurnal, though crepuscular or nocturnal in very warm weather (Shine 1980). Active only in daylight in outdoor enclosures, selecting high body temperatures of 31.3 C by day and 33.2 C at night in a lab gradient (Llewelyn et al. 2005). Shelters under rocks in winter, sometimes several together (Australian Museum). Lays eggs in early summer in the south (Australian Museum). Records around Sydney (iNaturalist, 263 research-grade within 50 km) are most numerous in Feb, Mar, Apr, May, Jul, Aug, Sep, Oct, Nov, not corrected for how many people were out; 7% of 253 timed records were made between 7pm and 5am.",
         "peakMonths": [
           2,
           3,
@@ -54155,7 +54155,7 @@
         ]
       },
       "triggers": {
-        "text": "Diurnal heliotherm that shuttles in and out of the sun and selects high body temperatures, about 31 to 33 C (Llewelyn et al. 2005, abstract). Best on warm, sunny days (judgement). Butler, Malone and Clemann (2005, abstract) found tiger snakes near Melbourne more likely to be active on sunny days with relatively cool maximums, with two daily activity peaks that avoided the hottest part of the day; humidity, wind and rain had no significant effect.",
+        "text": "Diurnal heliotherm that shuttles in and out of the sun and selects high body temperatures, about 31 to 33 C (Llewelyn et al. 2005). Best on warm, sunny days (judgement). Butler, Malone and Clemann (2005, abstract) found tiger snakes near Melbourne more likely to be active on sunny days with relatively cool maximums, with two daily activity peaks that avoided the hottest part of the day; humidity, wind and rain had no significant effect.",
         "basis": "group"
       },
       "where": {

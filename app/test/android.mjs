@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
 import { _android as android } from 'playwright';
+import { inDays, madeUpNights, setNights } from '../../tests/e2e/made-up-nights.js';
 
 const [apk, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
@@ -251,6 +252,8 @@ try {
   await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'schedule', { notifications: [{ id: 5, title: 'Made-up notice', body: 'Test', isExactNotification: false, schedule: { at: new Date(Date.now() + 3000).toISOString(), allowWhileIdle: true } }] }));
   for (let i = 0; i < 40 && !sh('dumpsys notification --noredact').includes('Made-up notice'); i++) await wait(3000);
   assert.ok(sh('dumpsys notification --noredact').includes('Made-up notice'), 'notification shown');
+  // Gone again: Android folds two notices of one app into one, and a tap on that only opens the app.
+  await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'removeDeliveredNotificationsById', { ids: [5] }));
 
   step('A file goes to the share sheet, and back leaves the app open');
   await page.evaluate(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['test'], { type: 'text/plain' })); a.download = 'walk.txt'; document.body.append(a); a.click(); a.remove(); });
@@ -304,6 +307,57 @@ try {
   page = await openPage();
   await ready(page);
   assert.equal(await page.evaluate(() => document.body.dataset.view), 'map', 'on the map');
+
+  step('A great-night alert: set from the forecast, moved when it changes, shown at 3pm, and a tap opens Today');
+  // Root sets the phone's clock. Just after asking, the phone can drop the first call.
+  for (let i = 0; i < 6; i++) { try { adb('root'); } catch { /* again */ } await wait(3000); try { if (sh('id -u').trim() === '0') break; } catch { /* again */ } }
+  adb('reverse', 'tcp:4173', 'tcp:4173');
+  sh('settings put global auto_time 0');
+  sh('cmd alarm set-timezone Australia/Sydney');
+  const phoneTime = (iso) => { sh(`cmd alarm set-time ${Date.parse(iso)}`); console.log('phone clock', sh('date').trim()); };
+  const morning = `${inDays(0)}T08:00:00+11:00`; // so a night is never half over; Sydney summer or winter, 3pm is hours away
+  phoneTime(morning);
+  const [first, second] = [inDays(2), inDays(1)];
+  const alarms = () => sh(`dumpsys alarm | grep -c 'TimedNotificationPublisher' || true`).trim();
+  const held = async () => (await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'getPending'))).notifications.filter((n) => n.id > 20200000);
+  const until = async (want) => { let got = []; for (let i = 0; i < 40; i++) { got = await held(); if (JSON.stringify(got.map((n) => n.id)) === JSON.stringify(want)) return got; await wait(3000); } assert.deepEqual(got.map((n) => n.id), want); return got; };
+  const id = (date) => Number(date.replaceAll('-', ''));
+  sh(`am force-stop ${PKG}`);
+  launch();
+  await wait(4000);
+  page = await openPage();
+  await ready(page);
+  await page.addInitScript(madeUpNights);
+  const forecast = async (nights) => { await setNights(page, nights); await page.reload(); await ready(page); };
+  await forecast({ [first]: 'great' });
+  let [notice] = await until([id(first)]);
+  console.log('set:', JSON.stringify(notice), 'alarms', alarms());
+  await forecast({ [first]: 'gusty', [second]: 'great' });
+  [notice] = await until([id(second)]);
+  console.log('moved:', JSON.stringify(notice), 'alarms', alarms());
+  assert.match(notice.body, /^Best spots: .+ and .+\. Forecast from /);
+  await wait(1500);
+  sh('input keyevent 3');
+  await wait(2000);
+  sh(`am kill ${PKG}`); // closed, as it is most afternoons
+  phoneTime(`${second}T14:59:40+11:00`);
+  const shown = () => sh('dumpsys notification --noredact').includes('Tonight looks like a great night');
+  assert.ok(!shown(), 'nothing before 3pm');
+  // The phone may hold an alarm like this back a while to save power, so the clock moves on until it comes.
+  for (let i = 0; i < 40 && !shown(); i++) { await wait(3000); if (i === 10) phoneTime(`${second}T16:15:00+11:00`); }
+  assert.ok(shown(), 'the alert is shown');
+  assert.match(sh('dumpsys notification --noredact'), /great-nights/);
+  sh('cmd statusbar expand-notifications');
+  await wait(2500);
+  picture('12-great-night');
+  sh('uiautomator dump /sdcard/ui.xml');
+  const [, x1, y1, x2, y2] = sh('cat /sdcard/ui.xml').match(/text="Tonight looks like a great night"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/).map(Number);
+  sh(`input tap ${Math.round((x1 + x2) / 2)} ${Math.round((y1 + y2) / 2)}`);
+  await wait(5000);
+  page = await openPage();
+  await ready(page);
+  await page.waitForFunction(() => document.body.dataset.view === 'tonight');
+  picture('13-alert-opens-today');
   console.log('\nAll good.');
 } catch (err) {
   failed = err;

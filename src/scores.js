@@ -341,11 +341,11 @@ export function createScorer(data, opts = {}) {
       : { best: scale.spotBest(r, spot.id, part) };
   };
   const siteScores = new WeakMap(); // score -> its site scores so far
-  function siteScoreOf(spot, full, km, time, outings, parts) {
+  function siteScoreOf(spot, full, km, time, outings, parts, set = keepSet) {
     // A road that is only open by day has no night out.
     const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
     const one = (part) => {
-      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part), ...bestsFor(spot, part), set: keepSet && { ids: keepSet.ids, refOf: (id) => scale.chance(region.get(spot.id), { speciesId: id }) } });
+      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part), ...bestsFor(spot, part), set: set && { ids: set.ids, refOf: (id) => scale.chance(region.get(spot.id), { speciesId: id }) } });
       const s = of(score);
       // Over a safety limit the score is still the weather's real effect (Lucas, 29 Dec 2026), so nothing to ease to.
       return { ...s, night: score.night, date: full.date, outings, ifCalm: null };
@@ -628,6 +628,14 @@ export function createScorer(data, opts = {}) {
   /** Site score for a week row, or any score at a spot. */
   const siteFor = (row, km = null, time = 'night', parts = undefined) => siteOf(row.spot, row.score, km, time, parts);
 
+  /** A night of the week with every animal counted, whatever Targets only or Unseen only leave out on screen. Null until scoreWeek has done it. */
+  function wholeNight(spot, day) {
+    const row = weekRaw.get(`${spot.id}|${day}`);
+    if (!row) return null;
+    const score = { ...row.score, night: nightOf(row.score) };
+    return { score, ten: siteScoreOf(spot, score, null, 'night', ['night'], ['night'], null).ten };
+  }
+
   /**
    * Score a night that has been, from the weather as it turned out (night
    * review). `standard` is the usual 2-hour score, so it compares with the one
@@ -662,5 +670,5 @@ export function createScorer(data, opts = {}) {
 
   /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
   const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
-  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
+  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, wholeNight, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
 }
