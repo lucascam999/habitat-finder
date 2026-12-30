@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson } from './helpers.js';
-import { cautionsFor, ANSWERS } from '../../src/cautions.js';
+import { cautionsFor, needsCleanBoots, ANSWERS } from '../../src/cautions.js';
 import { unsettled } from '../../src/feasibility.js';
 
 const kinds = readJson('schemas/spots.schema.json').$defs.record.properties.cautions.items.properties.kind.enum;
@@ -15,6 +15,13 @@ test('every kind the schema allows has words, dangers first and red', () => {
   assert.equal(dangers.length + notes.length, kinds.length);
   for (const c of dangers) assert.match(c.title, /^Danger: /);
   assert.deepEqual(cautionsFor({}), { dangers: [], notes: [] });
+});
+
+test('clean boots shows on every walk with a frog on its list, never on a drive', () => {
+  const spot = (kind, ...groups) => ({ route: { kind }, zones: [{ targets: [] }, { targets: groups.map((group) => ({ group })) }] });
+  assert.equal(needsCleanBoots(spot('track', 'snakes', 'frogs')), true);
+  assert.equal(needsCleanBoots(spot('track', 'snakes', 'dusk')), false);
+  assert.equal(needsCleanBoots(spot('public-road', 'frogs')), false);
 });
 
 test('saying it on the page settles that limit and no other', () => {

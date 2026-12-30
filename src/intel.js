@@ -10,6 +10,7 @@ import { onReturn } from './away.js';
 import { frogMatcher, frogidRows, readFrogid } from './frogid.js';
 import { photoGallery, photoUrl } from './species-photos.js';
 import { lookalikeCards } from './lookalikes.js';
+import { CLEAN_BOOTS } from './cautions.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { FIRST_AID, allSources, longestFang, venomGuide, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
@@ -793,7 +794,8 @@ export function renderIntel(root, data, ctx = {}) {
       ['find', 'Find it', [
         ...(tips?.look ? [
           section(`Where to look ${whenNow}`, tips.weather && el('p', { class: 'meta' }, tips.weather), tips.look),
-          section('How to find it', methods, tips.spot)
+          section('How to find it', methods, tips.spot),
+          sp.taxon === 'frog' ? section('Clean boots', el('p', { 'data-clean-boots': '' }, `${CLEAN_BOOTS.text} `, el('a', { href: CLEAN_BOOTS.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'))) : null
         ] : [section('How to find it', methods, para(p.how?.text))]),
         section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
         section('Spots that suit it', spotList, spotRest),
