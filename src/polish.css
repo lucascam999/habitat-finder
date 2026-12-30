@@ -150,6 +150,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .help-list li { padding: 7px 0; border-top: 1px solid var(--line); }
 .help-list li b { color: var(--accent); }
 .help-steps { margin: 8px 0 4px; padding-left: 24px; }
+.help-part { scroll-margin-top: calc(76px + env(safe-area-inset-top)); }
 .help-steps li { padding: 4px 0; }
 .help-part > p { margin: 8px 2px; }
 .help-part h3 { margin: 14px 2px 0; font-size: 0.95rem; }
@@ -434,42 +435,6 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .hw .hw-wait { margin: 40px 0; font-size: 0.95rem; text-align: center; color: var(--muted); }
 .hw-said { flex: none; }
 
-/* Snakebite help (src/snakebite.js): the button on the map, a spot page and a walk, then the page. */
-.snakebite-btn { display: none; position: fixed; z-index: 4; right: 12px; top: calc(var(--topbar-h) + 72px + env(safe-area-inset-top)); height: 40px; padding: 0 14px; border: 1.5px solid var(--st-e); border-radius: 20px; background: var(--panel); color: var(--alert-text); font: inherit; font-size: 0.82rem; font-weight: 700; box-shadow: 0 4px 14px var(--shadow); cursor: pointer; }
-body[data-view="map"] .snakebite-btn, body[data-view="spot"] .snakebite-btn, body[data-walk="live"] .snakebite-btn { display: block; }
-body[data-view="spot"] .snakebite-btn { top: calc(12px + env(safe-area-inset-top)); }
-body[data-view="spot"] .zone-toast { top: calc(60px + env(safe-area-inset-top)); }
-body[data-walk="live"] .snakebite-btn { top: calc(78px + env(safe-area-inset-top)); }
-body[data-walk="draw"] .snakebite-btn, body[data-recce="on"] .snakebite-btn { display: none; }
-#snakebite .help-body { font-size: 1.05rem; }
-#snakebite h3 { margin: 0 0 4px; font-size: 1.1rem; }
-#snakebite p { margin: 0 0 12px; }
-#snakebite section { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-#snakebite section > :last-child { margin-bottom: 0; }
-#snakebite .sb-call { display: block; margin: 0 0 8px; padding: 15px; border-radius: 16px; background: var(--st-e); color: var(--st-light-ink); font-size: 1.6rem; font-weight: 700; text-align: center; text-decoration: none; }
-#snakebite .sb-under { text-align: center; }
-#snakebite .sb-112 { display: inline-block; padding: 4px 12px; border: 1.5px solid var(--st-e); border-radius: 999px; color: var(--alert-text); font-weight: 700; text-decoration: none; }
-#snakebite .sb-say { margin: 0; }
-.sb-coords { margin: 2px 0 4px; }
-.sb-coords div { display: flex; align-items: baseline; gap: 10px; }
-.sb-coords dt { width: 88px; color: var(--muted); font-size: 0.95rem; }
-.sb-coords dd { margin: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-#snakebite .sb-where .meta { margin: 0 0 8px; }
-#snakebite .sb-cpr { border-color: var(--st-e); background: var(--alert-tint); }
-#snakebite .sb-head { margin: 18px 2px 4px; }
-.sb-steps { list-style: none; counter-reset: sb; margin: 0 0 12px; padding: 0; }
-.sb-steps li { counter-increment: sb; position: relative; padding: 9px 0 9px 44px; border-top: 1px solid var(--line); }
-.sb-steps li:first-child { border-top: 0; }
-.sb-steps li::before { content: counter(sb); position: absolute; left: 2px; top: 9px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; }
-.sb-steps b, .sb-steps span { display: block; }
-.sb-steps span { color: var(--text-soft); font-size: 0.95rem; }
-#snakebite .sb-dont { font-weight: 700; color: var(--alert-text); }
-.sb-signal { scroll-margin-top: calc(76px + env(safe-area-inset-top)); }
-.sb-signal ul { margin: 0; padding-left: 20px; }
-.sb-signal li { padding: 4px 0; }
-.sb-link { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
-.help .sb-link { color: var(--accent); }
-
 /* An iPhone zooms the page in on a text box or list under 16px, and leaves it zoomed. Only iPhones and iPads know this property. */
 @supports (-webkit-touch-callout: none) {
   input, textarea, select { font-size: 16px !important; }
@@ -498,11 +463,6 @@ body[data-walk="draw"] .snakebite-btn, body[data-recce="on"] .snakebite-btn { di
   #day-night, .layers-panel { left: calc(var(--rail) + 12px); right: auto; }
   .map-cards { bottom: 6px; }
   .zone-toast { left: calc(var(--rail) + 12px); right: calc(var(--side) + 12px); top: calc(var(--bar) + 12px); }
-
-  .snakebite-btn { right: 13px; }
-  body[data-view="spot"] .snakebite-btn { right: calc(var(--side) + 12px); top: calc(var(--bar) + 12px); }
-  body[data-view="spot"] .zone-toast { top: calc(var(--bar) + 62px); }
-  body[data-walk="live"] .snakebite-btn { right: 12px; top: 78px; }
 
   /* A page reads best at a set width, in the middle of what the tabs leave. */
   .sheet[data-state="full"], .sheet[data-state="site"] { --page: 760px; --edge: max(24px, calc((100% - var(--page)) / 2)); top: var(--bar); left: var(--rail); padding: 18px var(--edge) 24px; border-radius: 0; border-top: 0; transition: none; }
