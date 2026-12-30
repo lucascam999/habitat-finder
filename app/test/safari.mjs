@@ -2,7 +2,7 @@
 // and keeps a picture and a few measurements of each screen. It judges little:
 // look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder>
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 
 const [url, sim, out] = process.argv.slice(2);
@@ -131,12 +131,10 @@ const listen = () => js(`
   addEventListener('error', (e) => add('error ' + (e.message || e.target?.src || e.target?.href)), true);
   addEventListener('unhandledrejection', (e) => add('rejection ' + (e.reason?.message || e.reason)));
   for (const k of ['error', 'warn']) { const was = console[k]; console[k] = (...a) => { add(k + ' ' + a.map((x) => x?.message || x).join(' ')); was.apply(console, a); }; }`);
-// Until it is live: this branch's own rule for text boxes, so the page is as it will be.
-const RULE = /@supports \(-webkit-touch-callout[\s\S]*?\n}/.exec(readFileSync('src/polish.css', 'utf8'))[0];
 async function openPage(address) {
   const from = Date.now();
   await call('POST', `${S}/url`, { url: address });
-  for (let i = 0; i < 40; i += 1) { try { if (await js('return location.protocol !== "about:"')) { await listen(); await js(`const rule = document.createElement('style'); rule.textContent = arguments[0]; document.head.append(rule)`, RULE); break; } } catch { /* not there yet */ } await wait(100); }
+  for (let i = 0; i < 40; i += 1) { try { if (await js('return location.protocol !== "about:"')) { await listen(); break; } } catch { /* not there yet */ } await wait(100); }
   for (let i = 0; i < 180; i += 1) { if (await js('return document.body?.dataset.ready === "true"').catch(() => false)) break; await wait(500); }
   note({ ready: await js('return document.body?.dataset.ready ?? null'), ms: Date.now() - from });
 }
@@ -156,12 +154,12 @@ try {
     if (await find('#welcome')) { note({ missed: 'the suburb' }); await js(`document.querySelector('#welcome .place-results button').click()`); }
   }, 8000);
   note({ start: await js('return document.getElementById("place-btn").textContent') });
-  await step('map-panned', async () => { await drag(200, 420, 120, 330); await drag(200, 330, 260, 280, 120); }, 3000);
-  await step('map-zoomed-in', async () => { for (let i = 0; i < 3; i += 1) { await pinch(195, 330, 40, 130); await wait(600); } }, 6000);
-  await step('map-zoomed-out', async () => { for (let i = 0; i < 3; i += 1) { await pinch(195, 330, 130, 40, 250); await wait(400); } }, 6000);
   await step('map-spot', () => tap('.hf-spot', '^\\s*[1-9]'), 6000);
   for (const i of [1, 2, 3]) await step(`spot-down-${i}`, async () => { await drag(190, 620, 190, 480, 250); await drag(190, 620, 190, 200, 250); }, 1500);
   await step('back-from-spot', () => js('history.back()'), 3000);
+  await step('map-panned', async () => { await drag(200, 420, 120, 330); await drag(200, 330, 260, 280, 120); }, 3000);
+  await step('map-zoomed-in', async () => { for (let i = 0; i < 3; i += 1) { await pinch(195, 330, 40, 130); await wait(600); } }, 6000);
+  await step('map-zoomed-out', async () => { for (let i = 0; i < 3; i += 1) { await pinch(195, 330, 130, 40, 250); await wait(400); } }, 6000);
   await step('today', () => tab('tonight'), 4000);
   await step('today-scrolled', () => drag(190, 560, 190, 160), 1500);
   await step('today-spot', async () => { await tap('#tab-tonight .spot-list summary, #tab-tonight .spot-list .name'); await tap('#tab-tonight .q-open'); }, 5000);
@@ -196,10 +194,10 @@ try {
   writeFileSync(`${out}/share.xml`, await native(() => call('GET', `${S}/source`)));
   await step('home-add', () => native(() => press('Add to Home Screen', 20000)), 4000);
   await step('home-added', () => native(() => press('Add', 15000)), 3000);
-  await step('home-opened', () => native(async () => { await call('POST', `${S}/execute/sync`, { script: 'mobile: activateApp', args: [{ bundleId: 'com.apple.springboard' }] }); await wait(2000); await press('Herp Finder'); }), 25000);
-  await shot('home-opened-later');
+  await native(async () => { await call('POST', `${S}/execute/sync`, { script: 'mobile: activateApp', args: [{ bundleId: 'com.apple.springboard' }] }); await wait(2000); await press('Herp Finder'); });
+  await wait(40000);
+  await photo('home-opened'); // a page of its own: only its picture can be had
 } finally {
-  writeFileSync(`${out}/last.html`, await js('return document.documentElement.outerHTML').catch(() => ''));
   writeFileSync(`${out}/console.json`, JSON.stringify(await call('POST', `${S}/se/log`, { type: 'safariConsole' }).catch((e) => e.message), null, 1));
   await call('DELETE', S).catch(() => {});
 }

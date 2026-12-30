@@ -2,16 +2,14 @@ name: Website on an iPhone
 
 # Opens the site in real Safari in Apple's iPhone simulator, as someone new to
 # it, and goes through every tab with real touches (app/test/safari.mjs).
-# Started by hand, and when the check itself changes: a Mac takes a while.
+# Started by hand: a borrowed Mac takes about 45 minutes. Look at its pictures
+# and notes.jsonl afterwards.
 on:
   workflow_dispatch:
     inputs:
       url:
-        description: Site to open (empty builds this branch)
+        description: Site to open
         default: https://lucascam999.github.io/habitat-finder/
-  push:
-    branches: ['claude/project-thread-6hpftn']
-    paths: ['app/test/safari.*', '.github/workflows/iphone-safari.yml']
 
 permissions:
   contents: read
@@ -34,7 +32,9 @@ jobs:
         with:
           path: /tmp/appium
           key: appium-4.2.0-13.17.3
-      - run: app/test/safari.sh "${{ inputs.url || 'https://lucascam999.github.io/habitat-finder/' }}" shots
+      - run: app/test/safari.sh "$URL" shots
+        env:
+          URL: ${{ inputs.url }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:

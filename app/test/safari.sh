@@ -28,7 +28,7 @@ WDA="$(find "$APPIUM_HOME/helper" -maxdepth 3 -name '*.app' | head -1)"; export 
 (for _ in $(seq 1 240); do
   sleep 10
   { date -u +%H:%M:%S; ps -Aro pcpu,pid,comm | sed -n 2,6p; } >> "$OUT/busy.txt"
-  PAGE=$(ps -Aro pcpu,pid,comm | awk '/WebKit.WebContent/ && $1 > 60 { print $2; exit }')
+  PAGE=$(ps -Aro pcpu,pid,comm | awk '/WebKit.WebContent/ && $1 > 35 { print $2; exit }')
   if [ -n "$PAGE" ] && [ "$(find "$OUT" -name 'sample-*' | wc -l)" -lt 14 ]; then sample "$PAGE" 2 -file "$OUT/sample-$(date -u +%H%M%S).txt" > /dev/null 2>&1; fi
 done) & WATCH=$!
 trap 'kill $DRIVER $WATCH || true' EXIT
