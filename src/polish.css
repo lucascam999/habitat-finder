@@ -19,8 +19,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, [role="tab"]:focus-
 @keyframes hf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .sheet > section:not([hidden]) { animation: hf-in 0.18s ease-out; }
 
-/* No taps highlighted grey on iOS; buttons give their own feedback. */
-button, a, summary { -webkit-tap-highlight-color: transparent; }
+/* No blue (Android) or grey (iPhone) box over what is touched. Set once here,
+   everything inherits it: sliders, tick boxes, rows and the map too. The
+   keyboard focus ring above is separate and stays. */
+html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .sheet button:active:not(:disabled), .sheet .btn:active, .dock button:active { transform: scale(0.98); }
 
 @media (prefers-reduced-motion: reduce) {

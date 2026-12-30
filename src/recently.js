@@ -22,7 +22,7 @@ import { novelty, worthOf } from './scoring/site.js';
 import { timeIndex } from './scoring/weather.js';
 import { goForTen } from './scoring/scale.js';
 import { addDays, dayText, localIso } from './sydney-time.js';
-import { speciesLink } from './species-link.js';
+import { sciName, speciesLink } from './species-link.js';
 import { stateOf } from './states.js';
 
 export const NIGHTS = 7;
@@ -239,11 +239,11 @@ const about = (f) => [f.when, f.place, f.unsure ? 'ID\u00a0not\u00a0confirmed' :
 /** A date's few best finds, and a small "See all" that swaps them for every find. `open`: the dates left open, kept through redraws. */
 function findsPart(r, mark, open) {
   if (!r.best.length) return [];
-  const few = el('ul', { class: 'l7-finds' }, ...r.best.map((b) => el('li', {}, mark(b.id), speciesLink(b.id, b.name), el('span', { class: 'meta' }, ` ${about(b)}`))));
+  const few = el('ul', { class: 'l7-finds' }, ...r.best.map((b) => el('li', {}, mark(b.id), speciesLink(b.id, b.name), ' ', sciName(b.id), el('div', { class: 'meta' }, about(b)))));
   if (r.count <= r.best.length) return [few];
-  const every = () => el('ul', { class: 'l7-finds', 'data-all-finds': '' }, ...r.everything().map((g) => el('li', {}, mark(g.id), speciesLink(g.id, g.name),
-    ...(g.finds.length === 1 ? [el('span', { class: 'meta' }, ` ${about(g.finds[0])}`)]
-      : [el('span', { class: 'meta' }, `, ${g.finds.length} finds`), el('ul', {}, ...g.finds.map((f) => el('li', { class: 'meta' }, about(f))))]))));
+  const every = () => el('ul', { class: 'l7-finds', 'data-all-finds': '' }, ...r.everything().map((g) => el('li', {}, mark(g.id), speciesLink(g.id, g.name), ' ', sciName(g.id),
+    ...(g.finds.length === 1 ? [el('div', { class: 'meta' }, about(g.finds[0]))]
+      : [el('span', { class: 'meta' }, `, ${g.finds.length}\u00a0finds`), el('ul', {}, ...g.finds.map((f) => el('li', { class: 'meta' }, about(f))))]))));
   const more = el('button', { type: 'button', class: 'l7-all', 'data-see-all': '' });
   let list = few;
   const draw = () => {

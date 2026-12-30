@@ -14,6 +14,23 @@ export function speciesLink(id, name) {
   return b;
 }
 
+// Scientific names beside the common ones (Lucas, 31 Dec 2026) wherever a name
+// has a line of its own. Never in a sentence, a chip or a row that is full already.
+let scientific = new Map();
+/** Take the names from the species list, once it is loaded. */
+export function setScientificNames(species) { scientific = new Map(species.map((s) => [s.id, s.scientificName])); }
+
+/** The scientific name in small italics, or null when there is none to give. `block`: on a line of its own. */
+export function sciName(id, { block = false } = {}) {
+  const name = scientific.get(id);
+  if (!name) return null;
+  const i = document.createElement('i');
+  i.className = `sp-sci${block ? ' own-line' : ''}`;
+  i.lang = 'la';
+  i.textContent = name;
+  return i;
+}
+
 /** Several names in a sentence: "Lace Monitor 12%, Jacky Dragon 9%". items: { id, name, after? } */
 export function speciesLinks(items) {
   return items.flatMap((x, i) => [i ? ', ' : null, speciesLink(x.id, x.name), x.after ?? null]).filter((x) => x !== null);

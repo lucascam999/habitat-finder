@@ -16,7 +16,7 @@ import { pct } from './scoring/view.js';
 import { goForTen } from './scoring/scale.js';
 import { COMING_IN, NIGHTS, RECENTLY_URL, dateOf, findsOn, placeWords, timeWords } from './recently.js';
 import { addDays, dayText } from './sydney-time.js';
-import { speciesLink } from './species-link.js';
+import { sciName, speciesLink } from './species-link.js';
 
 /** How far round the start point is counted, or the search distance when that is longer. */
 export const REACH_KM = 110;
@@ -259,7 +259,7 @@ export function howBody(h, { where, part, checked, mark, go, first, last }) {
     missing ? el('section', { class: 'card hw-miss' }, el('h3', {}, 'What we missed'),
       h.missed.length ? el('ul', { class: 'hw-list' }, h.missed.map((m) => missedLine(m, word))) : el('p', {}, 'Nothing that shows in the finds posted so far.')) : null,
     h.longShots.length ? el('section', { class: 'card' }, el('h3', {}, 'Long shots that came in'), el('ul', { class: 'hw-list' }, h.longShots.map((x) => el('li', {},
-      el('div', { class: 'hw-row' }, el('span', {}, mark(x.id), speciesLink(x.id, x.name)), el('span', { class: 'hw-said' }, `we said ${small(x.chance)}`)),
+      el('div', { class: 'hw-row' }, el('span', {}, mark(x.id), speciesLink(x.id, x.name), ' ', sciName(x.id)), el('span', { class: 'hw-said' }, `we said ${small(x.chance)}`)),
       el('div', { class: 'meta' }, [x.place, x.when, x.unsure ? 'ID not confirmed' : null].filter(Boolean).join(', ')))))) : null,
     h.untested.length ? el('section', { class: 'card' }, el('h3', {}, 'Big picks nobody posted from'), el('div', { class: 'meta' }, 'Untested, not wrong.'),
       el('ul', { class: 'hw-list' }, h.untested.map((x) => el('li', { class: 'hw-row' }, el('span', {}, x.spot.name), el('b', { class: `hw-n ${level(x.score, x.unsafe, word)}` }, String(x.score)))))) : null,
