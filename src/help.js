@@ -82,7 +82,8 @@ function sections({ spotCount, speciesCount, warnings }) {
     ['privacy', 'Your privacy', () => [
       p('You can look around without an account. Your home stays on this phone until you log in.'),
       p('Recording walks needs an account. Your walks, photos, targets, saved spots and home are kept with it, and logging out clears them from the phone.'),
-      p('Other users cannot see any of it, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
+      p('Other users cannot see any of it, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.'),
+      p('Details you add to a spot, and anything you report with Something\u2019s wrong here, are looked over first. If they are passed on, everyone can see them, without your name.')]]
   ];
 }
 

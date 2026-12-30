@@ -130,6 +130,18 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .help-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .help-body { max-width: 640px; margin: 0 auto; padding: 0 14px; line-height: 1.45; font-size: 0.95rem; }
 .help-body > p { margin: 4px 4px 14px; }
+#report .btn { font: inherit; font-weight: 600; padding: 12px 18px; }
+.rp-kinds { border: 0; margin: 0 0 14px; padding: 0; }
+.rp-kinds legend, .rp-note { font-weight: 600; padding: 0; }
+.rp-kinds label { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.rp-kinds input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.rp-note textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 400; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; resize: vertical; }
+.rp-msg:empty { display: none; }
+.rp-msg { color: var(--alert-text); font-weight: 600; }
+.rp-send { width: 100%; margin: 14px 0 10px; }
+.rp-open { color: var(--text); border: 1px solid var(--line); }
+.rp-item { margin: 4px 0; }
+.rp-item .rc-links:empty { display: none; }
 .help-part summary { font-weight: 600; font-size: 1rem; cursor: pointer; padding: 4px 2px; min-height: 32px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
 .help-part summary::-webkit-details-marker { display: none; }
 .help-part summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; }
