@@ -563,6 +563,11 @@ body[data-view="map"] #day-night { display: inline-grid; }
   .bt-plot { max-width: 520px; margin-left: auto; margin-right: auto; }
   .in-hero { max-width: max(380px, min(700px, calc((100dvh - 190px) * 1.6))); margin-left: auto; margin-right: auto; }
 
+  /* The quiz: the photo on the left, the names on the right. */
+  .qz-ask, .qz-ask.done { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .qz-photo, .qz-ask.done .qz-photo { height: min(300px, calc(100dvh - 260px)); }
+  .qz-q { margin-top: 0; }
+
   /* Panels that rise from the bottom or drop from the bar. */
   .target-panel, .recce-panel, .wk-panel { max-width: 600px; margin-left: auto; margin-right: auto; }
   .start-panel { left: auto; width: 420px; }

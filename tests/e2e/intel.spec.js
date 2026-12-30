@@ -861,3 +861,80 @@ test('the species number by the place name follows the distance and is the one i
   await expect(page.locator('#tab-intel')).toContainText(`${wide} of `);
   await expect(top).toHaveText(`${wide} species`);
 });
+
+test('Name that herp: ten photos, a miss shows both animals, back keeps the place', async ({ page }) => {
+  await openIntel(page);
+  await page.getByRole('button', { name: /^Name that herp/ }).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Name that herp');
+  const names = page.locator('.qz-name');
+  let missed = 0;
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.locator('.qz-count')).toHaveText(`${i} of 10`);
+    await expect(names).toHaveCount(4);
+    // Nothing gives the answer away, and every name is on the screen.
+    await expect(page.locator('.qz-photo img')).toHaveAttribute('alt', 'The animal to name');
+    await expect(names.last()).toBeInViewport({ ratio: 1 });
+    const picked = await names.first().getAttribute('data-name');
+    await names.first().click();
+    await expect(page.locator('.qz-name.right')).toHaveCount(1);
+    const wrong = await page.locator('.qz-name.wrong').count();
+    missed += wrong;
+    await expect(page.locator('.qz-why figure')).toHaveCount(wrong ? 2 : 0);
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.herpQuiz.v1')));
+    const id = await page.locator('.qz-name.right').getAttribute('data-name');
+    expect(kept[id][0] > 0).toBe(!wrong);
+    if (wrong) expect(kept[id][2]).toBe(picked);
+    await page.locator('.qz-next').click();
+  }
+  const score = `${10 - missed} of 10`;
+  await expect(page.locator('.qz-score')).toHaveText(score);
+  if (missed) {
+    await page.locator('[data-quiz-id]').first().click();
+    await expect(page.locator('.in-tabs')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('.qz-score')).toHaveText(score);
+  }
+  await page.getByRole('button', { name: 'Another 10' }).click();
+  await expect(page.locator('.qz-count')).toHaveText('1 of 10');
+  await page.getByRole('button', { name: '\u2039 Intel' }).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Intel');
+  // A refresh, or a link, opens on it.
+  await page.goto('/index.html#quiz');
+  await page.reload();
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await expect(names).toHaveCount(4);
+});
+
+test('Name that herp says so when no photo will load', async ({ page }) => {
+  await openIntel(page);
+  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ status: 200, contentType: 'image/png', body: 'not a picture' }));
+  await page.getByRole('button', { name: /^Name that herp/ }).click();
+  await expect(page.locator('.qz')).toContainText('The photos need signal');
+  await page.unroute(/inaturalist-open-data/);
+  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator('.qz-name')).toHaveCount(4);
+});
+
+test('Name that herp: photos come from iNaturalist, a different one each time', async ({ page }) => {
+  await openIntel(page);
+  // Five made-up photos for every animal.
+  await page.route(/api\.inaturalist\.org\/v2\/observations/, (r) => {
+    const taxon = Number(new URL(r.request().url()).searchParams.get('taxon_id'));
+    r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [1, 2, 3, 4, 5].map((n) => ({
+      id: n, num_identification_agreements: 3, num_identification_disagreements: 0, user: { login: 'made-up' },
+      photos: [{ url: `https://inaturalist-open-data.s3.amazonaws.com/photos/9${taxon}${n}/square.jpg`, license_code: 'cc-by', original_dimensions: { width: 1000, height: 1000 } }]
+    })) }) });
+  });
+  await page.getByRole('button', { name: /^Name that herp/ }).click();
+  const img = page.locator('.qz-photo img');
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) {
+    await expect(img).toHaveCount(1);
+    const src = await img.getAttribute('src');
+    expect(seen.has(src), 'a new photo each time').toBe(false);
+    seen.add(src);
+    if (i < 5) await page.getByRole('button', { name: 'Another photo' }).click();
+  }
+  expect([...seen].filter((s) => /\/photos\/9\d+[1-5]\/large\.jpg$/.test(s)).length).toBeGreaterThan(1);
+});
