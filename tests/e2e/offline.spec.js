@@ -187,10 +187,11 @@ test('offline: the lines of every saved spot are there, opened before or not, an
   await page.goto('/index.html');
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await page.evaluate(() => navigator.serviceWorker.ready);
+  // Before the save, which fetches every line itself.
+  const opened = new Set(await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name.match(/records\/routes\/([^/.]+)/)?.[1]).filter(Boolean)));
   await expect.poll(() => page.evaluate(async () => { await window.__hfOffline.saveNow(); return JSON.parse(localStorage.getItem('hf-offline'))?.spotIds.length ?? 0; }), { timeout: 60000 }).toBeGreaterThan(0);
 
   // One of the spots near the start point, never opened.
-  const opened = new Set(await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name.match(/records\/routes\/([^/.]+)/)?.[1]).filter(Boolean)));
   const { spotIds } = await page.evaluate(() => JSON.parse(localStorage.getItem('hf-offline')));
   const { id: far, options: { length: count } } = JSON.parse(readFileSync('data/routes.json')).routes.find((x) => spotIds.includes(x.id) && !opened.has(x.id) && x.options[0]?.mode === 'walk');
   await context.setOffline(true);

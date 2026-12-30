@@ -20,6 +20,7 @@ import { mountMap, BASEMAPS, prefetchHabitat } from './map.js';
 import { LAYERS, readLayers, readStyle, saveLayers, saveStyle } from './own-map-style.js';
 import { NEW_VERSION_MS, newerVersion, onReturn } from './away.js';
 import { mountPull } from './pull.js';
+import { mountMouse } from './mouse.js';
 import { ROCK_COLOURS } from './rock.js';
 import { dayText, localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
@@ -128,8 +129,24 @@ function newDay(view, longAway = false) {
   return true;
 }
 
+// All the tabs share one scrolling page. Each keeps its own place on it, or Plan
+// opened half way down after a scroll through Today (30 Dec 2026).
+const tops = new Map();
+function keepTop() {
+  const view = document.body.dataset.view;
+  if (view && !['map', 'spot'].includes(view)) tops.set(view, document.getElementById('sheet').scrollTop);
+}
+function backToTop(name) {
+  if (name === 'explore') return; // keeps a place for each of its pages
+  const go = () => { document.getElementById('sheet').scrollTop = tops.get(name) || 0; };
+  go();
+  // A wheel or key still gliding when the tab was tapped carries on for a frame.
+  requestAnimationFrame(() => { if (document.body.dataset.view === name) go(); });
+}
+
 function showTab(name) {
   if (newDay(name)) return;
+  if (name !== document.body.dataset.view) keepTop();
   if (name !== 'spot' && document.body.dataset.view === 'spot') leaveSpot();
   if (name !== 'map') clearCruise?.();
   setSheet(SHEET_STATE[name] || 'half');
@@ -1432,6 +1449,7 @@ function leaveSpot() {
 function closeSpot() {
   leaveSpot();
   showTab(spotReturnTab === 'spot' ? 'tonight' : spotReturnTab);
+  backToTop(document.body.dataset.view);
   if (fromSearch) spotSearch.back();
   fromSearch = false;
 }
@@ -2098,6 +2116,8 @@ function spotCard(p) {
       ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${focus ? (focusTen(focus, row.score) ?? wholePct(focus.chance) / 10) * 10 : hundred(site.ten)}%` }))] : [])),
     el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number));
   card.addEventListener('click', () => openSpot(s.id));
+  // On a laptop the mouse shows which pin a card is.
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mapCtl?.focusSpot(s.id, false); });
   return card;
 }
 
@@ -2143,6 +2163,7 @@ function showZone(info, data) {
     box.replaceChildren(head, strip);
     // Swiping lights up the pin of the card in the middle.
     if ('IntersectionObserver' in window) {
+      // On a laptop several cards show at once, so none is the one meant: the mouse picks (spotCard).
       // The map only follows a real swipe: the cards also come into view when a
       // spot is closed, and the map must stay where it was left.
       let at = 0;
@@ -2155,7 +2176,7 @@ function showZone(info, data) {
       cardObserver = new IntersectionObserver((entries) => {
         if (!strip.clientWidth) { swiped = false; return; }
         const seen = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (seen && strip.scrollLeft > 4) mapCtl?.focusSpot(seen.target.dataset.card, swiped);
+        if (seen && strip.scrollLeft > 4 && strip.clientWidth < 900) mapCtl?.focusSpot(seen.target.dataset.card, swiped);
       }, { root: strip, threshold: 0.75 });
       for (const c of strip.children) cardObserver.observe(c);
     }
@@ -2507,7 +2528,11 @@ async function start() {
   prefetchHabitat();
   if (dataDir() === 'data' && lastAreas().length) prefetchShared(undefined, lastAreas());
   document.querySelectorAll('[data-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => showTab(btn.dataset.tab));
+    btn.addEventListener('click', () => {
+      const from = document.body.dataset.view;
+      showTab(btn.dataset.tab);
+      if (from !== btn.dataset.tab) backToTop(btn.dataset.tab);
+    });
   });
   onSpeciesLink(openSpecies);
   window.addEventListener('popstate', () => {
@@ -2545,6 +2570,7 @@ async function start() {
     if (await newerVersion() && !using && free()) location.reload(); // comes back to the same screen (src/reopen.js)
     document.removeEventListener('pointerdown', touched, { capture: true });
   });
+  mountMouse({ sheet: document.getElementById('sheet'), bars: [document.querySelector('.topbar'), document.querySelector('.dock')] });
   mountPull({ sheet: document.getElementById('sheet'), bar: document.querySelector('.topbar'), blocked: busy, refresh: () => location.reload() });
 
   let routesSchema = null;
