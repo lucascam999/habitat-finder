@@ -1284,7 +1284,7 @@ test('audit: a gusty day and night keep their scores, never say Definitely go, a
 
 test('audit: a walk with parking inside the West Head gate says so and links the outside parking @site', async ({ page }) => {
   await page.goto('/index.html#spot=salvation-loop-trail-west-head');
-  const gate = page.locator('#tab-spot .gate-warn');
+  const gate = page.locator('#tab-spot .gate-warn[data-gate]');
   await expect(gate).toContainText('car must be out before');
   // Closest parking outside the gate by the real walk (dotted line), checked on the ground.
   await expect(gate).toContainText('bottom of Centre Trail');
