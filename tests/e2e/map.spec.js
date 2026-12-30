@@ -145,9 +145,9 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   });
   const fills = async () => { await expect.poll(ringShare).toBeGreaterThan(0.75); await expect.poll(ringShare).toBeLessThan(0.95); };
   await fills();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 30 km');
   await slide.evaluate((n) => n.dispatchEvent(new Event('change', { bubbles: true })));
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 47 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 47 km');
   await expect(page.locator('.hf-ring-handle')).toHaveText('47 km');
   // A real drag to the end stops at 100 km, and the panel stays open.
   const track = await slide.boundingBox();
@@ -155,9 +155,9 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.mouse.down();
   await page.mouse.move(track.x + track.width + 40, track.y + track.height / 2, { steps: 4 });
   await page.mouse.up();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 100 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 100 km');
   await slide.press('Home');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 1 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 1 km');
   await fills();
 
   // Or type it (Lucas, 27 Dec): the ring and slider follow, Done sets it.
@@ -166,14 +166,14 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.keyboard.type('35');
   await expect(page.locator('.hf-ring-handle')).toHaveText('35 km');
   await expect(slide).toHaveValue('35');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 1 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 1 km');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 35 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 35 km');
   // Too far stops at 100. Empty or Escape changes nothing.
   await typed.fill('250');
   await typed.press('Enter');
   await expect(typed).toHaveValue('100');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 100 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 100 km');
   await typed.fill('');
   await typed.press('Enter');
   await expect(typed).toHaveValue('100');
@@ -186,7 +186,7 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await typed.fill('60');
   await page.locator('#map').click({ position: { x: 200, y: 560 } });
   await expect(page.locator('#start-panel')).toBeHidden();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 60 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 60 km');
   await fills();
   await page.locator('#place-btn').click();
   await page.locator('#place-btn').click();
@@ -284,12 +284,12 @@ test('map: the GPS button goes back to where you are, at your radius', async ({ 
   // Blocked: it says so, and nothing moves.
   await gps.click();
   await expect(page.locator('#map-note')).toContainText('Location is blocked');
-  await expect(place).toHaveText('Sydney, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Sydney, 30 km');
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -33.5, longitude: 150.9 });
   await page.evaluate(() => { window.__hfMap.setFilter({ radiusKm: 20 }); window.__hfMap.map.setView([-30, 149], 11, { animate: false }); });
   await gps.click();
-  await expect(place).toHaveText('My location, 20 km');
+  await expect(place.locator('.place-name')).toHaveText('My location, 20 km');
   await expect(gps).toHaveClass(/on/);
   const view = () => page.evaluate(() => { const m = window.__hfMap.map; const b = m.getBounds(); return [b.contains([-33.5, 150.9]), Math.round(m.distance(b.getNorthWest(), b.getNorthEast()) / 1000)]; });
   await expect.poll(async () => (await view())[0]).toBe(true);
@@ -511,7 +511,7 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await page.locator('#place-btn').click();
   await page.locator('[data-start="gps"]').click();
   await expect(page.locator('#map-note')).toContainText('Location is blocked');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 30 km');
 });
 
 test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
@@ -523,22 +523,22 @@ test('map: any area with spots can be a start point with no signal, stays overni
   await page.locator('#start-panel input[type="search"]').fill('test sub');
   await page.locator('.place-results button', { hasText: 'Test Subarea' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
-  await expect(place).toHaveText('Test Subarea, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Test Subarea, 30 km');
   // Still there the next day, with the other filters reset.
   await page.evaluate(() => {
     const kept = JSON.parse(localStorage.getItem('hf.mapFilter.v1'));
     localStorage.setItem('hf.mapFilter.v1', JSON.stringify({ date: '2026-01-01', filter: { ...kept.filter, radiusKm: 10 } }));
   });
   await page.reload();
-  await expect(place).toHaveText('Test Subarea, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Test Subarea, 30 km');
   await place.click();
   await page.locator('#start-panel input[type="search"]').fill('Fartown');
   await page.locator('.place-results button', { hasText: 'Fartown' }).click();
-  await expect(place).toHaveText('Fartown, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Fartown, 30 km');
   await place.click();
   await expect(page.locator('[data-start]:visible')).toHaveText(['My GPS', 'Fartown', 'Test Subarea']);
   await page.locator('[data-start="recent"]', { hasText: 'Test Subarea' }).click();
-  await expect(place).toHaveText('Test Subarea, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Test Subarea, 30 km');
 });
 
 test('intel: lists what lives near the start point, and search still finds the rest', async ({ page }) => {
@@ -715,7 +715,7 @@ test('map: search a place to start from', async ({ page }) => {
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input[type="search"]').fill('Testville');
   await page.locator('.place-results button', { hasText: 'Testville' }).click();
-  await expect(page.locator('#place-btn')).toHaveText('Testville, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Testville, 30 km');
   await expect(page.locator('#start-panel')).toBeHidden();
   // The made-up spots are about 45 km away, so none are in range.
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '0');
@@ -743,7 +743,7 @@ test('map: a far western NSW town can be picked, and says how far the nearest sp
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input[type="search"]').fill('Farwest');
   await page.locator('.place-results button', { hasText: 'nearest spot 194 km away' }).click();
-  await expect(page.locator('#place-btn')).toHaveText('Farwest, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Farwest, 30 km');
   await expect(page.locator('#map-info')).toContainText('The nearest spot is 194 km away.');
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/far-west.png` });
 });
@@ -1131,7 +1131,7 @@ test('audit: one score everywhere, and filters survive a refresh @site', async (
   await expect(page.locator('#tab-tonight .q-pct').first()).toContainText('snakes');
   await page.reload();
   await expect(map).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-  await expect(page.locator('#place-btn')).toContainText('50 km');
+  await expect(page.locator('#place-btn .place-name')).toContainText('50 km');
   expect(await list()).toEqual(before);
 });
 

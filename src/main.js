@@ -2788,7 +2788,7 @@ async function start() {
         currentFilter = f;
         keepFilter(f);
         const place = document.getElementById('place-btn');
-        if (place) place.replaceChildren(el('span', { class: 'place-name' }, shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`)), el('span', { class: 'place-species', hidden: '' }));
+        if (place) place.replaceChildren(el('span', { class: 'place-name' }, shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`)), ' ', el('span', { class: 'place-species', hidden: '' }));
         sayReach();
         document.getElementById('gps-btn')?.classList.toggle('on', f.origin.name === 'My location');
         showRadius(f.radiusKm);
