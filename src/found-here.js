@@ -11,6 +11,7 @@
 // Records follow people, so a short list is worded as unknown, never as empty.
 import { ATLAS_PAGE, FROGID_SOURCE } from './frogid-records.js';
 import { targetMark } from './marks.js';
+import { sciName } from './species-link.js';
 import { levelOf, levelTag } from './status.js';
 import { photoUrl } from './species-photos.js';
 
@@ -172,7 +173,7 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
   const row = (r, small, end, more = null) => {
     const b = el('button', { type: 'button', class: 'fh-row', 'data-found-species': r.id },
       picture(r.name, photosOf(r.id)[0]),
-      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name, r.level && levelTag(r.level)), el('small', {}, small)),
+      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name, r.level && levelTag(r.level)), sciName(r.id, { block: true }), el('small', {}, small)),
       end);
     b.addEventListener('click', () => onOpenSpecies?.(r.id));
     return el('li', {}, b, more);
