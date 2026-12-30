@@ -915,3 +915,26 @@ test('Name that herp says so when no photo will load', async ({ page }) => {
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.locator('.qz-name')).toHaveCount(4);
 });
+
+test('Name that herp: photos come from iNaturalist, a different one each time', async ({ page }) => {
+  await openIntel(page);
+  // Five made-up photos for every animal.
+  await page.route(/api\.inaturalist\.org\/v2\/observations/, (r) => {
+    const taxon = Number(new URL(r.request().url()).searchParams.get('taxon_id'));
+    r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [1, 2, 3, 4, 5].map((n) => ({
+      id: n, num_identification_agreements: 3, num_identification_disagreements: 0, user: { login: 'made-up' },
+      photos: [{ url: `https://inaturalist-open-data.s3.amazonaws.com/photos/9${taxon}${n}/square.jpg`, license_code: 'cc-by', original_dimensions: { width: 1000, height: 1000 } }]
+    })) }) });
+  });
+  await page.getByRole('button', { name: /^Name that herp/ }).click();
+  const img = page.locator('.qz-photo img');
+  const seen = new Set();
+  for (let i = 0; i < 6; i++) {
+    await expect(img).toHaveCount(1);
+    const src = await img.getAttribute('src');
+    expect(seen.has(src), 'a new photo each time').toBe(false);
+    seen.add(src);
+    if (i < 5) await page.getByRole('button', { name: 'Another photo' }).click();
+  }
+  expect([...seen].filter((s) => /\/photos\/9\d+[1-5]\/large\.jpg$/.test(s)).length).toBeGreaterThan(1);
+});

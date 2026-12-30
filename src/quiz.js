@@ -72,6 +72,49 @@ export function wrongNames(sp, pool, rec, ctx, rand = Math.random) {
   return near;
 }
 
+// ---- Photos from iNaturalist (Lucas, 31 Dec 2026): so it is the animal that is learnt, not a few pictures ----
+
+const LICENCES = ['cc0', 'cc-by', 'cc-by-nc', 'cc-by-sa', 'cc-by-nc-sa']; // no ND: photos are cropped to the frame
+// Observers' own labels on a photo: dead, or eggs, tadpoles, sheds, tracks and so on.
+const NOT_ASKED = new Set([19, 20, 6, 7, 25, 26, 27, 28, 30, 35]);
+const FIELDS = '(id:!t,obscured:!t,num_identification_agreements:!t,num_identification_disagreements:!t,annotations:(controlled_value_id:!t),user:(login:!t,name:!t),photos:(id:!t,url:!t,license_code:!t,original_dimensions:(width:!t,height:!t)))';
+
+/** The 100 records people liked most, because those photos show the animal. No place is asked for. */
+export const photosUrl = (taxonId) => `https://api.inaturalist.org/v2/observations?${new URLSearchParams({
+  taxon_id: taxonId, quality_grade: 'research', sounds: 'false', photo_license: LICENCES.join(','), per_page: 100, order_by: 'votes', order: 'desc', fields: FIELDS
+})}`;
+
+/** The ones fit to ask about: two or more people agree on the name and nobody disagrees. The first photo is the one the observer led with. */
+export function usable(results = []) {
+  return results.flatMap((o) => {
+    const p = o.photos?.[0];
+    const at = /^https:\/\/inaturalist-open-data\.s3\.amazonaws\.com\/photos\/(\d+)\/\w+\.(\w+)/.exec(p?.url ?? '');
+    const size = p?.original_dimensions;
+    if (!at || !LICENCES.includes(p.license_code) || !(Math.min(size?.width, size?.height) >= 700)) return [];
+    if (!(o.num_identification_agreements >= 2) || o.num_identification_disagreements || o.annotations?.some((a) => NOT_ASKED.has(a.controlled_value_id))) return [];
+    return [{ photoId: Number(at[1]), ext: at[2], view: 'another', by: o.user?.name || o.user?.login || 'iNaturalist', licence: p.license_code, ...(o.obscured ? {} : { observationId: o.id }) }];
+  });
+}
+
+const online = new Map(); // species id -> its photos, for as long as the app is open
+/** More photos of an animal. None with no signal: then the app's own are used. */
+function morePhotos(sp) {
+  if (!online.has(sp.id)) {
+    online.set(sp.id, fetch(photosUrl(sp.inatTaxonId), { signal: AbortSignal.timeout(5000) })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then((got) => usable(got.results))
+      .catch(() => { online.delete(sp.id); return []; }));
+  }
+  return online.get(sp.id);
+}
+
+/** Photos already shown, oldest first, so they are not shown again until the rest run out. */
+export const SEEN_KEY = 'hf.quizSeen.v1';
+const SEEN_MOST = 1500;
+function readSeen(store) { try { const s = JSON.parse(store.getItem(SEEN_KEY)); return Array.isArray(s) ? s : []; } catch { return []; } }
+function saw(store, id) { try { store.setItem(SEEN_KEY, JSON.stringify([...readSeen(store).filter((x) => x !== id), id].slice(-SEEN_MOST))); } catch { /* full phone: photos may repeat */ } }
+/** Photos of one animal that may fail to load before it says there is no signal. */
+const TRIES = 4;
+
 /** What is kept after an answer. */
 export function learnt(rec, right, picked) {
   const [streak, asked, mixed] = rec ?? [0, 0, null];
@@ -137,55 +180,71 @@ export function quizPage({ pool, where, photosFor, profiles, pairs, venomOf, sto
   }
   /** Makes a question ahead of time, so its photo is on its way while the last one is read. */
   function make(i) {
-    if (asked[i]?.id === round[i] && !failed.has(asked[i].photo?.photoId)) return asked[i];
+    if (asked[i]?.id === round[i]) return asked[i];
     const sp = byId.get(round[i]);
     const rec = readKnown(store)[sp.id];
-    const used = asked.filter((q) => q?.id === sp.id).map((q) => q.photo);
-    const all = askable(photosFor.get(sp.id), rec?.[0]).filter((p) => !failed.has(p.photoId));
-    const fresh = all.filter((p) => !used.includes(p));
-    const [photo] = draw(fresh.length ? fresh : all, () => 1, 1);
-    const img = photo && el('img', { src: photoUrl(photo, 'large'), alt: 'The animal to name', decoding: 'async' });
-    asked[i] = { id: sp.id, sp, photo, img, names: draw([sp, ...wrongNames(sp, pool, rec, ctx)], () => 1, 4) };
-    img?.addEventListener('error', () => { if (img.isConnected) lost(photo); else failed.add(photo.photoId); });
-    return asked[i];
+    const q = { id: sp.id, sp, names: draw([sp, ...wrongNames(sp, pool, rec, ctx)], () => 1, 4), choice: [...askable(photosFor.get(sp.id), rec?.[0])] };
+    asked[i] = q;
+    q.ready = morePhotos(sp).then((more) => { q.choice.push(...more); q.img = nextPhoto(q); });
+    return q;
+  }
+  /** Picks a photo not shown before, or the one shown longest ago, and starts loading it. */
+  function nextPhoto(q) {
+    const seen = readSeen(store);
+    const left = q.choice.filter((p) => p !== q.photo && !failed.has(p.photoId));
+    const fresh = left.filter((p) => !seen.includes(p.photoId));
+    q.photo = fresh.length ? draw(fresh, () => 1, 1)[0] : left.sort((a, b) => seen.indexOf(a.photoId) - seen.indexOf(b.photoId))[0];
+    if (!q.photo) return null;
+    const { photoId } = q.photo;
+    const img = el('img', { src: photoUrl(q.photo, 'large'), alt: 'The animal to name', decoding: 'async' });
+    img.addEventListener('error', () => {
+      failed.add(photoId);
+      if (q.answered || q.photo?.photoId !== photoId) return;
+      q.tries = (q.tries ?? 0) + 1;
+      q.img = q.tries < TRIES ? nextPhoto(q) : null;
+      if (asked[at] === q) q.show?.();
+    });
+    return img;
   }
   const counter = () => el('p', { class: 'meta qz-count' }, `${at + 1} of ${round.length}`);
-
-  function lost(photo) {
-    failed.add(photo.photoId);
-    if (asked[at].answered) return;
-    asked[at] = null;
-    // Another photo, then another animal, before saying there is no signal.
-    if (failed.size < 4) {
-      if (!askable(photosFor.get(round[at])).some((p) => !failed.has(p.photoId))) round[at] = draw(pool.filter((s) => !round.includes(s.id)), () => 1, 1)[0]?.id ?? round[at];
-      ask();
-      return;
-    }
-    box.replaceChildren(el('p', { class: 'card empty muted', role: 'status' }, 'The photos need signal, or a state downloaded to your phone.'),
-      button('btn pri qz-next', () => { failed.clear(); asked = asked.slice(0, at); ask(); }, 'Try again'));
-  }
+  const noSignal = () => box.replaceChildren(el('p', { class: 'card empty muted', role: 'status' }, 'The photos need signal, or a state downloaded to your phone.'),
+    button('btn pri qz-next', () => { failed.clear(); online.clear(); asked = asked.slice(0, at); ask(); }, 'Try again'));
 
   function ask() {
     const q = make(at);
-    if (!q.photo) { lost({ photoId: `none-${q.id}` }); return; }
-    const frame = button('qz-photo', () => openViewer({ commonName: q.answered ? q.sp.commonName : 'Which one is this?', id: q.id, inatTaxonId: q.sp.inatTaxonId, threatened: q.sp.threatened }, [{ ...q.photo, shows: undefined }], 0),
-      q.img, el('span', { class: 'qz-by' }, q.photo.by));
+    const by = el('span', { class: 'qz-by' });
+    const frame = button('qz-photo', () => {
+      if (q.photo) openViewer({ commonName: q.answered ? q.sp.commonName : 'Which one is this?', id: q.id, inatTaxonId: q.sp.inatTaxonId, threatened: q.sp.threatened }, [{ ...q.photo, shows: undefined }], 0);
+    }, by);
     frame.setAttribute('aria-label', 'The animal to name. Open full screen');
-    // The whole animal shows unless the photo is close to the frame's shape already.
-    const fit = () => {
-      const [w, h] = [q.img.naturalWidth, q.img.naturalHeight];
-      const wide = (frame.clientWidth * h) / (frame.clientHeight * w);
-      frame.classList.toggle('whole', Math.max(wide, 1 / wide) > 1.25);
-    };
-    q.img.addEventListener('load', fit);
-    if (q.img.complete && q.img.naturalWidth) requestAnimationFrame(fit);
     const names = el('div', { class: 'qz-names', role: 'group', 'aria-label': 'Names' }, ...q.names.map((s) => {
-      const b = button('qz-name', () => answer(q, s), s.commonName);
+      const b = button('qz-name', () => { if (q.photo) answer(q, s); }, s.commonName);
       b.dataset.name = s.id;
       return b;
     }));
-    box.replaceChildren(counter(), el('div', { class: 'qz-ask' }, frame, el('div', {}, el('h3', { class: 'qz-q', tabindex: '-1' }, 'Which one is this?'), names)));
-    if (at + 1 < round.length) setTimeout(() => { if (asked[at] === q && !q.answered) make(at + 1); }, 400);
+    // Photos straight from iNaturalist are not checked by eye, so one that shows little can be changed.
+    const other = button('linkish qz-other', () => { q.img = nextPhoto(q); q.show(); }, 'Another photo');
+    q.show = () => {
+      if (!q.img) { noSignal(); return; }
+      const { img } = q;
+      // The whole animal shows unless the photo is close to the frame's shape already.
+      const fit = () => {
+        const wide = (frame.clientWidth * img.naturalHeight) / (frame.clientHeight * img.naturalWidth);
+        frame.classList.toggle('whole', Math.max(wide, 1 / wide) > 1.25);
+      };
+      frame.classList.remove('whole');
+      by.textContent = q.photo.by;
+      frame.replaceChildren(img, by);
+      img.addEventListener('load', fit);
+      if (img.complete && img.naturalWidth) requestAnimationFrame(fit);
+      other.hidden = !q.choice.some((p) => p !== q.photo && !failed.has(p.photoId));
+      saw(store, q.photo.photoId);
+      // Asked for only once this one is in, so a slow phone is not loading two.
+      const ahead = () => { if (asked[at] === q && at + 1 < round.length && !q.answered) make(at + 1); };
+      if (img.complete) ahead(); else img.addEventListener('load', ahead, { once: true });
+    };
+    box.replaceChildren(counter(), el('div', { class: 'qz-ask' }, frame, el('div', {}, el('div', { class: 'qz-line' }, el('h3', { class: 'qz-q' }, 'Which one is this?'), other), names)));
+    q.ready.then(() => { if (asked[at] === q && !q.answered) q.show(); });
     toTop();
   }
   const toTop = () => { const sheet = box.closest('.sheet'); if (sheet) sheet.scrollTop = 0; };
@@ -209,7 +268,7 @@ export function quizPage({ pool, where, photosFor, profiles, pairs, venomOf, sto
     // The right one first, so each name sits over its own photo.
     names.prepend(names.querySelector('.right'));
     box.querySelector('.qz-ask').classList.add(...(right ? ['done'] : ['done', 'miss']));
-    box.querySelector('.qz-q').remove();
+    box.querySelector('.qz-line').remove();
     const last = at + 1 === round.length;
     const next = button('btn pri qz-next', () => { if (last) finish(); else { at += 1; ask(); } }, last ? 'See how you went' : 'Next');
     names.after(el('div', { class: 'qz-why', role: 'status' }, ...(right ? praise(q) : compare(q, pick))));

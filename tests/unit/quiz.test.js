@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { KNOWN, askAgain, askable, draw, fairPair, learnt, weightOf, wrongNames, QUIZ_KEY } from '../../src/quiz.js';
-import { PROFILE_KEYS } from '../../src/account-data.js';
+import { KNOWN, askAgain, askable, draw, fairPair, learnt, weightOf, photosUrl, usable, wrongNames, QUIZ_KEY, SEEN_KEY } from '../../src/quiz.js';
+import { PROFILE_KEYS, looseKeys } from '../../src/account-data.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../../data/${f}.json`, import.meta.url)));
 const species = read('species').species.filter((s) => !s.escapee);
@@ -74,3 +74,19 @@ test('the photo asked about shows the animal, not one part of it', () => {
 });
 
 test('what someone knows goes with their account', () => assert.ok(PROFILE_KEYS.includes(QUIZ_KEY)));
+
+test('photos from iNaturalist: open licence, agreed name, alive, and no place asked for', () => {
+  const good = { id: 5, num_identification_agreements: 2, num_identification_disagreements: 0, user: { login: 'made-up', name: '' }, photos: [{ id: 9, url: 'https://inaturalist-open-data.s3.amazonaws.com/photos/9/square.jpeg', license_code: 'cc-by', original_dimensions: { width: 900, height: 1200 } }] };
+  assert.deepEqual(usable([good]), [{ photoId: 9, ext: 'jpeg', view: 'another', by: 'made-up', licence: 'cc-by', observationId: 5 }]);
+  assert.equal('observationId' in usable([{ ...good, obscured: true }])[0], false);
+  const photo = (x) => ({ ...good, photos: [{ ...good.photos[0], ...x }] });
+  for (const bad of [{ ...good, num_identification_agreements: 1 }, { ...good, num_identification_disagreements: 1 }, { ...good, annotations: [{ controlled_value_id: 19 }] }, { ...good, photos: [] },
+    photo({ license_code: 'cc-by-nd' }), photo({ license_code: null }), photo({ url: 'https://static.inaturalist.org/photos/9/square.jpg' }), photo({ original_dimensions: { width: 400, height: 300 } })]) assert.deepEqual(usable([bad]), []);
+  assert.deepEqual(usable(undefined), []);
+  assert.doesNotMatch(decodeURIComponent(photosUrl(1)), /location|geojson|place|lat/);
+});
+
+test('photos already shown never hold up logging out', () => {
+  const store = new Map([[SEEN_KEY, '[1]'], [QUIZ_KEY, '{}']]);
+  assert.deepEqual(looseKeys({ length: store.size, key: (i) => [...store.keys()][i], getItem: (k) => store.get(k) }), []);
+});
