@@ -300,13 +300,23 @@
       "id": "llewelyn-shine-webb-2005",
       "citation": "Llewelyn, J.A., Shine, R. & Webb, J.K. (2005). Thermal regimes and diel activity patterns of four species of small elapid snakes from south-eastern Australia. Australian Journal of Zoology 53(1), 1-8.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "South-eastern Australia",
+      "status": "full-text",
+      "region": "Sydney region snakes, summer outdoor enclosures and a lab gradient",
       "findings": [
         {
-          "text": "Golden-crowned Snake, Small-eyed Snake and Marsh Snake were active mostly at night and selected low body temperatures of 18.1 to 23.4 C in a laboratory thermal gradient.",
+          "text": "Golden-crowned and Small-eyed Snakes were active mostly at night in summer outdoor enclosures (some Golden-crowned just before sunset, some Small-eyed in the early morning). Marsh Snakes were most active at night but often by day too.",
           "groups": [
             "snakes"
+          ],
+          "factors": [
+            "activity-time"
+          ]
+        },
+        {
+          "text": "In a lab gradient the three night snakes chose mean body temperatures between 18.1 and 23.4 C (Marsh Snake about 22 C, the other two about 20 C), against 31.3 C by day and 33.2 C at night for the Yellow-faced Whipsnake, which was active only in daylight.",
+          "groups": [
+            "snakes",
+            "dusk"
           ],
           "factors": [
             "temp",
@@ -314,17 +324,7 @@
           ]
         },
         {
-          "text": "Marsh Snake (Hemiaspis signata) was mostly nocturnal in this study, while the whip snake Demansia psammophis was diurnal.",
-          "groups": [
-            "snakes",
-            "dusk"
-          ],
-          "factors": [
-            "activity-time"
-          ]
-        },
-        {
-          "text": "Snakes chose higher body temperatures at night than by day.",
+          "text": "The night snakes did not bask: their body temperatures tracked their shelter by day. Night air in the enclosures ran 13 to 25 C. Snakes chose warmer body temperatures at night than by day, which the authors say may be partly a quirk of the method.",
           "groups": [
             "snakes"
           ],
@@ -333,12 +333,12 @@
           ]
         }
       ],
-      "caveats": "Selected body temperatures in a lab gradient, not field air temperatures. A snake can be active in air cooler than its selected body temperature, so this is not an air-temperature band.",
+      "caveats": "Read in full on 30 Dec 2026. Small samples (3 to 8 snakes per species), one summer fortnight. Selected body temperatures, not field air temperatures, so not an air-temperature band; the authors note their gradient may have given lower values than earlier studies.",
       "sources": [
         {
           "url": "https://doi.org/10.1071/ZO04037",
           "title": "Llewelyn, Shine & Webb 2005",
-          "checked": "2026-12-19"
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -1027,7 +1027,7 @@
       "id": "greenlees-2005-bandy-bandy",
       "citation": "Greenlees, M.J., Webb, J.K. & Shine, R. (2005). Led by the blind: Bandy-bandy snakes Vermicella annulata (Elapidae) follow blindsnake chemical trails. Copeia 2005(1), 184-187.",
       "kind": "paper",
-      "status": "abstract",
+      "status": "full-text",
       "region": "South-eastern Australia",
       "findings": [
         {
@@ -1039,10 +1039,25 @@
             "activity-time",
             "habitat"
           ]
+        },
+        {
+          "text": "In lab trials at night (20 C) all 8 adults followed blindsnake trails, a mean of 0.93 m and three the whole 1.4 m; none followed Three-toed Skink or Golden-crowned Snake trails. The snakes were caught by driving a road after dark and turning cover by day in dry sclerophyll forest around Sydney.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "detection",
+            "habitat"
+          ]
         }
       ],
-      "caveats": "Says nothing on habitat type. The often repeated claim that Bandy-bandys emerge after rain on warm humid nights traces to Cogger (2019), Reptiles and Amphibians of Australia, which could not be read here.",
+      "caveats": "Read in full on 30 Dec 2026. A lab study of 8 snakes with few scent donors. Says nothing measured on weather or habitat type: the line that blindsnakes come up on warm nights after rain is cited from Greer (1997), and the claim that Bandy-bandys emerge after rain on warm humid nights traces to Cogger (2019), which could not be read here.",
       "sources": [
+        {
+          "url": "https://www.jstor.org/stable/4098634",
+          "title": "Greenlees, Webb & Shine 2005, Copeia (JSTOR)",
+          "checked": "2026-12-30"
+        },
         {
           "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
           "title": "Greenlees, Webb & Shine 2005",
@@ -1292,30 +1307,61 @@
       "id": "spence-bailey-2010-trapping",
       "citation": "Spence-Bailey, L.M., Nimmo, D.G., Kelly, L.T., Bennett, A.F. & Clarke, M.F. (2010). Maximising trapping efficiency in reptile surveys: the role of seasonality, weather conditions and moon phase on capture success. Wildlife Research 37(2), 104-115.",
       "kind": "paper",
-      "status": "abstract",
+      "status": "full-text",
       "region": "Murray Mallee, 280 sites",
       "findings": [
         {
-          "text": "Reptile captures rose with daily temperature, and more were caught in spring than summer despite cooler spring weather (breeding movement). Recommends maxima above about 25 to 30 C and overnight minima around 15 C. Rain and moon affected some species; blind snakes were caught more in rain and at full moon.",
+          "text": "56,000 pitfall trap nights at 280 mallee sites caught 55 reptile species. Captures were about twice as high in spring as summer at similar temperatures, which the authors put down to breeding.",
           "groups": [
             "snakes",
             "geckos",
             "dusk"
           ],
           "factors": [
-            "temp",
-            "season",
+            "season"
+          ]
+        },
+        {
+          "text": "Captures of diurnal reptiles rose with the day's maximum up to about 25 C, then stayed level; total captures did not fall even in the hottest weather (maxima to 41.5 C). Nocturnal captures rose sharply once the overnight minimum passed 10 to 15 C, and some nocturnal skinks and geckos only from 8 to 10 C or 15 C.",
+          "groups": [
+            "geckos",
+            "dusk",
+            "snakes"
+          ],
+          "factors": [
+            "temp"
+          ]
+        },
+        {
+          "text": "Weather and moon explained more of the nocturnal captures (29%) than the diurnal ones (15%). Afternoon cloud cut diurnal captures (about 5 a day under near-total cloud against 9 under clear sky). Higher humidity went with fewer captures, but humid days were also cool ones. Wind had no effect overall.",
+          "groups": [
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "sky",
+            "humidity",
+            "wind"
+          ]
+        },
+        {
+          "text": "Two blind snakes were caught under 5% of nights without rain, over 9% after light rain and over 15% after heavy rain; two geckos also rose after rain. Moon had no overall effect: one ground gecko fell from 24% at new moon to 5% at full moon, while a tree-dwelling gecko rose from 16% to 42%.",
+          "groups": [
+            "snakes",
+            "geckos"
+          ],
+          "factors": [
             "rain",
             "sky"
           ]
         }
       ],
-      "caveats": "Pitfall trapping in semi-arid mallee, not night searching in Sydney.",
+      "caveats": "Read in full on 30 Dec 2026. Pitfall trapping in semi-arid mallee, checked each morning, not night searching in Sydney. Weather from stations up to 100 km away; rain scored by eye as none, light or heavy.",
       "sources": [
         {
           "url": "https://doi.org/10.1071/WR09157",
           "title": "Spence-Bailey et al. 2010, Wildlife Research",
-          "checked": "2026-12-19"
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -1366,11 +1412,22 @@
       "id": "plenderleith-2018-calling",
       "citation": "Plenderleith, T., Stratford, D., Lollback, G.W. et al. (2018). Calling phenology of a diverse amphibian assemblage in response to meteorological conditions. International Journal of Biometeorology 62, 873-882.",
       "kind": "paper",
-      "status": "abstract",
+      "status": "full-text",
       "region": "South-east Queensland forest, 45 ponds, 19 species",
       "findings": [
         {
-          "text": "Temperature was the strongest weather influence on calling, especially for explosive summer breeders. Species split into explosive summer, prolonged, opportunistic and winter breeders, so responses differ by species.",
+          "text": "Weekly 2-minute calling surveys at 45 ponds in Karawatha Forest, Brisbane (2007 to 2010 and 2013 to 2014), 19 species. The best detection model was weather for most species: temperature for five, rain for four (including Striped Marsh Frog and Eastern Dwarf Tree Frog), air pressure for two (Dainty Tree Frog), and a constant rate for six.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "rain",
+            "pressure"
+          ]
+        },
+        {
+          "text": "Effects ran both ways: Green Tree Frog and Desert Tree Frog calling rose with warmer nights, but both froglets called less as the day's maximum rose, and the winter-breeding toadlet avoided hot days. Explosive summer breeders tracked rain, warmth or falling pressure.",
           "groups": [
             "frogs"
           ],
@@ -1378,15 +1435,25 @@
             "temp",
             "season"
           ]
+        },
+        {
+          "text": "Detection was low: only 4 of 18 species above 0.5 a survey (Green Tree Frog 0.27). Recorders at five ponds missed nine species that people heard, but heard froglets and toadlets slightly more often.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "detection"
+          ]
         }
       ],
       "sources": [
         {
           "url": "https://doi.org/10.1007/s00484-017-1490-2",
           "title": "Plenderleith et al. 2018, Int J Biometeorology",
-          "checked": "2026-12-19"
+          "checked": "2026-12-30"
         }
-      ]
+      ],
+      "caveats": "Read in full on 30 Dec 2026. Subtropical Brisbane, weather from an airport 8 km away, and rain over 2 and 3 days was too closely tied to daily rain to test separately."
     },
     {
       "id": "inat-sydney-effort-profiles",
@@ -1554,11 +1621,21 @@
       "id": "penman-lemckert-mahony-2006",
       "citation": "Penman, T.D., Lemckert, F.L. & Mahony, M.J. (2006). Meteorological effects on the activity of the giant burrowing frog (Heleioporus australiacus) in south-eastern Australia. Wildlife Research 33(1), 35-40.",
       "kind": "paper",
-      "status": "abstract",
+      "status": "full-text",
       "region": "South-eastern NSW, 33 radio-tracked frogs over 2 years",
       "findings": [
         {
-          "text": "Frogs were active all year; activity (share of frogs that moved since the previous day) was associated with rainfall, humidity, temperature and wind.",
+          "text": "33 radio-tracked frogs near Eden (Feb 2002 to Dec 2003) were active in every month, with peaks in February, April and May; activity was the share of frogs that changed burrow, measured on 420 nights and seen on 206.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Across the whole year activity rose with daily rain, the day's lowest humidity and lowest temperature, and fell with the lowest wind speed (logistic model, AUC 0.64). Over 5 mm of rain usually meant activity and over 10 mm always did, but frogs also moved on nights without rain. Activity was more likely with minimum humidity above 55%, minimum temperature above 8 C and minimum wind below 10 km/h.",
           "groups": [
             "frogs"
           ],
@@ -1570,7 +1647,20 @@
           ]
         },
         {
-          "text": "Surveys should follow rainfall of at least 5 mm, with temperatures above 8 C, relative humidity above 60% and still or light wind.",
+          "text": "In the warm season (mid November to mid April) rain over the past 7 days also counted, and frogs were generally active only with humidity above 60% and a minimum above 10 C. In the cool season (June to September) any rain helped, with a minimum above 8 C, humidity above 50% and wind below 8 km/h.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "rain",
+            "humidity",
+            "temp",
+            "wind",
+            "season"
+          ]
+        },
+        {
+          "text": "Recommends surveying all year, best after more than 5 mm of rain with humidity above 60%, and not below 8 C or on windy nights. The first study to show wind cutting frog movement.",
           "groups": [
             "frogs"
           ],
@@ -1582,12 +1672,12 @@
           ]
         }
       ],
-      "caveats": "Abstract only; effect sizes are in the full text. Southern population, so Sydney timing may differ slightly.",
+      "caveats": "Read in full on 30 Dec 2026. Weather came from Merimbula airport and Eden, not the forest, so the wind numbers are station wind, which the authors note is stronger than wind in the forest. The models explain little (AUC 0.62 to 0.67), so they show direction, not precise thresholds. Southern population, so Sydney timing may differ slightly.",
       "sources": [
         {
           "url": "https://doi.org/10.1071/WR04081",
           "title": "Wildlife Research DOI",
-          "checked": "2026-12-21"
+          "checked": "2026-12-30"
         },
         {
           "url": "https://api.crossref.org/works/10.1071/wr04081",
