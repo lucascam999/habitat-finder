@@ -70,6 +70,11 @@ test('a snake says how venomous it is right under its name, and a frog does not'
   await openIntel(page, '#species=diamond-python');
   await page.reload();
   await expect(note).toContainText('Not venomous');
+  // One line, opened by a tap, and the tabs are on the first screen (Lucas, 31 Dec 2026).
+  await expect(note.locator('.in-venom-aid')).toBeHidden();
+  await expect(page.locator('#tab-intel .in-tabs')).toBeInViewport();
+  await note.locator('summary').click();
+  await expect(note.locator('.in-venom-aid')).toContainText('call 000');
   await openIntel(page, '#species=red-crowned-toadlet');
   await page.reload();
   await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
@@ -93,6 +98,7 @@ test('Find out more in the venom note goes to Venom and fangs on the same page',
   await expect(part.locator('.in-fang').last()).toContainText('Coastal Taipan');
   await openIntel(page, '#species=diamond-python');
   await page.reload();
+  await page.locator('#tab-intel .in-venom summary').click(); // one line until opened
   await page.getByRole('button', { name: 'Find out more' }).click();
   await expect(part.locator('h4').last()).toHaveText('How it catches food');
   await expect(part.locator('.in-fang')).toHaveCount(0);
@@ -135,6 +141,14 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   // Studied facts kept apart from our estimates, and fire response where a study gives one.
   const lives = page.locator('#tab-intel .in-sec', { has: page.getByRole('heading', { name: 'How it lives', includeHidden: true }) });
   await expect(lives.locator('h4')).toHaveText(['Food', 'Breeding', 'Shelter', 'Getting around', 'How often it is seen', 'After a fire', 'What this suggests our estimate']);
+  // Headings that open one at a time.
+  await page.locator('[data-intel-pane="about"]').click();
+  await expect(lives.locator('details[open]')).toHaveCount(0);
+  await lives.getByText('Food', { exact: true }).click();
+  await lives.getByText('Shelter', { exact: true }).click();
+  await expect(lives.locator('details[open]')).toHaveCount(1);
+  await expect(page.locator('#tab-intel .in-src li').first()).toBeHidden();
+  await expect(page.locator('#tab-intel')).not.toContainText('Activity class');
   await expect(page.locator('#tab-intel')).not.toContainText('abstract');
   await expect(page.locator('#tab-intel')).toContainText('Sources');
   expect(page.url()).toContain('#species=red-crowned-toadlet');
@@ -248,11 +262,7 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await page.locator('#tab-intel [data-filter="targets"]').click();
   await expect(rows).toHaveCount(2);
   await page.locator('#tab-intel [data-filter="targets"]').click();
-  // Walks in the data put Broad-tailed Gecko on the life list; the count opens the full list.
-  await page.locator('#tab-intel .in-lifecount').click();
-  await expect(page.locator('#tab-intel h2')).toHaveText('Life list');
-  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').getByLabel('Seen', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Back to all species' }).click();
+  // Walks in the data put Broad-tailed Gecko on the life list. The full list is on Me.
   await page.locator('#tab-intel [data-filter="life"]').click();
   await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.locator('#tab-intel [data-filter="notseen"]').click();
@@ -398,7 +408,8 @@ test('a friend sets their own iNaturalist username in Me: their list, not Lucas\
   // Remembered on the phone after a reload; Intel agrees.
   await page.reload();
   await openIntel(page);
-  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('1');
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('common eastern froglet');
+  await expect(page.locator('#tab-intel [data-species-id="common-eastern-froglet"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Me' }).click();
   await expect(me.locator('.me-head')).toContainText('@Test_Friend');
   await me.getByRole('button', { name: 'Settings' }).click();

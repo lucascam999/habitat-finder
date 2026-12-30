@@ -1,5 +1,5 @@
 // First open on a new phone: one question, where trips start from. Skipping
-// is fine, and Set home on Me changes it any time.
+// is fine, and Settings on Me changes it any time.
 import { placeLabel } from './geocode.js';
 import { welcomeDone } from './home.js';
 
@@ -24,7 +24,7 @@ export function showWelcome(o) {
       el('p', {}, 'Find out when and where to look for wild frogs, snakes and lizards, by day or after dark, across NSW, the ACT, Victoria, Queensland, South Australia, Tasmania and Western Australia.'),
       el('div', { class: 'label' }, 'Where do your trips start from?'),
       gps, input, results, status,
-      el('p', { class: 'meta' }, 'This is your home. You can change it on Me.'), skip));
+      el('p', { class: 'meta' }, 'This is your home. You can change it in Settings on Me.'), skip));
   const done = (place) => {
     welcomeDone();
     box.remove();

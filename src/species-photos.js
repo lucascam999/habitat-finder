@@ -44,7 +44,7 @@ const altFor = (photo, sp) => `${sp.commonName}: ${photo.shows || VIEW[photo.vie
 export const captionFor = (photo) => (photo.shows ? `Look for: ${photo.shows}` : VIEW[photo.view]);
 
 /**
- * Where to put a photo in the 4:3 frame so the feature fills it, in percent of
+ * Where to put a photo in its frame so the feature fills it, in percent of
  * the frame. Kept inside the photo, so no blank edge shows.
  * @param {number[]} focus  across, down and width, in percent of the photo
  * @param {number} [tall]  the frame's height over its width
@@ -68,7 +68,7 @@ export function photoGallery(sp, photos) {
     const open = el('button', { type: 'button', class: 'ph-open', 'aria-label': `${altFor(p, sp)}. Open full screen` }, img);
     if (p.focus) {
       img.addEventListener('load', () => {
-        for (const [k, v] of Object.entries(zoomTo(p.focus, img.naturalWidth, img.naturalHeight))) img.style[k] = `${v}%`;
+        for (const [k, v] of Object.entries(zoomTo(p.focus, img.naturalWidth, img.naturalHeight, 10 / 16))) img.style[k] = `${v}%`;
         open.classList.add('zoomed');
       });
     }

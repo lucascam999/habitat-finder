@@ -833,22 +833,11 @@ export function renderIntel(root, data, ctx = {}) {
     const fold = toolFold('intel', 'Filter', 0, el('div', { class: 'label in-statuslabel' }, 'Where'), where, el('div', { class: 'label in-statuslabel' }, 'Show only'), filters, picks, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
     function sayFold() { fold.say(filtersOn() + (state.sort === 'az' ? 0 : 1)); }
     sayFold();
-    const seenCount = [...life.values()].filter((l) => l.seen).length;
-    const lifeBtn = el('button', { type: 'button', class: 'in-lifecount', 'aria-label': `Life list: ${life.size} species found, ${seenCount} seen. Show them.` },
-      el('b', {}, String(life.size)), el('span', {}, 'life list'));
-    lifeBtn.addEventListener('click', () => {
-      const sheet = root.closest('.sheet');
-      state.listScroll = sheet?.scrollTop || 0;
-      state.lifeView = true;
-      draw();
-      if (sheet) sheet.scrollTop = 0;
-      root.querySelector('h2')?.focus({ preventScroll: true });
-    });
     countEl = el('span', { class: 'meta', role: 'status' });
     listEl = el('ul', { class: 'in-list' });
     fillList();
     return [
-      el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
+      el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl)),
       tipsLink(data['field-tips'], openTips), (boxEl = findBox()), el('h3', { class: 'in-listhead' }, 'Species list'), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
@@ -857,8 +846,9 @@ export function renderIntel(root, data, ctx = {}) {
 
   /** Small headings with short bullets; our own estimates come last, set apart and labelled. */
   function howItLives(id, p) {
-    return lifeGroups(p, lifeText.get(id)).map(({ key, title, points }) => el('div', { class: `in-life-group${key === 'estimate' ? ' est' : ''}` },
-      el('h4', {}, title, key === 'estimate' ? el('span', { class: 'meta' }, ' our estimate') : null),
+    // Headings that open one at a time (Lucas, 31 Dec 2026): they share a name, so the browser shuts the last one.
+    return lifeGroups(p, lifeText.get(id)).map(({ key, title, points }) => el('details', { class: `in-life-group in-life-fold${key === 'estimate' ? ' est' : ''}`, name: 'how-it-lives' },
+      el('summary', {}, el('h4', {}, title, key === 'estimate' ? el('span', { class: 'meta' }, ' our estimate') : null)),
       points.length > 1 ? el('ul', {}, ...points.map((t) => el('li', {}, t))) : el('p', {}, points[0])));
   }
 
@@ -881,6 +871,15 @@ export function renderIntel(root, data, ctx = {}) {
     const content = body.filter(Boolean);
     if (!content.length) return null;
     return el('section', { class: 'card tile in-sec' }, el('h3', { class: 'label' }, title), ...content);
+  }
+  /** Long writing cut to its first sentences, the rest a tap away. */
+  function shortPara(text, most = 220) {
+    if (!text || text.length <= most + 80) return [para(text)];
+    let at = -1;
+    // A sentence ends where the next starts with a capital: never inside "et al. 2005" or "30.5 C".
+    for (const m of text.matchAll(/[.;] (?=[A-Z])/g)) if (at < 60 || m.index <= most) at = m.index;
+    if (at < 0 || text.length - at < 60) return [para(text)];
+    return [para(`${text.slice(0, at)}.`), el('details', { class: 'in-rest' }, el('summary', {}, 'More on this'), para(text.slice(at + 2)))];
   }
   /** Which list says what, each with its own link and the day it was checked. */
   function statusLines(sp) {
@@ -1000,12 +999,11 @@ export function renderIntel(root, data, ctx = {}) {
     venomPart?.classList.add('in-venom-part');
     const sources = el('ul', { class: 'in-sources' }, ...lifeSources(p, allSources(p, sp, guide)).map((s) => el('li', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title), el('span', { class: 'meta' }, ` checked ${s.checked}`))));
     const isTarget = targets.has(id);
-    const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, targetIcon(), isTarget ? ' Target' : ' Make it a target');
+    const targetBtn = el('button', { type: 'button', class: `btn ${isTarget ? 'pri' : 'ghost'} in-target`, 'aria-pressed': String(isTarget) }, targetIcon(), ' Target');
+    targetBtn.setAttribute('aria-label', isTarget ? 'Your target. Tap to take it off' : 'Make it a target');
     targetBtn.addEventListener('click', () => { toggleTarget(id); draw(); });
     const found = life.get(id);
-    const lifeLine = el('p', { class: `in-lifeline${found ? ' on' : ''}` }, found
-      ? `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'walk' ? ` at ${lifeWhere(found)}` : ` (${lifeWhere(found)})`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`
-      : 'Not on your life list yet.');
+    const lifeLine = found ? el('p', { class: 'in-lifeline on' }, `On your life list: first ${found.seen ? 'found' : 'heard'} ${new Date(`${found.first}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' })}${found.firstFrom === 'walk' ? ` at ${lifeWhere(found)}` : ` (${lifeWhere(found)})`}${found.seen ? '' : ' (heard only so far)'}. ${lifeCounts(found)}.`) : null;
     const inat = sp.inatTaxonId ? el('a', { class: 'btn', href: `https://www.inaturalist.org/taxa/${sp.inatTaxonId}`, target: '_blank', rel: 'noopener' }, 'See on iNaturalist') : null;
     const range = ctx.rangeMaps && !sp.escapee ? section('Range', rangeBox(id, { threatened: sp.threatened }, () => range.remove())) : null;
     // Four tabs under the photo, so no page is one long scroll. A tab with nothing in it is left out.
@@ -1020,7 +1018,7 @@ export function renderIntel(root, data, ctx = {}) {
         section('Spots that suit it', spotList, spotRest),
         ...fromWalks(sp, p)]],
       ['identify', 'Identify', [
-        section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`)),
+        section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`), p.identification?.names && el('p', { class: 'meta' }, p.identification.names)),
         pairs || look ? section('Easily confused with', ...(pairs || []), look && pairs ? el('div', { class: 'label in-sub' }, 'Also') : null, look) : null,
         section('Call', para(p.call))]],
       ['about', 'About', [
@@ -1031,15 +1029,13 @@ export function renderIntel(root, data, ctx = {}) {
         section('How it lives', ...howItLives(id, p)),
         venomPart,
         section('Conservation', statusLines(sp), para(p.conservation), sp.threatened ? el('p', { class: 'meta' }, 'Locations are shown at area level only. Look, never handle or disturb.') : null),
-        section('Notes', para(p.notes || sp.notes)),
-        section('Sources', sources),
+        el('details', { class: 'card tile in-sec in-src' }, el('summary', {}, el('h3', { class: 'label' }, `Sources (${sources.childElementCount})`)), sources),
         inat]],
       ['season', 'Season', [
         months,
-        section('When', para(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
-        modelNow(sp.group) ? section('Best conditions to find it', ...conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp))) : null,
+        section('When', ...shortPara(p.when?.text), p.when?.timeOfDay ? para(p.when.timeOfDay) : null),
         section('Planning a trip', tips?.plan),
-        section('Weather triggers', para(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null)]]
+        section('Best conditions to find it', ...(modelNow(sp.group) ? conditionsChart(modelNow(sp.group), sp, ctx.getTonight?.(sp.group) ?? null, pastWalks(sp)) : []), ...shortPara(p.triggers?.text), p.triggers?.basis && p.triggers.basis !== 'species' ? el('p', { class: 'meta' }, p.triggers.basis === 'group' ? 'Based on evidence for the wider group, not this species.' : 'Based on a related species.') : null)]]
     ].map(([key, label, body]) => [key, label, body.filter(Boolean)]).filter(([, , body]) => body.length);
     const bar = el('div', { class: 'seg in-tabs', role: 'group', 'aria-label': `About ${sp.commonName}` });
     const nodes = panes.map(([key, , body]) => el('div', { 'data-pane': key }, ...body));
@@ -1073,20 +1069,21 @@ export function renderIntel(root, data, ctx = {}) {
       head.focus({ preventScroll: true });
       part.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } });
-    const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
-      el('p', {}, el('b', {}, v.title)),
+    // A dangerous snake says it all at once. Any other opens on a tap (Lucas, 31 Dec 2026).
+    const full = v?.level === 'dangerous';
+    const venom = v && el(full ? 'div' : 'details', { class: `in-venom ${v.level}`, ...(full ? { role: 'note' } : {}) },
+      full ? el('p', {}, el('b', {}, v.title)) : el('summary', {}, el('span', {}, el('b', {}, v.title), el('small', {}, 'Bites and first aid'))),
       el('p', {}, el('b', {}, 'A bite: '), v.bite),
       el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('button', { type: 'button', class: 'in-venom-first', 'data-help-part': 'bite' }, 'First aid steps')), more);
     return [
       back,
       hero, noPhotos,
-      el('div', { class: 'in-title' },
+      el('div', { class: 'in-title in-titled' }, el('div', {},
         el('div', { class: 'in-name' }, el('h2', { tabindex: '-1' }, sp.commonName), statusTag(sp)),
-        el('div', { class: 'meta' }, el('i', {}, sp.scientificName), levelOf(sp) ? ` · ${LEVEL_NAME[levelOf(sp)]}` : '')),
-      alike, venom,
-      el('div', { class: 'in-actions' }, targetBtn),
-      lifeLine,
+        el('div', { class: 'meta' }, el('i', {}, sp.scientificName), levelOf(sp) ? ` · ${LEVEL_NAME[levelOf(sp)]}` : '')), targetBtn),
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
+      lifeLine,
+      alike, venom,
       bar, ...nodes
     ];
   }

@@ -148,7 +148,7 @@ test('species by zone lists night targets before dusk ones', () => {
 
 test('access line follows the access record', () => {
   const walk = { methods: ['trail'], route: { kind: 'walking-track' } };
-  assert.match(accessLine(walk, { closure: 'none', nightWalkInLegal: true }), /legal at night/);
+  assert.match(accessLine(walk, { closure: 'none', nightWalkInLegal: true }), /Open all night on foot/);
   assert.match(accessLine(walk, { closure: 'whole-park', nightWalkInLegal: false }), /no walk-ins/);
   const cruise = { methods: ['road-cruise'], route: { kind: 'public-road' } };
   assert.match(accessLine(cruise, { roadCruiseLegal: true }), /Road cruising legal/);

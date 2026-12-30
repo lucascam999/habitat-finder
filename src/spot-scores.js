@@ -67,11 +67,14 @@ function weatherTable(ideal, part) {
       el('td', {}, r.ideal)))));
 }
 
+/** How near a kind's best real nights the weather is, in words. The steps are a judgement call. */
+export const closeWords = (fit) => (fit >= 0.8 ? 'Very close' : fit >= 0.6 ? 'Close' : fit >= 0.35 ? 'Some way off' : 'Not close');
+
 /** All animals after dark: each kind has its own ideal, so one line each. */
 function weatherByKind(rows) {
   return el('table', { class: 'ss-ideal' },
-    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Weather'), el('th', { scope: 'col' }, 'How close to its best nights'))),
-    el('tbody', {}, ...rows.map(({ kind, fit }) => el('tr', { 'data-ideal': kind.id }, el('th', { scope: 'row' }, kind.label), el('td', {}, el('b', {}, `${pct(fit)}%`))))));
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Weather'), el('th', { scope: 'col' }, 'Next to its best nights'))),
+    el('tbody', {}, ...rows.map(({ kind, fit }) => el('tr', { 'data-ideal': kind.id }, el('th', { scope: 'row' }, kind.label), el('td', {}, el('b', {}, closeWords(fit)))))));
 }
 
 /**
@@ -80,7 +83,7 @@ function weatherByKind(rows) {
  * @param {{day: object|null, night: object|null}} o.sites
  * @param {(id: string) => string} o.taxonOf
  * @param {(table: string) => number|null} [o.bestOf]
- * @param {{part: string, kind: string, only?: {notable: string, likely: string}}} o.start   Box to open on, and the filter over each row of photos (kept here as it changes).
+ * @param {{part: string, kind: string, only?: string}} o.start   Box to open on, and the filter over the photos (kept here as it changes).
  * @param {(box: {part: string, kind: string}) => void} [o.onPick]
  * @param {((box: {part: string, kind: string}) => void)|null} [o.onBest]  Opens the best potential score screen; null when the spot's region has none yet.
  * @param {(box: object) => object|null} o.whyOf   whySpot() for a box.
@@ -105,20 +108,25 @@ export function spotScores({ score, sites, taxonOf, bestOf, weatherBestOf = () =
   };
 
   // Three notable, three most likely, the rest behind a drop-down (Lucas, 29 Dec
-  // 2026). Each row has its own filter; under a Frogs, Lizards or Snakes box
-  // everything is that kind already. No species is in both rows.
-  const only = (start.only ??= { notable: 'all', likely: 'all' });
+  // 2026). One filter over them changes both (31 Dec); under a Frogs, Lizards or
+  // Snakes box everything is that kind already. No species is in both rows.
+  start.only ??= 'all';
   function photoRows(b, chance, vetoed, kind) {
     if (!chance.length) return null;
     const box = el('div', { class: 'ss-photos' });
     const kinds = kind ? [] : FILTER_KINDS.filter((k) => chance.some((s) => taxonOf(s.id) === k.taxon));
-    const chosen = (row) => kinds.find((k) => k.id === only[row]) ?? null;
-    const through = (row) => { const k = chosen(row); return k ? chance.filter((s) => taxonOf(s.id) === k.taxon) : chance; };
-    const chips = (row, label) => (kinds.length < 2 ? null : el('div', { class: 'ss-kinds', role: 'group', 'aria-label': label }, ...[null, ...kinds].map((k) => {
-      const chip = el('button', { type: 'button', class: 'chip', 'data-only': `${row}-${k?.id ?? 'all'}`, 'aria-pressed': String(k === chosen(row)) }, k?.label ?? 'All');
-      chip.addEventListener('click', () => { only[row] = k?.id ?? 'all'; draw(); box.querySelector(`[data-only="${chip.dataset.only}"]`)?.focus({ preventScroll: true }); });
+    const chosen = () => kinds.find((k) => k.id === start.only) ?? null;
+    const chips = kinds.length < 2 ? null : el('div', { class: 'ss-kinds', role: 'group', 'aria-label': 'Animals in the photos' }, ...[null, ...kinds].map((k) => {
+      const chip = el('button', { type: 'button', class: 'chip', 'data-only': k?.id ?? 'all', 'aria-pressed': String(k === chosen()) }, k?.label ?? 'All');
+      chip.addEventListener('click', () => {
+        start.only = k?.id ?? 'all';
+        for (const c of chips.children) c.setAttribute('aria-pressed', String(c === chip));
+        draw();
+      });
       return chip;
-    })));
+    }));
+    const rowsBox = el('div');
+    box.append(...[chips, rowsBox].filter(Boolean));
     // Coloured as in every list.
     // Made once each, so a photo already on screen stays put when a filter changes.
     const made = new Map();
@@ -127,16 +135,17 @@ export function spotScores({ score, sites, taxonOf, bestOf, weatherBestOf = () =
       return made.get(s);
     };
     const pics = (list) => el('div', { class: 'why-row' }, ...list.map(pic));
-    const safe = '';
     function draw() {
       const open = box.querySelector('.sc-more')?.open;
-      const notable = notableOf(through('notable'));
-      const rest = through('likely').filter((s) => !notable.includes(s));
+      const k = chosen();
+      const list = k ? chance.filter((s) => taxonOf(s.id) === k.taxon) : chance;
+      const notable = notableOf(list);
+      const rest = list.filter((s) => !notable.includes(s));
       const more = rest.length > FIRST ? moreList(rest.slice(FIRST)) : null;
       if (more && open) more.open = true;
-      box.replaceChildren(
-        el('div', { class: 'why-notable', 'data-photos': 'notable' }, el('div', { class: 'why-sub' }, `Notable species to look for${safe}`), chips('notable', 'Notable species'), pics(notable)),
-        ...(rest.length || chosen('likely') ? [el('div', { class: 'why-notable', 'data-photos': 'likely' }, el('div', { class: 'why-sub' }, `Most likely${safe}`, el('small', {}, 'Estimated chance in 2 hours, never a guarantee')), chips('likely', 'Most likely species'),
+      rowsBox.replaceChildren(
+        el('div', { class: 'why-notable', 'data-photos': 'notable' }, el('div', { class: 'why-sub' }, 'Notable species to look for'), pics(notable)),
+        ...(rest.length || k ? [el('div', { class: 'why-notable', 'data-photos': 'likely' }, el('div', { class: 'why-sub' }, 'Most likely', el('small', {}, 'Estimated chance in 2 hours, never a guarantee')),
           rest.length ? pics(rest.slice(0, FIRST)) : el('p', { class: 'meta' }, 'All of them are in the photos above.'), more)] : []));
     }
     draw();

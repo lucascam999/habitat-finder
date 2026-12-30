@@ -124,6 +124,11 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .place-species { display: block; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .place-species[hidden] { display: none; }
 .start-panel .km-species { margin: 0; font-variant-numeric: tabular-nums; }
+/* How far, how hard, where to park and what to tap, above the scores. */
+.sd-park { margin: 0 4px 8px; }
+.sd-park b { color: var(--text); }
+.sd-go { margin-bottom: 12px; }
+.sd-sub { margin-top: 0; }
 .sd-count { margin: 0 10px 0 auto; color: var(--accent); font-size: 0.86rem; }
 /* The name shows whole beside a short place, or steps aside for a long one and leaves the logo:
    it wraps to a second line that is never seen (Lucas, 28 Dec 2026, when search joined the bar). */
@@ -257,8 +262,8 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .why-list .good i { background: var(--accent-soft); color: var(--on-accent-soft); }
 .why-list .bad i { background: var(--coral-tint); color: var(--coral); }
 .why-notable { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-/* The filter over each row of photos on a spot page (src/spot-scores.js). */
-.ss-kinds { display: flex; gap: 6px; margin-bottom: 10px; }
+/* The filter over the photos on a spot page (src/spot-scores.js). */
+.ss-kinds { display: flex; gap: 6px; margin: 10px 0 4px; }
 .ss-kinds .chip { flex: auto; justify-content: center; min-height: 40px; padding: 0 8px; font: inherit; font-size: 0.8rem; background: var(--panel-2); color: var(--text-soft); cursor: pointer; }
 .ss-kinds .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); font-weight: 600; }
 .ss-photos .sc-more { margin-top: 10px; }
@@ -556,7 +561,7 @@ body[data-view="map"] #day-night { display: inline-grid; }
   /* A chart, its heading and both axes fit on the screen together. */
   .cc-matrix { max-width: max(360px, min(620px, calc((100dvh - 250px) * 1.24))); margin-left: auto; margin-right: auto; }
   .bt-plot { max-width: 520px; margin-left: auto; margin-right: auto; }
-  .in-hero { max-width: max(380px, min(700px, calc((100dvh - 190px) * 1.33))); margin-left: auto; margin-right: auto; }
+  .in-hero { max-width: max(380px, min(700px, calc((100dvh - 190px) * 1.6))); margin-left: auto; margin-right: auto; }
 
   /* Panels that rise from the bottom or drop from the bar. */
   .target-panel, .recce-panel, .wk-panel { max-width: 600px; margin-left: auto; margin-right: auto; }

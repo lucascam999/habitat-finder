@@ -1411,7 +1411,7 @@ test('spot scores: a grid of day and night by animal, each box with its reasons,
   await page.waitForLoadState('networkidle');
 });
 
-test('spot scores: three notable, three most likely, no doubles, nothing from the life list, and a filter over each row @site', async ({ page }) => {
+test('spot scores: three notable, three most likely, no doubles, nothing from the life list, and one filter over both rows @site', async ({ page }) => {
   await atHour(page, 21);
   await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'made-up', date: '2026-12-01', spotId: null, place: { name: 'Made up' }, hours: 1, method: 'walk', found: [{ speciesId: 'broad-tailed-gecko', how: 'seen' }] }])));
   await page.goto('/index.html#spot=mill-creek-track-dharug');
@@ -1426,18 +1426,17 @@ test('spot scores: three notable, three most likely, no doubles, nothing from th
   expect(await idsIn('notable')).not.toContain('broad-tailed-gecko');
   await noDoubles();
   await expect(row('likely').locator('summary')).toHaveText(/^\d+ more species$/);
-  // Snakes over the top row changes that row only.
-  await row('notable').getByRole('button', { name: 'Snakes', exact: true }).click();
-  await expect(row('notable').locator('[data-only="notable-snakes"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(row('likely').locator('[data-only="likely-all"]')).toHaveAttribute('aria-pressed', 'true');
-  const taxa = await page.evaluate(async (ids) => { const { species } = await (await fetch('/data/species.json')).json(); return ids.map((id) => species.find((s) => s.id === id).taxon); }, await idsIn('notable'));
-  expect(taxa).toEqual(['snake', 'snake', 'snake']);
-  await noDoubles();
-  await row('likely').getByRole('button', { name: 'Snakes', exact: true }).click();
+  // Snakes changes both rows.
+  await expect(card.locator('.ss-kinds')).toHaveCount(1);
+  await card.locator('[data-only="snakes"]').click();
+  await expect(card.locator('[data-only="snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  const taxa = await page.evaluate(async (ids) => { const { species } = await (await fetch('/data/species.json')).json(); return ids.map((id) => species.find((s) => s.id === id).taxon); }, [...await idsIn('notable'), ...await idsIn('likely')]);
+  expect(taxa.length).toBeGreaterThan(3);
+  expect(new Set(taxa)).toEqual(new Set(['snake']));
   await noDoubles();
   // A redraw of the page keeps the filters; a Frogs box needs none.
   await page.locator('#tab-spot .sd-save').click();
-  await expect(row('notable').locator('[data-only="notable-snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('[data-only="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await card.locator('[data-box="night-frogs"]').click();
   await expect(card.locator('.ss-kinds')).toHaveCount(0);
   await expect(row('notable').locator('.why-row [data-notable]')).toHaveCount(3);

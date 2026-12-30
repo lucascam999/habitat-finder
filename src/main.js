@@ -1379,7 +1379,7 @@ function scoresFor(spot, full, site, species) {
     // The top row names what is scored (Lucas, 29 Dec 2026: not "All animals" with a filter on).
     allLabel: ((t) => (t ? t[0].toUpperCase() + t.slice(1) : 'All animals'))(animalsText({ unseen: currentFilter.unseen, targetsOnly: currentFilter.targetsOnly, group: 'all' })),
     weatherBestOf: (key) => scorer.weatherBest(spot, key),
-    onPick: (box) => { spotBox = { id: spot.id, ...box, only: spotBox.only }; },
+    onPick: (box) => { Object.assign(spotBox, box); }, // the same object, so the filter it holds stays with it
     onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
     // Life list as it is now: everything found, seen or heard.

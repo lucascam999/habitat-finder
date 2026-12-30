@@ -163,7 +163,7 @@ const partOf = (r) => (r.night ? 'After dark' : 'By day');
  * The section for a spot page. `park` is loadParkSpecies or null; the park
  * lists come a moment later and the section is drawn again with them.
  */
-export function foundCard({ spot, record, speciesById, park = null, suited = null, zones = null, photosOf = () => [], count = null, onOpenSpecies }) {
+export function foundCard({ spot, record, speciesById, park = null, suited = null, zones = null, photosOf = () => [], count = null, lately = null, onOpenSpecies }) {
   if (opened.spot !== spot.id) { opened.spot = spot.id; opened.keys = new Set(); }
   const beside = spot.route.kind === 'public-road' && spot.methods.includes('road-cruise') ? 'road' : 'walk';
   const body = el('div', {});
@@ -230,5 +230,7 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
     draw(null);
     got.then((d) => draw(d, !d));
   } else draw(got);
-  return el('div', { class: 'card sd-section', 'data-found-here': '', ...(count ? { 'data-count': count } : {}) }, el('div', { class: 'label' }, 'Species expected at this site'), body);
+  // Finds of the last 90 days in here too, not a section of their own (Lucas, 31 Dec 2026).
+  const recent = lately ? fold('lately', 'Seen nearby lately', `${plural(Number(lately.dataset.total), 'iNaturalist report')} in the last 90 days`, null, lately) : null;
+  return el('div', { class: 'card sd-section', 'data-found-here': '', ...(count ? { 'data-count': count } : {}) }, el('div', { class: 'label' }, 'Species expected at this site'), recent, body);
 }
