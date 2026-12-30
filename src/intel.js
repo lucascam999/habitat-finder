@@ -830,7 +830,7 @@ export function renderIntel(root, data, ctx = {}) {
       }
     }
     pickedFirst(false);
-    const fold = toolFold('intel', 'Filter and sort', 0, el('div', { class: 'label in-statuslabel' }, 'Where'), where, el('div', { class: 'label in-statuslabel' }, 'Show only'), filters, picks, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
+    const fold = toolFold('intel', 'Filter', 0, el('div', { class: 'label in-statuslabel' }, 'Where'), where, el('div', { class: 'label in-statuslabel' }, 'Show only'), filters, picks, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
     function sayFold() { fold.say(filtersOn() + (state.sort === 'az' ? 0 : 1)); }
     sayFold();
     const seenCount = [...life.values()].filter((l) => l.seen).length;

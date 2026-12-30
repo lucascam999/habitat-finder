@@ -66,19 +66,10 @@ export const speciesCountAt = (spotId) => speciesAt.get(spotId) ?? null;
 export const speciesWords = (spotId) => (speciesAt.has(spotId) ? `${speciesAt.get(spotId)} species` : null);
 
 // The suburb, small and grey under a spot's name, with the distance when known
-// (Lucas, 26 Dec: keep the suburb in view, out of the bold name), and how many
-// species could be there (Lucas, 30 Dec 2026).
+// (Lucas, 26 Dec: keep the suburb in view, out of the bold name).
 export function placeKm(spot, km) {
   const s = document.createElement('small');
   s.className = 'q-km q-place';
   s.append([spot.suburb, km != null ? `${km} km` : null].filter(Boolean).join(', '));
-  const words = speciesWords(spot.id);
-  if (words) {
-    // Wraps as one piece beside a long score.
-    const n = document.createElement('span');
-    n.className = 'q-sp';
-    n.textContent = words;
-    s.append(s.textContent ? ', ' : '', n);
-  }
   return s;
 }

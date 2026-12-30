@@ -112,14 +112,14 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#map-info')).toContainText('No spots match');
   await page.locator('[data-toggle="effort"] [data-value="any"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
-  await expect(page.locator('#map-info')).toContainText('road cruise, night, any difficulty');
+  await expect(page.locator('#map-info')).toContainText('road cruises only');
   // Snakes only: the made-up cruise has a frog at night and a snake by day only.
   await page.locator('[data-toggle="group"] [data-value="snakes"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '0');
   await page.locator('[data-filter-done]').click();
   await when('day').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
-  await expect(page.locator('#map-info')).toContainText('snakes, road cruise, day');
+  await expect(page.locator('#map-info')).toContainText('Top 10 today within 30 km: snakes, road cruises only');
   // Frogs by day: it says why there are none.
   await page.locator('#filter-btn').click();
   await page.locator('[data-toggle="group"] [data-value="frogs"]').click();
@@ -193,12 +193,11 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#start-panel')).toBeHidden();
 
   await page.locator('#layers-btn').click();
-  await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
-  await expect(page.locator('#layers-panel')).toContainText('Grassy woodland');
-  await expect(page.locator('#layers-panel')).toContainText('Spinifex');
   await expect(page.locator('#layers-panel .zone-key')).toHaveCount(10);
-  await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
-  await expect(page.locator('#layers-panel')).toContainText('Swamp and soak hotspot');
+  // Only the habitats on the part of the map in view (Lucas, 31 Dec 2026).
+  await expect(page.locator('#layers-panel .legend').first()).toHaveAttribute('data-fits', 'view');
+  await expect(page.locator('#layers-panel [data-key="woodland-ridge"]')).toBeVisible();
+  await expect(page.locator('#layers-panel [data-key="spinifex"]')).toBeHidden();
   // Map styles have their own round button beside Legend, not a row inside it.
   await expect(page.locator('#layers-panel [data-basemap]')).toHaveCount(0);
   const styles = page.locator('#basemap-panel');
@@ -245,7 +244,7 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await expect(chip).toHaveAttribute('aria-label', 'Target: Test Day Snake');
   // A diurnal species is a day target only: the day and night switch follows it.
   await expect(page.locator('#day-night [data-when="day"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Test Day Snake today');
+  await expect(page.locator('#map-info')).toContainText('Test Day Snake: top 10 today');
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '2');
 
   // Star a target, then clear the chip.
@@ -254,7 +253,7 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await expect(panel.locator('.mine [data-species="test-night-frog"]')).toBeVisible();
   await panel.locator('[data-species="test-night-frog"]').click();
   await expect(page.locator('#day-night [data-when="night"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Test Night Frog tonight');
+  await expect(page.locator('#map-info')).toContainText('Test Night Frog: top 10 tonight');
   // The current target is pinned on top; tapping it again clears it and puts the time back.
   await chip.click();
   await expect(panel.locator('.species-list li').nth(1)).toHaveClass(/on/);
@@ -265,14 +264,14 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await page.locator('[data-target-clear]').click();
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#day-night [data-when="night"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Top 10: walks and cruises, night');
+  await expect(page.locator('#map-info')).toContainText('Top 10 tonight within 30 km');
   // Switching to the time a target is not out lets it go, and says so.
   await chip.click();
   await panel.locator('[data-species="test-day-snake"]').first().click();
   await page.locator('#day-night [data-when="night"]').click();
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#map-note')).toContainText('no longer your target');
-  await expect(page.locator('#map-info')).toContainText('Top 10: walks and cruises, night');
+  await expect(page.locator('#map-info')).toContainText('Top 10 tonight within 30 km');
 });
 
 test('map: the GPS button goes back to where you are, at your radius', async ({ page, context }) => {
@@ -450,7 +449,9 @@ test('pulling down refreshes, a short, sideways or scrolled pull does not', asyn
   };
   const pull = page.locator('.pull');
   await page.getByRole('tab', { name: 'Today' }).click();
+  await page.locator('[data-more-picks]').click();
   await expect(page.locator('#tab-tonight details.q-item').nth(5)).toBeVisible();
+  await page.evaluate(() => { document.getElementById('sheet').scrollTop = 0; });
   await drag(200, 300, 0, 80);
   await expect(pull).toHaveText('Pull down to refresh');
   await touch('touchEnd');
@@ -568,17 +569,17 @@ test('map: the line above the cards names every filter that is on', async ({ pag
   await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['test-night-frog'])));
   await openMap(page, '?data=tests/fixtures/good');
   const label = page.locator('#map-info .cards-head .label');
-  await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km');
   await page.locator('#filter-btn').click();
   await page.locator('#unseen-only').click();
-  await expect(label).toHaveText('Top 10: unseen species, walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km: unseen species');
   await page.locator('#targets-only').click();
-  await expect(label).toHaveText('Top 10: unseen target species (1), walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km: unseen target species (1)');
   await page.locator('#new-only').click();
   await page.locator('[data-toggle="group"] [data-value="frogs"]').click();
-  await expect(label).toHaveText('Top 10: new spots, unseen target frogs (1), walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km: new spots, unseen target frogs (1)');
   await page.locator('[data-filter-reset]').click();
-  await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km');
 });
 
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
@@ -752,7 +753,7 @@ test('map: real data switches from habitat ranking to tonight\'s scores @site', 
   await openMap(page);
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-  await expect(page.locator('#map-info')).toContainText(/ranked on to(day|night)'s chances/);
+  await expect(page.locator('#map-info')).toContainText(/Top 10 to(day|night) within/);
   const n = Number(await box.getAttribute('data-spot-count'));
   expect(n).toBeGreaterThan(0);
   expect(n).toBeLessThanOrEqual(10);
@@ -1481,11 +1482,14 @@ test('map: private bush shows as a faint grey hatch from zoom 13, and the key ex
   await page.evaluate(() => window.__hfMap.map.setView([-33.7225, 151.1425], 13, { animate: false }));
   await expect(box).toHaveAttribute('data-zone-mode', 'zones');
   await expect(box).toHaveAttribute('data-private-tiles', '1');
+  // The Legend names it only while it is on screen (Lucas, 31 Dec 2026).
+  await page.locator('#layers-btn').click();
+  await expect(page.locator('#layers-panel [data-key="private"]')).toBeVisible();
   // Zoomed out it goes with the zones.
   await page.evaluate(() => { window.__hfMap.map.setZoom(10, { animate: false }); });
   await expect(box).toHaveAttribute('data-zone-mode', 'bushland');
-  await page.locator('#layers-btn').click();
-  await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
+  await expect(page.locator('#layers-panel [data-key="private"]')).toBeHidden();
+  await expect(page.locator('#layers-panel [data-key="woodland-ridge"]')).toBeVisible();
 });
 
 test('an open spot past the search distance still shows its habitat colours @site', async ({ page }) => {

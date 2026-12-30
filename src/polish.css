@@ -51,7 +51,6 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .q-g[class*="go-"] b, .q-pct[class*="go-"], .score-tile[class*="go-"] b, .go-text [class*="go-"], .sc-row[class*="go-"] .sc-top b, .spot-card .pct[class*="go-"] { color: var(--go); }
 .score-tile .go-meter { width: 80%; margin: 3px auto 2px; }
 .sc-row[class*="go-"] .sc-bar i, .spot-card .bar[class*="go-"] i { background: var(--go-bar); }
-.plan-out .tag[class*="go-"] { box-shadow: inset 3px 0 0 var(--go-bar); }
 .go-legend { margin: 6px 0 8px; }
 .go-legend-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; }
 .go-legend-bar i { flex: 1; background: var(--go-bar); }
@@ -59,7 +58,7 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
 .q-keep { display: flex; flex: 1 0 100%; gap: 6px; } /* a row of its own, first (Lucas, 26 Dec) */
-.why-sp b[class*="go-"], .me-score [class*="go-"] b, .plan-day .sc[class*="go-"], .plan-out b[class*="go-"] { color: var(--go); }
+.why-sp b[class*="go-"], .me-score [class*="go-"] b, .plan-day .sc[class*="go-"] { color: var(--go); }
 .me-bar[class*="go-"] i { background: var(--go-bar); }
 .evening { margin: 0 4px 8px; }
 .spot-card .pct small { font-size: 0.7rem; }
@@ -125,12 +124,7 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .place-species { display: block; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .place-species[hidden] { display: none; }
 .start-panel .km-species { margin: 0; font-variant-numeric: tabular-nums; }
-.q-sp { white-space: nowrap; }
 .sd-count { margin: 0 10px 0 auto; color: var(--accent); font-size: 0.86rem; }
-/* Beside the bar, so the line above keeps its room and the card its height. */
-.spot-card .sp-n { position: absolute; right: 14px; bottom: 9px; white-space: nowrap; }
-.spot-card { position: relative; }
-.spot-card .end:has(.sp-n) { min-width: 62px; text-align: right; }
 /* The name shows whole beside a short place, or steps aside for a long one and leaves the logo:
    it wraps to a second line that is never seen (Lucas, 28 Dec 2026, when search joined the bar). */
 .topbar h1 { flex: 1 1 26px; min-width: 26px; height: 26px; flex-wrap: wrap; overflow: hidden; }
@@ -218,6 +212,11 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .tool-fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .tool-fold.on > summary { background: var(--accent-soft); color: var(--on-accent-soft); border-color: var(--accent); }
 .tool-fold-body { padding: 8px 0 2px; }
+/* At the end of the Day and Night row; what it opens comes under the animals. */
+.when-row { position: relative; margin: 10px 0; }
+.when-row > .plan-chips, .when-row > .tool-fold { margin: 0; }
+.when-row > .tool-fold > summary { position: absolute; top: 2px; right: 0; }
+.more-picks { display: block; width: 100%; margin: 8px 0 12px; }
 .warnings-line { margin: 2px 0 8px; }
 .warnings-line a { color: var(--accent); }
 .as-of { margin: 14px 2px 0; }
@@ -551,7 +550,6 @@ body[data-view="map"] #day-night { display: inline-grid; }
   /* When and what on the left, where on the right. The last row takes up the difference in height. */
   #tab-tonight:not([hidden]):has(> .q-body-list), #tab-plan:not([hidden]):has(> .plan-daycard) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(20, auto) 1fr; column-gap: 28px; align-items: start; }
   #tab-tonight > *, #tab-plan > * { grid-column: 1; min-width: 0; }
-  #tab-tonight > .tool-fold { justify-self: start; }
   #tab-tonight > .q-body-list, #tab-plan > .plan-daycard { grid-column: 2; grid-row: 1 / -1; }
   #tab-tonight > .q-body-list > :first-child { margin-top: 4px; }
 

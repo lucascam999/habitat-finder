@@ -339,7 +339,7 @@ test('day or night and habitat narrow the list', async ({ page }) => {
   const rows = page.locator('#tab-intel .in-list [data-species-id]');
   const all = await rows.count();
   await page.locator('[data-pick="active"]').selectOption('nocturnal');
-  await expect(page.locator('[data-fold="intel"] > summary')).toHaveText('Filter and sort (1 on)');
+  await expect(page.locator('[data-fold="intel"] > summary')).toHaveText('Filter (1 on)');
   await expect(rows.filter({ hasText: 'Diurnal' })).toHaveCount(0);
   const night = await rows.count();
   expect(night).toBeGreaterThan(0);
@@ -718,7 +718,7 @@ const listNames = (page) => page.locator('#tab-intel .in-list:not(.pk-card *) .i
 test('swiping a species page goes through the list as it is filtered and sorted', async ({ page }) => {
   await openIntel(page);
   await page.locator('#tab-intel .in-groups').getByRole('button', { name: 'Snakes' }).click();
-  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.locator('#tab-intel summary').filter({ hasText: /^Filter/ }).click();
   await page.getByLabel('Sort species by').selectOption('family');
   const names = await listNames(page);
   expect(names.length).toBeGreaterThan(12);
@@ -797,7 +797,7 @@ test('photos keep their own swipe, and arrow keys turn the page', async ({ page 
 test('swiping from a target goes through the targets, also after taking one off', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['bandy-bandy', 'southern-death-adder', 'golden-crowned-snake'])));
   await openIntel(page);
-  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.locator('#tab-intel summary').filter({ hasText: /^Filter/ }).click();
   await page.locator('[data-filter="targets"]').click();
   const names = await listNames(page);
   expect(names.length).toBeGreaterThan(2);

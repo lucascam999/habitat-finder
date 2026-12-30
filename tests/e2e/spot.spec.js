@@ -357,7 +357,7 @@ test('Today Saved filter lists saved spots with a green star; targets carry the 
   await tonight.locator('[data-saved-filter]').click();
   await expect(tonight.locator('[data-saved-filter]')).toHaveAttribute('aria-pressed', 'true');
   await expect(tonight.locator('h3.q-section').first()).toHaveText('Saved spots');
-  await expect(tonight.locator('.tool-fold > summary')).toHaveText('Filter and sort (1 on)');
+  await expect(tonight.locator('.tool-fold > summary')).toHaveText('Filter (1 on)');
   await expect(tonight.locator('.spot-list > li')).toHaveCount(1);
   await tonight.locator('[data-saved-filter]').click();
   // A target species shows the target mark in Intel.
