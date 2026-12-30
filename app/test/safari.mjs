@@ -1,11 +1,12 @@
 // Goes through the site in Safari on the simulated iPhone, with real touches,
 // and keeps a picture and a few measurements of each screen. It judges little:
-// look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder>
-import { execFileSync } from 'node:child_process';
+// look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder> [graphics]
+// graphics: only what the map does when the part of Safari that draws is stopped, as iOS does when short of room.
+import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 
-const [url, sim, out] = process.argv.slice(2);
+const [url, sim, out, only] = process.argv.slice(2);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const note = (o) => { console.log(JSON.stringify(o)); appendFileSync(`${out}/notes.jsonl`, `${JSON.stringify(o)}\n`); };
 // Not fetch: it gives up after 5 minutes, and a borrowed Mac can take longer to start.
@@ -20,7 +21,14 @@ const call = (method, path, body, ms = 120000) => new Promise((done, fail) => {
   req.on('error', fail).on('timeout', () => req.destroy(new Error('no answer')));
   req.end(method === 'POST' ? JSON.stringify(body ?? {}) : undefined);
 });
-const { sessionId, capabilities } = await call('POST', '/session', { capabilities: { alwaysMatch: { platformName: 'iOS', browserName: 'Safari', 'appium:automationName': 'XCUITest', 'appium:udid': sim, 'appium:noReset': true, 'appium:safariInitialUrl': url, 'appium:usePreinstalledWDA': true, 'appium:prebuiltWDAPath': process.env.WDA, 'appium:isHeadless': true, 'appium:wdaLaunchTimeout': 400000, 'appium:wdaConnectionTimeout': 400000, 'appium:simulatorStartupTimeout': 300000, 'appium:newCommandTimeout': 600, 'appium:webviewConnectTimeout': 60000, 'appium:showSafariConsoleLog': true }, firstMatch: [{}] } });
+const wanted = { capabilities: { alwaysMatch: { platformName: 'iOS', browserName: 'Safari', 'appium:automationName': 'XCUITest', 'appium:udid': sim, 'appium:noReset': true, 'appium:safariInitialUrl': url, 'appium:usePreinstalledWDA': true, 'appium:prebuiltWDAPath': process.env.WDA, 'appium:isHeadless': true, 'appium:wdaLaunchTimeout': 400000, 'appium:wdaConnectionTimeout': 400000, 'appium:simulatorStartupTimeout': 300000, 'appium:newCommandTimeout': 600, 'appium:webviewConnectTimeout': 300000, 'appium:showSafariConsoleLog': true }, firstMatch: [{}] } };
+/** A slow Mac often misses the first start of the helper on the phone. */
+async function start() {
+  for (let i = 1; ; i += 1) {
+    try { return await call('POST', '/session', wanted); } catch (e) { note({ noStart: i, why: e.message }); if (i === 3) throw e; await wait(20000); }
+  }
+}
+const { sessionId, capabilities } = await start();
 note({ capabilities });
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const S = `/session/${sessionId}`;
@@ -28,7 +36,7 @@ const S = `/session/${sessionId}`;
 async function js(script, ...args) {
   for (let i = 0; ; i += 1) {
     try { return await call('POST', `${S}/execute/sync`, { script, args }, 45000); } catch (e) {
-      if (e.message !== 'no answer' || i === 5) throw e;
+      if (e.message !== 'no answer' || i === (only ? 2 : 5)) throw e;
       note({ noAnswer: script.trim().slice(0, 40), at: new Date().toISOString() });
     }
   }
@@ -138,9 +146,39 @@ async function openPage(address) {
   for (let i = 0; i < 180; i += 1) { if (await js('return document.body?.dataset.ready === "true"').catch(() => false)) break; await wait(500); }
   note({ ready: await js('return document.body?.dataset.ready ?? null'), ms: Date.now() - from });
 }
+/** Stops the part of Safari that draws, as iOS does when it is short of room. Then keeps what the page is busy with. */
+const lose = () => {
+  try { execFileSync('pkill', ['-f', 'com.apple.WebKit.GPU']); note({ stopped: new Date().toISOString() }); } catch { note({ missed: 'nothing to stop' }); return; }
+  spawn('bash', ['-c', `sleep 14; for p in $(pgrep -f com.apple.WebKit.WebContent); do sample $p 3 -file ${out}/sample-lost-$(date -u +%H%M%S)-$p.txt; done`], { stdio: 'ignore' });
+};
+/** The map with its pictures lost under a spot, then while it is looked at: opened afresh for each. */
+async function graphics(address, who) {
+  const open = async () => {
+    await openPage(address);
+    await wait(10000);
+    if (await find('#welcome input')) { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); await tap('#welcome button', 'Katoomba, New'); }
+    await wait(20000);
+  };
+  await step(`${who}-open`, open);
+  await step(`${who}-lost-under-a-spot`, async () => { await tap('.hf-spot', '^\\s*[1-9]'); await wait(12000); await photo(`${who}-spot`); lose(); }, 40000);
+  await step(`${who}-back-to-map`, () => js('history.back()'), 25000);
+  await step(`${who}-zoomed`, () => pinch(195, 330, 130, 40, 250), 20000);
+  note({ who, seen: await js('return window.__seen').catch((e) => e.message) });
+  await step(`${who}-open-again`, open);
+  await step(`${who}-lost-no-touch`, async () => lose(), 40000);
+  await step(`${who}-panned`, () => drag(200, 420, 120, 330), 8000);
+  await step(`${who}-zoomed`, () => pinch(195, 330, 130, 40, 250), 20000);
+  await step(`${who}-lost-twice`, async () => lose(), 40000); // in the same visit
+  await step(`${who}-panned-after-two`, () => drag(120, 330, 200, 420), 20000);
+  note({ who, seen: await js('return window.__seen').catch((e) => e.message) });
+}
 const tab = (name) => tap(`.dock [data-tab="${name}"]`);
 
 try {
+  if (only === 'graphics') {
+    await graphics(url, 'map').catch((e) => note({ failed: 'graphics', why: e.message }));
+    throw new Error('done');
+  }
   await openPage(url);
   await native(() => press('Close', 2000)); // Safari's own tip
   await shot('welcome');
@@ -197,7 +235,7 @@ try {
   await native(async () => { await call('POST', `${S}/execute/sync`, { script: 'mobile: activateApp', args: [{ bundleId: 'com.apple.springboard' }] }); await wait(2000); await press('Herp Finder'); });
   await wait(40000);
   await photo('home-opened'); // a page of its own: only its picture can be had
-} finally {
+} catch (e) { if (e.message !== 'done') throw e; } finally {
   writeFileSync(`${out}/console.json`, JSON.stringify(await call('POST', `${S}/se/log`, { type: 'safariConsole' }).catch((e) => e.message), null, 1));
   await call('DELETE', S).catch(() => {});
 }

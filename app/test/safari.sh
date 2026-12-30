@@ -1,8 +1,9 @@
 #!/bin/bash
 # Opens the site in Safari in the iPhone simulator and goes through it (safari.mjs).
-# Needs a Mac (GitHub's do). Usage: app/test/safari.sh <address> <picture folder>
+# Needs a Mac (GitHub's do). Usage: app/test/safari.sh <address> <picture folder> [graphics]
+# <address> "here": the live site with this checkout's own scripts in it, before they are live.
 set -euo pipefail
-URL="$1"; OUT="$2"; mkdir -p "$OUT"
+URL="$1"; OUT="$2"; ONLY="${3:-}"; mkdir -p "$OUT"
 sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
 read -r SIM NAME < <(xcrun simctl list devices available -j | python3 -c '
 import json, sys
@@ -31,6 +32,8 @@ WDA="$(find "$APPIUM_HOME/helper" -maxdepth 3 -name '*.app' | head -1)"; export 
   PAGE=$(ps -Aro pcpu,pid,comm | awk '/WebKit.WebContent/ && $1 > 35 { print $2; exit }')
   if [ -n "$PAGE" ] && [ "$(find "$OUT" -name 'sample-*' | wc -l)" -lt 14 ]; then sample "$PAGE" 2 -file "$OUT/sample-$(date -u +%H%M%S).txt" > /dev/null 2>&1; fi
 done) & WATCH=$!
-trap 'kill $DRIVER $WATCH || true' EXIT
+HERE=""
+if [ "$URL" = here ]; then node app/test/live-with-ours.mjs & HERE=$!; URL=http://localhost:8790/habitat-finder/; sleep 2; fi
+trap 'kill $DRIVER $WATCH $HERE || true' EXIT
 for _ in $(seq 1 60); do curl -sf http://127.0.0.1:5555/status > /dev/null && break; sleep 2; done
-node app/test/safari.mjs "$URL" "$SIM" "$OUT"
+node app/test/safari.mjs "$URL" "$SIM" "$OUT" "$ONLY"

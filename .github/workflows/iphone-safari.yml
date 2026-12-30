@@ -8,14 +8,17 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: Site to open
+        description: "Site to open. here: the live site with this branch's scripts in it"
         default: https://lucascam999.github.io/habitat-finder/
+      only:
+        description: "graphics: only what the map does when the phone loses its pictures (15 minutes)"
+        default: ''
 
 permissions:
   contents: read
 
 concurrency:
-  group: iphone-safari-${{ github.ref }}
+  group: iphone-safari-${{ github.ref }}-${{ inputs.url }}-${{ inputs.only }}
   cancel-in-progress: true
 
 jobs:
@@ -32,8 +35,9 @@ jobs:
         with:
           path: /tmp/appium
           key: appium-4.2.0-13.17.3
-      - run: app/test/safari.sh "$URL" shots
+      - run: app/test/safari.sh "$URL" shots "$ONLY"
         env:
+          ONLY: ${{ inputs.only }}
           URL: ${{ inputs.url }}
       - uses: actions/upload-artifact@v7
         if: always()

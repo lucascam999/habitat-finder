@@ -248,6 +248,36 @@ test('own map: pictures an iPhone hands back empty are painted again, with no to
   expect(errors).toEqual([]);
 });
 
+for (const [how, told] of [['says so', true], ['says nothing', false]]) {
+  test(`own map: pictures the phone has lost are painted again, with no touch: it ${how}`, async ({ page }) => {
+    // Safari's drawing part stopped while a spot was open: the map came back black and stayed so (30 Dec 2026).
+    if (!told) await page.addInitScript(() => { const was = CSS.supports.bind(CSS); CSS.supports = (...a) => a[0] === '-webkit-touch-callout' || was(...a); });
+    const { box, errors } = await openMap(page);
+    await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+    const dot = () => page.evaluate(() => {
+      const c = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+      window.__dot = c.canvas;
+      c.drawImage(document.querySelector('.leaflet-own-ground-pane canvas'), 0, 0, 1, 1, 0, 0, 1, 1);
+      return c.getImageData(0, 0, 1, 1).data.join();
+    });
+    const before = await dot();
+    await page.evaluate((says) => {
+      // Every picture reads as empty from here on, until new ones are painted.
+      if (!says) { const was = CanvasRenderingContext2D.prototype.getImageData; let once = true; CanvasRenderingContext2D.prototype.getImageData = function read(...a) { if (once && this.canvas.width === 1 && this.canvas !== window.__dot) { once = false; throw new Error('gone'); } return was.apply(this, a); }; }
+      for (const el of document.querySelectorAll('.own-map')) {
+        const g = el.getContext('2d');
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, el.width, el.height);
+        if (says) el.dispatchEvent(new Event('contextrestored'));
+      }
+    }, told);
+    await expect.poll(dot, { timeout: 15000 }).toBe(before);
+    await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+    expect(errors).toEqual([]);
+  });
+}
+
 test('own map: after quick moves every layer comes by itself, also when the signal fails for a moment', async ({ page }) => {
   test.slow();
   const { box, errors } = await openMap(page);
