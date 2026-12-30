@@ -1,0 +1,38 @@
+name: Website on an iPhone
+
+# Opens the site in real Safari in Apple's iPhone simulator, as someone new to
+# it, and goes through every tab with real touches (app/test/safari.mjs).
+# Started by hand, and when the check itself changes: a Mac takes a while.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site to open (empty builds this branch)
+        default: https://lucascam999.github.io/habitat-finder/
+  push:
+    branches: ['claude/project-thread-6hpftn']
+    paths: ['app/test/safari.*', '.github/workflows/iphone-safari.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: app/test/safari.sh "${{ inputs.url || 'https://lucascam999.github.io/habitat-finder/' }}" shots
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone-safari
+          path: shots
+          retention-days: 14
