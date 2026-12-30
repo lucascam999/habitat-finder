@@ -570,6 +570,22 @@ test('ID photos: a feature photo says what to look for and zooms in on it', asyn
   await expect(viewer.locator('.pv-slide').nth(3).locator('img')).toHaveCSS('object-fit', 'contain');
 });
 
+test('life list: an animal from overseas shows the photo they put on iNaturalist, and never counts for their range', async ({ page }) => {
+  const id = 999999901; // made up
+  const find = { id: 1, observed_on: '2030-01-02', time_observed_at: '2030-01-02T21:30:00+07:00', location: '1.23456,2.34567', positional_accuracy: 5, obscured: false, quality_grade: 'needs_id', photos: [{ url: 'https://static.inaturalist.org/photos/777/square.jpg' }], taxon: { id, rank: 'species', name: 'Madeupus overseas', preferred_common_name: 'Made-up Pit Viper', ancestor_ids: [1, id] } };
+  await page.route(/api\.inaturalist\.org\/v1\/observations\?/, (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ results: [find] }) }));
+  await page.route(/static\.inaturalist\.org\/photos/, (r) => r.fulfill({ contentType: 'image/png', body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64') }));
+  await page.addInitScript(() => localStorage.setItem('hf.inatUser.v1', 'a_friend'));
+  await openIntel(page);
+  await expect(page.locator('#tab-intel')).not.toContainText('Made-up Pit Viper');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('[data-me-pane="life"]').click();
+  const row = page.locator(`[data-pane="life"] [data-inat-taxon="${id}"]`);
+  await expect(row).toContainText('Made-up Pit Viper');
+  await expect(row).toContainText('No page in the app');
+  await expect(row.locator('.in-thumb img')).toHaveAttribute('src', 'https://static.inaturalist.org/photos/777/square.jpg');
+});
+
 test('conditions chart: iNaturalist finds are plotted with the weather at their own time', async ({ page }) => {
   const asked = [];
   await page.route(/(archive-)?api\.open-meteo\.com/, (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()) }); });

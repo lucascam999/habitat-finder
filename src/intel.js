@@ -24,7 +24,7 @@ import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { speciesFromWalks } from './walk-species.js';
 import {
   LOCAL_COUNTS_SOURCE, cachedFindObs, cachedInatLife, cachedLocalCounts, getInatUser, inatLifeRows,
-  refreshInatLife, refreshLocalCounts, repoWalksFor
+  ownPhotoUrl, refreshInatLife, refreshLocalCounts, repoWalksFor
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 import { toolFold } from './fold.js';
@@ -1141,6 +1141,9 @@ export function renderIntel(root, data, ctx = {}) {
     const seen = entries.filter(([, l]) => l.seen).length;
     const worked = findSummary(findsNow() || []);
     const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
+    // Animals with no page here, such as ones from overseas, show the person's own iNaturalist photo.
+    const mine = new Map();
+    for (const f of cachedFindObs(store)) if (f.photo) for (const t of [f.taxon.id, ...f.taxon.up]) if (!mine.has(t)) mine.set(t, f.photo);
     const list = el('ul', { class: 'in-list in-lifelist' }, ...entries.map(([id, l]) => {
       const sp = byId.get(id);
       const name = nameOf([id, l]);
@@ -1150,10 +1153,10 @@ export function renderIntel(root, data, ctx = {}) {
           l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null, l.frogid ? el('span', { class: 'in-when nt' }, 'FrogID') : null, statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp?.scientificName || l.name || ''),
         el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${lifeWhere(l)}`),
-        el('span', { class: 'meta' }, lifeCounts(l) + (l.extra ? '. Not in the local species list.' : '')));
+        el('span', { class: 'meta' }, lifeCounts(l) + (l.extra ? '. No page in the app.' : '')));
       if (l.extra) {
         return el('li', {}, el('a', { class: 'in-row', href: l.taxonId ? `https://www.inaturalist.org/taxa/${l.taxonId}` : `https://www.inaturalist.org/search?q=${encodeURIComponent(l.name)}`, target: '_blank', rel: 'noopener', 'data-inat-taxon': l.taxonId },
-          el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, name[0]), body));
+          el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, mine.has(l.taxonId) ? thumbImg(ownPhotoUrl(mine.get(l.taxonId)), name[0]) : name[0]), body));
       }
       const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${name}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)}, ${lifeWhere(l)}. Open overview.` }, thumb(sp, photosFor.get(sp.id)?.[0]), body);
       b.addEventListener('click', () => { listed('data-species-id', list); open(id); });
