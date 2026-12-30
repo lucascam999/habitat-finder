@@ -700,11 +700,20 @@ test('swiping a species page goes through the list as it is filtered and sorted'
   await expect(page.locator('.swipe-page')).toHaveCount(0);
   await swipe(80, y, 260);
   await expect(openName(page)).toHaveText(names[0]);
+  // A busy phone hands over a whole quick swipe as one move.
+  await swipe(330, y, -260, 0, { steps: 1 });
+  await expect(openName(page)).toHaveText(names[1]);
+  await swipe(80, y, 260, 0, { steps: 1 });
+  await expect(openName(page)).toHaveText(names[0]);
   // Nothing before the first: it springs back. Nor does a small nudge or a scroll turn the page.
   await swipe(80, y, 260);
   await swipe(330, y, -60, 0, { hold: 200 });
   await swipe(330, y, -120, -300);
   await page.waitForTimeout(400);
+  // While the page still glides from that scroll, the browser keeps every touch to itself.
+  await page.locator('#sheet').evaluate(async (s) => {
+    for (let at = -1, still = 0; still < 12; still = s.scrollTop === at ? still + 1 : 0, at = s.scrollTop) await new Promise(requestAnimationFrame);
+  });
   await expect(openName(page)).toHaveText(names[0]);
   await expect(page.locator('.swipe-page')).toHaveCount(0);
   // Quickly, several in a row, without waiting for each to land.
