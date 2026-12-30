@@ -476,7 +476,7 @@
         {
           "url": "https://researchers.mq.edu.au/en/publications/influence-of-weather-conditions-on-activity-of-tropical-snakes/",
           "title": "Brown & Shine 2002",
-          "checked": "2026-12-19"
+          "checked": "2026-12-30"
         },
         {
           "url": "https://www.kingsnake.com/aho/pdf/menu3/brown2002.pdf",
@@ -489,26 +489,45 @@
       "id": "mcdonald-2012-road-snakes",
       "citation": "McDonald, P.J. (2012). Snakes on roads: an arid Australian perspective. Journal of Arid Environments 79, 116-119.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "MacDonnell Ranges, NT, 11,858 km of road cruising, 375 snakes",
+      "status": "full-text",
+      "region": "MacDonnell Ranges, NT: 77 km sealed road west of Alice Springs, driven 77 nights from August 2009 to July 2010 (11,858 km), 375 snakes of 15 species",
       "findings": [
         {
-          "text": "Rainfall was the strongest predictor of snakes on roads; temperature mattered mainly in winter, when cold limited activity.",
+          "text": "Road cruising from within an hour of sunset at 40 to 60 km/h with driving lights found all 15 snake species known from the area, all within the first five months. Blind snakes, the big carpet python and day-active brown snakes and whipsnakes were rarely seen on the road.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "detection"
+          ]
+        },
+        {
+          "text": "Snakes per 100 km dropped sharply in June and July, when mean maximum and minimum temperatures fell below about 20 C and 10 C. The first big rain (79 mm in January) brought the first peak, and with July left out, monthly rainfall predicted monthly snake numbers; most were seen January and February.",
           "groups": [
             "snakes"
           ],
           "factors": [
             "rain",
-            "temp"
+            "temp",
+            "season"
+          ]
+        },
+        {
+          "text": "Only 9% of snakes found were dead on the road, with fewer than four other cars a night on the transect.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "detection"
           ]
         }
       ],
-      "caveats": "Arid zone. Useful as the only road-cruise weather study found so far.",
+      "caveats": "Arid zone, one year, one road. Weather was compared month by month (12 points) from a station at Ormiston Gorge, not night by night, and with all months in, no weather measure predicted snake numbers. Carries over to Sydney only as broad direction (cold months low, rain helps); the species are desert ones.",
       "sources": [
         {
           "url": "https://doi.org/10.1016/j.jaridenv.2011.11.028",
-          "title": "McDonald 2012",
-          "checked": "2026-12-19"
+          "title": "McDonald 2012, Snakes on roads: an arid Australian perspective, Journal of Arid Environments 79: 116-119",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -516,28 +535,40 @@
       "id": "butler-malone-clemann-2005",
       "citation": "Butler, H., Malone, B. & Clemann, N. (2005). Activity patterns and habitat preferences of translocated and resident tiger snakes (Notechis scutatus) in a suburban landscape. Wildlife Research 32, 157-163.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "Suburban Melbourne",
+      "status": "full-text",
+      "region": "Westerfolds Park, Yarra Valley, 16 km north-east of Melbourne, October 2002 to March 2003",
       "findings": [
         {
-          "text": "Cloud cover and maximum daily temperature had a significant effect: tiger snakes were more likely to be active on cooler, sunny days, with two activity peaks that avoided the hottest part of the day. Humidity, wind speed and rainfall had no significant effect.",
+          "text": "Tiger snakes were more likely to be active on sunny days with relatively cool maximums, but cloud and maximum temperature together explained only 6% of daily activity. Humidity, wind (scored 1 to 4) and the previous day's rain had no effect.",
           "groups": [
             "dusk"
           ],
           "factors": [
             "basking",
+            "temp",
             "humidity",
             "wind",
             "rain"
           ]
+        },
+        {
+          "text": "Activity had two peaks, either side of 1 to 2 pm. Resident snakes were easy to see in October and November and rarely seen from December to March, though radio-tracked snakes kept moving all season, so the summer drop was partly harder detection, not less activity. Monthly sightings fell as monthly maximums rose (r = -0.96).",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "activity-time",
+            "season",
+            "detection"
+          ]
         }
       ],
-      "caveats": "Daytime activity of a diurnal snake. Says nothing about wind for night frog listening or nocturnal snakes. Corrected 26 Dec 2026: the earlier summary said warmer maximums, which reverses the abstract.",
+      "caveats": "One season, during a drought, at one suburban park; a diurnal snake only. 33 small residents seen on searches and 14 large radio-tracked snakes (6 resident, 8 moved there by snake catchers). Says nothing about night frogs or night snakes. Corrected 26 Dec 2026: the earlier summary said warmer maximums, which reverses the paper.",
       "sources": [
         {
           "url": "https://doi.org/10.1071/WR04027",
-          "title": "Butler, Malone & Clemann 2005",
-          "checked": "2026-12-26"
+          "title": "Butler, Malone & Clemann 2005, Wildlife Research 32: 157-163, activity and habitat of translocated and resident tiger snakes",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -1242,13 +1273,13 @@
     },
     {
       "id": "lardner-2016-gecko-detection",
-      "citation": "Lardner, B., Rodda, G.H., Yackel Adams, A.A., Savidge, J.A. & Reed, R.N. (2016). Detection rates of geckos in visual surveys: turning confounding variables into useful knowledge. Journal of Herpetology.",
+      "citation": "Lardner, B., Rodda, G.H., Yackel Adams, A.A., Savidge, J.A. & Reed, R.N. (2015). Detection rates of geckos in visual surveys: turning confounding variables into useful knowledge. Journal of Herpetology 49: 522-532.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "Guam, 9,475 night transect surveys",
+      "status": "full-text",
+      "region": "Guam, 5 ha fenced forest plot, 9,475 night transect searches 2004 to 2011",
       "findings": [
         {
-          "text": "Gecko counts on night transects were modelled with a log link (negative binomial), so each condition multiplies the encounter rate.",
+          "text": "Gecko counts on night transects were modelled with a log link (negative binomial), so each condition multiplies the encounter rate. All the measured conditions together explained only about 20% of the night-to-night variation.",
           "groups": [
             "geckos"
           ],
@@ -1257,32 +1288,51 @@
           ]
         },
         {
-          "text": "Searcher differed up to six-fold and headlamp at least two-fold. Strong wind cut detections by a similar order. Rain raised counts slightly.",
+          "text": "Searchers differed up to six-fold, with no gain from experience, and the brightest floodlight found about twice as many as a xenon spotlight. Searches ran from about half an hour after sunset, and fewer were seen as the night went on.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "detection",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Wind cut sightings once it passed about 2 on the Beaufort scale (3.5 m/s, about 13 km/h), most at 5 (8 to 11 m/s); gusts added nothing once sustained wind was known (the two were closely linked, r = 0.89). Slightly more geckos were seen during and after rain.",
           "groups": [
             "geckos"
           ],
           "factors": [
             "wind",
-            "rain",
-            "detection"
+            "rain"
           ]
         },
         {
-          "text": "28% more geckos were seen with a waning crescent moon below the horizon than with a near-full moon above it.",
+          "text": "About 12% more geckos were seen with the moon below the horizon, and 14% more just before a new moon than just before a full moon: 28% more with a waning crescent moon down than a waxing gibbous moon up. Cloud-adjusted moon scores explained little.",
           "groups": [
             "geckos"
           ],
           "factors": [
             "sky"
           ]
+        },
+        {
+          "text": "About 24% more were seen at the end of the wet season than at the end of the dry season. Night temperature on Guam varies by only about 1.4 C through the year, so temperature was not tested.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "season",
+            "temp"
+          ]
         }
       ],
-      "caveats": "Tropical island, introduced house geckos, not Sydney rock geckos. Used for direction and rough size only.",
+      "caveats": "Tropical island, introduced house geckos (mainly Asian House Gecko and Mourning Gecko) in a forest of introduced Leucaena, surveyed while looking for snakes. Not Sydney rock geckos, and no temperature effect could be measured, so it carries over for direction and rough size of wind, moon and observer effects only.",
       "sources": [
         {
-          "url": "https://www.usgs.gov/publications/detection-rates-geckos-visual-surveys-turning-confounding-variables-useful-knowledge",
-          "title": "USGS publication page with abstract",
-          "checked": "2026-12-19"
+          "url": "https://doi.org/10.1670/14-048",
+          "title": "Lardner et al. 2015, Journal of Herpetology 49: 522-532",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -3430,6 +3480,104 @@
           "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
           "title": "Records of the Western Australian Museum: herpetological assemblages of the Pilbara",
           "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "read-moseby-2001-pitfall-weather",
+      "citation": "Read, J.L. & Moseby, K.E. (2001). Factors affecting pitfall capture rates of small ground vertebrates in arid South Australia. I. The influence of weather and moon phase on capture rates of reptiles. Wildlife Research 28: 53-60.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Chenopod shrubland near Olympic Dam, arid SA: one 1 ha grid of 401 unfenced pits, 74 summer trap nights (November to February, 1991 to 1996) with cloud records",
+      "findings": [
+        {
+          "text": "Weather and moon explained 42% of daily variation in captures of night reptiles (mostly geckos) but only 25% for day reptiles. Night reptile captures rose with the day's maximum: about 40% more at 34 C than 30 C and 70% more than at 20 C; they also rose with the 10 pm temperature until it passed about 22 to 26 C, after which other things mattered more.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "warmth"
+          ]
+        },
+        {
+          "text": "Night reptiles were caught about 40% more on new moon nights than moonlit ones, and about twice as often under heavy cloud (7 to 8 oktas) as under clear skies; cloud mattered more than moon phase, perhaps because cloudy nights were warmer. The geckos differed: two followed cloud and hot days, one followed the overnight minimum and moonless nights.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "sky"
+          ]
+        },
+        {
+          "text": "Day reptiles were caught most once the minimum passed about 26 C; one dragon genus rose above a minimum of 12 C and maximum of 22 C, another only above 24 C and 38 C. Rain in the previous two days, morning humidity and morning wind had no effect on any group.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "temp",
+            "basking",
+            "rain",
+            "wind"
+          ]
+        },
+        {
+          "text": "Summer weather in the region swings by 5 C or more every 5 to 8 days, so the authors advise at least 8 trap nights, ideally around new moon, to catch some good nights.",
+          "groups": [
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "season",
+            "detection"
+          ]
+        }
+      ],
+      "caveats": "Arid zone pitfall trapping, summer only, desert geckos, skinks and dragons; captures over 24 hours, compared with station weather 5 km away. Cloud data for only 74 of 125 nights. Carries over to Sydney for direction only: warm, dark and cloudy nights favour night lizards; the temperature thresholds are desert ones.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR99057",
+          "title": "Read & Moseby 2001, Wildlife Research 28: 53-60",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "moseby-read-2001-pitfall-effort",
+      "citation": "Moseby, K.E. & Read, J.L. (2001). Factors affecting pitfall capture rates of small ground vertebrates in arid South Australia. II. Optimum pitfall trapping effort. Wildlife Research 28: 61-71.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Chenopod shrubland near Olympic Dam, arid SA: four groups of pitfall sites, summer sessions 1990 to 1997",
+      "findings": [
+        {
+          "text": "Drift fences raised reptile captures five times over unfenced pits. Fenced pits caught most on nights 1 to 3, falling to a third or a half by night 10.",
+          "groups": [
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "detection"
+          ]
+        },
+        {
+          "text": "One site trapped four nights caught under a third of the local reptile species; three sites caught 50% more species than one. Some snakes were badly sampled by pits: the Curl Snake was caught in only 5% of site sessions though it was the commonest reptile in a nearby pipeline trench. Not being caught in a short survey never shows a species is absent.",
+          "groups": [
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "detection",
+            "presence"
+          ]
+        }
+      ],
+      "caveats": "Arid zone pitfall survey design, not night searching. Carries over as a general detection lesson only: short surveys miss many species, so an empty record list is not evidence of absence.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR99058",
+          "title": "Moseby & Read 2001, Wildlife Research 28: 61-71",
+          "checked": "2026-12-30"
         }
       ]
     }
