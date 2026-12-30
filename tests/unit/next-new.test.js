@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { coolCut, curvesFor, FIRST, monthChances, MOST, newForYou, parkNames, reachOf, waitFor } from '../../src/next-new.js';
+import { coolCut, curvesFor, FIRST, monthChances, MOST, newForYou, nextWords, parkNames, reachOf, waitFor } from '../../src/next-new.js';
 
 const row = (id, chance) => ({ id, chance });
 const seen = { seen: true };
@@ -66,4 +66,33 @@ test('the nearest of the walks that are as good is named, and a threatened anima
   const secret = rows.find((r) => r.id === 'secret');
   assert.equal(secret.park, 'Big Park');
   for (const k of ['walk', 'spotId', 'km']) assert.equal(secret[k], undefined);
+});
+
+test('the next good night is the first that suits the animal; a safety limit never does, and no forecast says nothing', async () => {
+  const model = models.get('frogs');
+  const best = (input) => { const f = model.factors.find((x) => x.input === input); return f.points.find((p) => p[1] === Math.max(...f.points.map((q) => q[1])))[0]; };
+  const good = Object.fromEntries(model.factors.map((f) => [f.input, best(f.input)]));
+  const poor = { ...good, tempWindow: 2 };
+  const over = { ...good, [model.vetoes[0].input]: model.vetoes[0].above + 1 };
+  const week = ['2027-01-03', '2027-01-04', '2027-01-05'];
+  const nextWith = async (weather) => {
+    const scorer = {
+      date: week[0], weatherBest: () => 1, modelsAt: () => models, profilesAt: () => new Map([['frog', { season: Array(12).fill(1) }]]),
+      scoreGiven: () => ({ region: 'r', groups: { frogs: { id: 'frogs', species: [{ speciesId: 'frog', presence: 0.5, p2: 0.5 }] } } }),
+      nextDates: () => week, dayOver: () => false, weatherAt: (_, d) => (weather ? { night: weather[week.indexOf(d)], dusk: null } : null)
+    };
+    const [row] = await monthChances({ spots: [{ id: 'a', name: 'A' }], scorer, date: '2027-01-15', month: 'January', regionOf: () => null, kmTo: () => 1, parkOf: () => null, speciesById: new Map([['frog', {}]]) });
+    return row.next();
+  };
+  assert.equal(await nextWith([good, good, good]), week[0]);
+  assert.equal(await nextWith([poor, over, good]), week[2]);
+  assert.equal(await nextWith([poor, over, poor]), null);
+  assert.equal(await nextWith(null), undefined);
+});
+
+test('the next good night in words', () => {
+  assert.equal(nextWords('2026-12-31', '2026-12-31', false), 'tonight');
+  assert.equal(nextWords('2027-01-01', '2026-12-31', false), 'tomorrow');
+  assert.equal(nextWords('2027-01-01', '2026-12-31', true), 'tomorrow');
+  assert.equal(nextWords('2027-01-02', '2026-12-31', false), 'Sat 2 Jan');
 });

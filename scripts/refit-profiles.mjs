@@ -166,9 +166,13 @@ function localParts(iso) {
 async function main() {
   const species = JSON.parse(readFileSync(new URL('data/species.json', ROOT))).species;
   const calling = new Map();
+  // Find rates from published surveys, never gone below: a threatened species'
+  // iNaturalist places are shifted by kilometres, so its 2 km cells mean little.
+  const surveyed = new Map();
   try {
     for (const p of JSON.parse(readFileSync(new URL('data/species-profiles.json', ROOT))).profiles) {
       if (p.callingRecordsByMonth) calling.set(p.id, p.callingRecordsByMonth.counts);
+      if (p.surveyDetection) surveyed.set(p.id, p.surveyDetection.twoHours);
     }
   } catch { /* optional */ }
 
@@ -289,8 +293,8 @@ async function main() {
     const floor = g === 'frogs' && r.n / Math.max(1, totalHerps) >= 0.01 ? FLOORS.frogsCommon : g === 'dusk' && s.taxon === 'snake' ? FLOORS.daySnakes : FLOORS[g];
     // Empirical rate with a weak pull to the floor when visits are few.
     const rate = (withS + 2 * floor) / (nightsHere.length + 2);
-    const p2 = Math.min(CEILING, Math.max(floor, rate));
-    basis.push(`found on ${withS} of ${nightsHere.length} herp ${kind === 'day' ? 'days' : 'nights'} in its 2 km cells; floor ${floor}`);
+    const p2 = Math.min(CEILING, Math.max(floor, rate, surveyed.get(s.id) ?? 0));
+    basis.push(`found on ${withS} of ${nightsHere.length} herp ${kind === 'day' ? 'days' : 'nights'} in its 2 km cells; floor ${floor}${surveyed.has(s.id) ? `; published surveys ${surveyed.get(s.id)}` : ''}`);
     return {
       id: s.id,
       season,

@@ -105,7 +105,7 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     }
     return nearby.get(spot.id).has(id);
   };
-  return { rate, pool: (h) => pools[h] ?? [], n, k, habitatsOf, near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
+  return { rate, pool: (h) => pools[h] ?? [], n, k, habitatsOf, uses: (h, id) => usable.has(id) && fits(id, h), near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
 }
 
 /**
@@ -177,7 +177,8 @@ export const profileNeeds = (profiles = []) => new Map(profiles.filter((p) => p.
  *   survey and citizen science records in the Atlas of Living Australia)
  *   reaches the spot.
  * All of these are labelled estimates, like every habitat inference.
- * @param {{checks?: object[], needs?: Map<string, object>, ranges?: object[], regions?: object[], everywhere?: {n: object, k: object}}} [opts]
+ * @param {{known?: object[], checks?: object[], needs?: Map<string, object>, ranges?: object[], regions?: object[], everywhere?: {n: object, k: object}}} [opts]
+ *   known: data/known-here.json, threatened species published as living in each spot's park.
  *   everywhere: the counts over every spot in the app, when `spots` holds only those of the areas loaded.
  * @returns {((spot: object) => ReturnType<typeof buildHabitatPrior> & {lacks: (id: string) => boolean}) & {everywhere: object|null}}
  */
@@ -186,6 +187,7 @@ export function regionalPriors(spots, records, species, opts = {}) {
   const checks = new Map((opts.checks ?? []).map((c) => [c.id, c]));
   const groundOf = (spot) => groundClass(checks.get(spot.id));
   const needs = opts.needs ?? new Map();
+  const known = new Map((opts.known ?? []).map((r) => [r.id, new Map(r.species.map((x) => [x.id, x.chance]))]));
   const o = { ...opts, groundOf };
   const priors = new Map();
   const inRegion = new Map(); // each region's own spots and routes, sorted out once
@@ -222,7 +224,7 @@ export function regionalPriors(spots, records, species, opts = {}) {
       return inRange(id) && everywhere.seen(k, id) ? everywhere.rate(k, id) : null;
     };
     const pool = (h) => (thin(h) ? everywhere.pool(key(everywhere, h)).filter((x) => inRange(x.speciesId)) : own.pool(key(own, h))).filter((x) => !lacks(x.speciesId));
-    const prior = { ...own, rate, pool, lacks, ground: g };
+    const prior = { ...own, rate, pool, lacks, ground: g, known: known.get(spot.id) ?? new Map() };
     cache.set(spot.id, prior);
     return prior;
   };

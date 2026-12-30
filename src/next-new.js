@@ -7,7 +7,7 @@
 import { breather } from './breathe.js';
 import { DAY_GROUP } from './scoring/day.js';
 import { idealRange } from './scoring/ideal.js';
-import { curve, DEFAULT_HOURS, findChance, guildModel, guildOf } from './scoring/model.js';
+import { curve, DEFAULT_HOURS, findChance, guildModel, guildOf, weatherFit } from './scoring/model.js';
 import { monthlyOn } from './scoring/regions.js';
 
 /** A walk this close to the best chance is as good, so the nearest of them is named. Judgement call. */
@@ -16,6 +16,10 @@ export const AS_GOOD = 0.9;
 export const WARM = Object.freeze({ night: 4, day: 9 });
 /** Rain before a frog walk, so the water beside it counts as it does in the wet weather frogs wait for, mm in 3 days. */
 const WET = 20;
+/** A night or day this close to the weather its chance is worked out for is one to go on. Judgement call, tried on past nights (see the docs). */
+export const SUITS = 0.8;
+/** How far ahead to look, in days. */
+const AHEAD = 7;
 /** The list: this many first, then more on a tap, and no further. */
 export const FIRST = 5;
 export const MOST = 15;
@@ -71,6 +75,32 @@ export function waitFor(model, { day, reach = null, month }) {
   return [lead.replace(/^./, (c) => c.toUpperCase()), temp, extra].filter(Boolean).join(', ');
 }
 
+/**
+ * The first night (or day) of the coming week whose forecast on the walk suits
+ * the animal: null when none does, undefined when the forecast is not here.
+ * One over a safety limit never suits.
+ */
+function nextGood(scorer, { spot, model, good, day }) {
+  let known = false;
+  for (const date of scorer.nextDates(AHEAD)) {
+    if (day && scorer.dayOver(date)) continue;
+    const weather = scorer.weatherAt(spot, date)?.[day ? DAY_GROUP : 'night'];
+    if (!weather) continue;
+    known = true;
+    if (weatherFit(model, weather) >= SUITS * good) return date;
+  }
+  return known ? null : undefined;
+}
+
+/** That date in words: "tonight", "tomorrow", "Sat 2 Jan". */
+export function nextWords(date, today, day) {
+  const ahead = Math.round((Date.parse(date) - Date.parse(today)) / 86400000);
+  if (ahead === 0) return day ? 'today' : 'tonight';
+  if (ahead === 1) return 'tomorrow';
+  const part = (o) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-AU', { timeZone: 'UTC', ...o });
+  return `${part({ weekday: 'short' })} ${part({ day: 'numeric' })} ${part({ month: 'short' })}`;
+}
+
 /** The park or reserve a threatened animal can be named with: only one that holds more than one of our walks, or it would give the walk away. */
 export function parkNames(spots, access) {
   const nameOf = new Map((access ?? []).map((a) => [a.id, a.npwsPark ?? a.name]));
@@ -90,7 +120,7 @@ export function parkNames(spots, access) {
  * @param {(spot: object) => number} o.kmTo
  * @param {(spot: object) => string|null} o.parkOf  From parkNames().
  * @param {Map<string, object>} o.speciesById
- * @returns {Promise<object[]>}  Best first: { id, chance, day, wait, spotId, walk, km } and for a threatened animal { park } in place of the walk.
+ * @returns {Promise<object[]>}  Best first: { id, chance, day, wait, spotId, walk, km } and for a threatened animal { park } in place of the walk. next() is its next good night or day in the forecast (nextGood).
  */
 export async function monthChances({ spots, scorer, date, month, regionOf, kmTo, parkOf, speciesById }) {
   const best = new Map();
@@ -111,7 +141,7 @@ export async function monthChances({ spots, scorer, date, month, regionOf, kmTo,
         const { model, key } = curvesFor(models, g.id, s.speciesId);
         const weather = (scorer.weatherBest(score.region, key) ?? scorer.weatherBest(score.region, g.id) ?? 1) * coolCut(model, reach);
         const chance = findChance(s.presence, s.p2, monthlyOn(profiles.get(s.speciesId).season, date) * weather, DEFAULT_HOURS);
-        const row = { spot, km, chance, model, reach, day: g.id === DAY_GROUP };
+        const row = { spot, km, chance, model, good: weather, reach, day: g.id === DAY_GROUP };
         if (!best.has(s.speciesId)) best.set(s.speciesId, []);
         best.get(s.speciesId).push(row);
       }
@@ -121,7 +151,7 @@ export async function monthChances({ spots, scorer, date, month, regionOf, kmTo,
     const top = Math.max(...rows.map((r) => r.chance));
     const r = rows.filter((x) => x.chance >= top * AS_GOOD).sort((a, b) => a.km - b.km)[0];
     const hidden = Boolean(speciesById.get(id).threatened);
-    return { id, chance: r.chance, day: r.day, wait: waitFor(r.model, { day: r.day, reach: r.reach, month }), ...(hidden ? { park: parkOf(r.spot) } : { spotId: r.spot.id, walk: r.spot.name, km: r.km }) };
+    return { id, chance: r.chance, day: r.day, wait: waitFor(r.model, { day: r.day, reach: r.reach, month }), next: () => nextGood(scorer, r), ...(hidden ? { park: parkOf(r.spot) } : { spotId: r.spot.id, walk: r.spot.name, km: r.km }) };
   }).sort((a, b) => b.chance - a.chance || a.id.localeCompare(b.id));
 }
 

@@ -18,6 +18,7 @@
         "yearIs": { "enum": ["record", "publication"], "description": "Whether year is when the animal was found or when the source was published. Default record." },
         "method": { "enum": ["survey", "specimen", "paper", "plan-of-management", "species-list", "threatened-profile", "council-study", "report", "signage", "other"] },
         "read": { "enum": ["full", "abstract", "snippet"], "description": "How much of the source was actually read: the whole relevant part, only an abstract or summary, or only a search snippet." },
+        "sitesPct": { "type": "integer", "minimum": 1, "maximum": 100, "description": "Share of the sites checked in this place that held the species in the survey's latest season, as the source works it out. It becomes the chance that the animal lives beside a walk there in its own habitat (threatened species only)." },
         "summary": { "type": "string", "minLength": 10, "description": "What the source says, in a sentence, at park level." },
         "source": { "$ref": "#/$defs/source" }
       }

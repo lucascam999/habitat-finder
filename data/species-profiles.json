@@ -24217,6 +24217,22 @@
         ],
         "unknown": "Only the abstract of the movement study could be read (the publisher site refused automated access), so full distance ranges are not given here."
       },
+      "surveyDetection": {
+        "twoHours": 0.41,
+        "why": "Each night visit found the frogs at about 23% of the sites that held them (the model's average, -1.2 on the logit scale), and no visit was longer than an hour, so two hours is at least two visits: 1 - 0.77 x 0.77. At Sydney Olympic Park one round of the ponds found 58% of the occupied ponds that three rounds did, so this is on the careful side.",
+        "sources": [
+          {
+            "url": "https://www.nespthreatenedspecies.edu.au/media/kutnmctj/1-4-1-green-and-golden-bell-frog-report_v5.pdf",
+            "title": "West, Wilkinson and Hamer 2019, Litoria aurea Dynamic Occupancy Analysis Report for the NSW Saving Our Species Program 2016/2017 to 2018/2019",
+            "checked": "2026-12-31"
+          },
+          {
+            "url": "https://doi.org/10.1002/ece3.980",
+            "title": "Bower et al. 2014, Evaluating monitoring methods to guide adaptive management of a threatened amphibian (Litoria aurea), Ecology and Evolution",
+            "checked": "2026-12-31"
+          }
+        ]
+      },
       "callingRecordsByMonth": {
         "counts": [
           14,

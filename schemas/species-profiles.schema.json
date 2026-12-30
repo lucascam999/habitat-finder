@@ -17,6 +17,17 @@
         "id": {
           "$ref": "#/$defs/id"
         },
+        "surveyDetection": {
+          "description": "How often published night surveys find the species where it lives, for one we can't read from iNaturalist because its places are hidden. scripts/refit-profiles.mjs never sets the find rate (p2) below it.",
+          "type": "object",
+          "required": ["twoHours", "why", "sources"],
+          "additionalProperties": false,
+          "properties": {
+            "twoHours": { "type": "number", "minimum": 0.01, "maximum": 0.9, "description": "Chance of finding it in 2 hours of searching where it lives." },
+            "why": { "type": "string", "minLength": 20 },
+            "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } }
+          }
+        },
         "callingRecordsByMonth": {
           "description": "Frogs only. Count of calling records in each month, January first, as printed in the source. Raw counts, not a probability.",
           "type": "object",

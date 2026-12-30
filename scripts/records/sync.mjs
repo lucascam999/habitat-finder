@@ -18,11 +18,12 @@
 // records in a file with the same layout as the joined one, such as what
 // scripts/routes/build.py writes, and leaves every other record alone.
 // data/routes-light.json is made from the routes as well (slim-routes.mjs), and
-// data/park-species.json from data/published-records.json (park-species.mjs).
+// data/park-species.json and data/known-here.json from data/published-records.json
+// (park-species.mjs).
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { parkSpecies } from './park-species.mjs';
+import { knownHere, parkSpecies } from './park-species.mjs';
 import { slimRoutes } from './slim-routes.mjs';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -42,6 +43,8 @@ export const SETS = {
 export const LIGHT_ROUTES = 'data/routes-light.json';
 /** Made from PUBLISHED, for the spot page. Never edited either. */
 export const PARK_SPECIES = 'data/park-species.json';
+/** Threatened animals published as living in each spot's park, for the scores. Made from PUBLISHED too. */
+export const KNOWN_HERE = 'data/known-here.json';
 const PUBLISHED = 'data/published-records.json';
 const ID = /^[a-z0-9][a-z0-9-]*$/;
 
@@ -150,6 +153,15 @@ const readOr = (f, or) => { try { return readFileSync(f, 'utf8'); } catch { retu
 const lightText = (root) => slimRoutes(readFileSync(root + SETS.routes.file, 'utf8'));
 /** Null where there are no published records (a test folder). */
 const parkText = (root) => { const all = readOr(root + PUBLISHED, null); return all === null ? null : parkSpecies(all); };
+/** Null where any of the three is missing (a test folder). */
+const knownText = (root) => {
+  const [all, spots, species] = [PUBLISHED, SETS.spots.file, 'data/species.json'].map((f) => readOr(root + f, null));
+  return all === null || spots === null || species === null ? null : knownHere(all, JSON.parse(spots).spots, JSON.parse(species).species);
+};
+function putKnown(root) {
+  const known = knownText(root);
+  if (known !== null && readOr(root + KNOWN_HERE, null) !== known) put(root + KNOWN_HERE, known);
+}
 function put(file, text) {
   const tmp = `${file}.${process.pid}.tmp`;
   writeFileSync(tmp, text);
@@ -179,7 +191,7 @@ export function sync({ root = ROOT, take = null, names = Object.keys(SETS) } = {
   // Nearly always there is nothing to do, and then nobody has to wait.
   const known = JSON.parse(readOr(`${root}records/.sync.json`, '{}'));
   if (names.every((name) => { const now = readOr(root + SETS[name].file, null); return now !== null && known[name] === hash(now) && now === joined(name, root); })
-    && (!names.includes('routes') || readOr(root + LIGHT_ROUTES, null) === lightText(root))) return {};
+    && (!names.includes('routes') || readOr(root + LIGHT_ROUTES, null) === lightText(root))) { putKnown(root); return {}; }
   return locked(root, () => {
     const stateFile = `${root}records/.sync.json`;
     const state = JSON.parse(readOr(stateFile, '{}'));
@@ -206,6 +218,7 @@ export function sync({ root = ROOT, take = null, names = Object.keys(SETS) } = {
       const light = lightText(root);
       if (readOr(root + LIGHT_ROUTES, null) !== light) put(root + LIGHT_ROUTES, light);
     }
+    putKnown(root);
     const next = JSON.stringify(state);
     if (next !== readOr(stateFile, '')) put(stateFile, next);
     return done;
