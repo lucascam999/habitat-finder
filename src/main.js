@@ -85,6 +85,7 @@ import { bestsFor, loadSpotBest } from './spot-best.js';
 import { scoreBoxes } from './spot-scores.js';
 import { bestShown, closeBest, openBest } from './best-screen.js';
 import { chancesUrl, closeHow, howShown, howWent, openHow, REACH_KM, readChances } from './how-went.js';
+import { closeYear, yearShown } from './year.js';
 import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay, averageRows } from './scoring/average-times.js';
 import { runs, spanText } from './scoring/times.js';
@@ -178,16 +179,18 @@ function openSpecies(id) {
   const tab = document.body.dataset.view;
   const best = bestShown(); // tapped on a spot's best potential score screen, which comes back with it
   const how = howShown(); // and so does How did we go?
+  const year = yearShown();
   closeBest();
   closeHow();
+  closeYear();
   if (tab !== 'intel') {
-    speciesFrom = { tab, best, how, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+    speciesFrom = { tab, best, how, year, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
   }
   intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
   showTab('intel');
 }
 function backFromSpecies() {
-  const { tab, top, folds, spotFrom, search, route, best, how } = speciesFrom;
+  const { tab, top, folds, spotFrom, search, route, best, how, year } = speciesFrom;
   speciesFrom = null;
   const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
   if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; fromSearch = search; } else if (REGION_HASH.test(location.hash)) openRegionLink();
@@ -199,6 +202,7 @@ function backFromSpecies() {
     document.getElementById('sheet').scrollTop = top;
     if (best && openSpotId) showBest(openSpotId, best);
     if (how) showHow(how);
+    if (year) { logApi?.showYear(year); checkBack(); }
   });
 }
 
@@ -2529,6 +2533,7 @@ const RENDERERS = {
       accountCard: () => account()?.node ?? null,
       olderWalks: () => account()?.older ?? null,
       editsCard: () => (spotEdits?.queue().length ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
+      yearCard: () => logApi?.yearCard ?? null,
       shareCard: () => (sharing ? (shareBox ||= shareCard(sharing, backup)).node : null),
       isNewAccount: takeNewAccount,
       renderWalks: (box) => { logApi = renderLog(box, data, {
@@ -2587,7 +2592,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#year .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#year .yr-back:not([hidden])'), tap('#year .help-x:not(.yr-back)'), { open: () => Boolean(logApi?.fromYear.open()), close: () => logApi.fromYear.close() }, tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.
