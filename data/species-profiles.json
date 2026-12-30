@@ -561,7 +561,7 @@
         ]
       },
       "when": {
-        "text": "Nocturnal and burrowing (Cogger 2019, cited via Wikipedia; Greenlees et al. 2005 call it a nocturnal active forager). Eggs are laid in late summer, February to March, after yolking starts in October (Shine 1980). Records around Sydney (iNaturalist, 100 research-grade within 50 km) are most numerous in Feb, Mar, Oct, Nov, Dec, not corrected for how many people were out; 80% of 95 timed records were made between 7pm and 5am.",
+        "text": "Nocturnal and burrowing (Cogger 2019, cited via Wikipedia; Greenlees et al. 2005 call it a nocturnal active forager). Eggs are laid in late summer, February to March, after yolking starts in October (Shine 1980). Museum specimens were collected in every month but fewer in winter, and collecting records and captives show it is almost entirely nocturnal (Shine 1980). Records around Sydney (iNaturalist, 100 research-grade within 50 km) are most numerous in Feb, Mar, Oct, Nov, Dec, not corrected for how many people were out; 80% of 95 timed records were made between 7pm and 5am.",
         "peakMonths": [
           2,
           3,
@@ -593,10 +593,10 @@
       },
       "identification": {
         "features": "Glossy, with sharp black and white rings all the way round the body; short blunt tail (Cogger 2019, via Wikipedia). When threatened it throws the body into raised loops (Bustard 1969, via Wikipedia).",
-        "size": "Usually 50 to 60 cm total length (Cogger 2019, via Wikipedia). Females much larger than males: mean adult snout-vent length 54.4 cm in females and 39.2 cm in males (Shine 1980, 276 museum specimens). Hatchlings about 17 cm snout-vent.",
+        "size": "Usually 50 to 60 cm total length (Cogger 2019, via Wikipedia). Females much larger than males: mean adult snout-vent length 54.4 cm in females and 39.2 cm in males (Shine 1980, 276 museum specimens; NSW males averaged 42.1 cm). Hatchlings about 17 cm snout-vent.",
         "lookAlikes": []
       },
-      "diet": "Blind snakes only in the one big diet study: Ramphotyphlops (now Anilios) blind snakes were the only prey found in 276 museum specimens and the only prey captives accepted; only about 1% contained food, so it feeds rarely, on prey that can be longer than itself (Shine 1980). Follows Blackish Blind Snake scent trails but ignores skink and Golden-crowned Snake trails (Greenlees et al. 2005).",
+      "diet": "Blind snakes only in the one big diet study: Ramphotyphlops (now Anilios) blind snakes were the only prey found in 276 museum specimens and the only prey captives accepted; only about 1% contained food, so it feeds rarely, on prey that can be longer than itself (Shine 1980). Only four meals were found, all in the warmer months (November to March); one captive in north Queensland is reported to have eaten a skink, so other prey cannot be ruled out (Shine 1980). Follows Blackish Blind Snake scent trails but ignores skink and Golden-crowned Snake trails (Greenlees et al. 2005).",
       "conservation": "Not listed in NSW or nationally, but listed in Victoria and South Australia. Venomous: look, don't handle.",
       "sources": [
         {
@@ -606,8 +606,8 @@
         },
         {
           "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
-          "title": "Greenlees, Webb & Shine 2005",
-          "checked": "2026-12-19"
+          "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (UTS repository record)",
+          "checked": "2026-12-30"
         },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=35073&lat=-33.869&lng=151.209&radius=50&quality_grade=research",
@@ -616,8 +616,8 @@
         },
         {
           "url": "https://doi.org/10.2307/1563878",
-          "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-          "checked": "2026-12-26"
+          "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+          "checked": "2026-12-30"
         },
         {
           "url": "https://doi.org/10.1111/j.1469-7998.1996.tb05315.x",
@@ -680,25 +680,25 @@
         {
           "field": "identification.size",
           "claim": "Usually 50 to 60 cm; females much larger than males (Shine 1980, via Wikipedia)",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Shine 1980 abstract gives mean adult SVL 54.4 cm (females) vs 39.2 cm (males), 276 specimens. The 50 to 60 cm total length is Cogger via Wikipedia. Full text is on JSTOR, not free.",
+          "note": "Shine 1980 read in full 30 Dec 2026: mean adult SVL 54.4 cm (females, NSW and Qld alike) vs 39.2 cm (males pooled; 42.1 NSW, 36.8 Qld), 276 specimens. The 50 to 60 cm total length is Cogger via Wikipedia.",
           "source": {
             "url": "https://doi.org/10.2307/1563878",
-            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+            "checked": "2026-12-30"
           }
         },
         {
           "field": "diet",
           "claim": "Mostly or solely blind snakes",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Shine 1980: Ramphotyphlops the only prey found and the only prey accepted in captivity; feeding rate about 1% vs 20% in other elapids. Now cited to the paper itself.",
+          "note": "Shine 1980 read in full: blind snakes the only prey in stomachs (four records, November to March), the only prey taken by two captives, which refused skinks and a small elapid; 1.1% held food against 20.3% in ten other elapids. A north Queensland captive ate a skink (pers. comm. in the paper).",
           "source": {
             "url": "https://doi.org/10.2307/1563878",
-            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -721,8 +721,8 @@
           "note": "Greenlees et al. 2005 read in full 30 Dec 2026: all 8 snakes followed blindsnake trails (mean 0.93 m, range 0.2 to 1.4 m) and ignored Saiphos and Cacophis trails, in night trials at 20 C.",
           "source": {
             "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
-            "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (abstract; UTS full text offline)",
-            "checked": "2026-12-26"
+            "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (UTS repository record)",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -733,8 +733,8 @@
           "note": "Greenlees et al. 2005 (read in full) call it nocturnal and an active forager; its snakes were caught on a road after dark in dry sclerophyll forest around Sydney. Added the late-summer laying season from Shine 1980.",
           "source": {
             "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
-            "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (abstract; UTS full text offline)",
-            "checked": "2026-12-26"
+            "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (UTS repository record)",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -757,8 +757,8 @@
           "note": "No study found. Wording made clearer; fidelity unchanged.",
           "source": {
             "url": "https://doi.org/10.2307/1563878",
-            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -776,13 +776,13 @@
         {
           "field": "ecology",
           "claim": "Breeding, growth and diet facts",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Shine 1980 abstract: clutch 2 to 13 (mean 7.7), hatchlings 17 cm, males mature at 24 months. Full text on JSTOR, not free.",
+          "note": "Shine 1980 read in full: clutch 2 to 13 (mean 7.7, 15 females), larger in bigger females; hatchlings about 17 cm SVL in autumn; males mature at about 24 months, females at least a year later; growth slow.",
           "source": {
             "url": "https://doi.org/10.2307/1563878",
-            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -802,7 +802,7 @@
           "claim": "Blind snake prey habitat and diet",
           "status": "abstract",
           "changed": true,
-          "note": "Shine & Webb 1990 and Webb & Shine 1993 abstracts; Australian Museum blind snake page read in full.",
+          "note": "Webb & Shine 1993 read in full 30 Dec 2026 (seasonal feeding October to March in A. nigrescens and A. australis); Shine & Webb 1990 still abstract only. Australian Museum blind snake page read in full.",
           "source": {
             "url": "https://doi.org/10.2307/1565050",
             "title": "Shine & Webb 1990, Natural history of Australian typhlopid snakes, Journal of Herpetology 24 (abstract via OpenAlex)",
@@ -829,8 +829,8 @@
           "note": "Movement left unchanged; nothing new found.",
           "source": {
             "url": "https://doi.org/10.2307/1563878",
-            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -865,10 +865,10 @@
             "text": "Clutch size ranges from 2 to 13 eggs, mean 7.7, and larger females lay more eggs. Yolking starts in October and eggs are laid in late summer, February to March.",
             "source": {
               "url": "https://doi.org/10.2307/1563878",
-              "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-              "checked": "2026-12-26"
+              "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+              "checked": "2026-12-30"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Museum specimens from across its range"
           },
           {
@@ -876,10 +876,10 @@
             "text": "Hatchlings are about 17 cm snout to vent and growth is slow. Males mature at about 24 months; females at least a year later.",
             "source": {
               "url": "https://doi.org/10.2307/1563878",
-              "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77 (abstract via OpenAlex)",
-              "checked": "2026-12-26"
+              "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+              "checked": "2026-12-30"
             },
-            "read": "abstract",
+            "read": "full",
             "region": "Museum specimens from across its range"
           },
           {
@@ -905,13 +905,13 @@
           },
           {
             "topic": "diet-and-prey",
-            "text": "Blind snakes in south-eastern Australia feed in a strongly seasonal pattern (Blackish Blind Snake among them), and heavier species eat the brood of bull ants.",
+            "text": "Blind snakes in south-eastern Australia feed seasonally: far more Blackish and Southern Blind Snakes held food from October to March than in the cooler months. Heavier species eat the brood of bull ants (1,423 museum specimens).",
             "source": {
               "url": "https://doi.org/10.2307/1447239",
-              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes (Typhlopidae), Copeia 1993 (abstract via OpenAlex)",
-              "checked": "2026-12-26"
+              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes (Typhlopidae), Copeia 1993: 762-770",
+              "checked": "2026-12-30"
             },
-            "read": "abstract",
+            "read": "full",
             "studied": "Anilios nigrescens and other Anilios"
           },
           {
@@ -1010,8 +1010,8 @@
             "text": "Bandy-bandys followed Blackish Blind Snake scent trails for a mean of 0.93 m (0.2 to 1.4 m) in trials but ignored skink and Golden-crowned Snake trails, which fits hunting prey through their tunnels by scent.",
             "source": {
               "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
-              "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (abstract; UTS full text offline)",
-              "checked": "2026-12-26"
+              "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (UTS repository record)",
+              "checked": "2026-12-30"
             },
             "read": "full"
           },
@@ -2630,8 +2630,8 @@
         },
         {
           "url": "https://opus.lib.uts.edu.au/handle/10453/22112",
-          "title": "Greenlees, Webb & Shine 2005",
-          "checked": "2026-12-19"
+          "title": "Greenlees, Webb & Shine 2005, Copeia 2005: 184-187 (UTS repository record)",
+          "checked": "2026-12-30"
         },
         {
           "url": "https://www.inaturalist.org/observations?taxon_id=539291&lat=-33.869&lng=151.209&radius=50&quality_grade=research",
@@ -5107,8 +5107,8 @@
         },
         {
           "url": "https://doi.org/10.1643/ch-04-039r1",
-          "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia (abstract via OpenAlex)",
-          "checked": "2026-12-27"
+          "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia 2004: 919-925",
+          "checked": "2026-12-30"
         }
       ],
       "movement": {
@@ -6892,13 +6892,13 @@
         "facts": [
           {
             "topic": "diet-and-prey",
-            "text": "Slender blind snakes, including this species, take smaller ants than the heavy-bodied species and show no link between snake size and prey size.",
+            "text": "Slender blind snakes, including this species, take smaller ants than the heavy-bodied species; only 4 of 67 museum specimens of this species held food, too few to test whether bigger snakes take bigger prey.",
             "source": {
               "url": "https://doi.org/10.2307/1447239",
-              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes, Copeia",
-              "checked": "2026-12-26"
+              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes (Typhlopidae), Copeia 1993: 762-770",
+              "checked": "2026-12-30"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "breeding",
@@ -13404,7 +13404,7 @@
       },
       "identification": {
         "features": "Dark grey above with a yellow collar on the nape; yellow below with black scale edges (Wilson & Swan 2023, via Wikipedia). Raises its forebody like a cobra when threatened.",
-        "size": "About 25 cm (Australian Museum); up to about 35 cm total length (Wikipedia). Females grow larger than males (Shine 1980).",
+        "size": "About 25 cm (Australian Museum); up to about 35 cm total length (Wikipedia). Females grow a little larger than males, averaging 26 cm snout to vent against 24 cm (Shine 1980).",
         "lookAlikes": []
       },
       "conservation": "Not listed. Venomous but small.",
@@ -13426,8 +13426,8 @@
         },
         {
           "url": "https://doi.org/10.2307/1444462",
-          "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-          "checked": "2026-12-26"
+          "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+          "checked": "2026-12-30"
         },
         {
           "url": "https://doi.org/10.6084/m9.figshare.12237482",
@@ -13440,7 +13440,7 @@
           "checked": "2026-12-27"
         }
       ],
-      "diet": "Sleeping diurnal skinks (Wilson & Swan, via Wikipedia). In 550 dissected Cacophis of three species, over 70% of prey were Lampropholis and Leiolopisma skinks (Shine 1980; pooled, not split by species).",
+      "diet": "Sleeping diurnal skinks (Wilson & Swan, via Wikipedia). In 550 dissected Cacophis of three species, over 70% of prey were Lampropholis and Leiolopisma skinks (Shine 1980; pooled). All the prey items found in this species were skinks, though from few stomachs (Shine 1980).",
       "movement": {
         "fidelity": "low",
         "basis": "group-default",
@@ -13463,13 +13463,13 @@
         {
           "field": "diet",
           "claim": "Not given in the sources read",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Shine 1980 Cacophis abstract gives genus-level diet; Wikipedia cites Wilson & Swan for sleeping diurnal skinks.",
+          "note": "Shine 1980 read in full 30 Dec 2026: genus-level diet over 70% two skink genera; Table 4 gives 100% skinks for C. krefftii. Wikipedia cites Wilson & Swan for sleeping diurnal skinks.",
           "source": {
             "url": "https://doi.org/10.2307/1444462",
-            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -13499,25 +13499,25 @@
         {
           "field": "ecology.facts",
           "claim": "Lays eggs, with a mean clutch of 3.2. Yolking begins in autumn, ovulation in spring, laying in summer and hatching in autumn.",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "New life-history fact; only the abstract was readable.",
+          "note": "Read in full 30 Dec 2026 (Shine 1980): confirmed for C. krefftii (both sexes mature at 22 cm snout to vent, about 20 months; clutch 3.2, range 2 to 5).",
           "source": {
             "url": "https://doi.org/10.2307/1444462",
-            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis (Copeia 1980)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+            "checked": "2026-12-30"
           }
         },
         {
           "field": "ecology.facts",
           "claim": "Growth is rapid: both sexes mature in their second spring after hatching, at about 20 months.",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "New life-history fact; only the abstract was readable.",
+          "note": "Read in full 30 Dec 2026 (Shine 1980): confirmed for C. krefftii (both sexes mature at 22 cm snout to vent, about 20 months; clutch 3.2, range 2 to 5).",
           "source": {
             "url": "https://doi.org/10.2307/1444462",
-            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis (Copeia 1980)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -13525,11 +13525,11 @@
           "claim": "Across three Cacophis species, feeding occurred in every month of the year.",
           "status": "relative",
           "changed": true,
-          "note": "New life-history fact; only the abstract was readable. Studied species: Cacophis krefftii, C. harriettae and C. squamulosus pooled.",
+          "note": "Read in full 30 Dec 2026. Monthly feeding is shown for the three Cacophis pooled (Fig. 2), so it stays relative.",
           "source": {
             "url": "https://doi.org/10.2307/1444462",
-            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis (Copeia 1980)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -13583,30 +13583,30 @@
             "text": "Lays eggs, with a mean clutch of 3.2. Yolking begins in autumn, ovulation in spring, laying in summer and hatching in autumn.",
             "source": {
               "url": "https://doi.org/10.2307/1444462",
-              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis (Copeia 1980)",
-              "checked": "2026-12-26"
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "size-and-growth",
             "text": "Growth is rapid: both sexes mature in their second spring after hatching, at about 20 months.",
             "source": {
               "url": "https://doi.org/10.2307/1444462",
-              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis (Copeia 1980)",
-              "checked": "2026-12-26"
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "seasonal-activity",
             "text": "Across three Cacophis species, feeding occurred in every month of the year.",
             "source": {
               "url": "https://doi.org/10.2307/1444462",
-              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis (Copeia 1980)",
-              "checked": "2026-12-26"
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
             },
-            "read": "abstract",
+            "read": "full",
             "studied": "Cacophis krefftii, C. harriettae and C. squamulosus pooled"
           },
           {
@@ -13722,11 +13722,11 @@
             "value": "Feeds in every month of the year; eggs laid in summer and hatch in autumn.",
             "basis": "species",
             "why": "From 550 dissected Cacophis of three species, pooled. Local records peak in April, near hatching time.",
-            "read": "abstract",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.2307/1444462",
-              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia (abstract via OpenAlex)",
-              "checked": "2026-12-27"
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
             }
           },
           {
@@ -13734,11 +13734,11 @@
             "value": "Probably little effect. It eats sleeping skinks, mostly Lampropholis, so rain does not bring its prey out.",
             "basis": "estimate",
             "why": "Diet over 70% two skink genera (Shine 1980, pooled across Cacophis). Not tested for this species.",
-            "read": "abstract",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.2307/1444462",
-              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia (abstract via OpenAlex)",
-              "checked": "2026-12-27"
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
             }
           }
         ],
@@ -21022,6 +21022,50 @@
               "title": "F. Lemckert 2008, Observations of above ground calling by the Giant Burrowing Frog (Heleioporus australiacus), Herpetofauna 38(2): 108",
               "checked": "2026-12-29"
             }
+          },
+          {
+            "topic": "shelter",
+            "text": "Radio-tracked frogs were buried by day on 98 to 99% of over 3,000 checks, in shallow unmarked burrows they dug back into each time, mostly where ground was bare or leaf litter under denser understorey. They sat on the surface mainly in wet weather. Each frog kept its own patch of about 500 m², which never overlapped another frog's.",
+            "region": "Nullica State Forest near Eden, NSW",
+            "read": "full",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO08077",
+              "title": "Penman, Lemckert & Mahony 2008, Spatial ecology of the giant burrowing frog, Australian Journal of Zoology 56: 179-186",
+              "checked": "2026-12-30"
+            }
+          },
+          {
+            "topic": "predators",
+            "text": "Of five radio-tracked frogs eaten during the study, four were taken by Red-bellied Black Snakes and one by a kookaburra.",
+            "region": "Nullica State Forest near Eden, NSW",
+            "read": "full",
+            "source": {
+              "url": "https://doi.org/10.1071/ZO08077",
+              "title": "Penman, Lemckert & Mahony 2008, Spatial ecology of the giant burrowing frog, Australian Journal of Zoology 56: 179-186",
+              "checked": "2026-12-30"
+            }
+          },
+          {
+            "topic": "shelter",
+            "text": "Outside breeding, frogs were found in dry open forest with little ground vegetation (mostly 25 to 50% cover) and shrubs about 2.5 to 3 m tall, anywhere from lower slopes to ridges, in the catchments of small first and second order creeks. Fewer ground plants and taller shrubs made a site likelier to hold frogs.",
+            "region": "Narooma to the Victorian border, NSW",
+            "read": "full",
+            "source": {
+              "url": "https://doi.org/10.7882/AZ.2005.022",
+              "title": "Penman, Lemckert, Slade & Mahony 2005, Non-breeding habitat requirements of the giant burrowing frog, Australian Zoologist 33: 251-257",
+              "checked": "2026-12-30"
+            }
+          },
+          {
+            "topic": "detection",
+            "text": "Of 17 non-breeding sites, 15 were found by night road surveys and 2 by pitfall traps. Forest roads mostly follow ridges, so frogs living lower on the slopes are largely missed, and many populations may be unrecorded.",
+            "region": "Narooma to the Victorian border, NSW",
+            "read": "full",
+            "source": {
+              "url": "https://doi.org/10.7882/AZ.2005.022",
+              "title": "Penman, Lemckert, Slade & Mahony 2005, Non-breeding habitat requirements of the giant burrowing frog, Australian Zoologist 33: 251-257",
+              "checked": "2026-12-30"
+            }
           }
         ],
         "insights": [
@@ -21127,7 +21171,7 @@
         ]
       },
       "when": {
-        "text": "Nocturnal and very secretive; shelters by day under stones, logs and leaf litter (Australian Museum). Active mostly at night in outdoor enclosures and selected low body temperatures, 18.1 to 23.4 C, in a lab gradient (Llewelyn et al. 2005). Eggs laid in January, hatching in March; pregnant females have been seen lying on warm roads at night (Australian Museum). Feeds in all months (Shine 1980). Records around Sydney (iNaturalist, 390 research-grade within 50 km) are most numerous in Feb, Mar, Apr, not corrected for how many people were out; 49% of 385 timed records were made between 7pm and 5am.",
+        "text": "Nocturnal and very secretive; shelters by day under stones, logs and leaf litter (Australian Museum). Active mostly at night in outdoor enclosures and selected low body temperatures, 18.1 to 23.4 C, in a lab gradient (Llewelyn et al. 2005). Eggs laid in January, hatching in March; pregnant females have been seen lying on warm roads at night (Australian Museum). Feeds in all months, with no drop in winter, and a captive one fed only at night. Of 414 museum crowned snakes (three species pooled), 39% were collected in autumn (March to May) and 17% in winter; adult males peak in late summer and autumn, probably the mating season, and juveniles in autumn after hatching (Shine 1980). Records around Sydney (iNaturalist, 390 research-grade within 50 km) are most numerous in Feb, Mar, Apr, not corrected for how many people were out; 49% of 385 timed records were made between 7pm and 5am.",
         "peakMonths": [
           2,
           3,
@@ -21155,10 +21199,10 @@
       },
       "identification": {
         "features": "Brown to grey above, pink below, with a yellowish crown-shaped marking on the head; vertical pupils (Australian Museum).",
-        "size": "50 to 75 cm (Australian Museum). Females grow much larger than males (Shine 1980). Hatchlings about 16 cm (Australian Museum).",
+        "size": "50 to 75 cm (Australian Museum). Females grow much larger than males: in NSW they average 49 cm snout to vent against 39 cm for males, and the longest measured was 71.5 cm snout to vent (Shine 1980). Hatchlings about 16 cm (Australian Museum).",
         "lookAlikes": []
       },
-      "diet": "Mostly small skinks: in 550 dissected Cacophis (three species), over 70% of prey items were skinks of two genera, Lampropholis and Leiolopisma, with agamid and legless lizards, lizard eggs, blind snakes and small ground frogs also taken; it feeds in all months (Shine 1980). Hunts sleeping lizards by scent, taking them from their night retreats (Australian Museum).",
+      "diet": "Mostly small skinks: in 550 dissected Cacophis (three species), over 70% of prey items were skinks of two genera, Lampropholis and Leiolopisma, with agamid and legless lizards, lizard eggs, blind snakes and small ground frogs also taken; it feeds in all months (Shine 1980). In this species 77% of the prey items were skinks, including Lampropholis, Leiolopisma, Sphenomorphus and young Blue-tongues, plus lizard eggs and a few Tusked Frogs (Shine 1980). Hunts sleeping lizards by scent, taking them from their night retreats (Australian Museum).",
       "conservation": "Not listed. Mildly venomous; rarely bites.",
       "sources": [
         {
@@ -21173,8 +21217,8 @@
         },
         {
           "url": "https://doi.org/10.2307/1444462",
-          "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-          "checked": "2026-12-26"
+          "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+          "checked": "2026-12-30"
         },
         {
           "url": "https://doi.org/10.1071/ZO04037",
@@ -21241,13 +21285,13 @@
         {
           "field": "diet",
           "claim": "Sleeping lizards by scent; also frogs and blind snakes (Australian Museum)",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Shine 1980 dissections (550 Cacophis) quantify it: over 70% Lampropholis and Leiolopisma skinks; frogs and blind snakes minor. Abstract pools three Cacophis species.",
+          "note": "Shine 1980 read in full 30 Dec 2026: 133 prey records across three Cacophis; 77% skinks in C. squamulosus, with lizard eggs, a legless lizard, a blind snake and ground frogs (Adelotus) as minor items.",
           "source": {
             "url": "https://doi.org/10.2307/1444462",
-            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -21279,7 +21323,7 @@
           "claim": "About 50 to 75 cm",
           "status": "full",
           "changed": true,
-          "note": "AM size range 50 to 75 cm confirmed; source now named. Female-larger dimorphism from Shine 1980 abstract.",
+          "note": "AM size range 50 to 75 cm confirmed; source now named. Female-larger dimorphism from Shine 1980 (read in full).",
           "source": {
             "url": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
             "title": "Australian Museum: Golden-crowned Snake",
@@ -21313,13 +21357,13 @@
         {
           "field": "ecology",
           "claim": "Clutch, maturity and breeding cycle",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "Shine 1980 abstract: mean clutch 6.2; males mature at 20 months, females a year later. AM page read in full for 2 to 15 eggs.",
+          "note": "Shine 1980 read in full: mean clutch 6.2 (clutch grows with female size); males mature at 32 cm snout to vent and 20 months, females at 37 cm and 32 months. AM page read in full for 2 to 15 eggs.",
           "source": {
             "url": "https://doi.org/10.2307/1444462",
-            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -21366,8 +21410,8 @@
           "note": "Movement left unchanged; nothing new found.",
           "source": {
             "url": "https://doi.org/10.2307/1444462",
-            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-            "checked": "2026-12-26"
+            "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+            "checked": "2026-12-30"
           }
         },
         {
@@ -21402,10 +21446,10 @@
             "text": "Mean clutch is 6.2 eggs. Yolking starts in autumn, ovulation is in spring, eggs are laid in summer and hatch in autumn.",
             "source": {
               "url": "https://doi.org/10.2307/1444462",
-              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-              "checked": "2026-12-26"
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "breeding",
@@ -21422,10 +21466,10 @@
             "text": "Juveniles grow fast. Males mature in their second spring at about 20 months; females mature a year later.",
             "source": {
               "url": "https://doi.org/10.2307/1444462",
-              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838 (abstract via OpenAlex)",
-              "checked": "2026-12-26"
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "diet-and-prey",
@@ -21640,7 +21684,7 @@
           {
             "text": "It may stay active on milder nights than most snakes, so cool but humid nights are still worth a walk.",
             "strength": "weak",
-            "basedOn": "Low selected body temperatures, 18.1 to 23.4 C, and night activity (Llewelyn et al. 2005, lab, pooled species) and feeding in all months (Shine 1980). These are body temperatures, not air thresholds.",
+            "basedOn": "Low selected body temperatures, 18.1 to 23.4 C, and night activity (Llewelyn et al. 2005, lab, pooled species) and feeding in all months (Shine 1980, read in full). These are body temperatures, not air thresholds.",
             "scoring": true
           },
           {
@@ -34556,10 +34600,10 @@
             "text": "Heavy-bodied blind snakes, including this species, have wide heads and mouths and feed mostly on the brood of large stinging ants (Myrmecia, bull ants and jack jumpers); larger snakes eat larger prey.",
             "source": {
               "url": "https://doi.org/10.2307/1447239",
-              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes, Copeia",
-              "checked": "2026-12-26"
+              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes (Typhlopidae), Copeia 1993: 762-770",
+              "checked": "2026-12-30"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "breeding",
@@ -40020,8 +40064,8 @@
         },
         {
           "url": "https://doi.org/10.1643/ch-04-039r1",
-          "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia (abstract via OpenAlex)",
-          "checked": "2026-12-27"
+          "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia 2004: 919-925",
+          "checked": "2026-12-30"
         },
         {
           "url": "https://doi.org/10.1655/07-082.1",
@@ -40171,13 +40215,13 @@
         {
           "field": "weather",
           "claim": "Chooses hot retreat rocks",
-          "status": "abstract",
+          "status": "full",
           "changed": true,
-          "note": "New: Webb, Pringle and Shine 2004; full text not free (OpenAlex shows a UTS handle but no file).",
+          "note": "Webb, Pringle and Shine 2004 read in full 30 Dec 2026: 24 snakes chose narrow over wide crevices and hot over cold rocks, not shaded over exposed; field rocks used got more sun than random ones.",
           "source": {
             "url": "https://doi.org/10.1643/ch-04-039r1",
-            "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia (abstract via OpenAlex)",
-            "checked": "2026-12-27"
+            "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia 2004: 919-925",
+            "checked": "2026-12-30"
           }
         }
       ],
@@ -40435,12 +40479,12 @@
             "value": "Chooses warm retreat rocks: in the lab it took the hotter rock even when night temperatures differed by under 4 C; winter-caught snakes chose narrow, warm crevices.",
             "effect": "positive",
             "basis": "species",
-            "why": "Field rocks used by snakes got more sun than random rocks. Warm rocks matter most in the cooler months, when it shelters under sun-warmed sandstone.",
-            "read": "abstract",
+            "why": "Field rocks used by snakes got more sun than random rocks under the same canopy cover, because of where the gaps sat against the sun's path; in the lab snakes ignored shade and chose by crevice width and warmth. Warm rocks matter most in the cooler months (April to November at the study site), when it shelters under sun-warmed sandstone near cliff edges (Morton National Park).",
+            "read": "full",
             "source": {
               "url": "https://doi.org/10.1643/ch-04-039r1",
-              "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia (abstract via OpenAlex)",
-              "checked": "2026-12-27"
+              "title": "Webb, Pringle & Shine 2004, How do nocturnal snakes select diurnal retreat sites?, Copeia 2004: 919-925",
+              "checked": "2026-12-30"
             }
           },
           {
@@ -61320,10 +61364,10 @@
             "text": "Australian blindsnakes eat mostly ant larvae and pupae (almost 80% of prey). This slender species took smaller ants, and bigger snakes did not take bigger prey.",
             "source": {
               "url": "https://doi.org/10.2307/1447239",
-              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes (Typhlopidae), Copeia 1993",
-              "checked": "2026-12-26"
+              "title": "Webb & Shine 1993, Dietary habits of Australian blindsnakes (Typhlopidae), Copeia 1993: 762-770",
+              "checked": "2026-12-30"
             },
-            "read": "abstract"
+            "read": "full"
           },
           {
             "topic": "predators",
