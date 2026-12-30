@@ -28,7 +28,7 @@ import { loadTargets, saveTargets } from './targets.js';
 import { toolFold } from './fold.js';
 import { targetIcon, targetMark } from './marks.js';
 import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './status.js';
-import { PEAK_AT, peakingList, seasonStage } from './peaking.js';
+import { PEAK_AT, peakingList, seasonSource, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
 import { regionalContext } from './scoring/regions.js';
@@ -219,7 +219,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
   const shared = !cond.guild
     ? `Uses the shared ${group} pattern: no study or enough records yet to give it its own, so it looks the same as other ${group} without one.`
     : cond.guild.species.length > 1 ? `Shares its curves with the other ${cond.guild.label.toLowerCase()}.` : null;
-  const notes = [shared, cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe, so no score.` : null,
+  const notes = [shared, cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe to be out, whatever the score says.` : null,
     'Curves are estimates from Sydney records and papers. Season is separate.'].filter(Boolean).join(' ');
   const tickNote = el('p', { class: 'meta' });
   const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: ${nowWord}${said.place}.` : null, walks ? 'Thin ticks: your past walks where we expect it, and your finds.' : null].filter(Boolean).join(' '); };
@@ -391,7 +391,8 @@ export function renderIntel(root, data, ctx = {}) {
   }
   // Seasons and condition curves for the start point's region, as its scores
   // use (scoring/regions.js): a mountain frog's year and nights, not Sydney's.
-  const regional = regionalContext(data['regional-profiles'] || [], new Map((data['activity-profiles'] || []).map((x) => [x.id, x])), groupModels);
+  const baseOf = new Map((data['activity-profiles'] || []).map((x) => [x.id, x]));
+  const regional = regionalContext(data['regional-profiles'] || [], baseOf, groupModels);
   const regionNow = () => regional.regionOf(ctx.getStart?.() ?? null);
   const seasonsNow = () => regional.profilesFor(regionNow());
   const modelNow = (group) => regional.modelsFor(regionNow(), localDate()).get(group);
@@ -539,7 +540,7 @@ export function renderIntel(root, data, ctx = {}) {
       ...part('Your targets', list.targets),
       ...part('Also at their best, by night', list.night),
       ...part('Also at their best, by day', list.dusk),
-      el('p', { class: 'meta' }, 'An estimate from Sydney records. Season only, not tonight\'s weather.'));
+      el('p', { class: 'meta' }, 'An estimate: each animal\'s page says what its months come from. Season only, not tonight\'s weather.'));
     card.addEventListener('toggle', () => { state.peakOpen = card.open; });
     return card;
   }
@@ -751,10 +752,7 @@ export function renderIntel(root, data, ctx = {}) {
     fact(TAXON[sp.taxon], sp.group === 'dusk' ? 'day group' : `${sp.group} group`);
     const stage = stageOf(id);
     const months = stage ? section('Best months', monthStrip(stage, nowMonth, { large: true }),
-      el('p', { class: 'meta' }, [
-        `Estimated from Sydney records, corrected for how many people were out looking${p.callingRecordsByMonth ? `, averaged with calling records (${p.callingRecordsByMonth.region})` : ''}. The scores use the same curve.`,
-        stage.borrowed ? 'Few records here, so most of it is borrowed from similar species.' : null
-      ].filter(Boolean).join(' '))) : null;
+      el('p', { class: 'meta' }, `${seasonSource(baseOf.get(id), regionNow())} The scores use the same curve.`)) : null;
     const spots = [...(spotsFor.get(id)?.values() || [])];
     if (ctx.kmTo) spots.sort((a, b) => ctx.kmTo(a) - ctx.kmTo(b)); // nearest to the start point first
     const spotRows = spots.map((s) => {

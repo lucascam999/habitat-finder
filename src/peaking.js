@@ -25,6 +25,48 @@ export function seasonStage(profile, month) {
   return { rel, now, best, stage, borrowed: (profile.records?.total ?? 0) < MIN_RECORDS };
 }
 
+const GROUP_WORD = { dusk: 'day reptiles', gecko: 'geckos', geckos: 'geckos', snake: 'snakes', snakes: 'snakes', frog: 'frogs', frogs: 'frogs' };
+const NONE_YET = 'because its own months are not worked out yet';
+const capital = (s) => s.replace(/^./, (c) => c.toUpperCase());
+
+/** What a species' Australia-wide curve was made from, read from the profile's own `basis`. */
+function baseSource(p) {
+  const b = p.basis || '';
+  if (/^\d+ records \(season weight/.test(b)) {
+    const n = p.records?.total ?? 0;
+    if (!n) return `the usual pattern for animals like it around Sydney, ${NONE_YET}`;
+    return `${n < MIN_RECORDS ? 'the usual pattern for animals like it, with its own few ' : ''}records around Sydney, corrected for how many people were out looking${/calling records/.test(b) ? ', and calling surveys' : ''}`;
+  }
+  if (/left flat/.test(b)) return null;
+  if (/season[^.;]*FrogID|^Season from FrogID/i.test(b)) return 'the months FrogID says it calls';
+  if (/season[^.;]*calling months in the National Recovery Plan|season[^.;]*calling and breeding months/.test(b)) return 'the months published for its calling';
+  const inat = b.match(/season from (?:[\d,]+ )?(?:research-grade )?iNaturalist (?:research-grade )?records in ([A-Z][A-Za-z ]+?)(?= by month)/i);
+  if (inat) return `sightings in ${inat[1]}${/not corrected/.test(b) ? ', not corrected for how many people were out looking' : `, set against all ${b.match(/against all (frog|reptile)/)?.[1] ?? 'frog and reptile'}s reported there`}`;
+  const from = b.match(/borrowed from (?:the )?([^;:,.]+)/i)?.[1];
+  const group = from?.match(/^(\w+) group$/)?.[1];
+  if (/^(?:0 Sydney|\d+) records: (?:can call|hour)/.test(b) && !group) return 'the months published for it';
+  if (/can call at any time of year/.test(b)) return 'the months published for its calling';
+  if (group) return `the usual pattern for ${GROUP_WORD[group] ?? 'animals like it'} around Sydney, ${NONE_YET}`;
+  return from ? `the ${from.replace(/(?<=^| )[a-z]/g, (c) => c.toUpperCase())}, a similar animal, ${NONE_YET}` : 'the few records there are';
+}
+
+/**
+ * One plain sentence or two on where a species' Best months come from. Only
+ * about one in five rests on records around Sydney, so the page must say which
+ * (fact check, 30 Dec 2026).
+ * @param {object} base  the species' activity profile
+ * @param {{label: string, species?: object[]}|null} region  the region in use
+ */
+export function seasonSource(base, region) {
+  const own = region && !region.reference ? region.species?.find((s) => s.id === base.id && s.season) : null;
+  const from = baseSource(base);
+  const frogid = own ? own.seasonBase : base.seasonBase;
+  const add = frogid ? ' Averaged with when people record it on FrogID.' : '';
+  if (own) return `Estimated from ${own.records} records nearby (${region.label}), corrected for how many people were out looking${own.seasonWeight >= 0.75 ? '' : `, and blended with ${from ? from.split(', corrected')[0] : 'a flat year'}`}.${add}`;
+  if (!from) return 'FrogID gives no calling months for it, so every month is shown the same.';
+  return `${capital(`estimated from ${from}`)}.${add}`;
+}
+
 /**
  * The month's list. Targets are always there, whatever their stage, best
  * first. The rest are only species at their best that live at one of the
