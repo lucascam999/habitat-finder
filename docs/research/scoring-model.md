@@ -204,11 +204,25 @@ All these cut-offs are judgement calls about what is worth saying. None of them 
 Under the reasons are three notable species, then the three most likely, then a drop-down with the rest. No species is in both rows. `src/scoring/notable.js` picks the notable ones:
 
 - **Notable** means snakes (not blind snakes), monitors, dragons, native geckos that are not house geckos, blue-tongues and other very large skinks, frogs with a novelty of 0.5 or more, all under 10% of the region's records, and starred targets.
-- **Order**: chance on screen x novelty (how rarely it is recorded) x the square root of how hard it is to find even where it lives. A starred target counts 1.5 times. One snake, one frog and one lizard get a place when each has at least a third of the best one's interest.
+- **Rare first** (Lucas, 31 Dec 2026): the best threatened animal with a chance of 1% or more always leads, unless it is on the life list. Before this, 212 of 1,482 spots had one by night, on a warm damp summer night, that the three photos left out. Being hardly recorded in a region is not enough: that also fits common frogs near its edge.
+- **Order** of the rest: chance on screen x novelty (how rarely it is recorded) x the square root of how hard it is to find even where it lives. A starred target counts 1.5 times. One snake, one frog and one lizard get a place when each has at least a third of the best one's interest.
 - **Life list**: a species already on it is left out while there are new ones. Always three: next come new everyday species, then ones already found. Cane toads and escapees go last.
 - Chances are the real ones, so rare animals show small numbers, and under 1% is said as that.
 
 These are judgement calls too, and change no score.
+
+### Threatened animals known from published surveys (31 Dec 2026)
+
+Lucas asked why the Green and Golden Bell Frog hardly showed at Sydney Olympic Park. iNaturalist hides where threatened animals are, so no rule based on records can lift one, and nothing read the published surveys in their place. It sat at a bare "occasional" and 2% on a good night.
+
+- **Where a survey says what share of its sites held the animal**, that share is the chance it lives beside a walk there (`sitesPct` in `data/published-records.json`): 61% at Sydney Olympic Park and 65% on Kooragang Island in 2018 to 2019 ([West, Wilkinson and Hamer 2019](https://www.nespthreatenedspecies.edu.au/media/kutnmctj/1-4-1-green-and-golden-bell-frog-report_v5.pdf), Table 4, read in full). It is one figure for the whole park: it says nothing about which ponds. Sites were picked as frog ponds and the survey is from 2019, so it is an estimate. The NSW Government still calls it a resident population and released 1,000 more young frogs there in [March 2026](https://www.environment.nsw.gov.au/news/breakthrough-inoculation-trial-gives-green-and-golden-bell-frog-fighting-chance).
+- **Where the animal is only listed for the park** since 2000, a walk with its habitat and ground gets 10% (`IN_PARK`, a judgement call). Before this, many such walks left it out altogether, for example the Broad-headed Snake on most Royal and all Yengo and Morton walks. Most of these stay under 1% to find.
+- Any source that says it may be gone wins, unless it was found later. No habitat on the walk, no change.
+- **Find rate.** The bell frog's 0.16 came from 2 km squares of shifted records, so it meant little. Survey teams found it at about 23% of occupied sites per visit of up to an hour, so 0.41 in two hours (`surveyDetection` in its profile). At Olympic Park one round of the ponds found 58% of the occupied ponds that three rounds did ([Bower et al. 2014](https://doi.org/10.1002/ece3.980)), so this is on the careful side.
+- The same check found one too high: Lane Cove Valley Walk had the bell frog as "possible", from hidden records, though the park's plan says it has not been confirmed in the park. It is now occasional.
+- **Not covered yet**: outside NSW the published records hold very few parks, so a known population there can still read low. Other threatened animals still have find rates from shifted records.
+
+Code: `knownHere` in `scripts/records/park-species.mjs`, `knownAt` in `src/scoring/model.js`.
 
 ### Scores on a spot page (Lucas, 27 Dec 2026)
 

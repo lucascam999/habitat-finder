@@ -96,7 +96,7 @@ export function createScorer(data, opts = {}) {
   function readLists(spots) {
     fileRecords = localRecords(data);
     // What similar habitat nearby supports (23 Dec): science first, records refine.
-    habitatFor = regionalPriors(spots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [], checks: data['spot-habitat'] || [], needs: profileNeeds(data['species-profiles'] || []), everywhere: data.everySpot?.everywhere });
+    habitatFor = regionalPriors(spots, new Map([...fileRecords].map(([id, r]) => [id, recordsFromFile(r)])), data.species || [], { exclude: notFieldTargets(data['species-profiles'] || []), zones: profileZones(data['species-profiles'] || []), routes: data.routes || [], hidden: threatened, known: data['known-here'] || [], regions: data['regional-profiles'] || [], ranges: data['species-ranges'] || [], checks: data['spot-habitat'] || [], needs: profileNeeds(data['species-profiles'] || []), everywhere: data.everySpot?.everywhere });
     runoff = runoffSpots(data['spot-habitat'] || []);
     // Finds beside a walk in the last month or two (scoring/recent.js).
     fresh = recentFinds(data.sightings || [], threatened);

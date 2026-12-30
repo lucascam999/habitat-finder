@@ -1,0 +1,46 @@
+{
+  "$id": "known-here",
+  "title": "Threatened animals known in each spot's park",
+  "description": "Made by scripts/records/sync.mjs from published-records.json (knownHere in scripts/records/park-species.mjs), never edited and not in git. Park or reserve level only: the same for every walk in a park.",
+  "file": {
+    "key": "known"
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "species"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "species": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "chance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "chance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Chance it lives beside a walk there in its own habitat."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
