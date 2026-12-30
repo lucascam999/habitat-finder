@@ -11,7 +11,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BATCH=${BATCH:-150}
-# No new batch after this long: a batch takes about 40 minutes, and the job is stopped at 300.
+# The day's share: SPOTS_A_DAY in sightings-turn.mjs, which says why.
+SHARE=$(node --input-type=module -e "import { SPOTS_A_DAY } from './scripts/sightings-turn.mjs'; console.log(SPOTS_A_DAY)")
+# No new batch after this long: a batch takes about 25 minutes, and the job is stopped at 300.
 LAST_START_MIN=${LAST_START_MIN:-220}
 export SIGHTINGS_TURN="$RUNNER_TEMP/turn.json" HF_DAILY_REFRESH=1
 
@@ -41,7 +43,7 @@ if [ "$(cat "$SIGHTINGS_TURN")" != "[]" ]; then
   save "new spots"
 fi
 done=0
-while [ "$SECONDS" -lt $((LAST_START_MIN * 60)) ] && [ "$done" -lt 1150 ]; do
+while [ "$SECONDS" -lt $((LAST_START_MIN * 60)) ] && [ "$done" -lt "$SHARE" ]; do
   node scripts/sightings-turn.mjs --out "$SIGHTINGS_TURN" --count "$BATCH" --before-today
   [ "$(cat "$SIGHTINGS_TURN")" != "[]" ] || break
   node scripts/sightings-feed.mjs
