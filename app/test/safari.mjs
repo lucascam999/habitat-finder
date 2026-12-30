@@ -2,7 +2,7 @@
 // and keeps a picture and a few measurements of each screen. It judges little:
 // look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder>
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 
 const [url, sim, out] = process.argv.slice(2);
@@ -47,6 +47,20 @@ async function press(label, ms = 6000) {
     await wait(500);
   }
 }
+/** Answers the phone's own question when it comes, and says what it asked. */
+async function answer(buttons, ms) {
+  for (const end = Date.now() + ms; Date.now() < end; await wait(1000)) {
+    const has = await call('POST', `${S}/execute/sync`, { script: 'mobile: alert', args: [{ action: 'getButtons' }] }).catch(() => null);
+    if (!has) continue;
+    note({ asked: await call('GET', `${S}/alert/text`).catch(() => ''), has });
+    await photo('question');
+    const buttonLabel = buttons.find((x) => has.includes(x)) ?? has[0];
+    await call('POST', `${S}/execute/sync`, { script: 'mobile: alert', args: [{ action: 'accept', buttonLabel }] });
+    await wait(1500);
+    return true;
+  }
+  return false;
+}
 let top = 0; // where the page starts on the glass
 /** Learns that from one real touch, which the page reports back. */
 async function measure() {
@@ -83,10 +97,12 @@ const look = () => js(`
   const wide = [...document.querySelectorAll('main *, dialog *, .help *, #welcome *')].filter((n) => { const r = n.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 1) return false; for (let p = n.parentElement; p; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX) && p.id !== 'sheet') return false; return true; }).slice(0, 5).map((n) => n.tagName + '.' + n.className);
   return { inner: [innerWidth, innerHeight], screen: [screen.width, screen.height], scale: vv.scale, offset: [vv.offsetLeft, vv.offsetTop, vv.height], pageX: scrollX, docWide: document.documentElement.scrollWidth, small, wide, view: document.body.dataset.view, hash: location.hash, errors: window.__seen || [] };`);
 let n = 0;
-async function shot(name) {
+async function photo(name) {
   n += 1;
-  const file = `${out}/${String(n).padStart(2, '0')}-${name}.png`;
-  try { execFileSync('xcrun', ['simctl', 'io', sim, 'screenshot', file], { stdio: 'ignore' }); } catch (e) { note({ noPicture: name, why: e.message }); }
+  try { execFileSync('xcrun', ['simctl', 'io', sim, 'screenshot', `${out}/${String(n).padStart(2, '0')}-${name}.png`], { stdio: 'ignore' }); } catch (e) { note({ noPicture: name, why: e.message }); }
+}
+async function shot(name) {
+  await photo(name);
   try { note({ shot: `${n}-${name}`, ...(await look()) }); } catch (e) { note({ shot: name, noLook: e.message }); }
 }
 /** One thing a person would do. A failure is noted and the rest goes on. */
@@ -118,11 +134,6 @@ try {
   await shot('welcome');
   await measure();
   note({ has: await js(`return { ua: navigator.userAgent, worker: 'serviceWorker' in navigator, offscreen: typeof OffscreenCanvas, wake: 'wakeLock' in navigator, share: typeof navigator.share, unzip: typeof DecompressionStream, geo: 'geolocation' in navigator, watcher: typeof CloseWatcher, idle: typeof requestIdleCallback, insets: getComputedStyle(document.body, '::before').height }`) });
-  await step('welcome-gps-asks', () => tap('#welcome button', 'my location'), 2500);
-  await step('welcome-gps-asks-again', () => native(() => press('Allow While Using App')), 1500);
-  await step('welcome-gps-done', () => native(() => press('Allow')), 5000);
-  note({ start: await js('return document.getElementById("place-btn").textContent') });
-  await step('welcome-again', async () => { await js('localStorage.clear()'); await openPage(url); }, 1000);
   await step('welcome-typing', async () => { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); });
   await step('welcome-picked', () => tap('#welcome button', 'Katoomba'), 6000);
   await step('today', () => tab('tonight'), 8000);
@@ -142,12 +153,15 @@ try {
   await step('me-log', () => tap('[data-me-pane="walks"]'), 2000);
   await step('me-settings', () => tap('[data-me-pane="settings"], #tab-me button', 'settings'), 2000);
   await step('intel', () => tab('intel'), 2500);
+  await js(`const rule = document.createElement('style'); rule.textContent = arguments[0]; document.head.append(rule)`, /@supports \(-webkit-touch-callout[\s\S]*?\n}/.exec(readFileSync('src/polish.css', 'utf8'))[0]);
   await step('intel-typing', async () => { await tap('#tab-intel .in-search'); await type('#tab-intel .in-search', 'python'); });
   await step('intel-species', () => tap('#tab-intel a, #tab-intel li button', 'python'), 4000);
   await step('search', async () => { await tab('tonight'); await tap('#search-btn'); await type('.find-top input', 'Blackheath'); }, 1500);
   await step('search-shut', () => tap('.find-top button'), 1000);
   await step('place', () => tap('#place-btn'), 1500);
-  await step('place-gps', () => tap('[data-start="gps"], [data-start]', 'gps'), 6000);
+  await step('place-gps', () => tap('[data-start="gps"], [data-start]', 'gps'), 1000);
+  await step('place-gps-answered', () => native(async () => { while (await answer(['Allow While Using App', 'Allow'], 45000)); }), 6000);
+  note({ start: await js('return document.getElementById("place-btn").textContent') });
   await step('help', () => tap('#help-btn'), 1000);
   await step('help-shut', () => tap('#help .help-x'), 800);
   await step('offline', () => tap('#offline-btn, .topbar button[aria-label*="ffline"], .topbar button[aria-label*="ownload"]'), 3000);

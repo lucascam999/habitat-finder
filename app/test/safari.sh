@@ -15,14 +15,6 @@ echo "$NAME" | tee "$OUT/phone.txt"
 xcrun simctl boot "$SIM"
 xcrun simctl bootstatus "$SIM" -b > /dev/null
 xcrun simctl location "$SIM" start --speed=1 --interval=5 - <<< $'-33.8688,151.2093\n-33.8689,151.2093' || true # a latitude starting with - reads as an option
-# First as it opens by itself, with nobody driving: Safari's own bars and questions show.
-xcrun simctl openurl "$SIM" "$URL"
-# A borrowed Mac can take minutes over the first one: a black screen makes a tiny picture.
-for i in $(seq 1 30); do
-  sleep 8; xcrun simctl io "$SIM" screenshot "$OUT/00-opened.png" 2> /dev/null
-  [ "$(stat -f %z "$OUT/00-opened.png")" -gt 150000 ] && break
-done
-sleep 30; xcrun simctl io "$SIM" screenshot "$OUT/00-opened-later.png"
 # Appium drives Safari with the phone's own touches. Kept out of the repo: only this check uses it.
 LOG="$PWD/$OUT/appium.log"
 export APPIUM_HOME=/tmp/appium
