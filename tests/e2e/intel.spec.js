@@ -272,6 +272,27 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await expect(rows).toHaveCount(3);
 });
 
+test('filters that are on come first in the row', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openIntel(page);
+  await page.locator('[data-fold="intel"] > summary').click();
+  const row = page.locator('#tab-intel [aria-label="Filters"]');
+  const order = () => row.locator('.chip').evaluateAll((all) => all.map((b) => b.dataset.filter));
+  // Near start point is on from the start.
+  expect(await order()).toEqual(['spots', 'active', 'targets', 'life', 'notseen']);
+  // One picked at the far end moves to the front, and the row goes back to its start.
+  await row.locator('[data-filter="notseen"]').click();
+  expect(await order()).toEqual(['notseen', 'spots', 'active', 'targets', 'life']);
+  expect(await row.evaluate((n) => n.scrollLeft)).toBe(0);
+  await expect(row.locator('[data-filter="notseen"]')).toBeFocused();
+  // Picking its opposite swaps the two; switching one off sends it back to its place.
+  await row.locator('[data-filter="life"]').click();
+  expect(await order()).toEqual(['life', 'spots', 'active', 'targets', 'notseen']);
+  await row.locator('[data-filter="life"]').click();
+  await row.locator('[data-filter="spots"]').click();
+  expect(await order()).toEqual(['active', 'targets', 'life', 'notseen', 'spots']);
+});
+
 test('escaped pets are not listed', async ({ page }) => {
   await openIntel(page);
   await expect(page.locator('#tab-intel [data-species-id="bandy-bandy"]')).toHaveCount(1);
