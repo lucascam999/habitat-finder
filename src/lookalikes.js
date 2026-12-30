@@ -54,7 +54,8 @@ function framed(sp, photo, { focus, ring }) {
   return box;
 }
 
-function side(sp, s, photos) {
+/** One side of a comparison: the photo, the name and what to look for. Also used by the quiz (quiz.js). */
+export function side(sp, s, photos) {
   const at = photos?.findIndex((x) => x.photoId === s.photoId) ?? -1;
   const photo = photos?.[at];
   const open = photo && el('button', { type: 'button', class: 'lk-open', 'aria-label': `${sp.commonName}. See the whole photo` }, framed(sp, photo, s));

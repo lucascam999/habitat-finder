@@ -856,3 +856,57 @@ test('the species number by the place name follows the distance and is the one i
   await expect(page.locator('#tab-intel')).toContainText(`${wide} of `);
   await expect(top).toHaveText(`${wide} species`);
 });
+
+test('Name that herp: ten photos, a miss shows both animals, back keeps the place', async ({ page }) => {
+  await openIntel(page);
+  await page.getByRole('button', { name: /^Name that herp/ }).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Name that herp');
+  const names = page.locator('.qz-name');
+  let missed = 0;
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.locator('.qz-count')).toHaveText(`${i} of 10`);
+    await expect(names).toHaveCount(4);
+    // Nothing gives the answer away, and every name is on the screen.
+    await expect(page.locator('.qz-photo img')).toHaveAttribute('alt', 'The animal to name');
+    await expect(names.last()).toBeInViewport({ ratio: 1 });
+    const picked = await names.first().getAttribute('data-name');
+    await names.first().click();
+    await expect(page.locator('.qz-name.right')).toHaveCount(1);
+    const wrong = await page.locator('.qz-name.wrong').count();
+    missed += wrong;
+    await expect(page.locator('.qz-why figure')).toHaveCount(wrong ? 2 : 0);
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('hf.herpQuiz.v1')));
+    const id = await page.locator('.qz-name.right').getAttribute('data-name');
+    expect(kept[id][0] > 0).toBe(!wrong);
+    if (wrong) expect(kept[id][2]).toBe(picked);
+    await page.locator('.qz-next').click();
+  }
+  const score = `${10 - missed} of 10`;
+  await expect(page.locator('.qz-score')).toHaveText(score);
+  if (missed) {
+    await page.locator('[data-quiz-id]').first().click();
+    await expect(page.locator('.in-tabs')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('.qz-score')).toHaveText(score);
+  }
+  await page.getByRole('button', { name: 'Another 10' }).click();
+  await expect(page.locator('.qz-count')).toHaveText('1 of 10');
+  await page.getByRole('button', { name: '\u2039 Intel' }).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText('Intel');
+  // A refresh, or a link, opens on it.
+  await page.goto('/index.html#quiz');
+  await page.reload();
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await expect(names).toHaveCount(4);
+});
+
+test('Name that herp says so when no photo will load', async ({ page }) => {
+  await openIntel(page);
+  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ status: 200, contentType: 'image/png', body: 'not a picture' }));
+  await page.getByRole('button', { name: /^Name that herp/ }).click();
+  await expect(page.locator('.qz')).toContainText('The photos need signal');
+  await page.unroute(/inaturalist-open-data/);
+  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator('.qz-name')).toHaveCount(4);
+});

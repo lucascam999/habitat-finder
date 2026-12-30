@@ -24,7 +24,7 @@ const PHONE = new Set(['hf.theme.v1', 'hf.tipTicks.v1', 'hf.phone.v1', 'hf-place
 /** Personal, but not worth a warning: fetched again, or only the last places searched. */
 const REFETCHED = new Set(['hf.inatLife.v1', 'hf.inatFinds.v1', 'hf.findWeather.v1', 'hf.inatWalks.v1', 'hf.walkWeather.v1', 'hf-tonight-saved', 'hf.startPlaces.v1', 'hf.joinedWalks.v1', 'hf.sharing.v1', FROGID_CHECK_KEY, STATE_KEY]);
 /** Personal settings saved online with the account, beside the walks. */
-export const PROFILE_KEYS = ['hf.home.v1', 'hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', MY_STOPS_KEY, 'hf.walkLearning.v1', 'hf.shareName.v1', FROGID_USER_KEY, FROGID_KEY];
+export const PROFILE_KEYS = ['hf.home.v1', 'hf.inatUser.v1', TARGETS_KEY, 'hf.savedSpots.v1', 'hf.inatWalkOf.v1', 'hf.inatWalkPicks.v1', 'hf.inatSpotOf.v1', 'hf.recce.v1', MY_STOPS_KEY, 'hf.walkLearning.v1', 'hf.shareName.v1', FROGID_USER_KEY, FROGID_KEY, 'hf.herpQuiz.v1'];
 
 const keysOf = (store) => Array.from({ length: store.length }, (_, i) => store.key(i));
 const personal = (store) => keysOf(store).filter((k) => /^hf[.-]/.test(k) && !PHONE.has(k) && !k.startsWith(PREFIX));
