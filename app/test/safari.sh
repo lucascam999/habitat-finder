@@ -14,7 +14,7 @@ print(d["udid"], r.split(".")[-1], d["name"])')
 echo "$NAME" | tee "$OUT/phone.txt"
 xcrun simctl boot "$SIM"
 xcrun simctl bootstatus "$SIM" -b > /dev/null
-xcrun simctl location "$SIM" set -- -33.8688,151.2093 || xcrun simctl location "$SIM" set "-33.8688,151.2093" || true
+xcrun simctl location "$SIM" start --speed=1 --interval=5 - <<< $'-33.8688,151.2093\n-33.8689,151.2093' || true # a latitude starting with - reads as an option
 # First as it opens by itself, with nobody driving: Safari's own bars and questions show.
 xcrun simctl openurl "$SIM" "$URL"
 # A borrowed Mac can take minutes over the first one: a black screen makes a tiny picture.
@@ -27,6 +27,9 @@ sleep 30; xcrun simctl io "$SIM" screenshot "$OUT/00-opened-later.png"
 LOG="$PWD/$OUT/appium.log"
 export APPIUM_HOME=/tmp/appium
 mkdir -p "$APPIUM_HOME" && (cd "$APPIUM_HOME" && npm init -y > /dev/null && npm install --silent --no-fund --no-audit appium@4.2.0 appium-xcuitest-driver@13.17.3)
+# Its helper on the phone, already built: building it here takes a borrowed Mac over 10 minutes.
+(cd "$APPIUM_HOME" && npx appium driver run xcuitest download-wda -- --kind=sim --platform=iOS --outdir=/tmp/wda)
+WDA="$(find /tmp/wda -maxdepth 3 -name '*.app' | head -1)"; export WDA; echo "helper: $WDA"
 (cd "$APPIUM_HOME" && npx appium --port 5555 --log-level error:info --log "$LOG" > /dev/null) & DRIVER=$!
 trap 'kill $DRIVER || true' EXIT
 for _ in $(seq 1 60); do curl -sf http://127.0.0.1:5555/status > /dev/null && break; sleep 2; done

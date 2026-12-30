@@ -22,8 +22,12 @@ concurrency:
 
 jobs:
   safari:
-    runs-on: macos-26-intel
-    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -33,6 +37,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: iphone-safari
+          name: iphone-safari-${{ matrix.mac }}
           path: shots
           retention-days: 14
