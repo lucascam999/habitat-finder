@@ -40,14 +40,15 @@ function sections({ spotCount, speciesCount, warnings }) {
       list([
         ['Percentages', 'are the chance of finding at least one in about 2 hours of looking. Frogs 40% means about 4 trips in 10 would find a frog.'],
         ['Good, Fair or Poor', 'on Today and Plan is about the day or night across your whole area, not one spot. It compares it with past years.'],
-        ['Colours', 'go from red (don\u2019t bother) to green (go) and follow the score: 80 or more is Definitely go, 60 Good, 40 Fair, 20 Poor. Pick one animal and it gets its own score out of 100, with its chance beside it.']]),
+        ['Colours', 'go from red (don\u2019t bother) to green (go) and follow the score: 80 or more is Definitely go, 60 Good, 40 Fair, 20 Poor. Pick one animal and it gets its own score out of 100, with its chance beside it.'],
+        ['120 species', 'under the place name, or beside a spot or region, is how many kinds could live there, day and night, all year. It counts those on record and those the habitat suits, so nobody finds them all.']]),
       p('To see why a spot scored what it did, open it and tap any of its scores. They are all estimates, never a guarantee.')]],
     ['tabs', 'What each tab does', () => [list([
       ['Map', 'The best spots near you, numbered. The switch under Filter goes between day and night. Tap the coloured bush to see what grows there.'],
       ['Today', 'Every spot near you ranked for today, and the best time to go. Some are walks. Others are road cruises: a slow drive at night or on a warm day, looking for animals on the road.'],
       ['Plan', 'The same for each of the next 7 days.'],
       ['Explore', 'Places further away that are worth a trip, when to go and what lives there.'],
-      ['Me', 'Your saved spots, your walks, your targets (animals you most want to find) and your life list (every kind you have found).'],
+      ['Me', 'Your saved spots, your walks, your targets (animals you most want to find) and your life list (every kind you have found). A blue tick beside a name means you have seen it.'],
       ['Intel', `A guide to ${speciesCount} kinds of frogs, snakes, lizards and turtles: photos, lookalikes and how to find each one. Nocturnal means active at night, diurnal by day, and crepuscular around dusk and dawn.`]])]],
     ['find', 'How do I...', () => [list([
       ['Find a spot by name?', 'Tap the magnifying glass at the top and type a name, suburb, park or animal. It looks through every spot, however far away.'],
@@ -84,7 +85,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ', ', link('https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts', 'National Parks SA'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
       el('li', {}, el('b', {}, 'Maps and tracks'), ' ', link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), ', NSW, Victorian, Queensland, South Australian, Tasmanian, ACT and Western Australian governments (creeks, tracks and fire trails), Geoscience Australia (hills)'),
       el('li', {}, el('b', {}, 'Animal facts'), ' Museums and published studies, linked on each animal\u2019s page in Intel')),
-      p(`${spotCount} spots so far, in NSW, the ACT, Victoria, Queensland, South Australia and Western Australia.`)]],
+      p(`${spotCount} spots so far, in NSW, the ACT, Victoria, Queensland, South Australia, Tasmania and Western Australia.`)]],
     ['privacy', 'Your privacy', () => [
       p('You can look around without an account. Your home stays on this phone until you log in.'),
       p('Recording walks needs an account. Your walks, photos, targets, saved spots and home are kept with it, and logging out clears them from the phone.'),

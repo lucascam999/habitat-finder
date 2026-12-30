@@ -70,6 +70,11 @@ test('a snake says how venomous it is right under its name, and a frog does not'
   await openIntel(page, '#species=diamond-python');
   await page.reload();
   await expect(note).toContainText('Not venomous');
+  // One line, opened by a tap, and the tabs are on the first screen (Lucas, 31 Dec 2026).
+  await expect(note.locator('.in-venom-aid')).toBeHidden();
+  await expect(page.locator('#tab-intel .in-tabs')).toBeInViewport();
+  await note.locator('summary').click();
+  await expect(note.locator('.in-venom-aid')).toContainText('call 000');
   await openIntel(page, '#species=red-crowned-toadlet');
   await page.reload();
   await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
@@ -93,6 +98,7 @@ test('Find out more in the venom note goes to Venom and fangs on the same page',
   await expect(part.locator('.in-fang').last()).toContainText('Coastal Taipan');
   await openIntel(page, '#species=diamond-python');
   await page.reload();
+  await page.locator('#tab-intel .in-venom summary').click(); // one line until opened
   await page.getByRole('button', { name: 'Find out more' }).click();
   await expect(part.locator('h4').last()).toHaveText('How it catches food');
   await expect(part.locator('.in-fang')).toHaveCount(0);
@@ -135,6 +141,14 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   // Studied facts kept apart from our estimates, and fire response where a study gives one.
   const lives = page.locator('#tab-intel .in-sec', { has: page.getByRole('heading', { name: 'How it lives', includeHidden: true }) });
   await expect(lives.locator('h4')).toHaveText(['Food', 'Breeding', 'Shelter', 'Getting around', 'How often it is seen', 'After a fire', 'What this suggests our estimate']);
+  // Headings that open one at a time.
+  await page.locator('[data-intel-pane="about"]').click();
+  await expect(lives.locator('details[open]')).toHaveCount(0);
+  await lives.getByText('Food', { exact: true }).click();
+  await lives.getByText('Shelter', { exact: true }).click();
+  await expect(lives.locator('details[open]')).toHaveCount(1);
+  await expect(page.locator('#tab-intel .in-src li').first()).toBeHidden();
+  await expect(page.locator('#tab-intel')).not.toContainText('Activity class');
   await expect(page.locator('#tab-intel')).not.toContainText('abstract');
   await expect(page.locator('#tab-intel')).toContainText('Sources');
   expect(page.url()).toContain('#species=red-crowned-toadlet');
@@ -248,13 +262,9 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await page.locator('#tab-intel [data-filter="targets"]').click();
   await expect(rows).toHaveCount(2);
   await page.locator('#tab-intel [data-filter="targets"]').click();
-  // Walks in the data put Broad-tailed Gecko on the life list; the count opens the full list.
-  await page.locator('#tab-intel .in-lifecount').click();
-  await expect(page.locator('#tab-intel h2')).toHaveText('Life list');
-  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
-  await page.getByRole('button', { name: 'Back to all species' }).click();
+  // Walks in the data put Broad-tailed Gecko on the life list. The full list is on Me.
   await page.locator('#tab-intel [data-filter="life"]').click();
-  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.locator('#tab-intel [data-filter="notseen"]').click();
   await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toHaveCount(0);
@@ -339,7 +349,7 @@ test('day or night and habitat narrow the list', async ({ page }) => {
   const rows = page.locator('#tab-intel .in-list [data-species-id]');
   const all = await rows.count();
   await page.locator('[data-pick="active"]').selectOption('nocturnal');
-  await expect(page.locator('[data-fold="intel"] > summary')).toHaveText('Filter and sort (1 on)');
+  await expect(page.locator('[data-fold="intel"] > summary')).toHaveText('Filter (1 on)');
   await expect(rows.filter({ hasText: 'Diurnal' })).toHaveCount(0);
   const night = await rows.count();
   expect(night).toBeGreaterThan(0);
@@ -398,7 +408,8 @@ test('a friend sets their own iNaturalist username in Me: their list, not Lucas\
   // Remembered on the phone after a reload; Intel agrees.
   await page.reload();
   await openIntel(page);
-  await expect(page.locator('#tab-intel .in-lifecount b')).toHaveText('1');
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('common eastern froglet');
+  await expect(page.locator('#tab-intel [data-species-id="common-eastern-froglet"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Me' }).click();
   await expect(me.locator('.me-head')).toContainText('@Test_Friend');
   await me.getByRole('button', { name: 'Settings' }).click();
@@ -586,13 +597,13 @@ test('conditions chart: iNaturalist finds are plotted with the weather at their 
   await expect(page.locator('.cc-walk')).toHaveCount(0);
 });
 
-test('peaking this month: shut at first, targets first with their stage, opens a species', async ({ page }) => {
+test('what to find this month, peaking: shut at first, targets first with their stage, opens a species', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-24T09:00:00Z'));
   await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['golden-crowned-snake', 'leaf-green-tree-frog'])));
   await openIntel(page);
   const card = page.locator('#tab-intel .pk-card');
-  await expect(card.locator('summary')).toContainText('Peaking in December');
-  await expect(card.locator('summary')).toContainText('Your targets at their best: Leaf Green Tree Frog');
+  await expect(card.locator('summary')).toContainText('What to find in December');
+  await expect(card.locator('summary')).toContainText('are at their best.');
   await expect(card.locator('[data-peak-id]').first()).toBeHidden();
   const listHead = page.getByRole('heading', { name: 'Species list' });
   await expect(listHead).toBeHidden();
@@ -601,11 +612,12 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   const adder = await bars('#tab-intel [data-species-id="southern-death-adder"]');
   expect(adder).toBe('Best months: January, February');
   await page.locator('#tab-intel .tool-fold > summary').click();
-  await page.getByRole('button', { name: 'Peaking now' }).click();
+  await page.locator('[data-filter="active"]').click();
   await expect(page.locator('#tab-intel [data-species-id="leaf-green-tree-frog"]')).toBeVisible();
   await expect(page.locator('#tab-intel [data-species-id="southern-death-adder"]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Peaking now' }).click();
+  await page.locator('[data-filter="active"]').click();
   await card.locator('summary').click();
+  await card.getByRole('button', { name: 'Peaking now' }).click();
   // Open, a clear break shows where the full list starts.
   await expect(listHead).toBeVisible();
   const rows = card.locator('[data-peak-id]');
@@ -619,6 +631,41 @@ test('peaking this month: shut at first, targets first with their stage, opens a
   expect(new Set(ids).size).toBe(ids.length);
   await rows.nth(1).click();
   await expect(page.locator('#tab-intel h2')).toHaveText('Golden-crowned Snake');
+  await page.goBack();
+  await expect(rows.first()).toBeVisible();
+});
+
+test('new for you: animals not seen, best walk and weather; nothing threatened is tied to a walk', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-24T09:00:00Z'));
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['giant-burrowing-frog', 'thick-tailed-gecko'])));
+  await openIntel(page);
+  const card = page.locator('#tab-intel .pk-card');
+  await expect(card.locator('summary')).toContainText('is your best chance of a new one');
+  await card.locator('summary').click();
+  const rows = card.locator('[data-new-id]');
+  await expect(rows.first()).toBeVisible();
+  const ids = () => rows.evaluateAll((n) => n.map((x) => x.dataset.newId));
+  const life = ['striped-marsh-frog', 'red-crowned-toadlet', 'leaf-green-tree-frog', 'broad-tailed-gecko', 'water-dragon']; // seen on his walks
+  await card.getByRole('button', { name: /^Show \d+ more$/ }).click();
+  const all = await ids();
+  expect(all.length).toBeGreaterThan(8);
+  expect(all.filter((id) => life.includes(id))).toEqual([]);
+  expect(new Set(all).size).toBe(all.length);
+  // Sorted by chance, and the summary names the first.
+  const pcts = (await card.locator('ul').first().locator('.nx-pct').allTextContents()).map(parseFloat);
+  expect(pcts).toEqual([...pcts].sort((a, b) => b - a));
+  const secret = card.locator('li', { has: page.locator('[data-new-id="giant-burrowing-frog"]') });
+  await expect(secret.locator('.nx-park')).toBeVisible();
+  await expect(secret.locator('[data-new-walk]')).toHaveCount(0);
+  // The row opens the animal, the walk opens the walk, and both come back to the open box.
+  await rows.nth(1).click();
+  await expect(page.locator('#tab-intel h2')).toHaveText(await page.evaluate(async (id) => (await (await fetch('data/species.json')).json()).species.find((s) => s.id === id).commonName, all[1]));
+  await page.goBack();
+  await expect(rows.first()).toBeVisible();
+  const walk = card.locator('[data-new-walk]').first();
+  const spot = await walk.getAttribute('data-new-walk');
+  await walk.click();
+  await expect(page).toHaveURL(new RegExp(`#spot=${spot}$`));
   await page.goBack();
   await expect(rows.first()).toBeVisible();
 });
@@ -682,7 +729,7 @@ const listNames = (page) => page.locator('#tab-intel .in-list:not(.pk-card *) .i
 test('swiping a species page goes through the list as it is filtered and sorted', async ({ page }) => {
   await openIntel(page);
   await page.locator('#tab-intel .in-groups').getByRole('button', { name: 'Snakes' }).click();
-  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.locator('#tab-intel summary').filter({ hasText: /^Filter/ }).click();
   await page.getByLabel('Sort species by').selectOption('family');
   const names = await listNames(page);
   expect(names.length).toBeGreaterThan(12);
@@ -700,11 +747,19 @@ test('swiping a species page goes through the list as it is filtered and sorted'
   await expect(page.locator('.swipe-page')).toHaveCount(0);
   await swipe(80, y, 260);
   await expect(openName(page)).toHaveText(names[0]);
+  // A busy phone hands over a whole quick swipe as one move.
+  await swipe(330, y, -260, 0, { steps: 1 });
+  await expect(openName(page)).toHaveText(names[1]);
+  await swipe(80, y, 260, 0, { steps: 1 });
+  await expect(openName(page)).toHaveText(names[0]);
   // Nothing before the first: it springs back. Nor does a small nudge or a scroll turn the page.
   await swipe(80, y, 260);
   await swipe(330, y, -60, 0, { hold: 200 });
   await swipe(330, y, -120, -300);
   await page.waitForTimeout(400);
+  await page.locator('#sheet').evaluate(async (s) => {
+    for (let at = -1, still = 0; still < 12; still = s.scrollTop === at ? still + 1 : 0, at = s.scrollTop) await new Promise(requestAnimationFrame);
+  });
   await expect(openName(page)).toHaveText(names[0]);
   await expect(page.locator('.swipe-page')).toHaveCount(0);
   // Quickly, several in a row, without waiting for each to land.
@@ -715,6 +770,20 @@ test('swiping a species page goes through the list as it is filtered and sorted'
   await page.goBack();
   await expect(page.getByRole('searchbox', { name: 'Search species' })).toBeVisible();
   await expect(page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(12)).toBeInViewport({ ratio: 1 });
+});
+
+test('a swipe while the page still glides from a scroll turns the page, and a second scroll does not', async ({ page }) => {
+  await openIntel(page);
+  const names = await listNames(page);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(2).click();
+  await expect(openName(page)).toHaveText(names[2]);
+  const swipe = await finger(page);
+  await swipe(200, 700, 0, -250, { steps: 5 });
+  await swipe(200, 700, 10, -250, { steps: 5 });
+  await swipe(340, 560, -270);
+  await expect(openName(page)).toHaveText(names[3]);
+  await expect(page.locator('.swipe-page')).toHaveCount(0);
+  await expect.poll(() => page.locator('#sheet').evaluate((s) => s.scrollTop)).toBe(0);
 });
 
 test('photos keep their own swipe, and arrow keys turn the page', async ({ page }) => {
@@ -739,7 +808,7 @@ test('photos keep their own swipe, and arrow keys turn the page', async ({ page 
 test('swiping from a target goes through the targets, also after taking one off', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['bandy-bandy', 'southern-death-adder', 'golden-crowned-snake'])));
   await openIntel(page);
-  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.locator('#tab-intel summary').filter({ hasText: /^Filter/ }).click();
   await page.locator('[data-filter="targets"]').click();
   const names = await listNames(page);
   expect(names.length).toBeGreaterThan(2);
@@ -751,4 +820,24 @@ test('swiping from a target goes through the targets, also after taking one off'
   await expect(openName(page)).toHaveText(names[1]);
   await swipe(330, 600, -260);
   await expect(openName(page)).toHaveText(names[2]);
+});
+
+test('the species number by the place name follows the distance and is the one in Intel @site', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  const top = page.locator('.place-species');
+  await expect(top).toHaveText(/^\d+ species$/);
+  const number = async () => parseInt(await top.textContent(), 10);
+  const before = await number();
+  await page.locator('#place-btn').click();
+  // While the slider is still moving, before it is let go.
+  await page.locator('#radius-slide').evaluate((s) => { s.value = '100'; s.dispatchEvent(new Event('input')); });
+  await expect(page.locator('.km-species')).toHaveText(/^\d+ species possible within 100 km$/);
+  const wide = await number();
+  expect(wide).toBeGreaterThan(before);
+  await page.locator('#radius-slide').evaluate((s) => s.dispatchEvent(new Event('change')));
+  await page.locator('#place-btn').click();
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await expect(page.locator('#tab-intel')).toContainText(`${wide} of `);
+  await expect(top).toHaveText(`${wide} species`);
 });

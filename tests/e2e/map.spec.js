@@ -112,14 +112,14 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#map-info')).toContainText('No spots match');
   await page.locator('[data-toggle="effort"] [data-value="any"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
-  await expect(page.locator('#map-info')).toContainText('road cruise, night, any difficulty');
+  await expect(page.locator('#map-info')).toContainText('road cruises only');
   // Snakes only: the made-up cruise has a frog at night and a snake by day only.
   await page.locator('[data-toggle="group"] [data-value="snakes"]').click();
   await expect(box).toHaveAttribute('data-spot-count', '0');
   await page.locator('[data-filter-done]').click();
   await when('day').click();
   await expect(box).toHaveAttribute('data-spot-count', '1');
-  await expect(page.locator('#map-info')).toContainText('snakes, road cruise, day');
+  await expect(page.locator('#map-info')).toContainText('Top 10 today within 30 km: snakes, road cruises only');
   // Frogs by day: it says why there are none.
   await page.locator('#filter-btn').click();
   await page.locator('[data-toggle="group"] [data-value="frogs"]').click();
@@ -145,9 +145,9 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   });
   const fills = async () => { await expect.poll(ringShare).toBeGreaterThan(0.75); await expect.poll(ringShare).toBeLessThan(0.95); };
   await fills();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 30 km');
   await slide.evaluate((n) => n.dispatchEvent(new Event('change', { bubbles: true })));
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 47 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 47 km');
   await expect(page.locator('.hf-ring-handle')).toHaveText('47 km');
   // A real drag to the end stops at 100 km, and the panel stays open.
   const track = await slide.boundingBox();
@@ -155,9 +155,9 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.mouse.down();
   await page.mouse.move(track.x + track.width + 40, track.y + track.height / 2, { steps: 4 });
   await page.mouse.up();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 100 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 100 km');
   await slide.press('Home');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 1 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 1 km');
   await fills();
 
   // Or type it (Lucas, 27 Dec): the ring and slider follow, Done sets it.
@@ -166,14 +166,14 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await page.keyboard.type('35');
   await expect(page.locator('.hf-ring-handle')).toHaveText('35 km');
   await expect(slide).toHaveValue('35');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 1 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 1 km');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 35 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 35 km');
   // Too far stops at 100. Empty or Escape changes nothing.
   await typed.fill('250');
   await typed.press('Enter');
   await expect(typed).toHaveValue('100');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 100 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 100 km');
   await typed.fill('');
   await typed.press('Enter');
   await expect(typed).toHaveValue('100');
@@ -186,19 +186,18 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await typed.fill('60');
   await page.locator('#map').click({ position: { x: 200, y: 560 } });
   await expect(page.locator('#start-panel')).toBeHidden();
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 60 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 60 km');
   await fills();
   await page.locator('#place-btn').click();
   await page.locator('#place-btn').click();
   await expect(page.locator('#start-panel')).toBeHidden();
 
   await page.locator('#layers-btn').click();
-  await expect(page.locator('#layers-panel')).toContainText('Wetland / creek');
-  await expect(page.locator('#layers-panel')).toContainText('Grassy woodland');
-  await expect(page.locator('#layers-panel')).toContainText('Spinifex');
   await expect(page.locator('#layers-panel .zone-key')).toHaveCount(10);
-  await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
-  await expect(page.locator('#layers-panel')).toContainText('Swamp and soak hotspot');
+  // Only the habitats on the part of the map in view (Lucas, 31 Dec 2026).
+  await expect(page.locator('#layers-panel .legend').first()).toHaveAttribute('data-fits', 'view');
+  await expect(page.locator('#layers-panel [data-key="woodland-ridge"]')).toBeVisible();
+  await expect(page.locator('#layers-panel [data-key="spinifex"]')).toBeHidden();
   // Map styles have their own round button beside Legend, not a row inside it.
   await expect(page.locator('#layers-panel [data-basemap]')).toHaveCount(0);
   const styles = page.locator('#basemap-panel');
@@ -245,7 +244,7 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await expect(chip).toHaveAttribute('aria-label', 'Target: Test Day Snake');
   // A diurnal species is a day target only: the day and night switch follows it.
   await expect(page.locator('#day-night [data-when="day"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Test Day Snake today');
+  await expect(page.locator('#map-info')).toContainText('Test Day Snake: top 10 today');
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '2');
 
   // Star a target, then clear the chip.
@@ -254,7 +253,7 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await expect(panel.locator('.mine [data-species="test-night-frog"]')).toBeVisible();
   await panel.locator('[data-species="test-night-frog"]').click();
   await expect(page.locator('#day-night [data-when="night"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Test Night Frog tonight');
+  await expect(page.locator('#map-info')).toContainText('Test Night Frog: top 10 tonight');
   // The current target is pinned on top; tapping it again clears it and puts the time back.
   await chip.click();
   await expect(panel.locator('.species-list li').nth(1)).toHaveClass(/on/);
@@ -265,14 +264,14 @@ test('map: target chip ranks spots for one species, diurnal ones by day only', a
   await page.locator('[data-target-clear]').click();
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#day-night [data-when="night"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#map-info')).toContainText('Top 10: walks and cruises, night');
+  await expect(page.locator('#map-info')).toContainText('Top 10 tonight within 30 km');
   // Switching to the time a target is not out lets it go, and says so.
   await chip.click();
   await panel.locator('[data-species="test-day-snake"]').first().click();
   await page.locator('#day-night [data-when="night"]').click();
   await expect(chip).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#map-note')).toContainText('no longer your target');
-  await expect(page.locator('#map-info')).toContainText('Top 10: walks and cruises, night');
+  await expect(page.locator('#map-info')).toContainText('Top 10 tonight within 30 km');
 });
 
 test('map: the GPS button goes back to where you are, at your radius', async ({ page, context }) => {
@@ -284,12 +283,12 @@ test('map: the GPS button goes back to where you are, at your radius', async ({ 
   // Blocked: it says so, and nothing moves.
   await gps.click();
   await expect(page.locator('#map-note')).toContainText('Location is blocked');
-  await expect(place).toHaveText('Sydney, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Sydney, 30 km');
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: -33.5, longitude: 150.9 });
   await page.evaluate(() => { window.__hfMap.setFilter({ radiusKm: 20 }); window.__hfMap.map.setView([-30, 149], 11, { animate: false }); });
   await gps.click();
-  await expect(place).toHaveText('My location, 20 km');
+  await expect(place.locator('.place-name')).toHaveText('My location, 20 km');
   await expect(gps).toHaveClass(/on/);
   const view = () => page.evaluate(() => { const m = window.__hfMap.map; const b = m.getBounds(); return [b.contains([-33.5, 150.9]), Math.round(m.distance(b.getNorthWest(), b.getNorthEast()) / 1000)]; });
   await expect.poll(async () => (await view())[0]).toBe(true);
@@ -450,7 +449,9 @@ test('pulling down refreshes, a short, sideways or scrolled pull does not', asyn
   };
   const pull = page.locator('.pull');
   await page.getByRole('tab', { name: 'Today' }).click();
+  await page.locator('[data-more-picks]').click();
   await expect(page.locator('#tab-tonight details.q-item').nth(5)).toBeVisible();
+  await page.evaluate(() => { document.getElementById('sheet').scrollTop = 0; });
   await drag(200, 300, 0, 80);
   await expect(pull).toHaveText('Pull down to refresh');
   await touch('touchEnd');
@@ -511,7 +512,7 @@ test('map: one panel at a time, Escape or an outside tap closes it, blocked GPS 
   await page.locator('#place-btn').click();
   await page.locator('[data-start="gps"]').click();
   await expect(page.locator('#map-note')).toContainText('Location is blocked');
-  await expect(page.locator('#place-btn')).toHaveText('Sydney, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Sydney, 30 km');
 });
 
 test('map: any area with spots can be a start point with no signal, stays overnight and is one tap after', async ({ page }) => {
@@ -523,22 +524,22 @@ test('map: any area with spots can be a start point with no signal, stays overni
   await page.locator('#start-panel input[type="search"]').fill('test sub');
   await page.locator('.place-results button', { hasText: 'Test Subarea' }).click();
   await expect(page.locator('#start-panel')).toBeHidden();
-  await expect(place).toHaveText('Test Subarea, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Test Subarea, 30 km');
   // Still there the next day, with the other filters reset.
   await page.evaluate(() => {
     const kept = JSON.parse(localStorage.getItem('hf.mapFilter.v1'));
     localStorage.setItem('hf.mapFilter.v1', JSON.stringify({ date: '2026-01-01', filter: { ...kept.filter, radiusKm: 10 } }));
   });
   await page.reload();
-  await expect(place).toHaveText('Test Subarea, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Test Subarea, 30 km');
   await place.click();
   await page.locator('#start-panel input[type="search"]').fill('Fartown');
   await page.locator('.place-results button', { hasText: 'Fartown' }).click();
-  await expect(place).toHaveText('Fartown, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Fartown, 30 km');
   await place.click();
   await expect(page.locator('[data-start]:visible')).toHaveText(['My GPS', 'Fartown', 'Test Subarea']);
   await page.locator('[data-start="recent"]', { hasText: 'Test Subarea' }).click();
-  await expect(place).toHaveText('Test Subarea, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Test Subarea, 30 km');
 });
 
 test('intel: lists what lives near the start point, and search still finds the rest', async ({ page }) => {
@@ -568,17 +569,17 @@ test('map: the line above the cards names every filter that is on', async ({ pag
   await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['test-night-frog'])));
   await openMap(page, '?data=tests/fixtures/good');
   const label = page.locator('#map-info .cards-head .label');
-  await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km');
   await page.locator('#filter-btn').click();
   await page.locator('#unseen-only').click();
-  await expect(label).toHaveText('Top 10: unseen species, walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km: unseen species');
   await page.locator('#targets-only').click();
-  await expect(label).toHaveText('Top 10: unseen target species (1), walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km: unseen target species (1)');
   await page.locator('#new-only').click();
   await page.locator('[data-toggle="group"] [data-value="frogs"]').click();
-  await expect(label).toHaveText('Top 10: new spots, unseen target frogs (1), walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km: new spots, unseen target frogs (1)');
   await page.locator('[data-filter-reset]').click();
-  await expect(label).toHaveText('Top 10: walks and cruises, night, any difficulty');
+  await expect(label).toHaveText('Top 10 tonight within 30 km');
 });
 
 test('map: New spots only hides spots already walked on this phone', async ({ page }) => {
@@ -715,7 +716,7 @@ test('map: search a place to start from', async ({ page }) => {
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input[type="search"]').fill('Testville');
   await page.locator('.place-results button', { hasText: 'Testville' }).click();
-  await expect(page.locator('#place-btn')).toHaveText('Testville, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Testville, 30 km');
   await expect(page.locator('#start-panel')).toBeHidden();
   // The made-up spots are about 45 km away, so none are in range.
   await expect(page.locator('#map')).toHaveAttribute('data-spot-count', '0');
@@ -743,7 +744,7 @@ test('map: a far western NSW town can be picked, and says how far the nearest sp
   await page.locator('#place-btn').click();
   await page.locator('#start-panel input[type="search"]').fill('Farwest');
   await page.locator('.place-results button', { hasText: 'nearest spot 194 km away' }).click();
-  await expect(page.locator('#place-btn')).toHaveText('Farwest, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Farwest, 30 km');
   await expect(page.locator('#map-info')).toContainText('The nearest spot is 194 km away.');
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/far-west.png` });
 });
@@ -752,7 +753,7 @@ test('map: real data switches from habitat ranking to tonight\'s scores @site', 
   await openMap(page);
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-  await expect(page.locator('#map-info')).toContainText(/ranked on to(day|night)'s chances/);
+  await expect(page.locator('#map-info')).toContainText(/Top 10 to(day|night) within/);
   const n = Number(await box.getAttribute('data-spot-count'));
   expect(n).toBeGreaterThan(0);
   expect(n).toBeLessThanOrEqual(10);
@@ -970,8 +971,12 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   await page.locator('#tab-plan [data-pick="snakes"]').click();
   await expect(page.locator('#tab-plan [data-pick="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
-  // The chart follows the picked night and keeps the chosen species.
+  // Closed until tapped (Lucas, 30 Dec 2026); then it stays open from day to day,
+  // follows the picked night and keeps the chosen species.
   const fit = page.locator('#tab-plan [data-forecast-fit]');
+  await expect(fit.locator(':scope > summary')).toContainText('How close to ideal weather');
+  await expect(fit.locator('[data-wm]')).toBeHidden();
+  await fit.locator(':scope > summary b').click();
   await expect(fit.locator('.wm-cross path').first()).toBeVisible();
   // It says whose forecast it is: the first spot in that day's list.
   const first = await page.locator('#tab-plan .plan-spots .name').first().evaluate((n) => [...n.childNodes].find((x) => x.nodeType === 3).textContent);
@@ -1131,7 +1136,7 @@ test('audit: one score everywhere, and filters survive a refresh @site', async (
   await expect(page.locator('#tab-tonight .q-pct').first()).toContainText('snakes');
   await page.reload();
   await expect(map).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
-  await expect(page.locator('#place-btn')).toContainText('50 km');
+  await expect(page.locator('#place-btn .place-name')).toContainText('50 km');
   expect(await list()).toEqual(before);
 });
 
@@ -1406,7 +1411,7 @@ test('spot scores: a grid of day and night by animal, each box with its reasons,
   await page.waitForLoadState('networkidle');
 });
 
-test('spot scores: three notable, three most likely, no doubles, nothing from the life list, and a filter over each row @site', async ({ page }) => {
+test('spot scores: three notable, three most likely, no doubles, nothing from the life list, and one filter over both rows @site', async ({ page }) => {
   await atHour(page, 21);
   await page.addInitScript(() => localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'made-up', date: '2026-12-01', spotId: null, place: { name: 'Made up' }, hours: 1, method: 'walk', found: [{ speciesId: 'broad-tailed-gecko', how: 'seen' }] }])));
   await page.goto('/index.html#spot=mill-creek-track-dharug');
@@ -1421,18 +1426,17 @@ test('spot scores: three notable, three most likely, no doubles, nothing from th
   expect(await idsIn('notable')).not.toContain('broad-tailed-gecko');
   await noDoubles();
   await expect(row('likely').locator('summary')).toHaveText(/^\d+ more species$/);
-  // Snakes over the top row changes that row only.
-  await row('notable').getByRole('button', { name: 'Snakes', exact: true }).click();
-  await expect(row('notable').locator('[data-only="notable-snakes"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(row('likely').locator('[data-only="likely-all"]')).toHaveAttribute('aria-pressed', 'true');
-  const taxa = await page.evaluate(async (ids) => { const { species } = await (await fetch('/data/species.json')).json(); return ids.map((id) => species.find((s) => s.id === id).taxon); }, await idsIn('notable'));
-  expect(taxa).toEqual(['snake', 'snake', 'snake']);
-  await noDoubles();
-  await row('likely').getByRole('button', { name: 'Snakes', exact: true }).click();
+  // Snakes changes both rows.
+  await expect(card.locator('.ss-kinds')).toHaveCount(1);
+  await card.locator('[data-only="snakes"]').click();
+  await expect(card.locator('[data-only="snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  const taxa = await page.evaluate(async (ids) => { const { species } = await (await fetch('/data/species.json')).json(); return ids.map((id) => species.find((s) => s.id === id).taxon); }, [...await idsIn('notable'), ...await idsIn('likely')]);
+  expect(taxa.length).toBeGreaterThan(3);
+  expect(new Set(taxa)).toEqual(new Set(['snake']));
   await noDoubles();
   // A redraw of the page keeps the filters; a Frogs box needs none.
   await page.locator('#tab-spot .sd-save').click();
-  await expect(row('notable').locator('[data-only="notable-snakes"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(card.locator('[data-only="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await card.locator('[data-box="night-frogs"]').click();
   await expect(card.locator('.ss-kinds')).toHaveCount(0);
   await expect(row('notable').locator('.why-row [data-notable]')).toHaveCount(3);
@@ -1477,11 +1481,14 @@ test('map: private bush shows as a faint grey hatch from zoom 13, and the key ex
   await page.evaluate(() => window.__hfMap.map.setView([-33.7225, 151.1425], 13, { animate: false }));
   await expect(box).toHaveAttribute('data-zone-mode', 'zones');
   await expect(box).toHaveAttribute('data-private-tiles', '1');
+  // The Legend names it only while it is on screen (Lucas, 31 Dec 2026).
+  await page.locator('#layers-btn').click();
+  await expect(page.locator('#layers-panel [data-key="private"]')).toBeVisible();
   // Zoomed out it goes with the zones.
   await page.evaluate(() => { window.__hfMap.map.setZoom(10, { animate: false }); });
   await expect(box).toHaveAttribute('data-zone-mode', 'bushland');
-  await page.locator('#layers-btn').click();
-  await expect(page.locator('#layers-panel')).toContainText('Private bush, no access');
+  await expect(page.locator('#layers-panel [data-key="private"]')).toBeHidden();
+  await expect(page.locator('#layers-panel [data-key="woodland-ridge"]')).toBeVisible();
 });
 
 test('an open spot past the search distance still shows its habitat colours @site', async ({ page }) => {

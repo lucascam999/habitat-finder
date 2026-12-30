@@ -50,42 +50,65 @@ test('log shows the walks already in the data', async ({ page }) => {
   await expect(page.locator('#tab-log [data-log-id="2026-11-14-acron-oval-garigal"]')).toContainText('Acron Oval');
 });
 
-test('your year in herping: makes a picture, takes your own photo and shares only that', async ({ page }) => {
-  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: BLANK_PNG }));
-  await page.addInitScript(() => {
-    navigator.canShare = () => true;
-    navigator.share = async (x) => { window.shared_ = { title: x.title, text: x.text, name: x.files[0].name, size: x.files[0].size }; };
-  });
+test('your year in herping: every number opens its list, and back leads out again', async ({ page }) => {
   await openLog(page);
-  await page.locator('[data-year]').click();
+  // Its box sits above the tabs on Me, whichever tab is open.
+  await page.locator('[data-me-pane="saved"]').click();
+  const open = page.locator('[data-year]');
+  await expect(open).toBeVisible();
+  expect((await open.boundingBox()).y).toBeLessThan((await page.locator('.me-seg').boundingBox()).y);
+  await open.click();
   const box = page.locator('#year');
-  const pic = box.locator('.yr-pic');
-  await expect(pic).toHaveAttribute('alt', /^My year in herping, 2026.*Favourite find: .*nights out/);
-  await expect(pic).toHaveJSProperty('naturalWidth', 1080);
-  await expect(pic).toHaveJSProperty('naturalHeight', 1350);
-  await box.locator('#yr-find').selectOption('broad-tailed-gecko');
-  await expect(pic).toHaveAttribute('alt', /Favourite find: Broad-tailed Gecko/);
-  // A place he named himself, or a walk, is never on it.
-  expect(await pic.getAttribute('alt')).not.toMatch(/Acron|Darri/);
-  const was = await pic.getAttribute('src');
-  await box.locator('input[type=file]').setInputFiles({ name: 'mine.png', mimeType: 'image/png', buffer: BLANK_PNG });
-  await expect(pic).not.toHaveAttribute('src', was);
-  await box.locator('[data-yr-share]').click();
-  await expect.poll(() => page.evaluate(() => window.shared_?.name)).toBe('my-year-in-herping-2026.png');
-  expect(await page.evaluate(() => window.shared_.text)).toBeUndefined();
+  for (const name of ['species', 'nights']) {
+    const tile = box.locator(`[data-yr="${name}"]`);
+    const n = Number(await tile.locator('b').textContent());
+    expect(n).toBeGreaterThan(1);
+    await tile.click();
+    await expect(box.locator('h2')).toContainText(`${n} `);
+    await expect(box.locator('.yr-list li')).toHaveCount(name === 'nights' ? 4 : n);
+    await box.getByRole('button', { name: 'Back to your year' }).click();
+  }
+  // A month shows just that month.
+  await box.getByRole('button', { name: 'Nights out', exact: true }).click();
+  await box.getByRole('button', { name: /^November: \d/ }).click();
+  await expect(box.locator('h2')).toHaveText('November 2026');
+  for (const d of await box.locator('.yr-date .meta').allTextContents()) expect(d).toBe('Nov');
+  // Escape goes back a step, then closes.
+  await page.keyboard.press('Escape');
+  await expect(box.locator('.yr-tiles')).toBeVisible();
+  await expect(box.getByRole('button', { name: 'Nights out', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
   await expect(box).toHaveCount(0);
 });
 
-test('your year in herping: a photo that will not load says so, and the picture can still be saved', async ({ page }) => {
-  await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/png', headers: { 'access-control-allow-origin': '*' }, body: 'not a picture' }));
+test('your year in herping: an animal or a walk opened from it comes back to it', async ({ page }) => {
+  // Stands in for the phone's back button.
+  await page.addInitScript(() => {
+    window.CloseWatcher = class { constructor() { window.watcher_ = this; } destroy() { window.watcher_ = null; } };
+    window.phoneBack_ = () => { const w = window.watcher_; window.watcher_ = null; w.onclose(); };
+  });
+  const back = async () => { await page.waitForFunction(() => window.watcher_); await page.evaluate(() => window.phoneBack_()); };
   await openLog(page);
   await page.locator('[data-year]').click();
-  await expect(page.locator('#year [role=status]')).toContainText('load');
-  const save = page.locator('#year [data-yr-share]');
-  await expect(save).toHaveText('Save picture');
-  const [file] = await Promise.all([page.waitForEvent('download'), save.click()]);
-  expect(file.suggestedFilename()).toBe('my-year-in-herping-2026.png');
+  const box = page.locator('#year');
+  await box.locator('[data-yr="species"]').click();
+  await box.locator('[data-open-species="broad-tailed-gecko"]').click();
+  await expect(box).toHaveCount(0);
+  await expect(page.locator('#tab-intel')).toContainText('Broad-tailed Gecko');
+  await page.goBack(); // a species page has an address, so this is the browser's own back
+  await expect(box.locator('h2')).toHaveText(/^\d+ species$/);
+  await back();
+  await expect(box.locator('.yr-tiles')).toBeVisible();
+  await box.locator('[data-yr="nights"]').click();
+  await box.locator('[data-yr-walk="2026-11-27-darri-track"]').click();
+  await expect(box).toHaveCount(0);
+  await expect(page.locator('#tab-log')).toContainText('Broad-tailed Gecko');
+  await back();
+  await expect(box.locator('h2')).toContainText('nights out');
+  await back();
+  await back();
+  await expect(box).toHaveCount(0);
+  await expect(page.locator('[data-year]')).toBeVisible();
 });
 
 test('live walk: tap species, survives a reload, finish saves it', async ({ page }) => {
@@ -127,9 +150,10 @@ test('past walk form validates, saves a blank night, and delete needs two taps',
   await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' });
   await expect(card).toContainText(/nothing found/i);
-  const del = card.getByRole('button', { name: /Delete walk/ });
+  await card.locator('[data-review]').click();
+  const del = page.locator('[data-rv-remove]');
   await del.click();
-  await expect(card).toHaveCount(1);
+  await expect(del).toHaveText('Tap again to delete');
   await del.click();
   await expect(card).toHaveCount(0);
 });
@@ -160,9 +184,9 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
   await page.getByRole('button', { name: 'Finish walk' }).click();
   await toLog(page);
   const card = page.locator('#tab-log .lg-walk').filter({ hasText: 'Saved on this phone' }).first();
-  await expect(card.locator('.lg-photos img')).toHaveCount(1);
   const download = page.waitForEvent('download');
   await card.locator('[data-review]').click();
+  await expect(page.locator('#tab-log .lg-photos img')).toHaveCount(1);
   await page.getByRole('button', { name: /GPX/ }).click();
   expect((await download).suggestedFilename()).toMatch(/\.gpx$/);
 });
@@ -170,7 +194,8 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
 test('edit a walk from the data: heard becomes seen, shows in Intel, undo restores it', async ({ page }) => {
   await openLog(page);
   const id = '2026-11-27-darri-track';
-  await page.locator(`#tab-log [data-edit="${id}"]`).click();
+  await page.locator(`#tab-log [data-review="${id}"]`).click();
+  await page.locator('[data-rv-edit]').click();
   await expect(page.locator('#tab-log h2')).toHaveText('Edit walk');
   const tile = page.locator('#tab-log [data-species="red-crowned-toadlet"]');
   await expect(tile).toContainText('heard');
@@ -184,10 +209,11 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
   await expect(card).toContainText('Red-crowned Toadlet seen');
   await expect(card).toContainText('Edited on this phone');
   await page.getByRole('tab', { name: 'Intel' }).click();
-  await page.locator('#tab-intel .in-lifecount').click();
-  await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]')).toContainText('Seen');
+  await page.getByRole('searchbox', { name: 'Search species' }).fill('red-crowned toadlet');
+  await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Me' }).click(); await page.locator('[data-me-pane="walks"]').click();
-  await card.getByRole('button', { name: 'Undo edits' }).click();
+  await card.locator('[data-review]').click();
+  await page.getByRole('button', { name: 'Undo edits' }).click();
   await expect(card).toContainText('Red-crowned Toadlet heard');
 });
 

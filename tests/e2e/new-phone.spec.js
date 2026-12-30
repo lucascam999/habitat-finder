@@ -27,7 +27,7 @@ test('a new phone picks its own start point, which stays home the next day', asy
   await welcome.getByLabel('Your suburb').fill('Testville');
   await welcome.getByRole('button', { name: /Testville/ }).click();
   await expect(welcome).toHaveCount(0);
-  await expect(page.locator('#place-btn')).toHaveText('Testville, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Testville, 30 km');
   await page.evaluate(() => {
     const kept = JSON.parse(localStorage.getItem('hf.mapFilter.v1'));
     localStorage.setItem('hf.mapFilter.v1', JSON.stringify({ ...kept, date: '2026-01-01' }));
@@ -35,7 +35,7 @@ test('a new phone picks its own start point, which stays home the next day', asy
   await page.reload();
   await ready(page);
   await expect(page.locator('#welcome')).toHaveCount(0);
-  await expect(page.locator('#place-btn')).toHaveText('Testville, 30 km');
+  await expect(page.locator('#place-btn .place-name')).toHaveText('Testville, 30 km');
   await page.locator('#place-btn').click();
   await expect(page.locator('[data-start="home"]')).toHaveText('Home');
 });
@@ -46,12 +46,13 @@ test('set home on Me: the place picker shows only Home, GPS and recent searches'
   await page.locator('[data-welcome-skip]').click();
   const place = page.locator('#place-btn');
   const starts = page.locator('[data-start]:visible');
-  await expect(place).toHaveText('Sydney, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Sydney, 30 km');
   await place.click();
   await expect(starts).toHaveText(['My GPS']);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/picker-new.png` });
   await page.keyboard.press('Escape');
   await page.getByRole('tab', { name: 'Me' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
   const card = page.locator('.me-home');
   await expect(card).toContainText('Not set');
   await card.getByRole('button', { name: 'Set home' }).click();
@@ -60,22 +61,22 @@ test('set home on Me: the place picker shows only Home, GPS and recent searches'
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/me-search.png` });
   await card.getByRole('button', { name: /Testville/ }).click();
   await expect(card).toContainText('Testville');
-  await expect(place).toHaveText('Testville, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Testville, 30 km');
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/me-home.png` });
   await page.route(/geocoding-api\.open-meteo\.com/, (r) => r.fulfill({ json: { results: [{ name: 'Otherton', latitude: -33.9, longitude: 151.1 }] } }));
   await place.click();
   await page.locator('#start-panel input[type="search"]').fill('Otherton');
   await page.locator('.place-results button', { hasText: 'Otherton' }).click();
-  await expect(place).toHaveText('Otherton, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Otherton, 30 km');
   await place.click();
   await expect(starts).toHaveText(['Home', 'My GPS', 'Otherton']);
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/picker.png` });
   await page.locator('[data-start="home"]').click();
-  await expect(place).toHaveText('Testville, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Testville, 30 km');
   await card.getByRole('button', { name: 'Change' }).click();
   await card.getByRole('button', { name: 'Remove home' }).click();
   await expect(card).toContainText('Not set');
-  await expect(place).toHaveText('Sydney, 30 km');
+  await expect(place.locator('.place-name')).toHaveText('Sydney, 30 km');
 });
 
 test('a new phone holds nothing of anyone else', async ({ page }) => {

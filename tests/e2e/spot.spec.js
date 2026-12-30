@@ -38,6 +38,13 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await expect(detail).toBeVisible();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
   await expect(detail.locator('h2')).toHaveText('Test Gully Walk');
+  // What to decide and set off with comes before the scores (Lucas, 31 Dec 2026).
+  await expect(detail.locator('.sd-go > *')).toHaveText(['Directions', 'Log a walk', 'Share']);
+  await expect(detail.locator('.sd-park')).toContainText('Park at');
+  expect(await detail.evaluate((n) => {
+    const at = (s) => [...n.children].findIndex((x) => x.matches(s));
+    return at('.sd-stats') < at('.sd-go') && at('.sd-go') < at('[data-spot-scores], .sd-summary') && at('details[data-fold]') < at('.recce-actions');
+  })).toBe(true);
   // Short first, then main; main is open.
   await expect(detail.locator('.sd-chips button')).toHaveCount(2);
   await expect(detail.locator('[data-route="main"]')).toHaveAttribute('aria-pressed', 'true');
@@ -46,10 +53,10 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await expect(detail).not.toContainText('chytrid');
   // Sections open closed; one switch opens them all (Lucas, 24 Dec).
   const folds = detail.locator('details[data-fold]');
-  expect(await folds.count()).toBeGreaterThan(3);
+  await expect(folds).toHaveCount(5);
   await expect(detail.locator('details[data-fold][open]')).toHaveCount(0);
   await expect(detail.locator('.sd-stops li').first()).toBeHidden();
-  await detail.locator('details[data-fold="Stops along this route"] > summary').click();
+  await detail.locator('details[data-fold="Climb and stops"] > summary').click();
   await expect(detail.locator('.sd-stops li').first()).toBeVisible();
   await expect(detail.locator('details[data-fold][open]')).toHaveCount(1);
   await detail.locator('[data-open-all]').click();
@@ -290,6 +297,7 @@ test('spot detail: live sightings feed, night species first, tap for records', a
   await ready(page, '?data=tests/fixtures/good');
   await page.locator('#tab-tonight [data-spot-id="test-gully-walk"]').first().click();
   await page.locator('#tab-spot [data-open-all]').click();
+  await page.locator('#tab-spot [data-found="lately"] > summary').click();
   const card = page.locator('#tab-spot [data-sightings]');
   await expect(card).toBeVisible();
   await expect(card).toContainText('4 records within 2 km in 90 days, 2 this week. Refreshed 20 Dec.');
@@ -357,7 +365,7 @@ test('Today Saved filter lists saved spots with a green star; targets carry the 
   await tonight.locator('[data-saved-filter]').click();
   await expect(tonight.locator('[data-saved-filter]')).toHaveAttribute('aria-pressed', 'true');
   await expect(tonight.locator('h3.q-section').first()).toHaveText('Saved spots');
-  await expect(tonight.locator('.tool-fold > summary')).toHaveText('Filter and sort (1 on)');
+  await expect(tonight.locator('.tool-fold > summary')).toHaveText('Filter (1 on)');
   await expect(tonight.locator('.spot-list > li')).toHaveCount(1);
   await tonight.locator('[data-saved-filter]').click();
   // A target species shows the target mark in Intel.

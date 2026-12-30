@@ -2,8 +2,7 @@
 // the cards say the same thing (Lucas, 29 Dec 2026).
 import { FILTER_KINDS } from './animals.js';
 
-export const MODE_TEXT = { all: 'walks and cruises', walk: 'walk', cruise: 'road cruise' };
-export const TIME_TEXT = { day: 'day', night: 'night', all: 'day and night' };
+export const MODE_TEXT = { all: 'walks and cruises', walk: 'walks only', cruise: 'road cruises only' };
 export const EFFORT_TEXT = { easy: 'easy', any: 'any difficulty', hard: 'hard' };
 
 /**
@@ -19,10 +18,14 @@ export function animalsText(f) {
   return text + n;
 }
 
-/** Every filter that is on, in one line. `species` is the one picked with Target, if any. */
+/**
+ * What the map shows, in one line: "Top 10 tonight within 30 km". A filter is
+ * named only when it is on. `species` is the one picked with Target, if any.
+ */
 export function filtersText(f, species = null) {
-  const show = f.savedOnly ? 'saved' : `top ${f.top}`;
-  const rest = [f.newOnly && 'new spots', animalsText(f), MODE_TEXT[f.mode], !species && TIME_TEXT[f.time], EFFORT_TEXT[f.effort]].filter(Boolean).join(', ');
-  if (species) return `${species.commonName} ${f.time === 'day' ? 'today' : 'tonight'}: ${show}, ${rest}`;
-  return `${show[0].toUpperCase()}${show.slice(1)}: ${rest}`;
+  const when = { day: 'today', all: 'today and tonight' }[f.time] ?? 'tonight';
+  const show = f.savedOnly ? `saved spots ${when}` : `top ${f.top} ${when}${f.radiusKm ? ` within ${f.radiusKm} km` : ''}`;
+  const rest = [f.newOnly && 'new spots', animalsText(f), f.mode !== 'all' && MODE_TEXT[f.mode], f.effort !== 'any' && EFFORT_TEXT[f.effort]].filter(Boolean).join(', ');
+  if (species) return [`${species.commonName}: ${show}`, rest].filter(Boolean).join(', ');
+  return `${show[0].toUpperCase()}${show.slice(1)}${rest ? `: ${rest}` : ''}`;
 }

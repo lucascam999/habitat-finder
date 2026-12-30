@@ -19,8 +19,10 @@ button:focus-visible, a:focus-visible, select:focus-visible, [role="tab"]:focus-
 @keyframes hf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .sheet > section:not([hidden]) { animation: hf-in 0.18s ease-out; }
 
-/* No taps highlighted grey on iOS; buttons give their own feedback. */
-button, a, summary { -webkit-tap-highlight-color: transparent; }
+/* No blue (Android) or grey (iPhone) box over what is touched. Set once here,
+   everything inherits it: sliders, tick boxes, rows and the map too. The
+   keyboard focus ring above is separate and stays. */
+html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .sheet button:active:not(:disabled), .sheet .btn:active, .dock button:active { transform: scale(0.98); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -49,7 +51,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .q-g[class*="go-"] b, .q-pct[class*="go-"], .score-tile[class*="go-"] b, .go-text [class*="go-"], .sc-row[class*="go-"] .sc-top b, .spot-card .pct[class*="go-"] { color: var(--go); }
 .score-tile .go-meter { width: 80%; margin: 3px auto 2px; }
 .sc-row[class*="go-"] .sc-bar i, .spot-card .bar[class*="go-"] i { background: var(--go-bar); }
-.plan-out .tag[class*="go-"] { box-shadow: inset 3px 0 0 var(--go-bar); }
 .go-legend { margin: 6px 0 8px; }
 .go-legend-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; }
 .go-legend-bar i { flex: 1; background: var(--go-bar); }
@@ -57,7 +58,7 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
 .q-keep { display: flex; flex: 1 0 100%; gap: 6px; } /* a row of its own, first (Lucas, 26 Dec) */
-.why-sp b[class*="go-"], .me-score [class*="go-"] b, .plan-day .sc[class*="go-"], .plan-out b[class*="go-"] { color: var(--go); }
+.why-sp b[class*="go-"], .me-score [class*="go-"] b, .plan-day .sc[class*="go-"] { color: var(--go); }
 .me-bar[class*="go-"] i { background: var(--go-bar); }
 .evening { margin: 0 4px 8px; }
 .spot-card .pct small { font-size: 0.7rem; }
@@ -117,7 +118,18 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 
 /* Question mark page (src/help.js) and the first-open welcome (src/welcome.js). */
 .help-btn { flex: none; width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--panel-2); color: var(--accent); font: inherit; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
-.topbar .place { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.topbar .place { min-width: 0; line-height: 1.25; text-align: right; }
+.topbar .place-name { display: block; overflow: hidden; text-overflow: ellipsis; }
+/* How many species could be within the search distance (Lucas, 30 Dec 2026). */
+.place-species { display: block; font-size: 0.68rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.place-species[hidden] { display: none; }
+.start-panel .km-species { margin: 0; font-variant-numeric: tabular-nums; }
+/* How far, how hard, where to park and what to tap, above the scores. */
+.sd-park { margin: 0 4px 8px; }
+.sd-park b { color: var(--text); }
+.sd-go { margin-bottom: 12px; }
+.sd-sub { margin-top: 0; }
+.sd-count { margin: 0 10px 0 auto; color: var(--accent); font-size: 0.86rem; }
 /* The name shows whole beside a short place, or steps aside for a long one and leaves the logo:
    it wraps to a second line that is never seen (Lucas, 28 Dec 2026, when search joined the bar). */
 .topbar h1 { flex: 1 1 26px; min-width: 26px; height: 26px; flex-wrap: wrap; overflow: hidden; }
@@ -205,6 +217,11 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .tool-fold[open] > summary::after { transform: translateY(2px) rotate(225deg); }
 .tool-fold.on > summary { background: var(--accent-soft); color: var(--on-accent-soft); border-color: var(--accent); }
 .tool-fold-body { padding: 8px 0 2px; }
+/* At the end of the Day and Night row; what it opens comes under the animals. */
+.when-row { position: relative; margin: 10px 0; }
+.when-row > .plan-chips, .when-row > .tool-fold { margin: 0; }
+.when-row > .tool-fold > summary { position: absolute; top: 2px; right: 0; }
+.more-picks { display: block; width: 100%; margin: 8px 0 12px; }
 .warnings-line { margin: 2px 0 8px; }
 .warnings-line a { color: var(--accent); }
 .as-of { margin: 14px 2px 0; }
@@ -245,8 +262,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .why-list .good i { background: var(--accent-soft); color: var(--on-accent-soft); }
 .why-list .bad i { background: var(--coral-tint); color: var(--coral); }
 .why-notable { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-/* The filter over each row of photos on a spot page (src/spot-scores.js). */
-.ss-kinds { display: flex; gap: 6px; margin-bottom: 10px; }
+/* The filter over the photos on a spot page (src/spot-scores.js). */
+.ss-kinds { display: flex; gap: 6px; margin: 10px 0 4px; }
 .ss-kinds .chip { flex: auto; justify-content: center; min-height: 40px; padding: 0 8px; font: inherit; font-size: 0.8rem; background: var(--panel-2); color: var(--text-soft); cursor: pointer; }
 .ss-kinds .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); font-weight: 600; }
 .ss-photos .sc-more { margin-top: 10px; }
@@ -388,13 +405,19 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .l7 > summary { cursor: pointer; min-height: 40px; }
 .l7 > summary .meta { display: block; margin-top: 3px; }
 .l7 > summary .meta b { color: var(--text); }
-.l7-row { padding: 12px 0; border-top: 1px solid var(--line); }
+.l7-row { padding: 0 0 12px; border-top: 1px solid var(--line); cursor: pointer; scroll-margin-top: 90px; }
 .l7 > summary + .l7-row { margin-top: 10px; }
-.l7-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.l7-top .meta { margin: 0; }
+.l7-top { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 0 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.l7-top::before { content: ''; flex: none; width: 6px; height: 6px; margin-right: 2px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.l7-top[aria-expanded="true"]::before { transform: rotate(45deg); }
+.l7-top > :last-child { margin-left: auto; }
+.l7-names { padding-left: 18px; font-size: 0.92rem; line-height: 1.45; }
+.l7-top .meta { margin-top: 0; margin-bottom: 0; }
 .l7-score b { font-size: 1rem; color: var(--go); }
 .l7-finds { list-style: none; margin: 7px 0 0; padding: 0; font-size: 0.88rem; line-height: 1.5; }
 .l7-finds li + li { margin-top: 3px; }
+.l7-finds ul { list-style: none; margin: 0; padding: 0 0 0 12px; }
+.l7-finds ul li + li { margin-top: 0; }
 .l7 a { color: var(--accent); }
 .l7-how { display: block; width: 100%; min-height: 48px; margin: 10px 0 12px; padding: 9px 14px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft); color: var(--on-accent-soft); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .l7-how small { display: block; margin-top: 1px; font-size: 0.78rem; font-weight: 400; }
@@ -436,17 +459,61 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .hw-said { flex: none; }
 
 /* Your year in herping (src/year.js), over the app like the help page. */
-.yr .help-body { max-width: 460px; }
-.yr-pic { display: block; width: 100%; aspect-ratio: 4 / 5; margin: 4px 0 12px; border-radius: 16px; background: var(--panel-2); }
-@media (min-width: 900px) { .yr-pic { width: min(100%, 52vh); margin-inline: auto; } }
-.yr[aria-busy] .yr-pic { opacity: 0.6; }
-.yr .btn { display: block; width: 100%; text-align: center; }
-.yr select { width: 100%; min-height: 46px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; }
-.yr-field { display: block; margin-top: 16px; }
-.yr-field .label { display: block; margin-bottom: 6px; }
-.yr-two { display: flex; gap: 10px; margin-bottom: 14px; }
-.yr-two .btn { flex: 1; }
+#tab-me .yr-open { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+#tab-me .yr-open[hidden] { display: none; }
+.yr .help-body { max-width: 560px; }
 .yr [hidden] { display: none; }
+.yr h3 { margin: 18px 2px 4px; font-size: 1.02rem; }
+.yr h2:focus { outline: none; }
+.yr-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.yr .help-top { gap: 12px; }
+.yr .help-x { flex: none; }
+.yr select { width: 100%; min-height: 46px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; }
+.yr button { font: inherit; color: inherit; cursor: pointer; }
+.yr-strip { display: flex; gap: 10px; margin: 0 -14px; padding: 0 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 14px; scrollbar-width: none; }
+.yr-strip::-webkit-scrollbar { display: none; }
+.yr-photo { position: relative; flex: 0 0 76%; height: 262px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--panel-2); scroll-snap-align: start; }
+.yr-strip.one .yr-photo { flex-basis: 100%; }
+.yr-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.yr img.waiting { visibility: hidden; }
+.yr-name { position: absolute; inset: auto 0 0; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 34px 12px 10px; background: linear-gradient(transparent, var(--photo-shade)); color: var(--photo-ink); font-size: 0.92rem; text-align: left; }
+.yr-name span { font-size: 0.72rem; opacity: 0.85; text-align: right; }
+.yr-dots { display: flex; justify-content: center; gap: 6px; height: 7px; margin-top: 10px; }
+.yr-dots i { width: 7px; border-radius: 4px; background: var(--line); }
+.yr-dots i.on { width: 20px; background: var(--accent); }
+.yr-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.yr .yr-tile { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-height: 86px; padding: 14px 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-align: left; }
+.yr-tile > span:first-child { min-width: 0; }
+.yr-tile b { display: block; font-size: 2.2rem; line-height: 1; }
+.yr-tile .meta { display: block; margin: 5px 0 0; font-size: 0.88rem; }
+.yr .yr-tile.last { grid-column: 1 / -1; }
+.yr .yr-tile.wide { grid-column: 1 / -1; align-items: center; min-height: 64px; padding: 11px 15px; }
+.yr-tile.wide b { margin-top: 1px; font-size: 1.05rem; line-height: 1.25; }
+.yr-tile.wide .meta { margin: 0; font-size: 0.8rem; }
+.yr-go { flex: none; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+.yr-months { margin: 14px 0 0; }
+.yr-months h3 { margin: 0 0 8px; }
+.yr-months > .meta { margin: 8px 0 0; }
+.yr-seg { display: flex; margin: 0 0 8px; }
+.yr-seg button { flex: 1; padding-inline: 4px; white-space: nowrap; }
+.yr-bars { display: grid; grid-template-columns: repeat(12, 1fr); }
+.yr .yr-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 132px; padding: 0 2px; border: 0; background: none; font-size: 0.74rem; text-align: center; }
+.yr-bar i { height: calc(3px + 82px * var(--h)); border-radius: 5px 5px 0 0; background: var(--accent); }
+.yr-bar .n { line-height: 1.5; }
+.yr-bar .m { padding-top: 5px; color: var(--muted); }
+.yr .yr-bar:disabled { cursor: default; }
+.yr-bar:disabled i { background: var(--line); }
+.yr-list { list-style: none; margin: 0; padding: 0; }
+.yr-list li + li { border-top: 1px solid var(--line); }
+.yr .yr-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 7px 2px; border: 0; background: none; text-align: left; }
+.yr-thumb { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 10px; overflow: hidden; background: var(--panel-2); font-weight: 700; }
+.yr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.yr-words { flex: 1; min-width: 0; }
+.yr-words b, .yr-words .meta { display: block; margin: 0; }
+.yr-date { flex: none; width: 42px; text-align: center; line-height: 1.1; }
+.yr-date b { display: block; font-size: 1.25rem; }
+.yr-date .meta { margin: 0; }
+.yr-new { flex: none; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--on-accent-soft); font-size: 0.75rem; font-weight: 600; }
 
 /* An iPhone zooms the page in on a text box or list under 16px, and leaves it zoomed. Only iPhones and iPads know this property. */
 @supports (-webkit-touch-callout: none) {
@@ -488,14 +555,13 @@ body[data-view="map"] #day-night { display: inline-grid; }
   /* When and what on the left, where on the right. The last row takes up the difference in height. */
   #tab-tonight:not([hidden]):has(> .q-body-list), #tab-plan:not([hidden]):has(> .plan-daycard) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(20, auto) 1fr; column-gap: 28px; align-items: start; }
   #tab-tonight > *, #tab-plan > * { grid-column: 1; min-width: 0; }
-  #tab-tonight > .tool-fold { justify-self: start; }
   #tab-tonight > .q-body-list, #tab-plan > .plan-daycard { grid-column: 2; grid-row: 1 / -1; }
   #tab-tonight > .q-body-list > :first-child { margin-top: 4px; }
 
   /* A chart, its heading and both axes fit on the screen together. */
   .cc-matrix { max-width: max(360px, min(620px, calc((100dvh - 250px) * 1.24))); margin-left: auto; margin-right: auto; }
   .bt-plot { max-width: 520px; margin-left: auto; margin-right: auto; }
-  .in-hero { max-width: max(380px, min(700px, calc((100dvh - 190px) * 1.33))); margin-left: auto; margin-right: auto; }
+  .in-hero { max-width: max(380px, min(700px, calc((100dvh - 190px) * 1.6))); margin-left: auto; margin-right: auto; }
 
   /* Panels that rise from the bottom or drop from the bar. */
   .target-panel, .recce-panel, .wk-panel { max-width: 600px; margin-left: auto; margin-right: auto; }

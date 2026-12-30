@@ -461,7 +461,8 @@ test('Refresh my data puts every new sighting on the walk it is from, with undo,
   await card.locator('[data-inat-assign]').click();
   await expect(page.locator('[data-assign-card]')).toContainText('Pending observations (1)');
   // Taken off by hand in Edit: the next update leaves it off.
-  await page.locator('[data-edit$="-darri-track"]').click();
+  await page.locator('[data-review$="-darri-track"]').click();
+  await page.locator('[data-rv-edit]').click();
   await page.locator('[data-species="lesueurs-velvet-gecko"]').click();
   await page.getByRole('button', { name: 'Save changes' }).click();
   await expect(page.locator('.rv-head')).toBeVisible();

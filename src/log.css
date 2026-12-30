@@ -79,10 +79,13 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 .lg-chip.seen { border-color: var(--accent); color: var(--accent); }
 .lg-chip.heard { border-color: var(--heard); color: var(--heard); }
 .lg-blank { font-style: italic; }
-.lg-notes { margin-top: 6px; font-size: 0.8rem; color: var(--muted); }
+.lg-notes { flex: 1 1 0; min-width: 0; font-size: 0.8rem; color: var(--muted); }
 .lg-notes summary { cursor: pointer; }
 .lg-notes p { margin: 4px 0 0; line-height: 1.45; }
-.lg-walk-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
+.lg-walk-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 12px; margin-top: 6px; }
+.lg-notes[open] { flex-basis: 100%; }
+.rv-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rv-foot .lg-del { min-height: 44px; padding: 6px 10px; font-size: 0.85rem; }
 .lg-del { font: inherit; font-size: 0.75rem; color: var(--muted); background: none; border: 0; padding: 6px 2px; cursor: pointer; }
 .lg-del[data-confirm] { color: var(--warn); font-weight: 600; }
 .lg-export { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 2px 4px; }
@@ -105,9 +108,9 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 /* Comfortable tap targets on a phone (QA pass 19 Dec) */
 .lg-method button, .lg-export .chip, .lg-photo-btn, .lg-gps .chip { min-height: 38px; }
 .lg-past-link .linkish, .lg-gpx { min-height: 36px; display: inline-flex; align-items: center; }
-.lg-wx-missing { font-style: italic; }
-.lg-foot-btns { display: inline-flex; gap: 6px; }
-.lg-walk-foot .lg-del { min-height: 32px; }
+.lg-notes summary { min-height: 40px; display: flex; align-items: center; }
+.lg-notes summary::before { content: '\25B8'; margin-right: 6px; }
+.lg-notes[open] summary::before { content: '\25BE'; }
 
 /* Other place: name and drop-a-pin map */
 .lg-place { display: grid; gap: 8px; margin: 10px 0 4px; }
@@ -123,7 +126,10 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 .me-edit { margin-bottom: 12px; }
 .me-edit h3 { margin: 0 0 6px; }
 /* Set home: one line until opened. */
-.me-home { margin-bottom: 12px; padding: 10px 14px; }
+.me-home { margin-bottom: 12px; }
+.me-edit .me-home { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.me-edit .me-home .linkish { margin: 0; }
+.me-edit .me-home-btn { color: var(--accent); text-decoration: none; }
 .me-home-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .me-home-row b { display: block; }
 .me-inat { margin-bottom: 12px; padding: 10px 14px; }
@@ -159,8 +165,6 @@ select.lg-input { appearance: none; background-image: linear-gradient(45deg, tra
 .me-seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .me-editbtn { background: none; border: 0; color: var(--accent); font: inherit; font-size: 0.85rem; padding: 6px; cursor: pointer; }
 .me-edit .linkish { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; padding: 0; cursor: pointer; }
-.lg-walk-foot.slim { border-top: 0; margin-top: 2px; padding-top: 0; pointer-events: none; }
-.lg-walk-foot.slim button { pointer-events: auto; }
 
 /* Live walk map and route drawer (24 Dec 2026, layout A): over the app's map. */
 body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[data-walk] .zone-toast, body[data-walk] #map-cards, body[data-walk] .map-tools { display: none; }
@@ -212,7 +216,7 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .lg-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .lg-row2 > *, .lg-row3 > * { min-width: 0; }
 .lg-input[readonly] { color: var(--muted); }
-#tab-log .btn.lg-review { margin: 10px 0 0; padding: 9px; font-size: 0.84rem; }
+#tab-log .btn.lg-review { flex: none; width: auto; margin: 0; padding: 9px 18px; font-size: 0.84rem; }
 .rv-head { display: flex; align-items: center; gap: 10px; margin: 2px 2px 10px; }
 .rv-head h2 { margin: 0; }
 .rv-card { margin-bottom: 10px; }
@@ -332,6 +336,9 @@ details.wf-row > summary::-webkit-details-marker { display: none; }
 .wm-day > summary { cursor: pointer; min-height: 40px; }
 .wm-day { margin-top: 12px; }
 .wm-day > summary .meta { display: block; margin-top: 3px; }
+/* A finger on the heading closes the chart: the name under it takes no taps above its own line. */
+.wm-day > summary .sp-link { margin-top: 0; padding-top: 0; }
+.wm-day > summary b:first-child { position: relative; cursor: pointer; }
 
 /* After-walk checklist (src/after-walk.js): tick boxes in tiles, Lucas's pick. */
 .rv-card.aw { scroll-margin-top: 90px; }

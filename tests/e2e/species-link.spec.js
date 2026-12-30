@@ -69,11 +69,16 @@ test('a species name on Today, Plan or a spot opens its profile, and back return
   await page.getByRole('tab', { name: 'Plan' }).click();
   const fit = page.locator('#tab-plan [data-forecast-fit]');
   await expect(fit).toBeVisible({ timeout: 20000 });
+  await expect(fit.locator('[data-wm]')).toBeHidden();
+  await fit.locator(':scope > summary b').click();
   // On the chart a tap still switches the axes; the name it then shows opens the profile.
   await fit.locator('[data-wm-species]').first().click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'plan');
   await thereAndBack(page, fit.locator('.wm-say .sp-link'), 'plan', 'Plan');
-  await thereAndBack(page, page.locator('#tab-plan .plan-out .sp-link').first(), 'plan', 'Plan', true);
+  // A finger on the open chart's heading closes it, never opens the animal named under it.
+  await fit.locator(':scope > summary b').tap();
+  await expect(fit.locator('[data-wm]')).toBeHidden();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'plan');
 
   await page.locator('#tab-plan .plan-spots [data-spot-id]').first().click();
   await expect(page.locator('body')).toHaveAttribute('data-view', 'spot');
@@ -82,6 +87,7 @@ test('a species name on Today, Plan or a spot opens its profile, and back return
   const title = await spot.locator('h2').first().textContent();
   await spot.getByRole('button', { name: 'Open all sections' }).click();
   // The species without a photo are behind the drop-down, which is still open on coming back.
+  await expect(spot.locator('.ss-photos .why-sp .sp-sci').first()).toHaveText(/^[A-Z][a-z]+ [a-z]+/);
   await spot.locator('.ss-photos .sc-more > summary').click();
   await thereAndBack(page, spot.locator('.ss-photos .sc-more .sp-link').first(), 'spot', title);
   await expect(spot).toHaveAttribute('data-spot', id);

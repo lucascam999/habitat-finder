@@ -4,6 +4,7 @@ import { onOpenedFile } from './open-file.js';
 import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
+import { siteRank } from './scoring/site.js';
 import { goForTen, hundred } from './scoring/scale.js';
 import { loadAll, dataDir, fetchJson, fetchSmall } from './load.js';
 import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
@@ -41,6 +42,7 @@ import { showWelcome } from './welcome.js';
 import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
+import { isWide, onWide } from './wide.js';
 import { EFFORT_TEXT, MODE_TEXT, animalsText, filtersText } from './filter-names.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
@@ -64,6 +66,7 @@ import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
 import { createWalkMap } from './walk-map.js';
 import { renderIntel } from './intel.js';
+import { monthChances, parkNames } from './next-new.js';
 import { renderMe } from './me.js';
 import * as photoStore from './photo-store.js';
 import { backupReady, createBackup, explain, watchBackup } from './backup.js';
@@ -77,14 +80,16 @@ import { stateOf, warningsUrl } from './states.js';
 import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
-import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
+import { speciesWithin } from './species-range.js';
+import { placeKm, savedMark, setSpeciesCounts, speciesCountAt, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
 import { NIGHTS, readKept, RECENTLY_URL, recentlyCard, recentNights, SCORED_KINDS } from './recently.js';
 import { bestsFor, loadSpotBest } from './spot-best.js';
 import { scoreBoxes } from './spot-scores.js';
 import { bestShown, closeBest, openBest } from './best-screen.js';
 import { chancesUrl, closeHow, howShown, howWent, openHow, REACH_KM, readChances } from './how-went.js';
-import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
+import { closeYear, yearShown } from './year.js';
+import { onSpeciesLink, sciName, setScientificNames, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay, averageRows } from './scoring/average-times.js';
 import { runs, spanText } from './scoring/times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
@@ -177,16 +182,18 @@ function openSpecies(id) {
   const tab = document.body.dataset.view;
   const best = bestShown(); // tapped on a spot's best potential score screen, which comes back with it
   const how = howShown(); // and so does How did we go?
+  const year = yearShown();
   closeBest();
   closeHow();
+  closeYear();
   if (tab !== 'intel') {
-    speciesFrom = { tab, best, how, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
+    speciesFrom = { tab, best, how, year, top: document.getElementById('sheet').scrollTop, folds: [...document.querySelectorAll(`#tab-${tab} details`)].map((d) => d.open), spotFrom: spotReturnTab, search: fromSearch, route: document.getElementById('tab-spot')?.dataset.route || undefined };
   }
   intelApi.open(id, tab === 'intel' ? null : tab === 'spot' ? appData?.spots.find((s) => s.id === openSpotId)?.name ?? 'Spot' : TAB_WORD[tab]);
   showTab('intel');
 }
 function backFromSpecies() {
-  const { tab, top, folds, spotFrom, search, route, best, how } = speciesFrom;
+  const { tab, top, folds, spotFrom, search, route, best, how, year } = speciesFrom;
   speciesFrom = null;
   const spotId = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
   if (spotId) { openSpot(spotId, route); spotReturnTab = spotFrom; fromSearch = search; } else if (REGION_HASH.test(location.hash)) openRegionLink();
@@ -198,6 +205,7 @@ function backFromSpecies() {
     document.getElementById('sheet').scrollTop = top;
     if (best && openSpotId) showBest(openSpotId, best);
     if (how) showHow(how);
+    if (year) { logApi?.showYear(year); checkBack(); }
   });
 }
 
@@ -391,6 +399,25 @@ function areaJoined({ spots, routes, sightings }) {
   for (const r of routes) if (!routeLines?.whole(r.id)) spotRoutes.set(r.id, withWalkStops(r, spots.find((s) => s.id === r.id), appData.spots));
 }
 const closuresOf = (spots) => closuresFor(spots, appData.access, [...(appData['park-alerts'] || []), ...(appData['state-alerts'] || [])], new Map((appData.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])])));
+/** Every animal's best chance this month on the walks in reach, for New for you in Intel: { key, work() }, or null before scoring is ready. */
+function chancesThisMonth() {
+  if (!scorer) return null;
+  const { origin, radiusKm } = currentFilter;
+  const month = Number(scorer.date.slice(5, 7)) - 1;
+  const from = origin || START;
+  const work = async () => {
+    await bringFor(currentFilter)?.catch(() => {});
+    const spots = appData.spots.filter((s) => !isLight(s) && !isClosed(s.id) && kmBetween(from, s.location) <= (radiusKm || 30));
+    const regions = new Map((appData['regional-profiles'] || []).map((r) => [r.id, r]));
+    const rows = await monthChances({
+      spots, scorer, date: `${scorer.date.slice(0, 7)}-15`, month: new Date(2026, month, 15).toLocaleDateString('en-AU', { month: 'long' }),
+      regionOf: (id) => regions.get(id) ?? null, kmTo: (s) => kmBetween(from, s.location), parkOf: parkNames(appData.spots, appData.access),
+      speciesById: new Map(appData.species.map((s) => [s.id, s]))
+    });
+    return { rows, walks: spots.length, lost: Boolean(areas?.lost(wantedAreas()).length) };
+  };
+  return { key: `${from.lat},${from.lng},${radiusKm},${scorer.date.slice(0, 7)}`, work };
+}
 /** Said on Today and Plan when some spots in reach could not be fetched. */
 function lostLine() {
   if (!areas?.lost(wantedAreas()).length) return null;
@@ -448,12 +475,14 @@ function nightVerdict(data) {
   markTodayTab(all.go);
   if (all === none) return el('div', { class: 'meta', 'data-night-verdict': 'na' }, 'No forecast for these spots yet, so today has no rating.');
   const titles = parts.length > 1 ? { day: 'By day', night: 'After dark' } : { day: 'Today as a day', night: 'Tonight as a night' };
-  const chip = (kind) => { const v = (betterRating(parts.map((p) => rate(p, { kind }))) ?? none).go; return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, kind.label), el('b', {}, v.word)); };
+  const goOf = (kind) => (betterRating(parts.map((p) => rate(p, { kind }))) ?? none).go;
+  const chip = (kind) => { const v = goOf(kind); return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, kind.label), el('b', {}, v.word)); };
   const why = verdicts.map((v) => { const w = v === none ? v.go.why : ratingWhy(v, { hours: hoursOut(v), who: 'the animals near you' }); return w.charAt(0).toUpperCase() + w.slice(1); });
   return el('div', { class: `night-verdict go-${all.go.level}`, 'data-night-verdict': String(all.go.level) },
     ...parts.map((p, i) => el('div', { class: `nv-top go-${verdicts[i].go.level}`, 'data-part': p }, el('span', {}, titles[p]), el('b', {}, verdicts[i].go.word))),
     el('div', { class: 'meta' }, `${why.join('. ')}.`),
-    ...(parts.includes('night') ? [el('div', { class: 'nv-groups' }, ...FILTER_KINDS.map(chip))] : []));
+    // Only when one of them differs: three times the same word says nothing.
+    ...(parts.includes('night') && FILTER_KINDS.some((k) => goOf(k).word !== all.go.word) ? [el('div', { class: 'nv-groups' }, ...FILTER_KINDS.map(chip))] : []));
 }
 /** Colour scale on Today and Plan. Lucas likes it (26 Dec 2026): keep it. */
 function goLegend() {
@@ -596,7 +625,7 @@ function sortValue(key, r) {
     case 'any': return partChance(r.score, r.site.part);
     case 'expected': return PART_GROUPS[r.site.part].reduce((a, x) => a + (r.score.groups[x]?.expected ?? 0), 0);
     case 'best': return partChance(r.score, r.site.part, undefined, 'bestDay');
-    default: return focusOf(r.score)?.chance ?? r.site.value;
+    default: return focusOf(r.score)?.chance ?? siteRank(r.site);
   }
 }
 
@@ -615,8 +644,8 @@ function eveningLine() {
 
 // The forecast against each species' ideal (Lucas, 24 Dec), one state per tab
 // so the picked species and order survive a redraw.
-// Open on Plan, right under the days, so tapping a day shows the crosshair move.
-const fitState = { tonight: { open: false }, plan: { open: true } };
+// Closed until tapped on both (Lucas, 30 Dec 2026), then as left while the app is open.
+const fitState = { tonight: { open: false }, plan: { open: false } };
 let commonCounts = null;
 /** `part` and `start` follow the page's own filters; the chart's bubbles then change only the chart. */
 function fitCard(data, tab, { spot, score = null, which, scores, part, day, when, only = null, kind = null }) {
@@ -800,6 +829,16 @@ function showHow(start) {
   } catch (err) { console.warn('[habitat-finder] how did we go', err); }
 }
 
+let fitLegend = () => {}; // the map's Legend, for the part of the map in view
+const BEST_FIRST = 3;
+const ALL_PICKS = 'hf.today.all';
+// More than the best three asked for: kept through redraws and a refresh, so the page stays where it was.
+let allPicks = (() => { try { return Boolean(sessionStorage.getItem(ALL_PICKS)); } catch { return false; } })();
+function showAllPicks() {
+  allPicks = true;
+  try { sessionStorage.setItem(ALL_PICKS, '1'); } catch { /* private mode */ }
+}
+onWide(() => drawTonight());
 function drawTonight() {
   const root = tonightRoot;
   const data = tonightData;
@@ -835,7 +874,7 @@ function drawTonight() {
   const scoredRows = rows.filter((r) => r.score);
   // Ties (every spot at 0 on an unsafe night) keep the map's order.
   const order = new Map(spots.map((s, i) => [s.id, i]));
-  scoredRows.sort((a, b) => sortValue(tonightSort, b) - sortValue(tonightSort, a) || b.site.value - a.site.value || order.get(a.spot.id) - order.get(b.spot.id));
+  scoredRows.sort((a, b) => sortValue(tonightSort, b) - sortValue(tonightSort, a) || siteRank(b.site) - siteRank(a.site) || order.get(a.spot.id) - order.get(b.spot.id));
   for (const r of [...scoredRows, ...rows.filter((x) => !x.score)]) {
     const { spot, km } = r;
     if (r.score) {
@@ -870,7 +909,7 @@ function drawTonight() {
     const veto = site?.vetoed ? partVetoes(row.score, site.part)[0] : null;
     if (veto) vetoed.push(veto);
     return { spot, km, site, veto };
-  }).sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0) || a.km - b.km);
+  }).sort((a, b) => (b.site ? siteRank(b.site) : -1) - (a.site ? siteRank(a.site) : -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0) || a.km - b.km);
   for (const { spot, km, site, veto } of restRows) {
     restList.append(el('li', { class: 'row', 'data-spot-id': spot.id },
       el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot, km)),
@@ -905,29 +944,47 @@ function drawTonight() {
   chartHours = null;
   try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
   const body = el('div', { class: 'q-body-list' });
+  // On a phone the best three come first and the charts go under the list (Lucas, 31 Dec
+  // 2026). A laptop has room for all of it side by side.
+  const wide = isWide();
+  const names = [...list.children];
+  if (names.findIndex((li) => li.querySelector('details[open]')) >= BEST_FIRST) showAllPicks();
+  const short = !wide && !savedIds && !allPicks && names.length > BEST_FIRST + 1;
+  const morePicks = short ? el('button', { type: 'button', class: 'btn more-picks', 'data-more-picks': '' }, `Show ${names.length - BEST_FIRST} more`) : null;
+  const tail = [vetoLine, rest.length ? more : null].filter(Boolean);
+  if (short) {
+    for (const n of [...names.slice(BEST_FIRST), ...tail]) n.hidden = true;
+    morePicks.addEventListener('click', () => {
+      showAllPicks();
+      for (const n of [...names, ...tail]) n.hidden = false;
+      morePicks.remove();
+      names[BEST_FIRST].querySelector('summary')?.focus({ preventScroll: true });
+    });
+  }
+  const charts = [times, fit].filter(Boolean);
   root.replaceChildren(
     el('h2', {}, 'Today'),
     ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
     ...(scored ? [goLegend()] : [el('div', { class: 'meta' }, note)]),
     ...[lostLine()].filter(Boolean),
-    todayBubbles(),
-    // With the other choices, not down by the list (Lucas, 30 Dec 2026).
-    toolFold('tonight', 'Filter and sort', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
-      el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
+    // Filter sits at the end of the Day and Night row (Lucas, 31 Dec 2026).
+    el('div', { class: 'when-row' }, todayBubbles(), toolFold('tonight', 'Filter', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
+      el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : [])))),
     ...(scored ? [nightVerdict(data)] : []),
     // Near the top, under the verdict, not below the picks (Lucas, 30 Dec 2026).
     ...[recently()].filter(Boolean),
-    ...(times ? [times] : []),
-    ...(fit ? [fit] : []),
+    ...(wide ? charts : []),
     body);
   body.replaceChildren(
-    el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
+    el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `Best ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'walks and cruises'} ${whenWord()}${filterWords()}`),
     ...(rough ? [rough] : []),
     spots.length ? list : emptyCard(savedIds ? noSavedText() : noFrogsByDay() ?? 'No spots match the map filters.'),
+    ...(morePicks ? [morePicks] : []),
     ...(vetoLine ? [vetoLine] : []),
     ...(cruise && !savedIds ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : []),
+    ...(wide ? [] : charts),
     ...(scorer && !staleForecast() ? [asOfLine()] : [])
   );
 }
@@ -1168,7 +1225,6 @@ async function drawPlanner() {
   });
   if (!planDay || !dates.includes(planDay)) planDay = bestOutings(days, 1)[0]?.date || dates[0];
   const species = new Map(data.species.map((x) => [x.id, x]));
-  const nameOf = (id) => species.get(id)?.commonName || id;
 
   const noFrogs = noFrogsByDay({ group: kind?.id, time: when });
 
@@ -1243,25 +1299,9 @@ async function drawPlanner() {
     when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, part: fitDay ? 'day' : 'night', kind
   });
 
-  // Best outings this week.
-  const outs = el('div', { class: 'plan-outings' });
-  for (const d of bestOutings(days, 3)) {
-    const r = d.best.row;
-    const v = spotView(r.spot.openHoursOnly ? onlyParts(r.score, 'day') : r.score, species, { part: d.best.part ?? (byDay ? 'day' : 'night') });
-    const lab = dayLabel(d.date, scorer.date);
-    const top = v.allSpecies.filter((x) => x.chance >= 0.05).slice(0, 3);
-    outs.append(el('div', { class: 'plan-out', 'data-spot-id': r.spot.id },
-      el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
-      el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
-      el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay), { day: d.best.part === 'day' || byDay })}. ${v.finds.charAt(0).toUpperCase()}${v.finds.slice(1)}.`),
-      el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, speciesLink(x.id, x.name), ` ${x.pct}%`)))));
-  }
-  const metricName = chasing ? nameOf(planMetric) : [when === 'day' ? 'Day' : 'Night', kind?.label].filter(Boolean).join(', ');
-  const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
+  const fold = toolFold('plan', 'Filter', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
     el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, ...keepChips()), pick));
-  root.replaceChildren(...head, goLegend(), chips, fold, strip, updatedLine(), ...(fit ? [fit] : []), dayCard,
-    el('div', { class: 'label' }, `Best this week: ${metricName}`),
-    outs.childElementCount ? outs : el('div', { class: 'meta' }, !spots.length ? noFrogs ?? `No spots ${within} for this.` : days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
+  root.replaceChildren(...head, goLegend(), el('div', { class: 'when-row' }, chips, fold), strip, updatedLine(), ...(fit ? [fit] : []), dayCard);
 }
 
 // Spot detail (layout A with numbered stops, see src/spot-detail.js).
@@ -1339,7 +1379,7 @@ function scoresFor(spot, full, site, species) {
     // The top row names what is scored (Lucas, 29 Dec 2026: not "All animals" with a filter on).
     allLabel: ((t) => (t ? t[0].toUpperCase() + t.slice(1) : 'All animals'))(animalsText({ unseen: currentFilter.unseen, targetsOnly: currentFilter.targetsOnly, group: 'all' })),
     weatherBestOf: (key) => scorer.weatherBest(spot, key),
-    onPick: (box) => { spotBox = { id: spot.id, ...box, only: spotBox.only }; },
+    onPick: (box) => { Object.assign(spotBox, box); }, // the same object, so the filter it holds stays with it
     onBest: dataDir() === 'data' && scorer.bestChance(spot, parts[0]) !== null ? (box) => showBest(spot.id, box) : null,
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
     // Life list as it is now: everything found, seen or heard.
@@ -1384,6 +1424,7 @@ function openSpot(id, optionId, fit = true) {
     habitatChecks: appData['spot-habitat'] || [],
     waterTests: appData['water-tests'] || [],
     localRecord: localRecords(appData).get(id) || null,
+    speciesCount: speciesCountAt(id),
     parkSpecies: dataDir() === 'data' ? loadParkSpecies : null,
     suited: row ? Object.values(row.score.groups).flatMap((g) => g.species) : null,
     night: row?.score.night,
@@ -1583,7 +1624,7 @@ function cruiseLoopCard(data) {
       if (!scorer) return 1; // fixtures: no live scores, habitat only
       const row = scorer.rows.get(s.id);
       if (!row && !scorer.unscored.has(s.id)) missing.push(s);
-      return row ? scorer.site(s.id, kmBetween(origin, s.location)).value : 0;
+      return row ? siteRank(scorer.site(s.id, kmBetween(origin, s.location))) : 0;
     },
     (t) => targetFits(t, 'night'));
   // Cruise roads are not on the map in Walk mode, so score them here once.
@@ -1621,6 +1662,24 @@ const isClosed = (id) => closures.get(id)?.status === 'closed';
 
 function pressOne(group, btn) {
   group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+}
+
+/**
+ * How many species could turn up within the search distance (Lucas, 30 Dec 2026):
+ * the small number under the place name and by the distance slider, the same as
+ * Intel's My range list. It follows the ring while it is dragged.
+ */
+let speciesReach = { key: null, at: null };
+function sayReach(km = currentFilter.radiusKm) {
+  const o = currentFilter.origin || START;
+  const key = `${o.lat},${o.lng}`;
+  if (speciesReach.key !== key) speciesReach = { key, at: speciesWithin(appData, o, RADIUS_MAX) };
+  const n = speciesReach.at?.(km).size;
+  for (const [node, words] of [[document.querySelector('.place-species'), `${n} species`], [document.querySelector('.km-species'), `${n} species possible within ${km} km`]]) {
+    if (!node) continue;
+    node.hidden = !n; // not worked out this far from our spots
+    node.textContent = n ? words : '';
+  }
 }
 
 /** How you get around a spot: the length of the whole walk, or a drive. */
@@ -1703,7 +1762,7 @@ function startPanel(data) {
   const panel = el('div', { id: 'start-panel', class: 'start-panel card', hidden: '' },
     el('div', { class: 'label' }, 'Start from'), input, results,
     el('div', { class: 'chips' }, homeBtn, gps, recent),
-    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), el('label', { class: 'km-type' }, radiusText, ' km')), radius);
+    el('div', { class: 'km-head' }, el('label', { class: 'label', for: 'radius-slide' }, 'Distance'), el('label', { class: 'km-type' }, radiusText, ' km')), radius, el('p', { class: 'meta km-species', hidden: '' }));
   document.body.append(panel);
   const close = closeStart;
   place.setAttribute('aria-expanded', 'false');
@@ -1836,7 +1895,7 @@ function speciesRow(r) {
   // Any species can be picked, spots or not: the map still shows where it is
   // reported (Lucas, 27 Dec 2026). Escaped pets have no such map.
   const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots || !s.escapee ? {} : { disabled: '' }) },
-    el('span', { class: 'nm' }, s.commonName, el('small', {}, describe(s))),
+    el('span', { class: 'nm' }, s.commonName, sciName(s.id, { block: true }), el('small', {}, describe(s))),
     el('span', { class: 'n' }, count));
   const on = currentFilter.speciesId === s.id;
   if (on) {
@@ -2172,7 +2231,7 @@ function spotCard(p) {
       el('small', {}, `${p.km} km away \u00b7 ${wayIn(s)} \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
       ...(unsafe ? [el('small', { class: 'unsafe', 'data-unsafe': '' }, unsafe.text)] : []),
       ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${focus ? (focusTen(focus, row.score) ?? wholePct(focus.chance) / 10) * 10 : hundred(site.ten)}%` }))] : [])),
-    el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number));
+    el('span', { class: 'end' }, el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number)));
   card.addEventListener('click', () => openSpot(s.id));
   // On a laptop the mouse shows which pin a card is.
   card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mapCtl?.focusSpot(s.id, false); });
@@ -2189,8 +2248,8 @@ function showZone(info, data) {
   cardObserver?.disconnect();
   if (!info) {
     const f = currentFilter;
-    const head = el('div', { class: 'cards-head' }, targetHead(f),
-      el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} spots, ${rankingText}.`));
+    // How they are ranked is only said when it isn't on the chances.
+    const head = el('div', { class: 'cards-head' }, targetHead(f), ...(isRanked() ? [] : [el('div', { class: 'meta' }, `${rankingText[0].toUpperCase()}${rankingText.slice(1)}.`)]));
     if (!picked.length && rankingText.startsWith('working')) {
       head.querySelector('.meta').textContent = `${data.spots.length} spots.`;
       box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-map-loading': '' }, `Working out ${whenWord(f)}'s chances for every spot...`));
@@ -2301,18 +2360,19 @@ const RENDERERS = {
   map(root, data) {
     const legend = el('div', { class: 'legend' });
     for (const [key, label] of ZONES) {
-      legend.append(el('span', { class: 'zone-key' }, el('i', { style: `background: var(--zone-${key})` }),
+      legend.append(el('span', { class: 'zone-key', 'data-key': key }, el('i', { style: `background: var(--zone-${key})` }),
         el('span', {}, el('b', {}, label), el('small', {}, suitsText(zoneResearch(data, key))))));
     }
-    legend.append(el('span', { class: 'zone-key swamp' }, el('i', { class: 'swamp-sw' }),
+    legend.append(el('span', { class: 'zone-key swamp', 'data-key': 'swamp' }, el('i', { class: 'swamp-sw' }),
       el('span', {}, el('b', {}, 'Swamp and soak hotspot'), el('small', {}, 'Dashed outline. ' + SWAMP_TEXT.replace('Hanging swamp or soak: p', 'P')))));
-    legend.append(el('span', { class: 'zone-key private' }, el('i', { class: 'private-sw' }),
+    legend.append(el('span', { class: 'zone-key private', 'data-key': 'private' }, el('i', { class: 'private-sw' }),
       el('span', {}, el('b', {}, 'Private bush, no access'), el('small', {}, 'Faint grey lines. Native bush on private land, so no habitat colours there.'))));
     const rockKey = el('div', { class: 'legend rock-key', hidden: '' }, el('div', { class: 'label' }, 'Rock type (NSW Seamless Geology)'));
     for (const [key, colour] of Object.entries(ROCK_COLOURS)) {
       rockKey.append(el('span', {}, el('i', { style: `background: ${colour}` }), rockType(data, key)?.name || key));
     }
-    const zoneKey = el('div', { class: 'zone-keys' }, el('div', { class: 'label' }, 'Habitat zones'), legend,
+    const noZones = el('div', { class: 'meta', 'data-no-zones': '', hidden: '' }, 'No habitat on this part of the map. Move it or zoom out to see some.');
+    const zoneKey = el('div', { class: 'zone-keys' }, el('div', { class: 'label' }, 'Habitat on screen'), legend, noZones,
       el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'));
     const bases = el('div', { id: 'basemap-panel', class: 'basemap-panel card', role: 'group', 'aria-label': 'Map style and layers', hidden: '' });
     const styles = el('div', { class: 'map-styles' });
@@ -2363,9 +2423,21 @@ const RENDERERS = {
     const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'chip legend-chip', 'aria-expanded': 'false', 'aria-controls': 'layers-panel', 'aria-label': 'Legend' },
       el('span', { class: 'key', 'aria-hidden': 'true' }), 'Legend', el('span', { class: 'caret', 'aria-hidden': 'true' }));
     const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' }, zoneKey, rockKey);
+    // Only what is on the part of the map in view (Lucas, 31 Dec 2026). Everything when that can't be told.
+    let keyAsk = 0;
+    fitLegend = async () => {
+      if (layers.hidden || zoneKey.hidden) return;
+      const ask = ++keyAsk;
+      const here = await mapCtl?.zonesInView().catch(() => null) ?? null;
+      if (ask !== keyAsk) return;
+      for (const k of legend.children) k.hidden = Boolean(here && !here.has(k.dataset.key));
+      noZones.hidden = !here || here.size > 0;
+      legend.dataset.fits = here ? 'view' : 'all';
+    };
     layersBtn.addEventListener('click', () => {
       layers.hidden = !layers.hidden;
       layersBtn.setAttribute('aria-expanded', String(!layers.hidden));
+      fitLegend();
     });
     const baseBtn = el('button', { type: 'button', id: 'basemap-btn', class: 'chip basemap-btn', 'aria-expanded': 'false', 'aria-controls': 'basemap-panel', 'aria-label': 'Map style and layers', title: 'Map style and layers' });
     baseBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/></svg>';
@@ -2482,8 +2554,8 @@ const RENDERERS = {
       rangeMaps: dataDir() === 'data',
       lines: routeLines,
       openSpot: (id) => openSpot(id),
+      monthChances: dataDir() === 'data' ? chancesThisMonth : null,
       kmTo,
-      inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
       getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: { 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point') }; },
       // The state of the nearest spot; none when that is too far off to say.
       getState: () => { const near = nearestSpot(); return near && near.km <= 300 ? near.state ?? 'NSW' : null; },
@@ -2510,6 +2582,7 @@ const RENDERERS = {
       accountCard: () => account()?.node ?? null,
       olderWalks: () => account()?.older ?? null,
       editsCard: () => (spotEdits?.queue().length ? (editsBox ||= editsCard(spotEdits, { spotName: (id) => data.spots.find((s) => s.id === id)?.name || id, openSpot: (id) => openSpot(id) })).node : null),
+      yearCard: () => logApi?.yearCard ?? null,
       shareCard: () => (sharing ? (shareBox ||= shareCard(sharing, backup)).node : null),
       isNewAccount: takeNewAccount,
       renderWalks: (box) => { logApi = renderLog(box, data, {
@@ -2568,7 +2641,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#year .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#year .yr-back:not([hidden])'), tap('#year .help-x:not(.yr-back)'), { open: () => Boolean(logApi?.fromYear.open()), close: () => logApi.fromYear.close() }, tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.
@@ -2649,6 +2722,7 @@ async function start() {
     });
     data = result.data;
     appData = data;
+    setSpeciesCounts(data.speciesCounts?.spots);
     alertsChecked = result.alertsChecked;
     alertStates = result.alertStates;
     sightingsChecked = result.sightingsChecked;
@@ -2659,6 +2733,7 @@ async function start() {
     for (const s of data.spots) if (s.light?.closed) closures.set(s.id, { status: 'closed', alerts: [], others: [], reason: '' });
     scorer?.recolour();
     useSpecies(data.species);
+    setScientificNames(data.species);
     refreshWalked(data);
     renderIssues(result.issues);
     routesSchema = result.routesSchema;
@@ -2667,6 +2742,7 @@ async function start() {
   }
 
   appData = data;
+  setSpeciesCounts(data.speciesCounts?.spots);
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
   const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
@@ -2753,6 +2829,8 @@ async function start() {
       scorer,
       bring: (f) => (areas ? bringFor(f) : null),
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
+      onReach: sayReach,
+      onView: () => fitLegend(),
       onZoneTap: (info) => {
         if (walkMap?.isOpen()) return;
         if (document.body.dataset.view === 'spot') { zoneToast(info); return; }
@@ -2766,7 +2844,8 @@ async function start() {
         currentFilter = f;
         keepFilter(f);
         const place = document.getElementById('place-btn');
-        if (place) place.replaceChildren(shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`));
+        if (place) place.replaceChildren(el('span', { class: 'place-name' }, shortName(f.origin.name), el('span', { class: 'place-km' }, `, ${f.radiusKm} km`)), ' ', el('span', { class: 'place-species', hidden: '' }));
+        sayReach();
         document.getElementById('gps-btn')?.classList.toggle('on', f.origin.name === 'My location');
         showRadius(f.radiusKm);
         if (!document.getElementById('map-info')?.classList.contains('zone')) showZone(null, data);
@@ -2776,7 +2855,7 @@ async function start() {
         drawSummary(f);
         drawTonight();
         spotSearch?.refresh();
-        if (ranking === 'tonight') intelApi?.weatherIn();
+        if (ranking === 'tonight') { intelApi?.weatherIn(); intelApi?.chancesDue(); }
         // A spot opened from a link before scoring finished gets its score now.
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();

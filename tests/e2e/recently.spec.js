@@ -11,7 +11,7 @@ const AREA = 'sydney';
 
 test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
 
-async function openToday(page, kept, unread = false, chances = null) {
+async function openToday(page, kept, unread = false, chances = null, finds = null) {
   const errors = [];
   page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console.error: ${msg.text()}`); });
@@ -25,7 +25,14 @@ async function openToday(page, kept, unread = false, chances = null) {
     const u = new URL(route.request().url());
     const response = await route.fetch({ url: `${LOCAL}${u.pathname}${u.search}` });
     if (unread && u.pathname.startsWith('/data/areas/')) await route.fulfill({ json: { ...(await response.json()), sightings: [] } });
-    else await route.fulfill({ response });
+    else if (finds && u.pathname.startsWith('/data/areas/')) {
+      // Yesterday's finds, made up, at every spot of the area: one record each, however many spots have it.
+      const area = await response.json();
+      const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+      const observed = new Date(Date.parse(`${today}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
+      const records = finds.map(([time, speciesId], i) => ({ taxonId: 1, speciesId, name: 'x', observed, time, grade: 'research', obscured: false, url: `https://www.inaturalist.org/observations/${i + 1}` }));
+      await route.fulfill({ json: { ...area, sightings: area.sightings.map((s) => ({ ...s, records })) } });
+    } else await route.fulfill({ response });
   });
   if (kept) await page.route(`${RAW}/recently/areas/${AREA}.json`, (route) => route.fulfill({ json: kept }));
   if (chances) await page.route(`${RAW}/recently/chances/**`, (route) => (route.request().url().endsWith(chances.path) ? route.fulfill({ json: chances.file }) : route.fulfill({ json: { schemaVersion: 1, species: [] } })));
@@ -56,6 +63,8 @@ test('recently: opens to a row a night, follows Day and Night and the animal pic
   })).toBe(true);
   await card.locator('summary').click();
   await expect(card.locator('.l7-row')).toHaveCount(7);
+  await expect(card.locator('.l7-row').first()).toContainText('83/100');
+  await card.locator('.l7-top').first().click();
   await expect(card.locator('.l7-row').first()).toContainText('Night score 83/100, The Duckhole');
   await expect(card.locator('.l7-row').first()).toContainText('still coming in');
   await expect(card.locator('.l7-score')).toHaveCount(1);
@@ -68,6 +77,33 @@ test('recently: opens to a row a night, follows Day and Night and the animal pic
   await page.locator('#tab-tonight [data-when="night"]').click();
   await page.locator('#tab-tonight [data-pick="frogs"]').click();
   await expect(page.locator('[data-recently] .l7-row').first()).toContainText('Night frog score 70/100');
+  expect(errors).toEqual([]);
+});
+
+test('recently: a closed day is only names, a tap anywhere on it opens every find and another shuts it', async ({ page }) => {
+  const errors = await openToday(page, null, false, null, [['21:10', 'perons-tree-frog'], ['20:05', 'perons-tree-frog'], ['12:00', 'eastern-water-dragon'], ['22:00', 'golden-crowned-snake']]);
+  await page.locator('[data-recently] summary').click();
+  const row = page.locator('[data-recently] .l7-row').first();
+  const all = row.locator('[data-all-finds]');
+  await expect(row.locator('.l7-names')).toHaveText('Golden-crowned Snake');
+  await expect(row).not.toContainText('10:00pm');
+  await row.locator('.l7-names').tap();
+  await expect(all.locator('> li')).toHaveCount(3);
+  await expect(all).toContainText('10:00pm');
+  await expect(all.locator('> li').nth(1)).toContainText('2\u00a0finds');
+  await page.locator('#tab-tonight [data-when="day"]').click();
+  await expect(all).toBeVisible();
+  // Shut from the details, then from the date itself.
+  await all.locator('li .meta, li.meta').last().tap();
+  await expect(all).toHaveCount(0);
+  await row.locator('.l7-top').tap();
+  await expect(row.locator('.l7-top')).toHaveAttribute('aria-expanded', 'true');
+  // A name opens that animal and leaves the day as it was.
+  await all.locator('[data-open-species="golden-crowned-snake"]').tap();
+  await expect(page.locator('.dock [data-tab="tonight"]')).not.toHaveAttribute('aria-selected', 'true');
+  await expect(row).toBeHidden();
+  await page.goBack();
+  await expect(all).toBeVisible();
   expect(errors).toEqual([]);
 });
 

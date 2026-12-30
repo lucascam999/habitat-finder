@@ -3,6 +3,7 @@
 // old Log tab), Targets and Life list. Settings holds the
 // iNaturalist username and FrogID link, saved with the account.
 
+import { siteRank } from './scoring/site.js';
 import { hundred } from './scoring/scale.js';
 import { loadFrogid, readFrogid } from './frogid.js';
 import { canCheckFrogid, cleanFrogidUser, CONSENT, FROGID_ERRORS, frogidLine, getFrogidUser, setFrogidUser, syncFrogid } from './frogid-profile.js';
@@ -15,7 +16,7 @@ import { kmBetween } from './data.js';
 import { home } from './home.js';
 import { readJoined } from './shared-core.js';
 import { spotView } from './scoring/view.js';
-import { targetMark } from './marks.js';
+import { foundMark, targetMark } from './marks.js';
 
 const PANES = [['saved', 'Saved'], ['walks', 'Log'], ['targets', 'Targets'], ['life', 'Life list']];
 const PANE_KEY = 'hf.mePane';
@@ -121,7 +122,7 @@ export function renderMe(root, data, ctx = {}) {
     }
     parts.push(el('p', { class: 'meta' }, 'Your public frog and reptile finds on iNaturalist fill your life list. No password needed.'));
     parts.push(frogidBox(), themePicker());
-    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), isNew ? el('p', {}, canCheckFrogid() ? 'Use iNaturalist or FrogID? Add yours below and your finds come in by themselves. Both are optional.' : 'Use iNaturalist? Add your username below and your finds come in by themselves. It is optional.') : null, ...parts, ctx.olderWalks?.()));
+    return el('div', {}, el('section', { class: 'card me-edit', 'aria-label': 'Settings' }, el('h3', { class: 'label' }, 'Settings'), isNew ? el('p', {}, canCheckFrogid() ? 'Use iNaturalist or FrogID? Add yours below and your finds come in by themselves. Both are optional.' : 'Use iNaturalist? Add your username below and your finds come in by themselves. It is optional.') : null, ctx.homeCard?.(), ...parts, ctx.olderWalks?.()));
   }
 
   // A FrogID file, picked here or opened from another app (src/open-file.js).
@@ -265,7 +266,7 @@ export function renderMe(root, data, ctx = {}) {
       const view = row ? spotView(row.score, species, { part: site.part }) : null;
       return { spot, km, site, view };
     });
-    rows.sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0));
+    rows.sort((a, b) => (b.site ? siteRank(b.site) : -1) - (a.site ? siteRank(a.site) : -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0));
     const cards = rows.map(({ spot, km, site, view }) => {
       const method = spot.methods.includes('road-cruise') ? METHOD['road-cruise'] : METHOD[spot.methods[0]] || 'Walk';
       const unstar = el('button', { type: 'button', class: 'me-star', 'aria-label': `Remove ${spot.name} from saved spots` }, '\u2605');
@@ -303,7 +304,7 @@ export function renderMe(root, data, ctx = {}) {
       return el('li', {}, el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${sp.commonName}, ${state.toLowerCase()}. Open overview.` },
         el('span', { class: 'in-row-body' },
           el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, ids), sp.commonName),
-            l ? el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, state) : el('span', { class: 'in-when nt' }, state)),
+            l ? foundMark(l) : el('span', { class: 'in-when nt' }, state)),
           el('span', { class: 'meta in-sci' }, sp.scientificName))));
     });
     box.replaceChildren(
@@ -319,7 +320,7 @@ export function renderMe(root, data, ctx = {}) {
     const fill = { saved: fillSaved, targets: fillTargets, life: fillLife }[pane];
     fill?.();
     for (const [id, p] of Object.entries(paneEls)) p.hidden = id !== pane;
-    root.replaceChildren(...[head(), ctx.inatCard?.(), ctx.homeCard?.(), ctx.accountCard?.(), ctx.shareCard?.(), ctx.editsCard?.(), editOpen ? personalise() : null, seg(), ...Object.values(paneEls)].filter(Boolean));
+    root.replaceChildren(...[head(), ctx.inatCard?.(), ctx.accountCard?.(), ctx.shareCard?.(), ctx.editsCard?.(), editOpen ? personalise() : null, ctx.yearCard?.(), seg(), ...Object.values(paneEls)].filter(Boolean));
   }
 
   draw();

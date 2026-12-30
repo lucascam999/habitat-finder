@@ -6,7 +6,7 @@ import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { MONTHS, REACHES, SEASONS, SORTS, bestMonths, dotsAt, noticesFor, placeOf, placesIn, reachOf, seasonOf, sortRegions, spotsByRegion } from './explore-core.js';
 import { buildRegionIndex, regionsNear, samePlace, searchRegions } from './explore-search.js';
 import { kmBetween } from './data.js';
-import { savedMark, targetMark } from './marks.js';
+import { savedMark, speciesWords, targetMark } from './marks.js';
 import { creditLine, keepTrying } from './photo-credit.js';
 import { photoUrl } from './species-photos.js';
 import { roadInNote } from './road-in.js';
@@ -89,6 +89,9 @@ export function renderExplore(root, data, ctx) {
     return [walks ? count(walks, 'walk') : null, drives ? count(drives, 'night cruise') : null].filter(Boolean).join(', ');
   };
   const kmText = (region) => `${Math.round(ctx.kmTo(region.centre))} km away`;
+  // The same count as a start point's (src/species-range.js); the records alone where it isn't there.
+  const possible = (region) => data.speciesCounts?.regions.get(region.id) ?? region.counts.total;
+  const possibleText = (region) => `${count(possible(region), 'species', 'species')} possible`;
   const names = (region) => region.notable.map((id) => species.get(id)?.commonName).filter(Boolean).join(', ');
 
   function picture(photo, attrs = {}) {
@@ -114,13 +117,13 @@ export function renderExplore(root, data, ctx) {
       el('span', { class: 'ex-body' },
         el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: `ex-now go-${now.go}` }, now.now)),
         el('span', { class: 'ex-sub' }, `${placeOf(region)}, ${kmText(region)}`),
-        el('span', { class: 'ex-nums' }, el('b', {}, count(region.counts.total, 'species', 'species')), ` \u00b7 ${walksText(spots)}`),
+        el('span', { class: 'ex-nums' }, el('b', {}, possibleText(region)), ` \u00b7 ${walksText(spots)}`),
         el('span', { class: 'ex-look' }, names(region)),
         reason ? el('span', { class: 'ex-reason' }, el('b', {}, 'Matches: '), reason) : null));
   }
   function calendarRow({ region }) {
     return button({ class: 'ex-row', 'data-region': region.id }, () => show(region.id),
-      el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: 'ex-sub' }, count(region.counts.total, 'species', 'species'))),
+      el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: 'ex-sub' }, possibleText(region))),
       strip(region));
   }
 
@@ -157,7 +160,7 @@ export function renderExplore(root, data, ctx) {
   /** The regions that can be visited in the state picked, in the order picked. */
   function rowsFor(list, place = state.place) {
     return sortRegions(list.filter(({ region }) => (place === 'All' || placeOf(region) === place) && open(region).length)
-      .map((row) => ({ ...row, km: ctx.kmTo(row.region.centre) })), state.sort, ctx.month());
+      .map((row) => ({ ...row, km: ctx.kmTo(row.region.centre) })), state.sort, ctx.month(), possible);
   }
   function bar(rows, redraw) {
     const sort = choice({ 'aria-label': 'Sort regions', id: 'explore-sort' }, SORTS, state.sort, (id) => { state.sort = id; redraw(); });
@@ -229,7 +232,7 @@ export function renderExplore(root, data, ctx) {
     const way = matchesMode(spot, 'walk') ? `${spot.difficulty.distanceKm} km walk, ${spot.difficulty.level}` : 'Night cruise';
     return button({ class: 'ex-spot', 'data-explore-spot': spot.id }, () => ctx.openSpot(spot.id),
       el('b', {}, ...[savedMark(spot.id)].filter(Boolean), spot.name),
-      el('span', {}, [spot.suburb, way].filter(Boolean).join(' \u00b7 ')));
+      el('span', {}, [spot.suburb, way, speciesWords(spot.id)].filter(Boolean).join(' \u00b7 ')));
   }
   function drawMap(box, spots) {
     // Leaflet needs the box on screen before it can size itself.
@@ -332,7 +335,7 @@ export function renderExplore(root, data, ctx) {
       el('span', { class: 'ex-body' },
         el('span', { class: 'ex-top' }, el('b', {}, region.name), el('span', { class: `ex-now go-${v.go}` }, v.word)),
         el('span', { class: 'ex-nums' }, el('b', {}, tripDates(time, trip))),
-        el('span', { class: 'ex-sub' }, `${kmText(region)}, ${count(trip.nights.length, 'night')}`),
+        el('span', { class: 'ex-sub' }, `${kmText(region)}, ${count(trip.nights.length, 'night')}, ${possibleText(region)}`),
         finds.length ? el('span', { class: 'ex-finds' }, ...finds.map(([id, p]) => el('span', {}, ...[targetMark(id)].filter(Boolean), `${species.get(id).commonName} ${chance(p)}`))) : null));
   }
 
@@ -414,8 +417,8 @@ export function renderExplore(root, data, ctx) {
       el('div', { class: 'ex-photos', tabindex: '0', role: 'group', 'aria-label': 'Photos' }, ...region.photos.map((p) => el('figure', {}, picture(p),
         el('figcaption', {}, p.caption, creditLine(p))))),
       el('p', {}, region.summary),
-      el('div', { class: 'ex-stats' }, stat(counts.total, 'species recorded'), stat(walks.length, walks.length === 1 ? 'walk' : 'walks'), stat(drives.length, drives.length === 1 ? 'night cruise' : 'night cruises')),
-      el('div', { class: 'meta' }, `${[count(counts.frogs, 'frog'), count(counts.lizards, 'lizard'), count(counts.snakes, 'snake'), counts.turtles ? count(counts.turtles, 'turtle') : null].filter(Boolean).join(', ')}.`),
+      el('div', { class: 'ex-stats' }, stat(possible(region), 'species possible'), stat(walks.length, walks.length === 1 ? 'walk' : 'walks'), stat(drives.length, drives.length === 1 ? 'night cruise' : 'night cruises')),
+      el('div', { class: 'meta' }, `${counts.total} on record: ${[count(counts.frogs, 'frog'), count(counts.lizards, 'lizard'), count(counts.snakes, 'snake'), counts.turtles ? count(counts.turtles, 'turtle') : null].filter(Boolean).join(', ')}.`),
       el('h3', {}, 'When to go'),
       el('div', { class: 'ex-when' }, el('b', { class: `go-${seasonOf(region.season[now]).go} ex-now` }, seasonOf(region.season[now]).now), el('span', { class: 'muted' }, `Best ${bestMonths(region.season)}`)),
       strip(region), monthLetters(), el('p', { class: 'meta' }, SEASON_NOTE),

@@ -38,11 +38,38 @@ export function targetMark(speciesId, targets = loadTargets()) {
   return s;
 }
 
+/**
+ * A white tick in a blue bubble for a species you have seen (Lucas, 31 Dec
+ * 2026), the size of a conservation tag. One only heard keeps the word.
+ */
+export function foundMark({ seen }) {
+  const s = document.createElement('span');
+  if (!seen) {
+    s.className = 'in-heard';
+    s.textContent = 'Heard';
+    return s;
+  }
+  s.className = 'mk-seen';
+  s.title = 'Seen';
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', 'Seen');
+  s.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 8.5l3 3 5.8-6.4"/></svg>';
+  return s;
+}
+
+let speciesAt = new Map();
+/** @param {Map<string, number>} counts  spot id to how many species its page lists (scripts/records/areas.mjs) */
+export const setSpeciesCounts = (counts) => { speciesAt = counts ?? new Map(); };
+/** How many species could be at a spot, or null when it isn't known. */
+export const speciesCountAt = (spotId) => speciesAt.get(spotId) ?? null;
+/** "54 species", or null. */
+export const speciesWords = (spotId) => (speciesAt.has(spotId) ? `${speciesAt.get(spotId)} species` : null);
+
 // The suburb, small and grey under a spot's name, with the distance when known
 // (Lucas, 26 Dec: keep the suburb in view, out of the bold name).
 export function placeKm(spot, km) {
   const s = document.createElement('small');
   s.className = 'q-km q-place';
-  s.textContent = [spot.suburb, km != null ? `${km} km` : null].filter(Boolean).join(', ');
+  s.append([spot.suburb, km != null ? `${km} km` : null].filter(Boolean).join(', '));
   return s;
 }

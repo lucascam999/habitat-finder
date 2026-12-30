@@ -11,6 +11,7 @@
 // Records follow people, so a short list is worded as unknown, never as empty.
 import { ATLAS_PAGE, FROGID_SOURCE } from './frogid-records.js';
 import { targetMark } from './marks.js';
+import { sciName } from './species-link.js';
 import { levelOf, levelTag } from './status.js';
 import { photoUrl } from './species-photos.js';
 
@@ -88,7 +89,9 @@ export function foundHere({ spot, record, speciesById, park = null, suited = nul
     recorded: seen.length + inPark.length,
     park: inPark,
     threatened: [...threatened.values()].sort(byName),
-    expected
+    expected,
+    /** Every animal in the parts above, once each: the number shown for the spot. */
+    count: seen.length + inPark.length + threatened.size + expected.length
   };
 }
 
@@ -160,7 +163,7 @@ const partOf = (r) => (r.night ? 'After dark' : 'By day');
  * The section for a spot page. `park` is loadParkSpecies or null; the park
  * lists come a moment later and the section is drawn again with them.
  */
-export function foundCard({ spot, record, speciesById, park = null, suited = null, zones = null, photosOf = () => [], onOpenSpecies }) {
+export function foundCard({ spot, record, speciesById, park = null, suited = null, zones = null, photosOf = () => [], count = null, lately = null, onOpenSpecies }) {
   if (opened.spot !== spot.id) { opened.spot = spot.id; opened.keys = new Set(); }
   const beside = spot.route.kind === 'public-road' && spot.methods.includes('road-cruise') ? 'road' : 'walk';
   const body = el('div', {});
@@ -170,7 +173,7 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
   const row = (r, small, end, more = null) => {
     const b = el('button', { type: 'button', class: 'fh-row', 'data-found-species': r.id },
       picture(r.name, photosOf(r.id)[0]),
-      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name, r.level && levelTag(r.level)), el('small', {}, small)),
+      el('span', { class: 'fh-text' }, el('span', { class: 'fh-name' }, targetMark(r.id), r.name, r.level && levelTag(r.level)), sciName(r.id, { block: true }), el('small', {}, small)),
       end);
     b.addEventListener('click', () => onOpenSpecies?.(r.id));
     return el('li', {}, b, more);
@@ -227,5 +230,7 @@ export function foundCard({ spot, record, speciesById, park = null, suited = nul
     draw(null);
     got.then((d) => draw(d, !d));
   } else draw(got);
-  return el('div', { class: 'card sd-section', 'data-found-here': '' }, el('div', { class: 'label' }, 'Species expected at this site'), body);
+  // Finds of the last 90 days in here too, not a section of their own (Lucas, 31 Dec 2026).
+  const recent = lately ? fold('lately', 'Seen nearby lately', `${plural(Number(lately.dataset.total), 'iNaturalist report')} in the last 90 days`, null, lately) : null;
+  return el('div', { class: 'card sd-section', 'data-found-here': '', ...(count ? { 'data-count': count } : {}) }, el('div', { class: 'label' }, 'Species expected at this site'), recent, body);
 }

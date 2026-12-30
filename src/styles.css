@@ -75,7 +75,7 @@ h2 { margin: 2px 4px 10px; font-size: 1.05rem; font-weight: 600; }
 .dock button {
   flex: 1; max-width: 88px; display: flex; flex-direction: column; align-items: center; gap: 2px;
   font: inherit; font-size: 0.66rem; background: none; border: 0; color: var(--muted);
-  padding: 4px 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  padding: 4px 0; cursor: pointer;
 }
 .dock svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .dock button[aria-selected="true"] { color: var(--accent); font-weight: 700; }
@@ -166,7 +166,7 @@ body[data-view="map"] .map-chips { display: flex; }
   border-radius: 999px; padding: 3px 9px; font-size: 0.72rem; font-weight: 700;
 }
 .topbar .place { font: inherit; font-size: 0.75rem; color: var(--accent); background: none; border: 0; padding: 4px 6px; }
-.topbar .place::after { content: " \25BE"; }
+.topbar .place-name::after { content: " \25BE"; }
 .start-panel {
   position: fixed; z-index: 5; top: calc(var(--topbar-h) + 18px + env(safe-area-inset-top)); left: 12px; right: 12px;
   margin: 0; box-shadow: 0 8px 24px var(--shadow);
@@ -329,7 +329,7 @@ body[data-view="spot"] .topbar { display: none; }
 .sd-species { list-style: none; margin: 6px 0 0; padding: 0 0 0 16px; font-size: 0.82rem; }
 .sd-species li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
 .sd-species li.dusk { color: var(--muted); }
-.sd-species em { font-style: normal; color: var(--accent-2); font-size: 0.72rem; }
+.sd-species em { display: block; font-style: normal; color: var(--accent-2); font-size: 0.72rem; }
 .sd-species .lk { color: var(--muted); font-size: 0.74rem; white-space: nowrap; }
 .sd-species .lk.likely { color: var(--accent); }
 .sd-hazards { margin: 6px 0; padding-left: 18px; font-size: 0.82rem; }
@@ -351,7 +351,7 @@ body[data-view="spot"] .topbar { display: none; }
 .q-item[open] > summary .q-groups { display: none; }
 .q-body .label { margin-top: 12px; }
 .q-km { font-size: 0.75rem; font-weight: 500; color: var(--muted); margin-left: 6px; white-space: nowrap; }
-.q-place { display: block; margin-left: 0; margin-top: 2px; }
+.q-place { display: block; margin-left: 0; margin-top: 2px; white-space: normal; }
 /* Map note: short status over the map (location found, blocked, etc). */
 .map-note {
   position: fixed; z-index: 7; left: 50%; transform: translateX(-50%);
@@ -502,16 +502,13 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-rate { margin: 4px 0 8px; font-size: 0.82rem; }
 .plan-rate b { color: var(--go, inherit); }
 .plan-spots .row { cursor: pointer; }
-.plan-out { background: var(--panel); border-radius: 14px; padding: 10px 12px; margin-top: 8px; border-left: 3px solid var(--accent); cursor: pointer; }
-.plan-out > div:first-child b { font-size: 1.1rem; color: var(--accent); }
-.plan-out .name { margin-top: 2px; font-weight: 600; }
-.plan-out .tag { display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: var(--panel-2); margin: 5px 4px 0 0; }
 .plan-daycard .q-top, .plan-spots .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .plan-wx { margin-top: 2px; line-height: 1.4; }
 
 /* Zone key and zone card: which herp groups each zone suits (research file) */
 .layers-panel { width: 264px; max-height: calc(100dvh - var(--topbar-h) - 220px); overflow-y: auto; }
 .zone-key { display: flex; align-items: flex-start; gap: 0; }
+.zone-key[hidden] { display: none; }
 .zone-key i { flex: none; margin-top: 3px; }
 .zone-key > span { display: flex; flex-direction: column; gap: 1px; }
 .zone-key b { color: var(--text); font-weight: 600; }
@@ -787,3 +784,6 @@ body[data-recce="on"] .sheet, body[data-recce="on"] .dock, body[data-recce="on"]
 details:not([open]) > summary .sp-link { pointer-events: none; font-weight: inherit; }
 /* Names on photos and rows that open a profile match. The status tag after a name keeps its own weight. */
 .fh-name, .why-name { font-weight: 700; }
+/* The scientific name beside or under it (sciName in src/species-link.js). */
+.sp-sci { display: inline-block; font-style: italic; font-weight: 400; font-size: 0.86em; color: var(--muted); }
+.sp-sci.own-line { display: block; font-size: 0.72rem; line-height: 1.3; overflow-wrap: anywhere; }

@@ -614,6 +614,7 @@ export function renderLog(root, data, ctx = {}) {
   /** @param {{ fresh?: boolean }} o  fresh: the walk was just finished or logged, so ask what it was like. */
   function openReview(id, { fresh = false } = {}) {
     asking = fresh;
+    yearBack = null;
     walkMap()?.close();
     view = 'review';
     reviewId = id;
@@ -898,7 +899,7 @@ export function renderLog(root, data, ctx = {}) {
         fit: fitFor(log, spot),
         log, spot, route, name: speciesName, speciesById: species, profiles, targets: targets(), busy,
         title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather),
-        onBack: () => { view = 'home'; flashMsg = null; draw({ top: true }); },
+        onBack: leaveReview,
         onEdit: () => { editing = getLog(log.id); view = 'past'; flashMsg = null; draw({ top: true }); },
         onNote: (text) => { patchWalk(log.id, { lessons: text || undefined }); },
         onTimes: (start, end) => {
@@ -929,6 +930,8 @@ export function renderLog(root, data, ctx = {}) {
           });
         },
         joined: log.joined || null,
+        photos: photoStrip(log.id),
+        remove: removeButton(log),
         day: byDay(log, spot?.location || log.place),
         asking: { open: asking, onOpen: (yes) => { asking = yes; }, onChange: (conditions) => patchWalk(log.id, { conditions }) },
         people: ctx.sharing ? peopleNode(log) : null,
@@ -1112,6 +1115,26 @@ export function renderLog(root, data, ctx = {}) {
     ];
   }
 
+  // At the end of a walk's Review: Delete for a walk of theirs, Undo edits for one from the data.
+  function removeButton(log) {
+    if (log.origin !== 'phone' && log.origin !== 'edited') return null;
+    const undo = log.origin === 'edited';
+    const words = undo ? 'Undo edits' : 'Delete walk';
+    const b = el('button', { type: 'button', class: 'lg-del', 'data-rv-remove': '' }, words);
+    b.addEventListener('click', () => {
+      if (!undo && !b.dataset.confirm) {
+        b.dataset.confirm = '1';
+        b.textContent = 'Tap again to delete';
+        setTimeout(() => { if (b.isConnected) { delete b.dataset.confirm; b.textContent = words; } }, 4000);
+        return;
+      }
+      saveLocal(localLogs().filter((l) => l.id !== log.id));
+      if (!undo) photoStore.removePhotos(log.id).catch(() => {});
+      leaveReview();
+    });
+    return b;
+  }
+
   function walkCard(log, s) {
     const chips = el('div', { class: 'lg-chips' });
     for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesLink(species.has(f.speciesId) ? f.speciesId : null, speciesName(f.speciesId)), el('small', {}, ` ${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}`)));
@@ -1129,38 +1152,15 @@ export function renderLog(root, data, ctx = {}) {
     const also = [log.otherFinds, ...s.others.map((x) => x.name)].filter(Boolean).join(', ');
     const extra = [log.found.length ? chips : null, also ? el('div', { class: 'meta' }, `Also: ${also}`) : null,
       weather ? el('div', { class: 'meta' }, weather) : null, log.notes ? el('p', {}, log.notes) : null].filter(Boolean);
-    const card = el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
+    // Edit, delete and photos are inside Review (Lucas, 31 Dec 2026). Only a walk with no other copy says where it is.
+    const kept = backedUp() ? null : { phone: 'Saved on this phone', edited: 'Edited on this phone' }[log.origin];
+    const noWeather = log.origin === 'phone' && !weather && (spots.has(log.spotId) || log.place) ? (log.weatherTried ? 'No weather yet' : 'Adding the weather...') : null;
+    return el('article', { class: 'card tile lg-walk', 'data-log-id': log.id },
       el('div', { class: 'lg-walk-head' }, el('div', { class: 'name' }, whereName(log)), el('time', { class: 'meta', datetime: log.date }, longDate(log.date))),
       log.joined ? el('div', { class: 'meta lg-joined' }, el('span', { class: 'chip' }, 'Joined'), ` ${log.joined.by}\u2019s walk`) : null,
       el('div', { class: 'meta' }, meta),
-      log.origin === 'phone' && !weather && (spots.has(log.spotId) || log.place) ? el('div', { class: 'meta lg-wx-missing' }, log.weatherTried ? 'No weather snapshot yet. It will try again next time you open the Log with a connection.' : 'Adding the weather...') : null,
-      extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null, review);
-    const edit = el('button', { type: 'button', class: 'lg-del lg-edit', 'data-edit': log.id, 'aria-label': `Edit walk at ${whereName(log)} on ${longDate(log.date)}` }, 'Edit');
-    edit.addEventListener('click', () => { editing = log; view = 'past'; flashMsg = null; draw({ top: true }); });
-    if (log.origin === 'repo') card.append(el('div', { class: 'lg-walk-foot slim' }, el('span', { class: 'meta' }, ''), edit));
-    if (log.origin === 'edited') {
-      const undo = el('button', { type: 'button', class: 'lg-del' }, 'Undo edits');
-      undo.addEventListener('click', () => { saveLocal(localLogs().filter((l) => l.id !== log.id)); draw(); });
-      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, backedUp() ? 'Edited' : 'Edited on this phone'), el('span', { class: 'lg-foot-btns' }, edit, undo)));
-    }
-    if (log.origin === 'joined') card.append(photoStrip(log.id));
-    if (log.origin === 'phone') {
-      card.append(photoStrip(log.id));
-      const del = el('button', { type: 'button', class: 'lg-del', 'aria-label': `Delete walk at ${whereName(log)}` }, 'Delete');
-      del.addEventListener('click', () => {
-        if (!del.dataset.confirm) {
-          del.dataset.confirm = '1';
-          del.textContent = 'Tap again to delete';
-          setTimeout(() => { if (del.isConnected) { delete del.dataset.confirm; del.textContent = 'Delete'; } }, 4000);
-          return;
-        }
-        saveLocal(localLogs().filter((l) => l.id !== log.id));
-        photoStore.removePhotos(log.id).catch(() => {});
-        draw();
-      });
-      card.append(el('div', { class: 'lg-walk-foot' }, el('span', { class: 'meta' }, backedUp() ? 'Saved' : 'Saved on this phone'), el('span', { class: 'lg-foot-btns' }, edit, del)));
-    }
-    return card;
+      kept || noWeather ? el('div', { class: 'meta' }, [kept, noWeather].filter(Boolean).join(' \u00b7 ')) : null,
+      el('div', { class: 'lg-walk-foot' }, extra.length ? el('details', { class: 'lg-notes' }, el('summary', {}, log.found.length ? 'Finds and notes' : 'Notes'), ...extra) : null, review));
   }
 
   // Walks saved offline get their weather the next time the Log opens online.
@@ -1172,6 +1172,27 @@ export function renderLog(root, data, ctx = {}) {
       if (!l.weather && !l.weatherNote && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
     }
   }
+
+  // Your year in herping (src/year.js). A walk opened from it goes back to it.
+  let yearBack = null;
+  const yearFrom = () => ({ logs: everyLog(), observations: cachedInatLife(storage)?.observations ?? [], frogid: readFrogid(storage) });
+  function showYear(start = null) {
+    const parks = new Map((data.access || []).map((a) => [a.id, parkName(a.name)]));
+    openYear({ ...yearFrom(), today: localDate(), speciesByTaxon: taxonMap(data.species), frogOf: frogMatcher(data.species), speciesById: species, targets: new Set(targets()), whereName,
+      parkOf: (id) => parks.get(spots.get(id)?.accessId) ?? null, own: cachedFindObs(storage), photos: new Map((data['species-photos'] || []).map((r) => [r.id, r.photos])),
+      openWalk: (id, place) => { flashMsg = null; ctx.openLog?.(); openReview(id); yearBack = place; } }, start);
+  }
+  function leaveReview() {
+    const place = yearBack;
+    yearBack = null;
+    view = 'home';
+    flashMsg = null;
+    draw({ top: true });
+    if (place) showYear(place);
+  }
+  // Its box on Me, above the tabs (Lucas, 30 Dec 2026). Gone with nothing to show, or while a walk is running.
+  const yearCard = el('button', { type: 'button', class: 'card yr-open', 'data-year': '' }, el('b', {}, 'Your year in herping'), el('span', { class: 'yr-go', 'aria-hidden': 'true' }, '\u203a'));
+  yearCard.addEventListener('click', () => showYear());
 
   let homePicker = null;
   let seen = null; // watches for the bar coming on screen
@@ -1227,13 +1248,6 @@ export function renderLog(root, data, ctx = {}) {
     const patterns = el('button', { type: 'button', class: 'btn', 'data-patterns': '' }, 'Patterns across your walks');
     patterns.addEventListener('click', () => { view = 'patterns'; flashMsg = null; draw({ top: true }); fillPatterns(); });
     const logs = everyLog();
-    const yearly = { logs, observations: cachedInatLife(storage)?.observations ?? [], frogid: readFrogid(storage) };
-    const year = el('button', { type: 'button', class: 'btn', 'data-year': '' }, 'Your year in herping');
-    year.addEventListener('click', () => {
-      const parks = new Map((data.access || []).map((a) => [a.id, parkName(a.name)]));
-      openYear({ ...yearly, logs: everyLog(), today: localDate(), speciesByTaxon: taxonMap(data.species), frogOf: frogMatcher(data.species), speciesById: species, targets: new Set(targets()),
-        parkOf: (id) => parks.get(spots.get(id)?.accessId) ?? null, own: cachedFindObs(storage), photos: new Map((data['species-photos'] || []).map((r) => [r.id, r.photos])) });
-    });
     const sights = new Map(allLogs().map((l) => [l.id, sightingsFor(l)]));
     const list = el('div', { class: 'lg-list' });
     let month = '';
@@ -1264,7 +1278,6 @@ export function renderLog(root, data, ctx = {}) {
       ctx.needsLogin?.() ? el('div', { class: 'card empty muted', 'data-needs-login': '' }, 'Log in at the top of this page to record a walk.') : el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
         where.node, hint, method, start, el('div', { class: 'lg-past-link' }, past)),
-      yearsWith(yearly).length ? year : null,
       allLogs().length > 1 ? patterns : null,
       logs.length ? list : ctx.needsLogin?.() ? null : el('div', { class: 'card empty muted' }, 'No walks yet.'),
       !logs.length ? null : el('details', { class: 'lg-export' }, el('summary', {}, 'Export walks'), csv, json, el('p', { class: 'meta' }, backedUp() ? 'Saved to your account and on this phone.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
@@ -1279,6 +1292,7 @@ export function renderLog(root, data, ctx = {}) {
     let parts;
     // Even if the list of spots did not load (no signal): a running walk must never look gone,
     // or starting another would write over it.
+    yearCard.hidden = Boolean(walk) || !yearsWith(yearFrom()).length;
     if (walk) parts = liveView(walk);
     else {
       stopTimer();
@@ -1302,6 +1316,10 @@ export function renderLog(root, data, ctx = {}) {
   placeFrogid();
   return {
     redraw: draw,
+    showYear,
+    yearCard,
+    /** A walk opened from the year page is on screen: the phone's back button goes back to that page. */
+    fromYear: { open: () => Boolean(yearBack) && view === 'review' && root.offsetParent !== null, close: leaveReview },
     /** The iNaturalist and FrogID card for the top of Me, or null with neither linked. */
     inatCard() { if (!getInatUser(storage) && !getFrogidUser(storage)) return null; fillInat(); return inatNode; },
     /** The map is ready: a walk in progress goes straight back to it. */

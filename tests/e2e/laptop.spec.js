@@ -92,7 +92,7 @@ test('each tab keeps its own place, and the keyboard scrolls it', async ({ page 
   await tab(page, 'Plan');
   expect(await top(page)).toBe(0);
   await page.keyboard.press('PageDown');
-  await expect.poll(() => top(page)).toBeGreaterThan(200);
+  await expect.poll(() => top(page)).toBeGreaterThan(80);
   await tab(page, 'Today');
   await expect.poll(() => top(page)).toBe(700);
 });

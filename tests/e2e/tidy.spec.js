@@ -25,7 +25,7 @@ test('a common species and a big region list a few spots, with the rest one tap 
   await page.locator('#tab-intel .in-row[data-species-id="diamond-python"]').first().click();
   const near = page.locator('#tab-intel .in-spots:visible li');
   await expect(near).toHaveCount(8);
-  await page.locator('.in-rest summary').click();
+  await page.locator('.in-rest summary', { hasText: 'further away' }).click();
   expect(await near.count()).toBeGreaterThan(20);
 
   await page.goto('/index.html#region=blue-mountains');
@@ -70,4 +70,25 @@ test('back closes a panel, then the live walk screen, and warns before leaving a
   await expect(page.locator('[data-open-live]')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#map-note')).toContainText('still recording');
+});
+
+test('touching a slider or anything else shows no coloured box, and the keyboard ring stays', async ({ page }) => {
+  // The browser's own tap highlight: a blue box on Android, a grey one on iPhone.
+  const boxed = () => page.evaluate(() => [...document.querySelectorAll('body *')]
+    .filter((e) => getComputedStyle(e).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)')
+    .map((e) => `${e.tagName}.${e.getAttribute('class')}`));
+  for (const name of ['Today', 'Plan', 'Explore', 'Me', 'Intel', 'Map']) {
+    await page.getByRole('tab', { name, exact: true }).click();
+    expect(await boxed(), name).toEqual([]);
+  }
+  await page.locator('#place-btn').click();
+  const slider = page.locator('#radius-slide');
+  await expect(slider).toBeVisible();
+  expect(await boxed(), 'start panel').toEqual([]);
+  await slider.tap();
+  await expect(slider).toHaveCSS('outline-style', 'none');
+  await page.locator('#radius-type').focus();
+  await page.keyboard.press('Tab');
+  await expect(slider).toBeFocused();
+  await expect(slider).toHaveCSS('outline-style', 'solid');
 });

@@ -33,7 +33,9 @@ export function startLists(index) {
     'regional-profiles': index.regions.map((r) => (r.id === profile.id ? profile : { ...r, light: true })),
     'score-scale': scale ? [scale] : [],
     // What a scorer needs from every spot in the app (scripts/records/areas.mjs).
-    everySpot: index.everySpot
+    everySpot: index.everySpot,
+    // How many species could be at each spot and in each Explore region.
+    speciesCounts: index.speciesCounts && { spots: new Map(index.spots.map((s, i) => [s[0], index.speciesCounts.spots[i]])), regions: new Map(Object.entries(index.speciesCounts.regions)) }
   };
 }
 
