@@ -13,6 +13,7 @@ import { ownMap } from './own-map.js';
 import { readPacked } from './packed.js';
 import { openStore } from './own-map-store.js';
 import { inksFor, readLayers } from './own-map-style.js';
+import { isWide } from './wide.js';
 
 export { tilesFor };
 
@@ -906,7 +907,7 @@ export function mountMap(el, options = {}) {
   // it was last framed on: once someone moves the map themselves, it stays put.
   let split = 0.5;
   let framed = null;
-  const splitPx = () => map.getSize().y * split;
+  const splitPx = () => map.getSize().y * (isWide() ? 1 : split); // beside the info, it has the whole height
   const framePad = () => ({ top: Math.min(90, Math.round(splitPx() * 0.22)), bottom: Math.round(map.getSize().y - splitPx()) + 16 });
   function frame(bounds, maxZoom = 16) {
     const { top, bottom } = framePad();
@@ -915,10 +916,12 @@ export function mountMap(el, options = {}) {
     framed = { bounds, zoom, maxZoom };
   }
   map.on('dragstart', () => { framed = null; });
+  // On a big screen the map changes size when a spot opens or shuts, with no change to the window.
+  new ResizeObserver(() => { if (el.clientWidth && (el.clientWidth !== map.getSize().x || el.clientHeight !== map.getSize().y)) map.invalidateSize({ animate: false }); }).observe(el);
   function setSplit(share) {
     const by = (share - split) * map.getSize().y;
     split = share;
-    if (!siteOn || !by) return;
+    if (!siteOn || !by || isWide()) return;
     // Still on the whole walk: keep it whole, no closer than it opened. Else keep the same middle.
     if (framed && map.getZoom() === framed.zoom) {
       const { bounds, maxZoom, closest = framed.zoom } = framed;
@@ -955,6 +958,7 @@ export function mountMap(el, options = {}) {
     frame(L.latLngBounds(afterGate.path));
   }
   function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true, onStopTap = () => {}) {
+    if (isWide()) map.invalidateSize({ animate: false }); // the info has just taken its side of the screen
     site.clearLayers();
     stopPins.clear();
     const bounds = L.latLngBounds([[spot.location.lat, spot.location.lng], [spot.parking.lat, spot.parking.lng]]);

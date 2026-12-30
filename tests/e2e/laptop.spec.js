@@ -28,15 +28,49 @@ test('pages keep to the middle and the ideal weather chart fits on the screen', 
   const chart = page.locator('#tab-plan .cc-matrix').first();
   if (!await chart.isVisible()) await page.locator('#tab-plan summary', { hasText: 'How close to ideal weather' }).click();
   const box = await chart.boundingBox();
-  // Between the bar at the top and the tabs at the bottom, both axes at once.
-  const room = await page.evaluate(() => document.querySelector('.dock').getBoundingClientRect().top - document.querySelector('.topbar').getBoundingClientRect().bottom);
+  // Under the bar at the top, both axes at once.
+  const room = await page.evaluate(() => innerHeight - document.querySelector('.topbar').getBoundingClientRect().bottom);
   expect(box.height).toBeLessThan(room - 40);
-  for (const name of ['Today', 'Plan', 'Me', 'Intel']) {
+  for (const name of ['Me', 'Intel']) {
     await tab(page, name);
     const wide = await page.locator('.sheet > section:visible').boundingBox();
     expect(wide.width, name).toBeLessThanOrEqual(760);
-    expect(Math.abs(wide.x + wide.width / 2 - 720), name).toBeLessThan(12);
+    expect(Math.abs(wide.x + wide.width / 2 - (92 + 1440) / 2), name).toBeLessThan(12);
   }
+});
+
+test('the tabs run down the side, and Today and Plan put the spots beside the weather', async ({ page }) => {
+  const dock = await page.locator('.dock').boundingBox();
+  expect(dock.x).toBe(0);
+  expect(dock.height).toBeGreaterThan(500);
+  for (const [name, left, right] of [['Today', '#tab-tonight > .bt', '#tab-tonight > .q-body-list'], ['Plan', '#tab-plan > .plan-strip', '#tab-plan > .plan-daycard']]) {
+    await tab(page, name);
+    // The lists are drawn again as scores arrive, so ask until both are there.
+    await expect.poll(async () => {
+      const [l, r] = [await page.locator(left).boundingBox(), await page.locator(right).boundingBox()];
+      return Boolean(l && r && r.x > l.x + l.width && r.y < 110);
+    }, name).toBe(true);
+  }
+});
+
+test('a spot shows its whole walk on the map beside its details, and the map comes back as it was', async ({ page }) => {
+  const ready = page.locator('#map');
+  await expect(ready).toHaveAttribute('data-map-ready', 'true');
+  const before = await ready.boundingBox();
+  const pin = await page.locator('.hf-spot').first().boundingBox();
+  await page.locator('.spot-card').first().click();
+  await expect(page.locator('#map .hf-route').first()).toBeVisible();
+  const [map, info, line] = [await ready.boundingBox(), await page.locator('#sheet').boundingBox(), await page.locator('#map .hf-route.on').boundingBox()];
+  expect(Math.abs(map.x + map.width - info.x)).toBeLessThan(2);
+  expect(info.height).toBeGreaterThan(600);
+  expect(line.x).toBeGreaterThan(map.x);
+  expect(line.x + line.width).toBeLessThan(info.x);
+  expect(line.y).toBeGreaterThan(map.y);
+  expect(line.y + line.height).toBeLessThan(680);
+  await page.locator('.sd-back').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'map');
+  await expect.poll(async () => (await ready.boundingBox()).width).toBe(before.width);
+  await expect.poll(async () => { const p = await page.locator('.hf-spot').first().boundingBox(); return Math.abs(p.x - pin.x) + Math.abs(p.y - pin.y); }).toBeLessThan(6);
 });
 
 test('the list of files an offline copy is made from does not stop at 250', async ({ page }) => {
