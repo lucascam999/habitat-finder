@@ -1,8 +1,8 @@
 {
   "id": "stony-hill-road-cruise",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 117,
+  "herpTotal": 93,
   "species": [
     {
       "id": "bardick",
@@ -22,13 +22,18 @@
     },
     {
       "id": "heath-monitor",
-      "allTime": 10,
+      "allTime": 7,
       "last90": 0
     },
     {
       "id": "kings-skink",
-      "allTime": 27,
-      "last90": 2
+      "allTime": 14,
+      "last90": 1
+    },
+    {
+      "id": "lowlands-earless-skink",
+      "allTime": 1,
+      "last90": 0
     },
     {
       "id": "marbled-gecko",
@@ -40,7 +45,7 @@
       "id": "motorbike-frog",
       "allTime": 8,
       "last90": 2,
-      "visits": 3
+      "visits": 4
     },
     {
       "id": "quacking-froglet",
@@ -48,24 +53,14 @@
       "last90": 0
     },
     {
-      "id": "rattling-froglet",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
       "id": "red-legged-ctenotus",
-      "allTime": 9,
+      "allTime": 8,
       "last90": 1,
       "visits": 1
     },
     {
       "id": "shingleback",
       "allTime": 4,
-      "last90": 0
-    },
-    {
-      "id": "slender-tree-frog",
-      "allTime": 3,
       "last90": 0
     },
     {
@@ -92,7 +87,7 @@
     },
     {
       "id": "western-mourning-skink",
-      "allTime": 5,
+      "allTime": 1,
       "last90": 0
     },
     {
@@ -101,5 +96,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.112&lng=117.936&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.113&lng=117.933&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

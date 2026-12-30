@@ -1,8 +1,8 @@
 {
   "id": "platypus-waterholes-walk",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 85,
+  "herpTotal": 82,
   "species": [
     {
       "id": "common-eastern-froglet",
@@ -29,9 +29,9 @@
     },
     {
       "id": "heath-monitor",
-      "allTime": 51,
+      "allTime": 48,
       "last90": 7,
-      "visits": 22
+      "visits": 16
     },
     {
       "id": "kangaroo-island-tree-frog",
@@ -56,11 +56,6 @@
       "last90": 0
     },
     {
-      "id": "pygmy-copperhead",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
       "id": "southern-whites-skink",
       "allTime": 1,
       "last90": 0,
@@ -74,10 +69,10 @@
     },
     {
       "id": "tiger-snake",
-      "allTime": 7,
+      "allTime": 8,
       "last90": 1,
-      "visits": 4
+      "visits": 2
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.945&lng=136.721&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.938&lng=136.73&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

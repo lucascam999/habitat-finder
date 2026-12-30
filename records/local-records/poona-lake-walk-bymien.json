@@ -1,8 +1,8 @@
 {
   "id": "poona-lake-walk-bymien",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 167,
+  "herpTotal": 169,
   "species": [
     {
       "id": "bandy-bandy",
@@ -39,37 +39,38 @@
       "visits": 1
     },
     {
+      "id": "cooloola-snake-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "cooloola-tree-frog",
-      "allTime": 41,
+      "allTime": 43,
       "last90": 3,
-      "visits": 1
+      "visits": 15
     },
     {
       "id": "dark-flecked-garden-skink",
       "allTime": 5,
       "last90": 0,
-      "visits": 3
+      "visits": 5
     },
     {
       "id": "dusky-toadlet",
-      "allTime": 1,
+      "allTime": 2,
       "last90": 0
     },
     {
       "id": "eastern-dwarf-tree-frog",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "elf-skink",
       "allTime": 1,
       "last90": 0,
       "visits": 1
-    },
-    {
-      "id": "frilled-lizard",
-      "allTime": 1,
-      "last90": 0
     },
     {
       "id": "golden-crowned-snake",
@@ -90,17 +91,18 @@
     {
       "id": "keelback",
       "allTime": 3,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "lace-monitor",
       "allTime": 52,
       "last90": 0,
-      "visits": 27
+      "visits": 32
     },
     {
       "id": "major-skink",
-      "allTime": 5,
+      "allTime": 4,
       "last90": 0,
       "visits": 1
     },
@@ -108,12 +110,13 @@
       "id": "marsh-snake",
       "allTime": 3,
       "last90": 0,
-      "visits": 2
+      "visits": 3
     },
     {
       "id": "red-bellied-black-snake",
       "allTime": 3,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "scarlet-sided-banjo-frog",
@@ -140,14 +143,15 @@
     },
     {
       "id": "tylers-tree-frog",
-      "allTime": 6,
+      "allTime": 7,
       "last90": 0,
-      "visits": 1
+      "visits": 2
     },
     {
       "id": "wallum-froglet",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "wallum-rocket-frog",
@@ -157,7 +161,8 @@
     {
       "id": "wallum-sedge-frog",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "yellow-faced-whipsnake",
@@ -166,5 +171,5 @@
       "visits": 1
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-25.956&lng=153.11&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-25.959&lng=153.113&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
