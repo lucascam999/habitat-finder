@@ -123,6 +123,9 @@ function slimFind(o) {
   return { id: o.id, ...(photoId ? { photo: { photoId: Number(photoId), ext, ...(host.startsWith('static') ? { closed: true } : {}) } } : {}), on: o.observed_on, at: o.time_observed_at || null, lat: ok ? lat : null, lng: ok ? lng : null, acc: (o.obscured ? null : o.positional_accuracy) ?? null, hidden: Boolean(o.obscured), ...(o.sounds?.length && !o.photos?.length ? { sound: true, grade: o.quality_grade } : {}), taxon: { id: t.id, up: t.ancestor_ids || [] } };
 }
 
+/** Address of the person's own photo as slimFind() keeps it. */
+export const ownPhotoUrl = (p, size = 'square') => `https://${p.closed ? 'static.inaturalist.org' : 'inaturalist-open-data.s3.amazonaws.com'}/photos/${p.photoId}/${size}.${p.ext}`;
+
 /** This phone's user's sightings with times and positions, or an empty list. */
 export function cachedFindObs(store = globalThis.localStorage) {
   try {
