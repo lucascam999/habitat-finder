@@ -63,23 +63,27 @@ export function dayRating(rows, { part = 'night', group, speciesId, within = nul
 /** The better of the ratings; the first wins a tie. */
 export const betterRating = (ratings) => ratings.filter(Boolean).reduce((a, b) => (a && a.ten >= b.ten ? a : b), null);
 
-/** Why spots are out, in a few words: "23% of spots near you too gusty". Empty when all are safe. */
-export function unsafeShare(r) {
+/** Why spots are out, in a few words: "23% of spots near you are too gusty". Empty when all are safe. */
+export function unsafeShare(r, near = ' near you') {
   if (!r || r.safe === r.total) return '';
   const word = (v) => (/gust/i.test(v.id) ? 'too gusty' : /storm/i.test(v.id) ? 'stormy' : /flood|rain/i.test(v.id) ? 'too wet' : /heat/i.test(v.id) ? 'too hot' : 'unsafe');
   const words = [...new Set(r.vetoes.map(word))];
   const pct = Math.max(1, Math.round((1 - r.safe / r.total) * 100));
-  return `${r.safe ? `${Math.min(99, pct)}% of` : 'all'} spots near you ${words.join(' or ') || 'unsafe'}`;
+  const who = r.total === 1 ? `the only spot${near} is` : `${r.safe ? `${Math.min(99, pct)}% of` : 'all'} spots${near} are`;
+  return `${who} ${words.join(' or ') || 'unsafe'}`;
 }
 
 /**
- * What the word rests on: "better than 9 in 10 nights, 23% of spots near you
- * too gusty". The comparison is left out once too few spots are safe, because
- * the rating has then been marked down for that.
+ * What the word rests on: "better than 9 in 10 nights, but 23% of spots near
+ * you are too gusty". Once too few spots are safe it says not advised instead:
+ * "not advised 7 to 10pm: 91% of spots near you are too gusty".
+ * @param {{ hours?: string, who?: string }} [say]  hours: when it is not advised,
+ *   if known; who: what the comparison is for, "the animals near you"
  */
-export function ratingWhy(r) {
+export function ratingWhy(r, { hours = '', who = '' } = {}) {
   if (!r) return '';
+  if (r.go.warn) return `not advised${hours ? ` ${hours}` : ''}: ${unsafeShare(r)}`;
   const { why } = r.go;
-  const beats = r.safe / r.total >= SAFE_SHARE ? why.charAt(0).toLowerCase() + why.slice(1) : '';
-  return [beats, unsafeShare(r)].filter(Boolean).join(', ');
+  const beats = `${why.charAt(0).toLowerCase()}${why.slice(1)}${who ? ` for ${who}` : ''}`;
+  return [beats, unsafeShare(r, who ? '' : undefined)].filter(Boolean).join(', but ');
 }
