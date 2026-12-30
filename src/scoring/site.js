@@ -112,6 +112,9 @@ export function gateWalkInKm(spot, spots = [], route = null) {
   return best === null ? null : Math.round(best * GATE.pathFactor * 10) / 10;
 }
 
+/** What every list of spots sorts by: the score shown, ties on the value under it. */
+export const siteRank = (st) => (st?.ten ?? 0) + Math.min(1, st?.value ?? 0) * 1e-3;
+
 /** Hours of searching left after the round trip (and any walk-in), slowed by track difficulty. */
 export function searchHours(km, level, walkInKm = 0) {
   const drive = km == null ? 0 : (2 * km * TRIP.roadFactor) / TRIP.kmPerHour;

@@ -3,6 +3,7 @@
 // Layout chosen 20 Dec: a day strip on top with the best outings underneath.
 
 import { hundred } from './scoring/scale.js';
+import { siteRank } from './scoring/site.js';
 import { goFor, siteGo } from './scoring/go.js';
 import { findChance } from './scoring/model.js';
 import { pct } from './scoring/view.js';
@@ -26,7 +27,7 @@ const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
 export function metricValue(row, metric, siteFor, kindFor) {
   if (TIMES.includes(metric)) {
     const s = siteFor(row, metric);
-    return { value: s.value, label: String(hundred(s.ten)), go: siteGo(s), part: s.part };
+    return { value: siteRank(s), label: String(hundred(s.ten)), go: siteGo(s), part: s.part };
   }
   if (kindOf(metric)) {
     const k = kindFor(row, metric);

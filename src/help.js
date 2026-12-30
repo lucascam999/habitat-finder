@@ -85,7 +85,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, el('b', {}, 'Closures and hours'), ' ', link('https://www.nationalparks.nsw.gov.au/alerts', 'NSW National Parks'), ', ', link('https://www.parks.vic.gov.au/coc-listing', 'Parks Victoria'), ', ', link('https://parks.qld.gov.au/park-alerts', 'Queensland Parks'), ', ', link('https://www.parks.sa.gov.au/know-before-you-go/closures-and-alerts', 'National Parks SA'), ' and councils. ACT closures are not tracked, so check the park\u2019s own page'),
       el('li', {}, el('b', {}, 'Maps and tracks'), ' ', link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors'), ', NSW, Victorian, Queensland, South Australian, Tasmanian, ACT and Western Australian governments (creeks, tracks and fire trails), Geoscience Australia (hills)'),
       el('li', {}, el('b', {}, 'Animal facts'), ' Museums and published studies, linked on each animal\u2019s page in Intel')),
-      p(`${spotCount} spots so far, in NSW, the ACT, Victoria, Queensland, South Australia and Western Australia.`)]],
+      p(`${spotCount} spots so far, in NSW, the ACT, Victoria, Queensland, South Australia, Tasmania and Western Australia.`)]],
     ['privacy', 'Your privacy', () => [
       p('You can look around without an account. Your home stays on this phone until you log in.'),
       p('Recording walks needs an account. Your walks, photos, targets, saved spots and home are kept with it, and logging out clears them from the phone.'),

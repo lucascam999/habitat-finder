@@ -4,6 +4,7 @@ import { onOpenedFile } from './open-file.js';
 import { syncFrogid } from './frogid-profile.js';
 import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
+import { siteRank } from './scoring/site.js';
 import { goForTen, hundred } from './scoring/scale.js';
 import { loadAll, dataDir, fetchJson, fetchSmall } from './load.js';
 import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
@@ -621,7 +622,7 @@ function sortValue(key, r) {
     case 'any': return partChance(r.score, r.site.part);
     case 'expected': return PART_GROUPS[r.site.part].reduce((a, x) => a + (r.score.groups[x]?.expected ?? 0), 0);
     case 'best': return partChance(r.score, r.site.part, undefined, 'bestDay');
-    default: return focusOf(r.score)?.chance ?? r.site.value;
+    default: return focusOf(r.score)?.chance ?? siteRank(r.site);
   }
 }
 
@@ -860,7 +861,7 @@ function drawTonight() {
   const scoredRows = rows.filter((r) => r.score);
   // Ties (every spot at 0 on an unsafe night) keep the map's order.
   const order = new Map(spots.map((s, i) => [s.id, i]));
-  scoredRows.sort((a, b) => sortValue(tonightSort, b) - sortValue(tonightSort, a) || b.site.value - a.site.value || order.get(a.spot.id) - order.get(b.spot.id));
+  scoredRows.sort((a, b) => sortValue(tonightSort, b) - sortValue(tonightSort, a) || siteRank(b.site) - siteRank(a.site) || order.get(a.spot.id) - order.get(b.spot.id));
   for (const r of [...scoredRows, ...rows.filter((x) => !x.score)]) {
     const { spot, km } = r;
     if (r.score) {
@@ -895,7 +896,7 @@ function drawTonight() {
     const veto = site?.vetoed ? partVetoes(row.score, site.part)[0] : null;
     if (veto) vetoed.push(veto);
     return { spot, km, site, veto };
-  }).sort((a, b) => (b.site?.value ?? -1) - (a.site?.value ?? -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0) || a.km - b.km);
+  }).sort((a, b) => (b.site ? siteRank(b.site) : -1) - (a.site ? siteRank(a.site) : -1) || (b.site?.ifCalm?.value ?? 0) - (a.site?.ifCalm?.value ?? 0) || a.km - b.km);
   for (const { spot, km, site, veto } of restRows) {
     restList.append(el('li', { class: 'row', 'data-spot-id': spot.id },
       el('div', { class: 'q-top' }, el('span', { class: 'name' }, ...[savedMark(spot.id)].filter(Boolean), spot.name, placeKm(spot, km)),
@@ -1609,7 +1610,7 @@ function cruiseLoopCard(data) {
       if (!scorer) return 1; // fixtures: no live scores, habitat only
       const row = scorer.rows.get(s.id);
       if (!row && !scorer.unscored.has(s.id)) missing.push(s);
-      return row ? scorer.site(s.id, kmBetween(origin, s.location)).value : 0;
+      return row ? siteRank(scorer.site(s.id, kmBetween(origin, s.location))) : 0;
     },
     (t) => targetFits(t, 'night'));
   // Cruise roads are not on the map in Walk mode, so score them here once.

@@ -21,7 +21,7 @@ import { rankSpots, scoreSpot, spotSpecies } from './scoring/model.js';
 import { withoutVeto } from './planner.js';
 import { pct } from './scoring/view.js';
 import { evening } from './scoring/times.js';
-import { siteScore, gateWalkInKm } from './scoring/site.js';
+import { siteScore, siteRank, gateWalkInKm } from './scoring/site.js';
 import { makeScale, tenOf } from './scoring/scale.js';
 import { regionalPriors, regionsOf, notFieldTargets, profileZones, profileNeeds } from './scoring/habitat-prior.js';
 import { regionFor, regionalContext } from './scoring/regions.js';
@@ -550,13 +550,11 @@ export function createScorer(data, opts = {}) {
     return out;
   }
 
-  /** Spots rank on the score shown, ties on the value under it. */
-  const rankOf = (st) => (st.ten ?? 0) + Math.min(1, st.value ?? 0) * 1e-3;
   /**
    * Ranking value per spot id for a map filter, from the scoring engine.
    * Returns null until every given spot has a score.
    */
-  function values(spots, filter, scoreOf = (s) => rows.get(s.id).score, siteValue = rankOf) {
+  function values(spots, filter, scoreOf = (s) => rows.get(s.id).score, siteValue = siteRank) {
     if (!resolved() || !spots.every((s) => rows.has(s.id) || unscored.has(s.id))) return null;
     if (spots.length && !spots.some((s) => rows.has(s.id))) return null;
     spots = spots.filter((s) => rows.has(s.id));
@@ -580,7 +578,7 @@ export function createScorer(data, opts = {}) {
    * be scored comes last. Null when values() is null.
    */
   function backups(spots, filter) {
-    const calm = values(spots, filter, (s) => withoutVeto(rows.get(s.id).score), (st) => rankOf(st.ifCalm ?? st));
+    const calm = values(spots, filter, (s) => withoutVeto(rows.get(s.id).score), (st) => siteRank(st.ifCalm ?? st));
     if (!calm) return null;
     const best = values(spots, filter, (s) => bestNight(rows.get(s.id).score), (st) => st.parts.place);
     return new Map(spots.map((s) => [s.id, rows.has(s.id) ? calm.get(s.id) || (best.get(s.id) ?? 0) * 1e-3 : 1e-9]));

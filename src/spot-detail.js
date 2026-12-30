@@ -389,6 +389,8 @@ export function gateWarning(spot, access, now = new Date(), outside = null) {
     const otherClose = other && other.close !== h.close ? ` In ${dst ? 'standard time' : 'daylight saving'} it is ${gateClock(other.close)}.` : '';
     // Walks never drop out at closing time (Lucas, 22 Dec): a smaller yellow note.
     if (access.closure === 'vehicle-gate') {
+      // Parked outside the gate and not walking the road behind it: the gate changes nothing.
+      if (!spot.parking?.insideGate && spot.parking?.nightGate?.status === 'none' && spot.route?.kind !== 'public-road') return null;
       return {
         kind: 'vehicle-gate', level: 'note',
         title: `Vehicle gate locks at ${gateClock(h.close)}`,
