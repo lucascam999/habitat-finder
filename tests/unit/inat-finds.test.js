@@ -37,6 +37,10 @@ test('weather is for the hour of the sighting, asked for at a rounded place, onc
   assert.equal(at(1).wx.tempWindow, om().hourly.time.indexOf('2026-01-10T10:00'));
   assert.equal(at(1).wx.rain72, 36);
   assert.equal(at(1).day, false);
+  assert.equal(at(1).wx.dayMax, om().hourly.time.indexOf('2026-01-10T09:00'), 'the hottest hour of the day before that night');
+  assert.equal(at(1).wx.dayPart, 1);
+  assert.ok(at(2).wx.dayPart > 0.3 && at(2).wx.dayPart < 0.6);
+  assert.equal(at(3).wx.dayMax, om().hourly.time.indexOf('2026-01-11T09:00'));
   assert.equal(at(2).day, true);
   assert.equal(at(3).day, true);
   await fillFindWeather([night, day, early], o);
@@ -74,13 +78,13 @@ test('a find made on a logged walk belongs to that walk; others stand alone and 
   assert.equal(finds.length, 3);
   assert.deepEqual(findSummary(finds), { total: 3, weather: 2, spot: 0, walk: 1 });
   const rows = [{ id: 'w', wx: { tempWindow: 10, rain72: 0 }, v: 0.1, fit: 'wrong', how: null, lives: false, timed: false }];
-  const all = addFinds(rows, finds, { speciesId: 'x', rainInput: 'rain72', valueAt: () => 0.9, fitOf });
+  const all = addFinds(rows, finds, { speciesId: 'x', inputs: ['tempWindow', 'rain72'], valueAt: () => 0.9, fitOf });
   assert.equal(all.rows[0].how, 'seen');
   assert.equal(all.rows[0].fit, 'right');
   assert.ok([21, 22].includes(all.rows[0].wx.tempWindow), 'no times on the walk: the find gives the hour');
   assert.equal(all.finds.length, 1);
   assert.equal(all.noTime, 1);
-  const timed = addFinds([{ ...rows[0], timed: true }], finds, { speciesId: 'x', rainInput: 'rain72', valueAt: () => 0.9, fitOf });
+  const timed = addFinds([{ ...rows[0], timed: true }], finds, { speciesId: 'x', inputs: ['tempWindow', 'rain72'], valueAt: () => 0.9, fitOf });
   assert.equal(timed.rows[0].wx.tempWindow, 10, 'a timed walk keeps its own hours');
 });
 

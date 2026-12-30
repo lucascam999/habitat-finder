@@ -20,7 +20,7 @@ test('ideal weather scores near the top, and each condition pulls it down on its
 test('agrees with the Intel chart on temperature and rain', () => {
   const cond = speciesConditions(groupModels.get('frogs'), 'red-crowned-toadlet');
   const [r] = run(['red-crowned-toadlet'], { night: night({ tempWindow: 17, rain72: 7 }) }).rows;
-  assert.ok(Math.abs(r.parts[0].v * r.parts[1].v - matrix(cond).at(17, 7)) < 0.03);
+  assert.ok(Math.abs(r.parts[0].v * r.parts[1].v - matrix(cond).at({ tempWindow: 17, rain72: 7, rain24: 7 })) < 0.03);
 });
 
 test('targets and finds first, then closest; dusk species only when he was out at dusk', () => {
