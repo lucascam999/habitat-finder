@@ -75,7 +75,7 @@ h2 { margin: 2px 4px 10px; font-size: 1.05rem; font-weight: 600; }
 .dock button {
   flex: 1; max-width: 88px; display: flex; flex-direction: column; align-items: center; gap: 2px;
   font: inherit; font-size: 0.66rem; background: none; border: 0; color: var(--muted);
-  padding: 4px 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  padding: 4px 0; cursor: pointer;
 }
 .dock svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .dock button[aria-selected="true"] { color: var(--accent); font-weight: 700; }
