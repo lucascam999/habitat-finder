@@ -5,9 +5,9 @@ Checked 19 Dec 2026. Every source below is a record in [`data/evidence.json`](..
 ## Headline findings
 
 1. **Season matters most, for frogs and snakes alike.** Day of year was the top predictor of calling in 67 of 100 Australian frogs ([Thompson et al. 2022](https://doi.org/10.1111/ddi.13634)). In a year of nightly snake counts, season dominated and weather explained surprisingly little ([Brown & Shine 2002](https://researchers.mq.edu.au/en/publications/influence-of-weather-conditions-on-activity-of-tropical-snakes/)).
-2. **Recent weather beats tonight's weather for frogs.** The previous 10 days of weather predicted calling better than the same day ([Thompson et al. 2022](https://australian.museum/learn/news/blog/its-a-date/)). Rain over the previous 72 hours helped 8 of 9 pond frogs ([Lemckert, Penman & Mahony 2013](https://ro.uow.edu.au/articles/journal_contribution/Relationship_of_calling_intensity_to_micrometeorology_in_pond_breeding_frogs_from_central_eastern_New_South_Wales/27712863/1)).
+2. **Recent weather beats tonight's weather for frogs.** The previous 10 days of weather predicted calling better than the same day ([Thompson et al. 2022](https://doi.org/10.1111/ddi.13634), read in full 30 Dec 2026). Within breeding seasons the top predictors were the 10-day mean minimum (importance 0.772) and maximum (0.716), then rain over the past 10 days (0.651), humidity (0.557) and moon (0.429), well ahead of rain over 3 days (0.238) or on the day (0.018). Rain over the previous 72 hours helped 8 of 9 pond frogs ([Lemckert, Penman & Mahony 2013](https://ro.uow.edu.au/articles/journal_contribution/Relationship_of_calling_intensity_to_micrometeorology_in_pond_breeding_frogs_from_central_eastern_New_South_Wales/27712863/1)).
 3. **18 C is the authoritative night floor for nocturnal elapids.** The NSW threatened reptile guide sets air above 18 C for spotlighting Pale-headed and Dunmall's snakes, ideally 1 to 2 days after rain on humid nights ([NSW BAM reptile guide 2022](https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf)). Sydney's small nocturnal elapids select 18.1 to 23.4 C body temperatures in a lab gradient ([Llewelyn, Shine & Webb 2005](https://doi.org/10.1071/ZO04037)).
-4. **The moon paper is real, and it says moon barely matters.** [Cheng et al. 2026](https://doi.org/10.1111/geb.70354) (231 studies) found no significant overall moonlight effect in amphibians or reptiles.
+4. **The moon matters for some animals, not all.** [Cheng et al. 2026](https://doi.org/10.1111/geb.70354) (231 studies, read in full 30 Dec 2026) found no significant overall moonlight effect in amphibians or reptiles as a whole. But strictly nocturnal reptiles were about 26% less active under bright moonlight, while burrowing frogs were more active on moonlit nights. The reptile sample is small (13 species).
 5. **Geckos like warm, humid nights.** NSW guidance for three geckos: avoid below 16 to 18 C or below 60% humidity ([NSW BAM reptile guide 2022](https://www.environment.nsw.gov.au/sites/default/files/threatened-reptiles-biodiversity-assessment-method-survey-guide-20220563.pdf)).
 
 ## The six audit items
@@ -17,9 +17,9 @@ Checked 19 Dec 2026. Every source below is a record in [`data/evidence.json`](..
 | Gust veto | No paper gives a gust number. NSW says avoid windy nights because wind disperses calls, with no number ([NSW frog guide 2020](https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf)). The only number found is 20 km/h from [Melbourne Water](https://www.melbournewater.com.au/sites/default/files/2017-10/Frog-Census-handbook-for-schools_0.pdf). Gust veto stays Lucas's rule, a judgement call. |
 | Season counted twice | Confirmed as a problem. Season deserves the biggest single weight, counted once. Better still, score it per species from core calling months ([Lemckert & Mahony 2008](https://www.herpconbio.org/Volume_3/Issue_1/Lemckert_Mahony_2008.pdf)) rather than a blunt month gate. |
 | Rain bands | Supported in direction: recent rain helps, heavy rain during the walk hurts ([NSW frog guide 2020](https://www.environment.nsw.gov.au/sites/default/files/nsw-survey-guide-for-threatened-frogs-200440.pdf)). No paper gives mm bands for Sydney, so the bands are a judgement call. Road-cruised snakes also rose with rain in [McDonald 2012](https://doi.org/10.1016/j.jaridenv.2011.11.028). |
-| Frog re-weight | Confirmed. The old model put rain highest for frogs; the paper ranks season, then temperature, then rain. The variable-importance numbers the old model quoted (0.651 etc.) could not be checked against the full text. |
+| Frog re-weight | Confirmed. The old model put rain highest for frogs; the paper ranks season, then temperature, then rain. The variable-importance numbers the old model quoted (0.651 and 0.238) are right, but they are the within-season figures for rain over 10 and 3 days; within season both 10-day temperatures rank above them. |
 | Snake temperature band | Use 18 C air at 9pm as the floor where points start to be full (NSW guideline, applied to Sydney species as a judgement call). Do not treat the 18.1 to 23.4 C body range as an air band. |
-| Lunar paper | Verified: Cheng et al. 2026, Global Ecology and Biogeography 35(11), e70354. Keep moon a small negative at most. |
+| Lunar paper | Verified and read in full: Cheng et al. 2026, Global Ecology and Biogeography 35(11), e70354. A small negative suits frogs (none for burrowing frogs); strictly nocturnal snakes and geckos may deserve a larger one (about 26% less active, passed to the scoring thread to test). |
 
 ## Proposed frog weights (for the scoring thread)
 
@@ -40,7 +40,7 @@ Ranking from Thompson et al. 2022, mapped to points as a **judgement call**: Sea
 
 ## Gaps still to research
 
-- Full texts of Thompson 2022 and Llewelyn 2005 (Wiley and CSIRO pages blocked from here).
+- Full text of Llewelyn 2005 (CSIRO pages blocked from here). Thompson 2022 was read in full on 30 Dec 2026.
 - A Sydney or temperate study of snakes on roads at night, for the Bandy-bandy cruising score.
 - Per-species calling months for Sydney frogs from Lemckert & Mahony 2008 and FrogID.
 
