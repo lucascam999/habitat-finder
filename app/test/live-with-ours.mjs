@@ -7,6 +7,7 @@ const LIVE = 'https://lucascam999.github.io';
 createServer(async (req, res) => {
   try {
     const at = new URL(req.url, LIVE);
+    if (at.pathname.endsWith('/lab.html')) { res.writeHead(200, { 'content-type': 'text/html' }); res.end('<!doctype html><title>Lab</title><body>'); return; } // an empty page for safari.mjs
     const file = /^\/habitat-finder\/(src\/[\w/-]+\.(js|css))$/.exec(at.pathname);
     if (file) {
       // The live site puts its version on every script it asks for: ours must ask for the same ones.

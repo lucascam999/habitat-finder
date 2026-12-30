@@ -391,12 +391,14 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
 
   // --- When the phone has lost the pictures ---------------------------------
 
-  const proof = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
   const empty = (picture) => {
-    proof.clearRect(0, 0, 1, 1);
-    try { proof.drawImage(picture, 0, 0, 1, 1, 0, 0, 1, 1); } catch { return true; }
-    const [r, g, b] = proof.getImageData(0, 0, 1, 1).data;
-    return !(r || g || b); // nothing on our map is quite black
+    try {
+      // A new sheet each time: reading from one made before the loss held the whole page up for 15 seconds, then failed.
+      const proof = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+      proof.drawImage(picture, 0, 0, 1, 1, 0, 0, 1, 1);
+      const [r, g, b] = proof.getImageData(0, 0, 1, 1).data;
+      return !(r || g || b); // nothing on our map is quite black
+    } catch { return true; }
   };
   let [begun, starts] = [-Infinity, 0];
   /**
@@ -405,15 +407,14 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
    */
   function lost() {
     if (!APPLE || gone || covered() || document.hidden || performance.now() - begun < LOST_MS * 2 ** Math.min(starts, 5)) return false;
-    let oldest = null;
-    for (const q of squares.values()) if (q.pictures?.under) { oldest = q.pictures.under; break; }
-    if ((oldest && empty(oldest)) || (laid && !abroad && canvas.ground.width && empty(canvas.ground))) return true;
+    for (const q of squares.values()) if (q.pictures?.under) return empty(q.pictures.under); // the oldest there is
     return false;
   }
   /** Everything painted again, by new painters: what the old ones hold is lost too. */
   function startOver() {
     begun = performance.now();
     starts++;
+    console.warn('background map: the phone lost its pictures, painting them again');
     for (const q of squares.values()) for (const p of Object.values(q.pictures ?? {})) p.close?.();
     squares.clear();
     going.clear();

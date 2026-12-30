@@ -1,7 +1,8 @@
 // Goes through the site in Safari on the simulated iPhone, with real touches,
 // and keeps a picture and a few measurements of each screen. It judges little:
 // look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder> [graphics]
-// graphics: only the map, before and after the part of Safari that draws is stopped, as iOS does when short of room.
+// graphics: only what canvases and the map do when the part of Safari that draws is stopped, as iOS does when short
+// of room: this address first, then the live site.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
@@ -29,7 +30,7 @@ const S = `/session/${sessionId}`;
 async function js(script, ...args) {
   for (let i = 0; ; i += 1) {
     try { return await call('POST', `${S}/execute/sync`, { script, args }, 45000); } catch (e) {
-      if (e.message !== 'no answer' || i === 5) throw e;
+      if (e.message !== 'no answer' || i === (only ? 1 : 5)) throw e;
       note({ noAnswer: script.trim().slice(0, 40), at: new Date().toISOString() });
     }
   }
@@ -139,9 +140,72 @@ async function openPage(address) {
   for (let i = 0; i < 180; i += 1) { if (await js('return document.body?.dataset.ready === "true"').catch(() => false)) break; await wait(500); }
   note({ ready: await js('return document.body?.dataset.ready ?? null'), ms: Date.now() - from });
 }
+/** Stops the part of Safari that draws, as iOS does when it is short of room. */
+const lose = () => { try { execFileSync('pkill', ['-f', 'com.apple.WebKit.GPU']); note({ stopped: new Date().toISOString() }); } catch { note({ missed: 'nothing to stop' }); } };
+/** What canvases do once that has happened: how long each thing takes, and what comes of it. */
+async function lab(address) {
+  await call('POST', `${S}/url`, { url: address });
+  await wait(5000);
+  await js(`
+    const L = window.__lab = [];
+    const make = (w, o) => { const c = document.createElement('canvas'); c.width = c.height = w; const g = c.getContext('2d', o); for (const e of ['contextlost', 'contextrestored']) c.addEventListener(e, () => L.push([e, w])); return g; };
+    const read = (g) => [...g.getImageData(0, 0, 1, 1).data].join();
+    const look = (from) => { const g = make(1, { willReadFrequently: true }); g.drawImage(from, 0, 0, 1, 1, 0, 0, 1, 1); return read(g); };
+    const A = make(300, { alpha: false }); A.fillStyle = '#0a0'; A.fillRect(0, 0, 300, 300); document.body.append(A.canvas);
+    const P = make(2, { willReadFrequently: true }); P.fillStyle = '#a00'; P.fillRect(0, 0, 2, 2); read(P);
+    const w = new Worker(URL.createObjectURL(new Blob([\`
+      const c = new OffscreenCanvas(512, 512); const g = c.getContext('2d', { willReadFrequently: true });
+      onmessage = ({ data }) => { const t = Date.now(); try { const G = data === 'new' ? new OffscreenCanvas(512, 512).getContext('2d', { willReadFrequently: true }) : g; if (data === 'reset') G.reset(); G.fillStyle = '#00a'; G.fillRect(0, 0, 512, 512); const p = G.canvas.transferToImageBitmap(); postMessage({ p, ms: Date.now() - t }, p ? [p] : []); } catch (e) { postMessage({ why: e.message, ms: Date.now() - t }); } };\`])));
+    const ask = (what) => new Promise((r) => { w.onmessage = ({ data }) => r(data); w.postMessage(what); });
+    window.__before = async () => { const { p } = await ask('old'); window.__old = p; L.push(['before', look(p), look(A.canvas)]); };
+    window.__after = async () => {
+      const time = async (name, f) => { const t = performance.now(); let got; try { got = await f(); } catch (e) { got = 'failed: ' + e.message; } L.push([name, got, Math.round(performance.now() - t)]); await new Promise((r) => setTimeout(r, 300)); };
+      await time('a new canvas', () => { const g = make(3, { willReadFrequently: true }); g.fillStyle = '#123456'; g.fillRect(0, 0, 3, 3); return read(g); });
+      await time('an old picture, on a new canvas', () => look(window.__old));
+      await time('worker, old canvas', async () => { const d = await ask('old'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
+      await time('worker, old canvas again', async () => { const d = await ask('old'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
+      await time('worker, old canvas reset', async () => { const d = await ask('reset'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
+      await time('worker, new canvas', async () => { const d = await ask('new'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
+      await time('page canvas, only filled again', () => { A.fillStyle = '#0a0'; A.fillRect(0, 0, 300, 300); return 'ok'; });
+      await time('page canvas, read', () => look(A.canvas));
+      await time('page canvas, sized anew', () => { A.canvas.width = 301; A.fillStyle = '#0a0'; A.fillRect(0, 0, 301, 300); return look(A.canvas); });
+      await time('old small canvas, read', () => read(P));
+      L.push(['done']);
+    };
+    window.__before();`);
+  await wait(4000);
+  lose();
+  await wait(5000);
+  await js('window.__after()  && 0');
+  for (let i = 0; i < 24; i += 1) { await wait(10000); if (await js('return window.__lab.some((x) => x[0] === "done")').catch(() => false)) break; }
+  note({ lab: await js('return window.__lab').catch((e) => e.message) });
+}
+/** The map with its pictures lost while it is looked at, under a spot, and behind another app. */
+async function graphics(address, who) {
+  await openPage(address);
+  await wait(10000);
+  if (await find('#welcome input')) { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); await tap('#welcome button', 'Katoomba, New'); }
+  await step(`${who}-before`, () => wait(20000));
+  await step(`${who}-lost-no-touch`, async () => lose(), 45000);
+  await step(`${who}-panned`, () => drag(200, 420, 120, 330), 8000);
+  await step(`${who}-zoomed`, () => pinch(195, 330, 130, 40, 250), 20000);
+  await step(`${who}-lost-under-a-spot`, async () => { await tap('.hf-spot', '^\\s*[1-9]'); await wait(12000); lose(); }, 30000);
+  await step(`${who}-back-to-map`, () => js('history.back()'), 25000);
+  await step(`${who}-lost-behind-another-app`, async () => {
+    execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.Preferences']); await wait(8000); lose(); await wait(4000);
+    execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.mobilesafari']);
+  }, 30000);
+  note({ who, seen: await js('return window.__seen').catch((e) => e.message) });
+}
 const tab = (name) => tap(`.dock [data-tab="${name}"]`);
 
 try {
+  if (only === 'graphics') {
+    await lab(new URL('lab.html', url).href).catch((e) => note({ failed: 'lab', why: e.message }));
+    await graphics(url, 'ours');
+    await graphics('https://lucascam999.github.io/habitat-finder/', 'live');
+    throw new Error('done');
+  }
   await openPage(url);
   await native(() => press('Close', 2000)); // Safari's own tip
   await shot('welcome');
@@ -155,22 +219,6 @@ try {
     if (await find('#welcome')) { note({ missed: 'the suburb' }); await js(`document.querySelector('#welcome .place-results button').click()`); }
   }, 8000);
   note({ start: await js('return document.getElementById("place-btn").textContent') });
-  if (only === 'graphics') {
-    const lose = () => { try { execFileSync('pkill', ['-f', 'com.apple.WebKit.GPU']); note({ stopped: new Date().toISOString() }); } catch { note({ missed: 'nothing to stop' }); } };
-    await wait(20000);
-    await shot('map-before');
-    await step('lost-no-touch', async () => lose(), 40000);
-    await step('lost-panned', () => drag(200, 420, 120, 330), 10000);
-    await step('lost-zoomed', () => pinch(195, 330, 130, 40, 250), 25000);
-    await step('lost-under-a-spot', async () => { await tap('.hf-spot', '^\\s*[1-9]'); await wait(15000); lose(); }, 30000);
-    await step('back-to-map', () => js('history.back()'), 30000);
-    await step('lost-behind-another-app', async () => {
-      execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.Preferences']); await wait(8000); lose(); await wait(4000);
-      execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.mobilesafari']);
-    }, 40000);
-    await step('zoomed-in', () => pinch(195, 330, 40, 130), 25000);
-    note({ seen: await js('return window.__seen') });
-  } else {
   await step('map-spot', () => tap('.hf-spot', '^\\s*[1-9]'), 6000);
   for (const i of [1, 2, 3]) await step(`spot-down-${i}`, async () => { await drag(190, 620, 190, 480, 250); await drag(190, 620, 190, 200, 250); }, 1500);
   await step('back-from-spot', () => js('history.back()'), 3000);
@@ -214,8 +262,7 @@ try {
   await native(async () => { await call('POST', `${S}/execute/sync`, { script: 'mobile: activateApp', args: [{ bundleId: 'com.apple.springboard' }] }); await wait(2000); await press('Herp Finder'); });
   await wait(40000);
   await photo('home-opened'); // a page of its own: only its picture can be had
-  }
-} finally {
+} catch (e) { if (e.message !== 'done') throw e; } finally {
   writeFileSync(`${out}/console.json`, JSON.stringify(await call('POST', `${S}/se/log`, { type: 'safariConsole' }).catch((e) => e.message), null, 1));
   await call('DELETE', S).catch(() => {});
 }
