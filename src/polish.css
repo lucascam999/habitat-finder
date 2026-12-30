@@ -401,16 +401,19 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .l7 > summary { cursor: pointer; min-height: 40px; }
 .l7 > summary .meta { display: block; margin-top: 3px; }
 .l7 > summary .meta b { color: var(--text); }
-.l7-row { padding: 12px 0; border-top: 1px solid var(--line); }
+.l7-row { padding: 0 0 12px; border-top: 1px solid var(--line); cursor: pointer; scroll-margin-top: 90px; }
 .l7 > summary + .l7-row { margin-top: 10px; }
-.l7-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.l7-top .meta { margin: 0; }
+.l7-top { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 0 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.l7-top::before { content: ''; flex: none; width: 6px; height: 6px; margin-right: 2px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.l7-top[aria-expanded="true"]::before { transform: rotate(45deg); }
+.l7-top > :last-child { margin-left: auto; }
+.l7-names { padding-left: 18px; font-size: 0.92rem; line-height: 1.45; }
+.l7-top .meta { margin-top: 0; margin-bottom: 0; }
 .l7-score b { font-size: 1rem; color: var(--go); }
 .l7-finds { list-style: none; margin: 7px 0 0; padding: 0; font-size: 0.88rem; line-height: 1.5; }
 .l7-finds li + li { margin-top: 3px; }
 .l7-finds ul { list-style: none; margin: 0; padding: 0 0 0 12px; }
 .l7-finds ul li + li { margin-top: 0; }
-.l7-all { min-height: 44px; margin: 0 0 -10px; padding: 0 14px 0 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
 .l7 a { color: var(--accent); }
 .l7-how { display: block; width: 100%; min-height: 48px; margin: 10px 0 12px; padding: 9px 14px; border: 1px solid var(--accent); border-radius: 14px; background: var(--accent-soft); color: var(--on-accent-soft); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .l7-how small { display: block; margin-top: 1px; font-size: 0.78rem; font-weight: 400; }

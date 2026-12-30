@@ -63,6 +63,8 @@ test('recently: opens to a row a night, follows Day and Night and the animal pic
   })).toBe(true);
   await card.locator('summary').click();
   await expect(card.locator('.l7-row')).toHaveCount(7);
+  await expect(card.locator('.l7-row').first()).toContainText('83/100');
+  await card.locator('.l7-top').first().click();
   await expect(card.locator('.l7-row').first()).toContainText('Night score 83/100, The Duckhole');
   await expect(card.locator('.l7-row').first()).toContainText('still coming in');
   await expect(card.locator('.l7-score')).toHaveCount(1);
@@ -78,20 +80,30 @@ test('recently: opens to a row a night, follows Day and Night and the animal pic
   expect(errors).toEqual([]);
 });
 
-test('recently: See all lists every find of a date, stays open through a redraw, and closes again', async ({ page }) => {
+test('recently: a closed day is only names, a tap anywhere on it opens every find and another shuts it', async ({ page }) => {
   const errors = await openToday(page, null, false, null, [['21:10', 'perons-tree-frog'], ['20:05', 'perons-tree-frog'], ['12:00', 'eastern-water-dragon'], ['22:00', 'golden-crowned-snake']]);
   await page.locator('[data-recently] summary').click();
   const row = page.locator('[data-recently] .l7-row').first();
-  await expect(row.locator('.l7-finds > li').first()).toContainText('Golden-crowned Snake Cacophis squamulosus10:00pm');
-  await expect(row).not.toContainText('Eastern Water Dragon');
-  await row.locator('[data-see-all]').click();
-  await expect(row.locator('[data-all-finds] > li')).toHaveCount(3);
-  await expect(row.locator('[data-all-finds]')).toContainText("Peron's Tree Frog Pengilleyia peronii, 2 finds");
+  const all = row.locator('[data-all-finds]');
+  await expect(row.locator('.l7-names')).toHaveText('Golden-crowned Snake');
+  await expect(row).not.toContainText('10:00pm');
+  await row.locator('.l7-names').tap();
+  await expect(all.locator('> li')).toHaveCount(3);
+  await expect(all).toContainText('10:00pm');
+  await expect(all.locator('> li').nth(1)).toContainText('2\u00a0finds');
   await page.locator('#tab-tonight [data-when="day"]').click();
-  await expect(row.locator('[data-all-finds]')).toBeVisible();
-  await row.locator('[data-see-all]').click();
-  await expect(row.locator('[data-all-finds]')).toHaveCount(0);
-  await expect(row.locator('[data-see-all]')).toHaveText('See all 4');
+  await expect(all).toBeVisible();
+  // Shut from the details, then from the date itself.
+  await all.locator('li .meta, li.meta').last().tap();
+  await expect(all).toHaveCount(0);
+  await row.locator('.l7-top').tap();
+  await expect(row.locator('.l7-top')).toHaveAttribute('aria-expanded', 'true');
+  // A name opens that animal and leaves the day as it was.
+  await all.locator('[data-open-species="golden-crowned-snake"]').tap();
+  await expect(page.locator('.dock [data-tab="tonight"]')).not.toHaveAttribute('aria-selected', 'true');
+  await expect(row).toBeHidden();
+  await page.goBack();
+  await expect(all).toBeVisible();
   expect(errors).toEqual([]);
 });
 
