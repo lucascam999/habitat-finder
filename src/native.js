@@ -277,11 +277,13 @@ export function setUpApp() {
     });
   }
 
-  // The clock and battery at the top must be readable on the app's own light or dark.
-  // An iPhone's strip behind them is always the dark colour in capacitor.config.json.
+  // The strip behind the clock and battery is dark in both themes (--status-bg in
+  // src/themes.css), so they are always light. Android's buttons at the bottom sit on the page's own colour.
   if (has('SystemBars')) {
-    const bars = () => call('SystemBars', 'setStyle', { style: cap().getPlatform() !== 'ios' && document.documentElement.dataset.theme === 'light' ? 'LIGHT' : 'DARK' }).catch(() => {});
+    const style = (bar, light) => call('SystemBars', 'setStyle', { bar, style: light ? 'LIGHT' : 'DARK' }).catch(() => {});
+    const bars = () => style('NavigationBar', cap().getPlatform() !== 'ios' && document.documentElement.dataset.theme === 'light');
     new MutationObserver(bars).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    style('StatusBar', false);
     bars();
   }
 }

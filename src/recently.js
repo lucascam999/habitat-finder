@@ -1,29 +1,37 @@
-// Recently, on Today (Lucas, 29 Dec 2026): the last 7 nights (or days) within the
-// search distance, one row each: the weather, the best score the app gave
-// beforehand, and the best finds posted since. Closed it is one line.
+// Recently, on Today (Lucas, 29 and 30 Dec 2026): the last 7 dates within the
+// search distance, one row each: the weather, the best score and the best finds
+// posted since. Score and finds follow the animal filter. The score and weather
+// are for the outing picked (day or night), the finds are always both, each with
+// its time, place and distance. Closed it is one line.
 //
 // Three honest limits, all said on the card:
 // - Scores are the ones kept before each night (scripts/recently.mjs), never
-//   worked out again afterwards. A night without one shows none.
+//   changed afterwards. A night from before we kept them has one worked out later
+//   from its recorded weather (Lucas, 30 Dec 2026), and says so. Without that
+//   weather it shows none.
 // - Finds are what people chose to post. About 7 in 10 are up the same day and 9
 //   in 10 within 3 days (1,200 Sydney records of Nov 2026), so the newest two
 //   nights say they are still coming in.
 // - A threatened animal is given by its park only, and one iNaturalist hides
-//   by no place at all: where it seems to be is up to 20 km off.
+//   by no place at all: where it seems to be is up to 20 km off. Neither gets a
+//   distance, and a hidden one no exact time.
+import { sunAltitude } from './scoring/astro.js';
 import { isStray } from './scoring/local.js';
 import { isNotable } from './scoring/notable.js';
 import { novelty, worthOf } from './scoring/site.js';
 import { timeIndex } from './scoring/weather.js';
 import { goForTen } from './scoring/scale.js';
-import { targetTime } from './targets.js';
-import { addDays, dayText } from './sydney-time.js';
+import { addDays, dayText, localIso } from './sydney-time.js';
 import { speciesLink } from './species-link.js';
+import { stateOf } from './states.js';
 
 export const NIGHTS = 7;
 /** The newest nights whose finds are still being posted. */
 export const COMING_IN = 2;
-/** Finds shown for each night. */
-export const BEST = 3;
+/** Finds shown for each date. */
+export const BEST = 4;
+/** The kinds with a score of their own, in the order the kept files list them. By day there is none for frogs. */
+export const SCORED_KINDS = ['frogs', 'lizards', 'snakes'];
 /** Kept scores and past weather, by area (.github/workflows/recently.yml). */
 export const RECENTLY_URL = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/recently/';
 
@@ -53,46 +61,57 @@ export function pastWeather(om, date, part) {
 
 /**
  * Kept files (one per area) as one lookup.
- * @returns {{ since: string|null, at: (id: string, date: string, part: string) => { score: number|null, unsafe: boolean, weather: number[]|null } }}
+ * @returns {{ since: string|null, at: (id: string, date: string, part: string, kind?: string) => { score: number|null, unsafe: boolean, later: boolean, weather: number[]|null } }}
  */
 export function readKept(files) {
   const good = files.filter((f) => f?.schemaVersion === 1 && Array.isArray(f.days) && f.spots);
   return {
     since: good.map((f) => f.since).filter(Boolean).sort()[0] ?? null,
-    at(id, date, part) {
+    /** @param {string} [kind]  'all', or one of SCORED_KINDS. */
+    at(id, date, part, kind = 'all') {
       const f = good.find((x) => x.spots[id]);
       const i = f ? f.days.indexOf(date) : -1;
       const of = i < 0 ? null : f.spots[id][part];
-      const s = of?.s?.[i];
+      const k = SCORED_KINDS.indexOf(kind);
+      const before = kind === 'all' ? of?.s?.[i] : of?.ks?.[i]?.[k];
+      const later = kind === 'all' ? of?.b?.[i] : of?.kb?.[i]?.[k]; // worked out afterwards
+      const s = Number.isFinite(before) ? before : later;
       const w = of?.w?.[i];
       // Below 0: the score, on a night over a safety limit.
-      return { score: Number.isFinite(s) ? Math.abs(s) : null, unsafe: s < 0, weather: Array.isArray(w) && w.length === 4 && w.every(Number.isFinite) ? w : null };
+      return { score: Number.isFinite(s) ? Math.abs(s) : null, unsafe: s < 0, later: Number.isFinite(s) && !Number.isFinite(before), weather: Array.isArray(w) && w.length === 4 && w.every(Number.isFinite) ? w : null };
     }
   };
 }
 
-/** Which outing a find belongs to: day animals to the day, the rest to the night, and before 6am to the night before. */
-export function outingOf(r, sp) {
-  const hour = r.time ? Number(r.time.slice(0, 2)) : null;
-  const part = sp ? targetTime(sp) : hour !== null && hour >= 6 && hour < 18 ? 'day' : 'night';
-  return { part, date: part === 'night' && hour !== null && hour < 6 ? addDays(r.observed, -1) : r.observed, byDay: part === 'night' && hour !== null && hour >= 6 && hour < 18 };
+/** The date a find goes under: before 6am is the night before. */
+export const dateOf = (r) => (r.time && Number(r.time.slice(0, 2)) < 6 ? addDays(r.observed, -1) : r.observed);
+
+/** When a find was: its time, or only by day or at night when iNaturalist hides the place. Never a guess. */
+export function timeWords(r, spot) {
+  if (!r.time) return 'no time given';
+  if (r.obscured) return sunAltitude(new Date(localIso(r.observed, r.time, stateOf(spot).timeZone)), spot.location.lat, spot.location.lng) > 0 ? 'by day' : 'at night';
+  const [h, m] = r.time.split(':');
+  return `${Number(h) % 12 || 12}:${m}${Number(h) < 12 ? 'am' : 'pm'}`;
 }
 
-/** Where a find was, in as much detail as may be said. */
-export function placeWords(r, sp, spot, beside, parkOf) {
+/** Where a find was, in as much detail as may be said, and how far that walk is. */
+export function placeWords(r, sp, spot, beside, parkOf, km = null) {
   if (r.obscured) return 'place hidden';
   if (sp?.threatened) { const park = parkOf(spot); return park ? `around ${park}` : 'place not shown'; }
-  return beside ? `beside ${spot.name}` : `near ${spot.suburb ?? spot.name}`;
+  const far = Number.isFinite(km) ? `, ${km < 0.5 ? 'under 1' : Math.round(km)}\u00a0km\u00a0away` : '';
+  return `${beside ? `beside ${spot.name}` : `near ${spot.suburb ?? spot.name}`}${far}`;
 }
 
 /** Compare two lists of numbers, first difference first. */
 const order = (a, b) => { const i = a.findIndex((x, j) => x !== b[j]); return i < 0 ? 0 : a[i] - b[i]; };
 
 /**
- * The last nights (or days), newest first.
+ * The last dates, newest first.
  * @param {object} o
  * @param {string} o.today  Local YYYY-MM-DD: the first row is the one before it.
- * @param {'day'|'night'} o.part
+ * @param {'day'|'night'} o.part  The outing the score and weather are for. Finds are always both.
+ * @param {string} [o.kind]  Whose score: 'all', or one of SCORED_KINDS.
+ * @param {(spot: object) => number} [o.kmTo]  Km from the starting point.
  * @param {object[]} o.spots  Spots in the search.
  * @param {object[]} o.feeds  data.sightings, with the newest joined in.
  * @param {Map<string, object>} o.speciesById
@@ -104,7 +123,7 @@ const order = (a, b) => { const i = a.findIndex((x, j) => x !== b[j]); return i 
  * @param {(spot: object, date: string, part: string) => number[]|null} [o.weatherAt]  For nights not kept yet.
  * @param {((spot: object) => boolean)|null} o.scored  Which spots' scores to compare; null shows no scores.
  */
-export function recentNights({ today, part, spots, feeds, speciesById, profilesAt, targets, want = () => true, parkOf = () => null, kept, weatherAt = () => null, scored = () => true }) {
+export function recentNights({ today, part, kind = 'all', kmTo = () => null, spots, feeds, speciesById, profilesAt, targets, want = () => true, parkOf = () => null, kept, weatherAt = () => null, scored = () => true }) {
   const dates = Array.from({ length: NIGHTS }, (_, i) => addDays(today, -1 - i));
   const byId = new Map(spots.map((s) => [s.id, s]));
   const finds = new Map(dates.map((d) => [d, new Map()])); // date -> record url -> find
@@ -115,13 +134,12 @@ export function recentNights({ today, part, spots, feeds, speciesById, profilesA
       if (r.observed < dates.at(-1)) continue;
       const sp = r.speciesId ? speciesById.get(r.speciesId) ?? null : null;
       if (sp?.escapee || isStray(sp, spot.location.lat) || !want(sp)) continue;
-      const out = outingOf(r, sp);
-      const of = out.part === part ? finds.get(out.date) : null;
+      const of = finds.get(dateOf(r));
       if (!of) continue;
       // Several spots can have the same record: the one it is beside, then the one that looks least far.
       const near = [r.nearWalk ? 0 : 1, spot.methods?.includes('road-cruise') ? 1 : 0, feed.radiusKm];
       const had = of.get(r.url);
-      if (!had || order(near, had.near) < 0) of.set(r.url, { r, sp, spot, near, byDay: out.byDay });
+      if (!had || order(near, had.near) < 0) of.set(r.url, { r, sp, spot, near });
     }
   }
   const rank = ({ r, sp, spot }) => {
@@ -133,20 +151,34 @@ export function recentNights({ today, part, spots, feeds, speciesById, profilesA
   return dates.map((date, i) => {
     const all = [...finds.get(date).values()];
     const seen = new Set();
-    const best = all.map((f) => ({ ...f, name: f.sp?.commonName ?? f.r.commonName ?? f.r.name, rank: rank(f) })).sort((a, b) => order(a.rank, b.rank))
-      .filter((f) => !seen.has(f.name) && seen.add(f.name))
-      .map(({ r, sp, spot, near, byDay, name, rank: k }) => ({ id: sp?.id ?? null, name, place: placeWords(r, sp, spot, near[0] === 0, parkOf), byDay, unsure: Boolean(sp) && r.grade === 'needs_id', rank: k }));
+    const sorted = all.map((f) => ({ ...f, name: f.sp?.commonName ?? f.r.commonName ?? f.r.name, rank: rank(f) })).sort((a, b) => order(a.rank, b.rank))
+      .filter((f) => !seen.has(f.name) && seen.add(f.name));
+    const best = bothTimes(sorted)
+      .map(({ r, sp, spot, near, name, rank: k }) => ({ id: sp?.id ?? null, name, when: timeWords(r, spot), place: placeWords(r, sp, spot, near[0] === 0, parkOf, kmTo(spot)), unsure: Boolean(sp) && r.grade === 'needs_id', rank: k }));
     let top = null;
     const sum = [0, 0, 0, 0];
     let n = 0;
+    // One given before the night always stands ahead of one worked out later.
     for (const spot of spots) {
-      const k = kept.at(spot.id, date, part);
-      if (scored?.(spot) && k.score !== null && (!top || k.score > top.score)) top = { score: k.score, unsafe: k.unsafe, spot };
+      const k = kept.at(spot.id, date, part, kind);
+      if (scored?.(spot) && k.score !== null && (!top || (k.later === top.later ? k.score > top.score : top.later))) top = { score: k.score, unsafe: k.unsafe, later: k.later, spot };
       const w = k.weather ?? weatherAt(spot, date, part);
       if (w) { w.forEach((x, j) => { sum[j] += x; }); n += 1; }
     }
     return { date, count: all.length, best, top, weather: n ? sum.map((x) => x / n) : null, comingIn: i < COMING_IN };
   });
+}
+
+/** The best few, with one by day and one after dark whenever there are both. */
+function bothTimes(sorted) {
+  const dark = ({ r }) => (r.time ? Number(r.time.slice(0, 2)) < 6 || Number(r.time.slice(0, 2)) >= 18 : null);
+  const best = sorted.slice(0, BEST);
+  for (const side of [true, false]) {
+    if (best.length < BEST || best.some((f) => dark(f) === side)) continue;
+    const other = sorted.find((f) => dark(f) === side);
+    if (other) best[BEST - 1] = other;
+  }
+  return best;
 }
 
 /** "21\u00b0, 76% humid, gusts 35 km/h, dry" */
@@ -166,20 +198,29 @@ function el(tag, attrs = {}, ...kids) {
   return node;
 }
 
+/** Where the scores come from, for the ones on the card. */
+function scoreNote(rows, word, kind) {
+  const tops = rows.map((r) => r.top).filter(Boolean);
+  return [!tops.length ? (kind === 'Frogs' && word === 'day' ? 'Frogs are scored by night only.' : 'No scores are kept for these yet.') : 'The score is the best of your spots.',
+    tops.some((t) => !t.later) ? `It is what we gave before the ${word}, never changed afterwards.` : null,
+    tops.some((t) => t.later) ? `\u201cWorked out later\u201d means we had not kept one then, so it comes from that ${word}'s weather and today's scoring, leaving out what was found from then on.` : null].filter(Boolean).join(' ');
+}
+
 /**
  * @param {object} o
  * @param {object[]} o.rows  recentNights()
  * @param {'day'|'night'} o.part
- * @param {string|null} o.since  The first date with kept scores.
  * @param {number} o.spots  Spots in the search.
  * @param {number} o.read  How many of them have had their sightings read: a new spot waits for its turn, and that is never "no finds".
- * @param {boolean} o.scores  False while a filter is on: the kept scores are for every animal.
+ * @param {boolean} o.scores  False for one species, targets only and unseen only: no scores are kept for those.
+ * @param {string|null} [o.kind]  The kind of animal picked, in words.
  * @param {string} o.checked  When iNaturalist was last read, in words.
  * @param {(id: string) => Node|null} o.mark  Target symbol.
  * @param {{ open: boolean }} o.state  Kept through redraws.
  */
-export function recentlyCard({ rows, part, spots, read, since, scores, checked, mark, state }) {
+export function recentlyCard({ rows, part, spots, read, scores, checked, mark, state, kind = null }) {
   const word = part === 'day' ? 'day' : 'night';
+  const Word = part === 'day' ? 'Day' : 'Night';
   const total = rows.reduce((a, r) => a + r.count, 0);
   const lead = rows.flatMap((r) => r.best.slice(0, 1).map((b) => ({ ...b, date: r.date })))
     .sort((a, b) => order(a.rank, b.rank))[0];
@@ -187,21 +228,21 @@ export function recentlyCard({ rows, part, spots, read, since, scores, checked, 
     : !total ? 'No finds posted near these spots'
     : [`${finds(total)}${lead ? '. Best: ' : ''}`, ...(lead ? [mark(lead.id), el('b', {}, lead.name), `, ${lead.place}, ${dayName(lead.date)}`] : [])].filter(Boolean);
   const card = el('details', { class: 'card l7', 'data-recently': part },
-    el('summary', {}, el('b', {}, `Last ${NIGHTS} ${word}s`), el('span', { class: 'meta' }, ...[line].flat())),
+    el('summary', {}, el('b', {}, `Last ${NIGHTS} days`), el('span', { class: 'meta' }, ...[line].flat())),
     ...rows.map((r) => {
       const weather = weatherWords(r.weather);
       return el('div', { class: 'l7-row', 'data-date': r.date },
         el('div', { class: 'l7-top' }, el('b', {}, `${dayName(r.date)} ${dayText(r.date)}`),
           el('span', { class: 'meta' }, ...(read ? [r.count > 0 ? finds(r.count) : 'No finds posted', r.comingIn ? ', still coming in' : null] : []))),
-        weather ? el('div', { class: 'meta' }, weather) : null,
-        r.top ? el('div', { class: `meta l7-score go-${goForTen(r.top.score / 10, { vetoed: r.top.unsafe, unit: part }).level}` }, 'Top score ', el('b', {}, String(r.top.score)), `/100, ${r.top.spot.name}`) : null,
+        weather ? el('div', { class: 'meta' }, `${Word}: ${weather}`) : null,
+        r.top ? el('div', { class: `meta l7-score go-${goForTen(r.top.score / 10, { vetoed: r.top.unsafe, unit: part }).level}` }, `${Word} ${kind ? `${kind.toLowerCase().replace(/s$/, '')} ` : ''}score `, el('b', {}, String(r.top.score)), `/100, ${r.top.spot.name}${r.top.later ? ', worked\u00a0out\u00a0later' : ''}`) : null,
         r.best.length ? el('ul', { class: 'l7-finds' }, ...r.best.slice(0, BEST).map((b) => el('li', {}, mark(b.id), speciesLink(b.id, b.name),
-          el('span', { class: 'meta' }, ` ${[b.place, b.byDay ? 'by\u00a0day' : null, b.unsure ? 'ID\u00a0not\u00a0confirmed' : null].filter(Boolean).join(', ')}`)))) : null);
+          el('span', { class: 'meta' }, ` ${[b.when, b.place, b.unsure ? 'ID\u00a0not\u00a0confirmed' : null].filter(Boolean).join(', ')}`)))) : null);
     }),
     read < spots ? el('p', { class: 'meta', 'data-unread': String(spots - read) }, `Finds have been read near ${read} of your ${spots} spots so far. The rest were added lately and are still to come.`) : null,
-    el('p', { class: 'meta' }, 'Finds are from ', el('a', { href: 'https://www.inaturalist.org/', target: '_blank', rel: 'noopener' }, 'iNaturalist'), `, posted near your spots. ${checked} More people are out on weekends, so few finds does not mean a bad ${word}.`),
+    el('p', { class: 'meta' }, 'Finds are from ', el('a', { href: 'https://www.inaturalist.org/', target: '_blank', rel: 'noopener' }, 'iNaturalist'), `, posted near your spots. ${checked} More people are out on weekends, so few finds does not mean a bad night. Distances are straight lines from your starting point to the walk.`),
     el('p', { class: 'meta' }, `Weather is ${part === 'day' ? 'the warmest hour, with the strongest gust and all the rain from 8am to 6pm' : 'for 8 to 11pm'}, averaged over your spots, from weather models. `,
-      scores ? `Top score is what we gave before the ${word}, never changed afterwards.${since && rows.some((r) => r.date < since) ? ` We began keeping them on ${dayText(since)}.` : !since ? ' None are kept yet.' : ''}` : 'Top scores show with every animal on.'));
+      scores ? scoreNote(rows, word, kind) : 'Scores show for all animals, frogs, lizards or snakes, not for this filter.'));
   card.open = Boolean(state.open);
   // On the tap itself: a redraw before the later toggle event would shut it again.
   card.firstChild.addEventListener('click', () => { state.open = !card.open; });

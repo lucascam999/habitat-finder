@@ -1,8 +1,9 @@
 name: Recently
 
-# What the last-7-nights card on Today needs from before (scripts/recently.mjs):
+# What the last-7-days card on Today needs from before (scripts/recently.mjs):
 # every afternoon the score each spot is given for tonight and by day tomorrow,
-# before anyone goes out, and the weather of the nights just gone. The files live
+# before anyone goes out, and the weather of the nights just gone. Past nights with
+# no score get one worked out later from that weather, kept apart. The files live
 # alone on the `recently` branch, one per area, one commit, replaced each time,
 # so nothing is added to main and nothing deploys. No AI, no secrets, nobody's walks.
 #
@@ -33,6 +34,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      # The reader of past weather, as in forecast.yml. Without it those nights wait a day.
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --quiet numpy omfiles fsspec s3fs
+          echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
+        continue-on-error: true
       - name: What was kept before
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,7 +59,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd "$PUB"
-          printf 'Scores Herp Finder gave before each night and day, and the weather they had, written by .github/workflows/recently.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/, CC BY 4.0), averaged by us from forecasts by ECMWF (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0) and the UK Met Office (CC BY-SA 4.0). Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n' > README.md
+          printf 'Scores Herp Finder gave before each night and day (s), ones worked out afterwards where none was kept (b), and the weather they had (w), written by .github/workflows/recently.yml on main.\nWeather data by Open-Meteo (https://open-meteo.com/, CC BY 4.0), averaged by us from forecasts by ECMWF (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0) and the UK Met Office (CC BY-SA 4.0). Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n' > README.md
           git init -q -b recently
           git config user.name "habitat-finder-recently"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
