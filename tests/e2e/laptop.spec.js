@@ -41,6 +41,7 @@ test('pages keep to the middle and the ideal weather chart fits on the screen', 
 
 test('each tab keeps its own place, and the keyboard scrolls it', async ({ page }) => {
   await tab(page, 'Today');
+  await expect(page.locator('#tab-tonight .bt-svg')).toBeVisible();
   await expect(page.locator('#tab-tonight .row').nth(5)).toBeAttached();
   await page.mouse.move(720, 340);
   await page.mouse.wheel(0, 700);
@@ -50,7 +51,7 @@ test('each tab keeps its own place, and the keyboard scrolls it', async ({ page 
   await page.keyboard.press('PageDown');
   await expect.poll(() => top(page)).toBeGreaterThan(200);
   await tab(page, 'Today');
-  expect(await top(page)).toBe(700);
+  await expect.poll(() => top(page)).toBe(700);
 });
 
 test('the spot cards on the map move with a wheel or a drag, and a drag opens nothing', async ({ page }) => {

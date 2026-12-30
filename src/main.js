@@ -137,7 +137,11 @@ function keepTop() {
   if (view && !['map', 'spot'].includes(view)) tops.set(view, document.getElementById('sheet').scrollTop);
 }
 function backToTop(name) {
-  if (name !== 'explore') document.getElementById('sheet').scrollTop = tops.get(name) || 0; // Explore keeps a place for each of its pages
+  if (name === 'explore') return; // keeps a place for each of its pages
+  const go = () => { document.getElementById('sheet').scrollTop = tops.get(name) || 0; };
+  go();
+  // A wheel or key still gliding when the tab was tapped carries on for a frame.
+  requestAnimationFrame(() => { if (document.body.dataset.view === name) go(); });
 }
 
 function showTab(name) {
