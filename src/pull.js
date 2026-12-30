@@ -2,6 +2,10 @@
 // a browser the pages scroll in a box that keeps the browser's one from starting,
 // so this does it the same way everywhere: from the top of any page, or from the
 // title bar over the map.
+//
+// Swiping sideways between pages is here too (mountSwipe, below), so the two
+// always agree on which way a finger is going.
+import { covered, slides } from './mouse.js';
 
 /** Pulled this far on screen, letting go refreshes. */
 export const PULL_PX = 72;
@@ -84,4 +88,129 @@ export function mountPull({ sheet, bar, blocked, refresh }) {
     box.addEventListener('touchend', up);
     box.addEventListener('touchcancel', up);
   }
+}
+
+const EDGE = 20; // px at each side of the screen that belong to the phone's own back swipe
+const FLICK = 0.35; // px per ms: a quick flick turns the page however short it is
+const TURN_MS = 240;
+
+/** Whether letting go here turns the page: a third of the way across (less on a big screen), or a flick that way. */
+export const turns = (dx, speed, width) => Math.abs(dx) > Math.min(width / 3, 200) || (Math.abs(dx) > 24 && Math.abs(speed) > FLICK && Math.sign(speed) === Math.sign(dx));
+
+/**
+ * Swipe left for the next page and right for the one before (Lucas, 30 Dec 2026).
+ * The page follows the finger with its neighbour beside it. Rows and photos that
+ * slide sideways keep their own swipe. Arrow keys do the same on a laptop.
+ * @param {{ box: HTMLElement, sheet: HTMLElement, on: () => boolean, side: (dir: 1|-1) => { nodes: Node[] }|null, turn: (made: { nodes: Node[] }) => void }} o
+ *   side: the neighbour's page, null at the end of the list; turn: put what side made in place
+ */
+export function mountSwipe({ box, sheet, on, side, turn }) {
+  let from = null; // where the finger went down
+  let drag = null; // a swipe under way
+  let settling = null; // ends the slide at once
+
+  const taken = (node) => {
+    if (!node?.closest || node.closest('input, textarea, select, .leaflet-container')) return true;
+    for (let n = node; n && n !== sheet; n = n.parentElement) if (slides(n)) return true;
+    return false;
+  };
+  function begin() {
+    drag = { dx: 0, width: sheet.clientWidth, pages: new Map(), trail: [] };
+    sheet.classList.add('swiping');
+  }
+  /** The neighbour on that side, made the first time the finger heads for it. */
+  function neighbour(dir) {
+    if (drag.pages.has(dir)) return drag.pages.get(dir);
+    const made = side(dir);
+    let page = null;
+    if (made) {
+      page = document.createElement('div');
+      page.className = 'swipe-page';
+      page.inert = true;
+      // Its top level with the top of the screen, however far down this page is.
+      Object.assign(page.style, { top: `${sheet.scrollTop}px`, left: `${dir * drag.width}px`, height: `${sheet.clientHeight}px` });
+      page.append(...made.nodes);
+      box.append(page);
+    }
+    drag.pages.set(dir, page && { page, made });
+    return drag.pages.get(dir);
+  }
+  function moveTo(dx) {
+    // Nothing further that way: it gives a little, then springs back.
+    drag.dx = dx && !neighbour(dx < 0 ? 1 : -1) ? dx * 0.2 : dx;
+    box.style.transform = `translateX(${drag.dx}px)`;
+  }
+  function settle(dir) {
+    const { dx, width, pages } = drag;
+    const next = dir && pages.get(dir);
+    const to = next ? -dir * width : 0;
+    drag = null;
+    let slide = null;
+    settling = () => {
+      settling = null;
+      if (slide) { slide.onfinish = null; slide.cancel(); }
+      box.style.transform = '';
+      if (next) turn(next.made);
+      for (const p of pages.values()) p?.page.remove();
+      sheet.classList.remove('swiping');
+    };
+    if (to === dx || matchMedia('(prefers-reduced-motion: reduce)').matches) { settling(); return; }
+    box.style.transform = `translateX(${to}px)`;
+    slide = box.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${to}px)` }], { duration: Math.max(120, TURN_MS * (Math.abs(to - dx) / width)), easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' });
+    slide.onfinish = settling;
+  }
+
+  // On the sheet: while a page is landing, a finger can come down in the gap between two.
+  sheet.addEventListener('touchstart', (e) => {
+    from = null;
+    if (drag) { settle(0); return; } // a second finger
+    const { clientX: x, clientY: y } = e.touches[0];
+    const landed = Boolean(settling);
+    settling?.(); // swiping again before the last one has landed
+    if (e.touches.length !== 1 || !on() || x < EDGE || x > innerWidth - EDGE) return;
+    if (taken(landed ? document.elementFromPoint(x, y) : e.target)) return;
+    from = { x, y };
+    // On the thing touched, not the page: a redraw can take it off the page, and
+    // its touches would then never get here.
+    e.target.addEventListener('touchmove', move, { passive: false });
+    for (const type of ['touchend', 'touchcancel']) e.target.addEventListener(type, up);
+  }, { passive: true });
+  function move(e) {
+    if (!from) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    if (!drag) {
+      const across = Math.abs(x - from.x);
+      const down = Math.abs(y - from.y);
+      if (Math.hypot(across, down) < SLOP) return;
+      // Up or down, or not clearly sideways: the page scrolls, for the rest of this touch.
+      if (across < down * 1.3 || !e.cancelable) { from = null; return; }
+      begin();
+      from.x = x; // starts from here, so the page does not jump
+    }
+    if (e.cancelable) e.preventDefault();
+    drag.trail.push([e.timeStamp, x]);
+    while (drag.trail.length > 2 && e.timeStamp - drag.trail[0][0] > 100) drag.trail.shift();
+    moveTo(x - from.x);
+  }
+  function up(e) {
+    e.currentTarget.removeEventListener('touchmove', move);
+    for (const type of ['touchend', 'touchcancel']) e.currentTarget.removeEventListener(type, up);
+    from = null;
+    if (!drag) return;
+    const [t, x] = drag.trail[0];
+    const last = drag.trail.at(-1);
+    // A finger that stopped before letting go was not flicking.
+    const speed = e.timeStamp - last[0] < 80 && last[0] > t ? (last[1] - x) / (last[0] - t) : 0;
+    settle(e.type === 'touchend' && turns(drag.dx, speed, drag.width) ? (drag.dx < 0 ? 1 : -1) : 0);
+  }
+
+  addEventListener('keydown', (e) => {
+    const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!dir || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !on() || drag || covered()) return;
+    if (document.activeElement?.closest('input, textarea, select, [role="tablist"]')) return;
+    settling?.();
+    begin();
+    if (neighbour(dir)) e.preventDefault();
+    settle(dir);
+  });
 }

@@ -15,7 +15,8 @@ import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { allSources, longestFang, venomGuide, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear } from './species-range.js';
-import { rangeBox } from './range-map.js';
+import { rangeBox, loadRangeMaps } from './range-map.js';
+import { mountSwipe } from './pull.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { readJoined } from './shared-core.js';
@@ -32,7 +33,7 @@ import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './st
 import { PEAK_AT, peakingList, seasonSource, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
-import { regionalContext } from './scoring/regions.js';
+import { regionalContext, regionFor } from './scoring/regions.js';
 import { addFinds, fillFindWeather, findSummary, placedFinds, spotsNearFinds } from './inat-finds.js';
 import { LOGGED_WINDOW } from './scoring/day.js';
 import { RIGHT, WRONG, fitOf, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
@@ -76,8 +77,12 @@ const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'Ju
 // and "as many other relevant filters" (19 Dec 2026).
 const FILTERS = [
   ['active', 'Peaking now'], ['targets', 'My targets'], ['life', 'On my life list'],
-  ['notseen', 'Not seen'], ['spots', 'Near start point']
+  ['notseen', 'Not seen']
 ];
+// When it is about, from the same sourced hours as the label on its page. One
+// about day and night is in both; one with no sourced hours is in none.
+const ACTIVE = [['', 'Day or night'], ['nocturnal', 'Active at night'], ['diurnal', 'Active by day'], ['crepuscular', 'Active at dusk and dawn']];
+const STATE_SHORT = { VIC: 'Vic', QLD: 'Qld', TAS: 'Tas' };
 // Conservation status, on a row of its own that is also the key to the tags.
 // Any of the levels picked will do; "threatened" is the first three together.
 const THREATENED = ['V', 'E', 'CE'];
@@ -365,11 +370,11 @@ export function renderIntel(root, data, ctx = {}) {
       spotsFor.get(t.speciesId).set(spot.id, spot);
     }
   }
-  const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set(['spots']) };
+  const state = { q: '', group: 'all', sort: 'az', open: null, listScroll: 0, pushed: false, filters: new Set(), area: 'range', areaBefore: '', active: '', habitat: '' };
   // After a refresh: the same search, group, filters and sorting.
   const kept = ctx.place || {};
-  for (const k of ['q', 'group', 'sort', 'lifeView']) if (typeof kept[k] === typeof (state[k] ?? false)) state[k] = kept[k];
-  if (Array.isArray(kept.filters)) state.filters = new Set(kept.filters);
+  for (const k of ['q', 'group', 'sort', 'lifeView', 'area', 'areaBefore', 'active', 'habitat']) if (typeof kept[k] === typeof (state[k] ?? false)) state[k] = kept[k];
+  if (Array.isArray(kept.filters)) state.filters = new Set(kept.filters.filter((k) => k !== 'spots')); // 'spots' was the old Near start point
   const spotName = (id) => data.spots.find((s) => s.id === id)?.name || id;
 
   // Targets are shared with the map's target picker through ctx when mounted
@@ -436,11 +441,37 @@ export function renderIntel(root, data, ctx = {}) {
   function findNear() {
     const start = ctx.getStart?.();
     near = speciesNear(data['species-ranges'], start, start?.radiusKm);
+    findAreas(start);
     if (!near) return;
     for (const [id, spots] of spotsFor) if ([...spots.values()].some((s) => ctx.inRange?.(s))) near.add(id);
   }
-  // Searching, targets and the life list look through every species.
-  const nearOnly = () => Boolean(near) && state.filters.has('spots') && !state.q && !['targets', 'life'].some((k) => state.filters.has(k));
+  // Where to list animals from (Lucas, 30 Dec 2026): his range, the region or
+  // the state round the start point, or everywhere. Only the ones that can be
+  // worked out for that start point are offered.
+  let areas = [];
+  let stateMaps = null; // data/range-maps.json, fetched the first time a state is picked
+  const noFallback = (data['regional-profiles'] || []).map((r) => ({ ...r, reference: false }));
+  function findAreas(start) {
+    areas = [];
+    if (near) areas.push({ id: 'range', label: 'My range', words: `near ${start.label}`, has: (id) => near.has(id) });
+    const region = start && regionFor(start, noFallback);
+    const there = region && speciesNear(data['species-ranges'], region.centre, region.radiusKm);
+    if (there) areas.push({ id: 'region', label: region.label, words: `${region.label} region`, has: (id) => there.has(id) });
+    const code = ctx.rangeMaps ? ctx.getState?.() : null;
+    if (code) {
+      const label = STATE_SHORT[code] || code;
+      areas.push({ id: 'state', label, words: `in ${label}`, needsMaps: true, has: (id) => stateIds(code).has(id) });
+    }
+    areas.push({ id: 'all', label: 'Australia', words: '', has: () => true });
+  }
+  const idsByState = new Map();
+  function stateIds(code) {
+    if (!idsByState.has(code)) idsByState.set(code, new Set(stateMaps.ranges.filter((x) => x.states.includes(code)).map((x) => x.id)));
+    return idsByState.get(code);
+  }
+  const areaNow = () => areas.find((a) => a.id === state.area) ?? areas.at(-1);
+  // Typing a name looks through every species.
+  const areaOn = () => !state.q && areaNow().id !== 'all';
 
   function matches(sp) {
     if (state.group !== 'all' && sp.taxon !== state.group) return false;
@@ -449,7 +480,10 @@ export function renderIntel(root, data, ctx = {}) {
     if (f.has('targets') && !targets.has(sp.id)) return false;
     if (f.has('life') && !life.has(sp.id)) return false;
     if (f.has('notseen') && life.get(sp.id)?.seen) return false; // heard-only still counts as not seen
-    if (nearOnly() && !near.has(sp.id)) return false;
+    if (areaOn() && !areaNow().has(sp.id)) return false;
+    const when = activeWhen(sp);
+    if (state.active && when !== state.active && !(when === 'day-and-night' && state.active !== 'crepuscular')) return false;
+    if (state.habitat && !profiles.get(sp.id)?.where?.zones?.includes(state.habitat)) return false;
     const picked = STATUS_FILTERS.flatMap(([id, , level]) => (f.has(id) ? level ?? THREATENED : []));
     if (picked.length && !picked.includes(levelOf(sp))) return false;
     if (!state.q) return true;
@@ -501,7 +535,7 @@ export function renderIntel(root, data, ctx = {}) {
           el('span', { class: 'meta' }, tags[0]),
           (state.sort === 'rare' || state.sort === 'common') && localCounts ? el('span', { class: 'meta in-recs' }, `${localCounts.counts[sp.id] || 0} local records`) : null),
         monthStrip(stageOf(sp.id), nowMonth)));
-    btn.addEventListener('click', () => open(sp.id));
+    btn.addEventListener('click', () => { listed('data-species-id', listEl); open(sp.id); });
     return el('li', {}, btn);
   }
 
@@ -527,7 +561,7 @@ export function renderIntel(root, data, ctx = {}) {
           el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(r.sp.id, [...targets]), r.sp.commonName), statusTag(r.sp)),
           targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (by day)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
           monthStrip(r, nowMonth)));
-      b.addEventListener('click', () => open(r.sp.id));
+      b.addEventListener('click', () => { listed('data-peak-id', card); open(r.sp.id); });
       return el('li', {}, b);
     };
     const part = (title, rows) => (rows.length ? [el('h3', { class: 'label' }, title), el('ul', { class: 'in-list' }, ...rows.map(item))] : []);
@@ -546,11 +580,60 @@ export function renderIntel(root, data, ctx = {}) {
     return card;
   }
 
+  // Swiping goes through the list a species was opened from, in the order it was
+  // on screen. It is noted on the tap, so taking an animal off the targets on its
+  // own page does not lose the place.
+  function listed(attr, box) {
+    state.order = [...box.querySelectorAll(`[${attr}]`)].map((b) => b.getAttribute(attr));
+    state.orderAttr = attr;
+  }
+  /** The species on that side of the open one, or undefined at the end of the list. */
+  function beside(dir) {
+    // Opened from another page or a lookalike: the list as it is filtered, or every species if it is not on that.
+    if (!state.order?.includes(state.open)) {
+      findNear();
+      const known = !areaOn() || !areaNow().needsMaps || stateMaps; // a state's list may not have been fetched yet
+      const now = known ? sorted(all.filter(matches)).map((sp) => sp.id) : [];
+      state.order = now.includes(state.open) ? now : sorted(all).map((sp) => sp.id);
+      state.orderAttr = 'data-species-id';
+    }
+    // Back already leads to the animal this one was opened from.
+    const order = state.order.filter((id) => id === state.open || id !== history.state?.from);
+    return order[order.indexOf(state.open) + dir];
+  }
+  /** After swiping, the list opens where the last animal is. */
+  function showLast() {
+    const id = state.swiped;
+    state.swiped = null;
+    const at = id && root.querySelector(`[${state.orderAttr}="${id}"]`);
+    const sheet = root.closest('.sheet');
+    if (!at || !sheet) return;
+    const box = at.getBoundingClientRect();
+    const page = sheet.getBoundingClientRect();
+    if (box.top < page.top + 90 || box.bottom > page.bottom - 90) at.scrollIntoView({ block: 'center' });
+  }
+
+  const filtersOn = () => state.filters.size + (areaNow().id !== areas[0].id && !state.areaBefore ? 1 : 0) + (state.active ? 1 : 0) + (state.habitat ? 1 : 0);
   let listEl = null;
   let countEl = null;
+  /** The state lists come with the range maps, so a state picked with no signal says so. */
+  function waitForState() {
+    const { label } = areaNow();
+    const say = (...words) => { countEl.textContent = ''; listEl.replaceChildren(el('li', { class: 'card empty muted' }, ...words)); };
+    say(`Loading the ${label} list.`);
+    loadRangeMaps().then((file) => {
+      stateMaps = file;
+      if (!areaOn() || !areaNow().needsMaps) return; // something else was picked meanwhile
+      if (file) return fillList();
+      const again = el('button', { type: 'button', class: 'linkish' }, 'Try again');
+      again.addEventListener('click', fillList);
+      say(`The ${label} list needs a connection. `, again);
+    });
+  }
   function fillList() {
+    if (areaOn() && areaNow().needsMaps && !stateMaps) return waitForState();
     const shown = sorted(all.filter(matches));
-    countEl.textContent = nearOnly() ? `${shown.length} of ${all.length} species, near ${ctx.getStart().label}` : `${shown.length} of ${all.length} species`;
+    countEl.textContent = `${shown.length} of ${all.length} species${areaOn() ? `, ${areaNow().words}` : ''}`;
     const rows = [];
     let fam = null;
     for (const sp of shown) {
@@ -562,15 +645,16 @@ export function renderIntel(root, data, ctx = {}) {
     }
     const why = state.q ? `No species match "${state.q}"` : 'No species match these filters';
     const empty = el('li', { class: 'card empty muted' }, `${why}.`);
-    if ([...state.filters].some((k) => k !== 'spots') || state.group !== 'all') {
+    if (filtersOn() || state.group !== 'all') {
       const clear = el('button', { type: 'button', class: 'linkish' }, 'Clear filters');
-      clear.addEventListener('click', () => { state.filters = new Set(['spots']); state.group = 'all'; draw(); });
+      clear.addEventListener('click', () => { Object.assign(state, { filters: new Set(), group: 'all', area: 'range', areaBefore: '', active: '', habitat: '' }); draw(); });
       empty.append(' ', clear);
     }
     listEl.replaceChildren(...(shown.length ? rows : [empty]));
   }
 
   function listView() {
+    findNear();
     const search = el('input', { type: 'search', class: 'in-search', placeholder: 'Search species', 'aria-label': 'Search species', autocomplete: 'off', value: state.q });
     search.addEventListener('input', () => { state.q = search.value.trim(); fillList(); });
     const groups = el('div', { class: 'in-groups', role: 'group', 'aria-label': 'Animal group' });
@@ -595,24 +679,76 @@ export function renderIntel(root, data, ctx = {}) {
     note();
     sortSel.addEventListener('change', () => { state.sort = sortSel.value; note(); sayFold(); fillList(); });
     const sort = el('label', { class: 'q-sortbar in-sortbar' }, el('span', {}, 'Sort by'), sortSel);
+    const where = el('div', { class: 'in-groups in-filters', role: 'group', 'aria-label': 'Where' });
+    for (const a of areas) {
+      const b = el('button', { type: 'button', class: 'chip', 'data-area': a.id }, a.label);
+      b.addEventListener('click', () => { state.area = a.id; state.areaBefore = ''; sayArea(); sayFold(); fillList(); });
+      where.append(b);
+    }
+    function sayArea() {
+      for (const b of where.children) {
+        const on = b.dataset.area === areaNow().id;
+        b.setAttribute('aria-pressed', String(on));
+        // A long region name can push the picked one off the side.
+        if (on && where.clientWidth) where.scrollLeft = b.offsetLeft - where.offsetLeft - (where.clientWidth - b.offsetWidth) / 2;
+      }
+    }
+    sayArea();
+    const wide = () => state.filters.has('targets') || state.filters.has('life');
+    /** A drop-down whose first choice means no filter. */
+    const pick = (key, label, options) => {
+      const box = el('select', { class: 'q-sort in-pick', 'aria-label': label, 'data-pick': key }, ...options.map(([v, words]) => el('option', { value: v, selected: state[key] === v }, words)));
+      const mark = () => box.classList.toggle('on', Boolean(state[key]));
+      mark();
+      box.addEventListener('change', () => { state[key] = box.value; mark(); sayFold(); fillList(); });
+      return box;
+    };
+    const picks = el('div', { class: 'in-picks' }, pick('active', 'When it is active', ACTIVE), pick('habitat', 'Habitat', [['', 'Any habitat'], ...Object.entries(ZONE)]));
     const filters = el('div', { class: 'in-groups in-filters', role: 'group', 'aria-label': 'Filters' });
     const statuses = el('div', { class: 'in-groups in-filters in-status', role: 'group', 'aria-label': 'Conservation status' });
     for (const [id, label, level] of [...FILTERS, ...STATUS_FILTERS]) {
       const b = el('button', { type: 'button', class: 'chip', 'data-filter': id, 'aria-pressed': String(state.filters.has(id)) }, level ? levelTag(level, { silent: true }) : null, label);
       b.addEventListener('click', () => {
+        const wasWide = wide();
         if (state.filters.has(id)) state.filters.delete(id); else state.filters.add(id);
         if (id === 'life') state.filters.delete('notseen');
         if (id === 'notseen') state.filters.delete('life');
         if (id === 'threatened') THREATENED.forEach((l) => state.filters.delete(`status-${l}`));
         if (THREATENED.includes(level)) state.filters.delete('threatened');
         for (const x of [...filters.children, ...statuses.children]) x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter)));
+        // Targets and the life list are looked for everywhere, until he picks a place
+        // himself. Turning them off goes back to where he was looking.
+        if (wide() && !wasWide && areaNow().id !== 'all') { state.areaBefore = areaNow().id; state.area = 'all'; }
+        if (!wide() && state.areaBefore) { state.area = state.areaBefore; state.areaBefore = ''; }
+        sayArea();
+        pickedFirst(true);
         sayFold();
         fillList();
       });
       (id === 'threatened' || level ? statuses : filters).append(b);
     }
-    const fold = toolFold('intel', 'Filter and sort', 0, filters, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
-    function sayFold() { fold.say([...state.filters].filter((k) => k !== 'spots').length + (state.sort === 'az' ? 0 : 1)); }
+    // The row runs off the side of a phone, so the filters that are on come
+    // first (Lucas, 30 Dec 2026). The rest keep their usual order after them.
+    // The status row wraps, so all of it shows and it stays as it is.
+    const usual = [...filters.children];
+    function pickedFirst(slide) {
+      const on = (b) => state.filters.has(b.dataset.filter);
+      const order = [...usual.filter(on), ...usual.filter((b) => !on(b))];
+      if (order.every((b, i) => b === filters.children[i])) return;
+      const was = new Map(usual.map((b) => [b, b.getBoundingClientRect().left]));
+      const focused = filters.contains(document.activeElement) ? document.activeElement : null;
+      filters.replaceChildren(...order);
+      focused?.focus({ preventScroll: true });
+      filters.scrollLeft = 0;
+      if (!slide || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      for (const b of usual) {
+        const by = was.get(b) - b.getBoundingClientRect().left;
+        if (by) b.animate([{ transform: `translateX(${by}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
+      }
+    }
+    pickedFirst(false);
+    const fold = toolFold('intel', 'Filter and sort', 0, el('div', { class: 'label in-statuslabel' }, 'Where'), where, el('div', { class: 'label in-statuslabel' }, 'Show only'), filters, picks, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
+    function sayFold() { fold.say(filtersOn() + (state.sort === 'az' ? 0 : 1)); }
     sayFold();
     const seenCount = [...life.values()].filter((l) => l.seen).length;
     const lifeBtn = el('button', { type: 'button', class: 'in-lifecount', 'aria-label': `Life list: ${life.size} species found, ${seenCount} seen. Show them.` },
@@ -626,7 +762,6 @@ export function renderIntel(root, data, ctx = {}) {
       root.querySelector('h2')?.focus({ preventScroll: true });
     });
     countEl = el('span', { class: 'meta', role: 'status' });
-    findNear();
     listEl = el('ul', { class: 'in-list' });
     fillList();
     return [
@@ -732,7 +867,7 @@ export function renderIntel(root, data, ctx = {}) {
   function detailView(id) {
     const sp = byId.get(id);
     const p = profiles.get(id) || {};
-    const came = state.pushed && history.state?.species === id ? history.state : null;
+    const came = state.pushed && history.state?.species === state.open ? history.state : null;
     const from = came?.back || byId.get(came?.from)?.commonName;
     const back = el('button', { type: 'button', class: 'in-back', 'aria-label': `Back to ${from || 'all species'}` }, `‹ ${from || 'All species'}`);
     back.addEventListener('click', () => {
@@ -827,7 +962,7 @@ export function renderIntel(root, data, ctx = {}) {
     const nodes = panes.map(([key, , body]) => el('div', { 'data-pane': key }, ...body));
     const show = (want) => {
       const on = panes.some(([key]) => key === want) ? want : panes[0]?.[0];
-      state.pane = on;
+      state.pane = want; // kept through an animal without that tab
       for (const b of bar.children) b.setAttribute('aria-pressed', String(b.dataset.intelPane === on));
       for (const n of nodes) n.hidden = n.dataset.pane !== on;
     };
@@ -858,7 +993,7 @@ export function renderIntel(root, data, ctx = {}) {
     const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
       el('p', {}, el('b', {}, v.title)),
       el('p', {}, el('b', {}, 'A bite: '), v.bite),
-      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('button', { type: 'button', class: 'sb-link', 'data-snakebite': '' }, 'First aid steps')), more);
+      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('button', { type: 'button', class: 'in-venom-first', 'data-help-part': 'bite' }, 'First aid steps')), more);
     return [
       back,
       hero, noPhotos,
@@ -926,7 +1061,7 @@ export function renderIntel(root, data, ctx = {}) {
           el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, name[0]), body));
       }
       const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${name}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)}, ${lifeWhere(l)}. Open overview.` }, thumb(sp, photosFor.get(sp.id)?.[0]), body);
-      b.addEventListener('click', () => open(id));
+      b.addEventListener('click', () => { listed('data-species-id', list); open(id); });
       return el('li', {}, b);
     }));
     return [
@@ -942,14 +1077,15 @@ export function renderIntel(root, data, ctx = {}) {
     ];
   }
 
-  function draw({ focus = false } = {}) {
+  /** @param {{ focus?: boolean, page?: Node[] }} [o]  page: the open species' page, when it is made already */
+  function draw({ focus = false, page = null } = {}) {
     targets = getTargets();
     inatRows.last = inatRows();
     life = allLife(inatRows.last);
     if (state.walksFor !== state.open) state.walksFor = null;
     const sheet = root.closest('.sheet');
     if (state.open && byId.has(state.open)) {
-      root.replaceChildren(...detailView(state.open).filter(Boolean));
+      root.replaceChildren(...(page ?? detailView(state.open).filter(Boolean)));
       if (sheet) sheet.scrollTop = 0;
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else if (state.tipsView) {
@@ -957,10 +1093,10 @@ export function renderIntel(root, data, ctx = {}) {
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else if (state.lifeView) {
       root.replaceChildren(...lifeView());
-      if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
+      if (focus) { root.querySelector('h2')?.focus({ preventScroll: true }); showLast(); }
     } else {
       root.replaceChildren(...listView().filter(Boolean));
-      if (sheet && focus) sheet.scrollTop = state.listScroll;
+      if (sheet && focus) { sheet.scrollTop = state.listScroll; showLast(); }
     }
   }
 
@@ -971,6 +1107,7 @@ export function renderIntel(root, data, ctx = {}) {
     if (!from || back) state.pane = 'find'; // a lookalike opens on the tab he was on
     if (!from && !back) state.listScroll = sheet?.scrollTop || 0;
     state.open = id;
+    state.swiped = null;
     history.pushState({ species: id, from: back ? null : from, back }, '', `#species=${id}`);
     state.pushed = true;
     draw({ focus: true });
@@ -987,6 +1124,26 @@ export function renderIntel(root, data, ctx = {}) {
     draw({ focus: true });
   });
 
+  // Swipe between animals (Lucas, 30 Dec 2026). It takes the place of the page
+  // it came from, so one back still leads to the list.
+  const sheetEl = root.closest('.sheet');
+  if (sheetEl) mountSwipe({
+    box: root, sheet: sheetEl,
+    on: () => document.body.dataset.view === 'intel' && byId.has(state.open),
+    side: (dir) => { const id = beside(dir); return id ? { id, from: state.open, nodes: detailView(id).filter(Boolean) } : null; },
+    turn: ({ id, from, nodes }) => {
+      if (state.open !== from) return; // back was pressed while it slid
+      const was = history.state;
+      history.replaceState(was?.species ? { ...was, species: id } : { species: id }, '', `#species=${id}`);
+      state.open = state.swiped = id;
+      // Moving the page into place would put its photos back to the first one.
+      const photos = nodes.map((n) => n.querySelector?.('.ph-track')).find(Boolean);
+      const at = photos?.scrollLeft;
+      draw({ focus: true, page: nodes });
+      if (at) photos.scrollLeft = at;
+    }
+  });
+
   const deep = location.hash.match(/^#species=([a-z0-9-]+)$/);
   if (deep && byId.has(deep[1])) state.open = deep[1];
   if (location.hash === '#tips' && data['field-tips']?.length) state.tipsView = true;
@@ -994,7 +1151,7 @@ export function renderIntel(root, data, ctx = {}) {
   return {
     open,
     isOpen: () => !!state.open,
-    place: () => ({ q: state.q, group: state.group, sort: state.sort, lifeView: !!state.lifeView, filters: [...state.filters] }),
+    place: () => ({ q: state.q, group: state.group, sort: state.sort, lifeView: !!state.lifeView, filters: [...state.filters], area: state.area, areaBefore: state.areaBefore, active: state.active, habitat: state.habitat }),
     refresh: () => draw(),
     // The forecast can land after a species page is open: redraw once, where they were reading.
     weatherIn: () => {

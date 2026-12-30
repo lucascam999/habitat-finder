@@ -1,0 +1,43 @@
+name: Website on an iPhone
+
+# Opens the site in real Safari in Apple's iPhone simulator, as someone new to
+# it, and goes through every tab with real touches (app/test/safari.mjs).
+# Started by hand: a borrowed Mac takes about 45 minutes. Look at its pictures
+# and notes.jsonl afterwards.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site to open
+        default: https://lucascam999.github.io/habitat-finder/
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-safari-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  safari:
+    # The Intel Macs are slow, but the others never get a turn (tried 30 Dec 2026).
+    runs-on: macos-26-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/cache@v5
+        with:
+          path: /tmp/appium
+          key: appium-4.2.0-13.17.3
+      - run: app/test/safari.sh "$URL" shots
+        env:
+          URL: ${{ inputs.url }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone-safari
+          path: shots
+          retention-days: 14

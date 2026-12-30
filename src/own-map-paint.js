@@ -140,8 +140,10 @@ export function painter(store) {
     return g;
   }
   function take(g) {
-    if (g.canvas.transferToImageBitmap) return g.canvas.transferToImageBitmap();
+    const picture = g.canvas.transferToImageBitmap?.();
+    if (picture) return picture;
     spare.delete(g.canvas.width);
+    if (g.canvas.transferToImageBitmap) throw new Error('no picture from the phone'); // an iPhone short of room: painted again later
     return g.canvas;
   }
 

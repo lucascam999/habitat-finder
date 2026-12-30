@@ -272,6 +272,83 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   await expect(rows).toHaveCount(3);
 });
 
+test('filters that are on come first in the row', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openIntel(page);
+  await page.locator('[data-fold="intel"] > summary').click();
+  const row = page.locator('#tab-intel [aria-label="Filters"]');
+  const order = () => row.locator('.chip').evaluateAll((all) => all.map((b) => b.dataset.filter));
+  expect(await order()).toEqual(['active', 'targets', 'life', 'notseen']);
+  // One picked at the far end moves to the front, and the row goes back to its start.
+  await row.locator('[data-filter="notseen"]').click();
+  expect(await order()).toEqual(['notseen', 'active', 'targets', 'life']);
+  expect(await row.evaluate((n) => n.scrollLeft)).toBe(0);
+  await expect(row.locator('[data-filter="notseen"]')).toBeFocused();
+  // Picking its opposite swaps the two; switching one off sends it back to its place.
+  await row.locator('[data-filter="life"]').click();
+  expect(await order()).toEqual(['life', 'active', 'targets', 'notseen']);
+  await row.locator('[data-filter="life"]').click();
+  expect(await order()).toEqual(['active', 'targets', 'life', 'notseen']);
+});
+
+test('where to list animals from: range, region, state or everywhere', async ({ page }) => {
+  await openIntel(page);
+  await page.locator('[data-fold="intel"] > summary').click();
+  const count = page.locator('#tab-intel .in-top [role="status"]');
+  const n = async () => Number((await count.textContent()).split(' ')[0]);
+  const area = (id) => page.locator(`#tab-intel [data-area="${id}"]`);
+  await expect(page.locator('#tab-intel [data-area]')).toHaveText(['My range', 'Sydney', 'NSW', 'Australia']);
+  await expect(area('range')).toHaveAttribute('aria-pressed', 'true');
+  await expect(count).toContainText('species, near Sydney');
+  const range = await n();
+  await area('region').click();
+  await expect(count).toContainText('species, Sydney region');
+  const region = await n();
+  await area('state').click();
+  await expect(count).toContainText('species, in NSW');
+  await expect(area('region')).toHaveAttribute('aria-pressed', 'false');
+  const state = await n();
+  await area('all').click();
+  await expect(count).toHaveText(/^\d+ of \d+ species$/);
+  expect(range).toBeLessThanOrEqual(region);
+  expect(region).toBeLessThan(state);
+  expect(state).toBeLessThan(await n());
+  // Targets are looked for everywhere, and turning them off goes back to where he was.
+  await area('region').click();
+  await page.locator('[data-filter="targets"]').click();
+  await expect(area('all')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-filter="targets"]').click();
+  await expect(area('region')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('a state picked with no signal says so and can be tried again', async ({ page }) => {
+  let down = true;
+  await page.route(/data\/range-maps\.json/, (r) => (down ? r.fulfill({ status: 200, body: 'not json' }) : r.continue()));
+  await openIntel(page);
+  await page.locator('[data-fold="intel"] > summary').click();
+  await page.locator('[data-area="state"]').click();
+  await expect(page.locator('#tab-intel .in-list .empty')).toHaveText('The NSW list needs a connection. Try again');
+  down = false;
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator('#tab-intel .in-top [role="status"]')).toContainText('species, in NSW');
+});
+
+test('day or night and habitat narrow the list', async ({ page }) => {
+  await openIntel(page);
+  await page.locator('[data-fold="intel"] > summary').click();
+  const rows = page.locator('#tab-intel .in-list [data-species-id]');
+  const all = await rows.count();
+  await page.locator('[data-pick="active"]').selectOption('nocturnal');
+  await expect(page.locator('[data-fold="intel"] > summary')).toHaveText('Filter and sort (1 on)');
+  await expect(rows.filter({ hasText: 'Diurnal' })).toHaveCount(0);
+  const night = await rows.count();
+  expect(night).toBeGreaterThan(0);
+  expect(night).toBeLessThan(all);
+  await page.locator('[data-pick="habitat"]').selectOption('wetland-creek');
+  expect(await rows.count()).toBeLessThan(night);
+  await expect(page.locator('#tab-intel [data-species-id="common-eastern-froglet"]')).toHaveCount(1);
+});
+
 test('escaped pets are not listed', async ({ page }) => {
   await openIntel(page);
   await expect(page.locator('#tab-intel [data-species-id="bandy-bandy"]')).toHaveCount(1);
@@ -549,7 +626,7 @@ test('peaking this month: shut at first, targets first with their stage, opens a
 test('conservation status: solid tags, a filter by level, and which list says so', async ({ page }) => {
   await openIntel(page);
   await page.locator('[data-fold="intel"] > summary').click();
-  await page.locator('[data-filter="spots"]').click(); // everywhere, not only near the start point
+  await page.locator('[data-area="all"]').click(); // everywhere, not only near the start point
   const rows = page.locator('#tab-intel .in-list [data-species-id]');
   const tags = () => rows.locator('.st-tag').allTextContents();
   await page.locator('[data-filter="threatened"]').click();
@@ -572,4 +649,106 @@ test('conservation status: solid tags, a filter by level, and which list says so
   await expect(lists).toContainText('NSWEndangered as Litoria aurea');
   await expect(lists).toContainText('AustraliaVulnerable');
   await expect(lists.locator('a').first()).toHaveAttribute('href', /threatenedspecies\.bionet/);
+});
+
+test('First aid steps on a snake opens the snakebite part of the ? page, as plain text', async ({ page }) => {
+  await page.goto('/index.html#species=southern-death-adder');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('button', { name: 'First aid steps' }).click();
+  const part = page.locator('#help [data-help="bite"]');
+  await expect(part.getByText('Get away from the snake.')).toBeInViewport();
+  await expect(part.locator('ol li')).toHaveCount(8);
+  await expect(page.locator('#help [data-help="start"]')).not.toHaveAttribute('open');
+  // Lucas, 30 Dec 2026: no snakebite button and nothing that calls.
+  await expect(page.locator('a[href^="tel:"], [data-snakebite]')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#help')).toHaveCount(0);
+});
+
+/** A real finger: down, along in steps, up. */
+async function finger(page) {
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at });
+  return async (x, y, dx, dy = 0, { steps = 8, hold = 0, up = true } = {}) => {
+    await touch('touchStart', { x, y });
+    for (let i = 1; i <= steps; i++) await touch('touchMove', { x: x + (dx * i) / steps, y: y + (dy * i) / steps });
+    if (hold) await page.waitForTimeout(hold);
+    if (up) await touch('touchEnd');
+  };
+}
+const openName = (page) => page.locator('#tab-intel > .in-title h2');
+const listNames = (page) => page.locator('#tab-intel .in-list:not(.pk-card *) .in-row .name').allTextContents();
+
+test('swiping a species page goes through the list as it is filtered and sorted', async ({ page }) => {
+  await openIntel(page);
+  await page.locator('#tab-intel .in-groups').getByRole('button', { name: 'Snakes' }).click();
+  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.getByLabel('Sort species by').selectOption('family');
+  const names = await listNames(page);
+  expect(names.length).toBeGreaterThan(12);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').first().click();
+  await expect(openName(page)).toHaveText(names[0]);
+  await pane(page, 'Season');
+  const swipe = await finger(page);
+  const y = 560;
+  // Down the page a little: the next one opens at its top, on the same tab.
+  await page.locator('#sheet').evaluate((s) => { s.scrollTop = 300; });
+  await swipe(330, y, -260);
+  await expect(openName(page)).toHaveText(names[1]);
+  expect(await page.locator('#sheet').evaluate((s) => s.scrollTop)).toBe(0);
+  await expect(page.locator('[data-intel-pane="season"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.swipe-page')).toHaveCount(0);
+  await swipe(80, y, 260);
+  await expect(openName(page)).toHaveText(names[0]);
+  // Nothing before the first: it springs back. Nor does a small nudge or a scroll turn the page.
+  await swipe(80, y, 260);
+  await swipe(330, y, -60, 0, { hold: 200 });
+  await swipe(330, y, -120, -300);
+  await page.waitForTimeout(400);
+  await expect(openName(page)).toHaveText(names[0]);
+  await expect(page.locator('.swipe-page')).toHaveCount(0);
+  // Quickly, several in a row, without waiting for each to land.
+  for (let i = 0; i < 12; i++) await swipe(330, y, -260, 0, { steps: 4 });
+  await expect(openName(page)).toHaveText(names[12]);
+  await expect(page).toHaveURL(/#species=/);
+  // One back leads to the list, at the animal he stopped on.
+  await page.goBack();
+  await expect(page.getByRole('searchbox', { name: 'Search species' })).toBeVisible();
+  await expect(page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(12)).toBeInViewport({ ratio: 1 });
+});
+
+test('photos keep their own swipe, and arrow keys turn the page', async ({ page }) => {
+  await openIntel(page);
+  const names = await listNames(page);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(1).click();
+  const swipe = await finger(page);
+  const photo = await page.locator('#tab-intel .ph-track').boundingBox();
+  await swipe(330, photo.y + 100, -260);
+  await expect(page.locator('#tab-intel .ph-dot').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(openName(page)).toHaveText(names[1]);
+  await page.keyboard.press('ArrowRight');
+  await expect(openName(page)).toHaveText(names[2]);
+  await page.keyboard.press('ArrowLeft');
+  await expect(openName(page)).toHaveText(names[1]);
+  await expect(page.locator('#tab-intel .ph-dot').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(openName(page)).toHaveText(names[0]);
+});
+
+test('swiping from a target goes through the targets, also after taking one off', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['bandy-bandy', 'southern-death-adder', 'golden-crowned-snake'])));
+  await openIntel(page);
+  await page.locator('#tab-intel summary').filter({ hasText: 'Filter and sort' }).click();
+  await page.locator('[data-filter="targets"]').click();
+  const names = await listNames(page);
+  expect(names.length).toBeGreaterThan(2);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').first().click();
+  await page.locator('.in-target').click();
+  await expect(page.locator('.in-target')).toHaveAttribute('aria-pressed', 'false');
+  const swipe = await finger(page);
+  await swipe(330, 600, -260);
+  await expect(openName(page)).toHaveText(names[1]);
+  await swipe(330, 600, -260);
+  await expect(openName(page)).toHaveText(names[2]);
 });
