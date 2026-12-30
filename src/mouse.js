@@ -5,7 +5,8 @@ import { isWide } from './wide.js';
 
 const FAR = 6; // px before a press is a drag and not a click
 
-const slides = (n) => n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX);
+/** Whether a drag sideways on this already moves it. */
+export const slides = (n) => n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX);
 /** The row under the mouse that slides sideways, if there is one. */
 function rowAt(target) {
   // The map moves by itself, and words being typed are selected, not dragged.
@@ -62,6 +63,8 @@ export function keyScroll(key, height, shift = false) {
   const page = Math.max(80, height * 0.85);
   return { ArrowDown: 60, ArrowUp: -60, PageDown: page, PageUp: -page, ' ': shift ? -page : page, Home: -Infinity, End: Infinity }[key] ?? null;
 }
+/** Whether something is open over the page, so its keys are not the page's. */
+export const covered = () => Boolean(document.querySelector('.help, .welcome, .find, dialog[open], .wk-panel, .recce-panel, .target-panel:not([hidden])'));
 function keys(sheet, bars) {
   addEventListener('keydown', (e) => {
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.body.dataset.view === 'map') return;
@@ -70,7 +73,7 @@ function keys(sheet, bars) {
     const onBar = bars.some((b) => b.contains(at));
     if (at && at !== document.body && !onBar) return;
     if (onBar && e.key === ' ') return; // presses the button
-    if (document.querySelector('.help, .welcome, .find, dialog[open], .wk-panel, .recce-panel, .target-panel:not([hidden])')) return;
+    if (covered()) return;
     // On a big screen the bars sit beside the page, not over it.
     const by = keyScroll(e.key, sheet.clientHeight - (isWide() ? [] : bars).reduce((n, b) => n + b.offsetHeight, 0), e.shiftKey);
     if (by === null) return;
