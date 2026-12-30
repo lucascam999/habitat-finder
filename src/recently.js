@@ -28,7 +28,7 @@ import { stateOf } from './states.js';
 export const NIGHTS = 7;
 /** The newest nights whose finds are still being posted. */
 export const COMING_IN = 2;
-/** The most finds shown for each date before "See all". */
+/** The most animals named on a date that is still closed. */
 export const BEST = 3;
 /**
  * What makes a find worth picking out (judgement calls; none touches a score).
@@ -236,34 +236,49 @@ function el(tag, attrs = {}, ...kids) {
 
 const about = (f) => [f.when, f.place, f.unsure ? 'ID\u00a0not\u00a0confirmed' : null].filter(Boolean).join(', ');
 
-/** A date's few best finds, and a small "See all" that swaps them for every find. `open`: the dates left open, kept through redraws. */
-function findsPart(r, mark, open) {
-  if (!r.best.length) return [];
-  const few = el('ul', { class: 'l7-finds' }, ...r.best.map((b) => el('li', {}, mark(b.id), speciesLink(b.id, b.name), ' ', sciName(b.id), el('div', { class: 'meta' }, about(b)))));
-  if (r.count <= r.best.length) return [few];
-  const every = () => el('ul', { class: 'l7-finds', 'data-all-finds': '' }, ...r.everything().map((g) => el('li', {}, mark(g.id), speciesLink(g.id, g.name), ' ', sciName(g.id),
-    ...(g.finds.length === 1 ? [el('div', { class: 'meta' }, about(g.finds[0]))]
-      : [el('span', { class: 'meta' }, `, ${g.finds.length}\u00a0finds`), el('ul', {}, ...g.finds.map((f) => el('li', { class: 'meta' }, about(f))))]))));
-  const more = el('button', { type: 'button', class: 'l7-all', 'data-see-all': '' });
-  let list = few;
+/** Every find of a date by animal, rarest first. */
+const allFinds = (r, mark) => el('ul', { class: 'l7-finds', 'data-all-finds': '' }, ...r.everything().map((g) => el('li', {}, mark(g.id), speciesLink(g.id, g.name), ' ', sciName(g.id),
+  ...(g.finds.length === 1 ? [el('div', { class: 'meta' }, about(g.finds[0]))]
+    : [el('span', { class: 'meta' }, `, ${g.finds.length}\u00a0finds`), el('ul', {}, ...g.finds.map((f) => el('li', { class: 'meta' }, about(f))))]))));
+
+/**
+ * One date. Closed it is its score and a few names; a tap anywhere on it opens
+ * the weather and every find in full, and another shuts it (Lucas, 31 Dec 2026).
+ * A name in an open one opens that animal. `open`: the dates left open, kept through redraws.
+ */
+function dayRow(r, { word, kind, read, mark, open }) {
+  const top = r.top;
+  const level = top ? `go-${goForTen(top.score / 10, { vetoed: top.unsafe, unit: word }).level}` : '';
+  const Word = word === 'day' ? 'Day' : 'Night';
+  const weather = weatherWords(r.weather);
+  const count = !read ? null : r.count > 0 ? finds(r.count) : 'No finds posted';
+  const row = el('div', { class: 'l7-row', 'data-date': r.date });
+  const head = el('button', { type: 'button', class: 'l7-top' });
   const draw = () => {
     const on = open.has(r.date);
-    const next = on ? every() : few;
-    list.replaceWith(next);
-    list = next;
-    more.textContent = on ? 'Show less' : `See all ${r.count}`;
-    more.setAttribute('aria-expanded', String(on));
-    more.setAttribute('aria-label', on ? `Show fewer finds for ${dayText(r.date)}` : `See all ${r.count} finds for ${dayText(r.date)}`);
+    head.setAttribute('aria-expanded', String(on));
+    head.replaceChildren(el('b', {}, `${dayName(r.date)} ${dayText(r.date)}`),
+      el('span', { class: `meta${top && !on ? ` l7-score ${level}` : ''}` }, ...(on ? [count, count && r.comingIn ? ', still coming in' : null]
+        : [count, count && top ? ', ' : null, top ? el('b', {}, String(top.score)) : null, top ? '/100' : null]).filter(Boolean)));
+    row.replaceChildren(...[head,
+      ...(on ? [
+        weather ? el('div', { class: 'meta' }, `${Word}: ${weather}`) : null,
+        top ? el('div', { class: `meta l7-score ${level}` }, `${Word} ${kind ? `${kind.toLowerCase().replace(/s$/, '')} ` : ''}score `, el('b', {}, String(top.score)), `/100, ${top.spot.name}${top.later ? ', worked\u00a0out\u00a0later' : ''}`) : null,
+        r.count ? allFinds(r, mark) : null
+      ] : [r.best.length ? el('div', { class: 'l7-names' }, ...r.best.flatMap((b, i) => [i ? ', ' : null, mark(b.id), b.name]).filter(Boolean)) : null])
+    ].filter(Boolean));
   };
-  more.addEventListener('click', () => {
+  row.addEventListener('click', (e) => {
+    if (e.target.closest('a, [data-open-species]')) return;
+    const picked = getSelection(); // words being selected with a mouse
+    if (picked?.type === 'Range' && row.contains(picked.anchorNode)) return;
     if (!open.delete(r.date)) open.add(r.date);
     draw();
-    // A long list closed from its end would leave the reader far down the page.
-    if (!open.has(r.date)) more.closest('.l7-row').scrollIntoView({ block: 'nearest' });
+    // A long list shut from its end would leave the reader far down the page.
+    if (!open.has(r.date)) row.scrollIntoView({ block: 'nearest' });
   });
-  const box = el('div', {}, few, more);
   draw();
-  return [box];
+  return row;
 }
 
 /** Where the scores come from, for the ones on the card. */
@@ -284,12 +299,11 @@ function scoreNote(rows, word, kind) {
  * @param {string|null} [o.kind]  The kind of animal picked, in words.
  * @param {string} o.checked  When iNaturalist was last read, in words.
  * @param {(id: string) => Node|null} o.mark  Target symbol.
- * @param {{ open: boolean, all?: Set<string> }} o.state  Open or not, and the dates showing every find. Kept through redraws.
+ * @param {{ open: boolean, all?: Set<string> }} o.state  Open or not, and the dates that are. Kept through redraws.
  * @param {(() => void)|null} [o.onHow]  Opens "How did we go?" (src/how-went.js).
  */
 export function recentlyCard({ rows, part, spots, read, scores, checked, mark, state, kind = null, onHow = null }) {
   const word = part === 'day' ? 'day' : 'night';
-  const Word = part === 'day' ? 'Day' : 'Night';
   const total = rows.reduce((a, r) => a + r.count, 0);
   const lead = rows.flatMap((r) => r.best.slice(0, 1).map((b) => ({ ...b, date: r.date })))
     .sort((a, b) => order(a.rank, b.rank))[0];
@@ -301,15 +315,7 @@ export function recentlyCard({ rows, part, spots, read, scores, checked, mark, s
   const card = el('details', { class: 'card l7', 'data-recently': part },
     el('summary', {}, el('b', {}, `Last ${NIGHTS} days`), el('span', { class: 'meta' }, ...[line].flat())),
     onHow ? how : null,
-    ...rows.map((r) => {
-      const weather = weatherWords(r.weather);
-      return el('div', { class: 'l7-row', 'data-date': r.date },
-        el('div', { class: 'l7-top' }, el('b', {}, `${dayName(r.date)} ${dayText(r.date)}`),
-          el('span', { class: 'meta' }, ...(read ? [r.count > 0 ? finds(r.count) : 'No finds posted', r.comingIn ? ', still coming in' : null] : []))),
-        weather ? el('div', { class: 'meta' }, `${Word}: ${weather}`) : null,
-        r.top ? el('div', { class: `meta l7-score go-${goForTen(r.top.score / 10, { vetoed: r.top.unsafe, unit: part }).level}` }, `${Word} ${kind ? `${kind.toLowerCase().replace(/s$/, '')} ` : ''}score `, el('b', {}, String(r.top.score)), `/100, ${r.top.spot.name}${r.top.later ? ', worked\u00a0out\u00a0later' : ''}`) : null,
-        ...findsPart(r, mark, (state.all ??= new Set())));
-    }),
+    ...rows.map((r) => dayRow(r, { word, kind, read, mark, open: (state.all ??= new Set()) })),
     read < spots ? el('p', { class: 'meta', 'data-unread': String(spots - read) }, `Finds have been read near ${read} of your ${spots} spots so far. The rest were added lately and are still to come.`) : null,
     el('p', { class: 'meta' }, 'Finds are from ', el('a', { href: 'https://www.inaturalist.org/', target: '_blank', rel: 'noopener' }, 'iNaturalist'), `, posted near your spots. ${checked} The few picked out are the ones reported least often in their region or hardest to find. More people are out on weekends, so few finds does not mean a bad night. Distances are straight lines from your starting point to the walk.`),
     el('p', { class: 'meta' }, `Weather is ${part === 'day' ? 'the warmest hour, with the strongest gust and all the rain from 8am to 6pm' : 'for 8 to 11pm'}, averaged over your spots, from weather models. `,
