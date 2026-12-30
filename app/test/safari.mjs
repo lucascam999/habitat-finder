@@ -2,8 +2,8 @@
 // and keeps a picture and a few measurements of each screen. It judges little:
 // look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder> [graphics]
 // graphics: only what canvases and the map do when the part of Safari that draws is stopped, as iOS does when short
-// of room: this address first, then the live site.
-import { execFileSync } from 'node:child_process';
+// of room.
+import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 
@@ -140,8 +140,11 @@ async function openPage(address) {
   for (let i = 0; i < 180; i += 1) { if (await js('return document.body?.dataset.ready === "true"').catch(() => false)) break; await wait(500); }
   note({ ready: await js('return document.body?.dataset.ready ?? null'), ms: Date.now() - from });
 }
-/** Stops the part of Safari that draws, as iOS does when it is short of room. */
-const lose = () => { try { execFileSync('pkill', ['-f', 'com.apple.WebKit.GPU']); note({ stopped: new Date().toISOString() }); } catch { note({ missed: 'nothing to stop' }); } };
+/** Stops the part of Safari that draws, as iOS does when it is short of room. Then keeps what the page is busy with. */
+const lose = () => {
+  try { execFileSync('pkill', ['-f', 'com.apple.WebKit.GPU']); note({ stopped: new Date().toISOString() }); } catch { note({ missed: 'nothing to stop' }); return; }
+  spawn('bash', ['-c', `sleep 14; for p in $(pgrep -f com.apple.WebKit.WebContent); do sample $p 3 -file ${out}/sample-lost-$(date -u +%H%M%S)-$p.txt; done`], { stdio: 'ignore' });
+};
 /** What canvases do once that has happened: how long each thing takes, and what comes of it. */
 async function lab(address) {
   await call('POST', `${S}/url`, { url: address });
@@ -180,30 +183,31 @@ async function lab(address) {
   for (let i = 0; i < 24; i += 1) { await wait(10000); if (await js('return window.__lab.some((x) => x[0] === "done")').catch(() => false)) break; }
   note({ lab: await js('return window.__lab').catch((e) => e.message) });
 }
-/** The map with its pictures lost while it is looked at, under a spot, and behind another app. */
+/** The map with its pictures lost under a spot, then while it is looked at: opened afresh for each. */
 async function graphics(address, who) {
-  await openPage(address);
-  await wait(10000);
-  if (await find('#welcome input')) { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); await tap('#welcome button', 'Katoomba, New'); }
-  await step(`${who}-before`, () => wait(20000));
-  await step(`${who}-lost-no-touch`, async () => lose(), 45000);
+  const open = async () => {
+    await openPage(address);
+    await wait(10000);
+    if (await find('#welcome input')) { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); await tap('#welcome button', 'Katoomba, New'); }
+    await wait(20000);
+  };
+  await step(`${who}-open`, open);
+  await step(`${who}-lost-under-a-spot`, async () => { await tap('.hf-spot', '^\\s*[1-9]'); await wait(12000); await photo(`${who}-spot`); lose(); }, 40000);
+  await step(`${who}-back-to-map`, () => js('history.back()'), 25000);
+  await step(`${who}-zoomed`, () => pinch(195, 330, 130, 40, 250), 20000);
+  note({ who, seen: await js('return window.__seen').catch((e) => e.message) });
+  await step(`${who}-open-again`, open);
+  await step(`${who}-lost-no-touch`, async () => lose(), 40000);
   await step(`${who}-panned`, () => drag(200, 420, 120, 330), 8000);
   await step(`${who}-zoomed`, () => pinch(195, 330, 130, 40, 250), 20000);
-  await step(`${who}-lost-under-a-spot`, async () => { await tap('.hf-spot', '^\\s*[1-9]'); await wait(12000); lose(); }, 30000);
-  await step(`${who}-back-to-map`, () => js('history.back()'), 25000);
-  await step(`${who}-lost-behind-another-app`, async () => {
-    execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.Preferences']); await wait(8000); lose(); await wait(4000);
-    execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.mobilesafari']);
-  }, 30000);
   note({ who, seen: await js('return window.__seen').catch((e) => e.message) });
 }
 const tab = (name) => tap(`.dock [data-tab="${name}"]`);
 
 try {
   if (only === 'graphics') {
-    await lab(new URL('lab.html', url).href).catch((e) => note({ failed: 'lab', why: e.message }));
-    await graphics(url, 'ours');
-    await graphics('https://lucascam999.github.io/habitat-finder/', 'live');
+    if (url.includes('localhost')) await lab(new URL('lab.html', url).href).catch((e) => note({ failed: 'lab', why: e.message }));
+    await graphics(url, 'map').catch((e) => note({ failed: 'graphics', why: e.message }));
     throw new Error('done');
   }
   await openPage(url);
