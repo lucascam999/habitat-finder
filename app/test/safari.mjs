@@ -1,8 +1,7 @@
 // Goes through the site in Safari on the simulated iPhone, with real touches,
 // and keeps a picture and a few measurements of each screen. It judges little:
 // look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder> [graphics]
-// graphics: only what canvases and the map do when the part of Safari that draws is stopped, as iOS does when short
-// of room.
+// graphics: only what the map does when the part of Safari that draws is stopped, as iOS does when short of room.
 import { execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
@@ -30,7 +29,7 @@ const S = `/session/${sessionId}`;
 async function js(script, ...args) {
   for (let i = 0; ; i += 1) {
     try { return await call('POST', `${S}/execute/sync`, { script, args }, 45000); } catch (e) {
-      if (e.message !== 'no answer' || i === (only ? 1 : 5)) throw e;
+      if (e.message !== 'no answer' || i === (only ? 2 : 5)) throw e;
       note({ noAnswer: script.trim().slice(0, 40), at: new Date().toISOString() });
     }
   }
@@ -145,44 +144,6 @@ const lose = () => {
   try { execFileSync('pkill', ['-f', 'com.apple.WebKit.GPU']); note({ stopped: new Date().toISOString() }); } catch { note({ missed: 'nothing to stop' }); return; }
   spawn('bash', ['-c', `sleep 14; for p in $(pgrep -f com.apple.WebKit.WebContent); do sample $p 3 -file ${out}/sample-lost-$(date -u +%H%M%S)-$p.txt; done`], { stdio: 'ignore' });
 };
-/** What canvases do once that has happened: how long each thing takes, and what comes of it. */
-async function lab(address) {
-  await call('POST', `${S}/url`, { url: address });
-  await wait(5000);
-  await js(`
-    const L = window.__lab = [];
-    const make = (w, o) => { const c = document.createElement('canvas'); c.width = c.height = w; const g = c.getContext('2d', o); for (const e of ['contextlost', 'contextrestored']) c.addEventListener(e, () => L.push([e, w])); return g; };
-    const read = (g) => [...g.getImageData(0, 0, 1, 1).data].join();
-    const look = (from) => { const g = make(1, { willReadFrequently: true }); g.drawImage(from, 0, 0, 1, 1, 0, 0, 1, 1); return read(g); };
-    const A = make(300, { alpha: false }); A.fillStyle = '#0a0'; A.fillRect(0, 0, 300, 300); document.body.append(A.canvas);
-    const P = make(2, { willReadFrequently: true }); P.fillStyle = '#a00'; P.fillRect(0, 0, 2, 2); read(P);
-    const w = new Worker(URL.createObjectURL(new Blob([\`
-      const c = new OffscreenCanvas(512, 512); const g = c.getContext('2d', { willReadFrequently: true });
-      onmessage = ({ data }) => { const t = Date.now(); try { const G = data === 'new' ? new OffscreenCanvas(512, 512).getContext('2d', { willReadFrequently: true }) : g; if (data === 'reset') G.reset(); G.fillStyle = '#00a'; G.fillRect(0, 0, 512, 512); const p = G.canvas.transferToImageBitmap(); postMessage({ p, ms: Date.now() - t }, p ? [p] : []); } catch (e) { postMessage({ why: e.message, ms: Date.now() - t }); } };\`])));
-    const ask = (what) => new Promise((r) => { w.onmessage = ({ data }) => r(data); w.postMessage(what); });
-    window.__before = async () => { const { p } = await ask('old'); window.__old = p; L.push(['before', look(p), look(A.canvas)]); };
-    window.__after = async () => {
-      const time = async (name, f) => { const t = performance.now(); let got; try { got = await f(); } catch (e) { got = 'failed: ' + e.message; } L.push([name, got, Math.round(performance.now() - t)]); await new Promise((r) => setTimeout(r, 300)); };
-      await time('a new canvas', () => { const g = make(3, { willReadFrequently: true }); g.fillStyle = '#123456'; g.fillRect(0, 0, 3, 3); return read(g); });
-      await time('an old picture, on a new canvas', () => look(window.__old));
-      await time('worker, old canvas', async () => { const d = await ask('old'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
-      await time('worker, old canvas again', async () => { const d = await ask('old'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
-      await time('worker, old canvas reset', async () => { const d = await ask('reset'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
-      await time('worker, new canvas', async () => { const d = await ask('new'); return d.p ? look(d.p) + ' ' + d.ms : JSON.stringify(d); });
-      await time('page canvas, only filled again', () => { A.fillStyle = '#0a0'; A.fillRect(0, 0, 300, 300); return 'ok'; });
-      await time('page canvas, read', () => look(A.canvas));
-      await time('page canvas, sized anew', () => { A.canvas.width = 301; A.fillStyle = '#0a0'; A.fillRect(0, 0, 301, 300); return look(A.canvas); });
-      await time('old small canvas, read', () => read(P));
-      L.push(['done']);
-    };
-    window.__before();`);
-  await wait(4000);
-  lose();
-  await wait(5000);
-  await js('window.__after()  && 0');
-  for (let i = 0; i < 24; i += 1) { await wait(10000); if (await js('return window.__lab.some((x) => x[0] === "done")').catch(() => false)) break; }
-  note({ lab: await js('return window.__lab').catch((e) => e.message) });
-}
 /** The map with its pictures lost under a spot, then while it is looked at: opened afresh for each. */
 async function graphics(address, who) {
   const open = async () => {
@@ -206,7 +167,6 @@ const tab = (name) => tap(`.dock [data-tab="${name}"]`);
 
 try {
   if (only === 'graphics') {
-    if (url.includes('localhost')) await lab(new URL('lab.html', url).href).catch((e) => note({ failed: 'lab', why: e.message }));
     await graphics(url, 'map').catch((e) => note({ failed: 'graphics', why: e.message }));
     throw new Error('done');
   }
