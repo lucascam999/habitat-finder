@@ -3,8 +3,8 @@
 // and a spot takes 7 or 8. So a day reads this many spots in full, those read
 // longest ago first and new ones before them. The rest get what was posted or
 // changed since the day before, from a few requests for the whole country, and
-// are read in full when their turn comes: every 3 days at 3,000 spots, every
-// 10 at 10,000.
+// are read in full when their turn comes: every 3 days at 1,500 spots, every
+// 5 at 3,000.
 //
 // The job works through its turn a batch at a time and saves each one
 // (sightings-daily.sh), so a run that is cut off loses one batch, not the day.
@@ -13,8 +13,12 @@
 //   node scripts/sightings-turn.mjs --out <ids.json> --missing       only spots with no feed yet
 import { readFileSync, writeFileSync } from 'node:fs';
 
-/** Judgement call: about 8,500 requests, which leaves room for the other jobs that ask iNaturalist. */
-export const SPOTS_A_DAY = 1150;
+/**
+ * Measured, 30 Dec 2026: iNaturalist answered every request for the first 600
+ * spots (about 100 minutes), then turned 1,436 away over the next 150, which
+ * took two and a half hours instead of 25 minutes.
+ */
+export const SPOTS_A_DAY = 600;
 
 /**
  * @param {{ id: string }[]} spots
