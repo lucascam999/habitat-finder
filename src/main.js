@@ -33,6 +33,8 @@ import { homeCard } from './home-ui.js';
 import { startPhoneCopy } from './phone-copy.js';
 import { howOpened, keepPlace, lastPlace, restoreScroll } from './reopen.js';
 import { mountHelp } from './help.js';
+import { mountSnakebite } from './snakebite.js';
+import { nearestTrail } from './nearest-trail.js';
 import { walkGuard, watchBack } from './back.js';
 import { toolFold } from './fold.js';
 import { isHomeStart, matchAreas, nextDayStart, ownAreas, recentPlaces, rememberPlace, shortName } from './start-places.js';
@@ -122,7 +124,7 @@ function setSheet(state) {
 // Never from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
 /** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
-const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#spot-search, #tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
+const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#snakebite, #spot-search, #tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
 function newDay(view, longAway = false) {
   const old = longAway && navigator.onLine && !busy();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
@@ -2565,7 +2567,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#snakebite .help-x'), tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.
@@ -2576,8 +2578,16 @@ function mountBack() {
   checkBack = back.check;
 }
 
+/** The walk the phone is at or near, for reading out to 000. Null until the spots have loaded. */
+async function nearestWalk(fix) {
+  const hit = appData && await nearestTrail(fix, appData.spots, routeLines);
+  const spot = hit && appData.spots.find((s) => s.id === hit.id);
+  return spot ? { name: spot.name, suburb: spot.suburb, state: spot.state || 'NSW', m: hit.m } : null;
+}
+
 async function start() {
   setUpApp();
+  mountSnakebite({ nearest: nearestWalk });
   const dropped = inApp() && await startPhoneCopy();
   watchTheme(() => mapCtl?.refreshTheme());
   const line = document.getElementById('loading-line');
