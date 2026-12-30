@@ -435,6 +435,11 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .hw .hw-wait { margin: 40px 0; font-size: 0.95rem; text-align: center; color: var(--muted); }
 .hw-said { flex: none; }
 
+/* An iPhone zooms the page in on a text box or list under 16px, and leaves it zoomed. Only iPhones and iPads know this property. */
+@supports (-webkit-touch-callout: none) {
+  input, textarea, select { font-size: 16px !important; }
+}
+
 /* Laptops and other big screens (layout B, Lucas, 30 Dec 2026): tabs down the
    side, Today and Plan in two columns, and a spot's map beside its details.
    Nothing here reaches a phone, upright or on its side (src/wide.js). */

@@ -233,6 +233,21 @@ test('own map: a long loss of signal mends itself soon after, with no touch', as
   await expect(box).toHaveAttribute('data-own-map-whole', 'true', { timeout: 9000 });
 });
 
+test('own map: pictures an iPhone hands back empty are painted again, with no touch', async ({ page }) => {
+  // Seen in Safari on a busy iPhone (30 Dec 2026): one empty picture and the map stayed blank until the app was opened again.
+  const { box, errors } = await (async () => {
+    await page.route(/\/src\/own-map-worker\.js/, async (r) => r.fulfill({ contentType: 'text/javascript', body: `${await (await r.fetch()).text()}
+      const send = self.postMessage.bind(self);
+      let empty = 14;
+      self.postMessage = (what, list) => (what.done?.pictures && empty-- > 0 ? send({ ...what, done: { ...what.done, pictures: Object.fromEntries(Object.keys(what.done.pictures).map((k) => [k, null])) } }) : send(what, list));` }));
+    return openMap(page);
+  })();
+  await page.evaluate((on) => { window.__hfMap.setLayers(on); }, everything);
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  await expect(page.locator('.leaflet-own-names-pane canvas')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('own map: after quick moves every layer comes by itself, also when the signal fails for a moment', async ({ page }) => {
   test.slow();
   const { box, errors } = await openMap(page);

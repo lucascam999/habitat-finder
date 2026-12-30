@@ -427,7 +427,9 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const lane = laneOf(sort);
     const job = sort === 'bush' ? { sort: 'bush', zoom: z, x: kx, y: ky, ratio: Math.min(ratio.bush, dots) }
       : { sort: 'square', zoom: z, x: kx, y: ky, ...style(), ratio: { under: Math.min(ratio.under, dots), over: Math.min(ratio.over, dots) }, patience: was?.late ? 6000 : PATIENCE_MS };
-    const done = await brushes[lane].paint(job).catch((err) => { console.warn(`background map: ${err.message}`); return { pictures: {}, late: true }; });
+    let done = await brushes[lane].paint(job).catch((err) => { console.warn(`background map: ${err.message}`); return { pictures: {}, late: true }; });
+    // A busy iPhone hands back an empty picture. Counted as painted, it stopped the ones behind it and left the map blank (30 Dec 2026).
+    if (done && Object.values(done.pictures).some((p) => !p)) done = { pictures: {}, late: true };
     busy[lane]--;
     if (going.get(name) === now) going.delete(name);
     if (gone) return;
@@ -514,8 +516,9 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const mine = ++naming;
     asking = true;
     const ratio = Math.min(PANES.find(([n]) => n === 'names')[2], window.devicePixelRatio || 1);
-    const done = await brushes.map.paint({ sort: 'names', ...at, inks, on, ratio, patience: NAMES_WAIT, pins: pins(at) }).catch(() => null);
+    const done = await brushes.map.paint({ sort: 'names', ...at, inks, on, ratio, patience: NAMES_WAIT, pins: pins(at) }).then((d) => (d && !d.pictures.names && d.labels.length ? null : d)).catch(() => null);
     if (mine === naming) asking = false;
+    if (!done && mine === naming && !gone) namesSoon(3000); // an empty picture, as above
     if (!done || gone || mine !== naming) return;
     lacking = done.late ? lacking + 1 : 0;
     if (done.late) namesSoon(Math.min(300 * 2 ** lacking, 10000));
