@@ -22,3 +22,16 @@ test('pages never call records near Sydney "local"', () => {
     for (const key of ['when', 'where', 'how']) assert.doesNotMatch(p[key]?.text || '', /\blocal (timed |iNaturalist |research-grade )*records\b/i, `${p.id} ${key}: say where the records are from`);
   }
 });
+
+// A page is read all over the country, so "the area" or "out west" means nothing
+// on it (fact check, 31 Dec 2026: lines left over from when the app was Sydney only).
+test('species pages name the place instead of "the area", "this area" or "out west"', () => {
+  const vague = /\b(in|of) (the|this) area\b(?! (of|around|where|near)\b)|\bnearest to here\b|\bout west\b|\bon the western side\b(?! of\b)|\bwild species here\b/i;
+  for (const p of read('species-profiles').profiles) {
+    const texts = [p.summary, p.when?.text, p.where?.text, p.how?.text, ...(p.identification?.lookAlikes || []).map((l) => l.howToTell)];
+    for (const text of texts) assert.doesNotMatch(text || '', vague, `${p.id}: name the place`);
+  }
+  for (const r of read('field-tips').records) {
+    for (const t of [...(r.tips || []), ...(r.facts || [])]) assert.doesNotMatch(`${t.title || ''}. ${t.text}`, vague, `${r.id} tip: name the place`);
+  }
+});
