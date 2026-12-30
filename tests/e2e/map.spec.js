@@ -970,8 +970,12 @@ test('plan: a week of days and nights, pick a day and a group @site', async ({ p
   await page.locator('#tab-plan [data-pick="snakes"]').click();
   await expect(page.locator('#tab-plan [data-pick="snakes"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tab-plan .plan-daycard')).toBeVisible();
-  // The chart follows the picked night and keeps the chosen species.
+  // Closed until tapped (Lucas, 30 Dec 2026); then it stays open from day to day,
+  // follows the picked night and keeps the chosen species.
   const fit = page.locator('#tab-plan [data-forecast-fit]');
+  await expect(fit.locator(':scope > summary')).toContainText('How close to ideal weather');
+  await expect(fit.locator('[data-wm]')).toBeHidden();
+  await fit.locator(':scope > summary b').click();
   await expect(fit.locator('.wm-cross path').first()).toBeVisible();
   // It says whose forecast it is: the first spot in that day's list.
   const first = await page.locator('#tab-plan .plan-spots .name').first().evaluate((n) => [...n.childNodes].find((x) => x.nodeType === 3).textContent);

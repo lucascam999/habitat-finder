@@ -616,8 +616,8 @@ function eveningLine() {
 
 // The forecast against each species' ideal (Lucas, 24 Dec), one state per tab
 // so the picked species and order survive a redraw.
-// Open on Plan, right under the days, so tapping a day shows the crosshair move.
-const fitState = { tonight: { open: false }, plan: { open: true } };
+// Closed until tapped on both (Lucas, 30 Dec 2026), then as left while the app is open.
+const fitState = { tonight: { open: false }, plan: { open: false } };
 let commonCounts = null;
 /** `part` and `start` follow the page's own filters; the chart's bubbles then change only the chart. */
 function fitCard(data, tab, { spot, score = null, which, scores, part, day, when, only = null, kind = null }) {
