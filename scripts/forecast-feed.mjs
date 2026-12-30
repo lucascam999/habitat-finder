@@ -132,14 +132,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * Every spot's weather from the data files. Null when they can't be read.
+ * @param {number} [past]  Days before today, when more than the feed's own are wanted (scripts/recently.mjs).
  * @returns {{ run: string, byKey: Record<string, object> } | null}
  */
-function openData(keys, prev) {
+export function openData(keys, prev, past = PAST_DAYS) {
   const dir = mkdtempSync(join(tmpdir(), 'forecast-'));
   const [ask, got] = [join(dir, 'places.json'), join(dir, 'answers.json')];
   // A spot's height never changes, so it is only looked up once.
   writeFileSync(ask, JSON.stringify(Object.fromEntries(keys.map((k) => [k, prev?.places?.[k]?.e ?? null]))));
-  const ran = spawnSync('python3', ['-I', fileURLToPath(new URL('./forecast/open_data.py', import.meta.url)), ask, got], { stdio: 'inherit' });
+  const ran = spawnSync('python3', ['-I', fileURLToPath(new URL('./forecast/open_data.py', import.meta.url)), ask, got, '--past', String(past)], { stdio: 'inherit' });
   if (ran.status !== 0 || !existsSync(got)) return null;
   const { run, places } = JSON.parse(readFileSync(got));
   for (const [k, om] of Object.entries(places)) om.daily.sunset = om.daily.time.map((d) => sunsetLabel(d, k, om.utc_offset_seconds));

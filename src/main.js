@@ -79,7 +79,7 @@ import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
 import { placeKm, savedMark, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
-import { readKept, RECENTLY_URL, recentlyCard, recentNights } from './recently.js';
+import { readKept, RECENTLY_URL, recentlyCard, recentNights, SCORED_KINDS } from './recently.js';
 import { bestsFor, loadSpotBest } from './spot-best.js';
 import { scoreBoxes } from './spot-scores.js';
 import { bestShown, closeBest, openBest } from './best-screen.js';
@@ -731,19 +731,20 @@ function recently() {
     const seen = f.unseen ? new Set(seenIds()) : null;
     const wanted = f.targetsOnly ? new Set(targetsInUse(f)) : null;
     const kind = kindOf(f.group);
-    // Kept scores are for every animal, so they only stand beside every animal.
-    const scores = !f.speciesId && !kind && !seen && !wanted;
+    // Scores are kept for every animal and for each kind, not for one species or a set of them.
+    const all = !f.speciesId && !seen && !wanted;
+    const scores = all && (!kind || SCORED_KINDS.includes(kind.id));
     const parks = new Map((appData.access ?? []).map((a) => [a.id, a.npwsPark ?? null]));
     const kept = readKept([...keptAreas.values()].filter(Boolean));
     const feeds = appData.sightings ?? [];
     const read = new Set(feeds.map((x) => x.id));
     const rows = recentNights({
-      today: scorer.date, part, spots, kept, feeds, speciesById, profilesAt: scorer.profilesAt, targets: new Set(starred),
-      want: (sp) => (scores ? true : Boolean(sp) && (!f.speciesId || sp.id === f.speciesId) && (!kind || sp.taxon === kind.taxon) && !seen?.has(sp.id) && (!wanted || wanted.has(sp.id))),
+      today: scorer.date, part, kind: kind?.id ?? 'all', kmTo, spots, kept, feeds, speciesById, profilesAt: scorer.profilesAt, targets: new Set(starred),
+      want: (sp) => (all && !kind ? true : Boolean(sp) && (!f.speciesId || sp.id === f.speciesId) && (!kind || sp.taxon === kind.taxon) && !seen?.has(sp.id) && (!wanted || wanted.has(sp.id))),
       parkOf: (s) => parks.get(s.accessId) ?? null, weatherAt: scorer.pastWeatherAt,
       scored: scores ? (s) => matchesMode(s, f.mode) : null
     });
-    return recentlyCard({ rows, part, scores, spots: spots.length, read: spots.filter((s) => read.has(s.id)).length, since: kept.since, state: recentlyState, checked: checkedWords(newSightings, sightingsChecked)?.text ?? '', mark: (id) => targetMark(id, starred) });
+    return recentlyCard({ rows, part, scores, kind: kind?.label ?? null, spots: spots.length, read: spots.filter((s) => read.has(s.id)).length, state: recentlyState, checked: checkedWords(newSightings, sightingsChecked)?.text ?? '', mark: (id) => targetMark(id, starred) });
   } catch (err) { console.warn('[habitat-finder] recently', err); return null; }
 }
 
