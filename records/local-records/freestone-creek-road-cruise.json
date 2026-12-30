@@ -1,44 +1,51 @@
 {
   "id": "freestone-creek-road-cruise",
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 11,
+  "herpTotal": 25,
   "species": [
     {
-      "id": "eastern-blue-tongue",
+      "id": "common-eastern-froglet",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "eastern-banjo-frog",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-snake-necked-turtle",
-      "allTime": 2,
-      "last90": 0
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "jacky-dragon",
-      "allTime": 1,
-      "last90": 0
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 7,
+      "last90": 0,
+      "visits": 3
     },
     {
       "id": "lesueurs-stony-creek-frog",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "red-bellied-black-snake",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "water-dragon",
-      "allTime": 1,
-      "last90": 0
+      "allTime": 8,
+      "last90": 1,
+      "visits": 3
     },
     {
       "id": "yellow-bellied-water-skink",
       "allTime": 4,
-      "last90": 0
+      "last90": 0,
+      "visits": 2
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.815&lng=147.101&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.772&lng=147.112&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

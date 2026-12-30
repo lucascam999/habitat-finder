@@ -1,8 +1,8 @@
 {
   "id": "rim-walk-porcupine-gorge",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 107,
+  "herpTotal": 111,
   "species": [
     {
       "id": "black-backed-yellow-lined-ctenotus",
@@ -27,7 +27,7 @@
     },
     {
       "id": "bumpy-rocket-frog",
-      "allTime": 14,
+      "allTime": 15,
       "last90": 0
     },
     {
@@ -47,6 +47,11 @@
       "allTime": 23,
       "last90": 1,
       "visits": 1
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
     },
     {
       "id": "dubious-dtella",
@@ -95,13 +100,14 @@
     },
     {
       "id": "new-holland-frog",
-      "allTime": 6,
-      "last90": 0
+      "allTime": 7,
+      "last90": 0,
+      "visits": 2
     },
     {
       "id": "northern-velvet-gecko",
-      "allTime": 3,
-      "last90": 0,
+      "allTime": 4,
+      "last90": 1,
       "visits": 3
     },
     {
@@ -150,5 +156,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-20.338&lng=144.461&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-20.344&lng=144.461&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

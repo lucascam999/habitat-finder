@@ -1,13 +1,13 @@
 {
   "id": "wineglass-bay-lookout",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 303,
+  "herpTotal": 306,
   "species": [
     {
       "id": "blotched-blue-tongue",
-      "allTime": 5,
-      "last90": 2
+      "allTime": 7,
+      "last90": 3
     },
     {
       "id": "common-eastern-froglet",
@@ -48,13 +48,13 @@
     },
     {
       "id": "mountain-dragon",
-      "allTime": 57,
-      "last90": 9,
+      "allTime": 56,
+      "last90": 8,
       "visits": 2
     },
     {
       "id": "southern-brown-tree-frog",
-      "allTime": 4,
+      "allTime": 7,
       "last90": 0
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "id": "spotted-skink",
-      "allTime": 28,
+      "allTime": 27,
       "last90": 1,
       "visits": 4
     },
@@ -99,5 +99,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-42.15&lng=148.289&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-42.148&lng=148.289&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

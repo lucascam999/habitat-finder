@@ -1,29 +1,29 @@
 {
   "id": "cooaggalah-road-cruise",
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
   "herpTotal": 5,
   "species": [
     {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "narrow-fringed-frog",
-      "allTime": 1,
+      "allTime": 2,
       "last90": 0
     },
     {
-      "id": "pale-flecked-garden-skink",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "water-dragon",
+      "id": "weasel-skink",
       "allTime": 1,
       "last90": 0
     },
     {
       "id": "yellow-bellied-water-skink",
-      "allTime": 2,
+      "allTime": 1,
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.47&lng=149.279&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.421&lng=149.342&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

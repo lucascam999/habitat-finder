@@ -1,8 +1,8 @@
 {
   "id": "scenic-circuit-bunya",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 224,
+  "herpTotal": 230,
   "species": [
     {
       "id": "blue-bellied-black-snake",
@@ -28,7 +28,7 @@
       "id": "coastal-carpet-python",
       "allTime": 35,
       "last90": 5,
-      "visits": 7
+      "visits": 6
     },
     {
       "id": "copper-tailed-skink",
@@ -42,15 +42,15 @@
     },
     {
       "id": "eastern-stony-creek-frog",
-      "allTime": 2,
-      "last90": 0,
-      "visits": 2
+      "allTime": 3,
+      "last90": 1,
+      "visits": 3
     },
     {
       "id": "great-barred-frog",
       "allTime": 51,
       "last90": 16,
-      "visits": 9
+      "visits": 8
     },
     {
       "id": "green-tree-frog",
@@ -87,9 +87,9 @@
     },
     {
       "id": "red-bellied-black-snake",
-      "allTime": 29,
-      "last90": 8,
-      "visits": 13
+      "allTime": 32,
+      "last90": 10,
+      "visits": 16
     },
     {
       "id": "red-eyed-tree-frog",
@@ -132,9 +132,9 @@
     },
     {
       "id": "water-dragon",
-      "allTime": 28,
-      "last90": 3,
-      "visits": 9
+      "allTime": 30,
+      "last90": 5,
+      "visits": 11
     }
   ],
   "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-26.871&lng=151.598&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
