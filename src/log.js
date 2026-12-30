@@ -614,6 +614,7 @@ export function renderLog(root, data, ctx = {}) {
   /** @param {{ fresh?: boolean }} o  fresh: the walk was just finished or logged, so ask what it was like. */
   function openReview(id, { fresh = false } = {}) {
     asking = fresh;
+    yearBack = null;
     walkMap()?.close();
     view = 'review';
     reviewId = id;
@@ -898,7 +899,7 @@ export function renderLog(root, data, ctx = {}) {
         fit: fitFor(log, spot),
         log, spot, route, name: speciesName, speciesById: species, profiles, targets: targets(), busy,
         title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather),
-        onBack: () => { view = 'home'; flashMsg = null; draw({ top: true }); },
+        onBack: leaveReview,
         onEdit: () => { editing = getLog(log.id); view = 'past'; flashMsg = null; draw({ top: true }); },
         onNote: (text) => { patchWalk(log.id, { lessons: text || undefined }); },
         onTimes: (start, end) => {
@@ -1173,6 +1174,27 @@ export function renderLog(root, data, ctx = {}) {
     }
   }
 
+  // Your year in herping (src/year.js). A walk opened from it goes back to it.
+  let yearBack = null;
+  const yearFrom = () => ({ logs: everyLog(), observations: cachedInatLife(storage)?.observations ?? [], frogid: readFrogid(storage) });
+  function showYear(start = null) {
+    const parks = new Map((data.access || []).map((a) => [a.id, parkName(a.name)]));
+    openYear({ ...yearFrom(), today: localDate(), speciesByTaxon: taxonMap(data.species), frogOf: frogMatcher(data.species), speciesById: species, targets: new Set(targets()), whereName,
+      parkOf: (id) => parks.get(spots.get(id)?.accessId) ?? null, own: cachedFindObs(storage), photos: new Map((data['species-photos'] || []).map((r) => [r.id, r.photos])),
+      openWalk: (id, place) => { flashMsg = null; ctx.openLog?.(); openReview(id); yearBack = place; } }, start);
+  }
+  function leaveReview() {
+    const place = yearBack;
+    yearBack = null;
+    view = 'home';
+    flashMsg = null;
+    draw({ top: true });
+    if (place) showYear(place);
+  }
+  // Its box on Me, above the tabs (Lucas, 30 Dec 2026). Gone with nothing to show, or while a walk is running.
+  const yearCard = el('button', { type: 'button', class: 'card yr-open', 'data-year': '' }, el('b', {}, 'Your year in herping'), el('span', { class: 'yr-go', 'aria-hidden': 'true' }, '\u203a'));
+  yearCard.addEventListener('click', () => showYear());
+
   let homePicker = null;
   let seen = null; // watches for the bar coming on screen
   let drawLater = false;
@@ -1227,13 +1249,6 @@ export function renderLog(root, data, ctx = {}) {
     const patterns = el('button', { type: 'button', class: 'btn', 'data-patterns': '' }, 'Patterns across your walks');
     patterns.addEventListener('click', () => { view = 'patterns'; flashMsg = null; draw({ top: true }); fillPatterns(); });
     const logs = everyLog();
-    const yearly = { logs, observations: cachedInatLife(storage)?.observations ?? [], frogid: readFrogid(storage) };
-    const year = el('button', { type: 'button', class: 'btn', 'data-year': '' }, 'Your year in herping');
-    year.addEventListener('click', () => {
-      const parks = new Map((data.access || []).map((a) => [a.id, parkName(a.name)]));
-      openYear({ ...yearly, logs: everyLog(), today: localDate(), speciesByTaxon: taxonMap(data.species), frogOf: frogMatcher(data.species), speciesById: species, targets: new Set(targets()),
-        parkOf: (id) => parks.get(spots.get(id)?.accessId) ?? null, own: cachedFindObs(storage), photos: new Map((data['species-photos'] || []).map((r) => [r.id, r.photos])) });
-    });
     const sights = new Map(allLogs().map((l) => [l.id, sightingsFor(l)]));
     const list = el('div', { class: 'lg-list' });
     let month = '';
@@ -1264,7 +1279,6 @@ export function renderLog(root, data, ctx = {}) {
       ctx.needsLogin?.() ? el('div', { class: 'card empty muted', 'data-needs-login': '' }, 'Log in at the top of this page to record a walk.') : el('section', { class: 'card tile lg-start', 'aria-label': 'Start a walk' },
         el('div', { class: 'label' }, 'Start a walk'),
         where.node, hint, method, start, el('div', { class: 'lg-past-link' }, past)),
-      yearsWith(yearly).length ? year : null,
       allLogs().length > 1 ? patterns : null,
       logs.length ? list : ctx.needsLogin?.() ? null : el('div', { class: 'card empty muted' }, 'No walks yet.'),
       !logs.length ? null : el('details', { class: 'lg-export' }, el('summary', {}, 'Export walks'), csv, json, el('p', { class: 'meta' }, backedUp() ? 'Saved to your account and on this phone.' : 'Walks you log here are kept on this phone. Export them to keep a copy or to feed the scores.'))
@@ -1279,6 +1293,7 @@ export function renderLog(root, data, ctx = {}) {
     let parts;
     // Even if the list of spots did not load (no signal): a running walk must never look gone,
     // or starting another would write over it.
+    yearCard.hidden = Boolean(walk) || !yearsWith(yearFrom()).length;
     if (walk) parts = liveView(walk);
     else {
       stopTimer();
@@ -1302,6 +1317,10 @@ export function renderLog(root, data, ctx = {}) {
   placeFrogid();
   return {
     redraw: draw,
+    showYear,
+    yearCard,
+    /** A walk opened from the year page is on screen: the phone's back button goes back to that page. */
+    fromYear: { open: () => Boolean(yearBack) && view === 'review' && root.offsetParent !== null, close: leaveReview },
     /** The iNaturalist and FrogID card for the top of Me, or null with neither linked. */
     inatCard() { if (!getInatUser(storage) && !getFrogidUser(storage)) return null; fillInat(); return inatNode; },
     /** The map is ready: a walk in progress goes straight back to it. */

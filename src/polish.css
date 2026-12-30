@@ -447,17 +447,61 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .hw-said { flex: none; }
 
 /* Your year in herping (src/year.js), over the app like the help page. */
-.yr .help-body { max-width: 460px; }
-.yr-pic { display: block; width: 100%; aspect-ratio: 4 / 5; margin: 4px 0 12px; border-radius: 16px; background: var(--panel-2); }
-@media (min-width: 900px) { .yr-pic { width: min(100%, 52vh); margin-inline: auto; } }
-.yr[aria-busy] .yr-pic { opacity: 0.6; }
-.yr .btn { display: block; width: 100%; text-align: center; }
-.yr select { width: 100%; min-height: 46px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; }
-.yr-field { display: block; margin-top: 16px; }
-.yr-field .label { display: block; margin-bottom: 6px; }
-.yr-two { display: flex; gap: 10px; margin-bottom: 14px; }
-.yr-two .btn { flex: 1; }
+#tab-me .yr-open { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+#tab-me .yr-open[hidden] { display: none; }
+.yr .help-body { max-width: 560px; }
 .yr [hidden] { display: none; }
+.yr h3 { margin: 18px 2px 4px; font-size: 1.02rem; }
+.yr h2:focus { outline: none; }
+.yr-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.yr .help-top { gap: 12px; }
+.yr .help-x { flex: none; }
+.yr select { width: 100%; min-height: 46px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; }
+.yr button { font: inherit; color: inherit; cursor: pointer; }
+.yr-strip { display: flex; gap: 10px; margin: 0 -14px; padding: 0 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 14px; scrollbar-width: none; }
+.yr-strip::-webkit-scrollbar { display: none; }
+.yr-photo { position: relative; flex: 0 0 76%; height: 262px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--panel-2); scroll-snap-align: start; }
+.yr-strip.one .yr-photo { flex-basis: 100%; }
+.yr-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.yr img.waiting { visibility: hidden; }
+.yr-name { position: absolute; inset: auto 0 0; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 34px 12px 10px; background: linear-gradient(transparent, var(--photo-shade)); color: var(--photo-ink); font-size: 0.92rem; text-align: left; }
+.yr-name span { font-size: 0.72rem; opacity: 0.85; text-align: right; }
+.yr-dots { display: flex; justify-content: center; gap: 6px; height: 7px; margin-top: 10px; }
+.yr-dots i { width: 7px; border-radius: 4px; background: var(--line); }
+.yr-dots i.on { width: 20px; background: var(--accent); }
+.yr-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.yr .yr-tile { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; min-height: 86px; padding: 14px 15px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); text-align: left; }
+.yr-tile > span:first-child { min-width: 0; }
+.yr-tile b { display: block; font-size: 2.2rem; line-height: 1; }
+.yr-tile .meta { display: block; margin: 5px 0 0; font-size: 0.88rem; }
+.yr .yr-tile.last { grid-column: 1 / -1; }
+.yr .yr-tile.wide { grid-column: 1 / -1; align-items: center; min-height: 64px; padding: 11px 15px; }
+.yr-tile.wide b { margin-top: 1px; font-size: 1.05rem; line-height: 1.25; }
+.yr-tile.wide .meta { margin: 0; font-size: 0.8rem; }
+.yr-go { flex: none; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+.yr-months { margin: 14px 0 0; }
+.yr-months h3 { margin: 0 0 8px; }
+.yr-months > .meta { margin: 8px 0 0; }
+.yr-seg { display: flex; margin: 0 0 8px; }
+.yr-seg button { flex: 1; padding-inline: 4px; white-space: nowrap; }
+.yr-bars { display: grid; grid-template-columns: repeat(12, 1fr); }
+.yr .yr-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 132px; padding: 0 2px; border: 0; background: none; font-size: 0.74rem; text-align: center; }
+.yr-bar i { height: calc(3px + 82px * var(--h)); border-radius: 5px 5px 0 0; background: var(--accent); }
+.yr-bar .n { line-height: 1.5; }
+.yr-bar .m { padding-top: 5px; color: var(--muted); }
+.yr .yr-bar:disabled { cursor: default; }
+.yr-bar:disabled i { background: var(--line); }
+.yr-list { list-style: none; margin: 0; padding: 0; }
+.yr-list li + li { border-top: 1px solid var(--line); }
+.yr .yr-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 7px 2px; border: 0; background: none; text-align: left; }
+.yr-thumb { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 10px; overflow: hidden; background: var(--panel-2); font-weight: 700; }
+.yr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.yr-words { flex: 1; min-width: 0; }
+.yr-words b, .yr-words .meta { display: block; margin: 0; }
+.yr-date { flex: none; width: 42px; text-align: center; line-height: 1.1; }
+.yr-date b { display: block; font-size: 1.25rem; }
+.yr-date .meta { margin: 0; }
+.yr-new { flex: none; padding: 2px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--on-accent-soft); font-size: 0.75rem; font-weight: 600; }
 
 /* An iPhone zooms the page in on a text box or list under 16px, and leaves it zoomed. Only iPhones and iPads know this property. */
 @supports (-webkit-touch-callout: none) {

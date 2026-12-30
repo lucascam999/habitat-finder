@@ -16,7 +16,7 @@ export const VIEW = {
 };
 
 /** The licence as people write it. iNaturalist's are all version 4.0. */
-export const licenceName = (code) => (code === 'cc0' ? 'CC0' : `CC ${code.slice(3).toUpperCase()} 4.0`);
+const licenceName = (code) => (code === 'cc0' ? 'CC0' : `CC ${code.slice(3).toUpperCase()} 4.0`);
 
 /** @param {'square'|'small'|'medium'|'large'} size  75, 240, 500 or 1024 px on the long side. */
 export const photoUrl = (photo, size) => `${BUCKET}/${photo.photoId}/${size}.${photo.ext}`;

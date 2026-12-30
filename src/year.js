@@ -1,26 +1,22 @@
-// "Your year in herping" (Lucas, 30 Dec 2026, picked "One big photo"): one
-// picture to share, with a favourite find across the top and the year's numbers
-// under it. Opened from the Log. It is made on the phone and goes nowhere until
-// the person shares it.
+// "Your year in herping", opened from the Log: a page to tap around in (Lucas,
+// 30 Dec 2026, layout "Photos to swipe, number tiles", with the months under
+// them). Photos of the year's finds, then the year's numbers. Every number and
+// every month opens the list it was counted from, and a row there opens the
+// animal in Intel or the walk's review.
 //
-// It gets passed on by people who never saw the app, so it says less than the Log:
-// - Where: only the park visited most, never a walk, a place name someone typed,
-//   or where an animal was. No park at all when the big find is threatened.
-// - Photos: the person's own first. Anyone else's is openly licensed, with the
-//   name and the licence printed on it, because nothing on a picture can be
-//   tapped. Never a no-derivatives one, because it is cropped here.
+// Everything is counted on the phone from the person's own walks, iNaturalist
+// and FrogID. It is their own page and nothing here is sent anywhere.
+import { KINDS } from './animals.js';
 import { frogidRows } from './frogid.js';
 import { inatLifeRows } from './inat-life.js';
 import { lifeList } from './intel.js';
+import { keepTrying } from './photo-credit.js';
 import { dayText, localTime, nightDate } from './sydney-time.js';
-import { canSharePicture, pngOf, sharePicture, wrap } from './share.js';
-import { licenceName, photoUrl } from './species-photos.js';
+import { photoUrl } from './species-photos.js';
 import { coveredKm } from './walk-core.js';
 
-const W = 1080;
-const H = 1350;
-const PHOTO_H = 930;
-const PHOTO_WAIT_MS = 12000;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const FRONT_PHOTOS = 6;
 
 const yearOf = (date) => Number(String(date).slice(0, 4));
 
@@ -47,8 +43,31 @@ export function firstYear(years, today) {
   return today.slice(5, 7) === '01' && years.includes(last) ? last : years[0];
 }
 
+const kmOf = (log) => (log.method === 'cruise' ? 0 : coveredKm(log).walk || log.km || 0);
+const roundKm = (km) => (km < 10 ? Math.round(km * 10) / 10 : Math.round(km));
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+const finds = (log) => [...new Set((log.found || []).filter((f) => !f.guess).map((f) => f.speciesId))]; // an unsure call is not a find
+
+/** Every find as { date, id, name }, whichever of the three it came from. */
+function allFinds({ logs, observations = [], frogid = {}, speciesByTaxon, frogOf = () => null }) {
+  const out = logs.flatMap((l) => finds(l).map((id) => ({ date: l.date, id })));
+  // A photo from after midnight belongs to the walk that was still going, not to another day.
+  const late = logs.filter((l) => l.endedAt && nightDate(l.endedAt) === l.date).map((l) => [l.date, new Date(Date.parse(`${l.date}T00:00:00Z`) + 86400000).toISOString().slice(0, 10), new Set(finds(l)), localTime(l.endedAt) < '05:00']).filter((x) => x[3]);
+  const extras = new Map(); // scientific name -> id, for animals not in our list
+  for (const o of observations) {
+    const [row] = inatLifeRows([o], speciesByTaxon);
+    if (!row) continue;
+    const id = row.id || `inat-${row.taxonId}`;
+    if (!row.id) extras.set(row.name, id);
+    const walk = late.find(([, next, ids]) => next === row.first && ids.has(id));
+    out.push({ date: walk ? walk[0] : row.first, id, name: row.commonName });
+  }
+  for (const [key, c] of Object.entries(frogid)) for (const row of frogidRows({ [key]: c }, frogOf)) out.push({ date: row.first, id: row.id || extras.get(row.name) || `frogid-${row.name}`, name: row.name });
+  return out;
+}
+
 /**
- * One year in numbers. Pure.
+ * One year, counted. Pure.
  * @param {number} year
  * @param {object} o
  * @param {object[]} o.logs  Every walk the person was on, any year.
@@ -59,231 +78,118 @@ export function firstYear(years, today) {
  * @param {Map<string, object>} o.speciesById
  * @param {(spotId: string) => string|null} o.parkOf  The spot's park or reserve.
  */
-export function yearSummary(year, { logs, observations = [], frogid = {}, speciesByTaxon, frogOf = () => null, speciesById, parkOf }) {
-  const life = (from) => lifeList(from.logs, inatLifeRows(from.observations, speciesByTaxon), frogidRows(from.frogid, frogOf));
-  const mine = {
-    logs: logs.filter((l) => yearOf(l.date) === year),
-    observations: observations.filter((o) => o.observed_on && yearOf(o.observed_on) === year),
-    frogid: Object.fromEntries(Object.entries(frogid).filter(([, c]) => yearOf(nightDate(c.at)) === year))
-  };
-  const ever = life({ logs, observations, frogid });
-  const found = life(mine);
-  const isNew = (id) => yearOf(ever.get(id)?.first ?? '') === year;
+export function yearSummary(year, o) {
+  const { speciesById, parkOf } = o;
+  const inYear = (date) => yearOf(date) === year;
+  const newest = (a, b) => b.date.localeCompare(a.date) || (b.startedAt || '').localeCompare(a.startedAt || '');
+  const walks = o.logs.filter((l) => inYear(l.date)).sort(newest);
+  const ever = lifeList(o.logs, inatLifeRows(o.observations, o.speciesByTaxon), frogidRows(o.frogid ?? {}, o.frogOf ?? (() => null)));
   // Everything is new in someone's first year, which says nothing.
   const before = [...ever.values()].some((l) => yearOf(l.first) < year);
 
+  const byId = new Map();
+  for (const f of allFinds(o)) {
+    if (!inYear(f.date)) continue;
+    const cur = byId.get(f.id) ?? byId.set(f.id, { id: f.id, name: speciesById.get(f.id)?.commonName || f.name || f.id, taxon: speciesById.get(f.id)?.taxon ?? null, profile: speciesById.has(f.id), dates: new Set() }).get(f.id);
+    cur.dates.add(f.date);
+  }
+  const species = [...byId.values()].map((s) => { const dates = [...s.dates].sort(); return { ...s, dates, isNew: before && inYear(ever.get(s.id)?.first ?? dates[0]) }; })
+    .sort((a, b) => Number(b.isNew) - Number(a.isNew) || b.dates.length - a.dates.length || a.name.localeCompare(b.name));
+
   const nights = new Map(); // date -> { ids, day }
-  for (const l of mine.logs) {
+  for (const l of walks) {
     const n = nights.get(l.date) ?? nights.set(l.date, { ids: new Set(), day: true }).get(l.date);
-    for (const f of l.found || []) if (!f.guess) n.ids.add(f.speciesId);
+    for (const id of finds(l)) n.ids.add(id);
     n.day &&= byDay(l);
   }
   const dates = [...nights].sort(([a], [b]) => a.localeCompare(b));
   const top = [...dates].sort((a, b) => b[1].ids.size - a[1].ids.size)[0];
 
-  const kms = mine.logs.filter((l) => l.method !== 'cruise').map((l) => coveredKm(l).walk || l.km || 0);
-  const km = kms.reduce((a, b) => a + b, 0);
-
   const visits = new Map();
-  for (const l of mine.logs) {
+  for (const l of walks) {
     const park = l.spotId && parkOf(l.spotId);
-    if (park) visits.set(park, (visits.get(park) || 0) + 1);
+    if (park) visits.set(park, [...(visits.get(park) || []), l]);
   }
-  const [first, second] = [...visits].sort((a, b) => b[1] - a[1]);
+  const [first, second] = [...visits].sort((a, b) => b[1].length - a[1].length);
+  const onFoot = walks.filter((l) => l.method !== 'cruise');
+  const month = (date) => Number(date.slice(5, 7)) - 1;
 
-  const finds = [...found].map(([id, l]) => ({ id, name: speciesById.get(id)?.commonName || l.commonName || l.name || id, threatened: Boolean(speciesById.get(id)?.threatened), isNew: isNew(id), times: l.walks + l.inat + (l.frogid || 0), first: l.first }));
   return {
-    year,
+    year, walks, species,
+    fresh: species.filter((s) => s.isNew),
     nights: dates.length,
     anyDay: dates.some(([, n]) => n.day),
-    species: finds.length,
-    fresh: before ? finds.filter((f) => f.isNew).length : 0,
-    km: km < 10 ? Math.round(km * 10) / 10 : Math.round(km),
-    kmPart: kms.some((k) => !k), // some walks have no distance, so it was more than this
-    best: dates.length > 1 && top[1].ids.size > 1 ? { date: top[0], species: top[1].ids.size, day: top[1].day } : null,
-    park: first?.[1] > 1 && first[1] !== second?.[1] ? first[0] : null,
-    firstWalk: dates.length > 1 ? dates[0][0] : null,
-    finds
+    km: roundKm(sum(onFoot.map(kmOf))),
+    noKm: onFoot.filter((l) => !kmOf(l)).length, // so it was more than this
+    best: dates.length > 1 && top[1].ids.size > 1 ? { date: top[0], ids: top[1].ids, day: top[1].day } : null,
+    park: first?.[1].length > 1 && first[1].length !== second?.[1].length ? { name: first[0], walks: first[1] } : null,
+    months: MONTHS.map((_, m) => ({
+      species: species.filter((s) => s.dates.some((d) => month(d) === m)).length,
+      nights: dates.filter(([d]) => month(d) === m).length,
+      km: roundKm(sum(onFoot.filter((l) => month(l.date) === m).map(kmOf)))
+    }))
   };
 }
 
-/** The finds, the likeliest favourites first: a target, then new this year, then found least. The person can pick another. */
-export function rankFinds(finds, { targets = new Set(), hasPhoto = () => true } = {}) {
-  const order = (f) => [hasPhoto(f.id) ? 0 : 1, targets.has(f.id) ? 0 : 1, f.isNew ? 0 : 1, f.times];
-  return [...finds].sort((a, b) => {
-    const [x, y] = [order(a), order(b)];
+/** What a time out is called: "nights out", or "days out" once one of them was a day walk. */
+const outWord = (s, n) => `${s.anyDay ? 'day' : 'night'}${n === 1 ? '' : 's'} out`;
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+/** The number tiles as [page, number, words]. Nothing to count, no tile. */
+export function yearTiles(s) {
+  return [
+    ['species', s.species.length, 'species'],
+    ['fresh', s.fresh.length, 'new to you'],
+    ['nights', s.nights, outWord(s, s.nights)],
+    ['km', s.km, s.noKm ? 'km tracked' : 'km walked']
+  ].filter(([, n]) => n);
+}
+
+/** When an animal was found this year, in words. */
+export function foundWords(dates) {
+  return dates.length === 1 ? `Once, ${dayText(dates[0])}` : `${dates.length === 2 ? 'Twice' : `${dates.length} times`}, first ${dayText(dates[0])}`;
+}
+
+/** The animals for the front: ones with a photo of their own, then targets, then new this year, then found least. */
+export function frontFinds(species, { targets = new Set(), ownPhoto = () => false, photo = () => true } = {}) {
+  const order = (s) => [ownPhoto(s.id) ? 0 : 1, targets.has(s.id) ? 0 : 1, s.isNew ? 0 : 1, s.dates.length];
+  return species.filter((s) => photo(s.id)).map((s) => [s, order(s)]).sort(([a, x], [b, y]) => {
     const i = x.findIndex((v, k) => v !== y[k]);
-    return i < 0 ? b.first.localeCompare(a.first) || a.name.localeCompare(b.name) : x[i] - y[i];
-  });
+    return i < 0 ? b.dates.at(-1).localeCompare(a.dates.at(-1)) || a.name.localeCompare(b.name) : x[i] - y[i];
+  }).slice(0, FRONT_PHOTOS).map(([s]) => s);
 }
 
 /**
- * The words on the picture. Pure.
- * @param {object} s  yearSummary()
- * @param {object|null} find  One of s.finds.
- * @param {string} today
+ * The photo for a species: the person's own newest from that year, or one from the app.
+ * @param {object[]} own  cachedFindObs()
+ * @returns {{ photoId: number, ext: string, by?: string, closed?: boolean, mine?: boolean }|null}
  */
-export function yearCard(s, find, today) {
-  const stats = [];
-  if (s.nights) stats.push([s.nights, s.anyDay ? (s.nights === 1 ? 'day out' : 'days out') : s.nights === 1 ? 'night out' : 'nights out']);
-  if (s.species) stats.push([s.species, 'species']);
-  if (s.fresh) stats.push([s.fresh, 'new to me']);
-  if (s.km) stats.push([s.km, s.kmPart ? 'km tracked' : 'km walked']);
-  const rows = [];
-  if (s.best) rows.push([s.best.day ? 'Best day' : 'Best night', `${dayText(s.best.date)}, ${s.best.species} species`]);
-  if (s.park && !find?.threatened) rows.push(['Most visited', s.park]);
-  else if (s.firstWalk) rows.push(['First trip', dayText(s.firstWalk)]);
-  const soFar = yearOf(today) === s.year && today.slice(5, 7) !== '12';
-  return { title: `My year in herping, ${s.year}${soFar ? ' so far' : ''}`, find: find?.name ?? null, stats, rows };
-}
-
-/** The card in words, for people who can't see it. */
-const inWords = (c) => [c.title, c.find && `Favourite find: ${c.find}`, c.stats.map(([n, l]) => `${n} ${l}`).join(', '), ...c.rows.map(([l, v]) => `${l}: ${v}`)].filter(Boolean).join('. ');
-
-/**
- * Photos for a species, the person's own first.
- * @param {object[]} own  cachedFindObs(), newest used first
- */
-export function photosFor(id, year, { own = [], speciesByTaxon, library = [] }) {
+export function photoFor(id, year, { own = [], speciesByTaxon, library = [] }) {
   const idOf = (t) => speciesByTaxon.get(t.id) ?? t.up.map((a) => speciesByTaxon.get(a)).filter(Boolean).at(-1);
-  const mine = own.filter((o) => o.photo && yearOf(o.on) === year && idOf(o.taxon) === id).reverse().map((o) => ({ ...o.photo, credit: '' }));
+  const mine = own.filter((o) => o.photo && o.on && yearOf(o.on) === year && idOf(o.taxon) === id).sort((a, b) => a.on.localeCompare(b.on)).at(-1);
+  if (mine) return { ...mine.photo, mine: true };
   const first = ['head', 'side', 'whole', 'front', 'above'];
   const rank = (p) => (first.indexOf(p.view) + 1) || 99;
-  const open = library.filter((p) => !/-nd/.test(p.licence) && !p.shows && p.view !== 'belly').sort((a, b) => rank(a) - rank(b))
-    .map((p) => ({ photoId: p.photoId, ext: p.ext, credit: `Photo: ${p.by}, ${licenceName(p.licence)}` }));
-  return [...mine, ...open];
+  // Cropped to fit, so never one whose licence forbids changes.
+  return library.filter((p) => !/-nd/.test(p.licence) && !p.shows).sort((a, b) => rank(a) - rank(b))[0] ?? null;
 }
-
-// ---- Drawing ----------------------------------------------------------------
-
-/** The dark colours whatever the phone is set to: it is the picture Lucas picked, and photos sit best on it. */
-function colours() {
-  const rule = [...document.styleSheets].flatMap((s) => { try { return [...s.cssRules]; } catch { return []; } }).find((r) => r.selectorText?.replace(/'/g, '"') === ':root[data-theme="dark"]');
-  const css = rule?.style ?? getComputedStyle(document.documentElement);
-  const v = (name) => css.getPropertyValue(name).trim();
-  return { bg: v('--bg'), panel: v('--panel-2'), line: v('--line'), text: v('--text'), muted: v('--muted'), accent: v('--accent'), shade: v('--photo-shade') };
-}
-
-/** A photo as pixels a canvas may save, or null when it can't be had. */
-async function getPhoto(url) {
-  const ask = async (cache) => {
-    const res = await fetch(url, { mode: 'cors', cache, signal: AbortSignal.timeout(PHOTO_WAIT_MS) });
-    if (!res.ok) throw new Error(`photo ${res.status}`);
-    return createImageBitmap(await res.blob());
-  };
-  // A copy kept from showing it on another page may not be allowed on a canvas, so ask once more past it.
-  return ask('default').catch(() => ask('reload')).catch(() => null);
-}
-
-const logo = () => new Promise((done) => {
-  const img = new Image();
-  img.onload = () => done(img);
-  img.onerror = () => done(null);
-  img.src = 'icons/icon-192.png';
-});
-
-/** @returns {Promise<Blob>} the picture, 1080 by 1350 */
-async function drawYear(c, photo, credit) {
-  const C = colours();
-  // A slow font never holds up the picture: the system font will do.
-  const [mark] = await Promise.all([logo(), Promise.race([document.fonts?.load('700 40px "Space Grotesk"').catch(() => {}), new Promise((r) => setTimeout(r, 1500))])]);
-  const cv = document.createElement('canvas');
-  cv.width = W;
-  cv.height = H;
-  const x = cv.getContext('2d');
-  const font = (size, weight) => { x.font = `${weight} ${size}px "Space Grotesk", system-ui, sans-serif`; };
-  const L = 64;
-  const wide = W - 2 * L;
-  /** The biggest size that fits on one line. */
-  const fit = (text, size, weight, max) => { for (font(size, weight); size > 18 && x.measureText(text).width > max; font(size, weight)) size -= 2; };
-  const fade = (y0, y1, from, to) => { const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, from); g.addColorStop(1, to); x.fillStyle = g; x.fillRect(0, y0, W, y1 - y0); };
-
-  x.fillStyle = C.bg;
-  x.fillRect(0, 0, W, H);
-  if (photo) {
-    const k = Math.max(W / photo.width, PHOTO_H / photo.height);
-    const [w, h] = [photo.width * k, photo.height * k];
-    // A little above the middle: a tall phone photo keeps its animal clear of the name.
-    x.drawImage(photo, 0, 0, photo.width, photo.height, (W - w) / 2, (PHOTO_H - h) * 0.4, w, h);
-    x.fillStyle = C.bg;
-    x.fillRect(0, PHOTO_H, W, H - PHOTO_H);
-    fade(0, 250, C.shade, 'transparent');
-    fadeTo(x, C.bg, 540, PHOTO_H + 1);
-  } else fade(0, PHOTO_H, C.panel, C.bg);
-
-  // With nothing found yet, the title takes the big place and our mark the photo's.
-  if (!c.find && mark) x.drawImage(mark, W / 2 - 130, 250, 260, 260);
-  const big = c.find || c.title;
-  x.shadowColor = C.shade;
-  x.shadowBlur = photo ? 18 : 0;
-  x.fillStyle = C.text;
-  if (c.find) {
-    fit(c.title, 44, 600, wide);
-    x.fillText(c.title, L, 104);
-  }
-  {
-    font(74, 700);
-    let lines = wrap(x, big, wide);
-    let step = 78;
-    if (lines.length > 1) { font(62, 700); lines = wrap(x, big, wide); step = 66; }
-    const y = 868 - (lines.length - 1) * step;
-    lines.forEach((l, i) => x.fillText(l, L, y + i * step));
-    x.fillStyle = C.accent;
-    const up = y - (step === 78 ? 78 : 68);
-    font(30, 600);
-    if (c.find) x.fillText('Favourite find', L, up);
-  }
-  x.shadowBlur = 0;
-
-  x.fillStyle = C.line;
-  x.fillRect(L, 914, wide, 2);
-  const col = wide / Math.max(3, c.stats.length);
-  c.stats.forEach(([n, label], i) => {
-    x.fillStyle = C.text;
-    fit(String(n), 88, 700, col - 16);
-    x.fillText(String(n), L + i * col, 1012);
-    x.fillStyle = C.muted;
-    font(28, 500);
-    x.fillText(label, L + i * col, 1052);
-  });
-  c.rows.forEach(([label, value], i) => {
-    const y = 1132 + i * 50;
-    x.fillStyle = C.muted;
-    font(30, 500);
-    x.fillText(label, L, y);
-    x.fillStyle = C.text;
-    fit(value, 33, 400, wide - 232);
-    x.fillText(value, L + 232, y);
-  });
-
-  if (mark) x.drawImage(mark, L, 1262, 44, 44);
-  x.fillStyle = C.text;
-  font(28, 600);
-  x.fillText('Herp Finder', L + (mark ? 58 : 0), 1294);
-  if (credit) {
-    x.fillStyle = C.muted;
-    x.textAlign = 'right';
-    fit(credit, 25, 400, wide - 260);
-    x.fillText(credit, W - L, 1293);
-  }
-  return pngOf(cv);
-}
-/** From clear to a solid colour, whatever way that colour is written. */
-function fadeTo(x, colour, y0, y1) {
-  const steps = y1 - y0;
-  x.fillStyle = colour;
-  for (let i = 0; i < steps; i++) { x.globalAlpha = (i / steps) ** 1.3; x.fillRect(0, y0 + i, W, 1); }
-  x.globalAlpha = 1;
-}
+/** A photo with all rights kept sits on iNaturalist's other server. Its owner can still see it here. */
+const srcOf = (p, size) => (p.closed ? `https://static.inaturalist.org/photos/${p.photoId}/${size}.${p.ext}` : photoUrl(p, size));
 
 // ---- The page ----------------------------------------------------------------
 
 function el(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) if (v !== false && v !== null && v !== undefined) node.setAttribute(k, v === true ? '' : v);
-  node.append(...kids.filter(Boolean));
+  node.append(...kids.filter((k) => k !== null && k !== undefined && k !== false));
   return node;
 }
+const go = () => el('span', { class: 'yr-go', 'aria-hidden': 'true' }, '\u203a');
+
+let shown = null;
+/** Where the open page is ({ year, page, ... }), or null: kept while an animal or a walk opened from it is on screen. */
+export const yearShown = () => (shown ? { ...shown, top: document.getElementById('year').scrollTop } : null);
+export const closeYear = () => document.querySelector('#year .help-x:not(.yr-back)')?.click();
 
 /**
  * @param {object} o  What yearSummary() takes, plus:
@@ -291,108 +197,177 @@ function el(tag, attrs = {}, ...kids) {
  * @param {object[]} o.own  cachedFindObs()
  * @param {Map<string, object[]>} o.photos  The app's photos by species.
  * @param {Set<string>} o.targets
+ * @param {(log: object) => string} o.whereName
+ * @param {(id: string, back: object) => void} o.openWalk
+ * @param {object|null} [start]  yearShown() from before, to come back to the same place.
  */
-export function openYear(o) {
+export function openYear(o, start = null) {
   if (document.getElementById('year')) return;
   const from = document.activeElement;
   const years = yearsWith(o);
-  let year = firstYear(years, o.today);
-  let sum = null;
-  let finds = [];
-  let find = null;
-  let choices = [];
-  let at = 0;
-  let turn = 0; // only the newest drawing may land
-  let url = null;
-  let file = null;
+  shown = { year: firstYear(years, o.today), page: null, kind: 'all', chart: null, frontTop: 0, ...start };
+  let s = null;
+  let photos = new Map();
+  const photo = (id) => photos.get(id) ?? photos.set(id, photoFor(id, shown.year, { ...o, library: o.photos.get(id) })).get(id);
 
-  const img = el('img', { class: 'yr-pic', alt: '' });
-  const say = el('p', { class: 'meta', role: 'status' });
-  const pickYear = el('select', { 'aria-label': 'Year' }, ...years.map((y) => el('option', { value: y }, String(y))));
-  pickYear.value = String(year);
-  const pickFind = el('select', { id: 'yr-find' });
-  const next = el('button', { type: 'button', class: 'btn', 'data-yr-next': '' }, 'Next photo');
-  const input = el('input', { type: 'file', accept: 'image/*', class: 'lg-file', 'aria-label': 'Use my own photo' });
-  const own = el('label', { class: 'btn lg-photo-btn' }, input, el('span', { 'aria-hidden': 'true' }, 'Use my own photo'));
-  const canShare = canSharePicture();
-  const share = el(canShare ? 'button' : 'a', canShare ? { type: 'button', class: 'btn pri', 'data-yr-share': '' } : { class: 'btn pri', 'data-yr-share': '' }, canShare ? 'Share' : 'Save picture');
-  const findRow = el('label', { class: 'yr-field', for: 'yr-find' }, el('span', { class: 'label' }, 'Favourite find'), pickFind);
+  const back = el('button', { type: 'button', class: 'help-x yr-back', 'aria-label': 'Back to your year', hidden: true }, '\u2039');
+  const title = el('h2', { tabindex: '-1' });
   const close = el('button', { type: 'button', class: 'help-x', 'aria-label': 'Close' }, '\u00d7');
+  const body = el('div', { class: 'help-body' });
   const box = el('div', { id: 'year', class: 'help yr', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Your year in herping' },
-    el('div', { class: 'help-top' }, el('h2', {}, 'Your year in herping'), close),
-    el('div', { class: 'help-body' }, years.length > 1 ? pickYear : null, img, say, share, findRow, el('div', { class: 'yr-two' }, next, own),
-      el('p', { class: 'meta' }, 'Made on your phone. Nobody sees it unless you share it. It never says which walks you did or where an animal was.')));
+    el('div', { class: 'help-top' }, el('div', { class: 'yr-title' }, back, title), close), body);
 
-  async function draw() {
-    const mine = ++turn;
-    box.setAttribute('aria-busy', 'true');
-    file = null;
-    share.toggleAttribute('disabled', true);
-    share.removeAttribute('href');
-    const card = yearCard(sum, find, o.today);
-    const pick = choices[at];
-    next.hidden = choices.length < 2;
-    own.hidden = !find;
-    if (!img.src) say.textContent = 'Making your picture...';
-    const photo = pick ? pick.bitmap ?? await getPhoto(photoUrl(pick, 'large')) : null;
-    const blob = await drawYear(card, photo, photo ? pick.credit : '');
-    if (mine !== turn || !box.isConnected) return;
-    if (url) URL.revokeObjectURL(url);
-    url = URL.createObjectURL(blob);
-    file = new File([blob], `my-year-in-herping-${year}.png`, { type: 'image/png' });
-    img.src = url;
-    img.alt = inWords(card);
-    say.textContent = pick && !photo ? 'That photo didn\u2019t load. Try another, or use your own.' : '';
-    share.toggleAttribute('disabled', false);
-    if (!canShare) { share.href = url; share.download = file.name; }
-    box.removeAttribute('aria-busy');
-  }
-  function pickedFind(id) {
-    find = finds.find((f) => f.id === id) ?? null;
-    choices = find ? photosFor(find.id, year, { ...o, library: o.photos.get(find.id) }) : [];
-    at = 0;
+  /** Go to a list, or to the front with null. */
+  function show(page) {
+    if (!shown.page) shown.frontTop = box.scrollTop;
+    const was = shown.page;
+    Object.assign(shown, { page, kind: 'all' });
     draw();
+    box.scrollTop = page ? 0 : shown.frontTop;
+    if (page) title.focus({ preventScroll: true });
+    else body.querySelector(`[data-yr="${was}"]`)?.focus({ preventScroll: true });
   }
-  function pickedYear(y) {
-    year = y;
-    sum = yearSummary(year, o);
-    finds = rankFinds(sum.finds, { targets: o.targets, hasPhoto: (id) => photosFor(id, year, { ...o, library: o.photos.get(id) }).length > 0 });
-    pickFind.replaceChildren(...[...finds].sort((a, b) => a.name.localeCompare(b.name)).map((f) => el('option', { value: f.id }, f.name)));
-    findRow.hidden = finds.length < 2;
-    if (finds.length) pickFind.value = finds[0].id;
-    pickedFind(finds[0]?.id);
-  }
-  pickYear.addEventListener('change', () => pickedYear(Number(pickYear.value)));
-  pickFind.addEventListener('change', () => pickedFind(pickFind.value));
-  next.addEventListener('click', () => { at = (at + 1) % choices.length; draw(); });
-  input.addEventListener('change', async () => {
-    const f = input.files?.[0];
-    input.value = '';
-    if (!f) return;
-    const still = find;
-    const bitmap = await createImageBitmap(f).catch(() => null);
-    if (find !== still) return;
-    if (!bitmap) { say.textContent = 'That file isn\u2019t a photo this phone can open.'; return; }
-    choices.unshift({ bitmap, credit: '' });
-    at = 0;
-    draw();
-  });
-  if (canShare) share.addEventListener('click', async () => {
-    if (file && await sharePicture(file, `My year in herping, ${year}`) === 'failed') say.textContent = 'Sharing didn\u2019t work. Try again, or take a screenshot.';
-  });
+  const opens = (page, cls, ...kids) => { const b = el('button', { type: 'button', class: cls, 'data-yr': page }, ...kids); b.addEventListener('click', () => show(page)); return b; };
 
-  const shut = () => { turn++; box.remove(); if (url) URL.revokeObjectURL(url); document.removeEventListener('keydown', onKey); from?.focus?.({ preventScroll: true }); };
-  const onKey = (e) => {
-    if (e.key === 'Escape') { shut(); return; }
+  function speciesRow(x) {
+    const p = photo(x.id);
+    const pic = el('span', { class: 'yr-thumb', 'aria-hidden': 'true' }, p ? keepTrying(el('img', { src: srcOf(p, 'small'), alt: '', loading: 'lazy', decoding: 'async' })) : x.name[0]);
+    const words = el('span', { class: 'yr-words' }, el('b', {}, x.name), el('span', { class: 'meta' }, foundWords(x.dates)));
+    return el('li', {}, el(x.profile ? 'button' : 'div', { class: 'yr-row', ...(x.profile ? { type: 'button', 'data-open-species': x.id } : {}) }, pic, words, x.isNew ? el('span', { class: 'yr-new' }, 'New') : null, x.profile ? go() : null));
+  }
+  function walkRow(l) {
+    const n = finds(l).length;
+    const km = kmOf(l);
+    const b = el('button', { type: 'button', class: 'yr-row', 'data-yr-walk': l.id },
+      el('span', { class: 'yr-date' }, el('b', {}, String(Number(l.date.slice(8)))), el('span', { class: 'meta' }, MONTHS[Number(l.date.slice(5, 7)) - 1].slice(0, 3))),
+      el('span', { class: 'yr-words' }, el('b', {}, o.whereName(l)), el('span', { class: 'meta' }, [n ? `${n} species` : 'Nothing found', l.method === 'cruise' ? 'road cruise' : km ? `${roundKm(km)} km` : null].filter(Boolean).join(', '))), go());
+    b.addEventListener('click', () => { const place = yearShown(); shut(); o.openWalk(l.id, place); });
+    return el('li', {}, b);
+  }
+  const list = (rows) => el('ul', { class: 'yr-list' }, ...rows);
+  const part = (words, rows) => (rows.length ? [el('h3', {}, words), list(rows)] : []);
+
+  function byKind(all) {
+    const kinds = KINDS.map((k) => [k.taxon, k.label, all.filter((x) => x.taxon === k.taxon).length]).filter(([, , n]) => n);
+    const rows = el('div', {});
+    const fill = () => rows.replaceChildren(list(all.filter((x) => shown.kind === 'all' || x.taxon === shown.kind).map(speciesRow)));
+    fill();
+    if (kinds.length < 2) return [rows];
+    const bar = el('div', { class: 'seg yr-seg', role: 'group', 'aria-label': 'Kind of animal' }, ...[['all', 'All', all.length], ...kinds].map(([id, label, n]) => {
+      const b = el('button', { type: 'button', 'aria-pressed': String(shown.kind === id) }, `${label} ${n}`);
+      b.addEventListener('click', () => { shown.kind = id; for (const x of bar.children) x.setAttribute('aria-pressed', String(x === b)); fill(); });
+      return b;
+    }));
+    return [bar, rows];
+  }
+
+  /** What each page is called and holds. A month's page is "month-" and its number. */
+  function page(name) {
+    const m = /^month-(\d+)$/.exec(name)?.[1];
+    if (m !== undefined) {
+      const at = `${s.year}-${String(Number(m) + 1).padStart(2, '0')}`;
+      const inMonth = s.species.map((x) => ({ ...x, dates: x.dates.filter((d) => d.startsWith(at)) })).filter((x) => x.dates.length)
+        .map((x) => ({ ...x, isNew: x.isNew && s.species.find((y) => y.id === x.id).dates[0].startsWith(at) })).sort((a, b) => Number(b.isNew) - Number(a.isNew) || b.dates.length - a.dates.length || a.name.localeCompare(b.name));
+      const { nights, km } = s.months[m];
+      return [`${MONTHS[m]} ${s.year}`, [...part([many(nights, s.anyDay ? 'day' : 'night'), ' out', km ? `, ${km} km` : ''].join(''), s.walks.filter((l) => l.date.startsWith(at)).map(walkRow)), ...part(`${inMonth.length} species`, inMonth.map(speciesRow))]];
+    }
+    if (name === 'fresh') return [`${s.fresh.length} new to you`, [el('p', { class: 'meta' }, `Found for the first time in ${s.year}, going by your walks, iNaturalist and FrogID.`), ...byKind(s.fresh)]];
+    if (name === 'nights') return [`${s.nights} ${outWord(s, s.nights)}`, [list(s.walks.map(walkRow))]];
+    if (name === 'km') {
+      const far = s.walks.filter(kmOf).sort((a, b) => kmOf(b) - kmOf(a));
+      return [`${s.km} ${s.noKm ? 'km tracked' : 'km walked'}`, [s.noKm ? el('p', { class: 'meta' }, `${many(s.noKm, 'walk')} ${s.noKm === 1 ? 'has' : 'have'} no distance saved, so it was more than this.`) : null, el('p', { class: 'meta' }, 'Longest first.'), list(far.map(walkRow))]];
+    }
+    if (name === 'best') {
+      const { date, ids, day } = s.best;
+      return [`Best ${day ? 'day' : 'night'}, ${dayText(date)}`, [...part(`${ids.size} species`, s.species.filter((x) => ids.has(x.id)).map(speciesRow)), ...part('Where you went', s.walks.filter((l) => l.date === date).map(walkRow))]];
+    }
+    if (name === 'park') return [s.park.name, [el('p', { class: 'meta' }, `You went ${s.park.walks.length} times.`), list(s.park.walks.map(walkRow))]];
+    return [`${s.species.length} species`, byKind(s.species)];
+  }
+
+  function strip() {
+    const front = frontFinds(s.species, { targets: o.targets, photo: (id) => Boolean(photo(id)), ownPhoto: (id) => Boolean(photo(id)?.mine) });
+    if (!front.length) return [];
+    const cards = front.map((x, i) => {
+      const p = photo(x.id);
+      return el('button', { type: 'button', class: 'yr-photo', 'data-open-species': x.id, 'aria-label': `${x.name}, open its profile` },
+        keepTrying(el('img', { src: srcOf(p, 'medium'), alt: '', loading: i > 1 ? 'lazy' : 'eager', decoding: 'async' })),
+        el('span', { class: 'yr-name' }, el('b', {}, x.name), p.mine ? null : el('span', {}, p.by)));
+    });
+    const row = el('div', { class: `yr-strip${front.length === 1 ? ' one' : ''}` }, ...cards);
+    const dots = el('div', { class: 'yr-dots', 'aria-hidden': 'true' }, ...front.map((_, i) => el('i', { class: i ? '' : 'on' })));
+    row.addEventListener('scroll', () => {
+      const end = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
+      const i = end ? front.length - 1 : Math.round(row.scrollLeft / (cards[0].offsetWidth + 10));
+      [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
+    }, { passive: true });
+    return [row, front.length > 1 ? dots : null];
+  }
+
+  function months() {
+    const kinds = [['species', 'Species', s.species.length], ['nights', s.anyDay ? 'Days out' : 'Nights out', s.nights], ['km', 'Km', s.km]].filter(([, , n]) => n);
+    if (!kinds.some(([k]) => k === shown.chart)) shown.chart = kinds[0]?.[0] ?? null;
+    if (!shown.chart) return null;
+    const chart = el('div', { class: 'yr-bars' });
+    const fill = () => {
+      const v = s.months.map((m) => m[shown.chart]);
+      const most = Math.max(...v);
+      const unit = { species: () => 'species', nights: (n) => outWord(s, n), km: () => 'km' }[shown.chart];
+      chart.replaceChildren(...v.map((n, i) => {
+        const any = s.months[i].species || s.months[i].nights;
+        const b = opens(`month-${i}`, 'yr-bar', el('span', { class: 'n' }, n ? String(n >= 100 ? Math.round(n) : n) : ''), el('i', {}), el('span', { class: 'm' }, MONTHS[i][0]));
+        b.style.setProperty('--h', String(n / most));
+        b.setAttribute('aria-label', `${MONTHS[i]}: ${n} ${unit(n)}`);
+        b.disabled = !any;
+        return b;
+      }));
+    };
+    fill();
+    const bar = kinds.length < 2 ? null : el('div', { class: 'seg yr-seg', role: 'group', 'aria-label': 'What the months show' }, ...kinds.map(([id, label]) => {
+      const b = el('button', { type: 'button', 'aria-pressed': String(shown.chart === id) }, label);
+      b.addEventListener('click', () => { shown.chart = id; for (const x of bar.children) x.setAttribute('aria-pressed', String(x === b)); fill(); });
+      return b;
+    }));
+    return el('section', { class: 'card yr-months', 'aria-label': 'Month by month' }, el('h3', {}, 'Month by month'), bar, chart, el('p', { class: 'meta' }, 'Tap a month to see just that one.'));
+  }
+
+  function front() {
+    const pick = years.length > 1 ? el('select', { 'aria-label': 'Year' }, ...years.map((y) => el('option', { value: y }, String(y)))) : null;
+    if (pick) {
+      pick.value = String(shown.year);
+      pick.addEventListener('change', () => { shown.year = Number(pick.value); shown.frontTop = 0; count(); draw(); body.querySelector('select')?.focus({ preventScroll: true }); });
+    }
+    const wide = (name, label, words) => opens(name, 'yr-tile wide', el('span', {}, el('span', { class: 'meta' }, label), el('b', {}, words)), go());
+    return [pick, ...strip(),
+      el('div', { class: 'yr-tiles' }, ...yearTiles(s).map(([name, n, words], i, all) => opens(name, `yr-tile${i === all.length - 1 && i % 2 === 0 ? ' last' : ''}`, el('span', {}, el('b', {}, String(n)), el('span', { class: 'meta' }, words)), go())),
+        s.best ? wide('best', s.best.day ? 'Best day' : 'Best night', `${dayText(s.best.date)}, ${s.best.ids.size} species`) : null,
+        s.park ? wide('park', 'Most visited', `${s.park.name}, ${s.park.walks.length}\u00a0times`) : null),
+      months()];
+  }
+
+  function count() { s = yearSummary(shown.year, o); photos = new Map(); }
+  function draw() {
+    const [words, nodes] = shown.page ? page(shown.page) : [years.length > 1 ? 'Your year in herping' : `Your ${shown.year} in herping`, front()];
+    title.textContent = words;
+    back.hidden = !shown.page;
+    body.replaceChildren(...nodes.filter(Boolean));
+  }
+
+  function shut() { box.remove(); shown = null; document.removeEventListener('keydown', onKey); from?.focus?.({ preventScroll: true }); }
+  function onKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); if (shown.page) show(null); else shut(); return; }
     if (e.key !== 'Tab') return;
     // Keep the keyboard inside the page while it covers the app.
-    const all = [...box.querySelectorAll('button:not(:disabled), a[href], select, input')].filter((n) => n.offsetParent);
+    const all = [...box.querySelectorAll('button:not(:disabled), select')].filter((n) => n.offsetParent);
     const end = e.shiftKey ? all[0] : all.at(-1);
     if (document.activeElement === end) { e.preventDefault(); (e.shiftKey ? all.at(-1) : all[0]).focus(); }
-  };
+  }
+  back.addEventListener('click', () => show(null));
   close.addEventListener('click', shut);
   document.addEventListener('keydown', onKey);
   document.body.append(box);
-  pickedYear(year);
+  count();
+  draw();
+  if (start) box.scrollTop = start.top;
   close.focus({ preventScroll: true });
 }
