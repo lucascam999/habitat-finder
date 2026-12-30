@@ -3,3 +3,5 @@
 // as the wide part of src/polish.css, which holds the layout itself.
 const WIDE = '(min-width: 900px) and (min-height: 500px)';
 export const isWide = () => Boolean(globalThis.matchMedia?.(WIDE).matches);
+/** Runs `fn` when the screen goes from one to the other: a phone turned, a window made bigger. */
+export const onWide = (fn) => globalThis.matchMedia?.(WIDE).addEventListener?.('change', fn);

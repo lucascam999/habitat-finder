@@ -42,6 +42,7 @@ import { showWelcome } from './welcome.js';
 import { placeLabel, searchPlaces } from './geocode.js';
 import { describe, loadTargets, pickerRows, saveTargets, targetTime } from './targets.js';
 import { FILTER_KINDS, KINDS, KIND_CHOICES, kindChance, kindOf, kindWho, newKind } from './animals.js';
+import { isWide, onWide } from './wide.js';
 import { EFFORT_TEXT, MODE_TEXT, animalsText, filtersText } from './filter-names.js';
 import { spotView, pct as wholePct } from './scoring/view.js';
 import { DAY_GROUP, onlyParts, partChance, PART_GROUPS, partOfGroup, partsOf, partVetoes } from './scoring/day.js';
@@ -80,7 +81,7 @@ import { loadSaved, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
 import { speciesWithin } from './species-range.js';
-import { placeKm, savedMark, setSpeciesCounts, speciesCountAt, speciesWords, targetIcon, targetMark } from './marks.js';
+import { placeKm, savedMark, setSpeciesCounts, speciesCountAt, targetIcon, targetMark } from './marks.js';
 import { bestTimesCard } from './best-times.js';
 import { NIGHTS, readKept, RECENTLY_URL, recentlyCard, recentNights, SCORED_KINDS } from './recently.js';
 import { bestsFor, loadSpotBest } from './spot-best.js';
@@ -474,12 +475,14 @@ function nightVerdict(data) {
   markTodayTab(all.go);
   if (all === none) return el('div', { class: 'meta', 'data-night-verdict': 'na' }, 'No forecast for these spots yet, so today has no rating.');
   const titles = parts.length > 1 ? { day: 'By day', night: 'After dark' } : { day: 'Today as a day', night: 'Tonight as a night' };
-  const chip = (kind) => { const v = (betterRating(parts.map((p) => rate(p, { kind }))) ?? none).go; return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, kind.label), el('b', {}, v.word)); };
+  const goOf = (kind) => (betterRating(parts.map((p) => rate(p, { kind }))) ?? none).go;
+  const chip = (kind) => { const v = goOf(kind); return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, kind.label), el('b', {}, v.word)); };
   const why = verdicts.map((v) => { const w = v === none ? v.go.why : ratingWhy(v, { hours: hoursOut(v), who: 'the animals near you' }); return w.charAt(0).toUpperCase() + w.slice(1); });
   return el('div', { class: `night-verdict go-${all.go.level}`, 'data-night-verdict': String(all.go.level) },
     ...parts.map((p, i) => el('div', { class: `nv-top go-${verdicts[i].go.level}`, 'data-part': p }, el('span', {}, titles[p]), el('b', {}, verdicts[i].go.word))),
     el('div', { class: 'meta' }, `${why.join('. ')}.`),
-    ...(parts.includes('night') ? [el('div', { class: 'nv-groups' }, ...FILTER_KINDS.map(chip))] : []));
+    // Only when one of them differs: three times the same word says nothing.
+    ...(parts.includes('night') && FILTER_KINDS.some((k) => goOf(k).word !== all.go.word) ? [el('div', { class: 'nv-groups' }, ...FILTER_KINDS.map(chip))] : []));
 }
 /** Colour scale on Today and Plan. Lucas likes it (26 Dec 2026): keep it. */
 function goLegend() {
@@ -826,6 +829,16 @@ function showHow(start) {
   } catch (err) { console.warn('[habitat-finder] how did we go', err); }
 }
 
+let fitLegend = () => {}; // the map's Legend, for the part of the map in view
+const BEST_FIRST = 3;
+const ALL_PICKS = 'hf.today.all';
+// More than the best three asked for: kept through redraws and a refresh, so the page stays where it was.
+let allPicks = (() => { try { return Boolean(sessionStorage.getItem(ALL_PICKS)); } catch { return false; } })();
+function showAllPicks() {
+  allPicks = true;
+  try { sessionStorage.setItem(ALL_PICKS, '1'); } catch { /* private mode */ }
+}
+onWide(() => drawTonight());
 function drawTonight() {
   const root = tonightRoot;
   const data = tonightData;
@@ -931,29 +944,47 @@ function drawTonight() {
   chartHours = null;
   try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
   const body = el('div', { class: 'q-body-list' });
+  // On a phone the best three come first and the charts go under the list (Lucas, 31 Dec
+  // 2026). A laptop has room for all of it side by side.
+  const wide = isWide();
+  const names = [...list.children];
+  if (names.findIndex((li) => li.querySelector('details[open]')) >= BEST_FIRST) showAllPicks();
+  const short = !wide && !savedIds && !allPicks && names.length > BEST_FIRST + 1;
+  const morePicks = short ? el('button', { type: 'button', class: 'btn more-picks', 'data-more-picks': '' }, `Show ${names.length - BEST_FIRST} more`) : null;
+  const tail = [vetoLine, rest.length ? more : null].filter(Boolean);
+  if (short) {
+    for (const n of [...names.slice(BEST_FIRST), ...tail]) n.hidden = true;
+    morePicks.addEventListener('click', () => {
+      showAllPicks();
+      for (const n of [...names, ...tail]) n.hidden = false;
+      morePicks.remove();
+      names[BEST_FIRST].querySelector('summary')?.focus({ preventScroll: true });
+    });
+  }
+  const charts = [times, fit].filter(Boolean);
   root.replaceChildren(
     el('h2', {}, 'Today'),
     ...(scorer ? [eveningLine(), ...(staleForecast() ? [asOfLine()] : []), warningsLine()] : []),
     ...(scored ? [goLegend()] : [el('div', { class: 'meta' }, note)]),
     ...[lostLine()].filter(Boolean),
-    todayBubbles(),
-    // With the other choices, not down by the list (Lucas, 30 Dec 2026).
-    toolFold('tonight', 'Filter and sort', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
-      el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
+    // Filter sits at the end of the Day and Night row (Lucas, 31 Dec 2026).
+    el('div', { class: 'when-row' }, todayBubbles(), toolFold('tonight', 'Filter', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
+      el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : [])))),
     ...(scored ? [nightVerdict(data)] : []),
     // Near the top, under the verdict, not below the picks (Lucas, 30 Dec 2026).
     ...[recently()].filter(Boolean),
-    ...(times ? [times] : []),
-    ...(fit ? [fit] : []),
+    ...(wide ? charts : []),
     body);
   body.replaceChildren(
-    el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
+    el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `Best ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'walks and cruises'} ${whenWord()}${filterWords()}`),
     ...(rough ? [rough] : []),
     spots.length ? list : emptyCard(savedIds ? noSavedText() : noFrogsByDay() ?? 'No spots match the map filters.'),
+    ...(morePicks ? [morePicks] : []),
     ...(vetoLine ? [vetoLine] : []),
     ...(cruise && !savedIds ? [cruise] : []),
     ...(shutCard ? [shutCard] : []),
     ...(rest.length ? [more] : []),
+    ...(wide ? [] : charts),
     ...(scorer && !staleForecast() ? [asOfLine()] : [])
   );
 }
@@ -1194,7 +1225,6 @@ async function drawPlanner() {
   });
   if (!planDay || !dates.includes(planDay)) planDay = bestOutings(days, 1)[0]?.date || dates[0];
   const species = new Map(data.species.map((x) => [x.id, x]));
-  const nameOf = (id) => species.get(id)?.commonName || id;
 
   const noFrogs = noFrogsByDay({ group: kind?.id, time: when });
 
@@ -1269,25 +1299,9 @@ async function drawPlanner() {
     when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, part: fitDay ? 'day' : 'night', kind
   });
 
-  // Best outings this week.
-  const outs = el('div', { class: 'plan-outings' });
-  for (const d of bestOutings(days, 3)) {
-    const r = d.best.row;
-    const v = spotView(r.spot.openHoursOnly ? onlyParts(r.score, 'day') : r.score, species, { part: d.best.part ?? (byDay ? 'day' : 'night') });
-    const lab = dayLabel(d.date, scorer.date);
-    const top = v.allSpecies.filter((x) => x.chance >= 0.05).slice(0, 3);
-    outs.append(el('div', { class: 'plan-out', 'data-spot-id': r.spot.id },
-      el('div', {}, el('b', { class: `go-${d.rating.go.level}` }, d.rating.go.word), ` ${lab.day}${lab.num ? ` ${lab.num}` : ''}, ${hoursOf(d.best)}`),
-      el('div', { class: 'name' }, 'Best spot: ', ...[savedMark(r.spot.id)].filter(Boolean), r.spot.name),
-      el('div', { class: 'meta' }, `${weatherLine(wxAt(r.spot, d.date, d.best.part === 'day' || byDay), { day: d.best.part === 'day' || byDay })}. ${v.finds.charAt(0).toUpperCase()}${v.finds.slice(1)}.`),
-      el('div', {}, ...top.map((x) => el('span', { class: `tag ${goClass(x.chance, { speciesId: x.id, spotBest: x.best }, r.score.night)}` }, speciesLink(x.id, x.name), ` ${x.pct}%`)))));
-  }
-  const metricName = chasing ? nameOf(planMetric) : [when === 'day' ? 'Day' : 'Night', kind?.label].filter(Boolean).join(', ');
-  const fold = toolFold('plan', 'More filters', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
+  const fold = toolFold('plan', 'Filter', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
     el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, ...keepChips()), pick));
-  root.replaceChildren(...head, goLegend(), chips, fold, strip, updatedLine(), ...(fit ? [fit] : []), dayCard,
-    el('div', { class: 'label' }, `Best this week: ${metricName}`),
-    outs.childElementCount ? outs : el('div', { class: 'meta' }, !spots.length ? noFrogs ?? `No spots ${within} for this.` : days.some((d) => wxOn(d.date)) ? 'Nothing good in the forecast for this.' : 'No forecast right now. Try again soon.'));
+  root.replaceChildren(...head, goLegend(), el('div', { class: 'when-row' }, chips, fold), strip, updatedLine(), ...(fit ? [fit] : []), dayCard);
 }
 
 // Spot detail (layout A with numbered stops, see src/spot-detail.js).
@@ -2217,7 +2231,7 @@ function spotCard(p) {
       el('small', {}, `${p.km} km away \u00b7 ${wayIn(s)} \u00b7 ${LEVEL[s.difficulty.level] || s.difficulty.level}`),
       ...(unsafe ? [el('small', { class: 'unsafe', 'data-unsafe': '' }, unsafe.text)] : []),
       ...(go ? [el('span', { class: `bar go-${go.level}`, title: go.word }, el('i', { style: `width: ${focus ? (focusTen(focus, row.score) ?? wholePct(focus.chance) / 10) * 10 : hundred(site.ten)}%` }))] : [])),
-    el('span', { class: 'end' }, el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number), speciesWords(s.id) ? el('small', { class: 'sp-n' }, speciesWords(s.id)) : ''));
+    el('span', { class: 'end' }, el('span', { class: `pct${go ? ` go-${go.level}` : ''}` }, ...number)));
   card.addEventListener('click', () => openSpot(s.id));
   // On a laptop the mouse shows which pin a card is.
   card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') mapCtl?.focusSpot(s.id, false); });
@@ -2234,8 +2248,8 @@ function showZone(info, data) {
   cardObserver?.disconnect();
   if (!info) {
     const f = currentFilter;
-    const head = el('div', { class: 'cards-head' }, targetHead(f),
-      el('div', { class: 'meta' }, `${picked.length} of ${data.spots.length} spots, ${rankingText}.`));
+    // How they are ranked is only said when it isn't on the chances.
+    const head = el('div', { class: 'cards-head' }, targetHead(f), ...(isRanked() ? [] : [el('div', { class: 'meta' }, `${rankingText[0].toUpperCase()}${rankingText.slice(1)}.`)]));
     if (!picked.length && rankingText.startsWith('working')) {
       head.querySelector('.meta').textContent = `${data.spots.length} spots.`;
       box.replaceChildren(head, el('div', { class: 'spot-card empty', 'data-map-loading': '' }, `Working out ${whenWord(f)}'s chances for every spot...`));
@@ -2346,18 +2360,19 @@ const RENDERERS = {
   map(root, data) {
     const legend = el('div', { class: 'legend' });
     for (const [key, label] of ZONES) {
-      legend.append(el('span', { class: 'zone-key' }, el('i', { style: `background: var(--zone-${key})` }),
+      legend.append(el('span', { class: 'zone-key', 'data-key': key }, el('i', { style: `background: var(--zone-${key})` }),
         el('span', {}, el('b', {}, label), el('small', {}, suitsText(zoneResearch(data, key))))));
     }
-    legend.append(el('span', { class: 'zone-key swamp' }, el('i', { class: 'swamp-sw' }),
+    legend.append(el('span', { class: 'zone-key swamp', 'data-key': 'swamp' }, el('i', { class: 'swamp-sw' }),
       el('span', {}, el('b', {}, 'Swamp and soak hotspot'), el('small', {}, 'Dashed outline. ' + SWAMP_TEXT.replace('Hanging swamp or soak: p', 'P')))));
-    legend.append(el('span', { class: 'zone-key private' }, el('i', { class: 'private-sw' }),
+    legend.append(el('span', { class: 'zone-key private', 'data-key': 'private' }, el('i', { class: 'private-sw' }),
       el('span', {}, el('b', {}, 'Private bush, no access'), el('small', {}, 'Faint grey lines. Native bush on private land, so no habitat colours there.'))));
     const rockKey = el('div', { class: 'legend rock-key', hidden: '' }, el('div', { class: 'label' }, 'Rock type (NSW Seamless Geology)'));
     for (const [key, colour] of Object.entries(ROCK_COLOURS)) {
       rockKey.append(el('span', {}, el('i', { style: `background: ${colour}` }), rockType(data, key)?.name || key));
     }
-    const zoneKey = el('div', { class: 'zone-keys' }, el('div', { class: 'label' }, 'Habitat zones'), legend,
+    const noZones = el('div', { class: 'meta', 'data-no-zones': '', hidden: '' }, 'No habitat on this part of the map. Move it or zoom out to see some.');
+    const zoneKey = el('div', { class: 'zone-keys' }, el('div', { class: 'label' }, 'Habitat on screen'), legend, noZones,
       el('div', { class: 'meta' }, 'Potential habitat only, never a guarantee.'));
     const bases = el('div', { id: 'basemap-panel', class: 'basemap-panel card', role: 'group', 'aria-label': 'Map style and layers', hidden: '' });
     const styles = el('div', { class: 'map-styles' });
@@ -2408,9 +2423,21 @@ const RENDERERS = {
     const layersBtn = el('button', { type: 'button', id: 'layers-btn', class: 'chip legend-chip', 'aria-expanded': 'false', 'aria-controls': 'layers-panel', 'aria-label': 'Legend' },
       el('span', { class: 'key', 'aria-hidden': 'true' }), 'Legend', el('span', { class: 'caret', 'aria-hidden': 'true' }));
     const layers = el('div', { id: 'layers-panel', class: 'layers-panel card', hidden: '' }, zoneKey, rockKey);
+    // Only what is on the part of the map in view (Lucas, 31 Dec 2026). Everything when that can't be told.
+    let keyAsk = 0;
+    fitLegend = async () => {
+      if (layers.hidden || zoneKey.hidden) return;
+      const ask = ++keyAsk;
+      const here = await mapCtl?.zonesInView().catch(() => null) ?? null;
+      if (ask !== keyAsk) return;
+      for (const k of legend.children) k.hidden = Boolean(here && !here.has(k.dataset.key));
+      noZones.hidden = !here || here.size > 0;
+      legend.dataset.fits = here ? 'view' : 'all';
+    };
     layersBtn.addEventListener('click', () => {
       layers.hidden = !layers.hidden;
       layersBtn.setAttribute('aria-expanded', String(!layers.hidden));
+      fitLegend();
     });
     const baseBtn = el('button', { type: 'button', id: 'basemap-btn', class: 'chip basemap-btn', 'aria-expanded': 'false', 'aria-controls': 'basemap-panel', 'aria-label': 'Map style and layers', title: 'Map style and layers' });
     baseBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8 12 13 3 8Z"/><path d="M3 12.5 12 17.5 21 12.5"/><path d="M3 17 12 22 21 17"/></svg>';
@@ -2803,6 +2830,7 @@ async function start() {
       bring: (f) => (areas ? bringFor(f) : null),
       onSpotTap: (spot) => { if (!walkMap?.isOpen()) openSpot(spot.id); },
       onReach: sayReach,
+      onView: () => fitLegend(),
       onZoneTap: (info) => {
         if (walkMap?.isOpen()) return;
         if (document.body.dataset.view === 'spot') { zoneToast(info); return; }

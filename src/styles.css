@@ -502,16 +502,13 @@ body[data-view="map"] .map-fab { display: block; }
 .plan-rate { margin: 4px 0 8px; font-size: 0.82rem; }
 .plan-rate b { color: var(--go, inherit); }
 .plan-spots .row { cursor: pointer; }
-.plan-out { background: var(--panel); border-radius: 14px; padding: 10px 12px; margin-top: 8px; border-left: 3px solid var(--accent); cursor: pointer; }
-.plan-out > div:first-child b { font-size: 1.1rem; color: var(--accent); }
-.plan-out .name { margin-top: 2px; font-weight: 600; }
-.plan-out .tag { display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: var(--panel-2); margin: 5px 4px 0 0; }
 .plan-daycard .q-top, .plan-spots .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .plan-wx { margin-top: 2px; line-height: 1.4; }
 
 /* Zone key and zone card: which herp groups each zone suits (research file) */
 .layers-panel { width: 264px; max-height: calc(100dvh - var(--topbar-h) - 220px); overflow-y: auto; }
 .zone-key { display: flex; align-items: flex-start; gap: 0; }
+.zone-key[hidden] { display: none; }
 .zone-key i { flex: none; margin-top: 3px; }
 .zone-key > span { display: flex; flex-direction: column; gap: 1px; }
 .zone-key b { color: var(--text); font-weight: 600; }

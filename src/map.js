@@ -141,6 +141,7 @@ export function mountMap(el, options = {}) {
     onZoneTap = () => {},
     onSpotTap = () => {},
     onPicked = () => {},
+    onView = () => {}, // the map has come to rest somewhere else
     onNoHills = () => {}, // hill shape or height lines are on, but there is no signal to fetch them
     onIssue = (m) => console.warn('[habitat-finder] map', m)
   } = options;
@@ -563,6 +564,40 @@ export function mountMap(el, options = {}) {
     }));
   }
 
+  /**
+   * The habitats on the part of the map in view, inside the search circle, as zone names
+   * plus 'swamp' and 'private'. Null when that can't be told, such as with no signal.
+   */
+  async function zonesInView() {
+    if (!index || rockOn) return null;
+    const b = map.getBounds();
+    const [w, s, e, n] = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+    const zoom = map.getZoom();
+    const kinds = zoom >= ZONE_MIN_ZOOM ? [['zones', index.tiles, TILE_ZOOM], ['private', index.privateTiles, TILE_ZOOM]]
+      : index.overviewTiles && zoom > 10 ? [['overview', index.overviewTiles, index.overviewZoom]] : index.bushlandTiles ? [['bushland', index.bushlandTiles, index.bushlandZoom]] : [];
+    let features = kinds.length ? [] : bushland.getLayers().map((l) => l.feature);
+    try {
+      const tiles = kinds.flatMap(([kind, list, z]) => tilesFor({ west: w, east: e, north: n, south: s }, z).filter((k) => list?.includes(k)).map((k) => {
+        const layer = kind === 'zones' ? loaded.get(k) : null; // read already
+        return layer && layer !== 'loading' ? layer.getLayers().map((l) => l.feature) : detailTile(habitatDir, kind, k, index).then((fc) => fc.features.map((f) => (kind === 'private' ? { geometry: f.geometry, properties: { private: 1 } } : f)));
+      }));
+      features = features.concat(...await Promise.all(tiles));
+    } catch { return null; }
+    const { origin, radiusKm } = filter ?? {};
+    const inRing = (lng, lat) => siteOn || !origin || !radiusKm || map.distance([lat, lng], [origin.lat, origin.lng]) <= radiusKm * 1000;
+    const inView = ([lng, lat]) => lng >= w && lng <= e && lat >= s && lat <= n && inRing(lng, lat);
+    // A shape larger than the screen has no corner in view, so a grid of places on the screen is asked too.
+    const places = [0.02, 0.25, 0.5, 0.75, 0.98].flatMap((x) => [0.02, 0.25, 0.5, 0.75, 0.98].map((y) => [w + (e - w) * x, s + (n - s) * y])).filter((p) => inRing(...p));
+    const here = new Set();
+    for (const f of features) {
+      const key = f.properties.private ? 'private' : f.properties.s ? 'swamp' : f.properties.z;
+      if (here.has(key)) continue;
+      const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
+      if (polys.some((rings) => rings[0].some(inView)) || places.some((p) => containsPoint(f.geometry, ...p))) here.add(key);
+    }
+    return here;
+  }
+
   async function loadVisibleZones() {
     if (!index || map.getZoom() < ZONE_MIN_ZOOM) return;
     const load = (pad) => Promise.all(visibleTiles(pad).filter((k) => !loaded.has(k)).map((k) => {
@@ -823,6 +858,7 @@ export function mountMap(el, options = {}) {
     el.dataset.extraCount = String(n);
   }
   map.on('moveend', () => drawExtras());
+  map.on('moveend', () => onView());
   // Zooming out they would crowd into a heap until the fingers lift.
   map.on('zoom', () => { if (map.getZoom() < SPOT_DOTS_MIN_ZOOM - 0.3 && extras.getLayers().length) drawExtras(); });
 
@@ -1067,6 +1103,7 @@ export function mountMap(el, options = {}) {
 
   return {
     refreshTheme,
+    zonesInView,
     /** Its card is gone, so the zone is no longer lit up, and a touch opens it again. */
     dropZone() { if (selected) { taps++; select(null); selected = null; } },
     showSite,
