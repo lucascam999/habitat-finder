@@ -56,7 +56,7 @@ import { closuresFor, trackingOf } from './closures.js';
 import { mountOffline } from './offline-ui.js';
 import { packedName } from './packed.js';
 import { cruiseRoads } from './cruise.js';
-import { createConfirm } from './confirm-ui.js';
+import { createConfirm, createReports } from './confirm-ui.js';
 import { createRecce, drawMyStops } from './recce-ui.js';
 import { createMyStops } from './my-stops.js';
 import { createSpotEdits } from './spot-edits.js';
@@ -124,7 +124,7 @@ function setSheet(state) {
 // Never from a spot page, Me or Intel, so a walk in progress is not interrupted.
 const REOPEN_KEY = 'hf-reopen';
 /** Something a reload would lose: a walk, a form, an open panel or half-typed words. */
-const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#snakebite, #spot-search, #tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
+const busy = () => Boolean(walkMap?.isOpen() || recce?.isOpen() || document.querySelector('#snakebite, #report, #spot-search, #tab-log .lg-field, .wk-panel, .target-panel:not([hidden]), .filter-panel:not([hidden]), #start-panel:not([hidden])') || document.activeElement?.closest?.('input, textarea, select'));
 function newDay(view, longAway = false) {
   const old = longAway && navigator.onLine && !busy();
   if (!scorer || (scorer.date === localDate() && !old) || !['map', 'tonight', 'plan'].includes(view)) return false;
@@ -1273,6 +1273,7 @@ let appData = null;
 let openSpotId = null;
 let recce = null;
 let confirmRow = null;
+let reports = null;
 let spotEdits = null;
 let myStops = null;
 let editsBox = null;
@@ -1411,7 +1412,8 @@ function openSpot(id, optionId, fit = true) {
     myStopsCard: recce?.stopsCard(spot, (stop) => recce.start(mapCtl.map, spot, stop), { speciesById: species, places: stopPlaces, month: Number(localDate().slice(5, 7)) }),
     recceCard: recce?.card(id, (rec) => recce.start(mapCtl.map, spot, rec)),
     confirmRow: confirmRow?.(id),
-    editButton: recce && mapCtl ? recce.editButton(() => recce.start(mapCtl.map, spot), () => { showTab('me'); document.querySelector('[data-backup]')?.scrollIntoView({ block: 'center' }); }) : null
+    reportCard: reports?.card(id),
+    editButton: recce && mapCtl ? recce.editButton(() => recce.start(mapCtl.map, spot), toLogin, reports?.button(spot)) : null
   });
   showTab('spot');
   root.dataset.spot = id;
@@ -2116,6 +2118,7 @@ function startBackup(data) {
   });
 }
 
+const toLogin = () => { showTab('me'); document.querySelector('[data-backup]')?.scrollIntoView({ block: 'center' }); };
 const redrawSpot = () => openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
 // Spot edits arrived or were decided. Never pull the page from under someone using it.
 function redrawEdits() {
@@ -2710,12 +2713,13 @@ async function start() {
     // The row redraws itself, so the page can stay where it is.
     onSaved: (id) => { if (openSpotId === id) spotEditsShown = recce.print(id); }
   });
-  recce = createRecce({
+  const forEdits = {
     edits: spotEdits,
-    myStops,
     onChange: (id) => { if (openSpotId === id) redrawSpot(); },
     decide: (fn) => fn().catch((err) => mapNote(explain(err), 6000))
-  });
+  };
+  reports = createReports({ ...forEdits, onLogin: toLogin });
+  recce = createRecce({ ...forEdits, myStops });
   const rest = breather(30);
   for (const name of VIEWS) {
     if (!RENDERERS[name]) continue;

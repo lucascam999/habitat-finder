@@ -4,7 +4,7 @@ import { readJson } from './helpers.js';
 import { fakeFirebase } from '../fake-firebase.js';
 import { createBackup } from '../../src/backup.js';
 import { createSpotEdits } from '../../src/spot-edits.js';
-import { cleanEdit, makeRecord, mergeStores, pathKm, readShared, recordProblems, simplify, threatenedNamed } from '../../src/recce-core.js';
+import { cleanEdit, makeRecord, makeReport, mergeStores, pathKm, readShared, recordProblems, simplify, threatenedNamed } from '../../src/recce-core.js';
 
 const spot = readJson('tests/fixtures/good/spots.json').spots[0];
 const spots = new Map([[spot.id, spot]]);
@@ -211,4 +211,37 @@ test('no signal: nothing is lost and approved edits still show', async () => {
   fire.down = false;
   await ann.edits.sync();
   assert.equal(ann.see().find((x) => x[0] === 'Two')[1], 'waiting');
+});
+
+const report = (over = {}) => makeReport({ id: 'report-1', spotId: spot.id, what: 'gate', name: ' Chained at the second bend ', seenOn: '2026-12-30', ...over });
+
+test('report: holds only what was picked, the note and the date', () => {
+  assert.deepEqual(report(), { id: 'report-1', spotId: spot.id, kind: 'report', what: 'gate', name: 'Chained at the second bend', seenOn: '2026-12-30' });
+  assert.deepEqual(cleanEdit({ ...report(), lat: -33.7, lng: 151.1, uid: 'x', who: 'Ann' }, 'report-1', spots), report());
+  for (const over of [{ what: 'constructor' }, { what: undefined }, { what: 'other', name: ' ' }]) assert.equal(report(over), null, JSON.stringify(over));
+  assert.equal(report({ name: 'x'.repeat(900) }).name.length, 140);
+  assert.equal(report({ name: 5 }).name, undefined);
+});
+
+test('report: waits for approval, then everyone sees it apart from added details, until taken down', async () => {
+  const { fire, boss, ann, guest } = await three();
+  const reports = (p) => p.edits.reports(spot.id).map((x) => [x.rec.what, x.state, x.mine]);
+  ann.edits.save(report());
+  assert.deepEqual(reports(ann), [['gate', 'here', true]]);
+  await ann.edits.sync();
+  assert.deepEqual(reports(ann), [['gate', 'waiting', true]]);
+  await guest.edits.sync();
+  assert.deepEqual(reports(guest), []);
+  await boss.edits.sync();
+  assert.deepEqual(reports(boss), [['gate', 'asked', false]]);
+  await boss.edits.approve(['report-1']);
+  await guest.edits.sync();
+  await ann.edits.sync();
+  assert.deepEqual(reports(guest), [['gate', 'live', false]]);
+  assert.deepEqual(reports(ann), [['gate', 'live', true]]);
+  assert.deepEqual([guest.see(), ann.see()], [[], []], 'never among the pins and details');
+  assert.ok(!JSON.stringify(fire.docs.get('public/spotEdits')).includes(ann.backup.status().uid), 'nothing public says who sent it');
+  await boss.edits.takeDown('report-1');
+  await guest.edits.sync();
+  assert.deepEqual(reports(guest), []);
 });

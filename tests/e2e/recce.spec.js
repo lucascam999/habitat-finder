@@ -130,7 +130,7 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
     const ctx = await browser.newContext({ baseURL, viewport, userAgent, isMobile, hasTouch, storageState, serviceWorkers: 'block', permissions: ['clipboard-read', 'clipboard-write'] });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => testInfo.errors_.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error') testInfo.errors_.push(m.text()); });
+    page.on('console', (m) => { if (m.type() === 'error' && !(fire.down && /Failed to load resource/.test(m.text()))) testInfo.errors_.push(m.text()); });
     await page.route(/inaturalist-open-data|tile\.openstreetmap\.org|basemaps\.cartocdn\.com|maps\.six\.nsw\.gov\.au/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
     await page.route(/portal\.spatial\.nsw\.gov\.au|environment\.nsw\.gov\.au|api\.inaturalist\.org/, (r) => r.fulfill({ json: {} }));
     await routeFakeForecast(page);
@@ -159,7 +159,7 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
   await expect(ann.page.locator('[data-edits-card]')).toHaveCount(0);
 
   await ann.open(`#spot=${SPOT}`);
-  await expect(ann.page.locator('.recce-actions button')).toHaveCount(1);
+  await expect(ann.page.locator('.recce-actions button')).toHaveText(['Edit spot details', 'Something\u2019s wrong here']);
   await ann.page.getByRole('button', { name: 'Open all sections' }).click();
   const shot = async (name) => { if (process.env.SHOTS) { await ann.page.locator('.recce-confirm').evaluate((n) => n.scrollIntoView({ block: 'end' })); await ann.page.screenshot({ path: `${process.env.SHOTS}/${name}.png` }); } };
   await shot('confirm');
@@ -197,12 +197,55 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
   await expect(list).toContainText('(parking, track matches the map)');
   await list.getByRole('button', { name: 'Approve' }).click();
   await expect(list).toHaveCount(0);
+
+  // "Something's wrong here", sent with no signal, goes once it is back.
+  const annShot = async (name) => { if (process.env.SHOTS) await ann.page.screenshot({ path: `${process.env.SHOTS}/${name}.png` }); };
+  await ann.page.locator('[data-report-open]').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+  await annShot('report-button');
+  await ann.page.locator('[data-report-open]').click();
+  const form = ann.page.locator('#report');
+  await annShot('report-form');
+  await form.locator('[data-report-send]').click();
+  await expect(form.getByRole('alert')).toContainText('Pick what');
+  await form.getByLabel('Something else').check();
+  await form.locator('[data-report-send]').click();
+  await expect(form.getByRole('alert')).toContainText('Add a few words');
+  await form.getByLabel('Gate is locked').check();
+  await form.locator('[data-report-note]').fill('Chained at the second bend');
+  await expect(form).toContainText('Your name and location aren');
+  fire.down = true;
+  await form.locator('[data-report-send]').click();
+  await expect(form).toHaveCount(0);
+  const mine = ann.page.locator('[data-reports]');
+  await expect(mine).toContainText('Gate is locked. \u201cChained at the second bend\u201d');
+  await expect(mine).toContainText('It goes by itself when you have signal');
+  await expect(mine).toBeInViewport();
+  await ann.page.waitForTimeout(2500);
+  fire.down = false;
+  await ann.open(`#spot=${SPOT}`);
+  await expect(mine).toContainText('Only you can see it until it has been checked');
+  await annShot('report-sent');
+  await guest.open(`#spot=${SPOT}`);
+  await expect(guest.page.locator('[data-reports]')).toHaveCount(0);
+  await boss.open();
+  await boss.page.getByRole('tab', { name: 'Me' }).click();
+  await expect(list).toContainText('Reported: Gate is locked.');
+  if (process.env.SHOTS) { await list.scrollIntoViewIfNeeded(); await boss.page.screenshot({ path: `${process.env.SHOTS}/report-list.png` }); }
+  await list.getByRole('button', { name: 'Approve' }).click();
+  await expect(list).toHaveCount(0);
   await guest.open(`#spot=${SPOT}`);
   await expect(guest.page.locator('.recce-card')).toContainText('Added by someone using the app');
   await expect(guest.page.locator('.recce-card')).toContainText('not confirmed');
   await expect(guest.page.locator('[data-recce-said]')).toContainText('Confirmed by one person');
   await expect(guest.page.locator('#map .hf-recce-pin')).toHaveCount(1);
-  if (process.env.SHOTS) { await guest.page.locator('.recce-card').scrollIntoViewIfNeeded(); await guest.page.screenshot({ path: `${process.env.SHOTS}/guest.png` }); }
+  await expect(guest.page.locator('[data-reports]')).toContainText('By someone using the app');
+  await expect(guest.page.locator('[data-reports]')).toContainText('has not confirmed this');
+  if (process.env.SHOTS) await guest.page.screenshot({ path: `${process.env.SHOTS}/report-guest.png` });
+  await guest.page.locator('[data-report-open]').click();
+  await expect(guest.page.locator('#report input')).toHaveCount(0);
+  await guest.page.locator('[data-report-login]').click();
+  await expect(guest.page.locator('[data-backup]')).toBeVisible();
+  if (process.env.SHOTS) { await guest.open(`#spot=${SPOT}`); await guest.page.waitForTimeout(3000); await guest.page.locator('.recce-card').scrollIntoViewIfNeeded(); await guest.page.screenshot({ path: `${process.env.SHOTS}/guest.png` }); }
 
   // The rules he pastes carry his account, and nothing is left to fill in.
   // They have no button anywhere, and nobody else can reach them.
@@ -219,6 +262,8 @@ test('edits: one phone adds, Lucas approves on Me, someone with no login sees it
   expect(rules).not.toContain('APPROVER_UID');
 
   await boss.open(`#spot=${SPOT}`);
+  await boss.page.locator('[data-report-down]').click();
+  await expect(boss.page.locator('[data-reports]')).toHaveCount(0);
   await boss.page.locator('[data-recce-down]').click();
   await expect(boss.page.locator('.recce-card')).toHaveCount(0);
   await guest.open(`#spot=${SPOT}`);

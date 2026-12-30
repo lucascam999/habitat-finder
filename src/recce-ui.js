@@ -8,7 +8,7 @@ import { addFix } from './log-core.js';
 import { directionsUrl, pinUrl } from './google-maps.js';
 import { speciesLinks } from './species-link.js';
 import { MY_KINDS, looksAt } from './my-stops.js';
-import { KINDS, SIGNS, makeRecord, newId, pathKm, pointOf, recordProblems } from './recce-core.js';
+import { KINDS, REPORT, REPORTS, SIGNS, makeRecord, newId, pathKm, pointOf, recordProblems } from './recce-core.js';
 import { isWide } from './wide.js';
 
 const DRAFT_KEY = 'hf.recceDraft.v1';
@@ -36,8 +36,8 @@ const STATE = {
 const PLACED = (rec) => (rec.via === 'gps' ? 'by GPS on site' : 'placed by hand on the map');
 
 /** One edit in words. Used on the spot page and in the list to check. */
-export const describe = (rec) => [el('b', {}, `${KINDS[rec.kind].label}: `), rec.name, '. ', rec.signs ? `${SIGNS[rec.signs]}. ` : '', rec.path ? `About ${pathKm(rec.path)} km. ` : ''];
-export const addedOn = (rec) => `${niceDate(rec.seenOn)}, ${PLACED(rec)}.`;
+export const describe = (rec) => (rec.kind === REPORT ? [el('b', {}, 'Reported: '), `${REPORTS[rec.what]}. `, rec.name ? `\u201c${rec.name}\u201d ` : ''] : [el('b', {}, `${KINDS[rec.kind].label}: `), rec.name, '. ', rec.signs ? `${SIGNS[rec.signs]}. ` : '', rec.path ? `About ${pathKm(rec.path)} km. ` : '']);
+export const addedOn = (rec) => (rec.kind === REPORT ? `${niceDate(rec.seenOn)}.` : `${niceDate(rec.seenOn)}, ${PLACED(rec)}.`);
 
 /** Lettered pins for a person's own stops. The live walk map draws them too. */
 export function drawMyStops(layer, stops) {
@@ -125,9 +125,9 @@ export function createRecce({ edits, myStops, onChange, decide = (fn) => fn() })
   }
 
   /** The edit button near the top of the spot page. */
-  const editButton = (onStart, onLogin) => el('div', { class: 'recce-actions' },
+  const editButton = (onStart, onLogin, report = null) => el('div', { class: 'recce-actions' },
     edits.canEdit() ? button('Edit spot details', { class: 'btn recce-open', 'data-recce-open': '' }, onStart)
-      : button('Log in to edit spot details', { class: 'btn recce-open', 'data-recce-login': '' }, onLogin));
+      : button('Log in to edit spot details', { class: 'btn recce-open', 'data-recce-login': '' }, onLogin), report);
 
   // ---- The recce panel ----
   let stop = null;
@@ -323,7 +323,7 @@ export function createRecce({ edits, myStops, onChange, decide = (fn) => fn() })
   }
 
   /** Changes when what is shown at a spot does. */
-  const print = (spotId) => JSON.stringify([listFor(spotId), myStops.forSpot(spotId), edits.correct(spotId), edits.canEdit()]);
+  const print = (spotId) => JSON.stringify([listFor(spotId), edits.reports(spotId), myStops.forSpot(spotId), edits.correct(spotId), edits.canEdit()]);
 
   return { print, draw, clear() { stop?.(); clear(); }, card, stopsCard, editButton, start, isOpen: () => stop !== null };
 }
