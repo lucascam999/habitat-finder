@@ -28,3 +28,10 @@ export function cautionsFor(spot) {
     .map((c) => ({ kind, title: KINDS[kind].title, where: c.where, text: KINDS[kind].text, source: c.source, danger: Boolean(KINDS[kind].danger) })));
   return { dangers: list.filter((c) => c.danger), notes: list.filter((c) => !c.danger) };
 }
+
+// Frog disease (Lucas, 30 Dec 2026), on every frog's page. Not on walk pages: he wants it
+// with preparation, so it is under Before you go in the field tips, and on the help page.
+export const CLEAN_BOOTS = {
+  text: 'Brush off mud and let your boots dry before each spot. Wet or muddy boots can spread chytrid, a disease that kills frogs.',
+  source: { url: 'https://www.environment.nsw.gov.au/topics/animals-and-plants/native-animals/native-animal-facts/amphibians/frogs/threats-to-frogs/frog-chytrid-fungus', title: 'NSW Government: Frog chytrid fungus' }
+};

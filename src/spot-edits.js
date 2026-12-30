@@ -4,7 +4,7 @@
 import { BACKUP } from './backup-config.js';
 import { explain } from './backup.js';
 import { createApi } from './backup-api.js';
-import { CORRECT, applyShared, cleanEdit, correctFor, loadRecce, newId, readShared, same, saveRecce, sharedHas, sharedHasId, threatenedNamed } from './recce-core.js';
+import { CORRECT, REPORT, applyShared, cleanEdit, correctFor, loadRecce, newId, readShared, same, saveRecce, sharedHas, sharedHasId, threatenedNamed } from './recce-core.js';
 
 export const SHARED_KEY = 'hf.spotEdits.v1';
 const SHARED = 'public/spotEdits';
@@ -53,14 +53,17 @@ export function createSpotEdits({ backup = null, config = BACKUP, fetcher, stora
     return 'here';
   }
   /** Everything to show at a spot: { rec, state, mine }, or state 'asked' on the approver's phone. */
-  function forSpot(spotId) {
+  function entries(spotId, want) {
     const own = new Set(store.records.map((r) => r.id));
     return [
-      ...shared.edits.filter((r) => r.spotId === spotId && !own.has(r.id) && !store.removed.includes(r.id)).map((rec) => ({ rec, state: 'live', mine: false })),
-      ...store.records.filter((r) => r.spotId === spotId && r.kind !== CORRECT).map((rec) => ({ rec, state: stateOf(rec), mine: true })),
-      ...(approving() ? queue.filter((q) => q.rec?.spotId === spotId && q.rec.kind !== CORRECT).map((q) => ({ ...q, state: 'asked', mine: false })) : [])
+      ...shared.edits.filter((r) => r.spotId === spotId && want(r) && !own.has(r.id) && !store.removed.includes(r.id)).map((rec) => ({ rec, state: 'live', mine: false })),
+      ...store.records.filter((r) => r.spotId === spotId && want(r)).map((rec) => ({ rec, state: stateOf(rec), mine: true })),
+      ...(approving() ? queue.filter((q) => q.rec?.spotId === spotId && want(q.rec)).map((q) => ({ ...q, state: 'asked', mine: false })) : [])
     ];
   }
+
+  const forSpot = (spotId) => entries(spotId, (r) => r.kind !== CORRECT && r.kind !== REPORT);
+  const reports = (spotId) => entries(spotId, (r) => r.kind === REPORT);
 
   /** Save one of their own. False when the phone would not keep it. */
   function save(rec) {
@@ -165,9 +168,11 @@ export function createSpotEdits({ backup = null, config = BACKUP, fetcher, stora
 
   const decide = (fn) => later(async () => { const s = await backup.session(); await fn(s); await readQueue(s); });
   return {
-    forSpot, save, remove, confirm, unconfirm, sync,
+    forSpot, reports, save, remove, confirm, unconfirm, sync,
     refresh: () => later(refresh),
     problem: () => problem,
+    /** Threatened species named in these words, which are never sent. */
+    named: (text) => threatenedNamed(text, species),
     correct: (spotId) => correctFor(shared, store.records, spotId),
     queue: () => (approving() ? queue : []),
     approving,

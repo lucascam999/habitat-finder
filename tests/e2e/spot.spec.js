@@ -42,6 +42,8 @@ test('spot detail: tap a spot, switch routes, come back', async ({ page }) => {
   await expect(detail.locator('.sd-chips button')).toHaveCount(2);
   await expect(detail.locator('[data-route="main"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(detail.locator('.sd-stats')).toContainText('2 km');
+  // Boot cleaning is preparation, not track info (Lucas, 30 Dec 2026).
+  await expect(detail).not.toContainText('chytrid');
   // Sections open closed; one switch opens them all (Lucas, 24 Dec).
   const folds = detail.locator('details[data-fold]');
   expect(await folds.count()).toBeGreaterThan(3);

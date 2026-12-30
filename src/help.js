@@ -4,14 +4,16 @@
 // itself where it is. Safety and closing-time warnings stay on the spots.
 // Keep it matching docs/research/scoring-model.md.
 import { canCheckFrogid } from './frogid-profile.js';
+import { CLEAN_BOOTS } from './cautions.js';
 import { ATLAS_PAGE } from './frogid-records.js';
 
-function el(tag, attrs = {}, ...children) {
+export function pageNode(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) if (v !== false && v !== null && v !== undefined) node.setAttribute(k, v === true ? '' : v);
   for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
   return node;
 }
+const el = pageNode;
 const list = (rows, cls = 'help-list') => el('ul', { class: cls }, ...rows.map(([name, text]) => el('li', {}, el('b', {}, name), ` ${text}`)));
 const steps = (...rows) => el('ol', { class: 'help-steps' }, ...rows.map((t) => el('li', {}, t)));
 const p = (text) => el('p', {}, text);
@@ -45,7 +47,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Plan', 'The same for each of the next 7 days.'],
       ['Explore', 'Places further away that are worth a trip, when to go and what lives there.'],
       ['Me', 'Your saved spots, your walks, your targets (animals you most want to find) and your life list (every kind you have found).'],
-      ['Intel', `A guide to ${speciesCount} kinds of frogs, snakes, lizards and turtles: photos, lookalikes and how to find each one.`]])]],
+      ['Intel', `A guide to ${speciesCount} kinds of frogs, snakes, lizards and turtles: photos, lookalikes and how to find each one. Nocturnal means active at night, diurnal by day, and crepuscular around dusk and dawn.`]])]],
     ['find', 'How do I...', () => [list([
       ['Find a spot by name?', 'Tap the magnifying glass at the top and type a name, suburb, park or animal. It looks through every spot, however far away.'],
       ['Look for one animal?', 'On Map, tap Target and pick it. Spots are ranked for that animal, and red shows where people have reported it.'],
@@ -60,11 +62,12 @@ function sections({ spotCount, speciesCount, warnings }) {
     ['safe', 'Staying safe', () => [el('ul', { class: 'help-list' },
       el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Some are deadly.'),
       el('li', {}, 'Wear closed shoes. Take a torch, a spare light, water and a charged phone.'),
+      el('li', {}, 'Clean and dry your boots before each spot, and never touch or move a frog. Mud and water on boots can spread ', link(CLEAN_BOOTS.source.url, 'chytrid, a disease that kills frogs'), ', and mud can carry root rot that kills native plants.'),
       el('li', {}, 'Go with someone, or tell someone where you are going.'),
       el('li', {}, 'Check ', link(warnings(), 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
       el('li', {}, 'The faint tracks on the map are private or closed, so stay off them. Some of the others come from older government maps and may have grown over.'),
-      el('li', {}, 'Snake bite: keep still, bandage firmly over the bite and up the limb, and call 000.')),
+      el('li', {}, 'Snakebite: call 000, keep still and bandage the whole limb firmly. The red Snakebite button on the map, a spot page and a walk has every step and where you are, and works with no signal. ', el('button', { type: 'button', class: 'sb-link', 'data-snakebite': '' }, 'Open it now'))),
       p('Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person. Tracks, gates, parking and weather can change, so check conditions and follow the signs. You go at your own risk.')]],
     ['data', 'Where the information comes from', () => [el('ul', { class: 'help-list' },
       el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo'), ', the average of ECMWF, DWD and UK Met Office forecasts (', link('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'), ')'),
@@ -79,20 +82,19 @@ function sections({ spotCount, speciesCount, warnings }) {
     ['privacy', 'Your privacy', () => [
       p('You can look around without an account. Your home stays on this phone until you log in.'),
       p('Recording walks needs an account. Your walks, photos, targets, saved spots and home are kept with it, and logging out clears them from the phone.'),
-      p('Other users cannot see any of it, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.')]]
+      p('Other users cannot see any of it, except a walk you add them to: they get its route, finds and photos, not your notes. The person who runs the app can reach the online copy.'),
+      p('Details you add to a spot, and anything you report with Something\u2019s wrong here, are looked over first. If they are passed on, everyone can see them, without your name.')]]
   ];
 }
 
-export function openHelp(info) {
-  if (document.getElementById('help')) return;
+/** A page over the whole app, with a close button. Used here and by src/snakebite.js. */
+export function openPage({ id, title, label, closeLabel, body, onClose = () => {} }) {
   const from = document.activeElement;
-  const close = el('button', { type: 'button', class: 'help-x', 'aria-label': 'Close help' }, '\u00d7');
-  const box = el('div', { id: 'help', class: 'help', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'How the app works' },
-    el('div', { class: 'help-top' }, el('h2', {}, 'How it works'), close),
-    el('div', { class: 'help-body' },
-      p('Herp Finder tells you when and where to look for wild frogs, snakes and lizards, by day or after dark. \u201cHerp\u201d is short for herpetofauna: reptiles and amphibians.'),
-      ...sections(info).map(([id, title, body], i) => el('details', { class: 'card help-part', 'data-help': id, open: i === 0 }, el('summary', {}, title), ...body()))));
-  const shut = () => { box.remove(); document.removeEventListener('keydown', onKey); from?.focus?.(); };
+  const close = el('button', { type: 'button', class: 'help-x', 'aria-label': closeLabel }, '\u00d7');
+  const box = el('div', { id, class: 'help', role: 'dialog', 'aria-modal': 'true', 'aria-label': label },
+    el('div', { class: 'help-top' }, el('h2', {}, title), close),
+    el('div', { class: 'help-body' }, ...body));
+  const shut = () => { box.remove(); document.removeEventListener('keydown', onKey); onClose(); from?.focus?.(); };
   const onKey = (e) => {
     if (e.key === 'Escape') { shut(); return; }
     if (e.key !== 'Tab') return;
@@ -105,6 +107,16 @@ export function openHelp(info) {
   document.addEventListener('keydown', onKey);
   document.body.append(box);
   close.focus();
+}
+
+export function openHelp(info) {
+  if (document.getElementById('help')) return;
+  openPage({
+    id: 'help', title: 'How it works', label: 'How the app works', closeLabel: 'Close help',
+    body: [
+      p('Herp Finder tells you when and where to look for wild frogs, snakes and lizards, by day or after dark. \u201cHerp\u201d is short for herpetofauna: reptiles and amphibians.'),
+      ...sections(info).map(([id, title, body], i) => el('details', { class: 'card help-part', 'data-help': id, open: i === 0 }, el('summary', {}, title), ...body()))]
+  });
 }
 
 export function mountHelp(info) {

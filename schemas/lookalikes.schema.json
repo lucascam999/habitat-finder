@@ -8,7 +8,7 @@
   "$defs": {
     "record": {
       "type": "object",
-      "required": ["id", "a", "b", "named", "byEye", "tell", "compare", "sources"],
+      "required": ["id", "a", "b", "named", "byEye", "check", "compare", "sources"],
       "additionalProperties": false,
       "properties": {
         "id": { "$ref": "#/$defs/id" },
@@ -22,8 +22,13 @@
           "description": "hard: a careful look may still not settle it.",
           "enum": ["yes", "hard"]
         },
+        "check": {
+          "description": "The one thing to check, as the heading over the photos. Something seen from well back or in a zoomed photo, never by touching or turning the animal.",
+          "type": "string",
+          "pattern": "^.{4,44}$"
+        },
         "tell": {
-          "description": "The quickest check. Must read correctly from either species' page.",
+          "description": "Only when byEye is hard: what to go by instead. Must read correctly from either species' page.",
           "type": "string",
           "minLength": 1
         },
@@ -47,7 +52,7 @@
     },
     "side": {
       "type": "object",
-      "required": ["speciesId", "photoId"],
+      "required": ["speciesId", "photoId", "says"],
       "additionalProperties": false,
       "properties": {
         "speciesId": { "$ref": "#/$defs/id" },
@@ -55,6 +60,25 @@
           "description": "The species' photo in species-photos.json that best shows the difference.",
           "type": "integer",
           "minimum": 1
+        },
+        "says": {
+          "description": "What the one thing looks like on this species, as one short line under its photo.",
+          "type": "string",
+          "pattern": "^.{4,84}$"
+        },
+        "focus": {
+          "description": "The part of the photo to show: across, down and width, in percent of the photo. Never on a no-derivatives licence.",
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 100 },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "ring": {
+          "description": "The circle around the one thing: across, down and width, in percent of the photo. Placed by eye. Only with focus, and never when byEye is hard. An animal that lacks the feature altogether needs none.",
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 100 },
+          "minItems": 3,
+          "maxItems": 3
         }
       }
     }

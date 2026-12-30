@@ -111,8 +111,8 @@
 .in-venom p:first-child { font-size: 0.98rem; }
 .in-venom .in-venom-aid { margin: 0; font-size: 0.8rem; }
 .in-venom a { color: inherit; text-decoration: underline; }
-.in-venom-part { scroll-margin-top: calc(var(--topbar-h) + 22px + env(safe-area-inset-top)); }
-.in-venom-part h3:focus { outline: none; }
+.in-venom-part, .in-alike { scroll-margin-top: calc(var(--topbar-h) + 22px + env(safe-area-inset-top)); }
+.in-venom-part h3:focus, .in-alike h3:focus { outline: none; }
 .in-venom-more { margin: 8px 0 2px; min-height: 40px; padding: 6px 14px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
 .in-life-group .in-venom-kind { margin-bottom: 5px; font-weight: 700; color: var(--accent); }
 .in-life-group .in-fang-size { margin-bottom: 6px; font-size: 0.86rem; }
@@ -137,7 +137,7 @@
 .in-rest summary { min-height: 40px; display: flex; align-items: center; color: var(--accent); font-size: 0.84rem; cursor: pointer; }
 .in-spots .linkish { color: var(--accent); text-decoration: underline; min-height: 32px; }
 .in-sources li { margin-bottom: 5px; }
-.in-sources a { color: var(--accent); }
+.in-sources a, .in-sec [data-clean-boots] a { color: var(--accent); }
 #tab-intel [data-pane] > .btn { display: block; margin: 10px 0; }
 
 /* Targets, life list and extra filters */
@@ -154,12 +154,11 @@
 .in-lifeline { margin: 6px 0 12px; font-size: 0.86rem; color: var(--muted); }
 .in-lifeline.on { color: var(--accent); }
 
-/* Night or dusk tag on each species (browse by animal type, 19 Dec) */
+/* Nocturnal, diurnal or crepuscular tag on each species (browse by animal type, 19 Dec) */
 .in-row-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .in-when { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.02em; border-radius: 999px; padding: 1px 7px; border: 1px solid currentColor; }
-.in-when.night { color: var(--accent); }
-.in-when.dusk { color: var(--accent-2); }
-.in-when.nt { color: var(--muted); }
+.in-when.nocturnal { color: var(--accent); }
+.in-when.diurnal, .in-when.crepuscular, .in-when.day-and-night { color: var(--accent-2); }
 .in-sci { font-style: italic; font-size: 0.76rem; margin-top: -1px; }
 
 /* Sort by: rarity and family (20 Dec) */
@@ -227,22 +226,37 @@
 .cc-src { grid-column: 2; font-size: 0.72rem; color: var(--muted); }
 .cc-tick.cc-gust { width: 0; background: none; border-left: 3px dashed var(--text); }
 
-/* Lookalikes: side-by-side photos, then one feature per row. */
+/* Lookalikes: a row under the name, then two photos side by side with a ring on the one thing to check. */
+.lk-row { display: flex; align-items: center; gap: 10px; width: calc(100% - 8px); min-height: 56px; margin: 8px 4px 10px; padding: 7px 14px 7px 8px; border: 2px solid var(--accent); border-radius: 14px; background: var(--panel); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.lk-row::after { content: '\203A'; margin-left: auto; font-size: 1.3rem; color: var(--accent); }
+.lk-row img { width: 42px; height: 42px; flex: none; border-radius: 9px; object-fit: cover; }
+.lk-row small { display: block; font-size: 0.76rem; color: var(--muted); }
+.lk-row b { font-size: 0.92rem; font-weight: 600; }
 .lk { border-top: 1px solid var(--line); }
-.lk > summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; list-style: none; }
-.lk > summary::-webkit-details-marker { display: none; }
-.lk > summary::after { content: '+'; margin-left: auto; font-size: 1.2rem; color: var(--muted); }
-.lk[open] > summary::after { content: '\2212'; }
+.lk.alone { border-top: 0; }
+.lk > summary, .lk-more > summary { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer; list-style: none; }
+.lk > summary::-webkit-details-marker, .lk-more > summary::-webkit-details-marker { display: none; }
+.lk > summary::after, .lk-more > summary::after { content: '+'; margin-left: auto; font-size: 1.2rem; color: var(--muted); }
+.lk[open] > summary::after, .lk-more[open] > summary::after { content: '\2212'; }
 .lk-name { font-weight: 600; }
-.lk-hard { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
-.lk-tell { margin: 0 0 10px; }
-.lk-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.lk-pair figure { margin: 0; min-width: 0; }
-.lk-photo { aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--panel-2); }
+.lk-hard { display: inline-block; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); }
+.in-sec p.lk-check { margin: 2px 0 10px; font-size: 1.16rem; font-weight: 700; line-height: 1.25; color: var(--text); }
+.lk-pair { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto; column-gap: 10px; max-width: 560px; }
+.lk-pair figure, .lk-pair figcaption { display: grid; grid-template-rows: subgrid; min-width: 0; margin: 0; }
+.lk-pair figure { grid-row: span 4; }
+.lk-pair figcaption { grid-row: span 3; font-size: 0.72rem; color: var(--muted); overflow-wrap: anywhere; }
+.lk-pair figcaption b { margin-top: 8px; font-size: 0.9rem; line-height: 1.2; color: var(--text); }
+.lk-says { margin: 3px 0 4px; font-size: 0.86rem; line-height: 1.35; color: var(--text-soft); }
+.lk-open { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: none; font: inherit; cursor: pointer; }
+.lk-photo { position: relative; display: block; aspect-ratio: 100 / 116; border-radius: 12px; overflow: hidden; background: var(--panel-2); }
 .lk-photo.failed { display: grid; place-items: center; font-size: 0.78rem; color: var(--muted); }
 .lk-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lk-pair figcaption { font-size: 0.66rem; line-height: 1.3; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
-.lk-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; line-height: 1.4; }
+.lk-photo.zoomed img { position: absolute; height: auto; max-width: none; }
+.lk-ring { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); border: 3px solid var(--photo-ink); border-radius: 50%; box-shadow: 0 0 0 2px var(--photo-shade), inset 0 0 0 1.5px var(--photo-shade); pointer-events: none; }
+.in-sec p.lk-note { margin: 10px 0 0; font-size: 0.82rem; }
+.in-sec p.lk-safe { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--alert); border-radius: 12px; background: var(--alert-tint); font-size: 0.84rem; color: var(--text); }
+.lk-more { margin: 12px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 0.88rem; font-weight: 600; }
+.lk-table { font-weight: 400; width: 100%; table-layout: fixed; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; line-height: 1.4; }
 .lk-table th, .lk-table td { text-align: left; vertical-align: top; padding: 0 8px 8px 0; }
 .lk-table thead th { padding-bottom: 4px; }
 .lk-table .lk-part th { padding: 6px 0 2px; border-top: 1px solid var(--line); font-size: 0.72rem; font-weight: 500; color: var(--muted); }

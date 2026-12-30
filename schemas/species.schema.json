@@ -25,6 +25,7 @@
         "group": { "$ref": "#/$defs/group" },
         "taxon": { "enum": ["frog", "snake", "lizard", "turtle", "crocodile"], "description": "From the iNaturalist taxon ancestry (Anura, Serpentes, other Squamata, Testudines, Crocodylia). Lets the map filter snakes or frogs at dusk too." },
         "activity": { "enum": ["nocturnal", "crepuscular", "diurnal"] },
+        "activeWhen": { "enum": ["nocturnal", "crepuscular", "day-and-night", "unknown"], "description": "Only the label shown in Intel, for a species whose sources say something different from activity, which puts it in a scoring group. Unknown (no source states its hours) shows no label. Never used in a score." },
         "family": { "type": "string", "pattern": "^[A-Z][a-z]+idae$", "description": "Family, from iNaturalist taxonomy (the inatTaxonId source)." },
         "threatened": { "type": "boolean", "description": "On the NSW or national threatened list, or on its own state's list when NSW does not have it. Also keeps its places at area level." },
         "status": {

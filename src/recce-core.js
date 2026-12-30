@@ -114,6 +114,25 @@ export const CORRECT = 'correct';
 export const CHECKS = { parking: 'Parking', gate: 'Gate and signs', track: 'Track matches the map', night: 'Fine to walk at night', habitat: 'Habitat' };
 const cleanTicks = (raw) => Object.keys(CHECKS).filter((k) => Array.isArray(raw) && raw.includes(k));
 
+/** "Something's wrong here" (Lucas, 30 Dec 2026): a lead to check, never a change to the spot. */
+export const REPORT = 'report';
+export const REPORTS = {
+  gate: 'Gate is locked',
+  closed: 'Track or road is closed',
+  blocked: 'Can\u2019t get through',
+  parking: 'Parking is gone or not allowed',
+  details: 'The map or details are wrong',
+  other: 'Something else'
+};
+export const REPORT_MAX = 140;
+
+/** A clean report. No place, name or account goes in it. Null when it says nothing. */
+export function makeReport({ id, spotId, what, name, seenOn }) {
+  const note = typeof name === 'string' ? name.replace(/\s+/g, ' ').trim().slice(0, REPORT_MAX) : '';
+  if (!Object.hasOwn(REPORTS, what) || (what === 'other' && !note)) return null;
+  return { id, spotId, kind: REPORT, what, ...(note ? { name: note } : {}), seenOn };
+}
+
 /**
  * Rebuild an edit from outside, keeping only what an edit may hold. Null when
  * it is not usable. Used before showing or approving anything someone sent.
@@ -125,6 +144,7 @@ export function cleanEdit(raw, id, spots) {
     const right = cleanTicks(raw.right);
     return right.length ? { id, spotId: spot.id, kind: CORRECT, seenOn: raw.seenOn, right } : null;
   }
+  if (raw.kind === REPORT) return makeReport({ id, spotId: spot.id, what: raw.what, name: raw.name, seenOn: raw.seenOn });
   if (!Object.hasOwn(KINDS, raw.kind) || typeof raw.name !== 'string') return null;
   const num = (x) => typeof x === 'number' && Number.isFinite(x);
   const road = raw.kind === 'road';

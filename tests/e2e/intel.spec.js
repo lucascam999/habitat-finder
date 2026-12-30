@@ -44,9 +44,19 @@ test('lists every species with search and group filters', async ({ page }) => {
   const snakes = await rows.count();
   expect(snakes).toBeGreaterThan(5);
   expect(snakes).toBeLessThan(total);
-  // All snakes together, each tagged night or day.
-  await expect(page.locator('#tab-intel [data-species-id="bandy-bandy"] .in-when.night')).toHaveText('Night');
-  await expect(page.locator('#tab-intel [data-species-id="red-bellied-black-snake"] .in-when.dusk')).toHaveText('Day');
+  // All snakes together, each with one label for when it is active and its kind said once.
+  const tags = (id) => page.locator(`#tab-intel [data-species-id="${id}"] .in-row-tags`);
+  await expect(tags('bandy-bandy').locator('span')).toHaveText(['Nocturnal', 'Snake']);
+  await expect(tags('red-bellied-black-snake').locator('span')).toHaveText(['Diurnal', 'Snake']);
+  await expect(tags('marsh-snake').locator('span')).toHaveText(['Day and night', 'Snake']);
+  await page.locator('#tab-intel .in-groups').getByRole('button', { name: 'All' }).click();
+  await expect(page.locator('#tab-intel')).not.toContainText(/not a (field )?target/i);
+  // Neither lives near Sydney: a search looks through every species.
+  const search = page.getByRole('searchbox', { name: 'Search species' });
+  await search.fill('olive delma');
+  await expect(tags('olive-delma').locator('span')).toHaveText(['Crepuscular', 'Lizard']);
+  await search.fill('green sea turtle');
+  await expect(tags('green-sea-turtle').locator('span')).toHaveText(['Turtle']); // no source says when
 });
 
 test('a snake says how venomous it is right under its name, and a frog does not', async ({ page }) => {
@@ -92,9 +102,15 @@ test('lookalikes: side by side, open the other one, and back again', async ({ pa
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
-  await pane(page, 'Identify');
+  // The row under the name opens Identify at the comparison.
+  await page.locator('.lk-row').click();
+  await expect(page.locator('.in-tabs').getByRole('button', { name: 'Identify' })).toHaveAttribute('aria-pressed', 'true');
   const card = page.locator('[data-lookalike="dwarf-crowned-snake"]');
-  await expect(card).toHaveAttribute('open', '');
+  await expect(card).toBeInViewport();
+  await expect(card.locator('.lk-ring')).toHaveCount(2);
+  await expect(card.locator('.lk-safe')).toContainText('Both are venomous.');
+  await expect(card.locator('table')).toBeHidden();
+  await card.getByText('More differences').click();
   await expect(card.locator('figure img')).toHaveCount(2);
   await expect(card.locator('thead th').first()).toHaveText('Golden-crowned Snake');
   await expect(card).toContainText('Pink');
@@ -114,6 +130,7 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
   await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
   await expect(page.locator('#tab-intel')).toContainText('How to find it');
+  await expect(page.locator('#tab-intel [data-clean-boots]')).toContainText('chytrid');
   await expect(page.locator('#tab-intel')).toContainText('Best months');
   // Studied facts kept apart from our estimates, and fire response where a study gives one.
   const lives = page.locator('#tab-intel .in-sec', { has: page.getByRole('heading', { name: 'How it lives', includeHidden: true }) });

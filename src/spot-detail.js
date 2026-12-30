@@ -540,6 +540,8 @@ export function renderSpotDetail(root, ctx) {
   if (closed) parts.push(closed);
   const untracked = untrackedNote(spot, tracking);
   if (untracked) parts.push(untracked);
+  // What someone said is wrong here: a lead, dated and unconfirmed.
+  if (ctx.reportCard) parts.push(ctx.reportCard);
   // The night for the colours is the spot's own, as on every list.
   const scores = ctx.scores ? spotScores({ ...ctx.scores, moreList: (items) => speciesChanceList(items, 0, ctx.night, `${items.length} more species`), photosOf: ctx.photosOf, onOpenSpecies: ctx.onOpenSpecies }) : null;
   if (scores) parts.push(scores);

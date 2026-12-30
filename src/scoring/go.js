@@ -47,7 +47,7 @@ export function goLevel(pct, vetoed = false, unit = 'night') {
   const level = Math.min(vetoed ? BANDS.length - 2 : BANDS.length - 1, BANDS.filter((b) => p >= b.fromPercentile).length - 1);
   // Rounded down: 85 is better than 8 in 10, never 9 in 10 (that is Definitely go).
   const tens = p >= 95 ? 10 : Math.floor(p / 10 + 1e-9);
-  const why = (tens >= 10 ? `Among the best ${unit}s of the year` : `Better than ${tens} in 10 ${unit}s`)
+  const why = (tens >= 10 ? `Among the best ${unit}s of the year` : tens === 0 ? `Worse than 9 in 10 ${unit}s` : `Better than ${tens} in 10 ${unit}s`)
     + (vetoed ? `. Over a safety limit (gusts, storm, ${unit === 'day' ? 'extreme heat ' : ''}or heavy rain): going out is not advised` : '');
   if (vetoed) return { level, word: BANDS[level].word, fill: p / 100, pct: p, warn: true, why };
   return { level, word: BANDS[level].word, fill: p / 100, pct: p, why };

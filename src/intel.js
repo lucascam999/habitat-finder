@@ -9,9 +9,10 @@
 import { onReturn } from './away.js';
 import { frogMatcher, frogidRows, readFrogid } from './frogid.js';
 import { photoGallery, photoUrl } from './species-photos.js';
-import { lookalikeCards } from './lookalikes.js';
+import { lookalikeCards, lookalikeRow } from './lookalikes.js';
+import { CLEAN_BOOTS } from './cautions.js';
 import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
-import { FIRST_AID, allSources, longestFang, venomGuide, venomNote } from './venom.js';
+import { allSources, longestFang, venomGuide, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear } from './species-range.js';
 import { rangeBox } from './range-map.js';
@@ -37,15 +38,18 @@ import { LOGGED_WINDOW } from './scoring/day.js';
 import { RIGHT, WRONG, fitOf, loadWalkWeather, tally, walkRows } from './walk-conditions.js';
 
 // Browse by animal type (Lucas's pick, 19 Dec): all snakes together, with a
-// night or day tag on each species instead of a separate tab.
+// nocturnal or diurnal tag on each species instead of a separate tab.
 /** Spots listed on a species page before the fold. */
 const NEAREST = 8;
 const GROUPS = [['all', 'All'], ['frog', 'Frogs'], ['snake', 'Snakes'], ['lizard', 'Lizards'], ['turtle', 'Turtles']];
-const TAXON = { frog: 'Frog', snake: 'Snake', lizard: 'Lizard', turtle: 'Turtle' };
-const ACTIVITY = { nocturnal: 'nocturnal', crepuscular: 'dusk and dawn', diurnal: 'by day' };
+const TAXON = { frog: 'Frog', snake: 'Snake', lizard: 'Lizard', turtle: 'Turtle', crocodile: 'Crocodile' };
+// The proper word on the label, and what it means on the species page (Lucas, 30 Dec 2026).
+const ACTIVITY = { nocturnal: ['Nocturnal', 'active at night'], crepuscular: ['Crepuscular', 'active around dusk and dawn'], diurnal: ['Diurnal', 'active by day'], 'day-and-night': ['Day and night', 'active at both'] };
+/** Which of those a species gets, or none when no source says. `activity` only picks its scoring group. */
+export const activeWhen = (sp) => (sp.activeWhen === 'unknown' ? null : sp.activeWhen || sp.activity);
 const METHOD = {
   'spotlight-walk': 'Spotlight walk', listen: 'Listen', 'dusk-scan': 'Dusk scan', 'road-cruise': 'Road cruise',
-  'creek-search': 'Creek search', 'rock-wall': 'Rock wall scan', 'not-a-field-target': 'Not a field target'
+  'creek-search': 'Creek search', 'rock-wall': 'Rock wall scan'
 };
 const ZONE = { 'wet-forest-gully': 'Wet forest / gully', 'woodland-ridge': 'Woodland / ridge', 'heath-rock': 'Heath and rock', 'wetland-creek': 'Wetland / creek', 'grassy-woodland': 'Grassy woodland / grassland', 'mallee-woodland': 'Mallee / dry inland woodland', 'saltbush-mulga': 'Saltbush / mulga', spinifex: 'Spinifex' };
 // Plain names for the families in the list (sort by family).
@@ -481,10 +485,8 @@ export function renderIntel(root, data, ctx = {}) {
 
   function row(sp) {
     const p = profiles.get(sp.id);
-    const tags = [TAXON[sp.taxon] || sp.group, ACTIVITY[sp.activity]];
-    const when = sp.group === 'dusk' ? 'dusk' : 'night';
-    const notTarget = (p?.how?.methods || []).includes('not-a-field-target');
-    if (notTarget) tags.push('not a target');
+    const when = activeWhen(sp);
+    const tags = [TAXON[sp.taxon] || sp.group, ...(when ? [ACTIVITY[when][0].toLowerCase()] : [])];
     const status = [targets.has(sp.id) ? 'your target' : null, life.has(sp.id) ? (life.get(sp.id).seen ? 'on your life list' : 'heard only') : null, LEVEL_NAME[levelOf(sp)]?.toLowerCase()].filter(Boolean);
     const btn = el('button', { type: 'button', class: 'in-row', 'data-species-id': sp.id, 'aria-label': `${sp.commonName}, ${tags.join(', ')}${status.length ? `, ${status.join(', ')}` : ''}. Open overview.` },
       thumb(sp, photosFor.get(sp.id)?.[0]),
@@ -495,9 +497,8 @@ export function renderIntel(root, data, ctx = {}) {
           statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp.scientificName),
         el('span', { class: 'in-row-tags' },
-          el('span', { class: `in-when ${when}` }, when === 'dusk' ? (sp.activity === 'crepuscular' ? 'Dusk' : 'Day') : 'Night'),
-          notTarget ? el('span', { class: 'in-when nt' }, 'Not a target') : null,
-          el('span', { class: 'meta' }, tags.slice(0, 2).join(' · ')),
+          when ? el('span', { class: `in-when ${when}` }, ACTIVITY[when][0]) : null,
+          el('span', { class: 'meta' }, tags[0]),
           (state.sort === 'rare' || state.sort === 'common') && localCounts ? el('span', { class: 'meta in-recs' }, `${localCounts.counts[sp.id] || 0} local records`) : null),
         monthStrip(stageOf(sp.id), nowMonth)));
     btn.addEventListener('click', () => open(sp.id));
@@ -747,9 +748,9 @@ export function renderIntel(root, data, ctx = {}) {
     const facts = el('div', { class: 'in-facts' });
     const fact = (value, label) => value && facts.append(el('div', {}, el('b', {}, value), el('span', {}, label)));
     fact(shortSize(p.identification?.size), /^[^(;.]*snout/.test(p.identification?.size || '') ? 'body length' : 'size');
-    fact({ nocturnal: 'Night', crepuscular: 'Dusk', diurnal: 'Day' }[sp.activity], sp.activity === 'diurnal' ? 'by day only' : 'active');
+    if (activeWhen(sp)) fact(...ACTIVITY[activeWhen(sp)]);
     fact(p.triggers?.rain ? 'Rain' : null, p.triggers?.rain);
-    fact(TAXON[sp.taxon], sp.group === 'dusk' ? 'day group' : `${sp.group} group`);
+    fact(TAXON[sp.taxon], 'kind of animal');
     const stage = stageOf(id);
     const months = stage ? section('Best months', monthStrip(stage, nowMonth, { large: true }),
       el('p', { class: 'meta' }, `${seasonSource(baseOf.get(id), regionNow())} The scores use the same curve.`)) : null;
@@ -772,8 +773,9 @@ export function renderIntel(root, data, ctx = {}) {
     const tips = speciesTips(id, data['field-tips'], { weather, day: byDay, place: ctx.getStart?.()?.label });
     // Some day-group lizards are also out around dark.
     const whenNow = sp.activity === 'nocturnal' ? 'tonight' : sp.activity === 'diurnal' ? 'today' : 'today or tonight';
-    const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open });
-    const methods = (p.how?.methods || []).length ? el('div', { class: 'in-tags' }, ...p.how.methods.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
+    const pairs = lookalikeCards(sp, data.lookalikes, { byId, photosFor, open, venomOf: (other) => profiles.get(other)?.venom?.level });
+    const ways = (p.how?.methods || []).filter((m) => m !== 'not-a-field-target');
+    const methods = ways.length ? el('div', { class: 'in-tags' }, ...ways.map((m) => el('span', { class: 'chip' }, METHOD[m] || m))) : null;
     const zones = (p.where?.zones || []).length ? el('div', { class: 'in-tags' }, ...p.where.zones.map((z) => el('span', { class: 'chip' }, el('i', { class: 'sw', style: `background: var(--zone-${z})` }), ZONE[z] || z))) : null;
     const guide = venomGuide(id, data['venom-guide']);
     const venomPart = guide && section('Venom and fangs', ...venomAndFangs(id, guide));
@@ -793,7 +795,8 @@ export function renderIntel(root, data, ctx = {}) {
       ['find', 'Find it', [
         ...(tips?.look ? [
           section(`Where to look ${whenNow}`, tips.weather && el('p', { class: 'meta' }, tips.weather), tips.look),
-          section('How to find it', methods, tips.spot)
+          section('How to find it', methods, tips.spot),
+          sp.taxon === 'frog' ? section('Clean boots', el('p', { 'data-clean-boots': '' }, `${CLEAN_BOOTS.text} `, el('a', { href: CLEAN_BOOTS.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'))) : null
         ] : [section('How to find it', methods, para(p.how?.text))]),
         section('Where', zones, para(p.where?.text), p.where?.microhabitat ? el('p', { class: 'meta' }, `Microhabitat: ${p.where.microhabitat}`) : null),
         section('Spots that suit it', spotList, spotRest),
@@ -843,17 +846,26 @@ export function renderIntel(root, data, ctx = {}) {
       head.focus({ preventScroll: true });
       venomPart.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
+    const alike = lookalikeRow(sp, data.lookalikes, { byId, photosFor, go: () => {
+      show('identify');
+      const part = pairs[0].closest('.in-sec');
+      part.classList.add('in-alike');
+      const head = part.querySelector('h3');
+      head.tabIndex = -1;
+      head.focus({ preventScroll: true });
+      part.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    } });
     const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
       el('p', {}, el('b', {}, v.title)),
       el('p', {}, el('b', {}, 'A bite: '), v.bite),
-      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('a', { href: FIRST_AID.url, target: '_blank', rel: 'noopener' }, 'First aid steps')), more);
+      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('button', { type: 'button', class: 'sb-link', 'data-snakebite': '' }, 'First aid steps')), more);
     return [
       back,
       hero, noPhotos,
       el('div', { class: 'in-title' },
         el('div', { class: 'in-name' }, el('h2', { tabindex: '-1' }, sp.commonName), statusTag(sp)),
         el('div', { class: 'meta' }, el('i', {}, sp.scientificName), levelOf(sp) ? ` · ${LEVEL_NAME[levelOf(sp)]}` : '')),
-      venom,
+      alike, venom,
       el('div', { class: 'in-actions' }, targetBtn),
       lifeLine,
       para(p.summary) && el('p', { class: 'in-summary' }, p.summary),
