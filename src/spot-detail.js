@@ -12,7 +12,7 @@ import { outByMin, sydneyDst } from './gate-hours.js';
 import { dayText } from './sydney-time.js';
 import { roadInNote } from './road-in.js';
 import { crocodileWarning } from './crocodiles.js';
-import { CLEAN_BOOTS, cautionsFor, needsCleanBoots } from './cautions.js';
+import { cautionsFor } from './cautions.js';
 import { hasLines } from './route-lines.js';
 import { directionsUrl, pinUrl, routeMapUrl } from './google-maps.js';
 import { kmBetween } from './data.js';
@@ -532,9 +532,6 @@ export function renderSpotDetail(root, ctx) {
   if (pollution?.warning && spot.route.kind !== 'public-road') parts.push(el('div', { class: 'gate-warn note', role: 'note', 'data-pollution': '' },
     el('div', { class: 'gate-title' }, 'Water may be polluted'),
     el('div', {}, pollution.warning)));
-  // Out in the open, not in How to herp it, which starts folded.
-  if (needsCleanBoots(spot)) parts.push(el('div', { class: 'gate-warn note plain', role: 'note', 'data-clean-boots': '' },
-    el('div', {}, el('b', {}, 'Clean boots. '), `${CLEAN_BOOTS.text} `, el('a', { href: CLEAN_BOOTS.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'))));
   const closed = closureNote(ctx.closure, ctx.tracking ? ctx.tracking.checked : ctx.alertsChecked, true);
   const tracking = ctx.tracking ?? null;
   const stale = tracking?.tracked ? staleAlertsNote(tracking.checked, ctx.today, stateOf(spot).closures.who)
