@@ -11,11 +11,12 @@ where each number in blend() comes from. Each is read as the web service reads
 it: same grid square, same height correction, same rounding. ECMWF must be
 there; without one of the others the average is of the rest.
 
-  python3 -I scripts/forecast/open_data.py <places.json> <out.json> [--unless <run>]
+  python3 -I scripts/forecast/open_data.py <places.json> <out.json> [--unless <run>] [--past <days>]
 
 places.json: {"-33.652,151.256": 123 or null}, the height the web service gave
 for that spot, or null to look it up. out.json: {"run", "places": {key: answer}}.
 --unless: stop with nothing written when the newest model runs are still these.
+--past: days before today to read (10 without it).
 
 weather_code is not in the files. The storm check brings it (forecast-feed.mjs).
 """
@@ -209,7 +210,7 @@ def runs_of(infos):
     return ' '.join(started_at(infos[m]).strftime('%Y-%m-%dT%H:%MZ') if m in infos else 'none' for m in MODELS)
 
 
-def main(places_file, out_file, unless=None):
+def main(places_file, out_file, unless=None, past_days=PAST_DAYS):
     import fsspec
     import numpy as np
     import omfiles
@@ -257,8 +258,8 @@ def main(places_file, out_file, unless=None):
     places = json.load(open(places_file))
     offset = int(now.astimezone(ZoneInfo(ZONE)).utcoffset().total_seconds())
     today = (now + timedelta(seconds=offset)).replace(hour=0, minute=0, second=0, microsecond=0, tzinfo=None)
-    first = today - timedelta(days=PAST_DAYS)
-    hours = 24 * (PAST_DAYS + AHEAD_DAYS)
+    first = today - timedelta(days=past_days)
+    hours = 24 * (past_days + AHEAD_DAYS)
     labels = [(first + timedelta(hours=i)).strftime('%Y-%m-%dT%H:%M') for i in range(hours)]
     start = int((first - datetime(1970, 1, 1)).total_seconds() - offset) // 3600
     # Every second run of ECMWF and the Met Office stops short of seven days. The files then still hold
@@ -366,4 +367,5 @@ def main(places_file, out_file, unless=None):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    main(args[0], args[1], args[args.index('--unless') + 1] if '--unless' in args else None)
+    option = lambda name, other: args[args.index(name) + 1] if name in args else other
+    main(args[0], args[1], option('--unless', None), int(option('--past', PAST_DAYS)))

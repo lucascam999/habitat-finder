@@ -40,11 +40,11 @@ async function made(page) {
   const spot = spots.find((s) => s.name === 'The Duckhole');
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
   const day = new Date(Date.parse(`${today}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
-  const one = (s) => ({ s: [s], w: [[21, 76, 35, 0]] });
-  return { schemaVersion: 1, savedAt: new Date().toISOString(), scale: 'made up', since: day, days: [day], spots: { [spot.id]: { night: one(83), day: one(47) } } };
+  const one = (s, ks) => ({ s: [s], b: [null], w: [[21, 76, 35, 0]], ks: [ks], kb: [null] });
+  return { schemaVersion: 1, savedAt: new Date().toISOString(), scale: 'made up', since: day, days: [day], spots: { [spot.id]: { night: one(83, [70, 60, 52]), day: one(47, [null, 44, 31]) } } };
 }
 
-test('recently: opens to a row a night, follows Day and Night, and stays open', async ({ page }) => {
+test('recently: opens to a row a night, follows Day and Night and the animal picked, and stays open', async ({ page }) => {
   const errors = await openToday(page, await made(page));
   const card = page.locator('[data-recently]');
   await expect(card.locator('.l7-row').first()).toBeHidden();
@@ -55,16 +55,18 @@ test('recently: opens to a row a night, follows Day and Night, and stays open', 
   })).toBe(true);
   await card.locator('summary').click();
   await expect(card.locator('.l7-row')).toHaveCount(7);
-  await expect(card.locator('.l7-row').first()).toContainText('Top score 83/100, The Duckhole');
+  await expect(card.locator('.l7-row').first()).toContainText('Night score 83/100, The Duckhole');
   await expect(card.locator('.l7-row').first()).toContainText('still coming in');
   await expect(card.locator('.l7-score')).toHaveCount(1);
   await page.locator('#tab-tonight [data-when="day"]').click();
   await expect(page.locator('[data-recently="day"]')).toHaveAttribute('open', '');
-  await expect(page.locator('[data-recently="day"] .l7-row').first()).toContainText('Top score 47/100');
-  // Kept scores are for every animal, so a filter leaves them out.
+  await expect(page.locator('[data-recently="day"] .l7-row').first()).toContainText('Day score 47/100');
+  // The score follows the kind of animal picked (Lucas, 30 Dec 2026).
   await page.locator('#tab-tonight [data-pick="snakes"]').click();
-  await expect(page.locator('[data-recently] .l7-score')).toHaveCount(0);
-  await expect(page.locator('[data-recently]')).toContainText('Top scores show with every animal on');
+  await expect(page.locator('[data-recently] .l7-row').first()).toContainText('Day snake score 31/100');
+  await page.locator('#tab-tonight [data-when="night"]').click();
+  await page.locator('#tab-tonight [data-pick="frogs"]').click();
+  await expect(page.locator('[data-recently] .l7-row').first()).toContainText('Night frog score 70/100');
   expect(errors).toEqual([]);
 });
 
