@@ -34,6 +34,9 @@ const SPARE_MOST = 180; // dots: a laptop's screen has room enough in this
 const STRETCH = [0.7, 1.45]; // how far a pinch may shrink or enlarge what is laid out before it is laid out again
 const RELAY_MS = 150; // while moving, what has just been painted is laid out no more often than this
 const FLOOR = 8; // squares this far out are few and always kept, with a wide edge: whatever else is still coming, there is something to show
+const LOST_MS = 5000; // between looks at whether an iPhone still has the pictures, and at least this long between starting over
+// Only Apple's phones know this property, and only they lose pictures without saying so: nobody else pays for the look.
+const APPLE = CSS.supports('-webkit-touch-callout', 'none');
 const KEEP_MB = (globalThis.navigator?.deviceMemory ?? 8) >= 6 ? 300 : 150;
 
 /** A numbered pin, a plain dot, the distance on the ring or the start point. Not the ring: a circle is a dot to Leaflet too. */
@@ -68,6 +71,13 @@ function painting(store, lane) {
     mine.away = true;
   } catch { giveUp(); }
   mine.paint = (job) => (worker ? new Promise((resolve, reject) => { waiting.set(++n, { job, resolve, reject }); worker.postMessage({ id: n, job }); }) : paintHere(job));
+  /** Never used again: what it was asked for comes back empty. */
+  mine.stop = () => {
+    worker?.terminate();
+    if (lanes[lane] === mine) delete lanes[lane];
+    for (const { resolve } of waiting.values()) resolve(null);
+    waiting.clear();
+  };
   mine.setHabitat = (from) => { habitat = from; here?.setHabitat(from); worker?.postMessage({ habitat: from }); };
   return mine;
 }
@@ -370,6 +380,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
       // Not the habitat colours: one square that far out needs the shapes of half the country (116 files on opening, 28 Dec 2026).
       if (!moving() && sort === 'map') for (const up of [4, 6]) if (at - up >= 4) add(sort, cover(view, at - up, 0.5), false);
     }
+    if (!moving() && lost()) { startOver(); return; }
     if (!moving() && !queue.map.length && !going.size) rest(view);
     ready(seen, bushes);
     // One clock for all of them: each used to set its own over the last, and a square could wait for a touch that never came.
@@ -377,6 +388,45 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     run();
   }
   const planSoon = (ms = PLAN_MS) => { pause ??= setTimeout(plan, ms); };
+
+  // --- When the phone has lost the pictures ---------------------------------
+
+  const proof = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const empty = (picture) => {
+    proof.clearRect(0, 0, 1, 1);
+    try { proof.drawImage(picture, 0, 0, 1, 1, 0, 0, 1, 1); } catch { return true; }
+    const [r, g, b] = proof.getImageData(0, 0, 1, 1).data;
+    return !(r || g || b); // nothing on our map is quite black
+  };
+  let [begun, starts] = [-Infinity, 0];
+  /**
+   * An iPhone short of room stops the part of Safari that draws and starts it again: every picture is then empty, and
+   * the map was black until the page was opened anew (30 Dec 2026). The ground covers a whole square, so one dot tells.
+   */
+  function lost() {
+    if (!APPLE || gone || covered() || document.hidden || performance.now() - begun < LOST_MS * 2 ** Math.min(starts, 5)) return false;
+    let oldest = null;
+    for (const q of squares.values()) if (q.pictures?.under) { oldest = q.pictures.under; break; }
+    if ((oldest && empty(oldest)) || (laid && !abroad && canvas.ground.width && empty(canvas.ground))) return true;
+    return false;
+  }
+  /** Everything painted again, by new painters: what the old ones hold is lost too. */
+  function startOver() {
+    begun = performance.now();
+    starts++;
+    for (const q of squares.values()) for (const p of Object.values(q.pictures ?? {})) p.close?.();
+    squares.clear();
+    going.clear();
+    for (const lane of LANES) { brushes[lane].stop(); brushes[lane] = painting(store, lane); busy[lane] = 0; }
+    names?.sheet?.close?.();
+    [names, laid, laidNames, bushKey] = [null, null, null, ''];
+    for (const [name] of PANES) canvas[name].width = 0; // a new sheet, its colours too
+    made++;
+    recolour();
+    settled();
+  }
+  const restored = () => { if (!gone && performance.now() - begun > 1000) startOver(); }; // each canvas says so
+  const check = () => { if (lost()) startOver(); };
 
   let rested = '';
   /** All there: fetch what zooming in will need. */
@@ -427,9 +477,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const lane = laneOf(sort);
     const job = sort === 'bush' ? { sort: 'bush', zoom: z, x: kx, y: ky, ratio: Math.min(ratio.bush, dots) }
       : { sort: 'square', zoom: z, x: kx, y: ky, ...style(), ratio: { under: Math.min(ratio.under, dots), over: Math.min(ratio.over, dots) }, patience: was?.late ? 6000 : PATIENCE_MS };
-    let done = await brushes[lane].paint(job).catch((err) => { console.warn(`background map: ${err.message}`); return { pictures: {}, late: true }; });
+    const brush = brushes[lane];
+    let done = await brush.paint(job).catch((err) => { console.warn(`background map: ${err.message}`); return { pictures: {}, late: true }; });
     // A busy iPhone hands back an empty picture. Counted as painted, it stopped the ones behind it and left the map blank (30 Dec 2026).
     if (done && Object.values(done.pictures).some((p) => !p)) done = { pictures: {}, late: true };
+    if (brushes[lane] !== brush) return; // started over meanwhile
     busy[lane]--;
     if (going.get(name) === now) going.delete(name);
     if (gone) return;
@@ -560,6 +612,9 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   const events = { move: follow, zoom: follow, viewreset: follow, zoomanim: animate, moveend: settled, zoomend: settled, resize: afresh, 'layeradd layerremove': onPin };
   for (const [name, run_] of Object.entries(events)) map.on(name, run_);
   window.addEventListener('online', afresh);
+  for (const name of ['visibilitychange', 'pageshow']) window.addEventListener(name, check, true);
+  for (const [name] of PANES) canvas[name].addEventListener('contextrestored', restored);
+  const watch = APPLE ? setInterval(check, LOST_MS) : null;
   if (!brushes.map.away) document.fonts?.ready.then(() => namesSoon());
   box.classList.add('own-ground');
   onGaps(false);
@@ -583,12 +638,14 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     redraw() { made++; recolour(); settled(); },
     place() { place(true); planSoon(); },
     /** Another screen went from over the map. */
-    shown() { if (stale && !covered()) place(true); },
+    shown() { check(); if (stale && !covered()) place(true); },
     recolour,
     remove() {
       gone = true;
       cancelAnimationFrame(asked);
       cancelAnimationFrame(frame);
+      clearInterval(watch);
+      for (const name of ['visibilitychange', 'pageshow']) window.removeEventListener(name, check, true);
       for (const t of [pause, namesPause, retry, pinned]) clearTimeout(t);
       for (const [name, run_] of Object.entries(events)) map.off(name, run_);
       window.removeEventListener('online', afresh);

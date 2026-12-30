@@ -134,6 +134,7 @@ export function painter(store) {
   function blank(side) {
     let g = spare.get(side);
     if (!g) spare.set(side, g = makeCanvas(side, side).getContext('2d', OFF_CHIP));
+    g.reset?.(); // its colours too: an iPhone that lost the canvas took the last one as still set, and water came out black
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.globalAlpha = 1;
     g.clearRect(0, 0, side, side);

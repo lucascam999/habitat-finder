@@ -1,11 +1,12 @@
 // Goes through the site in Safari on the simulated iPhone, with real touches,
 // and keeps a picture and a few measurements of each screen. It judges little:
-// look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder>
+// look at the pictures. Usage: node app/test/safari.mjs <address> <simulator id> <folder> [graphics]
+// graphics: only the map, before and after the part of Safari that draws is stopped, as iOS does when short of room.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 
-const [url, sim, out] = process.argv.slice(2);
+const [url, sim, out, only] = process.argv.slice(2);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const note = (o) => { console.log(JSON.stringify(o)); appendFileSync(`${out}/notes.jsonl`, `${JSON.stringify(o)}\n`); };
 // Not fetch: it gives up after 5 minutes, and a borrowed Mac can take longer to start.
@@ -154,6 +155,22 @@ try {
     if (await find('#welcome')) { note({ missed: 'the suburb' }); await js(`document.querySelector('#welcome .place-results button').click()`); }
   }, 8000);
   note({ start: await js('return document.getElementById("place-btn").textContent') });
+  if (only === 'graphics') {
+    const lose = () => { try { execFileSync('pkill', ['-f', 'com.apple.WebKit.GPU']); note({ stopped: new Date().toISOString() }); } catch { note({ missed: 'nothing to stop' }); } };
+    await wait(20000);
+    await shot('map-before');
+    await step('lost-no-touch', async () => lose(), 40000);
+    await step('lost-panned', () => drag(200, 420, 120, 330), 10000);
+    await step('lost-zoomed', () => pinch(195, 330, 130, 40, 250), 25000);
+    await step('lost-under-a-spot', async () => { await tap('.hf-spot', '^\\s*[1-9]'); await wait(15000); lose(); }, 30000);
+    await step('back-to-map', () => js('history.back()'), 30000);
+    await step('lost-behind-another-app', async () => {
+      execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.Preferences']); await wait(8000); lose(); await wait(4000);
+      execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.mobilesafari']);
+    }, 40000);
+    await step('zoomed-in', () => pinch(195, 330, 40, 130), 25000);
+    note({ seen: await js('return window.__seen') });
+  } else {
   await step('map-spot', () => tap('.hf-spot', '^\\s*[1-9]'), 6000);
   for (const i of [1, 2, 3]) await step(`spot-down-${i}`, async () => { await drag(190, 620, 190, 480, 250); await drag(190, 620, 190, 200, 250); }, 1500);
   await step('back-from-spot', () => js('history.back()'), 3000);
@@ -197,6 +214,7 @@ try {
   await native(async () => { await call('POST', `${S}/execute/sync`, { script: 'mobile: activateApp', args: [{ bundleId: 'com.apple.springboard' }] }); await wait(2000); await press('Herp Finder'); });
   await wait(40000);
   await photo('home-opened'); // a page of its own: only its picture can be had
+  }
 } finally {
   writeFileSync(`${out}/console.json`, JSON.stringify(await call('POST', `${S}/se/log`, { type: 'safariConsole' }).catch((e) => e.message), null, 1));
   await call('DELETE', S).catch(() => {});
