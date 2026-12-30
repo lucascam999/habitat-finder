@@ -134,7 +134,7 @@ Walks and cruises now share one top list, and no cruise made the top 10 near Syd
 | [Outeiral 2005](https://tede2.pucrs.br/tede2/bitstream/tede/300/1/397522.pdf), hills, southern Brazil | 0.067 (29 snakes) | 0.038 (80) | 1.8 |
 | [Flesch et al. 2007](https://pubs.usgs.gov/of/2007/1296/of2007-1296.pdf), desert, Arizona | 0.56 (22) | 0.26 or 0.50 | 1.1 to 2.5 |
 | [Hartmann et al. 2009](https://labvert.ib.usp.br/snake-assemblage-picinguaba.pdf), rainforest, Brazil | 0.3 to 0.4 | 0.11 | about 3 (up to 3.6) |
-| [Persons et al. 2006](https://npshistory.com/publications/manz/ofr-2006-1232.pdf), desert, California | 0.050 (4) | 0.021 to 0.028 (3 or 4) | about 2 |
+| [Persons et al. 2006](https://npshistory.com/publications/manz/ofr-2006-1232.pdf), desert, California (read in full 30 Dec 2026) | 0.050 (4, 1 dead) | 0.028 (4, all on daytime lizard counts) | 1.8 |
 | [Powell et al. 2006](https://pubs.usgs.gov/of/2005/1187/of2005-1187.pdf), river canyon, New Mexico | 0.085 (3) | 0.18 (about 20) | 0.5 |
 
 - **Why it stays at 1.5.** The rates are our sums from each study's totals. Their average (geometric, taking the middle of each range) is about 1.5, or about 2 without the river canyon. It is still an **estimate**: the counts are small, many walks were by day while most drives were at night, some road-killed snakes are in the car counts, hours are counted per person in some and not in others, and none of it is Australian.
