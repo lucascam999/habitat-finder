@@ -9,8 +9,8 @@ const [url, sim, out] = process.argv.slice(2);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const note = (o) => { console.log(JSON.stringify(o)); appendFileSync(`${out}/notes.jsonl`, `${JSON.stringify(o)}\n`); };
 // Not fetch: it gives up after 5 minutes, and a borrowed Mac can take longer to start.
-const call = (method, path, body) => new Promise((done, fail) => {
-  const req = request({ host: '127.0.0.1', port: 5555, method, path, headers: { 'content-type': 'application/json' }, timeout: path === '/session' ? 1500000 : 120000 }, (res) => {
+const call = (method, path, body, ms = 120000) => new Promise((done, fail) => {
+  const req = request({ host: '127.0.0.1', port: 5555, method, path, headers: { 'content-type': 'application/json' }, timeout: path === '/session' ? 1500000 : ms }, (res) => {
     let text = '';
     res.setEncoding('utf8').on('data', (d) => { text += d; }).on('end', () => {
       const { value } = JSON.parse(text);
@@ -24,9 +24,13 @@ const { sessionId, capabilities } = await call('POST', '/session', { capabilitie
 note({ capabilities });
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const S = `/session/${sessionId}`;
-const js = (script, ...args) => call('POST', `${S}/execute/sync`, { script, args });
+// A slow Mac sometimes loses an answer: ask once more.
+const js = async (script, ...args) => { const ask = () => call('POST', `${S}/execute/sync`, { script, args }, 45000); try { return await ask(); } catch (e) { if (e.message !== 'no answer') throw e; note({ askedAgain: script.trim().slice(0, 40) }); return ask(); } };
 /** The first one on screen that matches, by its words when given. */
-const find = (css, text) => js(`return [...document.querySelectorAll(arguments[0])].find((n) => n.getClientRects().length && (!arguments[1] || new RegExp(arguments[1], 'i').test(n.textContent + ' ' + (n.getAttribute('aria-label') || ''))))`, css, text ?? null);
+const find = (css, text) => js(`
+  const all = [...document.querySelectorAll(arguments[0])].filter((n) => n.getClientRects().length && (!arguments[1] || new RegExp(arguments[1], 'i').test(n.textContent + ' ' + (n.getAttribute('aria-label') || ''))));
+  // One that can be tapped where it is, before one that is off screen or covered.
+  return all.find((n) => { const r = n.getBoundingClientRect(); return n.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }) ?? all[0];`, css, text ?? null);
 const touch = (id, ...actions) => ({ type: 'pointer', id, parameters: { pointerType: 'touch' }, actions });
 const at = (x, y, duration = 0) => ({ type: 'pointerMove', duration, x: Math.round(x), y: Math.round(y) });
 const down = { type: 'pointerDown', button: 0 };
@@ -76,7 +80,7 @@ async function tap(css, text) {
   const [x, y] = await js(`
     const n = arguments[0]; let r = n.getBoundingClientRect();
     if (r.top < 130 || r.bottom > innerHeight - 100) { if (!n.closest('.dock, .topbar, .leaflet-container')) n.scrollIntoView({ block: 'center' }); r = n.getBoundingClientRect(); }
-    const v = visualViewport; return [(r.left + r.width / 2 - v.offsetLeft) * v.scale, (r.top + r.height / 2 - v.offsetTop) * v.scale];`, el);
+    const k = visualViewport.scale; return [(r.left + r.width / 2) * k, (r.top + r.height / 2) * k];`, el);
   await wait(300);
   await act(touch('a', at(x, y + top), down, hold(70), up));
   await wait(1200);
@@ -86,7 +90,6 @@ async function type(css, words) {
   await call('POST', `${S}/element/${el[ELEMENT]}/value`, { text: words });
   await wait(2500);
 }
-const drag0 = (x, y, x2, y2) => call('POST', `${S}/actions`, { actions: [touch('a', at(x, y), down, at(x2, y2, 300), up)] });
 const drag = (x, y, x2, y2, ms = 300) => act(touch('a', at(x, y), down, at(x2, y2, ms), up));
 const pinch = (x, y, from, to, ms = 400) => act(touch('a', at(x - from, y), down, at(x - to, y, ms), up), touch('b', at(x + from, y), down, at(x + to, y, ms), up));
 
@@ -119,10 +122,12 @@ const listen = () => js(`
   addEventListener('error', (e) => add('error ' + (e.message || e.target?.src || e.target?.href)), true);
   addEventListener('unhandledrejection', (e) => add('rejection ' + (e.reason?.message || e.reason)));
   for (const k of ['error', 'warn']) { const was = console[k]; console[k] = (...a) => { add(k + ' ' + a.map((x) => x?.message || x).join(' ')); was.apply(console, a); }; }`);
+// Until it is live: this branch's own rule for text boxes, so the page is as it will be.
+const RULE = /@supports \(-webkit-touch-callout[\s\S]*?\n}/.exec(readFileSync('src/polish.css', 'utf8'))[0];
 async function openPage(address) {
   const from = Date.now();
   await call('POST', `${S}/url`, { url: address });
-  for (let i = 0; i < 40; i += 1) { try { if (await js('return location.protocol !== "about:"')) { await listen(); break; } } catch { /* not there yet */ } await wait(100); }
+  for (let i = 0; i < 40; i += 1) { try { if (await js('return location.protocol !== "about:"')) { await listen(); await js(`const rule = document.createElement('style'); rule.textContent = arguments[0]; document.head.append(rule)`, RULE); break; } } catch { /* not there yet */ } await wait(100); }
   for (let i = 0; i < 180; i += 1) { if (await js('return document.body?.dataset.ready === "true"').catch(() => false)) break; await wait(500); }
   note({ ready: await js('return document.body?.dataset.ready ?? null'), ms: Date.now() - from });
 }
@@ -135,36 +140,38 @@ try {
   await measure();
   note({ has: await js(`return { ua: navigator.userAgent, worker: 'serviceWorker' in navigator, offscreen: typeof OffscreenCanvas, wake: 'wakeLock' in navigator, share: typeof navigator.share, unzip: typeof DecompressionStream, geo: 'geolocation' in navigator, watcher: typeof CloseWatcher, idle: typeof requestIdleCallback, insets: getComputedStyle(document.body, '::before').height }`) });
   await step('welcome-typing', async () => { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); });
-  await step('welcome-picked', () => tap('#welcome button', 'Katoomba'), 6000);
-  await step('today', () => tab('tonight'), 8000);
+  await step('welcome-picked', async () => {
+    await tap('#welcome button', 'Katoomba, New');
+    if (await find('#welcome')) { note({ missed: 'the suburb' }); await js(`document.querySelector('#welcome .place-results button').click()`); }
+  }, 8000);
+  note({ start: await js('return document.getElementById("place-btn").textContent') });
+  await step('map-panned', async () => { await drag(200, 420, 120, 330); await drag(200, 330, 260, 280, 120); }, 3000);
+  await step('map-zoomed-in', async () => { for (let i = 0; i < 3; i += 1) { await pinch(195, 330, 40, 130); await wait(600); } }, 6000);
+  await step('map-zoomed-out', async () => { for (let i = 0; i < 3; i += 1) { await pinch(195, 330, 130, 40, 250); await wait(400); } }, 6000);
+  await step('map-spot', () => tap('.hf-spot', '^\\s*[1-9]'), 6000);
+  for (const i of [1, 2, 3]) await step(`spot-down-${i}`, async () => { await drag(190, 620, 190, 480, 250); await drag(190, 620, 190, 200, 250); }, 1500);
+  await step('back-from-spot', () => js('history.back()'), 3000);
+  await step('today', () => tab('tonight'), 4000);
   await step('today-scrolled', () => drag(190, 560, 190, 160), 1500);
-  await step('map', () => tab('map'), 8000);
-  await step('map-panned', async () => { await drag(200, 500, 120, 330); await drag(200, 500, 260, 380, 120); }, 3000);
-  await step('map-zoomed-in', async () => { await pinch(195, 420, 40, 140); await wait(800); await pinch(195, 420, 40, 140); await wait(800); await pinch(195, 420, 40, 140); }, 6000);
-  await step('map-zoomed-out', async () => { for (let i = 0; i < 4; i += 1) { await pinch(195, 420, 150, 40, 250); await wait(300); } }, 6000);
-  await step('map-spot', () => tap('.leaflet-marker-icon', '^\\s*1\\b'), 2000);
-  await step('spot', async () => { await tab('tonight'); await tap('#tab-tonight button, #tab-tonight a', 'open spot').catch(async () => { await tap('#tab-tonight .spot-list li button, #tab-tonight .spot-list .name'); await tap('button, a', 'open spot'); }); }, 6000);
-  for (const i of [1, 2, 3, 4]) await step(`spot-down-${i}`, async () => { await drag(190, 640, 190, 140, 250); await drag(190, 640, 190, 140, 250); }, 1200);
-  await step('back-from-spot', () => js('history.back()'), 2500);
+  await step('today-spot', async () => { await tap('#tab-tonight .spot-list summary, #tab-tonight .spot-list .name'); await tap('#tab-tonight .q-open'); }, 5000);
   await step('plan', () => tab('plan'), 5000);
   await step('explore', () => tab('explore'), 5000);
-  await step('explore-region', () => tap('#tab-explore a, #tab-explore button.ex-card, #tab-explore [data-region]'), 4000);
+  await step('explore-region', () => tap('#tab-explore .ex-card'), 5000);
   await step('me', () => tab('me'), 2000);
   await step('me-log', () => tap('[data-me-pane="walks"]'), 2000);
-  await step('me-settings', () => tap('[data-me-pane="settings"], #tab-me button', 'settings'), 2000);
+  await step('me-settings', () => tap('#tab-me button, #tab-log button', 'settings'), 2000);
   await step('intel', () => tab('intel'), 2500);
-  await js(`const rule = document.createElement('style'); rule.textContent = arguments[0]; document.head.append(rule)`, /@supports \(-webkit-touch-callout[\s\S]*?\n}/.exec(readFileSync('src/polish.css', 'utf8'))[0]);
   await step('intel-typing', async () => { await tap('#tab-intel .in-search'); await type('#tab-intel .in-search', 'python'); });
-  await step('intel-species', () => tap('#tab-intel a, #tab-intel li button', 'python'), 4000);
+  await step('intel-species', () => tap('#tab-intel li button, #tab-intel li a, #tab-intel a', 'python'), 4000);
   await step('search', async () => { await tab('tonight'); await tap('#search-btn'); await type('.find-top input', 'Blackheath'); }, 1500);
   await step('search-shut', () => tap('.find-top button'), 1000);
   await step('place', () => tap('#place-btn'), 1500);
-  await step('place-gps', () => tap('[data-start="gps"], [data-start]', 'gps'), 1000);
-  await step('place-gps-answered', () => native(async () => { while (await answer(['Allow While Using App', 'Allow'], 45000)); }), 6000);
+  await step('place-gps', () => tap('[data-start="gps"]'), 1000);
+  await step('place-gps-answered', () => native(async () => { while (await answer(['Allow While Using App', 'Allow'], 40000)); }), 5000);
   note({ start: await js('return document.getElementById("place-btn").textContent') });
   await step('help', () => tap('#help-btn'), 1000);
   await step('help-shut', () => tap('#help .help-x'), 800);
-  await step('offline', () => tap('#offline-btn, .topbar button[aria-label*="ffline"], .topbar button[aria-label*="ownload"]'), 3000);
+  await step('offline', () => tap('#offline-btn'), 4000);
   await step('offline-shut', () => tap('#offline-page .help-x'), 800);
   await step('another-app-and-back', async () => {
     execFileSync('xcrun', ['simctl', 'launch', sim, 'com.apple.Preferences']); await wait(15000);
@@ -174,9 +181,10 @@ try {
   await step('map-again', () => tab('map'), 5000);
   // Kept on the home screen, as someone would.
   await step('home-share', () => native(async () => { await press('More') || await press('Page Menu') || await press('*more*'); await press('Share'); }), 2000);
-  await step('home-add', () => native(async () => { await drag0(195, 700, 195, 250); await press('Add to Home Screen') || (await press('View More') && await press('Add to Home Screen')); }), 2000);
+  await step('home-more', () => native(async () => { if (!await press('View More', 8000)) await call('POST', `${S}/actions`, { actions: [touch('a', at(323, 749), down, hold(70), up)] }); }), 4000);
   writeFileSync(`${out}/share.xml`, await native(() => call('GET', `${S}/source`)));
-  await step('home-added', () => native(() => press('Add')), 3000);
+  await step('home-add', () => native(() => press('Add to Home Screen', 20000)), 4000);
+  await step('home-added', () => native(() => press('Add', 15000)), 3000);
   await step('home-opened', () => native(async () => { await call('POST', `${S}/execute/sync`, { script: 'mobile: activateApp', args: [{ bundleId: 'com.apple.springboard' }] }); await wait(2000); await press('Herp Finder'); }), 25000);
   await shot('home-opened-later');
 } finally {

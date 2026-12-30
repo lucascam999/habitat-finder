@@ -18,10 +18,11 @@ xcrun simctl location "$SIM" start --speed=1 --interval=5 - <<< $'-33.8688,151.2
 # Appium drives Safari with the phone's own touches. Kept out of the repo: only this check uses it.
 LOG="$PWD/$OUT/appium.log"
 export APPIUM_HOME=/tmp/appium
-mkdir -p "$APPIUM_HOME" && (cd "$APPIUM_HOME" && npm init -y > /dev/null && npm install --silent --no-fund --no-audit appium@4.2.0 appium-xcuitest-driver@13.17.3)
+mkdir -p "$APPIUM_HOME"
+[ -d "$APPIUM_HOME/node_modules/appium" ] || (cd "$APPIUM_HOME" && npm init -y > /dev/null && npm install --silent --no-fund --no-audit appium@4.2.0 appium-xcuitest-driver@13.17.3)
 # Its helper on the phone, already built: building it here takes a borrowed Mac over 10 minutes.
-(cd "$APPIUM_HOME" && npx appium driver run xcuitest download-wda -- --kind=sim --platform=iOS --outdir=/tmp/wda)
-WDA="$(find /tmp/wda -maxdepth 3 -name '*.app' | head -1)"; export WDA; echo "helper: $WDA"
+[ -d "$APPIUM_HOME/helper" ] || (cd "$APPIUM_HOME" && npx appium driver run xcuitest download-wda -- --kind=sim --platform=iOS --outdir="$APPIUM_HOME/helper")
+WDA="$(find "$APPIUM_HOME/helper" -maxdepth 3 -name '*.app' | head -1)"; export WDA; echo "helper: $WDA"
 (cd "$APPIUM_HOME" && npx appium --port 5555 --log-level error:info --log "$LOG" > /dev/null) & DRIVER=$!
 trap 'kill $DRIVER || true' EXIT
 for _ in $(seq 1 60); do curl -sf http://127.0.0.1:5555/status > /dev/null && break; sleep 2; done
