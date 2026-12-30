@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadSchemas, readJson } from './helpers.js';
-import { FIRST_AID, VENOM_TITLE, allSources, longestFang, venomGuide, venomNote } from '../../src/venom.js';
+import { BITE_MORE, BITE_SOURCES, BITE_STEPS, FIRST_AID, VENOM_TITLE, allSources, longestFang, venomGuide, venomNote } from '../../src/venom.js';
 
 const species = readJson('data/species.json').species;
 const profiles = new Map(readJson('data/species-profiles.json').profiles.map((p) => [p.id, p]));
@@ -93,4 +93,13 @@ test('a box never says no bite is written up when the same page describes one', 
   const none = snakes.filter((s) => /no (?:written.up bite|bite [^.]*written up)/i.test(profiles.get(s.id).venom.bite));
   const facts = (id) => profiles.get(id).ecology?.facts ?? [];
   assert.deepEqual(none.filter((s) => facts(s.id).some((f) => /^A bite (?:on|to)|\bbitten\b|after a bite from/i.test(f.text))).map((s) => s.id), []);
+});
+
+test('the snakebite steps are all there, in the order of the official advice', () => {
+  const said = BITE_STEPS.map((s) => s.join(' '));
+  const order = [/away from the snake/i, /call 000/i, /still/i, /over the bite/i, /whole arm or leg/i, /splint/i, /mark the bite/i, /stay with them/i];
+  assert.equal(said.length, order.length);
+  order.forEach((re, i) => assert.match(said[i], re));
+  for (const word of ['wash', 'cut', 'suck', 'tourniquet', 'CPR', '112']) assert.ok(BITE_MORE.flat().join(' ').includes(word), word);
+  assert.ok(BITE_SOURCES.every((s) => /^https:/.test(s.url) && /^\d{4}-\d\d-\d\d$/.test(s.checked)));
 });

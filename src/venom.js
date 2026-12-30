@@ -17,6 +17,39 @@ export const FIRST_AID = {
   checked: '2026-12-28'
 };
 
+// The snakebite part of the ? page (Lucas, 30 Dec 2026: plain words there, no button
+// on other screens). Only what these sources say, each read in full. Change the
+// words only after reading them again, and move the checked date.
+export const BITE_SOURCES = [
+  { title: 'healthdirect: Snake bites', url: 'https://www.healthdirect.gov.au/snake-bites', checked: '2026-12-30' },
+  { title: 'ANZCOR: First aid for Australian snake bite', url: 'https://www.anzcor.org/home/first-aid/guideline-9-4-1-first-aid-management-of-australian-snake-bite', checked: '2026-12-30' },
+  { title: 'ANZCOR: Pressure immobilisation', url: 'https://www.anzcor.org/home/first-aid/guideline-9-4-8-envenomation-pressure-immobilisation-technique', checked: '2026-12-30' },
+  { title: 'Telstra: If a Triple Zero call won\u2019t connect', url: 'https://www.telstra.com.au/support/mobiles-devices/triple-zero-calls', checked: '2026-12-30' },
+  { title: 'Apple: Emergency SOS via satellite', url: 'https://support.apple.com/en-au/101573', checked: '2026-12-30' }
+];
+
+/** [what to do, the detail after it]. healthdirect's order, with ANZCOR's detail. */
+export const BITE_STEPS = [
+  ['Get away from the snake.', 'Don\u2019t try to catch or kill it.'],
+  ['Call 000 and ask for an ambulance.', 'For every bite, even if it doesn\u2019t hurt or leave a mark.'],
+  ['Keep the person still and calm.', 'Bring help to them. Don\u2019t walk them out if help can come.'],
+  ['Bandage firmly over the bite.', 'A stretchy bandage 10 to 15 cm wide is best. If there isn\u2019t one, use clothing. Go over the top of clothes rather than taking them off.'],
+  ['Bandage the whole arm or leg.', 'Start just above the fingers or toes and go up as far as you can. It should be tight enough that a finger won\u2019t easily slide under it.'],
+  ['Splint it so it can\u2019t bend.', 'Use something stiff that reaches past the joints on both sides of the bite. Put an arm in a sling.'],
+  ['Mark the bite and the times.', 'On the bandage, mark where the bite is. Write down when it happened and when the bandage went on.'],
+  ['Stay with them until help arrives.', 'Leave the bandage and splint on until they are in hospital.']
+];
+
+/** [when, what to do] */
+export const BITE_MORE = [
+  ['Never', 'wash, cut or suck the bite, or use a tourniquet.'],
+  ['Collapsed and not breathing normally?', 'Start CPR now. It comes before the bandage. Giving CPR can\u2019t pass the venom to you.'],
+  ['Not on an arm or leg?', 'Press firmly on the bite. Never press hard on the neck or head, or make it harder to breathe.'],
+  ['Call won\u2019t connect?', 'Try 000 even with no bars, as it can use another company\u2019s network. Hang up, try again straight away and stay on for up to a minute, even if it is silent. If 000 still doesn\u2019t work, try 112. Both need a mobile network.'],
+  ['No network at all?', 'Get help from anyone nearby. An iPhone 14 or later can text 000 by satellite: try the call first, then tap Emergency Text via Satellite.'],
+  ['Alone, and nobody can come?', 'Press on the bite if you can, and go and get help yourself.']
+];
+
 /** { level, title, bite, aid }, or null for anything that is not a snake. */
 export function venomNote(profile) {
   const v = profile?.venom;
