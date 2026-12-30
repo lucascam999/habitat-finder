@@ -166,9 +166,9 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
 }
 
 // Local record counts for the rarity sort: iNaturalist research-grade
-// reptile and frog records within 50 km of northern Sydney. Cached for a day.
+// reptile and frog records within 50 km of Sydney. Cached for a day.
 const COUNTS_KEY = 'hf.inatLocalCounts.v1';
-export const LOCAL_COUNTS_SOURCE = 'iNaturalist research-grade records within 50 km of northern Sydney';
+export const LOCAL_COUNTS_SOURCE = 'iNaturalist research-grade records within 50 km of Sydney';
 
 export function cachedLocalCounts(store = globalThis.localStorage) {
   try {
@@ -185,7 +185,7 @@ export async function refreshLocalCounts(speciesByTaxon, { fetcher = fetch, stor
   const cached = cachedLocalCounts(store);
   if (cached && Date.now() - cached.fetchedAt < 24 * 60 * 60 * 1000) return cached;
   try {
-    const res = await fetcher('https://api.inaturalist.org/v1/observations/species_counts?lat=-33.718&lng=151.117&radius=50&iconic_taxa=Reptilia,Amphibia&quality_grade=research&per_page=500');
+    const res = await fetcher('https://api.inaturalist.org/v1/observations/species_counts?lat=-33.869&lng=151.209&radius=50&iconic_taxa=Reptilia,Amphibia&quality_grade=research&per_page=500');
     if (!res.ok) return cached;
     const body = await res.json();
     if (!Array.isArray(body?.results)) return cached;

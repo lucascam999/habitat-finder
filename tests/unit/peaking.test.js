@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { peakingList, seasonStage } from '../../src/peaking.js';
+import { readFileSync } from 'node:fs';
+import { peakingList, seasonSource, seasonStage } from '../../src/peaking.js';
 
 // Made-up curves: best in January (0) or July (6).
 const summer = [1, 0.95, 0.7, 0.4, 0.2, 0.1, 0.1, 0.2, 0.4, 0.6, 0.8, 0.92];
@@ -33,4 +34,20 @@ test('targets always show, best first; the rest only when peaking here on their 
   assert.equal(out.targets[0].borrowed, true);
   assert.deepEqual(out.night.map((r) => r.sp.id), ['frog']);
   assert.deepEqual(out.dusk.map((r) => r.sp.id), ['day-skink']);
+});
+
+test('the page says where its best months really come from', () => {
+  const { profiles } = JSON.parse(readFileSync(new URL('../../data/activity-profiles.json', import.meta.url), 'utf8'));
+  for (const p of profiles) {
+    const said = seasonSource(p, null);
+    assert.doesNotMatch(said, /undefined|null|few records there are/, `${p.id}: ${said}`);
+    // Only an animal with records near Sydney may claim them.
+    if (/from records around Sydney/.test(said)) assert.ok(p.records.total >= 20 && /^\d+ records \(season weight/.test(p.basis), `${p.id}: ${said}`);
+    if (/iNaturalist/.test(p.basis)) assert.match(said, /sightings in /, p.id);
+    if (/ group[;,]/.test(p.basis) && /season, hour/.test(p.basis)) assert.match(said, /usual pattern/, p.id);
+  }
+  const base = { id: 'a', basis: '4 records (season weight 0.06)', records: { total: 4 } };
+  const region = { id: 'r', label: 'Hills', species: [{ id: 'a', season: [1], records: 30, seasonWeight: 0.33 }] };
+  assert.match(seasonSource(base, region), /^Estimated from 30 records nearby \(Hills\).*blended with/);
+  assert.match(seasonSource(base, null), /its own few records around Sydney/);
 });

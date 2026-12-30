@@ -189,7 +189,7 @@ def where(sp, boxes):
         in_mallee = north < -34.2 and east < 143.5
         if in_mallee and sp['id'] in MALLEE['notHere']:
             continue
-        in_lowlands = east < 145.2 or (north <= -37.2 and east < 148.3)
+        in_lowlands = in_tas or east < 145.2 or (north <= -37.2 and east < 148.3)
         lowland = LOWLANDS if in_lowlands else CONRAN if north <= -37.2 and east < 149.2 else {}
         if sp['id'] in LOWLANDS.values() and sp['id'] not in lowland.values():
             continue

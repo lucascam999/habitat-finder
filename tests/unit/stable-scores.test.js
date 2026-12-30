@@ -230,7 +230,7 @@ test('the night verdict follows the start point: another region never decides it
   };
   const s = createScorer(data, { fetcher, date: DATE, storage: memStorage(), now: () => NOW });
   await s.whenAll();
-  s.setPlace({ lat: -33.7177, lng: 151.1153 });
+  s.setPlace({ lat: -33.8688, lng: 151.2093 });
   assert.equal(getCurrentNight().overallVetoed, false, 'Sydney keeps its own verdict');
   s.setPlace({ lat: -33.5046, lng: 150.3776 });
   assert.equal(getCurrentNight().overallVetoed, true, 'Mount Wilson shows its gale');
