@@ -48,6 +48,11 @@ test('recently: opens to a row a night, follows Day and Night, and stays open', 
   const errors = await openToday(page, await made(page));
   const card = page.locator('[data-recently]');
   await expect(card.locator('.l7-row').first()).toBeHidden();
+  // Under the verdict and above the picks, on the first screen (Lucas, 30 Dec 2026).
+  await expect.poll(() => page.evaluate(() => {
+    const [verdict, recent, picks] = ['[data-night-verdict]', '[data-recently]', '#tab-tonight .q-body-list'].map((sel) => document.querySelector(sel)?.getBoundingClientRect().top ?? NaN);
+    return verdict < recent && recent < picks && recent < window.innerHeight;
+  })).toBe(true);
   await card.locator('summary').click();
   await expect(card.locator('.l7-row')).toHaveCount(7);
   await expect(card.locator('.l7-row').first()).toContainText('Top score 83/100, The Duckhole');
