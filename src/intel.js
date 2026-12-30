@@ -858,7 +858,7 @@ export function renderIntel(root, data, ctx = {}) {
     const venom = v && el('div', { class: `in-venom ${v.level}`, role: 'note' },
       el('p', {}, el('b', {}, v.title)),
       el('p', {}, el('b', {}, 'A bite: '), v.bite),
-      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('button', { type: 'button', class: 'sb-link', 'data-snakebite': '' }, 'First aid steps')), more);
+      el('p', { class: 'in-venom-aid' }, `${v.aid} `, el('button', { type: 'button', class: 'in-venom-first', 'data-help-part': 'bite' }, 'First aid steps')), more);
     return [
       back,
       hero, noPhotos,

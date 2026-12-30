@@ -6,6 +6,7 @@
 import { canCheckFrogid } from './frogid-profile.js';
 import { CLEAN_BOOTS } from './cautions.js';
 import { ATLAS_PAGE } from './frogid-records.js';
+import { BITE_MORE, BITE_SOURCES, BITE_STEPS } from './venom.js';
 
 export function pageNode(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -67,8 +68,13 @@ function sections({ spotCount, speciesCount, warnings }) {
       el('li', {}, 'Check ', link(warnings(), 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
       el('li', {}, 'The faint tracks on the map are private or closed, so stay off them. Some of the others come from older government maps and may have grown over.'),
-      el('li', {}, 'Snakebite: call 000, keep still and bandage the whole limb firmly. The red Snakebite button on the map, a spot page and a walk has every step and where you are, and works with no signal. ', el('button', { type: 'button', class: 'sb-link', 'data-snakebite': '' }, 'Open it now'))),
+      el('li', {}, 'Know what to do about a snakebite before you go. The steps are just below, and work with no signal.')),
       p('Spots are checked using maps, park information and aerial photos, but most haven\u2019t been visited in person. Tracks, gates, parking and weather can change, so check conditions and follow the signs. You go at your own risk.')]],
+    ['bite', 'Snakebite first aid', () => [
+      p('Every snakebite can be life-threatening, even if the person feels fine.'),
+      el('ol', { class: 'help-steps' }, ...BITE_STEPS.map(([what, how]) => el('li', {}, el('b', {}, what), ` ${how}`))),
+      list(BITE_MORE),
+      el('p', {}, 'From ', ...BITE_SOURCES.flatMap((s, i) => [i ? (i === BITE_SOURCES.length - 1 ? ' and ' : ', ') : '', link(s.url, s.title)]), '. Checked 30 December 2026. This is a reminder, not first aid training.')]],
     ['data', 'Where the information comes from', () => [el('ul', { class: 'help-list' },
       el('li', {}, el('b', {}, 'Weather'), ' ', link('https://open-meteo.com/', 'Open-Meteo'), ', the average of ECMWF, DWD and UK Met Office forecasts (', link('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'), ')'),
       el('li', {}, el('b', {}, 'Sightings and photos'), ' ', link('https://www.inaturalist.org/', 'iNaturalist')),
@@ -87,7 +93,7 @@ function sections({ spotCount, speciesCount, warnings }) {
   ];
 }
 
-/** A page over the whole app, with a close button. Used here and by src/snakebite.js. */
+/** A page over the whole app, with a close button. Used here and by src/confirm-ui.js. */
 export function openPage({ id, title, label, closeLabel, body, onClose = () => {} }) {
   const from = document.activeElement;
   const close = el('button', { type: 'button', class: 'help-x', 'aria-label': closeLabel }, '\u00d7');
@@ -109,16 +115,23 @@ export function openPage({ id, title, label, closeLabel, body, onClose = () => {
   close.focus();
 }
 
-export function openHelp(info) {
+/** at: the part to open and show first, else Quick start. */
+export function openHelp(info, at = null) {
   if (document.getElementById('help')) return;
   openPage({
     id: 'help', title: 'How it works', label: 'How the app works', closeLabel: 'Close help',
     body: [
       p('Herp Finder tells you when and where to look for wild frogs, snakes and lizards, by day or after dark. \u201cHerp\u201d is short for herpetofauna: reptiles and amphibians.'),
-      ...sections(info).map(([id, title, body], i) => el('details', { class: 'card help-part', 'data-help': id, open: i === 0 }, el('summary', {}, title), ...body()))]
+      ...sections(info).map(([id, title, body], i) => el('details', { class: 'card help-part', 'data-help': id, open: at ? id === at : i === 0 }, el('summary', {}, title), ...body()))]
   });
+  if (at) document.querySelector(`#help [data-help="${at}"]`)?.scrollIntoView({ block: 'start' });
 }
 
 export function mountHelp(info) {
   document.getElementById('help-btn')?.addEventListener('click', () => openHelp(info));
+  // A link from another page straight to one part, such as First aid steps on a snake.
+  document.addEventListener('click', (e) => {
+    const part = e.target.closest?.('[data-help-part]')?.dataset.helpPart;
+    if (part) openHelp(info, part);
+  });
 }

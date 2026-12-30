@@ -573,3 +573,17 @@ test('conservation status: solid tags, a filter by level, and which list says so
   await expect(lists).toContainText('AustraliaVulnerable');
   await expect(lists.locator('a').first()).toHaveAttribute('href', /threatenedspecies\.bionet/);
 });
+
+test('First aid steps on a snake opens the snakebite part of the ? page, as plain text', async ({ page }) => {
+  await page.goto('/index.html#species=southern-death-adder');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('button', { name: 'First aid steps' }).click();
+  const part = page.locator('#help [data-help="bite"]');
+  await expect(part.getByText('Get away from the snake.')).toBeInViewport();
+  await expect(part.locator('ol li')).toHaveCount(8);
+  await expect(page.locator('#help [data-help="start"]')).not.toHaveAttribute('open');
+  // Lucas, 30 Dec 2026: no snakebite button and nothing that calls.
+  await expect(page.locator('a[href^="tel:"], [data-snakebite]')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#help')).toHaveCount(0);
+});

@@ -110,6 +110,7 @@
 .in-venom p { margin: 0 0 4px; }
 .in-venom p:first-child { font-size: 0.98rem; }
 .in-venom .in-venom-aid { margin: 0; font-size: 0.8rem; }
+.in-venom-first { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .in-venom a { color: inherit; text-decoration: underline; }
 .in-venom-part, .in-alike { scroll-margin-top: calc(var(--topbar-h) + 22px + env(safe-area-inset-top)); }
 .in-venom-part h3:focus, .in-alike h3:focus { outline: none; }
