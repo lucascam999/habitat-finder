@@ -102,9 +102,15 @@ test('lookalikes: side by side, open the other one, and back again', async ({ pa
   await openIntel(page);
   await page.getByRole('searchbox', { name: 'Search species' }).fill('Golden-crowned');
   await page.locator('#tab-intel [data-species-id="golden-crowned-snake"]').click();
-  await pane(page, 'Identify');
+  // The row under the name opens Identify at the comparison.
+  await page.locator('.lk-row').click();
+  await expect(page.locator('.in-tabs').getByRole('button', { name: 'Identify' })).toHaveAttribute('aria-pressed', 'true');
   const card = page.locator('[data-lookalike="dwarf-crowned-snake"]');
-  await expect(card).toHaveAttribute('open', '');
+  await expect(card).toBeInViewport();
+  await expect(card.locator('.lk-ring')).toHaveCount(2);
+  await expect(card.locator('.lk-safe')).toContainText('Both are venomous.');
+  await expect(card.locator('table')).toBeHidden();
+  await card.getByText('More differences').click();
   await expect(card.locator('figure img')).toHaveCount(2);
   await expect(card.locator('thead th').first()).toHaveText('Golden-crowned Snake');
   await expect(card).toContainText('Pink');
