@@ -1,28 +1,31 @@
 {
   "id": "goldsborough-road-drive",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 64,
+  "herpTotal": 54,
   "species": [
     {
-      "id": "australian-scrub-python",
+      "id": "australian-lace-lid",
       "allTime": 4,
       "last90": 0
     },
     {
-      "id": "black-throated-rainbow-skink",
+      "id": "australian-scrub-python",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "brown-tree-snake",
       "allTime": 1,
-      "last90": 1
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "cane-toad",
-      "allTime": 2,
-      "last90": 0
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "chameleon-gecko",
@@ -30,159 +33,97 @@
       "last90": 0
     },
     {
-      "id": "closed-litter-rainbow-skink",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "coastal-taipan",
-      "allTime": 2,
-      "last90": 0
-    },
-    {
-      "id": "common-tree-snake",
-      "allTime": 2,
-      "last90": 0
-    },
-    {
-      "id": "copper-tailed-skink",
-      "allTime": 2,
-      "last90": 0
+      "id": "common-mist-frog",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "dainty-tree-frog",
       "allTime": 1,
-      "last90": 0,
-      "visits": 1
-    },
-    {
-      "id": "dark-flecked-garden-skink",
-      "allTime": 3,
-      "last90": 0,
-      "visits": 1
-    },
-    {
-      "id": "eastern-blue-tongue",
-      "allTime": 1,
       "last90": 0
     },
     {
-      "id": "eastern-short-necked-turtle",
+      "id": "eastern-water-skink",
       "allTime": 1,
-      "last90": 0,
-      "visits": 1
+      "last90": 0
     },
     {
       "id": "green-eyed-tree-frog",
-      "allTime": 1,
+      "allTime": 3,
       "last90": 0
     },
     {
-      "id": "green-tree-frog",
-      "allTime": 3,
+      "id": "irwins-snapping-turtle",
+      "allTime": 2,
       "last90": 0
     },
     {
       "id": "jungle-carpet-python",
-      "allTime": 4,
-      "last90": 0,
+      "allTime": 5,
+      "last90": 2,
       "visits": 1
     },
     {
       "id": "lace-monitor",
-      "allTime": 1,
+      "allTime": 2,
       "last90": 0
     },
     {
-      "id": "major-skink",
+      "id": "limbless-snake-tooth-skink",
       "allTime": 1,
       "last90": 0
     },
     {
       "id": "northern-death-adder",
-      "allTime": 6,
-      "last90": 1,
-      "visits": 1
-    },
-    {
-      "id": "northern-leaf-tailed-gecko",
-      "allTime": 1,
-      "last90": 1
-    },
-    {
-      "id": "northern-ornate-nursery-frog",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "northern-stony-creek-frog",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "pink-tongued-skink",
       "allTime": 2,
       "last90": 0
     },
     {
-      "id": "ruddy-tree-frog",
+      "id": "northern-leaf-tailed-gecko",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "northern-stony-creek-frog",
+      "allTime": 8,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "orange-thighed-tree-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "red-bellied-black-snake",
       "allTime": 2,
       "last90": 0,
       "visits": 1
     },
     {
       "id": "small-eyed-snake",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "southern-cape-york-nactus",
       "allTime": 2,
       "last90": 0
     },
     {
-      "id": "southern-death-adder",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "spotted-python",
-      "allTime": 1,
+      "id": "striped-marsh-frog",
+      "allTime": 2,
       "last90": 0,
       "visits": 1
-    },
-    {
-      "id": "striped-marsh-frog",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "water-dragon",
-      "allTime": 1,
-      "last90": 0
     },
     {
       "id": "water-python",
       "allTime": 3,
       "last90": 0,
-      "visits": 1
+      "visits": 3
     },
     {
       "id": "white-lipped-tree-frog",
-      "allTime": 3,
-      "last90": 0
-    },
-    {
-      "id": "wood-frog",
       "allTime": 1,
       "last90": 0
-    },
-    {
-      "id": "yellow-faced-whipsnake",
-      "allTime": 3,
-      "last90": 0,
-      "visits": 2
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-17.173&lng=145.729&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-17.228&lng=145.765&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

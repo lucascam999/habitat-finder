@@ -1,12 +1,12 @@
 {
   "id": "hazards-beach-track-freycinet",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 260,
+  "herpTotal": 268,
   "species": [
     {
       "id": "blotched-blue-tongue",
-      "allTime": 4,
+      "allTime": 5,
       "last90": 2
     },
     {
@@ -50,18 +50,18 @@
     },
     {
       "id": "southern-brown-tree-frog",
-      "allTime": 1,
+      "allTime": 2,
       "last90": 0
     },
     {
       "id": "southern-whites-skink",
-      "allTime": 117,
-      "last90": 9,
+      "allTime": 122,
+      "last90": 10,
       "visits": 33
     },
     {
       "id": "spotted-skink",
-      "allTime": 22,
+      "allTime": 23,
       "last90": 1,
       "visits": 4
     },
@@ -95,5 +95,5 @@
       "visits": 2
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-42.151&lng=148.272&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-42.15&lng=148.275&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
