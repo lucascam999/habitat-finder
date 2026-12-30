@@ -13,6 +13,7 @@ import { ownMap } from './own-map.js';
 import { readPacked } from './packed.js';
 import { openStore } from './own-map-store.js';
 import { inksFor, readLayers } from './own-map-style.js';
+import { isWide } from './wide.js';
 
 export { tilesFor };
 
@@ -157,6 +158,8 @@ export function mountMap(el, options = {}) {
   let ownStore; // undefined until its list is read, null when there is none
   let layersOn = readLayers();
   let look = null;
+  const covered = () => !['map', 'spot', undefined].includes(document.body.dataset.view);
+  new MutationObserver(() => own?.shown()).observe(document.body, { attributeFilter: ['data-view'] });
   const ownStyle = () => (look ??= { inks: inksFor((name) => cssVar(name, '#888')), on: layersOn });
   function setTiles(b) {
     base?.remove();
@@ -173,7 +176,7 @@ export function mountMap(el, options = {}) {
     setTiles(null);
     if (!ownStore) return; // drawn as soon as the list is read
     map.attributionControl.addAttribution(b.credit);
-    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? BASEMAPS[el.dataset.basemap] : null); }, onNoHills, habitat: habitatNow });
+    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? BASEMAPS[el.dataset.basemap] : null); }, onNoHills, habitat: habitatNow, covered });
     if (layersReady) updateLayers();
   }
   openStore().then((s) => { ownStore = s.empty ? null : s; }, () => { ownStore = null; }).then(drawBase);
@@ -286,7 +289,16 @@ export function mountMap(el, options = {}) {
   // Habitat draws only inside the search radius, so the map shows a clean circle
   // (Lucas, 21 Dec 2026). A canvas renderer that clips to the ring.
   const ClippedCanvas = L.Canvas.extend({
+    // Four times the screen, so while there is nothing to draw on it, it is a sheet of one dot: a laptop spent
+    // most of every zoom on moving empty sheets (Lucas, 30 Dec 2026). Taps ask the shapes, not the dots.
+    _update() {
+      this._bare = ownPaints() && selectedGroup === null; // first: drawing starts from in there
+      L.Canvas.prototype._update.call(this);
+      if (this._bare) this._container.width = this._container.height = 1;
+    },
     _draw() {
+      if (this._bare !== (ownPaints() && selectedGroup === null)) this._update();
+      if (this._bare) return;
       const c = clipCircle();
       const ctx = this._ctx;
       ctx.save();
@@ -649,12 +661,14 @@ export function mountMap(el, options = {}) {
 
   // The ring and the start dot are redrawn at every step of a pinch, so they stay
   // thin and sharp. Everything else on a canvas is scaled until the fingers lift.
-  const LiveCanvas = L.Canvas.extend({
+  // Two shapes, not a canvas: that was a sheet of 21 million dots on a laptop, made
+  // again at every step of a zoom to hold one thin line (Lucas, 30 Dec 2026).
+  const LiveShapes = L.SVG.extend({
     _onZoom() { this._onZoomEnd(); this._update(); }
   });
   map.createPane('hf-ring').style.zIndex = 400;
   map.getPane('hf-ring').style.pointerEvents = 'none';
-  const ringRenderer = new LiveCanvas({ padding: 0.5, pane: 'hf-ring' });
+  const ringRenderer = new LiveShapes({ padding: 0.5, pane: 'hf-ring' });
   // Search radius: a dashed ring with a handle you drag to resize it.
   const ring = L.circle([filter.origin.lat, filter.origin.lng], {
     radius: filter.radiusKm * 1000, color: ink.accent, weight: 1.5, dashArray: '6 6',
@@ -893,7 +907,7 @@ export function mountMap(el, options = {}) {
   // it was last framed on: once someone moves the map themselves, it stays put.
   let split = 0.5;
   let framed = null;
-  const splitPx = () => map.getSize().y * split;
+  const splitPx = () => map.getSize().y * (isWide() ? 1 : split); // beside the info, it has the whole height
   const framePad = () => ({ top: Math.min(90, Math.round(splitPx() * 0.22)), bottom: Math.round(map.getSize().y - splitPx()) + 16 });
   function frame(bounds, maxZoom = 16) {
     const { top, bottom } = framePad();
@@ -902,10 +916,12 @@ export function mountMap(el, options = {}) {
     framed = { bounds, zoom, maxZoom };
   }
   map.on('dragstart', () => { framed = null; });
+  // On a big screen the map changes size when a spot opens or shuts, with no change to the window.
+  new ResizeObserver(() => { if (el.clientWidth && (el.clientWidth !== map.getSize().x || el.clientHeight !== map.getSize().y)) map.invalidateSize({ animate: false }); }).observe(el);
   function setSplit(share) {
     const by = (share - split) * map.getSize().y;
     split = share;
-    if (!siteOn || !by) return;
+    if (!siteOn || !by || isWide()) return;
     // Still on the whole walk: keep it whole, no closer than it opened. Else keep the same middle.
     if (framed && map.getZoom() === framed.zoom) {
       const { bounds, maxZoom, closest = framed.zoom } = framed;
@@ -942,6 +958,7 @@ export function mountMap(el, options = {}) {
     frame(L.latLngBounds(afterGate.path));
   }
   function showSite(spot, route, selectedId, colours, onRouteTap = () => {}, fit = true, onStopTap = () => {}) {
+    if (isWide()) map.invalidateSize({ animate: false }); // the info has just taken its side of the screen
     site.clearLayers();
     stopPins.clear();
     const bounds = L.latLngBounds([[spot.location.lat, spot.location.lng], [spot.parking.lat, spot.parking.lng]]);

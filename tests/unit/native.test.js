@@ -118,6 +118,23 @@ test('back closes what is open, then goes back a page, then leaves without closi
   }
 });
 
+test('the clock and battery stay light on their dark strip, whichever theme is on', () => {
+  const asked = {};
+  const root = { dataset: { theme: 'light' } };
+  let changed;
+  Object.assign(globalThis.document, { documentElement: root, querySelector: () => null });
+  globalThis.MutationObserver = class { constructor(f) { changed = f; } observe() {} };
+  Capacitor.PluginHeaders = [{ name: 'SystemBars' }];
+  Capacitor.nativePromise = async (_, method, o) => { asked[o.bar] = o.style; };
+  try {
+    setUpApp();
+    assert.deepEqual(asked, { StatusBar: 'DARK', NavigationBar: 'LIGHT' });
+    root.dataset.theme = 'dark';
+    changed();
+    assert.deepEqual(asked, { StatusBar: 'DARK', NavigationBar: 'DARK' });
+  } finally { delete globalThis.MutationObserver; }
+});
+
 test('an iPhone is asked where it is through the app, not the page', async () => {
   let answer = async () => ({ fix: [T0, -33.7, 151.1, 9, -1, -1] });
   Capacitor.nativePromise = (_, method) => { assert.equal(method, 'position'); return answer(); };

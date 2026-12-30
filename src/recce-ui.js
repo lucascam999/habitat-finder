@@ -9,6 +9,7 @@ import { directionsUrl, pinUrl } from './google-maps.js';
 import { speciesLinks } from './species-link.js';
 import { MY_KINDS, looksAt } from './my-stops.js';
 import { KINDS, SIGNS, makeRecord, newId, pathKm, pointOf, recordProblems } from './recce-core.js';
+import { isWide } from './wide.js';
 
 const DRAFT_KEY = 'hf.recceDraft.v1';
 
@@ -154,6 +155,7 @@ export function createRecce({ edits, myStops, onChange, decide = (fn) => fn() })
       button('Close', { class: 'linkish', 'data-recce-close': '' }, () => finish()));
     const panel = el('section', { class: 'recce-panel', 'aria-label': 'Edit spot details' });
     document.body.append(cross, top, panel);
+    map.invalidateSize({ animate: false }); // on a big screen the map has just grown
 
     // The crosshair sits in the middle of the map left showing above the panel.
     const crossPoint = () => {
@@ -161,7 +163,7 @@ export function createRecce({ edits, myStops, onChange, decide = (fn) => fn() })
       const t = top.getBoundingClientRect().bottom;
       return L.point(m.width / 2, Math.round((t + panel.getBoundingClientRect().top) / 2) - m.top);
     };
-    const placeCross = () => { const p = crossPoint(); cross.style.left = `${p.x}px`; cross.style.top = `${p.y}px`; };
+    const placeCross = () => { const p = crossPoint(); const m = map.getContainer().getBoundingClientRect(); cross.style.left = `${m.left + p.x}px`; cross.style.top = `${m.top + p.y}px`; };
     const atCross = () => { const ll = map.containerPointToLatLng(crossPoint()); return { lat: ll.lat, lng: ll.lng }; };
     const goTo = (p) => { moving = true; map.panBy(map.latLngToContainerPoint([p.lat, p.lng]).subtract(crossPoint()), { animate: false }); moving = false; };
     const onDrag = () => { if (!moving && d.kind !== 'road') { d.via = 'map'; say(''); } };
@@ -294,7 +296,7 @@ export function createRecce({ edits, myStops, onChange, decide = (fn) => fn() })
     /** Show what was just saved, in the strip of map above the half-height sheet. */
     function showSaved(p) {
       const size = map.getSize();
-      map.panBy(map.latLngToContainerPoint([p.lat, p.lng]).subtract([size.x / 2, size.y * 0.22]), { animate: false });
+      map.panBy(map.latLngToContainerPoint([p.lat, p.lng]).subtract([size.x / 2, size.y * (isWide() ? 0.5 : 0.22)]), { animate: false });
     }
     function finish() {
       stop?.();

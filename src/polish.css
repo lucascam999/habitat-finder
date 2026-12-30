@@ -384,7 +384,70 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .l7-finds li + li { margin-top: 3px; }
 .l7 a { color: var(--accent); }
 
+<<<<<<< HEAD
 /* An iPhone zooms the page in on a text box or list under 16px, and leaves it zoomed. Only iPhones and iPads know this property. */
 @supports (-webkit-touch-callout: none) {
   input, textarea, select { font-size: 16px !important; }
+=======
+/* Laptops and other big screens (layout B, Lucas, 30 Dec 2026): tabs down the
+   side, Today and Plan in two columns, and a spot's map beside its details.
+   Nothing here reaches a phone, upright or on its side (src/wide.js). */
+@media (min-width: 900px) and (min-height: 500px) {
+  :root { --rail: 92px; --bar: 60px; --topbar-h: 60px; --dock-h: 0px; --side: clamp(400px, 37vw, 560px); }
+
+  .topbar { top: 0; left: 0; right: 0; height: var(--bar); padding: 0 16px 0 24px; border-radius: 0; border-width: 0 0 1px; }
+  body[data-view="spot"] .topbar { display: flex; }
+  .loading-line { left: 0; right: 0; }
+  .dock {
+    top: var(--bar); right: auto; width: var(--rail); flex-direction: column; justify-content: flex-start; gap: 10px;
+    padding: 14px 0; border-width: 0 1px 0 0; border-style: solid; border-color: var(--line); overflow-y: auto; scrollbar-width: none;
+  }
+  .dock button { flex: none; max-width: none; padding: 8px 0; font-size: 0.74rem; }
+
+  .map-canvas { left: var(--rail); top: var(--bar); }
+  body[data-view="spot"] .map-canvas { right: var(--side); }
+  /* Drawing on the map and a walk being recorded have the screen to themselves. */
+  body[data-recce="on"] .map-canvas, body[data-walk] .map-canvas { inset: 0; }
+  .map-chips, .map-cards { left: var(--rail); }
+  #day-night, .layers-panel { left: calc(var(--rail) + 12px); right: auto; }
+  .map-cards { bottom: 6px; }
+  .zone-toast { left: calc(var(--rail) + 12px); right: calc(var(--side) + 12px); top: calc(var(--bar) + 12px); }
+
+  /* A page reads best at a set width, in the middle of what the tabs leave. */
+  .sheet[data-state="full"], .sheet[data-state="site"] { --page: 760px; --edge: max(24px, calc((100% - var(--page)) / 2)); top: var(--bar); left: var(--rail); padding: 18px var(--edge) 24px; border-radius: 0; border-top: 0; transition: none; }
+  body:not([data-view="spot"]) .sheet[data-state="full"]::before { display: none; }
+  body[data-view="explore"] .sheet { --page: 1040px; }
+  body[data-view="tonight"] .sheet, body[data-view="plan"] .sheet { --page: 1240px; }
+  .sheet[data-state="site"] { left: auto; width: var(--side); padding: 14px 16px 24px; border-left: 1px solid var(--line); scroll-padding-top: 0; }
+  body[data-view="spot"] .split-bar { display: none; }
+
+  /* When and what on the left, where on the right. The last row takes up the difference in height. */
+  #tab-tonight:not([hidden]):has(> .q-body-list), #tab-plan:not([hidden]):has(> .plan-daycard) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(20, auto) 1fr; column-gap: 28px; align-items: start; }
+  #tab-tonight > *, #tab-plan > * { grid-column: 1; min-width: 0; }
+  #tab-tonight > .tool-fold { justify-self: start; }
+  #tab-tonight > .q-body-list, #tab-plan > .plan-daycard { grid-column: 2; grid-row: 1 / -1; }
+  #tab-tonight > .q-body-list > :first-child { margin-top: 4px; }
+
+  /* A chart, its heading and both axes fit on the screen together. */
+  .cc-matrix { max-width: max(360px, min(620px, calc((100dvh - 250px) * 1.24))); margin-left: auto; margin-right: auto; }
+  .bt-plot { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .in-hero { max-width: max(380px, min(700px, calc((100dvh - 190px) * 1.33))); margin-left: auto; margin-right: auto; }
+
+  /* Panels that rise from the bottom or drop from the bar. */
+  .target-panel, .recce-panel, .wk-panel { max-width: 600px; margin-left: auto; margin-right: auto; }
+  .start-panel { left: auto; width: 420px; }
+  .cruise-float, .share-preview { max-width: 600px; margin-left: auto; margin-right: auto; }
+  .recce-top { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .zone-card, .spot-card.empty { max-width: 560px; }
+  .map-note { bottom: 130px; }
+  .map-canvas.leaflet-container .leaflet-control-attribution { background: var(--attrib-bg); color: var(--muted); } /* the tab bar covers it on a phone */
+
+  .spot-cards { scroll-snap-type: none; }
+}
+
+/* A mouse: a hand over what can be clicked, and rows that slide sideways can be dragged. */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled), summary, select, [role="button"], label:has(input[type="checkbox"]) { cursor: pointer; }
+  .dragging-row, .dragging-row * { cursor: grabbing !important; user-select: none; scroll-snap-type: none; scroll-behavior: auto; }
+>>>>>>> origin/main
 }

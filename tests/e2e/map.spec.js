@@ -37,7 +37,8 @@ test('map: zone-coloured overview zoomed out, full zones from zoom 13, tap a zon
   await openMap(page);
   const box = page.locator('#map');
   await expect(box).toHaveAttribute('data-zone-mode', 'bushland');
-  await expect(box.locator('canvas')).toHaveCount(2); // habitat (clipped to the radius) and the rest
+  await expect(box.locator('canvas')).toHaveCount(1); // habitat, clipped to the radius
+  await expect(box.locator('.leaflet-hf-ring-pane path')).toHaveCount(2); // the ring and the start point
   // Zoom to Darri Track on Cowan Creek, a council reserve with mapped vegetation.
   await page.evaluate(() => window.__hfMap.map.setView([-33.7193, 151.1501], 16, { animate: false }));
   await expect(box).toHaveAttribute('data-zone-mode', 'zones');

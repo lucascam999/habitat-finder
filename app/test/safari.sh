@@ -24,6 +24,13 @@ mkdir -p "$APPIUM_HOME"
 [ -d "$APPIUM_HOME/helper" ] || (cd "$APPIUM_HOME" && npx appium driver run xcuitest download-wda -- --kind=sim --platform=iOS --outdir="$APPIUM_HOME/helper")
 WDA="$(find "$APPIUM_HOME/helper" -maxdepth 3 -name '*.app' | head -1)"; export WDA; echo "helper: $WDA"
 (cd "$APPIUM_HOME" && npx appium --port 5555 --log-level error:info --log "$LOG" > /dev/null) & DRIVER=$!
-trap 'kill $DRIVER || true' EXIT
+# While a page keeps Safari busy, what with?
+(for _ in $(seq 1 240); do
+  sleep 10
+  { date -u +%H:%M:%S; ps -Aro pcpu,pid,comm | sed -n 2,6p; } >> "$OUT/busy.txt"
+  PAGE=$(ps -Aro pcpu,pid,comm | awk '/WebKit.WebContent/ && $1 > 60 { print $2; exit }')
+  if [ -n "$PAGE" ] && [ "$(find "$OUT" -name 'sample-*' | wc -l)" -lt 14 ]; then sample "$PAGE" 2 -file "$OUT/sample-$(date -u +%H%M%S).txt" > /dev/null 2>&1; fi
+done) & WATCH=$!
+trap 'kill $DRIVER $WATCH || true' EXIT
 for _ in $(seq 1 60); do curl -sf http://127.0.0.1:5555/status > /dev/null && break; sleep 2; done
 node app/test/safari.mjs "$URL" "$SIM" "$OUT"

@@ -24,8 +24,15 @@ const { sessionId, capabilities } = await call('POST', '/session', { capabilitie
 note({ capabilities });
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const S = `/session/${sessionId}`;
-// A slow Mac sometimes loses an answer: ask once more.
-const js = async (script, ...args) => { const ask = () => call('POST', `${S}/execute/sync`, { script, args }, 45000); try { return await ask(); } catch (e) { if (e.message !== 'no answer') throw e; note({ askedAgain: script.trim().slice(0, 40) }); return ask(); } };
+// A slow Mac sometimes loses an answer, and a busy page gives none: ask again.
+async function js(script, ...args) {
+  for (let i = 0; ; i += 1) {
+    try { return await call('POST', `${S}/execute/sync`, { script, args }, 45000); } catch (e) {
+      if (e.message !== 'no answer' || i === 5) throw e;
+      note({ noAnswer: script.trim().slice(0, 40), at: new Date().toISOString() });
+    }
+  }
+}
 /** The first one on screen that matches, by its words when given. */
 const find = (css, text) => js(`
   const all = [...document.querySelectorAll(arguments[0])].filter((n) => n.getClientRects().length && (!arguments[1] || new RegExp(arguments[1], 'i').test(n.textContent + ' ' + (n.getAttribute('aria-label') || ''))));
@@ -65,7 +72,7 @@ async function answer(buttons, ms) {
   }
   return false;
 }
-let top = 0; // where the page starts on the glass
+let top = 47; // where the page starts on the glass
 /** Learns that from one real touch, which the page reports back. */
 async function measure() {
   await js(`window.__at = null; addEventListener('touchstart', (e) => { window.__at = [e.touches[0].clientX, e.touches[0].clientY]; }, { once: true, capture: true })`);
@@ -98,7 +105,7 @@ const look = () => js(`
   const shown = (n) => n.getClientRects().length > 0;
   const small = [...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea, select')].filter((n) => shown(n) && parseFloat(getComputedStyle(n).fontSize) < 16).map((n) => (n.id || n.className || n.name) + ' ' + getComputedStyle(n).fontSize);
   const wide = [...document.querySelectorAll('main *, dialog *, .help *, #welcome *')].filter((n) => { const r = n.getBoundingClientRect(); if (!r.width || r.right <= innerWidth + 1) return false; for (let p = n.parentElement; p; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX) && p.id !== 'sheet') return false; return true; }).slice(0, 5).map((n) => n.tagName + '.' + n.className);
-  return { inner: [innerWidth, innerHeight], screen: [screen.width, screen.height], scale: vv.scale, offset: [vv.offsetLeft, vv.offsetTop, vv.height], pageX: scrollX, docWide: document.documentElement.scrollWidth, small, wide, view: document.body.dataset.view, hash: location.hash, errors: window.__seen || [] };`);
+  return { inner: [innerWidth, innerHeight], screen: [screen.width, screen.height], scale: vv.scale, offset: [vv.offsetLeft, vv.offsetTop, vv.height], pageX: scrollX, docWide: document.documentElement.scrollWidth, small, wide, view: document.body.dataset.view, hash: location.hash, errors: window.__seen || [], gaps: (window.__gaps || []).splice(0) };`);
 let n = 0;
 async function photo(name) {
   n += 1;
@@ -117,7 +124,9 @@ async function step(name, what, settle = 800) {
   note({ step: name, ms: Date.now() - from });
 }
 const listen = () => js(`
-  if (window.__seen) return; window.__seen = [];
+  if (window.__seen) return; window.__seen = []; window.__gaps = [];
+  let beat = performance.now(); // how long the page could answer nobody
+  setInterval(() => { const now = performance.now(); if (now - beat > 700) window.__gaps.push([new Date(Date.now() - (now - beat)).toISOString().slice(11, 19), Math.round(now - beat)]); beat = now; }, 50);
   const add = (t) => window.__seen.push(String(t).slice(0, 300));
   addEventListener('error', (e) => add('error ' + (e.message || e.target?.src || e.target?.href)), true);
   addEventListener('unhandledrejection', (e) => add('rejection ' + (e.reason?.message || e.reason)));
@@ -139,6 +148,8 @@ try {
   await shot('welcome');
   await measure();
   note({ has: await js(`return { ua: navigator.userAgent, worker: 'serviceWorker' in navigator, offscreen: typeof OffscreenCanvas, wake: 'wakeLock' in navigator, share: typeof navigator.share, unzip: typeof DecompressionStream, geo: 'geolocation' in navigator, watcher: typeof CloseWatcher, idle: typeof requestIdleCallback, insets: getComputedStyle(document.body, '::before').height }`) });
+  await wait(20000);
+  await shot('welcome-settled');
   await step('welcome-typing', async () => { await tap('#welcome input'); await type('#welcome input', 'Katoomba'); });
   await step('welcome-picked', async () => {
     await tap('#welcome button', 'Katoomba, New');

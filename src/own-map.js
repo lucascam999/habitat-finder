@@ -30,6 +30,7 @@ const NAMES_WAIT = 300; // then they go on with what has come, and the rest as i
 const NAMES_PAD = 120; // dots past each edge of the screen that names are placed in
 const LACKING = 2; // after so many tries a square that lacks something is shown as it is, rather than one from another zoom
 const SPARE = 0.2; // of a screen, laid out past each edge of it, so the next moves only push the canvases along
+const SPARE_MOST = 180; // dots: a laptop's screen has room enough in this
 const STRETCH = [0.7, 1.45]; // how far a pinch may shrink or enlarge what is laid out before it is laid out again
 const RELAY_MS = 150; // while moving, what has just been painted is laid out no more often than this
 const FLOOR = 8; // squares this far out are few and always kept, with a wide edge: whatever else is still coming, there is something to show
@@ -77,9 +78,9 @@ function painting(store, lane) {
  *   goes to or leaves a country our map does not cover, onNoHills(): hill shape or height lines are wanted but
  *   could not be fetched, habitat(): the habitat colours to paint, or null for none: { key: changes when they have to be
  *   painted again, from: for the painter (setHabitat in src/own-map-paint.js), opacity, ring: { lat, lng, km } they
- *   stay inside, or null } }
+ *   stay inside, or null }, covered(): is another screen over the map? }
  */
-export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () => {}, habitat = () => null }) {
+export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () => {}, habitat = () => null, covered = () => false }) {
   const canvas = {};
   const ink = {};
   for (const [name, z] of PANES) {
@@ -146,12 +147,16 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     return out.sort((a, b) => a.off - b.off);
   }
 
+  /** Where a square goes. On whole dots of the screen, worked out the same way for every zoom, so no line shows between squares. */
+  function placeOf(view, dots, { z, x, y }) {
+    const edge = (v, at) => Math.round((v * SQUARE * 2 ** (view.zoom - z) - at) * dots);
+    return [edge(x, view.left), edge(y, view.top), edge(x + 1, view.left), edge(y + 1, view.top)];
+  }
+
   /** Puts the best there is in one square: itself, else the four closer in, else a corner of one further out. */
   function put(sort, view, dots, { z, x, y }, draw, deep = 2) {
     const own = get(sort, z, x, y);
-    // On whole dots of the screen, worked out the same way for every zoom, so no line shows between squares.
-    const edge = (v, at) => Math.round((v * SQUARE * 2 ** (view.zoom - z) - at) * dots);
-    const to = [edge(x, view.left), edge(y, view.top), edge(x + 1, view.left), edge(y + 1, view.top)];
+    const to = placeOf(view, dots, { z, x, y });
     if (to[0] >= view.w * dots || to[1] >= view.tall * dots || to[2] <= 0 || to[3] <= 0) return true;
     if (own) { own.used = clock; draw(own.pictures, 0, 0, 1, to); return true; }
     if (deep && inside(sort, z, x, y, deep)) {
@@ -177,9 +182,10 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   }
   const paste = (g, picture, sx, sy, part, [x0, y0, x1, y1]) => { if (picture) g.drawImage(picture, sx * picture.width, sy * picture.height, part * picture.width, part * picture.height, x0, y0, x1 - x0, y1 - y0); };
 
+  const dotsOf = (name) => Math.min(PANES.find(([n]) => n === name)[2], window.devicePixelRatio || 1);
   function sized(name, view) {
     const el = canvas[name];
-    const dots = Math.min(PANES.find(([n]) => n === name)[2], window.devicePixelRatio || 1);
+    const dots = dotsOf(name);
     const [w, h] = [Math.round(view.w * dots), Math.round(view.tall * dots)];
     if (el.width !== w || el.height !== h) { Object.assign(el, { width: w, height: h }); Object.assign(el.style, { width: `${view.w}px`, height: `${view.tall}px` }); }
     const g = ink[name];
@@ -190,10 +196,11 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
 
   let last = '';
   let laid = null; // the view the ground, colours and lines are laid out for, SPARE wider than the screen, and when
+  let stale = false; // something changed while another screen was over the map
   let laidNames = null; // the same for the names
   /** The dots of the screen, and SPARE of it past each edge. */
   function wider({ left, top, zoom, w, tall }) {
-    const [px, py] = [Math.round(w * SPARE), Math.round(tall * SPARE)];
+    const [px, py] = [w, tall].map((v) => Math.min(SPARE_MOST, Math.round(v * SPARE)));
     return { left: left - px, top: top - py, zoom, w: w + 2 * px, tall: tall + 2 * py, at: performance.now(), screen: `${w} ${tall}` };
   }
   /** Is the whole screen still inside what is laid out? */
@@ -211,6 +218,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   /** Shows everything where the map is now. `anew`: lay it out again even where what is there would do. */
   function place(anew = false) {
     if (gone || !map._loaded) return;
+    if (covered()) { stale = true; return; } // drawn when it shows again: under Today it only made Today lag (Lucas, 30 Dec 2026)
     const view = flat(viewNow());
     const pane = map._getMapPanePos();
     const key = `${view.left.toFixed(2)} ${view.top.toFixed(2)} ${view.zoom.toFixed(5)} ${view.w} ${view.tall}`;
@@ -223,43 +231,71 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     if (anew || laidNames?.zoom !== view.zoom || !covers(laidNames, view)) placeNames(laidNames = map._animatingZoom || map.touchZoom?._zooming ? { ...view, screen: '' } : wider(view));
     push('names', laidNames, view, pane);
   }
+  /** The zoom each canvas takes its squares from, and which. */
+  const layersOf = (zoom) => [['ground', 'map', ownZoom(zoom)], ['bush', 'bush', bushZoom(zoom)], ['detail', 'map', overZoom(zoom)]];
   function layOut(view) {
     laid = view;
+    arrived = [];
     clock++;
-    const z = ownZoom(view.zoom);
-    const seen = abroad ? [] : cover(view, z);
-    const [under, uDots, uw, uh] = sized('ground', view);
-    const [over, oDots, ow, oh] = sized('detail', view);
-    canvas.ground.hidden = canvas.detail.hidden = abroad;
-    under.fillStyle = style().inks['--om-land'];
-    under.fillRect(0, 0, uw, uh);
-    over.clearRect(0, 0, ow, oh);
-    const top = overZoom(view.zoom);
-    for (const at of seen) put('map', view, uDots, at, (p, ...where) => paste(under, p.under, ...where));
-    for (const at of top === z || abroad ? seen : cover(view, top)) put('map', view, oDots, at, (p, ...where) => paste(over, p.over, ...where));
-    placeBush(view);
+    stale = false;
+    for (const [name, sort, z] of layersOf(view.zoom)) {
+      canvas[name].hidden = abroad || (name === 'bush' && !habitat());
+      if (canvas[name].hidden) continue;
+      const [g, dots, w, h] = sized(name, view);
+      g.clearRect(0, 0, w, h);
+      if (name === 'ground') { g.fillStyle = style().inks['--om-land']; g.fillRect(0, 0, w, h); }
+      if (name === 'detail') marked = false;
+      fill(g, name, sort, view, dots, cover(view, z));
+      if (name === 'detail') canvas.detail.hidden = !marked; // an empty sheet costs the screen as much as a full one
+    }
+  }
+  let marked = false; // is there anything on the detail canvas?
+  /** Lays out some squares of one canvas. `again`: over what is there. */
+  function fill(g, name, sort, view, dots, list, again = false) {
+    const part = { ground: 'under', bush: 'bush', detail: 'over' }[name];
+    const now = name === 'bush' ? habitat() : null;
+    g.save();
+    if (now) {
+      canvas.bush.style.opacity = String(now.opacity);
+      if (now.ring) { // the habitat colours stay inside the search radius
+        const [x, y] = lngLat(now.ring, view.zoom);
+        const r = Math.abs(lngLat({ lat: now.ring.lat + (now.ring.km * 1000) / 111320, lng: now.ring.lng }, view.zoom)[1] - y);
+        g.beginPath();
+        g.arc((x - view.left) * dots, (y - view.top) * dots, r * dots, 0, Math.PI * 2);
+        g.clip();
+      }
+    }
+    for (const at of list) {
+      if (again && name !== 'ground') { const [x0, y0, x1, y1] = placeOf(view, dots, at); g.clearRect(x0, y0, x1 - x0, y1 - y0); }
+      put(sort, view, dots, at, (p, ...where) => { if (name === 'detail' && p.over) marked = true; paste(g, p[part], ...where); });
+    }
+    g.restore();
+  }
+
+  let arrived = []; // squares painted since the last layout
+  /** Lays out only what new squares change. Every one of them used to lay the whole screen out again: 50 freezes on opening on a laptop (30 Dec 2026). */
+  function addArrived() {
+    const news = arrived;
+    arrived = [];
+    if (covered()) { stale = true; return; }
+    if (!laid) { place(true); return; }
+    clock++;
+    for (const [name, sort, z] of layersOf(laid.zoom)) {
+      if (abroad || (name === 'bush' && canvas.bush.hidden)) continue;
+      const mine = news.filter((q) => q.sort === sort);
+      if (!mine.length) continue;
+      const over = (a, b) => (a.z <= b.z ? b.x >> (b.z - a.z) === a.x && b.y >> (b.z - a.z) === a.y : over(b, a));
+      const all = cover(laid, z);
+      for (const at of all) { const q = squares.get(nameOf(sort, z, at.x, at.y)); if (q) q.used = clock; }
+      // Itself, or one that stands in where a square of this zoom is still to come.
+      const list = all.filter((at) => mine.some((q) => over(q, at) && (q.z === z || !get(sort, z, at.x, at.y))));
+      if (!list.length) continue;
+      fill(ink[name], name, sort, laid, dotsOf(name), list, true);
+      if (name === 'detail') canvas.detail.hidden = !marked;
+    }
   }
 
   const lngLat = ({ lat, lng }, zoom) => { const p = map.project([lat, lng], zoom); return [p.x, p.y]; };
-  /** The habitat colours, inside the search radius. */
-  function placeBush(view) {
-    const now = abroad ? null : habitat();
-    canvas.bush.hidden = !now;
-    if (!now) return;
-    const [g, dots, w, h] = sized('bush', view);
-    g.clearRect(0, 0, w, h);
-    canvas.bush.style.opacity = String(now.opacity);
-    g.save();
-    if (now.ring) {
-      const [x, y] = lngLat(now.ring, view.zoom);
-      const r = Math.abs(lngLat({ lat: now.ring.lat + (now.ring.km * 1000) / 111320, lng: now.ring.lng }, view.zoom)[1] - y);
-      g.beginPath();
-      g.arc((x - view.left) * dots, (y - view.top) * dots, r * dots, 0, Math.PI * 2);
-      g.clip();
-    }
-    for (const at of cover(view, bushZoom(view.zoom))) put('bush', view, dots, at, (p, ...where) => paste(g, p.bush, ...where));
-    g.restore();
-  }
   const bushZoom = (zoom) => Math.min(BUSH_ZOOM, ownZoom(zoom));
 
   /** Each name where its place is now, always at its own size. Zoomed out since they were placed, the less useful make room. */
@@ -395,11 +431,12 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     busy[lane]--;
     if (going.get(name) === now) going.delete(name);
     if (gone) return;
-    if (done && now === madeNow(sort)) keep(name, sort, done, { now, sharp });
+    if (done && now === madeNow(sort)) keep(name, { sort, z, x, y }, done, { now, sharp });
     if (!queue[lane].length) planSoon(0); else run();
   }
 
-  function keep(name, sort, done, { now, sharp }) {
+  function keep(name, at, done, { now, sharp }) {
+    const { sort } = at;
     const was = squares.get(name);
     const got = sort === 'bush' ? done.pictures.bush || !done.late : done.pictures.under;
     const tries = done.late ? (was?.tried === now ? was.tries : 0) + 1 : 0;
@@ -411,6 +448,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     squares.set(name, { pictures: done.pictures, made: now, sharp, late: Boolean(done.late), tried: now, tries, next, used: clock, parts: done.parts ?? [], mb: pictures.reduce((n, p) => n + (p.width * p.height * 4) / 1e6, 0) });
     if (done.noHills && told !== made) { told = made; onNoHills(); }
     tidy();
+    arrived.push(at);
     relay();
   }
 
@@ -418,7 +456,7 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
   function relay() {
     frame ??= requestAnimationFrame(() => {
       frame = null;
-      if (!moving() || performance.now() - laid.at >= RELAY_MS) place(true); else frame = requestAnimationFrame(() => { frame = null; relay(); });
+      if (!moving() || !laid || performance.now() - laid.at >= RELAY_MS) { if (laid) laid.at = performance.now(); addArrived(); } else frame = requestAnimationFrame(() => { frame = null; relay(); });
     });
   }
 
@@ -506,7 +544,13 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     const step = () => { if (gone || !map._animatingZoom) return; place(); planSoon(); asked = requestAnimationFrame(step); };
     asked = requestAnimationFrame(step);
   }
-  function settled() { place(true); clearTimeout(pause); pause = null; plan(); namesSoon(); }
+  function settled() {
+    // Slid along only: what is laid out still does, and the next slide has its own edge to come to.
+    place(!laid || laid.zoom !== flat(viewNow()).zoom);
+    clearTimeout(pause); pause = null;
+    plan();
+    namesSoon();
+  }
   let pinned = null;
   const onPin = ({ layer }) => { if (isPin(layer)) { clearTimeout(pinned); pinned = setTimeout(() => drawNames(), 150); } };
   const afresh = () => { for (const q of squares.values()) q.next = 0; settled(); };
@@ -535,6 +579,8 @@ export function ownMap(map, { store, style, onGaps = () => {}, onNoHills = () =>
     /** Paint again, after a change of theme or layers. */
     redraw() { made++; recolour(); settled(); },
     place() { place(true); planSoon(); },
+    /** Another screen went from over the map. */
+    shown() { if (stale && !covered()) place(true); },
     recolour,
     remove() {
       gone = true;

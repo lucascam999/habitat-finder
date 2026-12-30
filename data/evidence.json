@@ -476,7 +476,7 @@
         {
           "url": "https://researchers.mq.edu.au/en/publications/influence-of-weather-conditions-on-activity-of-tropical-snakes/",
           "title": "Brown & Shine 2002",
-          "checked": "2026-12-19"
+          "checked": "2026-12-30"
         },
         {
           "url": "https://www.kingsnake.com/aho/pdf/menu3/brown2002.pdf",
@@ -489,26 +489,45 @@
       "id": "mcdonald-2012-road-snakes",
       "citation": "McDonald, P.J. (2012). Snakes on roads: an arid Australian perspective. Journal of Arid Environments 79, 116-119.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "MacDonnell Ranges, NT, 11,858 km of road cruising, 375 snakes",
+      "status": "full-text",
+      "region": "MacDonnell Ranges, NT: 77 km sealed road west of Alice Springs, driven 77 nights from August 2009 to July 2010 (11,858 km), 375 snakes of 15 species",
       "findings": [
         {
-          "text": "Rainfall was the strongest predictor of snakes on roads; temperature mattered mainly in winter, when cold limited activity.",
+          "text": "Road cruising from within an hour of sunset at 40 to 60 km/h with driving lights found all 15 snake species known from the area, all within the first five months. Blind snakes, the big carpet python and day-active brown snakes and whipsnakes were rarely seen on the road.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "detection"
+          ]
+        },
+        {
+          "text": "Snakes per 100 km dropped sharply in June and July, when mean maximum and minimum temperatures fell below about 20 C and 10 C. The first big rain (79 mm in January) brought the first peak, and with July left out, monthly rainfall predicted monthly snake numbers; most were seen January and February.",
           "groups": [
             "snakes"
           ],
           "factors": [
             "rain",
-            "temp"
+            "temp",
+            "season"
+          ]
+        },
+        {
+          "text": "Only 9% of snakes found were dead on the road, with fewer than four other cars a night on the transect.",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "detection"
           ]
         }
       ],
-      "caveats": "Arid zone. Useful as the only road-cruise weather study found so far.",
+      "caveats": "Arid zone, one year, one road. Weather was compared month by month (12 points) from a station at Ormiston Gorge, not night by night, and with all months in, no weather measure predicted snake numbers. Carries over to Sydney only as broad direction (cold months low, rain helps); the species are desert ones.",
       "sources": [
         {
           "url": "https://doi.org/10.1016/j.jaridenv.2011.11.028",
-          "title": "McDonald 2012",
-          "checked": "2026-12-19"
+          "title": "McDonald 2012, Snakes on roads: an arid Australian perspective, Journal of Arid Environments 79: 116-119",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -516,28 +535,40 @@
       "id": "butler-malone-clemann-2005",
       "citation": "Butler, H., Malone, B. & Clemann, N. (2005). Activity patterns and habitat preferences of translocated and resident tiger snakes (Notechis scutatus) in a suburban landscape. Wildlife Research 32, 157-163.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "Suburban Melbourne",
+      "status": "full-text",
+      "region": "Westerfolds Park, Yarra Valley, 16 km north-east of Melbourne, October 2002 to March 2003",
       "findings": [
         {
-          "text": "Cloud cover and maximum daily temperature had a significant effect: tiger snakes were more likely to be active on cooler, sunny days, with two activity peaks that avoided the hottest part of the day. Humidity, wind speed and rainfall had no significant effect.",
+          "text": "Tiger snakes were more likely to be active on sunny days with relatively cool maximums, but cloud and maximum temperature together explained only 6% of daily activity. Humidity, wind (scored 1 to 4) and the previous day's rain had no effect.",
           "groups": [
             "dusk"
           ],
           "factors": [
             "basking",
+            "temp",
             "humidity",
             "wind",
             "rain"
           ]
+        },
+        {
+          "text": "Activity had two peaks, either side of 1 to 2 pm. Resident snakes were easy to see in October and November and rarely seen from December to March, though radio-tracked snakes kept moving all season, so the summer drop was partly harder detection, not less activity. Monthly sightings fell as monthly maximums rose (r = -0.96).",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "activity-time",
+            "season",
+            "detection"
+          ]
         }
       ],
-      "caveats": "Daytime activity of a diurnal snake. Says nothing about wind for night frog listening or nocturnal snakes. Corrected 26 Dec 2026: the earlier summary said warmer maximums, which reverses the abstract.",
+      "caveats": "One season, during a drought, at one suburban park; a diurnal snake only. 33 small residents seen on searches and 14 large radio-tracked snakes (6 resident, 8 moved there by snake catchers). Says nothing about night frogs or night snakes. Corrected 26 Dec 2026: the earlier summary said warmer maximums, which reverses the paper.",
       "sources": [
         {
           "url": "https://doi.org/10.1071/WR04027",
-          "title": "Butler, Malone & Clemann 2005",
-          "checked": "2026-12-26"
+          "title": "Butler, Malone & Clemann 2005, Wildlife Research 32: 157-163, activity and habitat of translocated and resident tiger snakes",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -754,24 +785,33 @@
       "id": "mo-2014-leaftail-habitat",
       "citation": "Mo, M. (2014). Habitat selection of the Broad-tailed Gecko Phyllurus platurus in an urban Sydney bushland remnant. Australian Zoologist 37, 95-101.",
       "kind": "paper",
-      "status": "abstract",
+      "status": "full-text",
       "region": "St George district, Sydney",
       "findings": [
         {
-          "text": "Open rock walls and the undersides of overhangs were used most, usually no more than about 2.5 m above the ground. Persists across Sydney including the CBD and older suburbs.",
+          "text": "At night 34% were on open rock walls, 27% under overhang undersides and 29% in crevices, nearly all within 2.5 m of the ground even on taller faces. Persists across Sydney including the CBD and older suburbs; largely absent from the western Cumberland Plain.",
           "groups": [
             "geckos"
           ],
           "factors": [
             "habitat"
           ]
+        },
+        {
+          "text": "Surveys were on 11 autumn nights at 16 to 26 C, with 2 to 28 sightings a night; the paper does not relate counts to weather.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp"
+          ]
         }
       ],
       "sources": [
         {
           "url": "https://doi.org/10.7882/AZ.2014.002",
-          "title": "Mo 2014, Australian Zoologist",
-          "checked": "2026-12-19"
+          "title": "Mo 2014, Habitat selection of the Broad-tailed Gecko Phyllurus platurus in an urban Sydney bushland remnant, Australian Zoologist 37: 95-101",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -1067,15 +1107,41 @@
     },
     {
       "id": "white-burgin-2004-urban-reserves",
-      "citation": "White, A.W. & Burgin, S. (2004). Current status and future prospects of reptiles and frogs in Sydney's urban-impacted bushland reserves. In Urban Wildlife: More Than Meets the Eye. Royal Zoological Society of NSW.",
+      "citation": "White, A.W. & Burgin, S. (2004). Current status and future prospects of reptiles and frogs in Sydney's urban-impacted bushland reserves. Pp. 109-123 in Lunney, D. & Burgin, S. (eds), Urban Wildlife: More Than Meets the Eye. Royal Zoological Society of NSW.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "Five Sydney bushland reserves over 35 ha",
+      "status": "full-text",
+      "region": "Five Sydney bushland reserves over 35 ha: Rockdale Wetlands Corridor, Wolli Creek Valley, Middle Harbour bushland reserves, Burnt Bridge Creek Corridor, and the Western Sydney University Richmond bushland",
       "findings": [
         {
-          "text": "Reptile and frog species declined in every urban reserve since urbanisation. Goannas were locally extinct, tree frogs and geckos depleted, ground frogs and skinks about halved. A peri-urban reserve lost no tree frogs or goannas.",
+          "text": "Every reserve had lost frog and reptile species since settlement, most in the four reserves ringed by houses for over 50 years. In those four, snakes kept 0 to 40% of their species, tree frogs 22 to 50%, ground frogs 29 to 50%, skinks about half, and goannas none; the peri-urban Richmond bushland kept all its tree frogs and its goanna and 56% of its snakes. Legless lizards were found in none.",
           "groups": [
             "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "habitat",
+            "presence"
+          ]
+        },
+        {
+          "text": "Survivors everywhere were small generalists: Peron's Tree Frog, Common Eastern Froglet, Striped Marsh Frog, garden and delicate skinks, water skink, blue-tongue and long-necked turtle. The Broad-tailed Gecko was the only gecko left in the urban reserves, on sandstone. Middle Harbour still held the Golden-crowned Snake, Diamond Python and Red-bellied Black Snake.",
+          "groups": [
+            "frogs",
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "presence"
+          ]
+        },
+        {
+          "text": "Causes the authors link to losses: killing and collecting of big snakes, goannas and dragons; bush rock removal (small snakes, geckos, toadlets); polluted or filled-in breeding water (tree frogs); and foxes, cats and dogs (all Bearded Dragon nests at Richmond were dug up by foxes within a day in 2001 to 2002).",
+          "groups": [
+            "frogs",
+            "snakes",
             "geckos",
             "dusk"
           ],
@@ -1084,12 +1150,69 @@
           ]
         }
       ],
-      "caveats": "Supports ranking large, less urban reserves higher for habitat. It does not justify hiding urban spots.",
+      "caveats": "Species lists rebuilt from surveys, council archives, naturalists' notes and interviews, with some species only predicted from habitat; cryptic species may be missed. A presence and loss record, not counts. Carries over well: these are Sydney reserves. It supports ranking large, less urban bushland higher for habitat; it does not justify hiding urban spots.",
       "sources": [
         {
+          "url": "https://doi.org/10.7882/FS.2004.087",
+          "title": "White & Burgin 2004, Urban Wildlife: More Than Meets the Eye, pp. 109-123",
+          "checked": "2026-12-30"
+        },
+        {
           "url": "https://researchers.westernsydney.edu.au/en/publications/current-status-and-future-prospects-of-reptiles-and-frogs-in-sydn/",
-          "title": "White & Burgin 2004",
+          "title": "White & Burgin 2004, Western Sydney University research page",
           "checked": "2026-12-19"
+        }
+      ]
+    },
+    {
+      "id": "shea-2010-sydney-suburban-reptiles",
+      "citation": "Shea, G.M. (2010). The suburban terrestrial reptile fauna of Sydney: winners and losers. Pp. 154-197 in Lunney, D., Hutchings, P. & Hochuli, D. (eds), The Natural History of Sydney. Royal Zoological Society of NSW.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Sydney suburbs between the Hawkesbury-Nepean and Royal NP, from Australian Museum records since the 1860s (large bushland reserves left out)",
+      "findings": [
+        {
+          "text": "Sydney had 45 land reptiles at settlement, 30 to 36 in most parts. Most have since gone from long-settled suburbs: only a few small skinks (Garden, Grass, Weasel, Fence and Three-toed Skinks, the blue-tongue, and Water and Yellow-bellied Skinks where there is water or rock walls) routinely remain. Native geckos other than the Broad-tailed Gecko, legless lizards, goannas and most snakes no longer live in the suburbs; only large bushland reserves keep most species.",
+          "groups": [
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "habitat",
+            "presence"
+          ]
+        },
+        {
+          "text": "Species that hang on are habitat generalists or like moist places, breed prolifically, eat many things and are small; Golden-crowned Snake, Swamp Snake, Water Dragon and Water and Gully Skinks persist where moist habitat remains. Species lost are tied to sandstone outcrops (Velvet and Thick-tailed Geckos, Broad-headed Snake), eat one kind of food (Bandy-bandy: blind snakes), lay very few eggs (geckos lay two), or are large with big home ranges (goannas, Diamond Python).",
+          "groups": [
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "habitat",
+            "presence"
+          ]
+        },
+        {
+          "text": "Records after 1950 from suburbs beside bushland were kept apart because they may be animals wandering in from the bush rather than living populations; big snakes such as Diamond Pythons, Red-bellied Black and Eastern Brown Snakes come into suburbs from nearby bush for rodents. Blind snakes come to the surface mostly at night after heat and heavy rain (the author's account, not measured).",
+          "groups": [
+            "snakes"
+          ],
+          "factors": [
+            "presence",
+            "detection",
+            "rain"
+          ]
+        }
+      ],
+      "caveats": "Museum donations are uneven in place and time and favour odd-looking species (blind snakes, scaly-foots, Broad-tailed Geckos), so absences are judged from the trend in record years, not counts. Causes are the author's reasoning from life history, not tested. Carries over very well: these are our own Sydney species and suburbs. It supports ranking big, connected bushland higher for habitat; it does not justify hiding urban spots.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.7882/FS.2010.015",
+          "title": "Shea 2010, The suburban terrestrial reptile fauna of Sydney: winners and losers, The Natural History of Sydney, pp. 154-197",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -1233,13 +1356,13 @@
     },
     {
       "id": "lardner-2016-gecko-detection",
-      "citation": "Lardner, B., Rodda, G.H., Yackel Adams, A.A., Savidge, J.A. & Reed, R.N. (2016). Detection rates of geckos in visual surveys: turning confounding variables into useful knowledge. Journal of Herpetology.",
+      "citation": "Lardner, B., Rodda, G.H., Yackel Adams, A.A., Savidge, J.A. & Reed, R.N. (2015). Detection rates of geckos in visual surveys: turning confounding variables into useful knowledge. Journal of Herpetology 49: 522-532.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "Guam, 9,475 night transect surveys",
+      "status": "full-text",
+      "region": "Guam, 5 ha fenced forest plot, 9,475 night transect searches 2004 to 2011",
       "findings": [
         {
-          "text": "Gecko counts on night transects were modelled with a log link (negative binomial), so each condition multiplies the encounter rate.",
+          "text": "Gecko counts on night transects were modelled with a log link (negative binomial), so each condition multiplies the encounter rate. All the measured conditions together explained only about 20% of the night-to-night variation.",
           "groups": [
             "geckos"
           ],
@@ -1248,32 +1371,51 @@
           ]
         },
         {
-          "text": "Searcher differed up to six-fold and headlamp at least two-fold. Strong wind cut detections by a similar order. Rain raised counts slightly.",
+          "text": "Searchers differed up to six-fold, with no gain from experience, and the brightest floodlight found about twice as many as a xenon spotlight. Searches ran from about half an hour after sunset, and fewer were seen as the night went on.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "detection",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Wind cut sightings once it passed about 2 on the Beaufort scale (3.5 m/s, about 13 km/h), most at 5 (8 to 11 m/s); gusts added nothing once sustained wind was known (the two were closely linked, r = 0.89). Slightly more geckos were seen during and after rain.",
           "groups": [
             "geckos"
           ],
           "factors": [
             "wind",
-            "rain",
-            "detection"
+            "rain"
           ]
         },
         {
-          "text": "28% more geckos were seen with a waning crescent moon below the horizon than with a near-full moon above it.",
+          "text": "About 12% more geckos were seen with the moon below the horizon, and 14% more just before a new moon than just before a full moon: 28% more with a waning crescent moon down than a waxing gibbous moon up. Cloud-adjusted moon scores explained little.",
           "groups": [
             "geckos"
           ],
           "factors": [
             "sky"
           ]
+        },
+        {
+          "text": "About 24% more were seen at the end of the wet season than at the end of the dry season. Night temperature on Guam varies by only about 1.4 C through the year, so temperature was not tested.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "season",
+            "temp"
+          ]
         }
       ],
-      "caveats": "Tropical island, introduced house geckos, not Sydney rock geckos. Used for direction and rough size only.",
+      "caveats": "Tropical island, introduced house geckos (mainly Asian House Gecko and Mourning Gecko) in a forest of introduced Leucaena, surveyed while looking for snakes. Not Sydney rock geckos, and no temperature effect could be measured, so it carries over for direction and rough size of wind, moon and observer effects only.",
       "sources": [
         {
-          "url": "https://www.usgs.gov/publications/detection-rates-geckos-visual-surveys-turning-confounding-variables-useful-knowledge",
-          "title": "USGS publication page with abstract",
-          "checked": "2026-12-19"
+          "url": "https://doi.org/10.1670/14-048",
+          "title": "Lardner et al. 2015, Journal of Herpetology 49: 522-532",
+          "checked": "2026-12-30"
         }
       ]
     },
@@ -1527,18 +1669,39 @@
       "id": "canessa-2012-frog-detection",
       "citation": "Canessa, S., Heard, G.W., Parris, K.M. & McCarthy, M.A. (2012). Integrating variability in detection probabilities when designing wildlife surveys: a case study of amphibians from south-eastern Australia. Biodiversity and Conservation 21, 729-744.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "South-eastern Australia, aural surveys of 3 frogs",
+      "status": "full-text",
+      "region": "North-west and west Melbourne, 174 sites (streams, dams, wetlands, old quarries) each surveyed three times by call, 2006 to 2007 and 2009, 522 surveys",
       "findings": [
         {
-          "text": "For Common Eastern Froglet, detection by call was best explained by survey date, duration and time of day alone; adding weather did not help. Humidity mattered for Limnodynastes dumerilii and water temperature for L. tasmaniensis.",
+          "text": "For the Common Eastern Froglet, date and survey length explained detection and weather added nothing (air and water temperature, humidity). Detection where present peaked in September (0.96 for a 25-minute night survey) and fell below 0.1 after December. Two 30-minute surveys were enough until late October; after mid-December eight or more were needed.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season",
+            "detection",
+            "temp",
+            "humidity"
+          ]
+        },
+        {
+          "text": "For the Pobblebonk (Eastern Banjo Frog), nights more humid than usual for the date clearly lowered detection, and warmer than usual raised it; detection peaked in early November (0.72) and fell below 0.05 by March. Predictions stayed mediocre (AUC 0.66).",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "humidity",
+            "temp",
+            "season"
+          ]
+        },
+        {
+          "text": "For the Spotted Marsh Frog no model predicted detection better than chance, though water temperature had some support.",
           "groups": [
             "frogs"
           ],
           "factors": [
             "detection",
-            "season",
-            "humidity",
             "temp"
           ]
         }
@@ -1546,10 +1709,11 @@
       "sources": [
         {
           "url": "https://doi.org/10.1007/s10531-011-0211-0",
-          "title": "Canessa et al. 2012, Biodiversity and Conservation",
-          "checked": "2026-12-19"
+          "title": "Canessa, Heard, Parris & McCarthy 2012, Biodiversity and Conservation 21: 729-744",
+          "checked": "2026-12-30"
         }
-      ]
+      ],
+      "caveats": "Melbourne, cooler than Sydney, three widespread frogs, mostly night surveys from sunset to 3 am, at most three visits per site. Weather was used as departure from the usual for that date and hour. Carries over moderately: same species occur around Sydney, but seasons and humidity differ."
     },
     {
       "id": "inat-sydney-weather-fit",
@@ -1999,28 +2163,41 @@
       "id": "lemckert-2001-froglet",
       "citation": "Lemckert, F.L. (2001). The influence of micrometeorological factors on the calling activity of the frog Crinia signifera (Anura: Myobatrachidae). Australian Zoologist 31(4), 625-631.",
       "kind": "paper",
-      "status": "abstract",
-      "region": "New South Wales, one population recorded through 1988",
+      "status": "full-text",
+      "region": "Permanent pond at Darkes Forest, about 50 km south-west of Sydney, recorded 10 seconds every 15 minutes through 1988",
       "findings": [
         {
-          "text": "Chorusing was recorded in every month of the year; time of day was the strong predictor. Rain over the preceding three days explained calling only weakly, and air temperature was not among the significant predictors.",
+          "text": "Froglets chorused in every month, most from July to November and least in April and May; nights with no chorus were rare (under 20 in the year). Calling jumped at sunset and stayed up all night, with more daytime calling in the cooler months.",
           "groups": [
             "frogs"
           ],
           "factors": [
-            "temp",
+            "season",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Of air temperature, humidity, pressure, wind and rain, only rain over the previous three days helped explain calling across the year, and only weakly; rain on the day mattered only in January and February. Temperature did not predict calling: they chorused on 27 nights that stayed above 18 C and at up to 26 C.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
             "rain",
-            "season"
+            "temp",
+            "humidity",
+            "pressure",
+            "wind"
           ]
         }
       ],
       "sources": [
         {
           "url": "https://doi.org/10.7882/az.2001.009",
-          "title": "Australian Zoologist (Crossref abstract)",
-          "checked": "2026-12-23"
+          "title": "Lemckert 2001, Australian Zoologist 31: 625-631",
+          "checked": "2026-12-30"
         }
-      ]
+      ],
+      "caveats": "One permanent pond in two wetter than average years; calling, not frogs seen. Close to Sydney, so it carries over well for this species, but other studies (Gosford, Gundaroo, Kilmore) found a winter to spring season only."
     },
     {
       "id": "bustard-1968-stone-gecko",
@@ -3421,6 +3598,143 @@
           "url": "https://museum.wa.gov.au/sites/default/files/WAM_Supp78(B)_DOUGHTYetal.pdf",
           "title": "Records of the Western Australian Museum: herpetological assemblages of the Pilbara",
           "checked": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "read-moseby-2001-pitfall-weather",
+      "citation": "Read, J.L. & Moseby, K.E. (2001). Factors affecting pitfall capture rates of small ground vertebrates in arid South Australia. I. The influence of weather and moon phase on capture rates of reptiles. Wildlife Research 28: 53-60.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Chenopod shrubland near Olympic Dam, arid SA: one 1 ha grid of 401 unfenced pits, 74 summer trap nights (November to February, 1991 to 1996) with cloud records",
+      "findings": [
+        {
+          "text": "Weather and moon explained 42% of daily variation in captures of night reptiles (mostly geckos) but only 25% for day reptiles. Night reptile captures rose with the day's maximum: about 40% more at 34 C than 30 C and 70% more than at 20 C; they also rose with the 10 pm temperature until it passed about 22 to 26 C, after which other things mattered more.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "temp",
+            "warmth"
+          ]
+        },
+        {
+          "text": "Night reptiles were caught about 40% more on new moon nights than moonlit ones, and about twice as often under heavy cloud (7 to 8 oktas) as under clear skies; cloud mattered more than moon phase, perhaps because cloudy nights were warmer. The geckos differed: two followed cloud and hot days, one followed the overnight minimum and moonless nights.",
+          "groups": [
+            "geckos"
+          ],
+          "factors": [
+            "sky"
+          ]
+        },
+        {
+          "text": "Day reptiles were caught most once the minimum passed about 26 C; one dragon genus rose above a minimum of 12 C and maximum of 22 C, another only above 24 C and 38 C. Rain in the previous two days, morning humidity and morning wind had no effect on any group.",
+          "groups": [
+            "dusk"
+          ],
+          "factors": [
+            "temp",
+            "basking",
+            "rain",
+            "wind"
+          ]
+        },
+        {
+          "text": "Summer weather in the region swings by 5 C or more every 5 to 8 days, so the authors advise at least 8 trap nights, ideally around new moon, to catch some good nights.",
+          "groups": [
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "season",
+            "detection"
+          ]
+        }
+      ],
+      "caveats": "Arid zone pitfall trapping, summer only, desert geckos, skinks and dragons; captures over 24 hours, compared with station weather 5 km away. Cloud data for only 74 of 125 nights. Carries over to Sydney for direction only: warm, dark and cloudy nights favour night lizards; the temperature thresholds are desert ones.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR99057",
+          "title": "Read & Moseby 2001, Wildlife Research 28: 53-60",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "moseby-read-2001-pitfall-effort",
+      "citation": "Moseby, K.E. & Read, J.L. (2001). Factors affecting pitfall capture rates of small ground vertebrates in arid South Australia. II. Optimum pitfall trapping effort. Wildlife Research 28: 61-71.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Chenopod shrubland near Olympic Dam, arid SA: four groups of pitfall sites, summer sessions 1990 to 1997",
+      "findings": [
+        {
+          "text": "Drift fences raised reptile captures five times over unfenced pits. Fenced pits caught most on nights 1 to 3, falling to a third or a half by night 10.",
+          "groups": [
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "detection"
+          ]
+        },
+        {
+          "text": "One site trapped four nights caught under a third of the local reptile species; three sites caught 50% more species than one. Some snakes were badly sampled by pits: the Curl Snake was caught in only 5% of site sessions though it was the commonest reptile in a nearby pipeline trench. Not being caught in a short survey never shows a species is absent.",
+          "groups": [
+            "snakes",
+            "geckos",
+            "dusk"
+          ],
+          "factors": [
+            "detection",
+            "presence"
+          ]
+        }
+      ],
+      "caveats": "Arid zone pitfall survey design, not night searching. Carries over as a general detection lesson only: short surveys miss many species, so an empty record list is not evidence of absence.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.1071/WR99058",
+          "title": "Moseby & Read 2001, Wildlife Research 28: 61-71",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "lemckert-grigg-2010-darkes-forest",
+      "citation": "Lemckert, F. & Grigg, G. (2010). Living in the 80s: seasonality and phenology of frog calling activity at Darkes Forest from 1987-1989. Australian Zoologist 35: 245-250.",
+      "kind": "paper",
+      "status": "full-text",
+      "region": "Permanent pond at Darkes Forest, about 50 km south of Sydney (365 m), August 1987 to February 1989",
+      "findings": [
+        {
+          "text": "Peron's Tree Frog and the Smooth Toadlet called through spring and summer (September to February), the Pobblebonk only in bursts from November to January, the Striped Marsh Frog in any month but irregularly, and Verreaux's Tree Frog from January to September but not October to December. All called most in the first few hours after sunset.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "season",
+            "activity-time"
+          ]
+        },
+        {
+          "text": "Within each calling season, the chance of calling rose with air temperature for Peron's Tree Frog, the Smooth Toadlet and the Striped Marsh Frog (also with higher pressure), and nearly so for the Pobblebonk; not for Verreaux's Tree Frog. Rain and humidity predicted calling in no species.",
+          "groups": [
+            "frogs"
+          ],
+          "factors": [
+            "temp",
+            "pressure",
+            "rain",
+            "humidity"
+          ]
+        }
+      ],
+      "caveats": "One permanent pond, wetter than average years, 124 sampled hours; calling presence only. Close to Sydney and in Sydney sandstone country, so it carries over well, but the authors expect rain to matter more in normal years and at temporary water.",
+      "sources": [
+        {
+          "url": "https://doi.org/10.7882/AZ.2010.013",
+          "title": "Lemckert & Grigg 2010, Australian Zoologist 35: 245-250",
+          "checked": "2026-12-30"
         }
       ]
     }
