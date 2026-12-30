@@ -161,6 +161,8 @@ async function graphics(address, who) {
   await step(`${who}-lost-no-touch`, async () => lose(), 40000);
   await step(`${who}-panned`, () => drag(200, 420, 120, 330), 8000);
   await step(`${who}-zoomed`, () => pinch(195, 330, 130, 40, 250), 20000);
+  await step(`${who}-lost-twice`, async () => lose(), 40000); // in the same visit
+  await step(`${who}-panned-after-two`, () => drag(120, 330, 200, 420), 20000);
   note({ who, seen: await js('return window.__seen').catch((e) => e.message) });
 }
 const tab = (name) => tap(`.dock [data-tab="${name}"]`);
