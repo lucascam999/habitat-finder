@@ -38,6 +38,25 @@ export function targetMark(speciesId, targets = loadTargets()) {
   return s;
 }
 
+/**
+ * A white tick in a blue bubble for a species you have seen (Lucas, 31 Dec
+ * 2026), the size of a conservation tag. One only heard keeps the word.
+ */
+export function foundMark({ seen }) {
+  const s = document.createElement('span');
+  if (!seen) {
+    s.className = 'in-heard';
+    s.textContent = 'Heard';
+    return s;
+  }
+  s.className = 'mk-seen';
+  s.title = 'Seen';
+  s.setAttribute('role', 'img');
+  s.setAttribute('aria-label', 'Seen');
+  s.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.6 8.5l3 3 5.8-6.4"/></svg>';
+  return s;
+}
+
 let speciesAt = new Map();
 /** @param {Map<string, number>} counts  spot id to how many species its page lists (scripts/records/areas.mjs) */
 export const setSpeciesCounts = (counts) => { speciesAt = counts ?? new Map(); };

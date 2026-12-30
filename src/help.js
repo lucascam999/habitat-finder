@@ -48,7 +48,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Today', 'Every spot near you ranked for today, and the best time to go. Some are walks. Others are road cruises: a slow drive at night or on a warm day, looking for animals on the road.'],
       ['Plan', 'The same for each of the next 7 days.'],
       ['Explore', 'Places further away that are worth a trip, when to go and what lives there.'],
-      ['Me', 'Your saved spots, your walks, your targets (animals you most want to find) and your life list (every kind you have found).'],
+      ['Me', 'Your saved spots, your walks, your targets (animals you most want to find) and your life list (every kind you have found). A blue tick beside a name means you have seen it.'],
       ['Intel', `A guide to ${speciesCount} kinds of frogs, snakes, lizards and turtles: photos, lookalikes and how to find each one. Nocturnal means active at night, diurnal by day, and crepuscular around dusk and dawn.`]])]],
     ['find', 'How do I...', () => [list([
       ['Find a spot by name?', 'Tap the magnifying glass at the top and type a name, suburb, park or animal. It looks through every spot, however far away.'],

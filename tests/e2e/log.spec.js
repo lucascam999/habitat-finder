@@ -208,7 +208,7 @@ test('edit a walk from the data: heard becomes seen, shows in Intel, undo restor
   await expect(card).toContainText('Edited on this phone');
   await page.getByRole('tab', { name: 'Intel' }).click();
   await page.locator('#tab-intel .in-lifecount').click();
-  await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]')).toContainText('Seen');
+  await expect(page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Me' }).click(); await page.locator('[data-me-pane="walks"]').click();
   await card.getByRole('button', { name: 'Undo edits' }).click();
   await expect(card).toContainText('Red-crowned Toadlet heard');

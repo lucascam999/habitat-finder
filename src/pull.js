@@ -185,7 +185,9 @@ export function mountSwipe({ box, sheet, on, side, turn }) {
       // Up or down, or not clearly sideways: the page scrolls, for the rest of this touch.
       if (across < down * 1.3 || !e.cancelable) { from = null; return; }
       begin();
-      from.x = x; // starts from here, so the page does not jump
+      // Starts from where it became a swipe, so the page does not jump. Not from
+      // here: a busy phone can hand over the whole swipe as this one move.
+      from.x += Math.sign(x - from.x) * SLOP;
     }
     if (e.cancelable) e.preventDefault();
     drag.trail.push([e.timeStamp, x]);
