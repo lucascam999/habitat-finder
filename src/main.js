@@ -86,7 +86,7 @@ import { scoreBoxes } from './spot-scores.js';
 import { bestShown, closeBest, openBest } from './best-screen.js';
 import { chancesUrl, closeHow, howShown, howWent, openHow, REACH_KM, readChances } from './how-went.js';
 import { closeYear, yearShown } from './year.js';
-import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
+import { onSpeciesLink, sciName, setScientificNames, speciesLink, speciesLinks } from './species-link.js';
 import { averageDay, averageRows } from './scoring/average-times.js';
 import { runs, spanText } from './scoring/times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
@@ -1860,7 +1860,7 @@ function speciesRow(r) {
   // Any species can be picked, spots or not: the map still shows where it is
   // reported (Lucas, 27 Dec 2026). Escaped pets have no such map.
   const pick = el('button', { type: 'button', class: 'pick', 'data-species': s.id, ...(r.spots || !s.escapee ? {} : { disabled: '' }) },
-    el('span', { class: 'nm' }, s.commonName, el('small', {}, describe(s))),
+    el('span', { class: 'nm' }, s.commonName, sciName(s.id, { block: true }), el('small', {}, describe(s))),
     el('span', { class: 'n' }, count));
   const on = currentFilter.speciesId === s.id;
   if (on) {
@@ -2684,6 +2684,7 @@ async function start() {
     for (const s of data.spots) if (s.light?.closed) closures.set(s.id, { status: 'closed', alerts: [], others: [], reason: '' });
     scorer?.recolour();
     useSpecies(data.species);
+    setScientificNames(data.species);
     refreshWalked(data);
     renderIssues(result.issues);
     routesSchema = result.routesSchema;

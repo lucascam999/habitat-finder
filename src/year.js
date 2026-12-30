@@ -12,6 +12,7 @@ import { inatLifeRows } from './inat-life.js';
 import { lifeList } from './intel.js';
 import { keepTrying } from './photo-credit.js';
 import { dayText, localTime, nightDate } from './sydney-time.js';
+import { sciName } from './species-link.js';
 import { photoUrl } from './species-photos.js';
 import { coveredKm } from './walk-core.js';
 
@@ -232,7 +233,7 @@ export function openYear(o, start = null) {
   function speciesRow(x) {
     const p = photo(x.id);
     const pic = el('span', { class: 'yr-thumb', 'aria-hidden': 'true' }, p ? keepTrying(el('img', { src: srcOf(p, 'small'), alt: '', loading: 'lazy', decoding: 'async' })) : x.name[0]);
-    const words = el('span', { class: 'yr-words' }, el('b', {}, x.name), el('span', { class: 'meta' }, foundWords(x.dates)));
+    const words = el('span', { class: 'yr-words' }, el('b', {}, x.name), sciName(x.id, { block: true }), el('span', { class: 'meta' }, foundWords(x.dates)));
     return el('li', {}, el(x.profile ? 'button' : 'div', { class: 'yr-row', ...(x.profile ? { type: 'button', 'data-open-species': x.id } : {}) }, pic, words, x.isNew ? el('span', { class: 'yr-new' }, 'New') : null, x.profile ? go() : null));
   }
   function walkRow(l) {
