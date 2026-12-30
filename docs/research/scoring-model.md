@@ -606,3 +606,14 @@ Gusty nights around Sydney are mostly warm northwesterly nights, so the warmth l
 - Day reptiles were not in this test: the cache holds night records only.
 
 Each species' wind and rain are already drawn in Intel's Best conditions to find it (the wind strip, with gusts dashed and the safety limit marked), so nothing new is needed on screen.
+
+## New for you (Lucas, 30 Dec 2026)
+
+The box at the top of Intel ranks the animals someone has not seen yet by the chance of finding each this month on its best walk inside the search distance (`src/next-new.js`). It uses the scores' own parts and never changes one.
+
+- **Chance.** Lives there x found in 2 hours, with the month's season (its middle day) and the best weather its region really gets for that animal (`weather` in `data/score-scale.json`: the best real nights of 2016 to 2025).
+- **Cool months.** Those best nights are the year's, so in winter they would promise a night that never comes. A month's reach is its usual evening (`climate.evening`) plus 4 degrees at night and 9 by day; when an animal's best starts above that, its chance is cut to what its own temperature curve gives there, and the wording says "about 15 degrees, as warm as July gets". Measured on the past nights kept for trip plans (64 regions, December to March, 2016 to 2025): one night in ten was 3.5 to 4.8 degrees above the usual evening, one day in ten 9.4 to 10.8. The other months were not measured, so there 4 and 9 are a judgement call.
+- **Best walk.** The nearest of the walks within a tenth of the best chance (judgement call), so a walk 50 km away is not named over one next door for half a percent.
+- **Weather to wait for.** Read off the same curves (`idealRange`), so it cannot disagree with the ideal weather chart.
+- **Threatened animals** are given by park, and only a park that holds more than one of our walks; otherwise only "somewhere within" the search distance.
+- **Seen** is the life list. Heard but never seen still counts as new.

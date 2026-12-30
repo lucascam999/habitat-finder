@@ -64,6 +64,7 @@ import { nightCard, shareNight } from './share.js';
 import { renderLog } from './log.js';
 import { createWalkMap } from './walk-map.js';
 import { renderIntel } from './intel.js';
+import { monthChances, parkNames } from './next-new.js';
 import { renderMe } from './me.js';
 import * as photoStore from './photo-store.js';
 import { backupReady, createBackup, explain, watchBackup } from './backup.js';
@@ -396,6 +397,25 @@ function areaJoined({ spots, routes, sightings }) {
   for (const r of routes) if (!routeLines?.whole(r.id)) spotRoutes.set(r.id, withWalkStops(r, spots.find((s) => s.id === r.id), appData.spots));
 }
 const closuresOf = (spots) => closuresFor(spots, appData.access, [...(appData['park-alerts'] || []), ...(appData['state-alerts'] || [])], new Map((appData.routes || []).map((r) => [r.id, (r.options || []).flatMap((o) => o.mappedNames || [])])));
+/** Every animal's best chance this month on the walks in reach, for New for you in Intel: { key, work() }, or null before scoring is ready. */
+function chancesThisMonth() {
+  if (!scorer) return null;
+  const { origin, radiusKm } = currentFilter;
+  const month = Number(scorer.date.slice(5, 7)) - 1;
+  const from = origin || START;
+  const work = async () => {
+    await bringFor(currentFilter)?.catch(() => {});
+    const spots = appData.spots.filter((s) => !isLight(s) && !isClosed(s.id) && kmBetween(from, s.location) <= (radiusKm || 30));
+    const regions = new Map((appData['regional-profiles'] || []).map((r) => [r.id, r]));
+    const rows = await monthChances({
+      spots, scorer, date: `${scorer.date.slice(0, 7)}-15`, month: new Date(2026, month, 15).toLocaleDateString('en-AU', { month: 'long' }),
+      regionOf: (id) => regions.get(id) ?? null, kmTo: (s) => kmBetween(from, s.location), parkOf: parkNames(appData.spots, appData.access),
+      speciesById: new Map(appData.species.map((s) => [s.id, s]))
+    });
+    return { rows, walks: spots.length, lost: Boolean(areas?.lost(wantedAreas()).length) };
+  };
+  return { key: `${from.lat},${from.lng},${radiusKm},${scorer.date.slice(0, 7)}`, work };
+}
 /** Said on Today and Plan when some spots in reach could not be fetched. */
 function lostLine() {
   if (!areas?.lost(wantedAreas()).length) return null;
@@ -2506,6 +2526,7 @@ const RENDERERS = {
       rangeMaps: dataDir() === 'data',
       lines: routeLines,
       openSpot: (id) => openSpot(id),
+      monthChances: dataDir() === 'data' ? chancesThisMonth : null,
       kmTo,
       getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: { 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point') }; },
       // The state of the nearest spot; none when that is too far off to say.
@@ -2804,7 +2825,7 @@ async function start() {
         drawSummary(f);
         drawTonight();
         spotSearch?.refresh();
-        if (ranking === 'tonight') intelApi?.weatherIn();
+        if (ranking === 'tonight') { intelApi?.weatherIn(); intelApi?.chancesDue(); }
         // A spot opened from a link before scoring finished gets its score now.
         if (openSpotId && ranking === 'tonight' && scorer?.rows.has(openSpotId) && !document.querySelector('#tab-spot [data-spot-scores]') && !recce?.isOpen()) openSpot(openSpotId, document.getElementById('tab-spot').dataset.route || undefined, false);
         offlineApi?.spotsChanged();
