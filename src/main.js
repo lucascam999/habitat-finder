@@ -342,10 +342,8 @@ function updatedLine() {
   return el('div', { class: 'meta plan-updated', 'data-forecast-as-of': at }, `Weather updated ${t}, ${ageWords(Date.now() - Date.parse(at))}`);
 }
 /** Official warnings for the state being searched: that of the spot nearest the start point. */
-function warningsPage() {
-  const near = (appData?.spots ?? []).reduce((a, s) => { const km = kmFrom(currentFilter.origin || START, s); return a && a.km <= km ? a : { km, state: s.state }; }, null);
-  return warningsUrl(near?.state);
-}
+const warningsPage = () => warningsUrl(nearestSpot()?.state);
+const nearestSpot = () => (appData?.spots ?? []).reduce((a, s) => { const km = kmFrom(currentFilter.origin || START, s); return a && a.km <= km ? a : { km, state: s.state }; }, null);
 /** An old or stand-in forecast says so at the top; otherwise its time sits under the list. */
 const staleForecast = () => { const st = scorer.status(); return Boolean(st.forecastStale || st.forecastNote); };
 /** Hours like "3pm to 9pm" from a sorted list of whole hours. */
@@ -2487,6 +2485,8 @@ const RENDERERS = {
       kmTo,
       inRange: (spot) => kmTo(spot) <= (currentFilter.radiusKm || 30),
       getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: { 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point') }; },
+      // The state of the nearest spot; none when that is too far off to say.
+      getState: () => { const near = nearestSpot(); return near && near.km <= 300 ? near.state ?? 'NSW' : null; },
       getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || START, group) ?? null,
       getTargets: () => starred,
       setTargets: (ids) => { starred = ids; saveTargets(ids); fillTargets(); meApi?.refresh(); if (currentFilter.targetsOnly) setKeep('targetsOnly', true); }
