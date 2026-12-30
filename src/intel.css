@@ -302,6 +302,7 @@ details.in-venom[open] > summary { margin-bottom: 6px; }
 .nx-open:focus-visible::after, .nx-walk:focus-visible, .nx-more:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
 .nx-walk { position: relative; align-self: flex-start; font: inherit; font-size: 0.84rem; padding: 5px 8px 5px 0; margin: -3px 0; border: 0; background: none; color: var(--accent); text-align: left; cursor: pointer; }
 .nx-park { font-size: 0.84rem; color: var(--text-soft); }
+.nx-when { font-size: 0.84rem; font-weight: 600; }
 .nx-pct { flex: none; align-self: center; max-width: 64px; margin-left: 6px; text-align: right; font-size: 1.15rem; color: var(--accent); }
 .nx-more { width: 100%; min-height: 44px; margin: 8px 0 4px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--accent); font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
 /* Field tips: numbered steps, each with where it comes from (27 Dec 2026) */

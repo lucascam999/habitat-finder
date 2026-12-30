@@ -30,7 +30,7 @@ import { loadTargets, saveTargets } from './targets.js';
 import { toolFold } from './fold.js';
 import { foundMark, targetIcon, targetMark } from './marks.js';
 import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './status.js';
-import { FIRST, newForYou } from './next-new.js';
+import { FIRST, newForYou, nextWords } from './next-new.js';
 import { PEAK_AT, peakingList, seasonSource, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
@@ -548,14 +548,23 @@ export function renderIntel(root, data, ctx = {}) {
   function askChances() {
     if (!ctx.monthChances || document.body.dataset.view !== 'intel' || state.open) return;
     const ask = ctx.monthChances();
-    if (!ask || ask.key === chances?.key) return;
+    if (!ask) return;
+    if (ask.key === chances?.key) {
+      // The forecast can land after the list: put its nights in.
+      if (chances.rows?.some((r) => nights.has(r.id) && nights.get(r.id) !== r.next())) redrawBox();
+      return;
+    }
     chances = { key: ask.key, rows: null };
     ask.work().catch((err) => { console.warn('[habitat-finder] new for you', err); return { rows: [], lost: true }; }).then((got) => {
       if (chances.key !== ask.key) return; // the start point moved meanwhile
       chances = { key: got.lost ? null : ask.key, ...got }; // tried again next time if some walks were missing
-      if (boxEl?.isConnected) { const was = boxEl; boxEl = findBox(); was.replaceWith(boxEl); }
+      redrawBox();
     });
   }
+  function redrawBox() {
+    if (boxEl?.isConnected) { const was = boxEl; boxEl = findBox(); was.replaceWith(boxEl); }
+  }
+  const nights = new Map(); // animal in New for you -> its next good night, as drawn
   const notSought = (id) => (profiles.get(id)?.how?.methods || []).includes('not-a-field-target');
   function newParts() {
     const got = chances?.rows ? newForYou(chances.rows, { life, targets, skip: (id) => !byId.has(id) || Boolean(byId.get(id).escapee) || notSought(id) }) : null;
@@ -569,8 +578,11 @@ export function renderIntel(root, data, ctx = {}) {
       return { lead: why, nodes: [el('p', { class: 'meta' }, why), chances.walks ? lost : null] };
     }
     const pct = (c) => (c < 0.01 ? 'Under 1%' : `${Math.round(c * 100)}%`);
+    nights.clear();
+    for (const r of [...got.likely, ...got.targets]) nights.set(r.id, r.next());
     const item = (r) => {
       const sp = byId.get(r.id);
+      const next = nights.get(r.id);
       const heard = life.has(r.id);
       const b = el('button', { type: 'button', class: 'nx-open', 'data-new-id': r.id, 'aria-label': `${sp.commonName}, ${pct(r.chance)}${heard ? ', heard but not seen' : ''}. Open overview.` },
         targetMark(r.id, [...targets]), sp.commonName);
@@ -582,7 +594,8 @@ export function renderIntel(root, data, ctx = {}) {
           el('span', { class: 'in-row-top' }, b, heard ? el('span', { class: 'in-life heard' }, 'Heard') : null, statusTag(sp)),
           el('span', { class: 'meta in-sci' }, sp.scientificName),
           walk ?? el('span', { class: 'nx-park' }, r.park ?? `Somewhere ${within}`),
-          el('span', { class: 'meta' }, r.wait)),
+          el('span', { class: 'meta' }, r.wait),
+          next ? el('span', { class: 'nx-when' }, `Next good ${r.day ? 'day' : 'night'}: ${nextWords(next, ctx.today(), r.day)}`) : null),
         el('b', { class: 'nx-pct' }, pct(r.chance)));
     };
     const list = el('ul', { class: 'in-list' }, ...got.likely.slice(0, state.newMore ? undefined : FIRST).map(item));
@@ -601,6 +614,7 @@ export function renderIntel(root, data, ctx = {}) {
         ...(got.targets.length ? [el('h3', { class: 'label' }, 'Your targets'), el('ul', { class: 'in-list' }, ...got.targets.map(item))] : []),
         got.missing.length ? el('p', { class: 'meta' }, `Not on any walk ${within}: ${got.missing.filter((id) => byId.has(id)).map((id) => byId.get(id).commonName).join(', ')}.`) : null,
         lost,
+        [...nights.values()].includes(null) ? el('p', { class: 'meta' }, 'No date means nothing in the next 7 days suits it.') : null,
         el('p', { class: 'meta' }, `An estimate: your chance of finding it in 2 hours there, in the best weather ${month} really gets.`)
       ]
     };

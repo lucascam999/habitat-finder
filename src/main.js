@@ -2555,6 +2555,7 @@ const RENDERERS = {
       lines: routeLines,
       openSpot: (id) => openSpot(id),
       monthChances: dataDir() === 'data' ? chancesThisMonth : null,
+      today: () => scorer.date,
       kmTo,
       getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: { 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point') }; },
       // The state of the nearest spot; none when that is too far off to say.

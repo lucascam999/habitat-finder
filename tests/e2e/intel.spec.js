@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { fakeForecastBody } from './fake-forecast.js';
+import { inDays, madeUpNights } from './made-up-nights.js';
 
 const BLANK_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
 
@@ -668,6 +669,20 @@ test('new for you: animals not seen, best walk and weather; nothing threatened i
   await expect(page).toHaveURL(new RegExp(`#spot=${spot}$`));
   await page.goBack();
   await expect(rows.first()).toBeVisible();
+});
+
+test('new for you: says the next night in the forecast that suits each animal, never one with dangerous wind', async ({ page }) => {
+  const now = Date.parse('2027-01-05T02:00:00Z');
+  await page.clock.setFixedTime(now);
+  await page.addInitScript(madeUpNights);
+  await page.addInitScript((n) => localStorage.setItem('made-up-nights', JSON.stringify(n)), { [inDays(2, now)]: 'gusty', [inDays(4, now)]: 'great' });
+  await openIntel(page);
+  const card = page.locator('#tab-intel .pk-card');
+  await card.locator('summary').click();
+  await expect(card.locator('.nx-when').first()).toBeVisible();
+  const night = (await card.locator('.nx-when').allTextContents()).filter((t) => t.startsWith('Next good night'));
+  expect(night.length).toBeGreaterThan(0);
+  expect(new Set(night)).toEqual(new Set(['Next good night: Sat 9 Jan']));
 });
 
 test('conservation status: solid tags, a filter by level, and which list says so', async ({ page }) => {
