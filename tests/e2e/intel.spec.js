@@ -251,10 +251,10 @@ test('targets toggle from the overview, life list and filters', async ({ page })
   // Walks in the data put Broad-tailed Gecko on the life list; the count opens the full list.
   await page.locator('#tab-intel .in-lifecount').click();
   await expect(page.locator('#tab-intel h2')).toHaveText('Life list');
-  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Back to all species' }).click();
   await page.locator('#tab-intel [data-filter="life"]').click();
-  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toContainText('Seen');
+  await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]').getByLabel('Seen', { exact: true })).toBeVisible();
   await page.locator('#tab-intel [data-filter="notseen"]').click();
   await expect(page.locator('#tab-intel [data-filter="life"]')).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#tab-intel [data-species-id="broad-tailed-gecko"]')).toHaveCount(0);

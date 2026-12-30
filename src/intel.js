@@ -28,7 +28,7 @@ import {
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
 import { toolFold } from './fold.js';
-import { targetIcon, targetMark } from './marks.js';
+import { foundMark, targetIcon, targetMark } from './marks.js';
 import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './status.js';
 import { PEAK_AT, peakingList, seasonSource, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
@@ -525,7 +525,7 @@ export function renderIntel(root, data, ctx = {}) {
       el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' },
           el('span', { class: 'name' }, targetMark(sp.id, [...targets]), sp.commonName),
-          life.has(sp.id) ? el('span', { class: `in-life${life.get(sp.id).seen ? '' : ' heard'}` }, life.get(sp.id).seen ? 'Seen' : 'Heard') : null,
+          life.has(sp.id) ? foundMark(life.get(sp.id)) : null,
           statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp.scientificName),
         el('span', { class: 'in-row-tags' },
@@ -1049,7 +1049,7 @@ export function renderIntel(root, data, ctx = {}) {
       const name = nameOf([id, l]);
       const body = el('span', { class: 'in-row-body' },
         el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, [...targets]), name),
-          el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, l.seen ? 'Seen' : 'Heard'),
+          foundMark(l),
           l.inat ? el('span', { class: 'in-when nt' }, 'iNat') : null, l.frogid ? el('span', { class: 'in-when nt' }, 'FrogID') : null, statusTag(sp)),
         el('span', { class: 'meta in-sci' }, sp?.scientificName || l.name || ''),
         el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${lifeWhere(l)}`),

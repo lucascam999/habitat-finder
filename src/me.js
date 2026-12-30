@@ -15,7 +15,7 @@ import { kmBetween } from './data.js';
 import { home } from './home.js';
 import { readJoined } from './shared-core.js';
 import { spotView } from './scoring/view.js';
-import { targetMark } from './marks.js';
+import { foundMark, targetMark } from './marks.js';
 
 const PANES = [['saved', 'Saved'], ['walks', 'Log'], ['targets', 'Targets'], ['life', 'Life list']];
 const PANE_KEY = 'hf.mePane';
@@ -303,7 +303,7 @@ export function renderMe(root, data, ctx = {}) {
       return el('li', {}, el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${sp.commonName}, ${state.toLowerCase()}. Open overview.` },
         el('span', { class: 'in-row-body' },
           el('span', { class: 'in-row-top' }, el('span', { class: 'name' }, targetMark(id, ids), sp.commonName),
-            l ? el('span', { class: `in-life${l.seen ? '' : ' heard'}` }, state) : el('span', { class: 'in-when nt' }, state)),
+            l ? foundMark(l) : el('span', { class: 'in-when nt' }, state)),
           el('span', { class: 'meta in-sci' }, sp.scientificName))));
     });
     box.replaceChildren(

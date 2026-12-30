@@ -152,8 +152,10 @@
 .in-lifecount span { font-size: 0.68rem; color: var(--muted); }
 .in-filters { margin-top: -2px; }
 .in-star { color: var(--accent-2); font-size: 0.85rem; }
-.in-life { font-size: 0.66rem; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 1px 6px; }
-.in-life.heard { background: transparent; color: var(--accent); border: 1px solid currentColor; }
+.in-heard { font-size: 0.66rem; font-weight: 700; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 1px 6px; }
+/* Seen: a tick in a blue bubble, the size of .st-tag (Lucas, 31 Dec 2026). */
+.mk-seen { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--seen); }
+.mk-seen svg { width: 14px; height: 14px; fill: none; stroke: var(--on-seen); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .in-actions { display: flex; gap: 8px; margin: 10px 0 4px; }
 .in-target { flex: 1; }
 .in-lifeline { margin: 6px 0 12px; font-size: 0.86rem; color: var(--muted); }
