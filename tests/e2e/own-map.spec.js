@@ -434,3 +434,33 @@ test('loading line: creeps forward once while the app opens, and moving the map 
   expect(line.slice(before).filter((w) => w >= 0)).toEqual([]);
   expect(line.filter((w, i) => w >= 0 && line[i - 1] > w)).toEqual([]);
 });
+
+test('own map: no sheet far larger than the screen, a new square never lays the rest out again, and nothing is drawn under another screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1504, height: 880 });
+  const { box, errors } = await openMap(page);
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  // Two empty sheets of four screens each made every zoom crawl on a laptop (Lucas, 30 Dec 2026).
+  const most = await page.evaluate(() => { const dots = Math.min(2, window.devicePixelRatio); return Math.max(...[...document.querySelectorAll('#map canvas')].map((c) => c.width * c.height)) / (1504 * 880 * dots ** 2); });
+  expect(most).toBeLessThan(2);
+  await page.evaluate(() => {
+    window.__lands = 0;
+    window.__drawn = 0;
+    const g = document.querySelector('.leaflet-own-ground-pane canvas').getContext('2d');
+    const { drawImage, fillRect } = g;
+    g.drawImage = function (...a) { window.__drawn++; return drawImage.apply(this, a); };
+    g.fillRect = function (...a) { window.__lands++; return fillRect.apply(this, a); };
+  });
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.70, 151.13], 12.4, { animate: false }); });
+  await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+  await expect.poll(() => page.evaluate(() => window.__drawn)).toBeGreaterThan(0);
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__lands)).toBeLessThan(5);
+  await page.getByRole('tab', { name: 'Intel' }).click();
+  await page.evaluate(() => { window.__drawn = 0; window.__hfMap.map.setView([-33.75, 151.12], 15, { animate: false }); });
+  await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => window.__drawn)).toBe(0);
+  await page.getByRole('tab', { name: 'Map' }).click();
+  await expect.poll(() => page.evaluate(() => window.__drawn)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => { const [c, v] = ['.leaflet-own-ground-pane canvas', '#map'].map((q) => document.querySelector(q).getBoundingClientRect()); return c.x <= v.x && c.y <= v.y && c.right >= v.right && c.bottom >= v.bottom; })).toBe(true);
+  expect(errors).toEqual([]);
+});

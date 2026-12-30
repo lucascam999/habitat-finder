@@ -157,6 +157,8 @@ export function mountMap(el, options = {}) {
   let ownStore; // undefined until its list is read, null when there is none
   let layersOn = readLayers();
   let look = null;
+  const covered = () => !['map', 'spot', undefined].includes(document.body.dataset.view);
+  new MutationObserver(() => own?.shown()).observe(document.body, { attributeFilter: ['data-view'] });
   const ownStyle = () => (look ??= { inks: inksFor((name) => cssVar(name, '#888')), on: layersOn });
   function setTiles(b) {
     base?.remove();
@@ -173,7 +175,7 @@ export function mountMap(el, options = {}) {
     setTiles(null);
     if (!ownStore) return; // drawn as soon as the list is read
     map.attributionControl.addAttribution(b.credit);
-    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? BASEMAPS[el.dataset.basemap] : null); }, onNoHills, habitat: habitatNow });
+    own = ownMap(map, { store: ownStore, style: ownStyle, onGaps: (there) => { if (there !== Boolean(base)) setTiles(there ? BASEMAPS[el.dataset.basemap] : null); }, onNoHills, habitat: habitatNow, covered });
     if (layersReady) updateLayers();
   }
   openStore().then((s) => { ownStore = s.empty ? null : s; }, () => { ownStore = null; }).then(drawBase);
@@ -286,7 +288,16 @@ export function mountMap(el, options = {}) {
   // Habitat draws only inside the search radius, so the map shows a clean circle
   // (Lucas, 21 Dec 2026). A canvas renderer that clips to the ring.
   const ClippedCanvas = L.Canvas.extend({
+    // Four times the screen, so while there is nothing to draw on it, it is a sheet of one dot: a laptop spent
+    // most of every zoom on moving empty sheets (Lucas, 30 Dec 2026). Taps ask the shapes, not the dots.
+    _update() {
+      this._bare = ownPaints() && selectedGroup === null; // first: drawing starts from in there
+      L.Canvas.prototype._update.call(this);
+      if (this._bare) this._container.width = this._container.height = 1;
+    },
     _draw() {
+      if (this._bare !== (ownPaints() && selectedGroup === null)) this._update();
+      if (this._bare) return;
       const c = clipCircle();
       const ctx = this._ctx;
       ctx.save();
@@ -649,12 +660,14 @@ export function mountMap(el, options = {}) {
 
   // The ring and the start dot are redrawn at every step of a pinch, so they stay
   // thin and sharp. Everything else on a canvas is scaled until the fingers lift.
-  const LiveCanvas = L.Canvas.extend({
+  // Two shapes, not a canvas: that was a sheet of 21 million dots on a laptop, made
+  // again at every step of a zoom to hold one thin line (Lucas, 30 Dec 2026).
+  const LiveShapes = L.SVG.extend({
     _onZoom() { this._onZoomEnd(); this._update(); }
   });
   map.createPane('hf-ring').style.zIndex = 400;
   map.getPane('hf-ring').style.pointerEvents = 'none';
-  const ringRenderer = new LiveCanvas({ padding: 0.5, pane: 'hf-ring' });
+  const ringRenderer = new LiveShapes({ padding: 0.5, pane: 'hf-ring' });
   // Search radius: a dashed ring with a handle you drag to resize it.
   const ring = L.circle([filter.origin.lat, filter.origin.lng], {
     radius: filter.radiusKm * 1000, color: ink.accent, weight: 1.5, dashArray: '6 6',
