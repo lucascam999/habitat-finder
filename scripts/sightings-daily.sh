@@ -37,10 +37,28 @@ save() { # what this step read, onto the newest main (see carry-over.mjs)
   echo "Could not save: main kept moving"; exit 1
 }
 
+evidence() { # a species that lost its last close record: cite records further out (keep-evidence.mjs)
+  local found="$RUNNER_TEMP/evidence.json"
+  node scripts/records/sync.mjs >/dev/null || return 0
+  node scripts/records/keep-evidence.mjs --find "$found" || return 0
+  [ "$(cat "$found")" != "{}" ] || return 0
+  for i in 1 2 3 4 5; do
+    git fetch -q origin main && git reset -q --hard origin/main || return 0
+    node scripts/records/keep-evidence.mjs --apply "$found" || return 0
+    git add records/spot-habitat
+    if git diff --cached --quiet; then return 0; fi
+    git commit -qm "Spot habitat: cite nearby records the daily count no longer reaches" || return 0
+    if git push -q origin HEAD:main; then echo changed=true >> "${GITHUB_OUTPUT:-/dev/null}"; return 0; fi
+    sleep 10
+  done
+  echo "Could not save the cited records: main kept moving"
+}
+
 node scripts/sightings-turn.mjs --out "$SIGHTINGS_TURN" --missing
 if [ "$(cat "$SIGHTINGS_TURN")" != "[]" ]; then
   node scripts/sightings-feed.mjs
   save "new spots"
+  evidence
 fi
 done=0
 while [ "$SECONDS" -lt $((LAST_START_MIN * 60)) ] && [ "$done" -lt "$SHARE" ]; do
@@ -51,5 +69,6 @@ while [ "$SECONDS" -lt $((LAST_START_MIN * 60)) ] && [ "$done" -lt "$SHARE" ]; d
   node scripts/local-records.mjs
   done=$((done + BATCH))
   save "$done spots in full"
+  evidence
 done
 echo "$done spots read in full in $((SECONDS / 60)) minutes"
