@@ -444,6 +444,7 @@
       "taxon": "frog",
       "family": "Pelodryadidae",
       "activity": "nocturnal",
+      "activeWhen": "day-and-night",
       "threatened": true,
       "status": {
         "nsw": {
@@ -586,6 +587,7 @@
       "taxon": "snake",
       "family": "Pythonidae",
       "activity": "nocturnal",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "status": {
         "vic": {
@@ -874,6 +876,7 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 35245,
       "notes": "Activity call (research thread, 19 Dec): crepuscular, active by day and at night. Llewelyn, Shine & Webb 2005 found it mostly nocturnal; Snake Catchers says mainly diurnal and active at night in hot weather; 21% of local timed iNaturalist records are between 7pm and 5am. Kept as a night-snake target.",
@@ -1380,7 +1383,7 @@
       "activity": "nocturnal",
       "threatened": false,
       "inatTaxonId": 553515,
-      "notes": "Introduced pest; not a target. Kept so the Intel tab covers every recorded frog.",
+      "notes": "Introduced pest. Kept so the Intel tab covers every recorded frog.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/553515",
@@ -1899,6 +1902,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 36978,
       "notes": "Activity call (research thread, 19 Dec): crepuscular, meaning active by day and night. Museums Victoria says active at night and by day; Wall & Shine 2013 found it feeds by day and moves at night; 37% of local timed records are at night. Kept in the dusk group, but night walks and road cruising also find it.",
@@ -1982,6 +1986,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "nocturnal",
       "threatened": false,
       "inatTaxonId": 37725,
       "notes": "Activity call (research thread, 19 Dec): crepuscular, a judgement call and a real source conflict: Wikipedia says nocturnal (uncited), while 90% of local timed records are by day because most are animals found under cover. A burrower that surfaces in low light, so kept in the dusk group.",
@@ -2170,6 +2175,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 538970,
       "notes": "Activity call (research thread, 19 Dec): diurnal, a judgement call: no source read states activity time; 91% of local timed records are by day.",
@@ -2275,6 +2281,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "status": {
         "vic": {
@@ -2378,7 +2385,7 @@
       "activity": "nocturnal",
       "threatened": false,
       "inatTaxonId": 51940,
-      "notes": "Introduced. Not a target; listed so the Intel tab covers every recorded gecko.",
+      "notes": "Introduced. Listed so the Intel tab covers every recorded gecko.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/51940",
@@ -2402,7 +2409,7 @@
       "activity": "nocturnal",
       "threatened": false,
       "inatTaxonId": 34502,
-      "notes": "Treated as introduced to Sydney (judgement call). Not a target.",
+      "notes": "Treated as introduced to Sydney (judgement call).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/34502",
@@ -3333,6 +3340,7 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "diurnal",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "status": {
         "sa": {
@@ -3826,6 +3834,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38360,
       "notes": "Activity class is a judgement call: no source read states activity time. It lives mostly underground and is never used as a night target.",
@@ -3850,6 +3859,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 37611,
       "notes": "Activity class is a judgement call: no source read states its activity time.",
@@ -4060,6 +4070,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "qld": {
@@ -4120,7 +4131,7 @@
         }
       },
       "inatTaxonId": 39659,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/39659",
@@ -4137,6 +4148,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "qld": {
@@ -4189,7 +4201,7 @@
         }
       },
       "inatTaxonId": 39672,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/39672",
@@ -4206,6 +4218,7 @@
       "taxon": "turtle",
       "family": "Dermochelyidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "vic": {
@@ -4274,7 +4287,7 @@
         }
       },
       "inatTaxonId": 39677,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/39677",
@@ -4291,6 +4304,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "qld": {
@@ -4351,7 +4365,7 @@
         }
       },
       "inatTaxonId": 39665,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/39665",
@@ -4368,6 +4382,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "qld": {
@@ -4412,7 +4427,7 @@
         }
       },
       "inatTaxonId": 39670,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/39670",
@@ -4429,6 +4444,7 @@
       "taxon": "turtle",
       "family": "Cheloniidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "qld": {
@@ -4473,7 +4489,7 @@
         }
       },
       "inatTaxonId": 73876,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/73876",
@@ -4490,9 +4506,10 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 35164,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/35164",
@@ -4509,9 +4526,10 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 35222,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/35222",
@@ -4528,9 +4546,10 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 35256,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/35256",
@@ -4547,9 +4566,10 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 99453,
-      "notes": "Marine. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Marine. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/99453",
@@ -4566,10 +4586,11 @@
       "taxon": "turtle",
       "family": "Emydidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "escapee": true,
       "inatTaxonId": 39782,
-      "notes": "Escaped, released or translocated animal. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Escaped, released or translocated animal. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/39782",
@@ -4680,10 +4701,11 @@
       "taxon": "snake",
       "family": "Colubridae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "escapee": true,
       "inatTaxonId": 146199,
-      "notes": "Escaped, released or translocated animal. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Escaped, released or translocated animal. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/146199",
@@ -4700,10 +4722,11 @@
       "taxon": "snake",
       "family": "Colubridae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "escapee": true,
       "inatTaxonId": 73887,
-      "notes": "Escaped, released or translocated animal. Not a field target. Activity class is a placeholder, not researched; kept out of the night groups.",
+      "notes": "Escaped, released or translocated animal. Activity class is a placeholder, not researched; kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/73887",
@@ -5242,6 +5265,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 104403,
       "notes": "Activity class is a judgement call: no source read states its activity time. It lives under stones and litter, so it is placed with the burrowing skinks and never used as a night target.",
@@ -5271,6 +5295,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 37614,
       "notes": "Activity class is a judgement call: no source read states its activity time. A burrower, so never used as a night target.",
@@ -5300,6 +5325,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "vic": {
@@ -5448,6 +5474,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 36928,
       "notes": "Activity class is a judgement call: no source read states activity for this species. The related Hunter Valley Delma is thought to be active by day, at dusk and at night (NSW Scientific Committee 2024).",
@@ -5630,6 +5657,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 37276,
       "notes": "Activity class is a judgement call: the sources read give no activity time. It lives under cover and is never a night target.",
@@ -5738,6 +5766,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 540197,
       "notes": "Activity class: the Australian Faunal Directory says active by day and night, so it sits in the day group and is never a night target.",
@@ -6384,6 +6413,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "nocturnal",
       "threatened": false,
       "status": {
         "vic": {
@@ -6585,6 +6615,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "nocturnal",
       "threatened": false,
       "inatTaxonId": 38180,
       "notes": "Activity class is a judgement call: rarely seen on the surface (Ecolinc) and no activity time found, so it sits in the day group and is never a night target.",
@@ -6671,6 +6702,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "nocturnal",
       "threatened": false,
       "status": {
         "vic": {
@@ -6734,6 +6766,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 36929,
       "notes": "Activity class: active by day and night (Australian Faunal Directory). Legless lizards sit in the day group and are never night targets. Few records here: the upper Hunter is the southern edge of its range.",
@@ -6994,6 +7027,7 @@
       "taxon": "frog",
       "family": "Limnodynastidae",
       "activity": "nocturnal",
+      "activeWhen": "day-and-night",
       "threatened": true,
       "status": {
         "nsw": {
@@ -7176,6 +7210,7 @@
       "taxon": "frog",
       "family": "Limnodynastidae",
       "activity": "nocturnal",
+      "activeWhen": "day-and-night",
       "threatened": true,
       "status": {
         "qld": {
@@ -7563,6 +7598,7 @@
       "taxon": "snake",
       "family": "Colubridae",
       "activity": "diurnal",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 114571,
       "notes": "Activity class: diurnal. 20% of 197 timed iNaturalist records from north-east NSW and south-east Queensland are between 7pm and 5am.",
@@ -9312,6 +9348,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "qld": {
@@ -9348,7 +9385,7 @@
         }
       },
       "inatTaxonId": 37613,
-      "notes": "Activity class is a placeholder: it lives underground and no source read states when it moves. Kept out of the night groups. Not a field target.",
+      "notes": "Activity class is a placeholder: it lives underground and no source read states when it moves. Kept out of the night groups.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37613",
@@ -9464,6 +9501,7 @@
       "taxon": "frog",
       "family": "Myobatrachidae",
       "activity": "nocturnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "nsw": {
@@ -9492,7 +9530,7 @@
         }
       },
       "inatTaxonId": 66981,
-      "notes": "Activity class is a placeholder for frogs. Not a field target.",
+      "notes": "Activity class is a placeholder for frogs.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/66981",
@@ -9558,7 +9596,7 @@
         }
       },
       "inatTaxonId": 1632591,
-      "notes": "Activity class: adults also bask on boulders by day in summer (NSW BioNet). Kept with the frogs. Not a field target.",
+      "notes": "Activity class: adults also bask on boulders by day in summer (NSW BioNet). Kept with the frogs.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/1632591",
@@ -9886,7 +9924,7 @@
         }
       },
       "inatTaxonId": 965994,
-      "notes": "Activity class: diurnal, as for dragon lizards as a group (judgement call). Not a field target.",
+      "notes": "Activity class: diurnal, as for dragon lizards as a group (judgement call).",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/965994",
@@ -11470,6 +11508,7 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "nocturnal",
+      "activeWhen": "day-and-night",
       "threatened": true,
       "status": {
         "vic": {
@@ -12101,6 +12140,7 @@
       "taxon": "frog",
       "family": "Pelodryadidae",
       "activity": "nocturnal",
+      "activeWhen": "day-and-night",
       "threatened": true,
       "status": {
         "vic": {
@@ -12428,6 +12468,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38366,
       "notes": "Activity class is a judgement call: no source read states its active hours. It lives mostly in litter and loose sand and is never used as a night target.",
@@ -14193,6 +14234,7 @@
       "taxon": "turtle",
       "family": "Chelidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "qld": {
@@ -14648,6 +14690,7 @@
       "taxon": "crocodile",
       "family": "Crocodylidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 26079,
       "notes": "Activity class: watched from a distance by day and at dusk (judgement call).",
@@ -16640,6 +16683,7 @@
       "taxon": "crocodile",
       "family": "Crocodylidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": true,
       "status": {
         "qld": {
@@ -18224,6 +18268,7 @@
       "taxon": "frog",
       "family": "Limnodynastidae",
       "activity": "nocturnal",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "vic": {
@@ -18252,7 +18297,7 @@
         }
       },
       "inatTaxonId": 22059,
-      "notes": "Activity class: males call by day and are counted by day (National Recovery Plan). Kept with the frogs, like the other frogs here. Not a field target.",
+      "notes": "Activity class: males call by day and are counted by day (National Recovery Plan). Kept with the frogs, like the other frogs here.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/22059",
@@ -18852,6 +18897,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
+      "activeWhen": "crepuscular",
       "threatened": false,
       "inatTaxonId": 37480,
       "notes": "Activity class: diurnal, as for rainbow skinks and sunskinks as a group (judgement call).",
@@ -19789,6 +19835,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38359,
       "notes": "Activity class is a judgement call: no source read states its active hours. It lives mostly in litter and rotting wood and is never used as a night target.",
@@ -19876,6 +19923,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 36932,
       "notes": "Activity class is a judgement call, kept the same as the Olive Delma: no source read states its active hours.",
@@ -19983,7 +20031,7 @@
         }
       },
       "inatTaxonId": 36955,
-      "notes": "Activity class kept the same as the Pink-tailed Worm-lizard, its close relative. Not a field target. Area-level locations only.",
+      "notes": "Activity class kept the same as the Pink-tailed Worm-lizard, its close relative. Area-level locations only.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/36955",
@@ -20010,6 +20058,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38223,
       "notes": "Activity class is a judgement call, kept the same as Bougainville's Skink, a close relative: no source read states its active hours.",
@@ -20067,7 +20116,7 @@
         }
       },
       "inatTaxonId": 37472,
-      "notes": "Basks at its burrow by day. Endangered, and nearly all on private farmland. Not a field target. Area-level locations only.",
+      "notes": "Basks at its burrow by day. Endangered, and nearly all on private farmland. Area-level locations only.",
       "sources": [
         {
           "url": "https://www.inaturalist.org/taxa/37472",
@@ -20280,6 +20329,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38220,
       "notes": "Activity class is a judgement call, kept the same as the other sliders: no source read states its active hours. It lives in loose soil and litter and is never a night target.",
@@ -20578,6 +20628,7 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 35161,
       "notes": "Active mostly at dusk, so it is kept with the night snakes, with lower chances late at night (work cited by Wikipedia). Also called the King Brown Snake, but it is a black snake, not a brown snake.",
@@ -21287,6 +21338,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "sa": {
@@ -21517,6 +21569,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
+      "activeWhen": "day-and-night",
       "threatened": true,
       "status": {
         "nsw": {
@@ -21645,6 +21698,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38170,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Also called the Robust Mulch-slider.",
@@ -21679,6 +21733,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38222,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Also called the Wide-striped Mulch Slider.",
@@ -23257,6 +23312,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "status": {
         "sa": {
@@ -23304,6 +23360,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38221,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -23333,6 +23390,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "redList": {
@@ -23372,6 +23430,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38181,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -23401,6 +23460,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38195,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -23430,6 +23490,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": true,
       "status": {
         "redList": {
@@ -23614,6 +23675,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 37014,
       "notes": "Activity class is a judgement call, kept the same as its close relatives.",
@@ -24285,6 +24347,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38396,
       "notes": "Kept with the day reptiles, like its close relatives. It lives under cover and is out in poor light: a judgement call.",
@@ -24314,6 +24377,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38168,
       "notes": "Kept with the day reptiles, like its close relatives. It lives under cover and is out in poor light: a judgement call.",
@@ -24339,6 +24403,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38163,
       "notes": "Kept with the day reptiles, like its close relatives. It lives under cover and is out in poor light: a judgement call.",
@@ -24369,6 +24434,7 @@
       "taxon": "lizard",
       "family": "Pygopodidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 539605,
       "notes": "Kept with the day reptiles, like its close relatives: a judgement call.",
@@ -25701,6 +25767,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38227,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25730,6 +25797,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38203,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25760,6 +25828,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38190,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25790,6 +25859,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38167,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25819,6 +25889,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38166,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25848,6 +25919,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 104408,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25877,6 +25949,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 606500,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25906,6 +25979,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38196,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25935,6 +26009,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 38183,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -25964,6 +26039,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38236,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -26129,6 +26205,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "nocturnal",
       "threatened": false,
       "inatTaxonId": 37192,
       "notes": "Activity class: a judgement call. It lives under the sand; most animals caught in pit traps were caught at night (Couper and others 1996).",
@@ -27040,6 +27117,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38239,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -27070,6 +27148,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 104405,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -27099,6 +27178,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "nocturnal",
       "threatened": false,
       "inatTaxonId": 38234,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -27128,6 +27208,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38187,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -28532,6 +28613,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38231,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -28556,6 +28638,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 38215,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -28580,6 +28663,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "crepuscular",
+      "activeWhen": "unknown",
       "threatened": false,
       "inatTaxonId": 104414,
       "notes": "Activity class is a judgement call, kept with the other sliders: no source read states its hours. Never a night target.",
@@ -28610,6 +28694,7 @@
       "taxon": "lizard",
       "family": "Scincidae",
       "activity": "diurnal",
+      "activeWhen": "nocturnal",
       "threatened": false,
       "inatTaxonId": 37016,
       "notes": "Kept with the day reptiles: a judgement call, the same as its close relatives. Never a night target.",
@@ -28929,6 +29014,7 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 35158,
       "notes": "Mostly active by day, and on warm evenings (Australian Museum). Active by day or night depending on the weather (University of Melbourne), so it is kept with the night snakes.",
@@ -28958,6 +29044,7 @@
       "taxon": "snake",
       "family": "Elapidae",
       "activity": "crepuscular",
+      "activeWhen": "day-and-night",
       "threatened": false,
       "inatTaxonId": 35162,
       "notes": "Active by day or night depending on the weather (University of Melbourne), so it is kept with the night snakes, like the Mulga Snake.",
