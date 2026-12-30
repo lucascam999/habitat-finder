@@ -606,11 +606,32 @@ export function renderIntel(root, data, ctx = {}) {
         if (id === 'threatened') THREATENED.forEach((l) => state.filters.delete(`status-${l}`));
         if (THREATENED.includes(level)) state.filters.delete('threatened');
         for (const x of [...filters.children, ...statuses.children]) x.setAttribute('aria-pressed', String(state.filters.has(x.dataset.filter)));
+        pickedFirst(true);
         sayFold();
         fillList();
       });
       (id === 'threatened' || level ? statuses : filters).append(b);
     }
+    // The row runs off the side of a phone, so the filters that are on come
+    // first (Lucas, 30 Dec 2026). The rest keep their usual order after them.
+    // The status row wraps, so all of it shows and it stays as it is.
+    const usual = [...filters.children];
+    function pickedFirst(slide) {
+      const on = (b) => state.filters.has(b.dataset.filter);
+      const order = [...usual.filter(on), ...usual.filter((b) => !on(b))];
+      if (order.every((b, i) => b === filters.children[i])) return;
+      const was = new Map(usual.map((b) => [b, b.getBoundingClientRect().left]));
+      const focused = filters.contains(document.activeElement) ? document.activeElement : null;
+      filters.replaceChildren(...order);
+      focused?.focus({ preventScroll: true });
+      filters.scrollLeft = 0;
+      if (!slide || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      for (const b of usual) {
+        const by = was.get(b) - b.getBoundingClientRect().left;
+        if (by) b.animate([{ transform: `translateX(${by}px)` }, { transform: 'none' }], { duration: 200, easing: 'ease-out' });
+      }
+    }
+    pickedFirst(false);
     const fold = toolFold('intel', 'Filter and sort', 0, filters, el('div', { class: 'label in-statuslabel' }, 'Conservation status'), statuses, sort, sortNote);
     function sayFold() { fold.say([...state.filters].filter((k) => k !== 'spots').length + (state.sort === 'az' ? 0 : 1)); }
     sayFold();
