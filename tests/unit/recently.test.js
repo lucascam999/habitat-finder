@@ -62,7 +62,27 @@ test('recently: a threatened animal gets its park only, a hidden one no place', 
   assert.equal(placeWords(rec('frog', '2026-12-28', '21:00'), frog, spot('a'), true, park, 0.3), 'beside Track a, under 1\u00a0km\u00a0away');
 });
 
-test('recently: targets come first, and each species shows once a night', () => {
+test('recently: the rarest for the region are picked out, everyday ones wait for See all', () => {
+  const profiles = new Map([['snake', { share: 0.02, p2: 0.2 }], ['rare', { share: 0.001, p2: 0.05 }], ['skink', { share: 0.2, p2: 0.4 }]]);
+  const more = { profilesAt: () => profiles };
+  const records = [rec('skink', '2026-12-28', '11:00'), rec('skink', '2026-12-28', '10:00'), rec('snake', '2026-12-28', '21:00'), rec('rare', '2026-12-28', '21:05'), rec(null, '2026-12-28', '12:00', { name: 'Made-up genus' })];
+  const row = run([{ id: 'a', radiusKm: 2, records }], more)[1];
+  assert.deepEqual(row.best.map((b) => b.id), ['rare', 'snake']);
+  assert.deepEqual(row.everything().map((g) => [g.name, g.finds.length]), [['Rare Frog', 1], ['Made-up Snake', 1], ['Made-up Skink', 2], ['Made-up genus', 1]]);
+  assert.deepEqual(row.everything()[2].finds.map((f) => f.when), ['10:00am', '11:00am']);
+  // Only everyday ones: one of them, not a row.
+  assert.deepEqual(run([{ id: 'a', radiusKm: 2, records: records.slice(0, 2) }], more)[1].best.map((b) => b.id), ['skink']);
+});
+
+test('recently: in See all a hidden find comes last and a threatened one keeps to its park', () => {
+  const records = [rec('snake', '2026-12-28', '20:00', { obscured: true }), rec('snake', '2026-12-29', '01:00'), rec('snake', '2026-12-28', '21:00'), rec('rare', '2026-12-28', '21:05')];
+  const all = run([{ id: 'a', radiusKm: 2, records }], { kmTo: () => 5 })[1].everything();
+  assert.deepEqual(all.find((g) => g.id === 'snake').finds.map((f) => f.when), ['9:00pm', '1:00am', 'at night']);
+  assert.equal(all.find((g) => g.id === 'snake').finds[2].place, 'place hidden');
+  assert.equal(all.find((g) => g.id === 'rare').finds[0].place, 'around Made-up National Park');
+});
+
+test('recently: a target counts for more, and each species shows once a night', () => {
   const feeds = [{ id: 'a', radiusKm: 2, records: [rec('snake', '2026-12-28', '21:00'), rec('frog', '2026-12-28', '21:05'), rec('frog', '2026-12-28', '22:05')] }];
   const row = run(feeds, { targets: new Set(['frog']) })[1];
   assert.deepEqual(row.best.map((b) => b.id), ['frog', 'snake']);
