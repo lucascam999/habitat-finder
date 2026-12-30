@@ -50,9 +50,13 @@ test('lists every species with search and group filters', async ({ page }) => {
   await expect(tags('red-bellied-black-snake').locator('span')).toHaveText(['Diurnal', 'Snake']);
   await expect(tags('marsh-snake').locator('span')).toHaveText(['Day and night', 'Snake']);
   await page.locator('#tab-intel .in-groups').getByRole('button', { name: 'All' }).click();
-  await expect(tags('olive-delma').locator('span')).toHaveText(['Crepuscular', 'Lizard']);
-  await expect(tags('green-sea-turtle').locator('span')).toHaveText(['Turtle']); // no source says when
   await expect(page.locator('#tab-intel')).not.toContainText(/not a (field )?target/i);
+  // Neither lives near Sydney: a search looks through every species.
+  const search = page.getByRole('searchbox', { name: 'Search species' });
+  await search.fill('olive delma');
+  await expect(tags('olive-delma').locator('span')).toHaveText(['Crepuscular', 'Lizard']);
+  await search.fill('green sea turtle');
+  await expect(tags('green-sea-turtle').locator('span')).toHaveText(['Turtle']); // no source says when
 });
 
 test('a snake says how venomous it is right under its name, and a frog does not', async ({ page }) => {
