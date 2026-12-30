@@ -252,6 +252,8 @@ try {
   await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'schedule', { notifications: [{ id: 5, title: 'Made-up notice', body: 'Test', isExactNotification: false, schedule: { at: new Date(Date.now() + 3000).toISOString(), allowWhileIdle: true } }] }));
   for (let i = 0; i < 40 && !sh('dumpsys notification --noredact').includes('Made-up notice'); i++) await wait(3000);
   assert.ok(sh('dumpsys notification --noredact').includes('Made-up notice'), 'notification shown');
+  // Gone again: Android folds two notices of one app into one, and a tap on that only opens the app.
+  await page.evaluate(() => window.Capacitor.nativePromise('LocalNotifications', 'removeDeliveredNotificationsById', { ids: [5] }));
 
   step('A file goes to the share sheet, and back leaves the app open');
   await page.evaluate(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['test'], { type: 'text/plain' })); a.download = 'walk.txt'; document.body.append(a); a.click(); a.remove(); });
