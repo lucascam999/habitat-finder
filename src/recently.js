@@ -106,6 +106,36 @@ export function placeWords(r, sp, spot, beside, parkOf, km = null) {
 const order = (a, b) => { const i = a.findIndex((x, j) => x !== b[j]); return i < 0 ? 0 : a[i] - b[i]; };
 
 /**
+ * The finds posted near these spots on each date, each once, at the walk it is
+ * beside or looks nearest to.
+ * @returns {Map<string, Map<string, { r: object, sp: object|null, spot: object, near: number[], ids: Set<string> }>>}
+ *   date -> record url -> find. `ids`: every spot it was near.
+ */
+export function findsOn({ dates, spots, feeds, speciesById, want = () => true }) {
+  const byId = new Map(spots.map((s) => [s.id, s]));
+  const finds = new Map(dates.map((d) => [d, new Map()]));
+  const first = [...dates].sort()[0];
+  for (const feed of feeds) {
+    const spot = byId.get(feed.id);
+    if (!spot) continue;
+    for (const r of feed.records) {
+      if (r.observed < first) continue;
+      const sp = r.speciesId ? speciesById.get(r.speciesId) ?? null : null;
+      if (sp?.escapee || isStray(sp, spot.location.lat) || !want(sp)) continue;
+      const of = finds.get(dateOf(r));
+      if (!of) continue;
+      // Several spots can have the same record: the one it is beside, then the one that looks least far.
+      const near = [r.nearWalk ? 0 : 1, spot.methods?.includes('road-cruise') ? 1 : 0, feed.radiusKm];
+      const had = of.get(r.url);
+      const ids = had?.ids ?? new Set();
+      ids.add(spot.id);
+      if (!had || order(near, had.near) < 0) of.set(r.url, { r, sp, spot, near, ids });
+    }
+  }
+  return finds;
+}
+
+/**
  * The last dates, newest first.
  * @param {object} o
  * @param {string} o.today  Local YYYY-MM-DD: the first row is the one before it.
@@ -125,23 +155,7 @@ const order = (a, b) => { const i = a.findIndex((x, j) => x !== b[j]); return i 
  */
 export function recentNights({ today, part, kind = 'all', kmTo = () => null, spots, feeds, speciesById, profilesAt, targets, want = () => true, parkOf = () => null, kept, weatherAt = () => null, scored = () => true }) {
   const dates = Array.from({ length: NIGHTS }, (_, i) => addDays(today, -1 - i));
-  const byId = new Map(spots.map((s) => [s.id, s]));
-  const finds = new Map(dates.map((d) => [d, new Map()])); // date -> record url -> find
-  for (const feed of feeds) {
-    const spot = byId.get(feed.id);
-    if (!spot) continue;
-    for (const r of feed.records) {
-      if (r.observed < dates.at(-1)) continue;
-      const sp = r.speciesId ? speciesById.get(r.speciesId) ?? null : null;
-      if (sp?.escapee || isStray(sp, spot.location.lat) || !want(sp)) continue;
-      const of = finds.get(dateOf(r));
-      if (!of) continue;
-      // Several spots can have the same record: the one it is beside, then the one that looks least far.
-      const near = [r.nearWalk ? 0 : 1, spot.methods?.includes('road-cruise') ? 1 : 0, feed.radiusKm];
-      const had = of.get(r.url);
-      if (!had || order(near, had.near) < 0) of.set(r.url, { r, sp, spot, near });
-    }
-  }
+  const finds = findsOn({ dates, spots, feeds, speciesById, want });
   const rank = ({ r, sp, spot }) => {
     if (!sp) return [4, 0, 0, 0, 0]; // only narrowed down to a genus, or has no profile
     const profile = profilesAt(spot).get(sp.id);
@@ -217,8 +231,9 @@ function scoreNote(rows, word, kind) {
  * @param {string} o.checked  When iNaturalist was last read, in words.
  * @param {(id: string) => Node|null} o.mark  Target symbol.
  * @param {{ open: boolean }} o.state  Kept through redraws.
+ * @param {(() => void)|null} [o.onHow]  Opens "How did we go?" (src/how-went.js).
  */
-export function recentlyCard({ rows, part, spots, read, scores, checked, mark, state, kind = null }) {
+export function recentlyCard({ rows, part, spots, read, scores, checked, mark, state, kind = null, onHow = null }) {
   const word = part === 'day' ? 'day' : 'night';
   const Word = part === 'day' ? 'Day' : 'Night';
   const total = rows.reduce((a, r) => a + r.count, 0);
@@ -227,8 +242,11 @@ export function recentlyCard({ rows, part, spots, read, scores, checked, mark, s
   const line = !read ? 'Finds are not read here yet'
     : !total ? 'No finds posted near these spots'
     : [`${finds(total)}${lead ? '. Best: ' : ''}`, ...(lead ? [mark(lead.id), el('b', {}, lead.name), `, ${lead.place}, ${dayName(lead.date)}`] : [])].filter(Boolean);
+  const how = el('button', { type: 'button', class: 'l7-how', 'data-how': '' }, 'How did we go?', el('small', {}, 'What we said against what people found'));
+  how.addEventListener('click', () => onHow());
   const card = el('details', { class: 'card l7', 'data-recently': part },
     el('summary', {}, el('b', {}, `Last ${NIGHTS} days`), el('span', { class: 'meta' }, ...[line].flat())),
+    onHow ? how : null,
     ...rows.map((r) => {
       const weather = weatherWords(r.weather);
       return el('div', { class: 'l7-row', 'data-date': r.date },
