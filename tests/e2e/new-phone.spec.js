@@ -117,6 +117,7 @@ test('the question mark opens the guide and closes again', async ({ page }) => {
   await expect(risk.getByText('at your own risk')).toBeHidden();
   await risk.locator('summary').click();
   await expect(risk.getByText('at your own risk')).toBeVisible();
+  await expect(risk).toContainText('Clean and dry your boots');
   await page.keyboard.press('Escape');
   await expect(help).toHaveCount(0);
 });

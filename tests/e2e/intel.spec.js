@@ -124,6 +124,7 @@ test('tap opens the full overview, back returns to the list', async ({ page }) =
   await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
   await expect(page.locator('#tab-intel h2')).toHaveText('Red-crowned Toadlet');
   await expect(page.locator('#tab-intel')).toContainText('How to find it');
+  await expect(page.locator('#tab-intel [data-clean-boots]')).toContainText('chytrid');
   await expect(page.locator('#tab-intel')).toContainText('Best months');
   // Studied facts kept apart from our estimates, and fire response where a study gives one.
   const lives = page.locator('#tab-intel .in-sec', { has: page.getByRole('heading', { name: 'How it lives', includeHidden: true }) });

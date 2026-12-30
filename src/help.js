@@ -4,6 +4,7 @@
 // itself where it is. Safety and closing-time warnings stay on the spots.
 // Keep it matching docs/research/scoring-model.md.
 import { canCheckFrogid } from './frogid-profile.js';
+import { CLEAN_BOOTS } from './cautions.js';
 import { ATLAS_PAGE } from './frogid-records.js';
 
 function el(tag, attrs = {}, ...children) {
@@ -60,6 +61,7 @@ function sections({ spotCount, speciesCount, warnings }) {
     ['safe', 'Staying safe', () => [el('ul', { class: 'help-list' },
       el('li', {}, 'Look, don\u2019t touch. Never handle a snake, and stand well back. Some are deadly.'),
       el('li', {}, 'Wear closed shoes. Take a torch, a spare light, water and a charged phone.'),
+      el('li', {}, 'Clean and dry your boots before each spot, and never touch or move a frog. Mud and water on boots can spread ', link(CLEAN_BOOTS.source.url, 'chytrid, a disease that kills frogs'), ', and mud can carry root rot that kills native plants.'),
       el('li', {}, 'Go with someone, or tell someone where you are going.'),
       el('li', {}, 'Check ', link(warnings(), 'official weather warnings'), '. The scores do not read them.'),
       el('li', {}, 'Read the closing times on the spot page. Some gates lock at night.'),
