@@ -39,10 +39,13 @@ test('pages keep to the middle and the ideal weather chart fits on the screen', 
   }
 });
 
-test('the list of files an offline copy is made from has every script', async ({ page }) => {
-  // The browser keeps 250 names unless asked for more, and the app loads more than that.
-  const n = await page.evaluate(() => performance.getEntriesByType('resource').length);
-  expect(n).toBeGreaterThan(250);
+test('the list of files an offline copy is made from does not stop at 250', async ({ page }) => {
+  // The browser stops there unless asked for more, and the app loads more than that.
+  const n = await page.evaluate(async () => {
+    await Promise.all(Array.from({ length: 260 }, (_, i) => fetch(`manifest.webmanifest?${i}`).then((r) => r.text())));
+    return performance.getEntriesByType('resource').length;
+  });
+  expect(n).toBeGreaterThan(400);
 });
 
 test('each tab keeps its own place, and the keyboard scrolls it', async ({ page }) => {
