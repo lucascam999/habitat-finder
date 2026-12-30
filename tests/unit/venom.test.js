@@ -88,3 +88,9 @@ test("one snake's own facts take the place of its group's", () => {
   assert.deepEqual(venomGuide('b', list).bite, ['two']);
   assert.equal(venomGuide('c', list), null);
 });
+
+test('a box never says no bite is written up when the same page describes one', () => {
+  const none = snakes.filter((s) => /no (?:written.up bite|bite [^.]*written up)/i.test(profiles.get(s.id).venom.bite));
+  const facts = (id) => profiles.get(id).ecology?.facts ?? [];
+  assert.deepEqual(none.filter((s) => facts(s.id).some((f) => /^A bite (?:on|to)|\bbitten\b|after a bite from/i.test(f.text))).map((s) => s.id), []);
+});

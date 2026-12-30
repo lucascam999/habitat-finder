@@ -502,7 +502,7 @@ export function renderSpotDetail(root, ctx) {
   if (croc) parts.push(el('div', { class: 'gate-warn', role: 'note', 'data-crocodiles': '' },
     el('div', { class: 'gate-title' }, croc.title),
     el('div', {}, croc.where),
-    el('div', {}, `${croc.text} `, el('a', { href: croc.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'))));
+    el('div', {}, `${croc.text} `, el('a', { href: croc.source.url, target: '_blank', rel: 'noopener' }, 'Official advice'), ' and ', el('a', { href: croc.more.url, target: '_blank', rel: 'noopener' }, 'factsheet'))));
   const cautions = cautionsFor(spot);
   const cautionLine = (c) => `${c.where}${c.text ? ` ${c.text}` : ''} `;
   const cautionLink = (c) => (c.source ? el('a', { href: c.source.url, target: '_blank', rel: 'noopener' }, 'Source') : null);

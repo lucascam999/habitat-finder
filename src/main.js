@@ -455,7 +455,7 @@ function unsafeNote(score, site) {
 }
 /**
  * Rough weather box (Lucas, 24 Dec): when every listed spot is over a safety
- * limit, say what is forecast and so why they all score 0. It is our forecast,
+ * limit, say what is forecast and that going out is not advised. It is our forecast,
  * not an official warning, so it links to the BOM's. Null otherwise.
  */
 function roughBox(list) {
