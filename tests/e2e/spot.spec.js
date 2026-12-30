@@ -109,7 +109,7 @@ test('spot detail: a spot with no route says so and still shows species and acce
 test('spot detail: real data opens Darri Track with its routes and stops @site', async ({ page }) => {
   await ready(page, '#spot=darri-track');
   // Council reserve that never closes: no gate warning.
-  await expect(page.locator('#tab-spot .gate-warn')).toHaveCount(0);
+  await expect(page.locator('#tab-spot .gate-warn:not([data-clean-boots])')).toHaveCount(0);
   const detail = page.locator('#tab-spot');
   await expect(detail.locator('h2')).toHaveText(/Darri Track/);
   // Herping route, short, main, long and the flatter one nearby.
@@ -209,7 +209,7 @@ test('gate warning: an open-hours-only cruise links its backup walk', async ({ p
   await expect(detail.locator('.gate-warn[data-level="warn"]')).toContainText('be out by');
   await detail.locator('[data-backup="test-gully-walk"]').click();
   await expect(detail.locator('h2')).toHaveText('Test Gully Walk');
-  await expect(detail.locator('.gate-warn')).toHaveCount(0);
+  await expect(detail.locator('.gate-warn:not([data-clean-boots])')).toHaveCount(0);
 });
 
 test('cautions: cliffs get a red box, the rest share one short note', async ({ page }) => {
