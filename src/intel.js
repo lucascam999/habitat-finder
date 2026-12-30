@@ -30,6 +30,7 @@ import { loadTargets, saveTargets } from './targets.js';
 import { toolFold } from './fold.js';
 import { foundMark, targetIcon, targetMark } from './marks.js';
 import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './status.js';
+import { FIRST, newForYou } from './next-new.js';
 import { PEAK_AT, peakingList, seasonSource, seasonStage } from './peaking.js';
 import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
@@ -537,15 +538,78 @@ export function renderIntel(root, data, ctx = {}) {
     return el('li', {}, btn);
   }
 
-  // What is at its best this month, his targets first (Lucas, 24 Dec). Shut
-  // until tapped so the list stays uncluttered; the summary has the answer.
-  function peakCard() {
+  // What to find this month, in one box (layout A, Lucas, 30 Dec 2026): animals
+  // not seen yet, and what is at its best. Shut until tapped so the list stays
+  // uncluttered; the summary has the answer.
+  const month = MONTH_NAMES[nowMonth];
+  let chances = null; // { key, rows } from the last time they were worked out
+  let boxEl = null;
+  /** Work out this month's chances when Intel is on screen; the box is drawn again once they are in. */
+  function askChances() {
+    if (!ctx.monthChances || document.body.dataset.view !== 'intel' || state.open) return;
+    const ask = ctx.monthChances();
+    if (!ask || ask.key === chances?.key) return;
+    chances = { key: ask.key, rows: null };
+    ask.work().catch((err) => { console.warn('[habitat-finder] new for you', err); return { rows: [], lost: true }; }).then((got) => {
+      if (chances.key !== ask.key) return; // the start point moved meanwhile
+      chances = { key: got.lost ? null : ask.key, ...got }; // tried again next time if some walks were missing
+      if (boxEl?.isConnected) { const was = boxEl; boxEl = findBox(); was.replaceWith(boxEl); }
+    });
+  }
+  const notSought = (id) => (profiles.get(id)?.how?.methods || []).includes('not-a-field-target');
+  function newParts() {
+    const got = chances?.rows ? newForYou(chances.rows, { life, targets, skip: (id) => !byId.has(id) || Boolean(byId.get(id).escapee) || notSought(id) }) : null;
+    const start = ctx.getStart?.();
+    const within = start ? `within ${start.radiusKm} km of ${start.label}` : 'near you';
+    if (!got) return { lead: 'Working out your best chance of a new animal.', nodes: [el('p', { class: 'meta', role: 'status' }, 'Working out the chances on every walk near you.')] };
+    const lost = chances.lost ? el('p', { class: 'meta' }, 'Some walks could not load, so they are not counted. They need signal.') : null;
+    const [first] = got.likely;
+    if (!first && !got.targets.length) {
+      const why = chances.lost && !chances.walks ? 'The walks near you could not load. They need signal.' : chances.walks ? `You have seen every animal we expect on the walks ${within}.` : `No walks ${within} yet. Try a longer distance.`;
+      return { lead: why, nodes: [el('p', { class: 'meta' }, why), chances.walks ? lost : null] };
+    }
+    const pct = (c) => (c < 0.01 ? 'Under 1%' : `${Math.round(c * 100)}%`);
+    const item = (r) => {
+      const sp = byId.get(r.id);
+      const heard = life.has(r.id);
+      const b = el('button', { type: 'button', class: 'nx-open', 'data-new-id': r.id, 'aria-label': `${sp.commonName}, ${pct(r.chance)}${heard ? ', heard but not seen' : ''}. Open overview.` },
+        targetMark(r.id, [...targets]), sp.commonName);
+      b.addEventListener('click', () => { listed('data-new-id', boxEl); open(r.id); });
+      const walk = r.walk ? el('button', { type: 'button', class: 'nx-walk', 'data-new-walk': r.spotId }, `${r.walk}, ${r.km < 1 ? 'under 1' : Math.round(r.km)}\u00a0km`) : null;
+      walk?.addEventListener('click', () => ctx.openSpot?.(r.spotId));
+      return el('li', { class: 'in-row nx-row' }, thumb(sp, photosFor.get(r.id)?.[0]),
+        el('span', { class: 'in-row-body' },
+          el('span', { class: 'in-row-top' }, b, heard ? el('span', { class: 'in-life heard' }, 'Heard') : null, statusTag(sp)),
+          el('span', { class: 'meta in-sci' }, sp.scientificName),
+          walk ?? el('span', { class: 'nx-park' }, r.park ?? `Somewhere ${within}`),
+          el('span', { class: 'meta' }, r.wait)),
+        el('b', { class: 'nx-pct' }, pct(r.chance)));
+    };
+    const list = el('ul', { class: 'in-list' }, ...got.likely.slice(0, state.newMore ? undefined : FIRST).map(item));
+    const more = got.likely.length - FIRST;
+    const moreBtn = more > 0 && !state.newMore ? el('button', { type: 'button', class: 'nx-more' }, `Show ${more} more`) : null;
+    moreBtn?.addEventListener('click', () => {
+      state.newMore = true;
+      list.append(...got.likely.slice(FIRST).map(item));
+      moreBtn.remove();
+      list.children[FIRST].querySelector('button').focus({ preventScroll: true });
+    });
+    return {
+      lead: first ? `${byId.get(first.id).commonName} is your best chance of a new one, ${pct(first.chance)} on a good ${first.day ? 'day' : 'night'}.` : 'Only your targets are left to find here.',
+      nodes: [
+        ...(first ? [el('h3', { class: 'label' }, 'Most likely'), list, moreBtn] : []),
+        ...(got.targets.length ? [el('h3', { class: 'label' }, 'Your targets'), el('ul', { class: 'in-list' }, ...got.targets.map(item))] : []),
+        got.missing.length ? el('p', { class: 'meta' }, `Not on any walk ${within}: ${got.missing.filter((id) => byId.has(id)).map((id) => byId.get(id).commonName).join(', ')}.`) : null,
+        lost,
+        el('p', { class: 'meta' }, `An estimate: your chance of finding it in 2 hours there, in the best weather ${month} really gets.`)
+      ]
+    };
+  }
+  function peakParts() {
     const list = peakingList(near ? all.filter((sp) => near.has(sp.id) || targets.has(sp.id)) : all, seasonsNow(), {
-      month: nowMonth, targets, atSpots: spotsFor,
-      skip: (sp) => (profiles.get(sp.id)?.how?.methods || []).includes('not-a-field-target')
+      month: nowMonth, targets, atSpots: spotsFor, skip: (sp) => notSought(sp.id)
     });
     if (!list.targets.length && !list.night.length && !list.dusk.length) return null;
-    const month = MONTH_NAMES[nowMonth];
     const stageText = (r) => {
       if (r.stage === 'peak') return 'At its best now';
       const pct = `${Math.round(r.now * 100)}% of its ${MONTH_NAMES[r.best]} best`;
@@ -560,21 +624,41 @@ export function renderIntel(root, data, ctx = {}) {
           el('span', { class: 'meta in-sci' }, r.sp.scientificName),
           targets.has(r.sp.id) && el('span', { class: `meta${r.stage === 'peak' ? ' pk-now' : ''}` }, `${stageText(r)}${r.sp.group === 'dusk' ? ' (by day)' : ''}${r.borrowed ? ', estimated from similar species' : ''}`),
           monthStrip(r, nowMonth)));
-      b.addEventListener('click', () => { listed('data-peak-id', card); open(r.sp.id); });
+      b.addEventListener('click', () => { listed('data-peak-id', boxEl); open(r.sp.id); });
       return el('li', {}, b);
     };
     const part = (title, rows) => (rows.length ? [el('h3', { class: 'label' }, title), el('ul', { class: 'in-list' }, ...rows.map(item))] : []);
-    const best = list.targets.filter((r) => r.stage === 'peak');
-    const others = list.night.length + list.dusk.length;
-    const lead = !list.targets.length ? 'No targets picked yet'
-      : best.length ? `Your targets at their best: ${best.map((r) => r.sp.commonName).join(', ')}`
-        : `None of your ${plural(list.targets.length, 'target')} at its best`;
+    const n = list.night.length + list.dusk.length + list.targets.filter((r) => r.stage === 'peak').length;
+    return {
+      lead: n ? `${plural(n, 'animal')} ${n === 1 ? 'is at its' : 'are at their'} best.` : 'Nothing is at its best.',
+      nodes: [
+        ...part('Your targets', list.targets),
+        ...part('Also at their best, by night', list.night),
+        ...part('Also at their best, by day', list.dusk),
+        el('p', { class: 'meta' }, 'An estimate: each animal\'s page says what its months come from. Season only, not tonight\'s weather.')
+      ]
+    };
+  }
+  function findBox() {
+    const fresh = ctx.monthChances ? newParts() : null;
+    const peak = peakParts();
+    if (!fresh && !peak) return null;
+    const pane = el('div', { class: 'nx-pane' });
+    const tabs = [['new', 'New for you', fresh], ['peak', 'Peaking now', peak]].filter(([, , p]) => p);
+    const show = () => {
+      const [id, , p] = tabs.find(([t]) => t === state.findTab) ?? tabs[0];
+      for (const b of seg.children) b.setAttribute('aria-pressed', String(b.dataset.find === id));
+      pane.replaceChildren(...p.nodes.filter(Boolean));
+    };
+    const seg = el('div', { class: 'seg nx-seg', role: 'group', 'aria-label': 'Which animals' }, ...tabs.map(([id, label]) => {
+      const b = el('button', { type: 'button', 'data-find': id }, label);
+      b.addEventListener('click', () => { state.findTab = id; show(); });
+      return b;
+    }));
+    show();
     const card = el('details', { class: 'card pk-card', open: state.peakOpen },
-      el('summary', {}, el('b', {}, `Peaking in ${month}`), el('span', { class: 'meta' }, `${lead}. ${others} other species peaking.`)),
-      ...part('Your targets', list.targets),
-      ...part('Also at their best, by night', list.night),
-      ...part('Also at their best, by day', list.dusk),
-      el('p', { class: 'meta' }, 'An estimate: each animal\'s page says what its months come from. Season only, not tonight\'s weather.'));
+      el('summary', {}, el('b', {}, `What to find in ${month}`), el('span', { class: 'meta' }, tabs.map(([, , p]) => p.lead).join(' '))),
+      tabs.length > 1 ? seg : null, pane);
     card.addEventListener('toggle', () => { state.peakOpen = card.open; });
     return card;
   }
@@ -765,7 +849,7 @@ export function renderIntel(root, data, ctx = {}) {
     fillList();
     return [
       el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeBtn),
-      tipsLink(data['field-tips'], openTips), peakCard(), el('h3', { class: 'in-listhead' }, 'Species list'), search, groups, fold,
+      tipsLink(data['field-tips'], openTips), (boxEl = findBox()), el('h3', { class: 'in-listhead' }, 'Species list'), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
     ];
@@ -1094,6 +1178,7 @@ export function renderIntel(root, data, ctx = {}) {
       root.replaceChildren(...lifeView());
       if (focus) { root.querySelector('h2')?.focus({ preventScroll: true }); showLast(); }
     } else {
+      askChances();
       root.replaceChildren(...listView().filter(Boolean));
       if (sheet && focus) { sheet.scrollTop = state.listScroll; showLast(); }
     }
@@ -1152,6 +1237,7 @@ export function renderIntel(root, data, ctx = {}) {
     isOpen: () => !!state.open,
     place: () => ({ q: state.q, group: state.group, sort: state.sort, lifeView: !!state.lifeView, filters: [...state.filters], area: state.area, areaBefore: state.areaBefore, active: state.active, habitat: state.habitat }),
     refresh: () => draw(),
+    chancesDue: askChances,
     // The forecast can land after a species page is open: redraw once, where they were reading.
     weatherIn: () => {
       if (document.body.dataset.view !== 'intel' || !state.open || state.sawWeather || !ctx.getTonight?.(byId.get(state.open)?.group)) return;
