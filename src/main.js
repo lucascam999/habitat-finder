@@ -84,7 +84,8 @@ import { bestsFor, loadSpotBest } from './spot-best.js';
 import { scoreBoxes } from './spot-scores.js';
 import { bestShown, closeBest, openBest } from './best-screen.js';
 import { onSpeciesLink, speciesLink, speciesLinks } from './species-link.js';
-import { averageDay } from './scoring/average-times.js';
+import { averageDay, averageRows } from './scoring/average-times.js';
+import { runs, spanText } from './scoring/times.js';
 import { chartSpecies, forecastCard, recordCounts } from './forecast-fit.js';
 import { planDays, bestOutings, windowText, weatherLine, dayWords, dayLabel, ageWords, vetoesFor, vetoText } from './planner.js';
 
@@ -428,6 +429,13 @@ function markTodayTab(go) {
   if (rated) tab.classList.add(`go-${go.level}`);
   tab.setAttribute('aria-label', rated ? `Today, ${go.word}` : 'Today');
 }
+/**
+ * When it is not advised, for the sentence under the rating: "7 to 10pm", or
+ * "tonight" when no hour is safe. From the hours chart, so the two always agree.
+ * Empty until that is worked out, or when it covers too few of the rated spots.
+ */
+let chartHours = null; // { part, spots, text }
+const hoursOut = (r) => (chartHours?.part === r.part && !currentFilter.savedOnly && !currentFilter.speciesId && chartHours.spots >= r.total / 2 ? chartHours.text : '');
 /** The day and the night by themselves, before any spot: overall and per night group. */
 function nightVerdict(data) {
   const parts = partsNow();
@@ -439,10 +447,10 @@ function nightVerdict(data) {
   if (all === none) return el('div', { class: 'meta', 'data-night-verdict': 'na' }, 'No forecast for these spots yet, so today has no rating.');
   const titles = parts.length > 1 ? { day: 'By day', night: 'After dark' } : { day: 'Today as a day', night: 'Tonight as a night' };
   const chip = (kind) => { const v = (betterRating(parts.map((p) => rate(p, { kind }))) ?? none).go; return el('span', { class: `nv-g go-${v.level}`, title: v.why }, el('small', {}, kind.label), el('b', {}, v.word)); };
-  const why = verdicts.map((v) => { const w = v === none ? v.go.why : ratingWhy(v); return w.charAt(0).toUpperCase() + w.slice(1); });
+  const why = verdicts.map((v) => { const w = v === none ? v.go.why : ratingWhy(v, { hours: hoursOut(v), who: 'the animals near you' }); return w.charAt(0).toUpperCase() + w.slice(1); });
   return el('div', { class: `night-verdict go-${all.go.level}`, 'data-night-verdict': String(all.go.level) },
     ...parts.map((p, i) => el('div', { class: `nv-top go-${verdicts[i].go.level}`, 'data-part': p }, el('span', {}, titles[p]), el('b', {}, verdicts[i].go.word))),
-    el('div', { class: 'meta' }, parts.length > 1 ? `${why.join('. ')}.` : `${why[0]}, for the animals near you.`),
+    el('div', { class: 'meta' }, `${why.join('. ')}.`),
     ...(parts.includes('night') ? [el('div', { class: 'nv-groups' }, ...FILTER_KINDS.map(chip))] : []));
 }
 /** Colour scale on Today and Plan. Lucas likes it (26 Dec 2026): keep it. */
@@ -654,6 +662,9 @@ function timesBox(data, savedSpots) {
       if (waiting.length) { setTimeout(step); return; }
       const done = card();
       if (done) box.replaceWith(done); else box.remove();
+      // The rating was drawn before these hours were known.
+      const rated = chartHours?.text && tonightRoot?.querySelector('[data-night-verdict]');
+      if (rated) rated.replaceWith(nightVerdict(data));
     } catch (err) { box.remove(); console.warn('[habitat-finder] best times', err); }
   };
   setTimeout(step);
@@ -696,6 +707,9 @@ function timesCard(all, savedSpots) {
     const out = items.filter((x) => partsOf(x.part).includes(part) && matchesTime(x.spot, part));
     return out.filter((x) => !vetoesFor(scoreShown(x.spot, x.score), f.speciesId ? { speciesId: f.speciesId } : { part }).length).length < out.length * SAFE_SHARE;
   };
+  const over = averaged.day && time !== 'all' ? averageRows(averaged.day, time) : [];
+  const out = runs(over, (r) => r.vetoes.length > 0);
+  chartHours = { part: time, spots: items.length, text: !out.length ? '' : over.every((r) => r.vetoes.length) ? (time === 'day' ? 'today' : 'tonight') : out.map(spanText).join(' and ') };
   const now = Math.round((Date.now() - Date.parse(localIso(scorer.date, '00:00', stateOf(items[0].spot).timeZone))) / 60000);
   const n = items.length;
   return bestTimesCard({
@@ -850,6 +864,7 @@ function drawTonight() {
     part: fitPart, kind: kindOf(f.group)
   }) : null;
   let times = null;
+  chartHours = null;
   try { times = scoredRows.length ? timesBox(data, savedIds ? spots : null) : null; } catch (err) { console.warn('[habitat-finder] best times', err); }
   const body = el('div', { class: 'q-body-list' });
   root.replaceChildren(
@@ -858,13 +873,14 @@ function drawTonight() {
     ...(scored ? [goLegend()] : [el('div', { class: 'meta' }, note)]),
     ...[lostLine()].filter(Boolean),
     todayBubbles(),
+    // With the other choices, not down by the list (Lucas, 30 Dec 2026).
+    toolFold('tonight', 'Filter and sort', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
+      el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
     ...(scored ? [nightVerdict(data)] : []),
     // Near the top, under the verdict, not below the picks (Lucas, 30 Dec 2026).
     ...[recently()].filter(Boolean),
     ...(times ? [times] : []),
     ...(fit ? [fit] : []),
-    toolFold('tonight', 'Filter and sort', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
-      el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : []))),
     body);
   body.replaceChildren(
     el('h3', { class: 'q-section' }, savedIds ? `Saved ${{ walk: 'walks', cruise: 'road cruises' }[currentFilter.mode] || 'spots'}${filterWords()}` : `${{ walk: 'Walks', cruise: 'Road cruises' }[currentFilter.mode] || 'Walks and cruises'}${filterWords()}`),
