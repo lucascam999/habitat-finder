@@ -710,7 +710,6 @@ test('swiping a species page goes through the list as it is filtered and sorted'
   await swipe(330, y, -60, 0, { hold: 200 });
   await swipe(330, y, -120, -300);
   await page.waitForTimeout(400);
-  // While the page still glides from that scroll, the browser keeps every touch to itself.
   await page.locator('#sheet').evaluate(async (s) => {
     for (let at = -1, still = 0; still < 12; still = s.scrollTop === at ? still + 1 : 0, at = s.scrollTop) await new Promise(requestAnimationFrame);
   });
@@ -724,6 +723,20 @@ test('swiping a species page goes through the list as it is filtered and sorted'
   await page.goBack();
   await expect(page.getByRole('searchbox', { name: 'Search species' })).toBeVisible();
   await expect(page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(12)).toBeInViewport({ ratio: 1 });
+});
+
+test('a swipe while the page still glides from a scroll turns the page, and a second scroll does not', async ({ page }) => {
+  await openIntel(page);
+  const names = await listNames(page);
+  await page.locator('#tab-intel .in-list:not(.pk-card *) .in-row').nth(2).click();
+  await expect(openName(page)).toHaveText(names[2]);
+  const swipe = await finger(page);
+  await swipe(200, 700, 0, -250, { steps: 5 });
+  await swipe(200, 700, 10, -250, { steps: 5 });
+  await swipe(340, 560, -270);
+  await expect(openName(page)).toHaveText(names[3]);
+  await expect(page.locator('.swipe-page')).toHaveCount(0);
+  await expect.poll(() => page.locator('#sheet').evaluate((s) => s.scrollTop)).toBe(0);
 });
 
 test('photos keep their own swipe, and arrow keys turn the page', async ({ page }) => {
