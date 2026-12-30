@@ -2570,7 +2570,7 @@ function mountBack() {
     setTimeout(() => back.check(), ms + 50);
   });
   const back = watchBack([
-    tap('#snakebite .help-x'), tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
+    tap('#snakebite .help-x'), tap('#help .help-x'), tap('#spot-search .help-x'), tap('#best-screen .help-x'), tap('#how-went .help-x'), tap('#year .help-x'), tap('#offline-page .help-x'), tap('[data-wk-done]'), tap('.wk-back'), tap('[data-wk-close]'),
     panel('start-panel', closeStart), panel('filter-panel', closeFilters), panel('target-panel', closeTargets),
     panel('layers-panel', closeLayers), panel('basemap-panel', closeBasemaps),
     // A spot, species or region page goes back to where it was opened from.

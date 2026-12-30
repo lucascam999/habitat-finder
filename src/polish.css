@@ -434,6 +434,19 @@ body[data-view="map"] #day-night { display: inline-grid; }
 .hw .hw-wait { margin: 40px 0; font-size: 0.95rem; text-align: center; color: var(--muted); }
 .hw-said { flex: none; }
 
+/* Your year in herping (src/year.js), over the app like the help page. */
+.yr .help-body { max-width: 460px; }
+.yr-pic { display: block; width: 100%; aspect-ratio: 4 / 5; margin: 4px 0 12px; border-radius: 16px; background: var(--panel-2); }
+@media (min-width: 900px) { .yr-pic { width: min(100%, 52vh); margin-inline: auto; } }
+.yr[aria-busy] .yr-pic { opacity: 0.6; }
+.yr .btn { display: block; width: 100%; text-align: center; }
+.yr select { width: 100%; min-height: 46px; margin: 0 0 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); font: inherit; }
+.yr-field { display: block; margin-top: 16px; }
+.yr-field .label { display: block; margin-bottom: 6px; }
+.yr-two { display: flex; gap: 10px; margin-bottom: 14px; }
+.yr-two .btn { flex: 1; }
+.yr [hidden] { display: none; }
+
 /* Snakebite help (src/snakebite.js): the button on the map, a spot page and a walk, then the page. */
 .snakebite-btn { display: none; position: fixed; z-index: 4; right: 12px; top: calc(var(--topbar-h) + 72px + env(safe-area-inset-top)); height: 40px; padding: 0 14px; border: 1.5px solid var(--st-e); border-radius: 20px; background: var(--panel); color: var(--alert-text); font: inherit; font-size: 0.82rem; font-weight: 700; box-shadow: 0 4px 14px var(--shadow); cursor: pointer; }
 body[data-view="map"] .snakebite-btn, body[data-view="spot"] .snakebite-btn, body[data-walk="live"] .snakebite-btn { display: block; }
