@@ -32,6 +32,8 @@ export const PLACE_SPOTS = {
   'Lime Kiln Bay Wetland': ['lime-kiln-bay-wetlands-oatley'],
   'Lime Kiln Bay Wetlands': ['lime-kiln-bay-wetlands-oatley'],
   'Oatley Park and Lime Kiln Bay Reserve': ['lime-kiln-bay-wetlands-oatley'],
+  'Middle Harbour bushland reserves (H.D. Robb, Explosives, North Arm, Willis Park, Harold Reid, Castlecrag Northern Escarpment)': ['north-arm-track-castle-cove', 'harold-reid-foreshore-track'],
+  'Harold Reid Reserve': ['harold-reid-foreshore-track'],
   'Lovers Jump Creek Reserve': ['lovers-jump-creek-clissold'],
   'Moores Creek Reserve': ['little-digger-track-moores-creek'],
   'Terrys Creek bushland corridor (City of Parramatta)': ['terrys-creek-epping'],
