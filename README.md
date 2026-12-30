@@ -1,6 +1,6 @@
 # Herp Finder
 
-A personal field web app for finding herps (frogs, nocturnal snakes, geckos, day reptiles) by day or night, starting around Wahroonga, Sydney.
+A personal field web app for finding herps (frogs, nocturnal snakes, geckos, day reptiles) by day or night, starting around Sydney.
 
 Live app: https://lucascam999.github.io/habitat-finder/ (once GitHub Pages is switched on).
 

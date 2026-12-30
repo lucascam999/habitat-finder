@@ -23,7 +23,6 @@ test('a snake named in a spot warning is on record near that spot', () => {
     const said = spot.hazards.join(' ').toLowerCase();
     for (const s of snakes) {
       if (!said.includes(s.commonName.toLowerCase()) || CHECKED[s.id]?.includes(spot.id)) continue;
-      if (s.id === 'lowland-copperhead' && spot.state === 'TAS') continue; // lives all over it; our squares stop at the mainland
       const { lat, lng: lon } = spot.location;
       if (!(squares.get(s.id) ?? []).some(([a, b]) => Math.abs(a - lat) <= NEAR && Math.abs(b - lon) <= NEAR)) bad.push(`${spot.id}: ${s.commonName}`);
     }

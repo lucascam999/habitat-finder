@@ -167,7 +167,7 @@ def main():
             count[sq] += 1; names.add((area, sq))
             pick.append(x)
         band = lambda a: 'north' if a > -33.45 else 'south' if a < -33.95 else 'middle'
-        listed = [{'place': i, 'fit': x['fit'], 'band': band(x['r']['path'][0][0]), 'reserve': '; '.join(x['r']['land'][:2]), 'kmFromWahroonga': x['r']['kmFrom'][0], 'kmFromMountWilson': x['r']['kmFrom'][1],
+        listed = [{'place': i, 'fit': x['fit'], 'band': band(x['r']['path'][0][0]), 'reserve': '; '.join(x['r']['land'][:2]), 'kmFromSydney': x['r']['kmFrom'][0], 'kmFromMountWilson': x['r']['kmFrom'][1],
                    'speciesKnownInRegion': x['inRegion'], 'why': '; '.join(x['why']),
                    **({} if t['threatened'] else {'id': x['r']['id'], 'kind': x['r']['kind'], 'name': x['r']['name'], 'lat': x['r']['path'][0][0], 'lng': x['r']['path'][0][1]})} for i, x in enumerate(pick, 1)]
         if listed:

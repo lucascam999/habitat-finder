@@ -10,7 +10,7 @@ python3 -I scripts/habitat/region.py build data/habitat-zones.json habitat --for
 python3 -I scripts/areas/find.py --cache cache -- -31.28 149.0 17 habitat out.json
 ```
 
-(Skip the first two lines within 100 km of Wahroonga: the `habitat-data`
+(Skip the first two lines within 100 km of Sydney: the `habitat-data`
 release already has those tiles.) Needs numpy, pyarrow, rasterio, shapely.
 
 ## How it works
