@@ -465,6 +465,8 @@ export function renderExplore(root, data, ctx) {
       asking = null;
       if (told(region) === before) return; // nothing new to show
       await handsOff();
+      // A list of spots opened from the map stays until it is shut: drawing again would take it from under the finger.
+      if (map && root.querySelector('.ex-pick')) await new Promise((done) => { map.once('popupclose', done); });
       if (page() === at && document.body.dataset.view === 'explore') redrawInPlace();
     });
   }
