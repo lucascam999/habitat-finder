@@ -5,6 +5,8 @@ import { test, expect } from '@playwright/test';
 import { fakeForecastBody } from './fake-forecast.js';
 import { build } from '../../scripts/packs/build.mjs';
 import { madeUpMap } from './made-up-map.js';
+import { areasNear } from '../../src/packs.js';
+import { START } from '../../src/spot-filter.js';
 
 // A downloaded state, with the app's real data and a real service worker.
 test.use({ serviceWorkers: 'allow' });
@@ -52,8 +54,9 @@ async function setUp(context, page, world = {}) {
   return errors;
 }
 const walks = JSON.parse(readFileSync('data/routes-light.json')).routes.filter((r) => r.options[0]?.mode === 'walk').map((r) => r.id);
-/** Every area fits on a phone today, so it keeps them all. */
-const near = () => list.areas.flatMap((a) => a.parts);
+/** The areas a phone keeps: the nearest ones, as many as fit (they stopped all fitting on 1 Jan 2027). */
+const kept = () => areasNear(list.areas, { from: START });
+const near = () => kept().flatMap((a) => a.parts);
 const parts = (page) => page.evaluate(async () => (await caches.has('hf-pack-v1') ? (await (await caches.open('hf-pack-v1')).keys()).length : 0));
 
 test('offline map: download NSW, open with no signal, then remove it', async ({ page, context }) => {
@@ -174,7 +177,8 @@ test('nothing downloaded: the app still opens with no signal, on any spot page',
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  const id = walks.at(-1);
+  const { spots } = JSON.parse(readFileSync(`data/areas/${kept().at(-1).id}.json`));
+  const id = spots.map((x) => x.id).filter((x) => walks.includes(x)).at(-1);
   await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
   await expect(page.locator('#map .hf-route').first()).toBeVisible();
   await context.setOffline(false);
