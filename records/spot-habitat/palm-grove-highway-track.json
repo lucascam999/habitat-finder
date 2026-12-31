@@ -1,0 +1,90 @@
+{
+  "id": "palm-grove-highway-track",
+  "checked": "2026-12-31",
+  "options": [
+    {
+      "id": "track",
+      "sig": "3d77690a5ab9",
+      "freshM": 942,
+      "tidalM": 0,
+      "builtPct": 1,
+      "creeks": [
+        {
+          "name": "Ourimbah",
+          "fresh": true,
+          "tidal": false,
+          "builtPct": 1,
+          "clearedPct": 8
+        }
+      ],
+      "headwaters": {
+        "near": 3,
+        "nearClean": 1,
+        "wide": 11,
+        "wideClean": 5
+      },
+      "habitatNear": {},
+      "sandstonePct": 0,
+      "burntPct": 0,
+      "freshNearPct": 96,
+      "freshWidePct": 100,
+      "trailWater": {
+        "near": 15,
+        "nearAny": 18,
+        "wide": 100,
+        "wideAny": 100,
+        "nearAll": 18,
+        "wideAll": 100,
+        "gully": 7
+      },
+      "trailLand": {
+        "ridge": 0,
+        "valley": 28,
+        "rockFace": 0,
+        "sunny": 58,
+        "flat": 98,
+        "cellM": 5
+      },
+      "pollution": {
+        "sources": [],
+        "smallHit": 0
+      },
+      "fire": {
+        "parkPct": 0,
+        "fires": [],
+        "seasons10": 0,
+        "seasons20": 0,
+        "seasons30": 0
+      },
+      "bushCover": {
+        "m500": 61,
+        "m1000": 63,
+        "m2000": 72
+      },
+      "bushBeside": {
+        "m30": 0,
+        "m100": 0,
+        "condition": false
+      }
+    }
+  ],
+  "ground": {
+    "sandstonePct": 6,
+    "rockPct": 0,
+    "sandPct": 0,
+    "clayPct": 94,
+    "units": [
+      "Alluvial floodplain deposits",
+      "Alluvial terrace deposits",
+      "Burralow Formation"
+    ]
+  },
+  "reviewed": [
+    {
+      "issue": "zone-not-there",
+      "item": "Wet forest beside the trail",
+      "reason": "Closed wet forest along the west side on the aerial photo. The habitat map leaves this land out.",
+      "date": "2027-01-01"
+    }
+  ]
+}

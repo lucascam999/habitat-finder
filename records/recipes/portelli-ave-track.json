@@ -1,0 +1,46 @@
+{
+    "spotId": "portelli-ave-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Portelli Avenue",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.284903,
+            -33.445717
+          ],
+          [
+            151.283493,
+            -33.445778
+          ],
+          [
+            151.282253,
+            -33.445221
+          ],
+          [
+            151.282063,
+            -33.443966
+          ],
+          [
+            151.281516,
+            -33.442773
+          ],
+          [
+            151.280153,
+            -33.442318
+          ],
+          [
+            151.278793,
+            -33.441591
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

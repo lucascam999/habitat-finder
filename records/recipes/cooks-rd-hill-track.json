@@ -1,0 +1,42 @@
+{
+  "spotId": "cooks-rd-hill-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Cooks Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.206074,
+          -33.400943
+        ],
+        [
+          151.203486,
+          -33.401857
+        ],
+        [
+          151.201844,
+          -33.401756
+        ],
+        [
+          151.201752,
+          -33.401153
+        ],
+        [
+          151.198821,
+          -33.401681
+        ],
+        [
+          151.197936,
+          -33.40151
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}
