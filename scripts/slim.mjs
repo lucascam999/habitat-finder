@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
-import { EXTRA, WHOLE } from './packs/build.mjs';
+import { EXTRA, WHOLE, zippedPage } from './packs/build.mjs';
 
 export const ZIPPED = ['data/areas', 'data/heat', 'data/trails', 'data/spot-best', 'records/routes'];
 const zip = promisify(gzip);
@@ -24,7 +24,7 @@ export async function slim(site) {
   const page = join(site, 'index.html');
   const html = await readFile(page, 'utf8');
   if (/<html[^>]* data-packed=/.test(html)) throw new Error(`${site} is already slim`);
-  if (!html.includes('<html ')) throw new Error(`${page} has no <html> tag to mark`);
+  const marked = zippedPage(html);
   let saved = 0;
   const habitat = JSON.parse(await readFile(join(site, 'packs/habitat.json'), 'utf8'));
   for (const [hash, front] of Object.values(habitat.parts)) {
@@ -58,7 +58,7 @@ export async function slim(site) {
     saved += (await stat(join(site, 'data', f))).size;
     await rm(join(site, 'data', f));
   }
-  await writeFile(page, html.replace('<html ', '<html data-packed="gz" '));
+  await writeFile(page, marked);
   return { saved, removed };
 }
 

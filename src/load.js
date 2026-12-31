@@ -10,8 +10,8 @@ export async function fetchJson(url, signal) {
   return res.json();
 }
 
-/** One of the many small files (src/packed.js): an area, or a spot's route lines. */
-export const fetchSmall = (url, signal) => readPacked(url, { cache: 'no-cache', signal });
+/** One of the many small files (src/packed.js): an area, or a spot's route lines. `live` goes past a downloaded state's copy (sw-pack.js). */
+export const fetchSmall = (url, signal, live = false) => readPacked(url, { cache: live ? 'no-store' : 'no-cache', signal });
 
 /**
  * Data folder. Tests point this at fixtures with ?data=tests/fixtures/<name>.
