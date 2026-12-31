@@ -1,0 +1,218 @@
+{
+  "id": "merricumbene-fire-trail-cruise",
+  "name": "Merricumbene Fire Trail cruise",
+  "suburb": "Deua River Valley",
+  "subareaId": "moruya-deua",
+  "location": {
+    "lat": -35.755,
+    "lng": 149.906,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Araluen Road at Dry Creek campground turn-off",
+    "lat": -35.75523,
+    "lng": 149.92606,
+    "note": "Road edge at the start. Pull right off the road, clear of side roads.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "wet": "dry-only",
+      "dirtKm": 24,
+      "source": {
+        "url": "https://www2.environment.nsw.gov.au/sites/default/files/far-south-coast-escarpment-parks-plan-of-management-190106.pdf",
+        "title": "NPWS plan for Deua and Monga, Map A10: 2WD roads and 4WD trails open to the public",
+        "checked": "2026-12-31"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "deua-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Merricumbene Fire Trail",
+    "source": {
+      "url": "https://www2.environment.nsw.gov.au/sites/default/files/far-south-coast-escarpment-parks-plan-of-management-190106.pdf",
+      "title": "NPWS plan for Deua and Monga, Map A10: 2WD roads and 4WD trails open to the public",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": "not-shown",
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.756&lng=149.866&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 26.2,
+    "ascentM": 1992,
+    "surface": "Rough 4WD trail"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off the road.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The trail fords the Deua River about 1 km in: only drive it when the river is low, and never when rain is about",
+    "National Parks can close this trail after rain or for fire danger: check the park alerts the same day",
+    "Rough 4WD trail with steep parts: go with a second car or tell someone your plan",
+    "Dirt road: ruts, and slippery after rain",
+    "Little or no phone signal",
+    "Oncoming cars, trail bikes and wildlife on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www2.environment.nsw.gov.au/sites/default/files/far-south-coast-escarpment-parks-plan-of-management-190106.pdf",
+        "title": "NPWS plan for Deua and Monga, Map A10: 2WD roads and 4WD trails open to the public",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/deua-catchment-parks-plan-of-management-190541.pdf",
+        "title": "NPWS plan for Deua National Park",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/deua-national-park/visitor-info",
+        "title": "NPWS: Deua National Park visitor info",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.756&lng=149.866&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "National Parks shows it open to the public. No gate is mapped on it. It can close for bad weather or fire danger.",
+    "source": {
+      "url": "https://www2.environment.nsw.gov.au/sites/default/files/far-south-coast-escarpment-parks-plan-of-management-190106.pdf",
+      "title": "NPWS plan for Deua and Monga, Map A10: 2WD roads and 4WD trails open to the public",
+      "checked": "2026-12-31"
+    }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 620 m of the drive crosses lots with no owner shown on the public maps.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer",
+        "title": "NSW Spatial Services: property lots",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
+}
