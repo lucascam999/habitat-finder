@@ -1,8 +1,8 @@
 {
   "id": "warrungunha-trail-millstream",
-  "asOf": "2026-12-29",
+  "asOf": "2027-01-01",
   "radiusKm": 3,
-  "herpTotal": 20,
+  "herpTotal": 22,
   "species": [
     {
       "id": "mulga-snake",
@@ -18,6 +18,11 @@
     {
       "id": "perentie",
       "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "pilbara-mulga-goanna",
+      "allTime": 2,
       "last90": 0
     },
     {
@@ -43,5 +48,5 @@
       "visits": 1
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-21.582&lng=117.071&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-21.584&lng=117.071&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

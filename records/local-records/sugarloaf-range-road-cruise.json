@@ -1,16 +1,11 @@
 {
   "id": "sugarloaf-range-road-cruise",
-  "asOf": "2026-12-29",
+  "asOf": "2027-01-01",
   "radiusKm": 3,
-  "herpTotal": 29,
+  "herpTotal": 37,
   "species": [
     {
       "id": "bar-sided-skink",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "blue-mountains-tree-frog",
       "allTime": 1,
       "last90": 0
     },
@@ -31,12 +26,7 @@
     },
     {
       "id": "dark-flecked-garden-skink",
-      "allTime": 3,
-      "last90": 0
-    },
-    {
-      "id": "dwarf-crowned-snake",
-      "allTime": 1,
+      "allTime": 5,
       "last90": 0
     },
     {
@@ -46,20 +36,20 @@
       "visits": 2
     },
     {
-      "id": "eastern-blue-tongue",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
       "id": "giant-barred-frog",
-      "allTime": 1,
+      "allTime": 4,
       "last90": 0
     },
     {
       "id": "lace-monitor",
-      "allTime": 2,
+      "allTime": 3,
       "last90": 0,
       "visits": 1
+    },
+    {
+      "id": "ornate-burrowing-frog",
+      "allTime": 1,
+      "last90": 0
     },
     {
       "id": "pink-tongued-skink",
@@ -78,18 +68,8 @@
       "last90": 0
     },
     {
-      "id": "robust-bleating-tree-frog",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
-      "id": "screaming-tree-frog",
-      "allTime": 1,
-      "last90": 0
-    },
-    {
       "id": "snake-eyed-skink",
-      "allTime": 1,
+      "allTime": 3,
       "last90": 0
     },
     {
@@ -98,13 +78,18 @@
       "last90": 0
     },
     {
-      "id": "tylers-tree-frog",
+      "id": "striped-marsh-frog",
       "allTime": 1,
       "last90": 0
     },
     {
+      "id": "three-toed-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
       "id": "whites-skink",
-      "allTime": 1,
+      "allTime": 2,
       "last90": 0
     },
     {
@@ -113,5 +98,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.91&lng=151.525&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.9&lng=151.536&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
