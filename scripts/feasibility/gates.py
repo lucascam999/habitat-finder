@@ -37,15 +37,18 @@ def fetch(bbox):
 
 class Roads:
     def __init__(self, segments, gates):
-        self.next, self.big, self.tracks, self.unsealed = {}, set(), set(), set()
+        self.next, self.big, self.sealed, self.tracks, self.unsealed = {}, set(), set(), set(), set()
         for r in segments:
             line = [(round(x, 7), round(y, 7)) for x, y in wkb.loads(r['geometry']).coords]
             for a, b in zip(line, line[1:]):
                 self.next.setdefault(a, []).append(b)
                 self.next.setdefault(b, []).append(a)
-            if r['class'] in BIG: self.big.update(line)
+            dirt = any(x['value'] in ('unpaved', 'gravel', 'dirt') for x in r.get('road_surface') or [])
+            if r['class'] in BIG:
+                self.big.update(line)
+                if not dirt: self.sealed.update(line)
             if r['class'] == 'track': self.tracks.update(frozenset(e) for e in zip(line, line[1:]))
-            elif any(x['value'] in ('unpaved', 'gravel', 'dirt') for x in r.get('road_surface') or []): self.unsealed.update(frozenset(e) for e in zip(line, line[1:]))
+            elif dirt: self.unsealed.update(frozenset(e) for e in zip(line, line[1:]))
         self.nodes = list(self.next)
         self.tree = STRtree([Point(p) for p in self.nodes])
         self.gates = {}
@@ -74,12 +77,13 @@ class Roads:
                     best = (d, ((q.x / k, q.y), a, b))
         return best[1]
 
-    def way_out(self, lat, lng, gate=GATE, track=1, unsealed=1):
+    def way_out(self, lat, lng, gate=GATE, track=1, unsealed=1, to=None):
         """The cheapest drive from the pin to a big road, as points, or None when no road out is mapped.
 
         gate is what passing a gate costs in metres, track and unsealed how many times longer a track or
-        an unsealed road counts than a sealed road.
+        an unsealed road counts than a sealed road. to is where the drive ends: any big road unless told.
         """
+        to = to or self.big
         found = self.start(lat, lng)
         if not found: return None
         here, a, b = found
@@ -91,7 +95,7 @@ class Roads:
         while queue:
             c, n = heapq.heappop(queue)
             if c > cost[n]: continue
-            if n in self.big:
+            if n in to:
                 out = []
                 while n is not None: out.append(n); n = back[n]
                 return [here] + out[::-1]
