@@ -1,0 +1,50 @@
+{
+    "spotId": "hunts-creek-balaka-drive",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Balaka Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.03218,
+            -33.777462
+          ],
+          [
+            151.032954,
+            -33.778311
+          ],
+          [
+            151.034186,
+            -33.778872
+          ],
+          [
+            151.035825,
+            -33.778828
+          ],
+          [
+            151.037291,
+            -33.778282
+          ],
+          [
+            151.038533,
+            -33.777536
+          ],
+          [
+            151.039948,
+            -33.777938
+          ],
+          [
+            151.040798,
+            -33.778142
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

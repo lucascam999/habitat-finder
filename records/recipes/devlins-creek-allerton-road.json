@@ -1,0 +1,42 @@
+{
+    "spotId": "devlins-creek-allerton-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Allerton Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.062419,
+            -33.7579
+          ],
+          [
+            151.061101,
+            -33.75761
+          ],
+          [
+            151.060178,
+            -33.757144
+          ],
+          [
+            151.062928,
+            -33.756357
+          ],
+          [
+            151.063633,
+            -33.755931
+          ],
+          [
+            151.064945,
+            -33.756698
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,38 @@
+{
+    "spotId": "larool-trail-terrey-hills",
+    "options": [
+      {
+        "id": "track",
+        "label": "Larool Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.211948,
+            -33.697979
+          ],
+          [
+            151.212423,
+            -33.692857
+          ],
+          [
+            151.212535,
+            -33.691697
+          ],
+          [
+            151.2122,
+            -33.690633
+          ],
+          [
+            151.211806,
+            -33.689671
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }
