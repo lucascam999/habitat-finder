@@ -104,7 +104,9 @@ def measure_all(spots, roads):
 
 
 def measure_band(spots, roads):
-    ways = {s['id']: roads.way_out(s['parking']['lat'], s['parking']['lng'], gate=3000, track=3, unsealed=2) for s in spots}
+    # A main road can be dirt itself (Araluen Road), so the drive goes on to a sealed one where one is near.
+    def way(s, to): return roads.way_out(s['parking']['lat'], s['parking']['lng'], gate=3000, track=3, unsealed=2, to=to)
+    ways = {s['id']: way(s, roads.sealed) or way(s, roads.big) for s in spots}
     cut = {i: along(w) for i, w in ways.items() if w}
     def dirt(ids, where):
         points = [p for i in ids for p in cut[i][0]]
