@@ -1,0 +1,24 @@
+{
+  "id": "western-distributor-spur-4",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "heath-monitor",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "small-eyed-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.362&lng=150.148&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
