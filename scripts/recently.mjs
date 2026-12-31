@@ -38,7 +38,7 @@ import { layStorms, openData, stormsIn } from './forecast-feed.mjs';
  * changes what it means: scores from before are then dropped, never shown
  * beside new ones as if they were the same.
  */
-export const SCALE = 'one national scale, 29 Dec 2026';
+export const SCALE = 'one national scale, big bush first, 1 Jan 2027';
 export const PARTS = ['night', 'day'];
 /** Days of weather read to work out a past night: the 7 nights, and the 10 days of rain and cold before the first. */
 const PAST_DAYS = NIGHTS + 10;

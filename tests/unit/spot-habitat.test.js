@@ -283,6 +283,28 @@ test('bush around the walk: species whose records follow bush are marked down wh
   assert.equal(at('old')('bush-snake'), 1, 'never measured: unknown, unchanged');
 });
 
+test('big bush first: the score out of 100 falls with the bush around the walk, chances do not (1 Jan 2027)', async () => {
+  const { bigBush, bushAround, BIG_BUSH } = await import('../../src/spot-habitat.js');
+  const { siteScore, bestTen } = await import('../../src/scoring/site.js');
+  const opt = (bushCover, m100 = 80) => ({ id: 'a', bushCover, bushBeside: { m100 } });
+  assert.equal(bushAround(opt({ m1000: 40, dry1000: 90 })), 0.9, 'water beside a walk is not lost bush');
+  assert.ok(Math.abs(bushAround(opt({ m1000: 5, dry1000: 5, grass1000: 90 }, 100)) - 0.95) < 1e-9, 'native plains count');
+  assert.equal(bushAround(opt({ m1000: 20, dry1000: 20, grass1000: 60 }, 0)), 0.2, 'paddocks do not');
+  assert.equal(bushAround({ id: 'a' }), null);
+  const at = bigBush([{ id: 'town', options: [opt({ m1000: 15, dry1000: 15 })] }, { id: 'old', options: [{ id: 'a' }] }]);
+  assert.ok(Math.abs(at('town').factor - 0.15 ** BIG_BUSH.power) < 1e-9);
+  assert.equal(at('old').factor, 1, 'never measured: unknown, unchanged');
+
+  const sp = { speciesId: 'x', today: 0.4, bestDay: 0.6, likelihood: 'likely' };
+  const score = { groups: { frogs: { id: 'frogs', species: [sp] } }, vetoes: [] };
+  const o = { spot: { id: 's', difficulty: { level: 'easy', distanceKm: 2 } }, speciesById: new Map([['x', { id: 'x', group: 'frogs' }]]), profiles: new Map([['x', { p2: 0.5 }]]), km: 5, ref: 0.6 };
+  const big = siteScore(score, o);
+  const small = siteScore(score, { ...o, bush: 0.5 });
+  assert.ok(big.ten > 0 && Math.abs(small.ten - big.ten / 2) <= 0.1, `${big.ten} to ${small.ten}`);
+  assert.equal(small.value, big.value, 'the value the scale is fitted from is before the bush');
+  assert.ok(bestTen(small) >= small.ten && bestTen(small) < bestTen(big));
+});
+
 test('every walk has its bush measured', () => {
   const routes = new Map(readJson('data/routes.json').routes.map((r) => [r.id, r]));
   const missing = readJson('data/spot-habitat.json').checks

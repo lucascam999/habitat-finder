@@ -303,6 +303,39 @@ export function coverShare(checks = [], routes = [], profiles = []) {
   };
 }
 
+/**
+ * Big bush first (Lucas, 1 Jan 2027: "big bush bias"). `power`: how hard the
+ * score out of 100 falls as the bush around a walk shrinks: score x share ^ power.
+ * Studies of bush cut off inside towns find fewer kinds of animal in smaller
+ * patches, above all snakes; across 207 sets of patches the middle figure was 0.22
+ * for all and 0.27 for patches surrounded by town (Matthews et al. 2015, all
+ * back-boned animals, not only reptiles and frogs). 0.4 is his pick from three
+ * sizes, harder than that: a judgement call. `floor`: the least bush counted.
+ */
+export const BIG_BUSH = Object.freeze({ power: 0.4, floor: 0.02 });
+
+/**
+ * The share of dry land within 1 km of a walk option that is natural: bush, and
+ * grass as far as the vegetation map shows native plants beside the walk, so
+ * plains, deserts and alpine meadows are not read as cleared. 0 to 1, or null
+ * when it was never measured.
+ */
+export function bushAround(option) {
+  const c = option?.bushCover;
+  if (!c) return null;
+  return Math.min(100, (c.dry1000 ?? c.m1000) + ((c.grass1000 ?? 0) * (option.bushBeside?.m100 ?? 0)) / 100) / 100;
+}
+
+/** What each spot's score out of 100 is multiplied by for the bush around its main walk: { share, factor }, 1 where it is unknown. */
+export function bigBush(checks = [], routes = []) {
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const at = new Map(checks.map((c) => [c.id, bushAround(c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0])]));
+  return (spotId) => {
+    const share = at.get(spotId) ?? null;
+    return { share, factor: share === null ? 1 : Math.pow(Math.max(BIG_BUSH.floor, share), BIG_BUSH.power) };
+  };
+}
+
 export const LIMITS = {
   cleanPct: 5, // built-up share of a catchment that still reads as clean (Tippler et al. 2012)
   tidalM: 100, // this much tidal creek beside the walk...

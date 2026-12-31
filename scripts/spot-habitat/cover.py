@@ -16,6 +16,11 @@ land within 500 m, 1 km and 2 km of the walk line that is bush:
 - grassland and cropland are not bush. Open water counts as neither, but it
   stays in the area the share is taken over.
 
+`dry1000` and `grass1000` are the shares of the dry land within 1 km (open
+water left out) that are bush and that are grass or herbs away from buildings.
+src/spot-habitat.js bushAround() turns them into the big bush part of every
+score out of 100 (Lucas, 1 Jan 2027).
+
 src/spot-habitat.js coverShare() turns it into a factor for each species from
 how its records follow bush cover across Sydney walks (scripts/fit-bush-cover.py).
 Beside the trail (Lucas, 27 Dec: "how much actual bush there is either side of
@@ -54,6 +59,7 @@ ROOT = Path(__file__).resolve().parents[2]
 COVER = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_%s_Map.tif'
 BUSH = (10, 20, 90, 95)   # tree cover, shrubland, herbaceous wetland, mangroves
 BUILT = 50
+GRASS, WATER = 30, 80
 NEAR_PX = 21              # built-up share is read over 21 x 21 pixels (about 200 m across)
 BUILT_MAX = 0.1
 RINGS = (500, 1000, 2000)
@@ -90,7 +96,7 @@ def land(box, cache):
 
 
 def cover(route, cache):
-    """{optionId: {m500, m1000, m2000}} in percent, for every option of a route."""
+    """{optionId: {m500, m1000, m2000, dry1000, grass1000}} in percent, for every option of a route."""
     pts = [p for o in route['options'] for p in o['path']]
     box = (round(min(p[1] for p in pts) - PAD, 3), round(min(p[0] for p in pts) - PAD, 3), round(max(p[1] for p in pts) + PAD, 3), round(max(p[0] for p in pts) + PAD, 3))
     a, t = land(box, cache)
@@ -99,6 +105,7 @@ def cover(route, cache):
     built = uniform_filter((a == BUILT).astype('f4'), size=NEAR_PX)
     bush = np.isin(a, BUSH) & (built < BUILT_MAX)
     known = a > 0
+    grass = (a == GRASS) & (built < BUILT_MAX)
     out = {}
     for o in route['options']:
         lat0 = sum(p[0] for p in o['path']) / len(o['path'])
@@ -117,7 +124,12 @@ def cover(route, cache):
             if mask.sum() == 0:
                 break
             res[f'm{m}'] = round(100 * float(sub[mask].mean()))
+            if m == 1000:
+                dry = mask & (a[r0:r1 + 1, c0:c1 + 1] != WATER)
+                share = lambda x: round(100 * float(x[r0:r1 + 1, c0:c1 + 1][dry].mean())) if dry.any() else 0
+                extra = {'dry1000': share(bush), 'grass1000': share(grass)}
         if len(res) == len(RINGS):
+            res.update(extra)
             out[o['id']] = res
     return out
 

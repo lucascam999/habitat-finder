@@ -629,6 +629,15 @@ Gusty nights around Sydney are mostly warm northwesterly nights, so the warmth l
 
 Each species' wind and rain are already drawn in Intel's Best conditions to find it (the wind strip, with gusts dashed and the safety limit marked), so nothing new is needed on screen.
 
+## Big bush first (Lucas, 1 Jan 2027)
+
+Lucas saw suburban strips (Smalls Creek, Lane Cove Valley) in Sydney's top 10 and asked for a bias to big bush. The score out of 100, and each kind's, is now multiplied by the share of natural land within 1 km of the walk to the power 0.4 (`bigBush()` in `src/spot-habitat.js`): 95% bush keeps 98% of its score, 50% keeps 76%, 15% keeps 47%.
+
+- **What rests on evidence: the direction.** In five Sydney reserves cut off for decades, 0 to 40% of the original snake species were left against 56% on a bigger farmland site, no goannas, and about half the skinks ([White and Burgin 2004](https://doi.org/10.7882/fs.2004.087)). Only large Sydney reserves keep most of their reptile species ([Shea 2010](https://doi.org/10.7882/fs.2010.015)). Across 207 sets of patches the middle species-area slope was 0.22, and 0.27 for patches inside towns ([Matthews et al. 2015](https://ora.ox.ac.uk/objects/uuid:a4ad149a-39ab-4f76-adaf-7d2185db1060)); all three read in full.
+- **What is a judgement call: the size.** 0.4 is harder than either slope. Those slopes are for patch area and numbers of species, not bush within 1 km and chances. Lucas picked it from three sizes.
+- **What it does not touch.** The chance shown for a species. Those that follow bush already have their own fitted cut (`coverShare`), and common ones that do well in small patches keep their chance. The value the national scale is fitted from is also before it, so no refit is needed.
+- **What counts as natural.** `dry1000`: bush as a share of land, so the sea or a river beside a walk is not lost bush. `grass1000`: open grass, counted only as far as the vegetation map shows native plants beside the walk, so plains and alpine meadows are not read as cleared and paddocks are.
+
 ## New for you (Lucas, 30 Dec 2026)
 
 The box at the top of Intel ranks the animals someone has not seen yet by the chance of finding each this month on its best walk inside the search distance (`src/next-new.js`). It uses the scores' own parts and never changes one.
