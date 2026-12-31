@@ -1,45 +1,76 @@
 {
-    "spotId": "carss-bush-park",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Bunyala Street",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.114004,
-            -33.98745
-          ],
-          [
-            151.113916,
-            -33.98831
-          ],
-          [
-            151.11423,
-            -33.988782
-          ],
-          [
-            151.115048,
-            -33.989478
-          ],
-          [
-            151.115758,
-            -33.989734
-          ],
-          [
-            151.116939,
-            -33.989793
-          ],
-          [
-            151.117393,
-            -33.99036
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "carss-bush-park",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Bunyala Street",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+   "waypoints": [
+    [
+     151.114004,
+     -33.98745
     ],
-    "noBestHabitat": true
+    [
+     151.113916,
+     -33.98831
+    ],
+    [
+     151.11423,
+     -33.988782
+    ],
+    [
+     151.115048,
+     -33.989478
+    ],
+    [
+     151.115758,
+     -33.989734
+    ],
+    [
+     151.116939,
+     -33.989793
+    ],
+    [
+     151.117393,
+     -33.99036
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "further",
+   "label": "The other way from the start",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "A different track from the same start, 0.6 km each way of the same bush, then back the same way.",
+   "waypoints": [
+    [
+     151.11402,
+     -33.98746
+    ],
+    [
+     151.11539,
+     -33.98894
+    ],
+    [
+     151.117,
+     -33.98927
+    ],
+    [
+     151.11791,
+     -33.98882
+    ],
+    [
+     151.11883,
+     -33.98905
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
+ ],
+ "noBestHabitat": true
+}

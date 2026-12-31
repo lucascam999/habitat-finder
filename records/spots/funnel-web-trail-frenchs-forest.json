@@ -338,6 +338,24 @@
         "title": "NSW Crown land map: the bush is Crown land",
         "checked": "2026-12-31"
       }
+    },
+    {
+      "kind": "land",
+      "where": "About 120 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "kind": "houses",
+      "where": "Houses stand close to part of the track.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: track seen from above",
+        "checked": "2026-12-31"
+      }
     }
   ]
 }

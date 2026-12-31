@@ -1,86 +1,158 @@
 {
-    "spotId": "slippery-dip-trail-deep-creek",
-    "options": [
-      {
-        "id": "track",
-        "label": "Slippery Dip Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through heath, dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.276081,
-            -33.710341
-          ],
-          [
-            151.275833,
-            -33.710894
-          ],
-          [
-            151.274454,
-            -33.711472
-          ],
-          [
-            151.272413,
-            -33.710296
-          ],
-          [
-            151.271426,
-            -33.710787
-          ],
-          [
-            151.269845,
-            -33.71052
-          ],
-          [
-            151.268596,
-            -33.709852
-          ],
-          [
-            151.267192,
-            -33.709398
-          ],
-          [
-            151.265816,
-            -33.709395
-          ],
-          [
-            151.264315,
-            -33.709361
-          ],
-          [
-            151.262813,
-            -33.709277
-          ],
-          [
-            151.261278,
-            -33.709217
-          ],
-          [
-            151.259812,
-            -33.709723
-          ],
-          [
-            151.258513,
-            -33.710208
-          ],
-          [
-            151.256907,
-            -33.710617
-          ],
-          [
-            151.25596,
-            -33.71133
-          ],
-          [
-            151.25462,
-            -33.711991
-          ]
+  "spotId": "slippery-dip-trail-deep-creek",
+  "options": [
+    {
+      "id": "track",
+      "label": "Slippery Dip Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath, dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.276081,
+          -33.710341
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.275833,
+          -33.710894
+        ],
+        [
+          151.274454,
+          -33.711472
+        ],
+        [
+          151.272413,
+          -33.710296
+        ],
+        [
+          151.271426,
+          -33.710787
+        ],
+        [
+          151.269845,
+          -33.71052
+        ],
+        [
+          151.268596,
+          -33.709852
+        ],
+        [
+          151.267192,
+          -33.709398
+        ],
+        [
+          151.265816,
+          -33.709395
+        ],
+        [
+          151.264315,
+          -33.709361
+        ],
+        [
+          151.262813,
+          -33.709277
+        ],
+        [
+          151.261278,
+          -33.709217
+        ],
+        [
+          151.259812,
+          -33.709723
+        ],
+        [
+          151.258513,
+          -33.710208
+        ],
+        [
+          151.256907,
+          -33.710617
+        ],
+        [
+          151.25596,
+          -33.71133
+        ],
+        [
+          151.25462,
+          -33.711991
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.27608,
+          -33.71034
+        ],
+        [
+          151.27363,
+          -33.71181
+        ],
+        [
+          151.27119,
+          -33.71225
+        ],
+        [
+          151.26974,
+          -33.71269
+        ],
+        [
+          151.26929,
+          -33.71349
+        ],
+        [
+          151.2682,
+          -33.71382
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    },
+    {
+      "id": "further2",
+      "label": "Further along The Graham Jones Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.27608,
+          -33.71034
+        ],
+        [
+          151.27363,
+          -33.71181
+        ],
+        [
+          151.27241,
+          -33.7103
+        ],
+        [
+          151.27074,
+          -33.70902
+        ],
+        [
+          151.26997,
+          -33.70959
+        ],
+        [
+          151.26931,
+          -33.70927
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

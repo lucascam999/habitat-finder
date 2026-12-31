@@ -36,6 +36,41 @@
    "return": "same-way",
    "source": "osm",
    "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+  },
+  {
+   "id": "further",
+   "label": "The other way from the start",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "A different track from the same start, 0.8 km each way of the same bush, then back the same way.",
+   "waypoints": [
+    [
+     151.1206,
+     -33.75506
+    ],
+    [
+     151.11959,
+     -33.75656
+    ],
+    [
+     151.11925,
+     -33.75816
+    ],
+    [
+     151.11942,
+     -33.75956
+    ],
+    [
+     151.1195,
+     -33.76095
+    ],
+    [
+     151.11907,
+     -33.76167
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
  ],
  "noBestHabitat": true
