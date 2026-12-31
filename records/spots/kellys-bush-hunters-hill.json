@@ -1,0 +1,198 @@
+{
+  "id": "kellys-bush-hunters-hill",
+  "name": "Kellys Bush, Hunters Hill",
+  "suburb": "Hunters Hill",
+  "subareaId": "hunters-hill-council-bushland",
+  "location": {
+    "lat": -33.841,
+    "lng": 151.167,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Nelson Parade at the trail (street)",
+    "lat": -33.84196,
+    "lng": 151.16583,
+    "note": "Street parking. Keep driveways clear and be quiet: houses are close.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "hunters-hill-council-bushland",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Trail off Nelson Parade",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "Hunters Hill Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.huntershill.nsw.gov.au/Recreation/Parks-and-Reserves/Boronia-Park",
+      "title": "Hunters Hill Council: Boronia Park, bushwalking trail",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.841&lng=151.167&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 596,
+    "last90Days": 63,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Heath beside the trail",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 0.6,
+    "ascentM": 10,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.huntershill.nsw.gov.au/Recreation/Parks-and-Reserves/Boronia-Park",
+        "title": "Hunters Hill Council: Boronia Park, bushwalking trail",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.841&lng=151.167&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "cautions": [
+    {
+      "kind": "houses",
+      "where": "Houses stand close to part of the track.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
+}
