@@ -1,0 +1,25 @@
+{
+  "id": "cpt-497-6-road-currowan",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "mountain-dragon",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "narrow-fringed-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.542&lng=150.024&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
