@@ -34,7 +34,7 @@
   },
   "tenure": {
     "landManager": "NSW National Parks and Wildlife Service",
-    "publicLand": true,
+    "publicLand": "not-shown",
     "source": {
       "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
       "title": "NSW Government: land managed by National Parks",
@@ -217,5 +217,16 @@
         "checked": "2026-12-31"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 360 m of the route to Chinamans Point and 170 m of the route to Beach Camp cross a lot with no owner shown on the public maps.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer",
+        "title": "NSW Spatial Services: property lots",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
 }
