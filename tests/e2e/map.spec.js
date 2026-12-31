@@ -341,7 +341,7 @@ test('map: a species with no spots can still be a target, with its heatmap and a
   await page.getByRole('tab', { name: 'Today' }).click();
   await expect(page.locator('#tab-tonight')).toContainText('No spots match');
   await page.getByRole('tab', { name: 'Map' }).click();
-  await pickSpecies('land mullet', 'land-mullet');
+  await pickSpecies('boyd', 'boyds-forest-dragon');
   await expect(note).toContainText('No spots for this one within 30 km.');
   await page.locator('[data-target-clear]').click();
   await expect(note).toHaveCount(0);
