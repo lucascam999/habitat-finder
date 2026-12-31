@@ -122,7 +122,7 @@ test('recce: a note naming a threatened species stays on the phone', async ({ pa
 });
 
 test('edits: one phone adds, Lucas approves on Me, someone with no login sees it, and he takes it down', async ({ browser }, testInfo) => {
-  test.setTimeout(120000);
+  test.setTimeout(240000); // three phones and about ten openings of the whole app: up to 1.9 minutes on a busy GitHub machine
   const fire = fakeFirebase();
   const SPOT = 'darri-track';
   const phone = async (email, owner = false) => {
