@@ -1,0 +1,38 @@
+{
+    "spotId": "deepwater-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Deepwater Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, swampy ground and creeks and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.030018,
+            -34.029366
+          ],
+          [
+            151.030755,
+            -34.027702
+          ],
+          [
+            151.030649,
+            -34.02711
+          ],
+          [
+            151.03065,
+            -34.026436
+          ],
+          [
+            151.031467,
+            -34.025886
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

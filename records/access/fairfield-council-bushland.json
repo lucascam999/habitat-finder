@@ -1,0 +1,28 @@
+{
+  "id": "fairfield-council-bushland",
+  "name": "Fairfield council reserves",
+  "landManager": "Fairfield City Council",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Park legally on the street at the track entry, clear of driveways."
+  },
+  "notes": "The council's open space report says its bushland parks are popular for passive recreation. The part we read gives no opening hours or night closure. That is absence of a stated closure, not a written permission, so check signs at each entry.",
+  "sources": [
+    {
+      "url": "https://www.fairfieldcity.nsw.gov.au/files/assets/public/v/1/documents/plan_build/openspace_strategy_report.pdf",
+      "title": "Fairfield City Council: open space report, bushland parks used for recreation",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/258",
+      "title": "NSW Crown land map: the bush is Crown land",
+      "checked": "2026-12-31"
+    }
+  ]
+}

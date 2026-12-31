@@ -1,0 +1,50 @@
+{
+    "spotId": "ngurra-circuit-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Ngurra Circuit",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.035281,
+            -33.745452
+          ],
+          [
+            151.035929,
+            -33.746334
+          ],
+          [
+            151.037387,
+            -33.74495
+          ],
+          [
+            151.037984,
+            -33.744517
+          ],
+          [
+            151.038967,
+            -33.743535
+          ],
+          [
+            151.039843,
+            -33.744429
+          ],
+          [
+            151.041065,
+            -33.744035
+          ],
+          [
+            151.041587,
+            -33.744019
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

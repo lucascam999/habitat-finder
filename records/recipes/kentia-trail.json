@@ -1,0 +1,50 @@
+{
+    "spotId": "kentia-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kentia Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.04834,
+            -33.710357
+          ],
+          [
+            151.046229,
+            -33.708917
+          ],
+          [
+            151.045444,
+            -33.709833
+          ],
+          [
+            151.044906,
+            -33.711314
+          ],
+          [
+            151.04374,
+            -33.712003
+          ],
+          [
+            151.042145,
+            -33.71251
+          ],
+          [
+            151.04264,
+            -33.712262
+          ],
+          [
+            151.044004,
+            -33.711963
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }
