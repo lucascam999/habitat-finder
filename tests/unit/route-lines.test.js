@@ -102,3 +102,23 @@ test('a broken file, or one for other route options, is never drawn', async () =
   assert.equal(await setup({ net: { one: walk('one', ['b']) } }).lines.load('one'), false);
   assert.equal(await setup({ net: { one: walk('two') } }).lines.load('one'), false);
 });
+
+test('a downloaded state with an older copy of a walk: the line comes from the website', async () => {
+  const old = walk('one');
+  const now = walk('one', ['a', 'b']);
+  const moved = structuredClone(old);
+  moved.options[0].path[1] = [-33.02, 151.02];
+  for (const [fresh, n] of [[now, 2], [moved, 1]]) {
+    const routes = new Map([['one', slimRoute(fresh)]]);
+    const asked = [];
+    let signal = true;
+    const make = () => createRouteLines({ routes, schema, get: async (url, _, live = false) => { asked.push(live); if (live && !signal) throw new Error('no signal'); return live ? fresh : old; } });
+    assert.equal(await make().load('one'), true);
+    assert.deepEqual(asked, [false, true]);
+    assert.deepEqual(routes.get('one').options.map((o) => o.path), fresh.options.map((o) => o.path));
+    // No signal: the older line if it is for the same routes, else none.
+    routes.set('one', slimRoute(fresh));
+    signal = false;
+    assert.equal(await make().load('one'), n === 1);
+  }
+});

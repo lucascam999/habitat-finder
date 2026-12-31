@@ -43,6 +43,11 @@ const APP = ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'v
 export const EXTRA = [INDEX, SEARCH_FILE, PARK_SPECIES, 'data/streams.json', 'data/geology/rock.json', 'data/habitat/index.json', 'data/habitat/bushland.json', 'data/trails/index.json', 'data/map/index.json', 'data/range-maps.json'];
 
 const json = async (file) => JSON.parse(await readFile(file, 'utf8'));
+/** The app's page, saying its many small files are zipped (src/packed.js). */
+export function zippedPage(html) {
+  if (!html.includes('<html ')) throw new Error('index.html has no <html> tag to mark');
+  return html.replace('<html ', '<html data-packed="gz" ');
+}
 /** The same group for the same id every time, whatever else is added. */
 const groupOf = (id, n) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % n; };
 
@@ -117,10 +122,12 @@ export function stateSpecies(shape, ranges, lookalikes, step = 0.2) {
 }
 
 /**
- * @param {{ site: string, version: string, photos?: string, map?: string, states?: string[], out?: string }} o
+ * `zipped`: scripts/slim.mjs zips this site next, so the phone's copy of the page must say so like the live one does. Without
+ * it a phone asks for plain names the website doesn't have, and every walk newer than its download has no line (1 Jan 2027).
+ * @param {{ site: string, version: string, photos?: string, map?: string, states?: string[], out?: string, zipped?: boolean }} o
  * @returns {Promise<object>} The list that was written.
  */
-export async function build({ site, version, photos, map, states, out = join(site, 'packs') }) {
+export async function build({ site, version, photos, map, states, out = join(site, 'packs'), zipped = false }) {
   await rm(out, { recursive: true, force: true });
   await mkdir(out, { recursive: true });
   const at = (path) => join(site, path);
@@ -194,7 +201,9 @@ export async function build({ site, version, photos, map, states, out = join(sit
   const app = [];
   const code = [];
   for (const p of APP) code.push(...(/\./.test(p) ? [p] : (await walk(at(p))).map((f) => relative(site, f))));
-  app.push(await part('app', await loadAll(code)));
+  const appFiles = await loadAll(code);
+  if (zipped) for (const f of appFiles) if (f?.path === 'index.html') f.body = Buffer.from(zippedPage(f.body.toString()));
+  app.push(await part('app', appFiles));
   for (const p of [...WHOLE, ...EXTRA]) app.push(await part(p, [p === HABITAT ? { path: p, body: Buffer.from(JSON.stringify(habitatIndex)), how: 'gz' } : await load(p)]));
   // Every area's spots, then its route lines (which change far less often), so any
   // spot page there opens with no signal. A phone keeps the areas near where it is
@@ -297,7 +306,7 @@ export async function build({ site, version, photos, map, states, out = join(sit
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [site, version] = process.argv.slice(2);
   const option = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
-  const list = await build({ site, version, photos: option('--photos'), map: option('--map') });
+  const list = await build({ site, version, photos: option('--photos'), map: option('--map'), zipped: true });
   const mb = (xs) => `${(xs.reduce((n, x) => n + x.size, 0) / 1e6).toFixed(1)} MB`;
   console.log(`app and lists: ${mb(list.app)} in ${list.app.length} parts; ${list.areas.length} areas: ${mb(list.areas.flatMap((a) => a.parts))}`);
   for (const [k, pack] of Object.entries(list.packs)) console.log(`${k}: ${pack.spots} spots, map ${mb(pack.parts)} in ${pack.parts.length} parts, photos ${mb(pack.photos)} in ${pack.photos.length} parts, hill shape ${mb(pack.shade)}, height lines ${mb(pack.lines)}`);
