@@ -1,0 +1,42 @@
+{
+  "spotId": "island-view-drive-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Island View Drive Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.39157,
+          -33.45941
+        ],
+        [
+          151.39274,
+          -33.46031
+        ],
+        [
+          151.39366,
+          -33.46188
+        ],
+        [
+          151.39391,
+          -33.46357
+        ],
+        [
+          151.39449,
+          -33.46511
+        ],
+        [
+          151.39566,
+          -33.46524
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,30 @@
+{
+  "spotId": "francis-street-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Francis Street Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          151.65475,
+          -33.09753
+        ],
+        [
+          151.65496,
+          -33.09916
+        ],
+        [
+          151.65499,
+          -33.09934
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}
