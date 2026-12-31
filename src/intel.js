@@ -17,13 +17,14 @@ import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear, speciesWithin } from './species-range.js';
 import { rangeBox, loadRangeMaps } from './range-map.js';
 import { mountSwipe } from './pull.js';
+import { FAMILY_WORDS, plainText } from './spot-search.js';
 import { taxonMap } from './scoring/local.js';
 import { LOGS_KEY, readStore } from './log-core.js';
 import { readJoined } from './shared-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { speciesFromWalks } from './walk-species.js';
 import {
-  LOCAL_COUNTS_SOURCE, cachedFindObs, cachedInatLife, cachedLocalCounts, getInatUser, inatLifeRows,
+  LOCAL_COUNTS_SOURCE, cachedFindObs, cachedInatLife, cachedLocalCounts, familyCommon, getInatUser, inatLifeRows,
   ownPhotoUrl, refreshInatLife, refreshLocalCounts, repoWalksFor
 } from './inat-life.js';
 import { loadTargets, saveTargets } from './targets.js';
@@ -58,7 +59,7 @@ const ZONE = { 'wet-forest-gully': 'Wet forest / gully', 'woodland-ridge': 'Wood
 const FAMILY_NAME = {
   Scincidae: 'Skinks', Elapidae: 'Elapid snakes', Pelodryadidae: 'Tree frogs', Myobatrachidae: 'Ground frogs',
   Limnodynastidae: 'Marsh and burrowing frogs', Agamidae: 'Dragons', Chelidae: 'Side-necked turtles',
-  Cheloniidae: 'Sea turtles', Colubridae: 'Colubrid snakes', Gekkonidae: 'House geckos', Pythonidae: 'Pythons',
+  Cheloniidae: 'Sea turtles', Colubridae: 'Colubrid snakes', Gekkonidae: 'Typical geckos', Pythonidae: 'Pythons',
   Diplodactylidae: 'Velvet geckos', Varanidae: 'Monitors', Carphodactylidae: 'Leaf-tailed geckos',
   Pygopodidae: 'Legless lizards', Bufonidae: 'Toads', Typhlopidae: 'Blind snakes', Dermochelyidae: 'Leatherback turtle',
   Emydidae: 'Pond turtles'
@@ -70,6 +71,8 @@ export const shortSize = (text) => {
 };
 const SORTS = [['az', 'A to Z'], ['season', 'Peaking this month'], ['rare', 'Rarest first'], ['common', 'Most recorded'], ['family', 'Family and genus']];
 const genus = (sp) => sp.scientificName.split(' ')[0];
+/** Family, then genus, then species; no family goes last. */
+export const byFamily = (a, b) => !a.family - !b.family || (a.family || '').localeCompare(b.family || '') || genus(a).localeCompare(genus(b)) || a.scientificName.localeCompare(b.scientificName);
 
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -117,7 +120,7 @@ export function lifeList(logs, inatRows = [], frogs = []) {
       if (!r.heard) cur.seen = true;
       if (r.first < cur.first) { cur.first = r.first; cur.firstFrom = 'inat'; }
     } else {
-      out.set(key, { first: r.first, seen: !r.heard, walks: 0, inat: r.count, firstFrom: 'inat', extra: !r.id, taxonId: r.taxonId, name: r.name, commonName: r.commonName });
+      out.set(key, { first: r.first, seen: !r.heard, walks: 0, inat: r.count, firstFrom: 'inat', extra: !r.id, taxonId: r.taxonId, name: r.name, commonName: r.commonName, ...(r.family ? { family: r.family } : {}) });
     }
   }
   for (const r of frogs) {
@@ -141,6 +144,12 @@ function el(tag, attrs = {}, ...children) {
   for (const c of children) if (c !== null && c !== undefined && c !== false) node.append(c);
   return node;
 }
+
+/** The line above each family in a list sorted by family. */
+const familyHead = (family) => {
+  const plain = FAMILY_NAME[family] || familyCommon(family);
+  return el('li', { class: 'in-fam label' }, plain || family || 'Family not known', plain ? el('span', {}, ` ${family}`) : null);
+};
 
 const SVG = 'http://www.w3.org/2000/svg';
 function svg(tag, attrs = {}, ...children) {
@@ -565,7 +574,7 @@ export function renderIntel(root, data, ctx = {}) {
       return [...list].sort((a, b) => dir * (n(a) - n(b)) || byName(a, b));
     }
     if (state.sort === 'family') {
-      return [...list].sort((a, b) => (a.family || '~').localeCompare(b.family || '~') || genus(a).localeCompare(genus(b)) || a.scientificName.localeCompare(b.scientificName));
+      return [...list].sort(byFamily);
     }
     return list;
   }
@@ -798,7 +807,7 @@ export function renderIntel(root, data, ctx = {}) {
     for (const sp of shown) {
       if (state.sort === 'family' && sp.family !== fam) {
         fam = sp.family;
-        rows.push(el('li', { class: 'in-fam label' }, `${FAMILY_NAME[fam] || fam || 'Family not set'}`, el('span', {}, ` ${fam || ''}`)));
+        rows.push(familyHead(fam));
       }
       rows.push(row(sp));
     }
@@ -1240,25 +1249,34 @@ export function renderIntel(root, data, ctx = {}) {
   function lifeView() {
     const back = el('button', { type: 'button', class: 'in-back', 'aria-label': 'Back to all species' }, '\u2039 All species');
     back.addEventListener('click', () => { state.lifeView = false; draw({ focus: true }); });
-    const order = state.lifeSort || 'recent';
     const nameOf = ([id, l]) => byId.get(id)?.commonName || l.commonName || id;
     const entries = [...life.entries()].filter(([id, l]) => byId.has(id) || l.extra);
-    entries.sort(order === 'az'
-      ? (a, b) => nameOf(a).localeCompare(nameOf(b))
-      : (a, b) => b[1].first.localeCompare(a[1].first) || nameOf(a).localeCompare(nameOf(b)));
+    if (entries.length < 2) state.lifeQ = ''; // no search box to clear it in
+    // A frog only FrogID names has no family with it: one of our own in the same genus gives it.
+    const familyOf = new Map(data.species.map((sp) => [genus(sp), sp.family]));
+    const kin = new Map(entries.map(([id, l]) => { const sp = byId.get(id) ?? { scientificName: l.name || '', family: l.family }; return [id, { scientificName: sp.scientificName, family: sp.family || familyOf.get(genus(sp)) }]; }));
+    const SORT = {
+      recent: (a, b) => b[1].first.localeCompare(a[1].first) || nameOf(a).localeCompare(nameOf(b)),
+      az: (a, b) => nameOf(a).localeCompare(nameOf(b)),
+      family: (a, b) => byFamily(kin.get(a[0]), kin.get(b[0]))
+    };
     const sort = el('div', { class: 'seg', role: 'group', 'aria-label': 'Sort life list' });
-    for (const [id, label] of [['recent', 'Newest first'], ['az', 'A to Z']]) {
-      const b = el('button', { type: 'button', 'aria-pressed': String(order === id) }, label);
-      b.addEventListener('click', () => { state.lifeSort = id; draw(); });
+    for (const [id, label] of [['recent', 'Newest first'], ['az', 'A to Z'], ['family', 'Family and genus']]) {
+      const b = el('button', { type: 'button', 'data-sort': id }, label);
+      b.addEventListener('click', () => { state.lifeSort = id; fill(); });
       sort.append(b);
     }
+    const search = el('input', { type: 'search', class: 'in-search', placeholder: 'Search your life list', 'aria-label': 'Search your life list', autocomplete: 'off', value: state.lifeQ || '' });
+    search.addEventListener('input', () => { state.lifeQ = search.value.trim(); fill(); });
+    const wordsOf = new Map(entries.map((e) => { const { scientificName, family } = kin.get(e[0]); return [e[0], plainText([nameOf(e), scientificName, family, FAMILY_NAME[family], familyCommon(family), FAMILY_WORDS[family]].filter(Boolean).join(' '))]; }));
     const seen = entries.filter(([, l]) => l.seen).length;
     const worked = findSummary(findsNow() || []);
     const fmt = (d) => new Date(`${d}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
     // Animals with no page here, such as ones from overseas, show the person's own iNaturalist photo.
     const mine = new Map();
     for (const f of cachedFindObs(store)) if (f.photo) for (const t of [f.taxon.id, ...f.taxon.up]) if (!mine.has(t)) mine.set(t, f.photo);
-    const list = el('ul', { class: 'in-list in-lifelist' }, ...entries.map(([id, l]) => {
+    const list = el('ul', { class: 'in-list in-lifelist' });
+    const rows = new Map(entries.map(([id, l]) => {
       const sp = byId.get(id);
       const name = nameOf([id, l]);
       const body = el('span', { class: 'in-row-body' },
@@ -1269,17 +1287,31 @@ export function renderIntel(root, data, ctx = {}) {
         el('span', { class: 'meta' }, `First ${fmt(l.first)}, ${lifeWhere(l)}`),
         el('span', { class: 'meta' }, lifeCounts(l) + (l.extra ? '. No page in the app.' : '')));
       if (l.extra) {
-        return el('li', {}, el('a', { class: 'in-row', href: l.taxonId ? `https://www.inaturalist.org/taxa/${l.taxonId}` : `https://www.inaturalist.org/search?q=${encodeURIComponent(l.name)}`, target: '_blank', rel: 'noopener', 'data-inat-taxon': l.taxonId },
-          el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, mine.has(l.taxonId) ? thumbImg(ownPhotoUrl(mine.get(l.taxonId)), name[0]) : name[0]), body));
+        return [id, el('li', {}, el('a', { class: 'in-row', href: l.taxonId ? `https://www.inaturalist.org/taxa/${l.taxonId}` : `https://www.inaturalist.org/search?q=${encodeURIComponent(l.name)}`, target: '_blank', rel: 'noopener', 'data-inat-taxon': l.taxonId },
+          el('span', { class: 'in-thumb g-snakes', 'aria-hidden': 'true' }, mine.has(l.taxonId) ? thumbImg(ownPhotoUrl(mine.get(l.taxonId)), name[0]) : name[0]), body))];
       }
       const b = el('button', { type: 'button', class: 'in-row', 'data-species-id': id, 'aria-label': `${name}, ${l.seen ? 'seen' : 'heard only'}, first ${fmt(l.first)}, ${lifeWhere(l)}. Open overview.` }, thumb(sp, photosFor.get(sp.id)?.[0]), body);
       b.addEventListener('click', () => { listed('data-species-id', list); open(id); });
-      return el('li', {}, b);
+      return [id, el('li', {}, b)];
     }));
+    // Sorted and searched in place, so the keyboard stays up while someone types.
+    function fill() {
+      const order = SORT[state.lifeSort] ? state.lifeSort : 'recent';
+      for (const b of sort.children) b.setAttribute('aria-pressed', String(b.dataset.sort === order));
+      const words = plainText(state.lifeQ || '').split(' ').filter(Boolean);
+      const shown = entries.filter(([id]) => words.every((w) => wordsOf.get(id).includes(w))).sort(SORT[order]);
+      countEl.textContent = words.length ? `${shown.length} of ${entries.length} species` : `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`;
+      list.replaceChildren(...shown.flatMap(([id], i) => {
+        const { family } = kin.get(id);
+        return order === 'family' && (!i || family !== kin.get(shown[i - 1][0]).family) ? [familyHead(family), rows.get(id)] : [rows.get(id)];
+      }), ...(shown.length ? [] : [el('li', { class: 'card empty muted' }, `Nothing on your life list matches "${state.lifeQ}".`)]));
+    }
+    const countEl = el('span', { class: 'meta', 'aria-live': 'polite' });
+    fill();
     return [
       back,
-      el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), el('span', { class: 'meta' }, `${entries.length} species: ${seen} seen, ${entries.length - seen} heard only`))),
-      entries.length > 1 ? el('div', { class: 'in-sort' }, sort) : '',
+      el('div', { class: 'in-top' }, el('div', {}, el('h2', { tabindex: '-1' }, 'Life list'), countEl)),
+      ...(entries.length > 1 ? [search, el('div', { class: 'in-sort' }, sort)] : []),
       entries.length ? list : el('div', { class: 'card empty muted' }, 'Nothing yet. Species you log on a walk, heard or seen, land here.'),
       worked.total ? el('p', { class: 'meta in-foot', 'data-find-summary': '' }, `Your iNaturalist history: ${plural(worked.total, 'separate find')} of animals in our list. Weather worked out for ${worked.weather}, ${worked.walk} matched to a logged walk, ${worked.spot} placed at one of our spots. The rest are left unplaced, not guessed. See them under Season on each species.`) : '',
       el('p', { class: 'meta in-foot' }, getInatUser(store)

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inatLifeRows } from '../../src/inat-life.js';
-import { lifeList } from '../../src/intel.js';
+import { byFamily, lifeList } from '../../src/intel.js';
 
 test('iNat observations become life list rows: subspecies roll up, earliest date kept, extras kept', () => {
   const byTaxon = new Map([[100, 'eastern-bluetongue'], [200, 'marsh-snake']]);
@@ -18,6 +18,18 @@ test('iNat observations become life list rows: subspecies roll up, earliest date
   assert.equal(life.get('marsh-snake').seen, true);
   assert.equal(life.get('marsh-snake').firstFrom, 'inat');
   assert.equal(life.get('inat-900').extra, true);
+});
+
+test('an animal from overseas gets its family from the groups iNaturalist lists it in, and sorts by family, genus, species', () => {
+  const obs = (id, name, up, rank = 'species') => ({ observed_on: '2026-10-01', taxon: { id, rank, name, ancestor_ids: [1, 2, ...up, id] } });
+  const rows = inatLifeRows([
+    obs(11, 'Phrynoidis asper', [20978, 21359, 10]), obs(12, 'Gekko gecko', [26036, 33177, 13]), obs(14, 'Cyrtodactylus peguensis', [26036, 33177, 15]),
+    obs(16, 'Gekko athymus', [26036, 33177, 13]), obs(17, 'Unplaced thing', [20978])
+  ], new Map());
+  assert.equal(rows[0].family, 'Bufonidae');
+  assert.equal(rows[4].family, undefined);
+  const life = [...lifeList([], rows).values()].map((l) => ({ family: l.family, scientificName: l.name }));
+  assert.deepEqual(life.sort(byFamily).map((l) => l.scientificName), ['Phrynoidis asper', 'Cyrtodactylus peguensis', 'Gekko athymus', 'Gekko gecko', 'Unplaced thing']);
 });
 
 // Per-phone iNaturalist username (Intel > Personalise).

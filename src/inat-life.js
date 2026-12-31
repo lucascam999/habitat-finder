@@ -73,12 +73,65 @@ export async function lookupInatUser(login, { fetcher = fetch } = {}) {
   }
 }
 
+// Every living family of reptiles and amphibians on iNaturalist: taxon id, name
+// and common name (api.inaturalist.org/v1/taxa?taxon_id=26036,20978&rank=family,
+// read 31 Dec 2026). A sighting lists the ids of the groups its animal is in,
+// never their names, so an animal from overseas gets its family here, with no signal too.
+const FAMILIES = new Map(("20980 Dendrobatidae Poison dart frogs|21218 Centrolenidae Glass frogs|21359 Bufonidae True toads|21864 Mantellidae Mantellas|"
+  + "22026 Limnodynastidae Foam-nesting ground frogs|22085 Leptodactylidae Southern frogs|23269 Leiopelmatidae New Zealand primitive frogs|"
+  + "23275 Hyperoliidae African reed frogs|24452 Hemisotidae Shovelnose frogs|24463 Heleophrynidae Ghost frogs|24485 Brachycephalidae Saddleback toads|"
+  + "24493 Bombinatoridae Fire-bellied toads|24545 Arthroleptidae Squeakers|24601 Megophryidae Asian toads|24736 Microhylidae Narrow-mouthed frogs|"
+  + "25222 Myobatrachidae Australian ground frogs|25308 Pelobatidae European spadefoot toads|25314 Pelodytidae Parsley frogs|25319 Petropedetidae African torrent frogs|"
+  + "25437 Pipidae Clawed frogs|25473 Ranidae Typical frogs|26041 Crocodylidae Crocodiles|26164 Sphenodontidae Tuataras|26175 Acrochordidae Aquatic file snakes|"
+  + "26279 Rhacophoridae Old World tree frogs|26504 Colubridae Colubrid snakes|26683 Rhinophrynidae Mexican burrowing toads|26688 Scaphiopodidae North American spadefoots|"
+  + "26707 Sooglossidae Seychelles frogs|26720 Ambystomatidae Mole salamanders|26792 Amphiumidae Amphiumas|26802 Cryptobranchidae Giant salamanders|"
+  + "26825 Hynobiidae Asian salamanders|26909 Plethodontidae Lungless salamanders|27675 Proteidae Mudpuppies and olms|27692 Rhyacotritonidae Torrent salamanders|"
+  + "27701 Salamandridae True salamanders and newts|27855 Sirenidae Sirens|27882 Caeciliidae Common caecilians|28103 Ichthyophiidae Fish caecilians|"
+  + "28175 Rhinatrematidae Beaked caecilians|30403 Elapidae Elapid snakes|30667 Viperidae Vipers|31096 Agamidae Dragons|31680 Amphisbaenidae Typical worm lizards|"
+  + "31888 Anguidae Glass and alligator lizards|32071 Aniliidae False coral snakes|32076 Anomochilidae Dwarf pipe snakes|32080 Boidae Boas|32269 Bolyeriidae Round Island boas|"
+  + "32274 Cylindrophiidae Asian pipe snakes|32288 Loxocemidae Mexican burrowing pythons|32291 Tropidophiidae Dwarf boas|32347 Uropeltidae Shield-tailed snakes|"
+  + "32404 Xenopeltidae Sunbeam snakes|32435 Leptotyphlopidae Threadsnakes|32548 Typhlopidae Typical blind snakes|32805 Chamaeleonidae Chameleons|"
+  + "33023 Cordylidae Girdle-tail lizards|33113 Corytophanidae Helmeted lizards|33133 Crotaphytidae Collared lizards|33156 Dibamidae Dibamids|33177 Gekkonidae Typical geckos|"
+  + "34696 Gerrhosauridae Plated lizards|34742 Gymnophthalmidae Spectacled lizards|35001 Helodermatidae Beaded lizards|35011 Hoplocercidae Dwarf iguanas|"
+  + "35278 Iguanidae Iguanas and chuckwallas|35360 Lacertidae Wall lizards|36060 Lanthanotidae Earless monitors|36063 Opluridae Madagascan iguanas|"
+  + "36074 Phrynosomatidae Phrynosomatid lizards|36355 Polychrotidae Monkey lizards|36925 Pygopodidae Legless geckos|36982 Scincidae Skinks|38634 Teiidae Whiptails and tegus|"
+  + "38950 Tropiduridae Neotropical ground lizards|39392 Varanidae Monitor lizards|39475 Xantusiidae Night lizards|39518 Xenosauridae Knob-scaled lizards|"
+  + "39534 Carettochelyidae Pig-nosed turtles|39539 Trionychidae Softshell and flapshell turtles|39588 Chelidae Austro-American side-necked turtles|"
+  + "39657 Cheloniidae Typical sea turtles|39675 Dermochelyidae Leatherback sea turtles|39680 Chelydridae Snapping turtles|39696 Dermatemydidae Central American river turtles|"
+  + "39699 Kinosternidae American mud and musk turtles|39760 Emydidae Pond and box turtles|39886 Geoemydidae Eurasian pond, river, and Neotropical wood turtles|"
+  + "40019 Testudinidae Tortoises|40118 Pelomedusidae African mud turtles|40142 Podocnemididae South American and Malagasy river turtles|"
+  + "53463 Platysternidae Big-headed turtles|64721 Eleutherodactylidae Rain frogs|64722 Aromobatidae Cryptic forest frogs|64723 Dicroglossidae Fork-tongued frogs|"
+  + "64724 Cycloramphidae Button frogs|64725 Alytidae Disc-tongued frogs|64726 Pyxicephalidae African box-headed frogs|64727 Ceratophryidae Common horned frogs|"
+  + "64729 Brevicipitidae Rain frogs|64730 Ceratobatrachidae Triangle frogs|64731 Calyptocephalellidae Chilean toads|64733 Hylodidae Hylodid frogs|"
+  + "64737 Hemiphractidae Neotropical horned frogs|64738 Ptychadenidae Grassland frogs|64739 Ranixalidae Leaping frogs|64740 Nyctibatrachidae Robust frogs|"
+  + "64741 Micrixalidae Dancing frogs|64742 Phrynobatrachidae Puddle frogs|67532 Pythonidae Pythons|70420 Allophrynidae Tukeit Hill frogs|70761 Nasikabatrachidae Purple frogs|"
+  + "71375 Liolaemidae South American lesser iguanas|85660 Carphodactylidae Australian thick-tailed geckos|85737 Diplodactylidae Australasian geckos|"
+  + "85768 Eublepharidae Eyelid geckos|85829 Homalopsidae Mud snakes|85853 Lamprophiidae Lamprophiid snakes|85970 Pareidae Slug snakes|"
+  + "85988 Phyllodactylidae Phyllodactylid geckos|86075 Sphaerodactylidae Sphaeros and allies|86135 Xenodermidae Xenodermid snakes|121033 Blanidae Mediterranean worm lizards|"
+  + "121034 Bipedidae Two-legged worm lizards|121035 Cadeidae Cuban keel-headed worm lizards|121036 Rhineuridae North American worm lizards|"
+  + "121038 Alligatoridae Alligators and caimans|121039 Gavialidae Gharials|121043 Psammophiidae Sand snakes|134227 Batrachylidae South American wood frogs|"
+  + "134228 Typhlonectidae Aquatic caecilians|145738 Leiosauridae Smooth anoles|145739 Anomalepididae Dawn blind snakes|145740 Prosymnidae Shovel-snouts|"
+  + "145821 Trogonophidae Shorthead worm lizards|145822 Gerrhopilidae Indo-Malayan blindsnakes|145823 Leiocephalidae Curly-tailed lizards|"
+  + "145824 Shinisauridae Crocodile lizards|200152 Anolidae Anoles|200153 Xenophidiidae Spine-jawed snakes|200154 Xenotyphlopidae Madagascar blindsnakes|"
+  + "336808 Chikilidae Chikilas|336809 Dermophiidae Neotropical and Afrotropical caecilians|476981 Alsodidae Patagonian frogs|476982 Ascaphidae Tailed frogs|"
+  + "476983 Conrauidae Slippery frogs|476984 Odontobatrachidae Toothed frogs|476985 Odontophrynidae Escuerzos and smooth-horned frogs|476986 Rhinodermatidae Darwin's frogs|"
+  + "476987 Telmatobiidae South American water frogs|476988 Herpelidae African caecilians|476990 Scolecomorphidae Buried-eyed caecilians|"
+  + "476991 Siphonopidae South American caecilians|538157 Alopoglossidae Shade lizards|538158 Diploglossidae Galliwasps|554973 Pelodryadidae Australasian tree frogs|"
+  + "554974 Phyllomedusidae Leaf frogs|1148890 Pseudoxyrhophiidae Madagascar brook snakes|1148891 Pseudaspididae Mole and Western keeled snakes|"
+  + "1148893 Atractaspididae Atractaspidid snakes|1148894 Cyclocoridae Philippine water and burrowing snakes|1250315 Grandisoniidae Indo-African caecilians|"
+  + "1281785 Ceuthomantidae|1403036 Micrelapidae Two-headed snakes|1530318 Neblinaphrynidae|1530319 Caligophrynidae|1557818 Ericabatrachidae|"
+  + "1603094 Psammodynastidae Asian mock vipers|1628224 Craugastoridae Fleshbelly and terrestrial-breeding frogs|1658175 Hylidae Hylid tree frogs").split('|').map((x) => { const [id, name, ...common] = x.split(' '); return [Number(id), { name, common: common.join(' ') }]; }));
+const COMMON = new Map([...FAMILIES.values()].map((f) => [f.name, f.common]));
+/** What people call a family, or '' when iNaturalist has no common name for it. */
+export const familyCommon = (name) => COMMON.get(name) || '';
+const familyIn = (t) => [t.id, ...(t.ancestor_ids || [])].map((id) => FAMILIES.get(id)?.name).find(Boolean);
+
 /**
  * Turn iNaturalist observations into life list rows, earliest first per taxon.
  * A subspecies counts towards its species when the species is in our list.
  * @param {object[]} observations  iNat API results
  * @param {Map<number, string>} speciesByTaxon  iNat taxon id -> our species id
- * @returns {{id: string|null, taxonId: number, name: string, commonName: string, first: string, count: number}[]}
+ * @returns {{id: string|null, taxonId: number, name: string, commonName: string, first: string, count: number, family?: string}[]} family only for animals outside our list
  */
 export function inatLifeRows(observations, speciesByTaxon) {
   const rows = new Map();
@@ -94,7 +147,8 @@ export function inatLifeRows(observations, speciesByTaxon) {
     if (!ourId && t.rank !== 'species' && t.min_species_taxon_id) taxonId = t.min_species_taxon_id;
     const key = ourId || `inat-${taxonId}`;
     const cur = rows.get(key);
-    if (!cur) rows.set(key, { id: ourId, taxonId, name: t.name, commonName: t.preferred_common_name || t.name, first: o.observed_on, count: 1, ...(o.sound ? { heard: true } : {}) });
+    const family = ourId ? null : familyIn(t);
+    if (!cur) rows.set(key, { id: ourId, taxonId, name: t.name, commonName: t.preferred_common_name || t.name, first: o.observed_on, count: 1, ...(family ? { family } : {}), ...(o.sound ? { heard: true } : {}) });
     else { cur.count += 1; if (!o.sound) delete cur.heard; if (o.observed_on < cur.first) cur.first = o.observed_on; }
   }
   return [...rows.values()];

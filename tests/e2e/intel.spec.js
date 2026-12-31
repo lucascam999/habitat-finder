@@ -1009,3 +1009,46 @@ test('Name that herp: photos come from iNaturalist, a different one each time', 
   }
   expect([...seen].filter((s) => /\/photos\/9\d+[1-5]\/large\.jpg$/.test(s)).length).toBeGreaterThan(1);
 });
+
+test('the life list on Me sorts by family and genus and can be searched, with animals from overseas in their own families', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.addInitScript(() => {
+    localStorage.setItem('hf.inatUser.v1', 'made-up');
+    const obs = (id, name, common, up) => ({ observed_on: '2026-10-01', taxon: { id, rank: 'species', name, preferred_common_name: common, ancestor_ids: [...up, id] } });
+    localStorage.setItem('hf.inatFinds.v1', JSON.stringify({ user: 'made-up', obs: [] }));
+    localStorage.setItem('hf.inatLife.v1', JSON.stringify({ fetchedAt: Date.now(), user: 'made-up', observations: [
+      obs(9000001, 'Gekko gecko', 'Tokay Gecko', [26036, 33177]), obs(9000002, 'Phrynoidis asper', 'River Toad', [20978, 21359]), obs(9000003, 'Cyrtodactylus peguensis', 'Pegu Bent-toed Gecko', [26036, 33177]), obs(9000004, 'Fejervarya cancrivora', 'Mangrove Frog', [20978, 64723])
+    ] }));
+    localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'made-up', date: '2026-12-01', spotId: null, place: { name: 'Made up' }, hours: 1, method: 'walk', found: [{ speciesId: 'broad-tailed-gecko', how: 'seen' }] }]));
+  });
+  await page.goto('/index.html');
+  await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  await page.getByRole('tab', { name: 'Me' }).click();
+  const me = page.locator('#tab-me');
+  await me.getByRole('button', { name: /^Life list/ }).click();
+  const sort = me.getByRole('group', { name: 'Sort life list' });
+  await sort.getByRole('button', { name: 'Family and genus' }).click();
+  await expect(sort.getByRole('button', { name: 'Family and genus' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(me.locator('.in-lifelist .in-fam')).toHaveText(['Toads Bufonidae', 'Leaf-tailed geckos Carphodactylidae', 'Fork-tongued frogs Dicroglossidae', 'Typical geckos Gekkonidae']);
+  await expect(me.locator('.in-lifelist .in-sci')).toHaveText(['Phrynoidis asper', 'Phyllurus platurus', 'Fejervarya cancrivora', 'Cyrtodactylus peguensis', 'Gekko gecko']);
+  expect(await sort.evaluate((x) => x.getBoundingClientRect().right <= innerWidth && [...x.children].every((b) => b.getBoundingClientRect().height < 45))).toBe(true);
+  if (process.env.SHOT) { await sort.scrollIntoViewIfNeeded(); await page.screenshot({ path: process.env.SHOT }); }
+  await sort.getByRole('button', { name: 'Newest first' }).click();
+  await expect(me.locator('.in-lifelist .in-fam')).toHaveCount(0);
+  // Search: common name, scientific name, genus, family in Latin or plain words.
+  const search = me.getByRole('searchbox', { name: 'Search your life list' });
+  const names = me.locator('.in-lifelist .in-row .name');
+  for (const [typed, found] of [['tokay', ['Tokay Gecko']], ['phrynoidis', ['River Toad']], ['Dicroglossidae', ['Mangrove Frog']], ['bent toed', ['Pegu Bent-toed Gecko']], ['gekkonidae', ['Pegu Bent-toed Gecko', 'Tokay Gecko']]]) {
+    await search.fill('');
+    await search.pressSequentially(typed);
+    await expect(names).toHaveText(found);
+    await expect(search).toBeFocused();
+  }
+  await expect(me.locator('.in-top .meta')).toHaveText('2 of 5 species');
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '2.png') });
+  await search.fill('zzz');
+  await expect(me.locator('.in-lifelist')).toContainText('Nothing on your life list matches "zzz".');
+  await search.fill('');
+  await expect(names).toHaveCount(5);
+  await expect(me.locator('.in-top .meta')).toHaveText('5 species: 5 seen, 0 heard only');
+});
