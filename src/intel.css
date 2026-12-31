@@ -7,6 +7,9 @@
 .in-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .in-groups { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-bottom: 8px; scrollbar-width: none; }
 .in-groups .chip { cursor: pointer; font: inherit; font-size: 0.8rem; padding: 9px 14px; min-height: 36px; flex: none; }
+/* Opens the life list, with how many are on it. */
+.in-lifelink { flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.in-lifelink b { color: var(--accent); }
 /* The count line above it needs a gap. */
 .in-top + .in-search { margin-top: 10px; }
 .in-sort { margin: 0 0 6px; }

@@ -922,7 +922,7 @@ export function renderIntel(root, data, ctx = {}) {
     listEl = el('ul', { class: 'in-list' });
     fillList();
     return [
-      el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl)),
+      el('div', { class: 'in-top' }, el('div', {}, el('h2', {}, 'Intel'), countEl), lifeLink()),
       tipsLink(data['field-tips'], openTips), quizLink(), (boxEl = findBox()), el('h3', { class: 'in-listhead' }, 'Species list'), search, groups, fold,
       listEl,
       el('p', { class: 'meta in-foot' }, 'Photos from iNaturalist, credited on each species page.')
@@ -1245,12 +1245,33 @@ export function renderIntel(root, data, ctx = {}) {
     if (sheet) sheet.scrollTop = 0;
   }
 
+  const lifeEntries = () => [...life.entries()].filter(([id, l]) => byId.has(id) || l.extra);
+  // Taken off in the tidy-up and asked for again (Lucas, 31 Dec 2026).
+  const lifeLink = () => {
+    const b = el('button', { type: 'button', class: 'btn in-lifelink' }, 'Life list', el('b', {}, String(lifeEntries().length)));
+    b.addEventListener('click', openLife);
+    return b;
+  };
+  function openLife() {
+    const sheet = root.closest('.sheet');
+    state.listScroll = sheet?.scrollTop || 0;
+    Object.assign(state, { lifeView: true, lifeHere: true, lifeQ: '' });
+    history.pushState({ life: true }, '', '#life');
+    draw({ focus: true });
+    if (sheet) sheet.scrollTop = 0;
+  }
+
   // Full life list: every species found on a walk, newest first.
   function lifeView() {
     const back = el('button', { type: 'button', class: 'in-back', 'aria-label': 'Back to all species' }, '\u2039 All species');
-    back.addEventListener('click', () => { state.lifeView = false; draw({ focus: true }); });
+    back.addEventListener('click', () => {
+      if (history.state?.life) { history.back(); return; }
+      if (location.hash === '#life') history.replaceState(null, '', location.pathname + location.search);
+      Object.assign(state, { lifeView: false, lifeHere: false });
+      draw({ focus: true });
+    });
     const nameOf = ([id, l]) => byId.get(id)?.commonName || l.commonName || id;
-    const entries = [...life.entries()].filter(([id, l]) => byId.has(id) || l.extra);
+    const entries = lifeEntries();
     if (entries.length < 2) state.lifeQ = ''; // no search box to clear it in
     // A frog only FrogID names has no family with it: one of our own in the same genus gives it.
     const familyOf = new Map(data.species.map((sp) => [genus(sp), sp.family]));
@@ -1367,10 +1388,13 @@ export function renderIntel(root, data, ctx = {}) {
     const next = m && byId.has(m[1]) ? m[1] : null;
     const tipsNow = location.hash === '#tips';
     const quizNow = location.hash === '#quiz';
-    if (next === state.open && tipsNow === Boolean(state.tipsView) && (next || quizNow === Boolean(state.quizView))) return;
+    const lifeNow = location.hash === '#life';
+    if (next === state.open && lifeNow === Boolean(state.lifeHere) && tipsNow === Boolean(state.tipsView) && (next || quizNow === Boolean(state.quizView))) return;
     state.open = next;
     state.tipsView = tipsNow;
     if (!next) state.quizView = quizNow; // still there under an animal opened from it
+    // Opened here it shuts on back; opened by way of Me it stays as it was.
+    if (!next && lifeNow !== Boolean(state.lifeHere)) state.lifeView = state.lifeHere = lifeNow;
     if (!next) state.pushed = false;
     draw({ focus: true });
   });
@@ -1399,6 +1423,7 @@ export function renderIntel(root, data, ctx = {}) {
   if (deep && byId.has(deep[1])) state.open = deep[1];
   if (location.hash === '#tips' && data['field-tips']?.length) state.tipsView = true;
   if (location.hash === '#quiz') state.quizView = true;
+  if (location.hash === '#life') state.lifeView = state.lifeHere = true;
   draw();
   return {
     open,
@@ -1420,6 +1445,6 @@ export function renderIntel(root, data, ctx = {}) {
     // The life list for the Me tab, without Intel's back button. Rows open
     // the species overview here in Intel.
     lifeNodes: () => { life = allLife(inatRows()); return lifeView().slice(1); },
-    showLife: () => { state.open = null; state.tipsView = false; state.quizView = false; state.lifeView = true; draw(); }
+    showLife: () => { state.open = null; state.tipsView = false; state.quizView = false; state.lifeView = true; state.lifeHere = false; draw(); }
   };
 }
