@@ -1,0 +1,141 @@
+{
+  "id": "kellys-creek-trail-calga",
+  "checked": "2026-12-31",
+  "options": [
+    {
+      "id": "track",
+      "sig": "40f349853c17",
+      "freshM": 160,
+      "tidalM": 0,
+      "builtPct": 0,
+      "creeks": [],
+      "headwaters": {
+        "near": 1,
+        "nearClean": 1,
+        "wide": 7,
+        "wideClean": 5
+      },
+      "habitatNear": {
+        "woodland-ridge": 46
+      },
+      "sandstonePct": 100,
+      "burntPct": 0,
+      "freshNearPct": 3,
+      "freshWidePct": 96,
+      "trailWater": {
+        "near": 0,
+        "nearAny": 0,
+        "wide": 41,
+        "wideAny": 41,
+        "nearAll": 0,
+        "wideAll": 41,
+        "gully": 5
+      },
+      "trailLand": {
+        "ridge": 15,
+        "valley": 1,
+        "rockFace": 0,
+        "sunny": 1,
+        "flat": 45,
+        "cellM": 5
+      },
+      "pollution": {
+        "sources": [],
+        "smallHit": 0
+      },
+      "fire": {
+        "parkPct": 58,
+        "fires": [
+          {
+            "season": "2008-09",
+            "type": "planned",
+            "pct": 4,
+            "source": [
+              "npws"
+            ]
+          },
+          {
+            "season": "2005-06",
+            "type": "planned",
+            "pct": 3,
+            "source": [
+              "npws"
+            ]
+          },
+          {
+            "season": "1993-94",
+            "type": "wildfire",
+            "pct": 67,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1990-91",
+            "type": "wildfire",
+            "pct": 29,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1979-80",
+            "type": "wildfire",
+            "pct": 15,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          }
+        ],
+        "lastSeason": "1993-94",
+        "lastPct": 67,
+        "lastType": "wildfire",
+        "seasons10": 0,
+        "seasons20": 0,
+        "seasons30": 0
+      },
+      "bushCover": {
+        "m500": 86,
+        "m1000": 80,
+        "m2000": 86
+      },
+      "bushBeside": {
+        "m30": 31,
+        "m100": 46,
+        "condition": false
+      }
+    }
+  ],
+  "ground": {
+    "sandstonePct": 100,
+    "rockPct": 0,
+    "sandPct": 0,
+    "clayPct": 0,
+    "units": [
+      "Hawkesbury Sandstone"
+    ]
+  },
+  "reviewed": [
+    {
+      "issue": "no-records",
+      "item": "tusked-frog",
+      "reason": "266 Atlas of Living Australia records since 1980 in the 20 km square around the spot (31 Dec 2026). Few people search here.",
+      "date": "2026-12-31"
+    },
+    {
+      "issue": "no-records",
+      "item": "verreauxs-tree-frog",
+      "reason": "234 Atlas of Living Australia records since 1980 in the 20 km square around the spot (31 Dec 2026). Few people search here.",
+      "date": "2026-12-31"
+    },
+    {
+      "issue": "zone-not-there",
+      "item": "Wet forest beside the trail",
+      "reason": "The gully beside the lower end is closed wet forest on the aerial photo. The habitat map leaves this land out.",
+      "date": "2027-01-01"
+    }
+  ]
+}

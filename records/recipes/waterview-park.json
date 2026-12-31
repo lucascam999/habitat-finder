@@ -1,0 +1,38 @@
+{
+    "spotId": "waterview-park",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Hely Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.33048,
+            -33.423202
+          ],
+          [
+            151.331551,
+            -33.424315
+          ],
+          [
+            151.333439,
+            -33.424616
+          ],
+          [
+            151.334126,
+            -33.424846
+          ],
+          [
+            151.334667,
+            -33.42549
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

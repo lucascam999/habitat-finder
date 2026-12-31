@@ -1,0 +1,88 @@
+{
+  "id": "palm-grove-landcare-track",
+  "checked": "2026-12-31",
+  "options": [
+    {
+      "id": "track",
+      "sig": "1e4bd899c5aa",
+      "freshM": 472,
+      "tidalM": 0,
+      "builtPct": 1,
+      "creeks": [
+        {
+          "name": "Ourimbah",
+          "fresh": true,
+          "tidal": false,
+          "builtPct": 1,
+          "clearedPct": 8
+        }
+      ],
+      "headwaters": {
+        "near": 4,
+        "nearClean": 3,
+        "wide": 10,
+        "wideClean": 5
+      },
+      "habitatNear": {},
+      "sandstonePct": 0,
+      "burntPct": 0,
+      "freshNearPct": 100,
+      "freshWidePct": 100,
+      "trailWater": {
+        "near": 39,
+        "nearAny": 39,
+        "wide": 100,
+        "wideAny": 100,
+        "nearAll": 39,
+        "wideAll": 100,
+        "gully": 25
+      },
+      "trailLand": {
+        "ridge": 0,
+        "valley": 0,
+        "rockFace": 0,
+        "sunny": 0,
+        "flat": 100,
+        "cellM": 5
+      },
+      "pollution": {
+        "sources": [],
+        "smallHit": 0
+      },
+      "fire": {
+        "parkPct": 0,
+        "fires": [],
+        "seasons10": 0,
+        "seasons20": 0,
+        "seasons30": 0
+      },
+      "bushCover": {
+        "m500": 75,
+        "m1000": 67,
+        "m2000": 73
+      },
+      "bushBeside": {
+        "m30": 0,
+        "m100": 0,
+        "condition": false
+      }
+    }
+  ],
+  "ground": {
+    "sandstonePct": 1,
+    "rockPct": 0,
+    "sandPct": 0,
+    "clayPct": 99,
+    "units": [
+      "Alluvial floodplain deposits"
+    ]
+  },
+  "reviewed": [
+    {
+      "issue": "zone-not-there",
+      "item": "Wet forest beside the trail",
+      "reason": "Closed wet forest on both sides on the aerial photo. The habitat map leaves this land out.",
+      "date": "2027-01-01"
+    }
+  ]
+}

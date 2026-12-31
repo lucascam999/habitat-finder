@@ -21,6 +21,10 @@ const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-c
   'mount-tomah-forest-track', 'sandham-rd-track-bell', 'donald-rd-track-clarence', 'chifley-rd-track-dargan',
   // Heath above Killcare Heights the map leaves out.
   'baden-st-track-killcare-heights',
+  // The botanic garden and Palm Grove, which the map leaves out.
+  'mount-annan-garden-woodland-loop', 'palm-grove-landcare-track', 'palm-grove-highway-track',
+  // A reed swamp by the Hawkesbury the map leaves out.
+  'river-rd-swamp-track-leets-vale',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 

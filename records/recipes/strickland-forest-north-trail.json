@@ -1,0 +1,46 @@
+{
+  "spotId": "strickland-forest-north-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Strickland Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.327138,
+          -33.368138
+        ],
+        [
+          151.324136,
+          -33.368047
+        ],
+        [
+          151.322457,
+          -33.367899
+        ],
+        [
+          151.320915,
+          -33.367755
+        ],
+        [
+          151.317992,
+          -33.368014
+        ],
+        [
+          151.316514,
+          -33.368377
+        ],
+        [
+          151.314986,
+          -33.368863
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Strickland State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

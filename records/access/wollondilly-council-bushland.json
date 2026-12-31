@@ -1,0 +1,28 @@
+{
+  "id": "wollondilly-council-bushland",
+  "name": "Wollondilly council bushland",
+  "landManager": "Wollondilly Shire Council",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Street parking: keep driveways clear."
+  },
+  "notes": "No opening hours were found for these reserves. That is absence of a stated closure, not written permission, so check signs at each entry.",
+  "sources": [
+    {
+      "url": "https://www.wollondilly.nsw.gov.au/assets/Documents-NEW/Council/Access-to-Information/Council-Owned-Land-Register-as-at-200820.pdf",
+      "title": "Wollondilly Shire Council: land register",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning map: the bush is zoned C2 Environmental Conservation",
+      "checked": "2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "spotId": "reservoir-rd-track-ourimbah",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Reservoir Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.364846,
+          -33.357257
+        ],
+        [
+          151.365407,
+          -33.357276
+        ],
+        [
+          151.365793,
+          -33.357331
+        ],
+        [
+          151.366636,
+          -33.357171
+        ],
+        [
+          151.366948,
+          -33.35675
+        ],
+        [
+          151.367327,
+          -33.35671
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+    }
+  ],
+  "noBestHabitat": true
+}

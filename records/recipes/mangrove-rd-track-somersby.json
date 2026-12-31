@@ -1,0 +1,42 @@
+{
+  "spotId": "mangrove-rd-track-somersby",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mangrove Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.33593,
+          -33.374054
+        ],
+        [
+          151.33654,
+          -33.373238
+        ],
+        [
+          151.337429,
+          -33.372893
+        ],
+        [
+          151.33943,
+          -33.372256
+        ],
+        [
+          151.3401,
+          -33.371508
+        ],
+        [
+          151.341113,
+          -33.371147
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

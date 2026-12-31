@@ -1,0 +1,42 @@
+{
+    "spotId": "original-pacific-highway-west",
+    "options": [
+      {
+        "id": "track",
+        "label": "Original Pacific Highway Alignment",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.259387,
+            -33.438001
+          ],
+          [
+            151.260092,
+            -33.437791
+          ],
+          [
+            151.260564,
+            -33.437808
+          ],
+          [
+            151.261188,
+            -33.437521
+          ],
+          [
+            151.261305,
+            -33.437202
+          ],
+          [
+            151.261403,
+            -33.435881
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }
