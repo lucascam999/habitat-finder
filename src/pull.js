@@ -110,7 +110,7 @@ export function mountSwipe({ box, sheet, on, side, turn }) {
   let settling = null; // ends the slide at once
 
   const taken = (node) => {
-    if (!node?.closest || node.closest('input, textarea, select, .leaflet-container')) return true;
+    if (!node?.closest || node.closest('input, textarea, select, .leaflet-container, [data-own-swipe]')) return true; // photos, even when there is only one
     for (let n = node; n && n !== sheet; n = n.parentElement) if (slides(n)) return true;
     return false;
   };
