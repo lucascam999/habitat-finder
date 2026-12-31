@@ -1,22 +1,85 @@
 {
- "spotId": "salvation-loop-trail-west-head",
- "options": [
-  {
-   "id": "track",
-   "label": "Salvation Loop Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Salvation Loop Trail from West Head Rd through the heath to the hanging swamp, back the same way.",
-   "waypoints": [
-    [
-     151.26082,
-     -33.62581
-    ],
-    [
-     151.25176,
-     -33.61944
-    ]
-   ]
-  }
- ]
+  "spotId": "salvation-loop-trail-west-head",
+  "options": [
+    {
+      "id": "track",
+      "label": "Salvation Loop Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Salvation Loop Trail from West Head Rd through the heath to the hanging swamp, back the same way.",
+      "waypoints": [
+        [
+          151.26082,
+          -33.62581
+        ],
+        [
+          151.25176,
+          -33.61944
+        ]
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along Salvation Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.26083,
+          -33.62575
+        ],
+        [
+          151.26065,
+          -33.62378
+        ],
+        [
+          151.26022,
+          -33.6217
+        ],
+        [
+          151.25927,
+          -33.6201
+        ],
+        [
+          151.25722,
+          -33.62018
+        ],
+        [
+          151.2553,
+          -33.61947
+        ],
+        [
+          151.25335,
+          -33.61894
+        ],
+        [
+          151.25162,
+          -33.61933
+        ],
+        [
+          151.24957,
+          -33.61849
+        ],
+        [
+          151.2491,
+          -33.61708
+        ],
+        [
+          151.24739,
+          -33.61523
+        ],
+        [
+          151.2472,
+          -33.614
+        ],
+        [
+          151.24603,
+          -33.61355
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ]
 }

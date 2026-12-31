@@ -1,26 +1,73 @@
 {
- "spotId": "magazine-track-flat-rock-beach",
- "options": [
-  {
-   "id": "track",
-   "label": "Magazine Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Cook St down the Magazine Track toward Flat Rock Beach, back the same way.",
-   "waypoints": [
-    [
-     151.219,
-     -33.7672
-    ],
-    [
-     151.22295,
-     -33.77034
-    ],
-    [
-     151.22451,
-     -33.7831
-    ]
-   ]
-  }
- ]
+  "spotId": "magazine-track-flat-rock-beach",
+  "options": [
+    {
+      "id": "track",
+      "label": "Magazine Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Cook St down the Magazine Track toward Flat Rock Beach, back the same way.",
+      "waypoints": [
+        [
+          151.219,
+          -33.7672
+        ],
+        [
+          151.22295,
+          -33.77034
+        ],
+        [
+          151.22451,
+          -33.7831
+        ]
+      ]
+    },
+    {
+      "id": "further",
+      "label": "The other way from the start",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "A different track from the same start, 1.0 km each way of the same bush, then back the same way.",
+      "waypoints": [
+        [
+          151.219,
+          -33.76723
+        ],
+        [
+          151.22065,
+          -33.76754
+        ],
+        [
+          151.22129,
+          -33.76773
+        ],
+        [
+          151.22351,
+          -33.76805
+        ],
+        [
+          151.22469,
+          -33.76909
+        ],
+        [
+          151.22562,
+          -33.77019
+        ],
+        [
+          151.22699,
+          -33.77102
+        ],
+        [
+          151.22782,
+          -33.77211
+        ],
+        [
+          151.22873,
+          -33.77314
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ]
 }

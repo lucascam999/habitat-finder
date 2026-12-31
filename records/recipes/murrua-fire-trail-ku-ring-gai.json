@@ -1,22 +1,93 @@
 {
- "spotId": "murrua-fire-trail-ku-ring-gai",
- "options": [
-  {
-   "id": "track",
-   "label": "Murrua Fire Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Murrua Fire Trail from the end of Murrua Rd along the heath ridge, back the same way.",
-   "waypoints": [
-    [
-     151.14581,
-     -33.6938
-    ],
-    [
-     151.14388,
-     -33.68352
-    ]
-   ]
-  }
- ]
+  "spotId": "murrua-fire-trail-ku-ring-gai",
+  "options": [
+    {
+      "id": "track",
+      "label": "Murrua Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Murrua Fire Trail from the end of Murrua Rd along the heath ridge, back the same way.",
+      "waypoints": [
+        [
+          151.14581,
+          -33.6938
+        ],
+        [
+          151.14388,
+          -33.68352
+        ]
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.14581,
+          -33.6938
+        ],
+        [
+          151.14456,
+          -33.6926
+        ],
+        [
+          151.14435,
+          -33.69089
+        ],
+        [
+          151.14375,
+          -33.6895
+        ],
+        [
+          151.1423,
+          -33.68844
+        ],
+        [
+          151.14176,
+          -33.68694
+        ],
+        [
+          151.14055,
+          -33.68557
+        ],
+        [
+          151.13932,
+          -33.6843
+        ],
+        [
+          151.13815,
+          -33.68405
+        ],
+        [
+          151.13772,
+          -33.68481
+        ],
+        [
+          151.13607,
+          -33.68568
+        ],
+        [
+          151.13654,
+          -33.68679
+        ],
+        [
+          151.13549,
+          -33.68777
+        ],
+        [
+          151.13401,
+          -33.68861
+        ],
+        [
+          151.13372,
+          -33.68882
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ]
 }

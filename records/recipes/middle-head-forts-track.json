@@ -1,66 +1,97 @@
 {
-    "spotId": "middle-head-forts-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Headland bush track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the parking area down Old Fort Road, then along the bush track around the headland, and back the same way.",
-        "waypoints": [
-          [
-            151.265,
-            -33.82685
-          ],
-          [
-            151.26701,
-            -33.82684
-          ],
-          [
-            151.26706,
-            -33.82617
-          ],
-          [
-            151.26676,
-            -33.82567
-          ],
-          [
-            151.26626,
-            -33.82498
-          ],
-          [
-            151.26564,
-            -33.82469
-          ],
-          [
-            151.26484,
-            -33.82503
-          ],
-          [
-            151.26415,
-            -33.82531
-          ],
-          [
-            151.26346,
-            -33.82618
-          ],
-          [
-            151.26263,
-            -33.82641
-          ],
-          [
-            151.26189,
-            -33.82636
-          ],
-          [
-            151.261,
-            -33.82698
-          ]
+  "spotId": "middle-head-forts-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Headland bush track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the parking area down Old Fort Road, then along the bush track around the headland, and back the same way.",
+      "waypoints": [
+        [
+          151.265,
+          -33.82685
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The bush track past the oval crosses Headland Park, public land looked after by the Harbour Trust, whose page lists its walking tracks as open to visitors."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.26701,
+          -33.82684
+        ],
+        [
+          151.26706,
+          -33.82617
+        ],
+        [
+          151.26676,
+          -33.82567
+        ],
+        [
+          151.26626,
+          -33.82498
+        ],
+        [
+          151.26564,
+          -33.82469
+        ],
+        [
+          151.26484,
+          -33.82503
+        ],
+        [
+          151.26415,
+          -33.82531
+        ],
+        [
+          151.26346,
+          -33.82618
+        ],
+        [
+          151.26263,
+          -33.82641
+        ],
+        [
+          151.26189,
+          -33.82636
+        ],
+        [
+          151.261,
+          -33.82698
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The bush track past the oval crosses Headland Park, public land looked after by the Harbour Trust, whose page lists its walking tracks as open to visitors."
+    },
+    {
+      "id": "further",
+      "label": "Further along Middle and Georges Head Walking Track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.26493,
+          -33.82675
+        ],
+        [
+          151.26611,
+          -33.82664
+        ],
+        [
+          151.26505,
+          -33.82752
+        ],
+        [
+          151.2644,
+          -33.82862
+        ],
+        [
+          151.26419,
+          -33.82934
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

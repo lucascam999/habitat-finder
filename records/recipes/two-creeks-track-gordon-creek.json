@@ -1,23 +1,58 @@
 {
- "spotId": "two-creeks-track-gordon-creek",
- "options": [
-  {
-   "id": "track",
-   "label": "Two Creeks Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Two Creeks Track from Slade Ave down the Gordon Creek gully, back the same way.",
-   "waypoints": [
-    [
-     151.175746,
-     -33.77249
-    ],
-    [
-     151.187641,
-     -33.761268
-    ]
-   ],
-   "source": "osm"
-  }
- ]
+  "spotId": "two-creeks-track-gordon-creek",
+  "options": [
+    {
+      "id": "track",
+      "label": "Two Creeks Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Two Creeks Track from Slade Ave down the Gordon Creek gully, back the same way.",
+      "waypoints": [
+        [
+          151.175746,
+          -33.77249
+        ],
+        [
+          151.187641,
+          -33.761268
+        ]
+      ],
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.17575,
+          -33.77249
+        ],
+        [
+          151.17701,
+          -33.77137
+        ],
+        [
+          151.17687,
+          -33.76974
+        ],
+        [
+          151.17446,
+          -33.76862
+        ],
+        [
+          151.17285,
+          -33.7679
+        ],
+        [
+          151.1718,
+          -33.76711
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ]
 }

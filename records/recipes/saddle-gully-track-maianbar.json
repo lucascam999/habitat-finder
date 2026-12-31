@@ -1,45 +1,124 @@
 {
-    "spotId": "saddle-gully-track-maianbar",
-    "options": [
-      {
-        "id": "track",
-        "label": "Red Jacks Firetrail and Saddle Gully Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the end of Newcombe Street onto the Red Jacks fire trail, then west along the Saddle Gully Track through heath and woodland, and back the same way.",
-        "waypoints": [
-          [
-            151.12414,
-            -34.08286
-          ],
-          [
-            151.12073,
-            -34.08354
-          ],
-          [
-            151.11865,
-            -34.0822
-          ],
-          [
-            151.1184,
-            -34.08225
-          ],
-          [
-            151.11526,
-            -34.08408
-          ],
-          [
-            151.11202,
-            -34.08673
-          ],
-          [
-            151.10428,
-            -34.08769
-          ]
+  "spotId": "saddle-gully-track-maianbar",
+  "options": [
+    {
+      "id": "track",
+      "label": "Red Jacks Firetrail and Saddle Gully Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the end of Newcombe Street onto the Red Jacks fire trail, then west along the Saddle Gully Track through heath and woodland, and back the same way.",
+      "waypoints": [
+        [
+          151.12414,
+          -34.08286
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.12073,
+          -34.08354
+        ],
+        [
+          151.11865,
+          -34.0822
+        ],
+        [
+          151.1184,
+          -34.08225
+        ],
+        [
+          151.11526,
+          -34.08408
+        ],
+        [
+          151.11202,
+          -34.08673
+        ],
+        [
+          151.10428,
+          -34.08769
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.12414,
+          -34.08283
+        ],
+        [
+          151.1221,
+          -34.08251
+        ],
+        [
+          151.12185,
+          -34.08317
+        ],
+        [
+          151.12018,
+          -34.08214
+        ],
+        [
+          151.11904,
+          -34.08232
+        ],
+        [
+          151.12076,
+          -34.08339
+        ],
+        [
+          151.11904,
+          -34.08232
+        ],
+        [
+          151.11685,
+          -34.08276
+        ],
+        [
+          151.1152,
+          -34.08415
+        ],
+        [
+          151.11526,
+          -34.08257
+        ],
+        [
+          151.11679,
+          -34.082
+        ],
+        [
+          151.11805,
+          -34.0812
+        ],
+        [
+          151.11937,
+          -34.08038
+        ],
+        [
+          151.11815,
+          -34.07955
+        ],
+        [
+          151.11708,
+          -34.07949
+        ],
+        [
+          151.11555,
+          -34.07993
+        ],
+        [
+          151.11457,
+          -34.08026
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

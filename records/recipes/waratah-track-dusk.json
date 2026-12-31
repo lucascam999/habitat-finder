@@ -1,31 +1,98 @@
 {
- "spotId": "waratah-track-dusk",
- "options": [
-  {
-   "id": "heath",
-   "label": "First 1.5 km",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Waratah track from Number 2 post across the heath, back the same way before the gate deadline.",
-   "waypoints": [
-    [
-     151.25802,
-     -33.64112
-    ],
-    [
-     151.23216,
-     -33.62881
-    ]
-   ],
-   "cutAtM": 1500,
-   "stops": [
+  "spotId": "waratah-track-dusk",
+  "options": [
     {
-     "atFrac": 1.0,
-     "title": "Turn back",
-     "habitat": "heath-rock",
-     "text": "Turn back here to be through the gate by 8:15pm."
+      "id": "heath",
+      "label": "First 1.5 km",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Waratah track from Number 2 post across the heath, back the same way before the gate deadline.",
+      "waypoints": [
+        [
+          151.25802,
+          -33.64112
+        ],
+        [
+          151.23216,
+          -33.62881
+        ]
+      ],
+      "cutAtM": 1500,
+      "stops": [
+        {
+          "atFrac": 1.0,
+          "title": "Turn back",
+          "habitat": "heath-rock",
+          "text": "Turn back here to be through the gate by 8:15pm."
+        }
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along Waratah Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.25802,
+          -33.64112
+        ],
+        [
+          151.25662,
+          -33.63978
+        ],
+        [
+          151.25499,
+          -33.63804
+        ],
+        [
+          151.25355,
+          -33.63652
+        ],
+        [
+          151.25164,
+          -33.6365
+        ],
+        [
+          151.24986,
+          -33.6362
+        ],
+        [
+          151.24939,
+          -33.63448
+        ],
+        [
+          151.24778,
+          -33.63282
+        ],
+        [
+          151.24618,
+          -33.63179
+        ],
+        [
+          151.24597,
+          -33.63145
+        ],
+        [
+          151.24323,
+          -33.63203
+        ],
+        [
+          151.2419,
+          -33.63287
+        ],
+        [
+          151.24059,
+          -33.6337
+        ],
+        [
+          151.23976,
+          -33.63385
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
     }
-   ]
-  }
- ]
+  ]
 }

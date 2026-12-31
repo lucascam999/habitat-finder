@@ -1,63 +1,103 @@
 {
- "spotId": "beta-place-trail-engadine",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail from Beta Place to Waterboard Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Beta Place down through Crown bush to the old pipeline road, then along it and back.",
-   "waypoints": [
-    [
-     151.001807,
-     -34.066736
-    ],
-    [
-     150.999809,
-     -34.065054
-    ],
-    [
-     150.999507,
-     -34.065758
-    ],
-    [
-     150.999652,
-     -34.066631
-    ],
-    [
-     150.998625,
-     -34.066539
-    ],
-    [
-     150.998071,
-     -34.066108
-    ],
-    [
-     150.99837,
-     -34.065373
-    ],
-    [
-     150.998809,
-     -34.064514
-    ],
-    [
-     150.998716,
-     -34.063599
-    ],
-    [
-     150.998075,
-     -34.062538
-    ],
-    [
-     150.99808,
-     -34.06234
-    ]
-   ],
-   "return": "same-way",
-   "cutAtM": 1151,
-   "source": "osm",
-   "allowOffBushland": "All on Crown land (lot 7324 DP 1160255 and the reserve beside it), on mapped tracks from the public street."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "beta-place-trail-engadine",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail from Beta Place to Waterboard Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Beta Place down through Crown bush to the old pipeline road, then along it and back.",
+      "waypoints": [
+        [
+          151.001807,
+          -34.066736
+        ],
+        [
+          150.999809,
+          -34.065054
+        ],
+        [
+          150.999507,
+          -34.065758
+        ],
+        [
+          150.999652,
+          -34.066631
+        ],
+        [
+          150.998625,
+          -34.066539
+        ],
+        [
+          150.998071,
+          -34.066108
+        ],
+        [
+          150.99837,
+          -34.065373
+        ],
+        [
+          150.998809,
+          -34.064514
+        ],
+        [
+          150.998716,
+          -34.063599
+        ],
+        [
+          150.998075,
+          -34.062538
+        ],
+        [
+          150.99808,
+          -34.06234
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 1151,
+      "source": "osm",
+      "allowOffBushland": "All on Crown land (lot 7324 DP 1160255 and the reserve beside it), on mapped tracks from the public street."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.00181,
+          -34.06674
+        ],
+        [
+          150.99981,
+          -34.06505
+        ],
+        [
+          150.99965,
+          -34.06663
+        ],
+        [
+          150.99878,
+          -34.06673
+        ],
+        [
+          150.99778,
+          -34.06848
+        ],
+        [
+          150.99841,
+          -34.06998
+        ],
+        [
+          150.99854,
+          -34.07133
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
 }

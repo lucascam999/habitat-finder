@@ -1,22 +1,93 @@
 {
- "spotId": "canoelands-ridge-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Canoelands Ridge walking track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Canoelands Ridge car park about 3 km out along the ridge, back the same way.",
-   "waypoints": [
-    [
-     151.11065,
-     -33.49104
-    ],
-    [
-     151.0925,
-     -33.49551
-    ]
-   ]
-  }
- ]
+  "spotId": "canoelands-ridge-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Canoelands Ridge walking track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Canoelands Ridge car park about 3 km out along the ridge, back the same way.",
+      "waypoints": [
+        [
+          151.11065,
+          -33.49104
+        ],
+        [
+          151.0925,
+          -33.49551
+        ]
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along Canoelands Ridge Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.11065,
+          -33.49104
+        ],
+        [
+          151.10879,
+          -33.49215
+        ],
+        [
+          151.10697,
+          -33.49312
+        ],
+        [
+          151.10427,
+          -33.49325
+        ],
+        [
+          151.10234,
+          -33.49329
+        ],
+        [
+          151.10039,
+          -33.49317
+        ],
+        [
+          151.09898,
+          -33.49429
+        ],
+        [
+          151.09718,
+          -33.4953
+        ],
+        [
+          151.09545,
+          -33.49464
+        ],
+        [
+          151.0937,
+          -33.49477
+        ],
+        [
+          151.09271,
+          -33.49546
+        ],
+        [
+          151.09054,
+          -33.4947
+        ],
+        [
+          151.08929,
+          -33.4953
+        ],
+        [
+          151.08739,
+          -33.49527
+        ],
+        [
+          151.08629,
+          -33.49626
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ]
 }

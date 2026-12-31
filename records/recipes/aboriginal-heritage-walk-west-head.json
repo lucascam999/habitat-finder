@@ -1,58 +1,97 @@
 {
- "spotId": "aboriginal-heritage-walk-west-head",
- "options": [
-  {
-   "id": "track",
-   "label": "Resolute, West Head and Headland tracks",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Resolute picnic area past Red Hands Cave and out along the headland, back the same way.",
-   "waypoints": [
-    [
-     151.300471,
-     -33.578117
-    ],
-    [
-     151.300905,
-     -33.578696
-    ],
-    [
-     151.30066,
-     -33.57903
-    ],
-    [
-     151.3009,
-     -33.57924
-    ],
-    [
-     151.29898,
-     -33.58166
-    ],
-    [
-     151.3048,
-     -33.58555
-    ]
-   ],
-   "return": "same-way",
-   "stops": [
+  "spotId": "aboriginal-heritage-walk-west-head",
+  "options": [
     {
-     "kind": "site",
-     "near": [
-      151.30094,
-      -33.57914
-     ],
-     "title": "Red Hands Cave",
-     "habitat": "woodland-ridge",
-     "text": "Aboriginal ochre hand prints in a rock shelter. Look from the track. Never touch, step on or wet the rock. No flash photos.",
-     "source": {
-      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park",
-      "title": "NPWS: Red Hands Cave walking track",
-      "checked": "2026-12-27"
-     }
+      "id": "track",
+      "label": "Resolute, West Head and Headland tracks",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Resolute picnic area past Red Hands Cave and out along the headland, back the same way.",
+      "waypoints": [
+        [
+          151.300471,
+          -33.578117
+        ],
+        [
+          151.300905,
+          -33.578696
+        ],
+        [
+          151.30066,
+          -33.57903
+        ],
+        [
+          151.3009,
+          -33.57924
+        ],
+        [
+          151.29898,
+          -33.58166
+        ],
+        [
+          151.3048,
+          -33.58555
+        ]
+      ],
+      "return": "same-way",
+      "stops": [
+        {
+          "kind": "site",
+          "near": [
+            151.30094,
+            -33.57914
+          ],
+          "title": "Red Hands Cave",
+          "habitat": "woodland-ridge",
+          "text": "Aboriginal ochre hand prints in a rock shelter. Look from the track. Never touch, step on or wet the rock. No flash photos.",
+          "source": {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/red-hands-cave-walking-track-kuringgai-chase-national-park",
+            "title": "NPWS: Red Hands Cave walking track",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Resolute Track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.30047,
+          -33.57812
+        ],
+        [
+          151.3009,
+          -33.57922
+        ],
+        [
+          151.30239,
+          -33.58016
+        ],
+        [
+          151.30368,
+          -33.5799
+        ],
+        [
+          151.30472,
+          -33.58077
+        ],
+        [
+          151.30593,
+          -33.58184
+        ],
+        [
+          151.30636,
+          -33.58203
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
     }
-   ],
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  ],
+  "noBestHabitat": true
 }

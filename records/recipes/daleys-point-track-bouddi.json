@@ -1,59 +1,114 @@
 {
- "spotId": "daleys-point-track-bouddi",
- "options": [
-  {
-   "id": "track",
-   "label": "Daleys Point Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Along the ridge from Wards Hill Rd to Daleys Point, back the same way.",
-   "waypoints": [
-    [
-     151.36975,
-     -33.51398
-    ],
-    [
-     151.36752,
-     -33.51253
-    ],
-    [
-     151.36674,
-     -33.51108
-    ],
-    [
-     151.36289,
-     -33.50909
-    ],
-    [
-     151.36146,
-     -33.50798
-    ],
-    [
-     151.3593,
-     -33.50682
-    ],
-    [
-     151.35755,
-     -33.50529
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "stops": [
+  "spotId": "daleys-point-track-bouddi",
+  "options": [
     {
-     "kind": "site",
-     "atFrac": 1.0,
-     "title": "Daleys Point Aboriginal site",
-     "habitat": "wet-forest-gully",
-     "text": "Rock engravings and a shelter at the end of the track. Look from the track. Never touch, step on or wet the rock.",
-     "source": {
-      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/daleys-point-walking-track",
-      "title": "NPWS: Daleys Point walking track",
-      "checked": "2026-12-27"
-     }
+      "id": "track",
+      "label": "Daleys Point Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Along the ridge from Wards Hill Rd to Daleys Point, back the same way.",
+      "waypoints": [
+        [
+          151.36975,
+          -33.51398
+        ],
+        [
+          151.36752,
+          -33.51253
+        ],
+        [
+          151.36674,
+          -33.51108
+        ],
+        [
+          151.36289,
+          -33.50909
+        ],
+        [
+          151.36146,
+          -33.50798
+        ],
+        [
+          151.3593,
+          -33.50682
+        ],
+        [
+          151.35755,
+          -33.50529
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "stops": [
+        {
+          "kind": "site",
+          "atFrac": 1.0,
+          "title": "Daleys Point Aboriginal site",
+          "habitat": "wet-forest-gully",
+          "text": "Rock engravings and a shelter at the end of the track. Look from the track. Never touch, step on or wet the rock.",
+          "source": {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/daleys-point-walking-track",
+            "title": "NPWS: Daleys Point walking track",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.36972,
+          -33.51397
+        ],
+        [
+          151.36835,
+          -33.51275
+        ],
+        [
+          151.36696,
+          -33.51144
+        ],
+        [
+          151.36511,
+          -33.51001
+        ],
+        [
+          151.36356,
+          -33.50898
+        ],
+        [
+          151.36185,
+          -33.50852
+        ],
+        [
+          151.36033,
+          -33.50744
+        ],
+        [
+          151.35801,
+          -33.50592
+        ],
+        [
+          151.35615,
+          -33.5068
+        ],
+        [
+          151.35683,
+          -33.50793
+        ],
+        [
+          151.35742,
+          -33.50891
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
     }
-   ]
-  }
- ],
- "noBestHabitat": true
+  ],
+  "noBestHabitat": true
 }

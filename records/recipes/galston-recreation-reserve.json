@@ -1,0 +1,38 @@
+{
+    "spotId": "galston-recreation-reserve",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bush track at Galston",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.038691,
+            -33.659197
+          ],
+          [
+            151.037625,
+            -33.658565
+          ],
+          [
+            151.036752,
+            -33.658933
+          ],
+          [
+            151.03838,
+            -33.661283
+          ],
+          [
+            151.039026,
+            -33.662421
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

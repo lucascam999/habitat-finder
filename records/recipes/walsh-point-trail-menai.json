@@ -1,62 +1,129 @@
 {
- "spotId": "walsh-point-trail-menai",
- "options": [
-  {
-   "id": "track",
-   "label": "Walsh Point Trail and Still Creek Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the end of Walsh Close down the Walsh Point Trail to Still Creek, along the creek trail and back.",
-   "waypoints": [
-    [
-     151.033014,
-     -34.006526
-    ],
-    [
-     151.033919,
-     -34.00698
-    ],
-    [
-     151.034524,
-     -34.007525
-    ],
-    [
-     151.035443,
-     -34.007725
-    ],
-    [
-     151.036191,
-     -34.007134
-    ],
-    [
-     151.036999,
-     -34.007244
-    ],
-    [
-     151.036896,
-     -34.008236
-    ],
-    [
-     151.036287,
-     -34.008936
-    ],
-    [
-     151.035302,
-     -34.009204
-    ],
-    [
-     151.034343,
-     -34.009596
-    ],
-    [
-     151.032729,
-     -34.008964
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The trail stays on Crown lot 7319 DP1161896. The bushland map leaves some of it out. No private lot is crossed."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "walsh-point-trail-menai",
+  "options": [
+    {
+      "id": "track",
+      "label": "Walsh Point Trail and Still Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the end of Walsh Close down the Walsh Point Trail to Still Creek, along the creek trail and back.",
+      "waypoints": [
+        [
+          151.033014,
+          -34.006526
+        ],
+        [
+          151.033919,
+          -34.00698
+        ],
+        [
+          151.034524,
+          -34.007525
+        ],
+        [
+          151.035443,
+          -34.007725
+        ],
+        [
+          151.036191,
+          -34.007134
+        ],
+        [
+          151.036999,
+          -34.007244
+        ],
+        [
+          151.036896,
+          -34.008236
+        ],
+        [
+          151.036287,
+          -34.008936
+        ],
+        [
+          151.035302,
+          -34.009204
+        ],
+        [
+          151.034343,
+          -34.009596
+        ],
+        [
+          151.032729,
+          -34.008964
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The trail stays on Crown lot 7319 DP1161896. The bushland map leaves some of it out. No private lot is crossed."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.03301,
+          -34.00653
+        ],
+        [
+          151.03452,
+          -34.00753
+        ],
+        [
+          151.03632,
+          -34.00705
+        ],
+        [
+          151.0369,
+          -34.00824
+        ],
+        [
+          151.03504,
+          -34.00927
+        ],
+        [
+          151.03273,
+          -34.00896
+        ],
+        [
+          151.0306,
+          -34.00788
+        ],
+        [
+          151.02915,
+          -34.00742
+        ],
+        [
+          151.02805,
+          -34.00829
+        ],
+        [
+          151.02638,
+          -34.0088
+        ],
+        [
+          151.02501,
+          -34.00965
+        ],
+        [
+          151.02386,
+          -34.01078
+        ],
+        [
+          151.02374,
+          -34.01215
+        ],
+        [
+          151.02291,
+          -34.01358
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

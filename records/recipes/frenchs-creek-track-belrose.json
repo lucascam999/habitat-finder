@@ -1,25 +1,84 @@
 {
- "spotId": "frenchs-creek-track-belrose",
- "options": [
-  {
-   "id": "track",
-   "label": "French's Creek Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Down French's Creek from Wanniti Rd towards Middle Harbour Creek, back the same way.",
-   "waypoints": [
-    [
-     151.20665,
-     -33.7342
-    ],
-    [
-     151.1929,
-     -33.731
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "frenchs-creek-track-belrose",
+  "options": [
+    {
+      "id": "track",
+      "label": "French's Creek Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Down French's Creek from Wanniti Rd towards Middle Harbour Creek, back the same way.",
+      "waypoints": [
+        [
+          151.20665,
+          -33.7342
+        ],
+        [
+          151.1929,
+          -33.731
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along French's Creek Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.20675,
+          -33.73415
+        ],
+        [
+          151.20542,
+          -33.73261
+        ],
+        [
+          151.20387,
+          -33.73158
+        ],
+        [
+          151.2022,
+          -33.73095
+        ],
+        [
+          151.19993,
+          -33.73113
+        ],
+        [
+          151.19803,
+          -33.73051
+        ],
+        [
+          151.1966,
+          -33.73026
+        ],
+        [
+          151.19617,
+          -33.73183
+        ],
+        [
+          151.1967,
+          -33.73276
+        ],
+        [
+          151.19809,
+          -33.73326
+        ],
+        [
+          151.1997,
+          -33.73385
+        ],
+        [
+          151.20076,
+          -33.7343
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }
