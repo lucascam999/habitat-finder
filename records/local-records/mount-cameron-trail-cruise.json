@@ -1,0 +1,60 @@
+{
+  "id": "mount-cameron-trail-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 17,
+  "species": [
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "blue-mountains-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "broad-tailed-gecko",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "leaf-green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lesueurs-velvet-gecko",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "mustard-bellied-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "small-eyed-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 3,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.335&lng=150.286&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

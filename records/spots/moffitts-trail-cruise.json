@@ -1,0 +1,209 @@
+{
+ "id": "moffitts-trail-cruise",
+ "name": "Moffitts Trail cruise",
+ "suburb": "Ben Bullen",
+ "subareaId": "gardens-of-stone-west",
+ "location": {
+  "lat": -33.2149,
+  "lng": 150.0384,
+  "precision": "area"
+ },
+ "parking": {
+  "name": "Moffitts Trail, start of the drive",
+  "lat": -33.21303,
+  "lng": 150.0213,
+  "note": "Trail edge at the start. Pull right off, clear of the trail and any gate.",
+  "nightGate": {
+   "status": "none"
+  },
+  "roadIn": {
+   "level": "4wd-advised",
+   "wet": "can-close",
+   "source": {
+    "url": "https://www.environment.nsw.gov.au/sites/default/files/2025-01/gardens-of-stone-state-conservation-area-vehicle-access-strategy-240328.pdf",
+    "title": "NPWS: Gardens of Stone State Conservation Area vehicle access strategy, with a map of the trails open to cars",
+    "checked": "2027-01-01"
+   }
+  }
+ },
+ "walkInKm": 0,
+ "methods": [
+  "road-cruise"
+ ],
+ "accessId": "gardens-of-stone-sca",
+ "route": {
+  "kind": "public-road",
+  "name": "Moffitts Trail",
+  "source": {
+   "url": "https://www.environment.nsw.gov.au/sites/default/files/2025-01/gardens-of-stone-state-conservation-area-vehicle-access-strategy-240328.pdf",
+   "title": "NPWS: Gardens of Stone State Conservation Area vehicle access strategy, with a map of the trails open to cars",
+   "checked": "2026-12-31"
+  }
+ },
+ "tenure": {
+  "landManager": "NSW National Parks and Wildlife Service",
+  "publicLand": true,
+  "source": {
+   "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+   "title": "NSW Government: land managed by National Parks",
+   "checked": "2026-12-31"
+  }
+ },
+ "sightings": {
+  "source": {
+   "url": "https://www.inaturalist.org/observations?lat=-33.235&lng=150.059&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+   "title": "iNaturalist: research-grade herp records within 3000 m",
+   "checked": "2026-12-31"
+  },
+  "radiusKm": 3,
+  "allTime": 5,
+  "last90Days": 1,
+  "checked": "2026-12-31"
+ },
+ "zones": [
+  {
+   "name": "Dry forest beside the road",
+   "habitat": "woodland-ridge",
+   "targets": [
+    {
+     "speciesId": "perons-tree-frog",
+     "group": "frogs",
+     "likelihood": "likely"
+    },
+    {
+     "speciesId": "smooth-toadlet",
+     "group": "frogs",
+     "likelihood": "possible"
+    },
+    {
+     "speciesId": "screaming-tree-frog",
+     "group": "frogs",
+     "likelihood": "occasional"
+    },
+    {
+     "speciesId": "brown-toadlet",
+     "group": "frogs",
+     "likelihood": "occasional"
+    },
+    {
+     "speciesId": "bandy-bandy",
+     "group": "snakes",
+     "likelihood": "possible"
+    },
+    {
+     "speciesId": "lesueurs-velvet-gecko",
+     "group": "geckos",
+     "likelihood": "possible"
+    },
+    {
+     "speciesId": "eastern-brown-snake",
+     "group": "dusk",
+     "likelihood": "possible"
+    },
+    {
+     "speciesId": "pale-flecked-garden-skink",
+     "group": "dusk",
+     "likelihood": "possible"
+    },
+    {
+     "speciesId": "mountain-dragon",
+     "group": "dusk",
+     "likelihood": "possible"
+    }
+   ]
+  },
+  {
+   "name": "Heath beside the road",
+   "habitat": "heath-rock",
+   "targets": [
+    {
+     "speciesId": "verreauxs-tree-frog",
+     "group": "frogs",
+     "likelihood": "occasional"
+    },
+    {
+     "speciesId": "eastern-blue-tongue",
+     "group": "dusk",
+     "likelihood": "likely"
+    },
+    {
+     "speciesId": "dark-flecked-garden-skink",
+     "group": "dusk",
+     "likelihood": "likely"
+    },
+    {
+     "speciesId": "yellow-faced-whipsnake",
+     "group": "dusk",
+     "likelihood": "possible"
+    },
+    {
+     "speciesId": "red-throated-skink",
+     "group": "dusk",
+     "likelihood": "possible"
+    },
+    {
+     "speciesId": "tussock-skink",
+     "group": "dusk",
+     "likelihood": "occasional"
+    }
+   ]
+  }
+ ],
+ "difficulty": {
+  "level": "easy",
+  "distanceKm": 22,
+  "ascentM": 734,
+  "surface": "Dirt trail"
+ },
+ "howTo": [
+  "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+  "Best on a warm, still night after rain.",
+  "Stop only where you can pull fully off the trail, then search the edge on foot with a headlamp.",
+  "Few people search here at night, so low record counts mean few observers, not few animals."
+ ],
+ "hazards": [
+  "Rough four-wheel-drive trail: ruts, rock steps and deep puddles after rain",
+  "National Parks can shut it in wet weather: check the park alerts the same day",
+  "Trail bikes, other cars and wildlife on the trail",
+  "No phone signal on most of it: go with a second car if you can"
+ ],
+ "verified": {
+  "date": "2026-12-31",
+  "sources": [
+   {
+    "url": "https://www.environment.nsw.gov.au/sites/default/files/2025-01/gardens-of-stone-state-conservation-area-vehicle-access-strategy-240328.pdf",
+    "title": "NPWS: Gardens of Stone State Conservation Area vehicle access strategy, with a map of the trails open to cars",
+    "checked": "2026-12-31"
+   },
+   {
+    "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+    "title": "NSW Government: land managed by National Parks",
+    "checked": "2026-12-31"
+   },
+   {
+    "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+    "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+    "checked": "2026-12-26"
+   },
+   {
+    "url": "https://www.openstreetmap.org/copyright",
+    "title": "OpenStreetMap: track, road, gate and parking mapped",
+    "checked": "2026-12-26"
+   },
+   {
+    "url": "https://www.inaturalist.org/observations?lat=-33.235&lng=150.059&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+    "title": "iNaturalist: research-grade herp records within 3000 m",
+    "checked": "2026-12-31"
+   }
+  ]
+ },
+ "roadGate": {
+  "status": "none",
+  "note": "National Parks lists this as a trail open to cars. It can close for wet weather or works, so check on the day.",
+  "source": {
+   "url": "https://www.environment.nsw.gov.au/sites/default/files/2025-01/gardens-of-stone-state-conservation-area-vehicle-access-strategy-240328.pdf",
+   "title": "NPWS: Gardens of Stone State Conservation Area vehicle access strategy, with a map of the trails open to cars",
+   "checked": "2027-01-01"
+  }
+ }
+}

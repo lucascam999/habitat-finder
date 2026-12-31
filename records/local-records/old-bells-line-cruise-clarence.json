@@ -1,0 +1,49 @@
+{
+  "id": "old-bells-line-cruise-clarence",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 4,
+      "last90": 2
+    },
+    {
+      "id": "broad-headed-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 2,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.44&lng=150.228&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
