@@ -58,7 +58,8 @@ export function zoomTo([across, down, width], w, h, tall = 0.75) {
 
 const shownIndex = new Map(); // species id -> photo last picked, so a redraw keeps it
 
-const PAD = 2; // copies past each end, so quick swipes in a row do not run out of photos
+const PAD = 6; // copies past each end, so quick swipes in a row do not run out of photos
+const PAUSE_MS = 500; // moving the row as a finger lands loses that swipe, so it waits for a pause
 
 /**
  * A row of photos that goes round: on past the last comes the first, and back
@@ -73,6 +74,7 @@ function goRound(track, n, start, make, onShow) {
   const pad = n > 1 ? PAD : 0;
   let index = start;
   let held = false; // a finger is on it
+  let wait = null;
   const real = (at) => (((at - pad) % n) + n) % n;
   const wide = () => track.getBoundingClientRect().width;
   const put = (at, behavior = 'instant') => track.scrollTo({ left: at * wide(), behavior });
@@ -88,6 +90,11 @@ function goRound(track, n, start, make, onShow) {
     return slide;
   }));
   function home() {
+    clearTimeout(wait);
+    if (now() <= 0 || now() >= n + pad * 2 - 1) goHome(); // no copies left
+    else wait = setTimeout(goHome, PAUSE_MS);
+  }
+  function goHome() {
     if (held || !wide() || track.classList.contains('dragging-row')) return;
     const at = now();
     if (at !== real(at) + pad && Math.abs(track.scrollLeft - at * wide()) < 1.5) put(real(at) + pad);
@@ -103,6 +110,7 @@ function goRound(track, n, start, make, onShow) {
     const at = now();
     if (pad && (at <= 0 || at >= n + pad * 2 - 1)) put(real(at) + pad);
     held = true;
+    clearTimeout(wait);
   }, { passive: true });
   for (const type of ['touchend', 'touchcancel']) track.addEventListener(type, (e) => { held = e.touches.length > 0; home(); });
   // It has no width until it is on the page, and turning the phone changes it.
