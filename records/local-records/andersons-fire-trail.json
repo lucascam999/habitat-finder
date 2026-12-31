@@ -1,0 +1,64 @@
+{
+  "id": "andersons-fire-trail",
+  "asOf": "2026-12-31",
+  "radiusKm": 3,
+  "herpTotal": 13,
+  "species": [
+    {
+      "id": "broad-headed-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "broad-tailed-gecko",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "common-scaly-foot",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "screaming-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-death-adder",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "weasel-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "whites-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.807&lng=150.425&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

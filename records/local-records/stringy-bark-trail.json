@@ -1,0 +1,60 @@
+{
+  "id": "stringy-bark-trail",
+  "asOf": "2026-12-31",
+  "radiusKm": 3,
+  "herpTotal": 15,
+  "species": [
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "allTime": 4,
+      "last90": 1
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "snake-eyed-skink",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "thick-tailed-gecko",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.478&lng=150.769&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
