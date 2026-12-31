@@ -1,8 +1,14 @@
 {
   "id": "red-dog-highway-cruise",
-  "asOf": "2026-12-29",
+  "asOf": "2027-01-01",
   "radiusKm": 3,
-  "herpTotal": 0,
-  "species": [],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-21.455&lng=117.153&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "herpTotal": 1,
+  "species": [
+    {
+      "id": "sharp-snouted-delma",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-21.507&lng=117.157&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }
