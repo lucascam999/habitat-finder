@@ -16,10 +16,20 @@ land within 500 m, 1 km and 2 km of the walk line that is bush:
 - grassland and cropland are not bush. Open water counts as neither, but it
   stays in the area the share is taken over.
 
-`dry1000` and `grass1000` are the shares of the dry land within 1 km (open
-water left out) that are bush and that are grass or herbs away from buildings.
-src/spot-habitat.js bushAround() turns them into the big bush part of every
-score out of 100 (Lucas, 1 Jan 2027).
+`natural3000` is the share of the dry land within 3 km that is natural habitat of
+any kind, and `joined3000` the part of it joined up with the walk (Lucas, 1 Jan
+2027: "real bush" is potential habitat, open arid country too, not towns and
+backyards). src/spot-habitat.js bushAround() turns them into the big bush part of
+every score out of 100. Built from WorldCover and the national land use map
+(ABARES, Catchment Scale Land Use of Australia, December 2023, CC BY 4.0, 50 m):
+
+- trees, shrubs, wetland and mangrove count, except tree plantations and orchards;
+- grass and bare ground (spinifex, native grassland, dunes, rock, salt lakes)
+  count where the land use map says conservation, other minimal use, grazing on
+  native vegetation, native forest or wetland;
+- crops, sown pasture, mown parks and anything among buildings do not;
+- open water is left out of the area. Wide water, houses and farmland cut habitat
+  up; a road does not (40 m pixels).
 
 src/spot-habitat.js coverShare() turns it into a factor for each species from
 how its records follow bush cover across Sydney walks (scripts/fit-bush-cover.py).
@@ -48,10 +58,12 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
-from rasterio.features import geometry_mask
+from rasterio.enums import Resampling
+from rasterio.features import geometry_mask, rasterize
 from rasterio.merge import merge
+from rasterio.vrt import WarpedVRT
 from rasterio.windows import Window, transform as window_transform
-from scipy.ndimage import uniform_filter
+from scipy.ndimage import distance_transform_edt, label, uniform_filter
 from shapely import transform
 from shapely.geometry import LineString, mapping, shape
 
@@ -59,7 +71,12 @@ ROOT = Path(__file__).resolve().parents[2]
 COVER = 'https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_%s_Map.tif'
 BUSH = (10, 20, 90, 95)   # tree cover, shrubland, herbaceous wetland, mangroves
 BUILT = 50
-GRASS, WATER = 30, 80
+OPEN = (30, 60, 100)      # grass, bare ground, moss and lichen: natural only by the land use map
+CROP, WATER = 40, 80
+LAND_USE = '/vsicurl/https://dea-public-data.s3.ap-southeast-2.amazonaws.com/projects/abares_clum_2023/clum_50m_2023.tiff'
+AROUND = 3000             # metres: did best of 500 m to 10 km near Sydney (docs/research/scoring-model.md)
+AROUND_PX = 40.0          # metres a pixel, for the ground around
+AROUND_PAD = 10300        # metres read around a walk, to see what is joined up past the ring
 NEAR_PX = 21              # built-up share is read over 21 x 21 pixels (about 200 m across)
 BUILT_MAX = 0.1
 RINGS = (500, 1000, 2000)
@@ -95,8 +112,40 @@ def land(box, cache):
         return d.read(1), d.transform
 
 
+def around(path):
+    """{natural3000, joined3000} in percent of the dry land within 3 km of a line, or {} where it is all sea."""
+    kx, ky = 111320 * math.cos(math.radians(sum(p[0] for p in path) / len(path))), 110574
+    box = (min(p[1] for p in path) - AROUND_PAD / kx, min(p[0] for p in path) - AROUND_PAD / ky, max(p[1] for p in path) + AROUND_PAD / kx, max(p[0] for p in path) + AROUND_PAD / ky)
+    srcs = []
+    for name in tiles(box):
+        try:
+            srcs.append(rasterio.open(COVER % name))
+        except rasterio.errors.RasterioIOError as err:
+            if '404' not in str(err) and 'does not exist' not in str(err):
+                raise   # no tile is open sea; anything else would read as sea
+    res = AROUND_PX / ky
+    a, t = merge(srcs, bounds=box, res=(res, res))
+    a = a[0]
+    with rasterio.open(os.environ.get('LAND_USE') or LAND_USE) as d, WarpedVRT(d, crs='EPSG:4326', transform=t, width=a.shape[1], height=a.shape[0], resampling=Resampling.nearest) as v:
+        use = v.read(1)
+    within = lambda *spans: np.logical_or.reduce([(use >= lo) & (use <= hi) for lo, hi in spans])
+    clear = uniform_filter((a == BUILT).astype('f4'), size=5) < BUILT_MAX
+    planted = within((310, 314), (340, 349), (410, 414), (440, 449))
+    wild = within((110, 222), (610, 614), (630, 633), (650, 663))
+    natural = clear & ((np.isin(a, BUSH) & ~planted) | (np.isin(a, OPEN) & wild) | ((a == CROP) & within((110, 134))))
+    line = {'type': 'LineString', 'coordinates': [(p[1], p[0]) for p in path]} if len(path) > 1 else {'type': 'Point', 'coordinates': (path[0][1], path[0][0])}
+    off = distance_transform_edt(rasterize([(line, 1)], out_shape=a.shape, transform=t, all_touched=True) == 0, sampling=(res * ky, res * kx))
+    ring = (off <= AROUND) & (a != WATER) & (a > 0)
+    if not ring.any():
+        return {}
+    patches, _ = label(natural, np.ones((3, 3)))
+    own = np.unique(patches[(off <= 60) & natural])
+    share = lambda m: round(100 * float(m[ring].mean()))
+    return {'natural3000': share(natural), 'joined3000': share(np.isin(patches, own))}
+
+
 def cover(route, cache):
-    """{optionId: {m500, m1000, m2000, dry1000, grass1000}} in percent, for every option of a route."""
+    """{optionId: {m500, m1000, m2000}} in percent, for every option of a route."""
     pts = [p for o in route['options'] for p in o['path']]
     box = (round(min(p[1] for p in pts) - PAD, 3), round(min(p[0] for p in pts) - PAD, 3), round(max(p[1] for p in pts) + PAD, 3), round(max(p[0] for p in pts) + PAD, 3))
     a, t = land(box, cache)
@@ -105,7 +154,6 @@ def cover(route, cache):
     built = uniform_filter((a == BUILT).astype('f4'), size=NEAR_PX)
     bush = np.isin(a, BUSH) & (built < BUILT_MAX)
     known = a > 0
-    grass = (a == GRASS) & (built < BUILT_MAX)
     out = {}
     for o in route['options']:
         lat0 = sum(p[0] for p in o['path']) / len(o['path'])
@@ -124,12 +172,8 @@ def cover(route, cache):
             if mask.sum() == 0:
                 break
             res[f'm{m}'] = round(100 * float(sub[mask].mean()))
-            if m == 1000:
-                dry = mask & (a[r0:r1 + 1, c0:c1 + 1] != WATER)
-                share = lambda x: round(100 * float(x[r0:r1 + 1, c0:c1 + 1][dry].mean())) if dry.any() else 0
-                extra = {'dry1000': share(bush), 'grass1000': share(grass)}
         if len(res) == len(RINGS):
-            res.update(extra)
+            res.update(around(o['path']))
             out[o['id']] = res
     return out
 

@@ -638,6 +638,19 @@ Lucas saw suburban strips (Smalls Creek, Lane Cove Valley) in Sydney's top 10 an
 - **What it does not touch.** The chance shown for a species. Those that follow bush already have their own fitted cut (`coverShare`), and common ones that do well in small patches keep their chance. The value the national scale is fitted from is also before it, so no refit is needed.
 - **What counts as natural.** `dry1000`: bush as a share of land, so the sea or a river beside a walk is not lost bush. `grass1000`: open grass, counted only as far as the vegetation map shows native plants beside the walk, so plains and alpine meadows are not read as cleared and paddocks are.
 
+### Checked against our own records (1 Jan 2027)
+
+`scripts/fit-bush-cover/patch_test.py`, on iNaturalist records beside 182 Sydney walks.
+
+- **Fewer kinds in cut-off bush, at the same effort.** In 20 observer-days, walks in joined-up patches under 300 ha (12 walks) gave 7.5 kinds against 10.3 in the largest patches (55 walks): 0.73 of the number (95% range 0.63 to 0.83). Snakes 0.41 (0.17 to 0.69), frogs 0.58 (0.31 to 0.89), geckos 0.69 (0.30 to 1.19, unsure), day reptiles 0.89 (0.75 to 1.03, unsure). Records can't say how many of each animal there are.
+- **The size of the joined-up patch is not a better measure.** Bush within 1 km told later records apart better (gain in log likelihood over effort alone 103, patch size 52 to 56, patch over 1,000 ha 69). Adding patch size to it gained nothing worth having (104.5 at best). So the score keeps bush within 1 km.
+- **Is 0.4 about right?** Kinds found rose with bush within 1 km to the power 0.19 (0.08 to 0.30) for all, 1.0 (0.4 to 1.6) for snakes, 0.25 for frogs, 0.14 for geckos and 0.05 for day reptiles (the last three could be 0). The night score is the average of frogs, lizards and snakes, and those three average 0.46. So 0.4 is fair for a night with every animal counted and harsher than the records support for day lizards. Few walks have enough records in small patches, so it stays a judgement call.
+- **How many animals, not kinds.** No study found measured snakes or frogs per hectare against patch size in Sydney. Elsewhere it goes both ways, so no chance is cut for it.
+
+### Terrys Creek and polluted water (1 Jan 2027)
+
+The council's 2024 to 2025 tests (read in full for Terrys Creek) found low oxygen and nitrogen and phosphorus over the guideline at both sites on both visits, water insects in the poor range but among the best of the five Ryde creeks, and bacteria under the limit ([City of Ryde](https://www.ryde.nsw.gov.au/files/assets/public/v/1/publications/environment/water-quality/water-quality-monitoring-report-spring-2024-autumn-2025.pdf)). All four Terrys Creek walks now carry that test, not one. Common frogs still get no pollution cut: in the upper Blue Mountains, town streams polluted by sewage and stormwater held more frogs of more kinds than clean ones in the park ([Lane and Burgin 2008](https://consensus.app/papers/details/w:709036db-5e97-4802-b498-ef28241ac4f1/), abstract only). Frogs of clean headwaters (Red-crowned Toadlet, Giant Burrowing Frog) keep theirs.
+
 ## New for you (Lucas, 30 Dec 2026)
 
 The box at the top of Intel ranks the animals someone has not seen yet by the chance of finding each this month on its best walk inside the search distance (`src/next-new.js`). It uses the scores' own parts and never changes one.
