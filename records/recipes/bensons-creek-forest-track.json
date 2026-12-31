@@ -1,54 +1,89 @@
 {
-    "spotId": "bensons-creek-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bush track at Blackbutt",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            150.855386,
-            -34.571193
-          ],
-          [
-            150.854726,
-            -34.572093
-          ],
-          [
-            150.854008,
-            -34.571661
-          ],
-          [
-            150.853963,
-            -34.570441
-          ],
-          [
-            150.852622,
-            -34.569969
-          ],
-          [
-            150.850961,
-            -34.569558
-          ],
-          [
-            150.851418,
-            -34.568426
-          ],
-          [
-            150.851137,
-            -34.567113
-          ],
-          [
-            150.849552,
-            -34.56669
-          ]
+  "spotId": "bensons-creek-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bush track at Blackbutt",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.855386,
+          -34.571193
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.854726,
+          -34.572093
+        ],
+        [
+          150.854008,
+          -34.571661
+        ],
+        [
+          150.853963,
+          -34.570441
+        ],
+        [
+          150.852622,
+          -34.569969
+        ],
+        [
+          150.850961,
+          -34.569558
+        ],
+        [
+          150.851418,
+          -34.568426
+        ],
+        [
+          150.851137,
+          -34.567113
+        ],
+        [
+          150.849552,
+          -34.56669
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.85539,
+          -34.57119
+        ],
+        [
+          150.85437,
+          -34.57213
+        ],
+        [
+          150.8518,
+          -34.57235
+        ],
+        [
+          150.85042,
+          -34.57209
+        ],
+        [
+          150.84892,
+          -34.57148
+        ],
+        [
+          150.84825,
+          -34.57076
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

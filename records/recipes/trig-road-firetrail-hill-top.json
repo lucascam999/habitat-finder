@@ -1,105 +1,164 @@
 {
-    "spotId": "trig-road-firetrail-hill-top",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trig Road Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the end of Charles Street west along the ridge on the Trig Road Firetrail, and back.",
-        "waypoints": [
-          [
-            150.480448,
-            -34.359756
-          ],
-          [
-            150.47944,
-            -34.359612
-          ],
-          [
-            150.478365,
-            -34.359236
-          ],
-          [
-            150.477376,
-            -34.358857
-          ],
-          [
-            150.476271,
-            -34.358408
-          ],
-          [
-            150.475278,
-            -34.358034
-          ],
-          [
-            150.474464,
-            -34.357541
-          ],
-          [
-            150.473132,
-            -34.356848
-          ],
-          [
-            150.47208,
-            -34.356569
-          ],
-          [
-            150.471043,
-            -34.356828
-          ],
-          [
-            150.470205,
-            -34.357247
-          ],
-          [
-            150.46905,
-            -34.356356
-          ],
-          [
-            150.468168,
-            -34.35567
-          ],
-          [
-            150.467346,
-            -34.355273
-          ]
+  "spotId": "trig-road-firetrail-hill-top",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trig Road Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the end of Charles Street west along the ridge on the Trig Road Firetrail, and back.",
+      "waypoints": [
+        [
+          150.480448,
+          -34.359756
         ],
-        "return": "same-way",
-        "cutAtM": 1407,
-        "source": "osm"
-      },
-      {
-        "id": "north",
-        "label": "North on Trig Trail North",
-        "mode": "walk",
-        "pick": "long",
-        "summary": "Along the ridge, then north on Trig Trail North through the bush, and back.",
-        "waypoints": [
-          [
-            150.480448,
-            -34.359756
-          ],
-          [
-            150.4765,
-            -34.35613
-          ],
-          [
-            150.479,
-            -34.35097
-          ],
-          [
-            150.47362,
-            -34.35003
-          ],
-          [
-            150.46612,
-            -34.34892
-          ]
+        [
+          150.47944,
+          -34.359612
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.478365,
+          -34.359236
+        ],
+        [
+          150.477376,
+          -34.358857
+        ],
+        [
+          150.476271,
+          -34.358408
+        ],
+        [
+          150.475278,
+          -34.358034
+        ],
+        [
+          150.474464,
+          -34.357541
+        ],
+        [
+          150.473132,
+          -34.356848
+        ],
+        [
+          150.47208,
+          -34.356569
+        ],
+        [
+          150.471043,
+          -34.356828
+        ],
+        [
+          150.470205,
+          -34.357247
+        ],
+        [
+          150.46905,
+          -34.356356
+        ],
+        [
+          150.468168,
+          -34.35567
+        ],
+        [
+          150.467346,
+          -34.355273
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 1407,
+      "source": "osm"
+    },
+    {
+      "id": "north",
+      "label": "North on Trig Trail North",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the ridge, then north on Trig Trail North through the bush, and back.",
+      "waypoints": [
+        [
+          150.480448,
+          -34.359756
+        ],
+        [
+          150.4765,
+          -34.35613
+        ],
+        [
+          150.479,
+          -34.35097
+        ],
+        [
+          150.47362,
+          -34.35003
+        ],
+        [
+          150.46612,
+          -34.34892
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Trig Road Firetrail",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.48045,
+          -34.35976
+        ],
+        [
+          150.47807,
+          -34.35917
+        ],
+        [
+          150.47583,
+          -34.35826
+        ],
+        [
+          150.47313,
+          -34.35685
+        ],
+        [
+          150.47078,
+          -34.35699
+        ],
+        [
+          150.46875,
+          -34.35607
+        ],
+        [
+          150.46739,
+          -34.35529
+        ],
+        [
+          150.46502,
+          -34.35481
+        ],
+        [
+          150.46406,
+          -34.35378
+        ],
+        [
+          150.46253,
+          -34.35324
+        ],
+        [
+          150.46079,
+          -34.35251
+        ],
+        [
+          150.45965,
+          -34.35226
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

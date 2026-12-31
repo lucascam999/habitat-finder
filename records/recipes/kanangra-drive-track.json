@@ -1,69 +1,104 @@
 {
-    "spotId": "kanangra-drive-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Kanangra Drive",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.587772,
-            -33.161381
-          ],
-          [
-            151.589328,
-            -33.161495
-          ],
-          [
-            151.590227,
-            -33.161295
-          ],
-          [
-            151.591305,
-            -33.160568
-          ],
-          [
-            151.591757,
-            -33.159338
-          ],
-          [
-            151.592733,
-            -33.157089
-          ],
-          [
-            151.592053,
-            -33.156098
-          ],
-          [
-            151.592157,
-            -33.155114
-          ],
-          [
-            151.591995,
-            -33.153813
-          ],
-          [
-            151.590725,
-            -33.153445
-          ],
-          [
-            151.590712,
-            -33.152336
-          ],
-          [
-            151.589681,
-            -33.151376
-          ],
-          [
-            151.588505,
-            -33.151285
-          ]
+  "spotId": "kanangra-drive-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Kanangra Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.587772,
+          -33.161381
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.589328,
+          -33.161495
+        ],
+        [
+          151.590227,
+          -33.161295
+        ],
+        [
+          151.591305,
+          -33.160568
+        ],
+        [
+          151.591757,
+          -33.159338
+        ],
+        [
+          151.592733,
+          -33.157089
+        ],
+        [
+          151.592053,
+          -33.156098
+        ],
+        [
+          151.592157,
+          -33.155114
+        ],
+        [
+          151.591995,
+          -33.153813
+        ],
+        [
+          151.590725,
+          -33.153445
+        ],
+        [
+          151.590712,
+          -33.152336
+        ],
+        [
+          151.589681,
+          -33.151376
+        ],
+        [
+          151.588505,
+          -33.151285
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.58777,
+          -33.16138
+        ],
+        [
+          151.58963,
+          -33.16192
+        ],
+        [
+          151.59131,
+          -33.16057
+        ],
+        [
+          151.58979,
+          -33.15872
+        ],
+        [
+          151.58914,
+          -33.15739
+        ],
+        [
+          151.58884,
+          -33.15666
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,45 +1,76 @@
 {
-    "spotId": "karignan-creek-bush-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Chain Valley Bay Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.580189,
-            -33.173871
-          ],
-          [
-            151.580874,
-            -33.173489
-          ],
-          [
-            151.581765,
-            -33.17308
-          ],
-          [
-            151.582839,
-            -33.173317
-          ],
-          [
-            151.583839,
-            -33.173393
-          ],
-          [
-            151.584781,
-            -33.173136
-          ],
-          [
-            151.585741,
-            -33.172834
-          ]
+  "spotId": "karignan-creek-bush-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Chain Valley Bay Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.580189,
+          -33.173871
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.580874,
+          -33.173489
+        ],
+        [
+          151.581765,
+          -33.17308
+        ],
+        [
+          151.582839,
+          -33.173317
+        ],
+        [
+          151.583839,
+          -33.173393
+        ],
+        [
+          151.584781,
+          -33.173136
+        ],
+        [
+          151.585741,
+          -33.172834
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.58019,
+          -33.17387
+        ],
+        [
+          151.58215,
+          -33.17296
+        ],
+        [
+          151.58443,
+          -33.17321
+        ],
+        [
+          151.58502,
+          -33.17311
+        ],
+        [
+          151.58484,
+          -33.17103
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,37 +1,83 @@
 {
- "spotId": "ridge-road-north-oakdale",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Ridge Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.501372,
-     -34.046441
-    ],
-    [
-     150.498186,
-     -34.045749
-    ],
-    [
-     150.496818,
-     -34.045402
-    ],
-    [
-     150.494156,
-     -34.046791
-    ],
-    [
-     150.493084,
-     -34.046903
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "ridge-road-north-oakdale",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.501372,
+          -34.046441
+        ],
+        [
+          150.498186,
+          -34.045749
+        ],
+        [
+          150.496818,
+          -34.045402
+        ],
+        [
+          150.494156,
+          -34.046791
+        ],
+        [
+          150.493084,
+          -34.046903
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.50137,
+          -34.04644
+        ],
+        [
+          150.498484,
+          -34.045816
+        ],
+        [
+          150.496493,
+          -34.045365
+        ],
+        [
+          150.495266,
+          -34.046046
+        ],
+        [
+          150.493782,
+          -34.046883
+        ],
+        [
+          150.491725,
+          -34.046519
+        ],
+        [
+          150.49037,
+          -34.046246
+        ],
+        [
+          150.488768,
+          -34.046056
+        ],
+        [
+          150.487917,
+          -34.045743
+        ]
+      ],
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

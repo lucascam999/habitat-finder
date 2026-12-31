@@ -1,38 +1,98 @@
 {
-    "spotId": "couridjah-corridor-walk",
-    "options": [
-        {
-            "id": "track",
-            "label": "Couridjah Corridor walk (W41 Trail)",
-            "mode": "walk",
-            "pick": "main",
-            "summary": "From the track head west along the Couridjah Corridor through forest between the parks, then back the same way.",
-            "waypoints": [
-                [
-                    150.53349,
-                    -34.22266
-                ],
-                [
-                    150.52762,
-                    -34.22468
-                ],
-                [
-                    150.52426,
-                    -34.22647
-                ],
-                [
-                    150.51999,
-                    -34.22482
-                ],
-                [
-                    150.51595,
-                    -34.22329
-                ]
-            ],
-            "return": "same-way",
-            "source": "osm",
-            "allowOffBushland": true
-        }
-    ],
-    "noBestHabitat": true
+  "spotId": "couridjah-corridor-walk",
+  "options": [
+    {
+      "id": "track",
+      "label": "Couridjah Corridor walk (W41 Trail)",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the track head west along the Couridjah Corridor through forest between the parks, then back the same way.",
+      "waypoints": [
+        [
+          150.53349,
+          -34.22266
+        ],
+        [
+          150.52762,
+          -34.22468
+        ],
+        [
+          150.52426,
+          -34.22647
+        ],
+        [
+          150.51999,
+          -34.22482
+        ],
+        [
+          150.51595,
+          -34.22329
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": true
+    },
+    {
+      "id": "further",
+      "label": "Further along W41 Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.53349,
+          -34.22266
+        ],
+        [
+          150.530566,
+          -34.22345
+        ],
+        [
+          150.528277,
+          -34.224376
+        ],
+        [
+          150.526471,
+          -34.225248
+        ],
+        [
+          150.524525,
+          -34.226376
+        ],
+        [
+          150.522461,
+          -34.226381
+        ],
+        [
+          150.518141,
+          -34.223644
+        ],
+        [
+          150.515948,
+          -34.223291
+        ],
+        [
+          150.513738,
+          -34.224294
+        ],
+        [
+          150.51375,
+          -34.22583
+        ],
+        [
+          150.512586,
+          -34.226567
+        ],
+        [
+          150.51102,
+          -34.22691
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": true
+    }
+  ],
+  "noBestHabitat": true
 }
