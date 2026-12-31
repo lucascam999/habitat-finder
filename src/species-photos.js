@@ -58,7 +58,7 @@ export function zoomTo([across, down, width], w, h, tall = 0.75) {
 
 const shownIndex = new Map(); // species id -> photo last picked, so a redraw keeps it
 
-const PAD = 6; // copies past each end, so quick swipes in a row do not run out of photos
+const PAD = 12; // copies past each end, so quick swipes in a row do not run out of photos
 const PAUSE_MS = 500; // moving the row as a finger lands loses that swipe, so it waits for a pause
 
 /**
