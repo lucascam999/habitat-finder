@@ -1,0 +1,28 @@
+{
+  "id": "corrabare-state-forest",
+  "name": "Corrabare State Forest",
+  "landManager": "Forestry Corporation of NSW",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the forest road, clear of gates and logging traffic."
+  },
+  "notes": "No opening hours were found for the forest. That is absence of a stated closure, not a written permission, so check signs on the night. Sections can close for logging or fire: check the Forestry Corporation closures map the same day.",
+  "sources": [
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning map: State Forest, zoned RU3 Forestry",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://www.nsw.gov.au/visiting-and-exploring-nsw/locations-and-attractions/state-forests-of-watagan-mountains",
+      "title": "NSW Government: State Forests of the Watagan Mountains, free entry, camping, lookouts and picnic areas",
+      "checked": "2026-12-31"
+    }
+  ]
+}

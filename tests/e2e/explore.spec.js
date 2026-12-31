@@ -346,16 +346,18 @@ test('explore: dots on top of each other ask which spot, and each choice opens',
   await list(page);
   await tab(page).locator('[data-region="cairns-daintree"]').click();
   await page.waitForLoadState('networkidle');
-  await tab(page).locator('.ex-map').scrollIntoViewIfNeeded();
-  await expect(tab(page).locator('.ex-map path').first()).toBeAttached();
-  const at = await tab(page).locator('.ex-map path').evaluateAll((all) => {
-    const c = all.map((p) => { const r = p.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
-    return c.find((a, i) => c.some((b, j) => i !== j && Math.hypot(a[0] - b[0], a[1] - b[1]) < 9));
-  });
-  expect(at).toBeTruthy();
-  await page.touchscreen.tap(...at);
   const picks = tab(page).locator('.ex-pick .ex-spot');
-  await expect(picks.nth(1)).toBeVisible();
+  // The map is drawn again when the region's spots arrive, which moves the dots: find two that touch as it is now, then tap.
+  await expect(async () => {
+    await tab(page).locator('.ex-map').scrollIntoViewIfNeeded({ timeout: 2000 });
+    const at = await tab(page).locator('.ex-map path').evaluateAll((all) => {
+      const c = all.map((p) => { const r = p.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+      return c.find((a, i) => c.some((b, j) => i !== j && Math.hypot(a[0] - b[0], a[1] - b[1]) < 9));
+    });
+    expect(at).toBeTruthy();
+    await page.touchscreen.tap(...at);
+    await expect(picks.nth(1)).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 45000 });
   const id = await picks.nth(1).getAttribute('data-explore-spot');
   await picks.nth(1).tap();
   await expect(page.locator('#tab-spot')).toHaveAttribute('data-spot', id);
