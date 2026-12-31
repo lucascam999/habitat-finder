@@ -11,10 +11,20 @@
     "name": "Duckhole Lake car park",
     "lat": -43.37315,
     "lng": 146.8921,
-    "note": "The car park opposite the start of the track on Creekton Road.",
+    "note": "The car park opposite the start of the track on Creekton Road. Part of Creekton Road has been closed for repairs since 28 July 2026: the parks service says to come in by Hastings Road and Tughanah Road.",
     "nightGate": {
       "status": "none",
       "why": "The park page lists no closing hours or night gate for this car park, and none is mapped on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 6,
+      "source": {
+        "url": "https://listdata.thelist.tas.gov.au/opendata/",
+        "title": "Land Information System Tasmania: road surface mapped",
+        "checked": "2026-12-31"
+      }
     }
   },
   "walkInKm": 0,
