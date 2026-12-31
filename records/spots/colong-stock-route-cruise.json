@@ -1,0 +1,234 @@
+{
+  "id": "colong-stock-route-cruise",
+  "name": "Colong Stock Route, Bindook",
+  "suburb": "Bindook",
+  "subareaId": "mount-armour-yerranderie",
+  "location": {
+    "lat": -34.173,
+    "lng": 150.096,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Colong Stock Route, start of the bush",
+    "lat": -34.16655,
+    "lng": 150.08139,
+    "note": "Dirt road edge. Pull right off, clear of gates and other cars.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No locked gate is mapped on this road, but forest and park roads can be shut without much notice. Look for a gate or sign on the way in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 42,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-31"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "blue-mountains-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Colong Stock Route",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Government road map",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.189&lng=150.138&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 2,
+    "last90Days": 1,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 29.7,
+    "ascentM": 742,
+    "surface": "Dirt road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after a hot day or after rain.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Very remote, with no help close by: take water, a spare tyre and a full tank",
+    "Little or no phone signal",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: Colong Stock Route, open to cars, no locked gate mapped on it",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.189&lng=150.138&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "No locked gate is mapped on this road.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: Colong Stock Route, open to cars, no locked gate mapped on it",
+      "checked": "2026-12-31"
+    }
+  }
+}
