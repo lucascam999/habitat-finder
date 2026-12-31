@@ -1,0 +1,42 @@
+{
+  "spotId": "wiseman-park",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Vickery Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.882171,
+          -34.418337
+        ],
+        [
+          150.882953,
+          -34.418244
+        ],
+        [
+          150.883591,
+          -34.418284
+        ],
+        [
+          150.883057,
+          -34.418785
+        ],
+        [
+          150.882572,
+          -34.419051
+        ],
+        [
+          150.881941,
+          -34.419398
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,26 @@
+{
+  "spotId": "goldsmiths-point-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Goldsmiths Point Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.344889,
+          -33.247052
+        ],
+        [
+          151.353244,
+          -33.242349
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

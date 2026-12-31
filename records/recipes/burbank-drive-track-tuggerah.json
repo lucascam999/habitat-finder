@@ -1,0 +1,42 @@
+{
+  "spotId": "burbank-drive-track-tuggerah",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Burbank Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.409178,
+          -33.310724
+        ],
+        [
+          151.408593,
+          -33.310508
+        ],
+        [
+          151.408071,
+          -33.310735
+        ],
+        [
+          151.407669,
+          -33.31055
+        ],
+        [
+          151.406808,
+          -33.311306
+        ],
+        [
+          151.406206,
+          -33.311808
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as public recreation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

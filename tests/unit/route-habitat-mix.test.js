@@ -6,10 +6,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // The finished map really has no habitat colour along these.
-const BLANK = new Set(['cerones-trail', 'ration-point-turon-river-sofala', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
+const BLANK = new Set(['ration-point-turon-river-sofala', 'government-road-track-bargo', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
   'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee',
   // Paperbark forest on land beside the park that the map leaves out.
   'keatings-lagoon-walk',
+  // A cleared road reserve between forest, on the edge of Wollemi.
+  'cerones-trail',
   // Forest on private and Crown land the map leaves out.
   'lawsons-long-alley',
   // Bidjigal Reserve's western side: council bushland the map leaves out.

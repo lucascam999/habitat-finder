@@ -1,0 +1,38 @@
+{
+  "spotId": "greetham-road-buxton",
+  "options": [
+    {
+      "id": "track",
+      "label": "Greetham Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.512719,
+          -34.257561
+        ],
+        [
+          150.510114,
+          -34.258457
+        ],
+        [
+          150.507253,
+          -34.258496
+        ],
+        [
+          150.506507,
+          -34.257386
+        ],
+        [
+          150.505856,
+          -34.256277
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "named on the NSW Government road map; the made road runs just off its reserve"
+    }
+  ],
+  "noBestHabitat": true
+}

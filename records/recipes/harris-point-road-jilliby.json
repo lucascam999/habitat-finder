@@ -1,0 +1,38 @@
+{
+  "spotId": "harris-point-road-jilliby",
+  "options": [
+    {
+      "id": "track",
+      "label": "Harris Point Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.337741,
+          -33.246154
+        ],
+        [
+          151.336041,
+          -33.246559
+        ],
+        [
+          151.334145,
+          -33.248745
+        ],
+        [
+          151.336059,
+          -33.244918
+        ],
+        [
+          151.336544,
+          -33.243478
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

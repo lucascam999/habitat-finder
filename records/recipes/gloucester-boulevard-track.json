@@ -1,0 +1,42 @@
+{
+  "spotId": "gloucester-boulevard-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Gloucester Boulevard",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.915132,
+          -34.487078
+        ],
+        [
+          150.915716,
+          -34.487439
+        ],
+        [
+          150.916038,
+          -34.487215
+        ],
+        [
+          150.916232,
+          -34.48706
+        ],
+        [
+          150.916586,
+          -34.486849
+        ],
+        [
+          150.916836,
+          -34.486663
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

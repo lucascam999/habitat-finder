@@ -1,0 +1,50 @@
+{
+  "spotId": "railway-parade-balmoral",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Railway Parade",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.525312,
+          -34.278426
+        ],
+        [
+          150.525666,
+          -34.277193
+        ],
+        [
+          150.524405,
+          -34.276687
+        ],
+        [
+          150.524352,
+          -34.275579
+        ],
+        [
+          150.523708,
+          -34.275091
+        ],
+        [
+          150.523718,
+          -34.276171
+        ],
+        [
+          150.524264,
+          -34.277438
+        ],
+        [
+          150.525471,
+          -34.279767
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}
