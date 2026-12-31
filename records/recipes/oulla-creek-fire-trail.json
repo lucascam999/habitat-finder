@@ -1,45 +1,137 @@
 {
-    "spotId": "oulla-creek-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Oulla Creek Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, dry forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            149.986339,
-            -35.911473
-          ],
-          [
-            149.984107,
-            -35.907736
-          ],
-          [
-            149.984429,
-            -35.906693
-          ],
-          [
-            149.984579,
-            -35.903773
-          ],
-          [
-            149.983721,
-            -35.902574
-          ],
-          [
-            149.98154,
-            -35.900421
-          ],
-          [
-            149.981765,
-            -35.899132
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "oulla-creek-fire-trail",
+ "options": [
+  {
+   "id": "track",
+   "label": "Oulla Creek Firetrail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, dry forest and open grassy woodland, then back the same way.",
+   "waypoints": [
+    [
+     149.986339,
+     -35.911473
     ],
-    "noBestHabitat": true
+    [
+     149.984107,
+     -35.907736
+    ],
+    [
+     149.984429,
+     -35.906693
+    ],
+    [
+     149.984579,
+     -35.903773
+    ],
+    [
+     149.983721,
+     -35.902574
+    ],
+    [
+     149.98154,
+     -35.900421
+    ],
+    [
+     149.981765,
+     -35.899132
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "oulla-creek-firetrail",
+   "label": "Further along Oulla Creek Fire Trail",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "Past the usual end along the same trail, then back the same way.",
+   "waypoints": [
+    [
+     149.986339,
+     -35.911473
+    ],
+    [
+     149.9841,
+     -35.908326
+    ],
+    [
+     149.981529,
+     -35.899515
+    ],
+    [
+     149.980864,
+     -35.899188
+    ],
+    [
+     149.97922,
+     -35.899508
+    ],
+    [
+     149.978001,
+     -35.898423
+    ],
+    [
+     149.976294,
+     -35.897082
+    ],
+    [
+     149.975928,
+     -35.895734
+    ],
+    [
+     149.971917,
+     -35.892508
+    ],
+    [
+     149.969745,
+     -35.891376
+    ],
+    [
+     149.967984,
+     -35.890919
+    ],
+    [
+     149.9663,
+     -35.89029
+    ],
+    [
+     149.965167,
+     -35.88933
+    ],
+    [
+     149.965089,
+     -35.885161
+    ],
+    [
+     149.965403,
+     -35.882235
+    ],
+    [
+     149.965498,
+     -35.880803
+    ],
+    [
+     149.965592,
+     -35.879089
+    ],
+    [
+     149.963578,
+     -35.872009
+    ],
+    [
+     149.963673,
+     -35.870451
+    ],
+    [
+     149.963028,
+     -35.868658
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The fire trail is on the National Parks and NSW Government maps; short parts run outside the park boundary they draw."
   }
+ ],
+ "noBestHabitat": true
+}

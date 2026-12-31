@@ -44,7 +44,7 @@
   },
   "tenure": {
     "landManager": "NSW National Parks and Wildlife Service",
-    "publicLand": true,
+    "publicLand": "not-shown",
     "source": {
       "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
       "title": "NSW Government: land managed by National Parks",
@@ -200,6 +200,7 @@
     "Few people search here at night, so low record counts mean few observers, not few animals."
   ],
   "hazards": [
+    "The long route wades the Deua River 1.6 km in, with no bridge on the maps: turn back if it is deep or flowing fast",
     "Side trails look alike: follow the map line",
     "Steep in places",
     "Leeches and ticks",
@@ -239,5 +240,16 @@
         "checked": "2026-12-31"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 650 m of the long route, past the Deua River, crosses lots with no owner shown on the public maps.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer",
+        "title": "NSW Spatial Services: property lots",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
 }
