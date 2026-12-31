@@ -1,0 +1,46 @@
+{
+    "spotId": "katandra-bushland-sanctuary",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Walter Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.279773,
+            -33.674424
+          ],
+          [
+            151.280878,
+            -33.674725
+          ],
+          [
+            151.281765,
+            -33.673834
+          ],
+          [
+            151.281349,
+            -33.672529
+          ],
+          [
+            151.281441,
+            -33.67139
+          ],
+          [
+            151.281891,
+            -33.670131
+          ],
+          [
+            151.282684,
+            -33.669162
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

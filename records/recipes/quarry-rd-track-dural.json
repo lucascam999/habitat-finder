@@ -1,0 +1,42 @@
+{
+    "spotId": "quarry-rd-track-dural",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Quarry Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.055495,
+            -33.699336
+          ],
+          [
+            151.055606,
+            -33.700102
+          ],
+          [
+            151.055606,
+            -33.701672
+          ],
+          [
+            151.055726,
+            -33.702268
+          ],
+          [
+            151.055847,
+            -33.703079
+          ],
+          [
+            151.056062,
+            -33.703784
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

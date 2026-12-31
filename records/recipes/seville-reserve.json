@@ -1,0 +1,46 @@
+{
+    "spotId": "seville-reserve",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Cambridge Avenue",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.017245,
+            -33.777424
+          ],
+          [
+            151.017257,
+            -33.777953
+          ],
+          [
+            151.017221,
+            -33.778535
+          ],
+          [
+            151.016691,
+            -33.778786
+          ],
+          [
+            151.016067,
+            -33.778966
+          ],
+          [
+            151.015707,
+            -33.779289
+          ],
+          [
+            151.015217,
+            -33.779779
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

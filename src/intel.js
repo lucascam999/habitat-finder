@@ -745,6 +745,8 @@ export function renderIntel(root, data, ctx = {}) {
       el('summary', {}, el('b', {}, `What to find in ${month}`), el('span', { class: 'meta' }, tabs.map(([, , p]) => p.lead).join(' '))),
       tabs.length > 1 ? seg : null, pane);
     card.addEventListener('toggle', () => { state.peakOpen = card.open; });
+    // Noted on the tap too: the page can be drawn again before the box says it has opened.
+    card.querySelector('summary').addEventListener('click', () => { state.peakOpen = !card.open; });
     return card;
   }
 

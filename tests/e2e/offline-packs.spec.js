@@ -177,8 +177,8 @@ test('nothing downloaded: the app still opens with no signal, on any spot page',
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  const { spots } = JSON.parse(readFileSync(`data/areas/${kept().at(-1).id}.json`));
-  const id = spots.map((x) => x.id).filter((x) => walks.includes(x)).at(-1);
+  // The furthest walk kept: a small area can hold drives alone.
+  const id = kept().flatMap((a) => JSON.parse(readFileSync(`data/areas/${a.id}.json`)).spots).map((x) => x.id).filter((x) => walks.includes(x)).at(-1);
   await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
   await expect(page.locator('#map .hf-route').first()).toBeVisible();
   await context.setOffline(false);

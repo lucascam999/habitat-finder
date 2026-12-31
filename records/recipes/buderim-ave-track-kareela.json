@@ -1,0 +1,46 @@
+{
+  "spotId": "buderim-ave-track-kareela",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Buderim Avenue",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.076842,
+          -34.018977
+        ],
+        [
+          151.076723,
+          -34.019332
+        ],
+        [
+          151.075718,
+          -34.019464
+        ],
+        [
+          151.075058,
+          -34.019579
+        ],
+        [
+          151.074747,
+          -34.019855
+        ],
+        [
+          151.074524,
+          -34.020177
+        ],
+        [
+          151.074113,
+          -34.019732
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}
