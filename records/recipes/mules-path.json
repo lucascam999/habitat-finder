@@ -1,0 +1,46 @@
+{
+  "spotId": "mules-path",
+  "options": [
+    {
+      "id": "track",
+      "label": "Mule's path",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.609157,
+          -33.749762
+        ],
+        [
+          150.609135,
+          -33.749305
+        ],
+        [
+          150.609119,
+          -33.748669
+        ],
+        [
+          150.609305,
+          -33.748038
+        ],
+        [
+          150.608713,
+          -33.747703
+        ],
+        [
+          150.607989,
+          -33.747445
+        ],
+        [
+          150.607143,
+          -33.747484
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,70 @@
+{
+  "spotId": "climbers-path",
+  "options": [
+    {
+      "id": "track",
+      "label": "Climbers Path",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks, dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.637836,
+          -33.781264
+        ],
+        [
+          150.638793,
+          -33.780623
+        ],
+        [
+          150.639776,
+          -33.779674
+        ],
+        [
+          150.640825,
+          -33.780345
+        ],
+        [
+          150.641523,
+          -33.779786
+        ],
+        [
+          150.642499,
+          -33.77865
+        ],
+        [
+          150.643501,
+          -33.777572
+        ],
+        [
+          150.644226,
+          -33.776766
+        ],
+        [
+          150.645206,
+          -33.775512
+        ],
+        [
+          150.646156,
+          -33.774615
+        ],
+        [
+          150.647229,
+          -33.773303
+        ],
+        [
+          150.648397,
+          -33.772547
+        ],
+        [
+          150.648759,
+          -33.77154
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    }
+  ],
+  "noBestHabitat": true
+}

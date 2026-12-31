@@ -1,0 +1,51 @@
+{
+  "id": "woodford-oaks-trail-the-oaks",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "broad-tailed-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "small-eyed-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.811&lng=150.531&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

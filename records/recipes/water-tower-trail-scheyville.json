@@ -1,45 +1,164 @@
 {
-    "spotId": "water-tower-trail-scheyville",
-    "options": [
-      {
-        "id": "track",
-        "label": "Water Tower Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the end of Long Tan Place along the Water Tower Trail through open woodland and forest, then back the same way.",
-        "waypoints": [
-          [
-            150.878373,
-            -33.608134
-          ],
-          [
-            150.878054,
-            -33.608654
-          ],
-          [
-            150.878264,
-            -33.609178
-          ],
-          [
-            150.881016,
-            -33.611533
-          ],
-          [
-            150.882346,
-            -33.612543
-          ],
-          [
-            150.883784,
-            -33.613204
-          ],
-          [
-            150.884996,
-            -33.613771
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "water-tower-trail-scheyville",
+ "options": [
+  {
+   "id": "track",
+   "label": "Water Tower Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From the end of Long Tan Place along the Water Tower Trail through open woodland and forest, then back the same way.",
+   "waypoints": [
+    [
+     150.878373,
+     -33.608134
     ],
-    "noBestHabitat": true
+    [
+     150.878054,
+     -33.608654
+    ],
+    [
+     150.878264,
+     -33.609178
+    ],
+    [
+     150.881016,
+     -33.611533
+    ],
+    [
+     150.882346,
+     -33.612543
+    ],
+    [
+     150.883784,
+     -33.613204
+    ],
+    [
+     150.884996,
+     -33.613771
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "water-tower-trail-far",
+   "label": "Water Tower Trail, the other way",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "On past the usual turnaround through open grassy woodland, then back the same way.",
+   "waypoints": [
+    [
+     150.878153,
+     -33.608032
+    ],
+    [
+     150.878287,
+     -33.608082
+    ],
+    [
+     150.878373,
+     -33.608134
+    ],
+    [
+     150.87864,
+     -33.608308
+    ],
+    [
+     150.878836,
+     -33.608445
+    ],
+    [
+     150.878891,
+     -33.608488
+    ],
+    [
+     150.87895,
+     -33.608519
+    ],
+    [
+     150.879274,
+     -33.608644
+    ],
+    [
+     150.87927,
+     -33.60864
+    ],
+    [
+     150.87954,
+     -33.60875
+    ],
+    [
+     150.87974,
+     -33.60883
+    ],
+    [
+     150.88003,
+     -33.60898
+    ],
+    [
+     150.88028,
+     -33.60909
+    ],
+    [
+     150.88053,
+     -33.6092
+    ],
+    [
+     150.88075,
+     -33.60936
+    ],
+    [
+     150.88097,
+     -33.60952
+    ],
+    [
+     150.8812,
+     -33.60968
+    ],
+    [
+     150.88147,
+     -33.60984
+    ],
+    [
+     150.88181,
+     -33.60992
+    ],
+    [
+     150.88222,
+     -33.60994
+    ],
+    [
+     150.88251,
+     -33.61001
+    ],
+    [
+     150.8828,
+     -33.61008
+    ],
+    [
+     150.88309,
+     -33.61015
+    ],
+    [
+     150.88345,
+     -33.61023
+    ],
+    [
+     150.88381,
+     -33.61031
+    ],
+    [
+     150.88403,
+     -33.61025
+    ],
+    [
+     150.88427,
+     -33.61008
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
   }
+ ],
+ "noBestHabitat": true
+}

@@ -1,66 +1,114 @@
 {
-  "spotId": "mount-tomah-forest-track",
-  "options": [
-    {
-      "id": "track",
-      "label": "Trail off Bells Line of Road",
-      "mode": "walk",
-      "pick": "main",
-      "summary": "Out along the trail through wet forest, then back the same way.",
-      "waypoints": [
-        [
-          150.424808,
-          -33.536257
-        ],
-        [
-          150.42345,
-          -33.535818
-        ],
-        [
-          150.424045,
-          -33.535927
-        ],
-        [
-          150.422579,
-          -33.535367
-        ],
-        [
-          150.421547,
-          -33.534751
-        ],
-        [
-          150.421555,
-          -33.533313
-        ],
-        [
-          150.422863,
-          -33.532632
-        ],
-        [
-          150.424195,
-          -33.532421
-        ],
-        [
-          150.425891,
-          -33.532041
-        ],
-        [
-          150.427621,
-          -33.532139
-        ],
-        [
-          150.428935,
-          -33.531805
-        ],
-        [
-          150.430092,
-          -33.531248
-        ]
-      ],
-      "return": "same-way",
-      "source": "osm",
-      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
-    }
-  ],
-  "noBestHabitat": true
+ "spotId": "mount-tomah-forest-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Bells Line of Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     150.424808,
+     -33.536257
+    ],
+    [
+     150.42345,
+     -33.535818
+    ],
+    [
+     150.424045,
+     -33.535927
+    ],
+    [
+     150.422579,
+     -33.535367
+    ],
+    [
+     150.421547,
+     -33.534751
+    ],
+    [
+     150.421555,
+     -33.533313
+    ],
+    [
+     150.422863,
+     -33.532632
+    ],
+    [
+     150.424195,
+     -33.532421
+    ],
+    [
+     150.425891,
+     -33.532041
+    ],
+    [
+     150.427621,
+     -33.532139
+    ],
+    [
+     150.428935,
+     -33.531805
+    ],
+    [
+     150.430092,
+     -33.531248
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+  },
+  {
+   "id": "western-fork",
+   "label": "Western fork",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "The western branch of the trail through forest and heath, then back the same way.",
+   "waypoints": [
+    [
+     150.424808,
+     -33.536257
+    ],
+    [
+     150.42151,
+     -33.53463
+    ],
+    [
+     150.42056,
+     -33.53313
+    ],
+    [
+     150.4194,
+     -33.53186
+    ],
+    [
+     150.42015,
+     -33.53152
+    ],
+    [
+     150.41995,
+     -33.53028
+    ],
+    [
+     150.41918,
+     -33.53063
+    ],
+    [
+     150.41704,
+     -33.53106
+    ],
+    [
+     150.41578,
+     -33.52921
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+  }
+ ],
+ "noBestHabitat": true
 }
