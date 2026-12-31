@@ -58,13 +58,75 @@ export function zoomTo([across, down, width], w, h, tall = 0.75) {
 
 const shownIndex = new Map(); // species id -> photo last picked, so a redraw keeps it
 
+const PAD = 2; // copies past each end, so quick swipes in a row do not run out of photos
+
+/**
+ * A row of photos that goes round: on past the last comes the first, and back
+ * from the first the last (Lucas, 1 Jan 2027). Copies wait past both ends, and
+ * once the row is still on a copy it moves to the real one, which looks the same.
+ * @param {HTMLElement} track
+ * @param {number} n  how many photos
+ * @param {(i: number, copy: boolean) => HTMLElement} make  one photo
+ * @param {(i: number) => void} onShow  another photo is now the one in view
+ */
+function goRound(track, n, start, make, onShow) {
+  const pad = n > 1 ? PAD : 0;
+  let index = start;
+  let held = false; // a finger is on it
+  const real = (at) => (((at - pad) % n) + n) % n;
+  const wide = () => track.getBoundingClientRect().width;
+  const put = (at, behavior = 'instant') => track.scrollTo({ left: at * wide(), behavior });
+  const now = () => Math.round(track.scrollLeft / wide());
+  track.append(...Array.from({ length: n + pad * 2 }, (_, at) => {
+    const copy = at < pad || at >= n + pad;
+    const slide = make(real(at), copy);
+    if (copy) {
+      slide.setAttribute('aria-hidden', 'true');
+      slide.dataset.copy = '';
+      for (const x of [slide, ...slide.querySelectorAll('a, summary')]) if (x.matches('a, summary, button')) x.tabIndex = -1;
+    }
+    return slide;
+  }));
+  function home() {
+    if (held || !wide() || track.classList.contains('dragging-row')) return;
+    const at = now();
+    if (at !== real(at) + pad && Math.abs(track.scrollLeft - at * wide()) < 1.5) put(real(at) + pad);
+  }
+  track.addEventListener('scroll', () => {
+    if (!wide()) return;
+    const i = real(now());
+    if (i !== index) { index = i; onShow(i); }
+    home();
+  });
+  track.addEventListener('touchstart', () => {
+    // Swiped again and again without a stop, onto the very last copy.
+    const at = now();
+    if (pad && (at <= 0 || at >= n + pad * 2 - 1)) put(real(at) + pad);
+    held = true;
+  }, { passive: true });
+  for (const type of ['touchend', 'touchcancel']) track.addEventListener(type, (e) => { held = e.touches.length > 0; home(); });
+  // It has no width until it is on the page, and turning the phone changes it.
+  let last = 0;
+  new ResizeObserver(() => {
+    if (!wide() || wide() === last) return;
+    last = wide();
+    put(index + pad);
+  }).observe(track);
+  return {
+    go: (i, behavior = 'smooth') => put(i + pad, behavior),
+    step: (dir) => put(Math.max(0, Math.min(n + pad * 2 - 1, now() + dir)), 'smooth')
+  };
+}
+
 /** Swipe between views, dots underneath (Lucas picked this, 24 Dec). Tap for full screen. */
 export function photoGallery(sp, photos) {
-  let index = Math.min(shownIndex.get(sp.id) || 0, photos.length - 1);
+  const start = Math.min(shownIndex.get(sp.id) || 0, photos.length - 1);
   const caption = el('span', { class: 'ph-credit' });
   const label = el('b', {});
-  const track = el('div', { class: 'ph-track' }, ...photos.map((p, i) => {
-    const img = el('img', { src: photoUrl(p, p.focus ? 'large' : 'medium'), alt: altFor(p, sp), decoding: 'async', loading: i === index ? 'eager' : 'lazy' });
+  const track = el('div', { class: 'ph-track', 'data-own-swipe': '' });
+  const shot = (i, copy) => {
+    const p = photos[i];
+    const img = el('img', { src: photoUrl(p, p.focus ? 'large' : 'medium'), alt: altFor(p, sp), decoding: 'async', loading: i === start && !copy ? 'eager' : 'lazy' });
     const open = el('button', { type: 'button', class: 'ph-open', 'aria-label': `${altFor(p, sp)}. Open full screen` }, img);
     if (p.focus) {
       img.addEventListener('load', () => {
@@ -75,57 +137,47 @@ export function photoGallery(sp, photos) {
     img.addEventListener('error', () => open.classList.add('failed'));
     open.addEventListener('click', () => openViewer(sp, photos, i, (n) => go(n, 'instant')));
     return open;
-  }));
+  };
   const dots = el('div', { class: 'ph-dots', role: 'group', 'aria-label': 'Photo views' }, ...photos.map((p, i) => {
     const b = el('button', { type: 'button', class: 'ph-dot', 'aria-label': `${captionFor(p)}, photo ${i + 1} of ${photos.length}` });
     b.addEventListener('click', () => go(i));
     return b;
   }));
-  const go = (i, behavior = 'smooth') => track.scrollTo({ left: i * track.clientWidth, behavior });
   function mark(i) {
-    index = i;
     shownIndex.set(sp.id, i);
     const p = photos[i];
     label.textContent = captionFor(p);
     caption.textContent = p.by; // tap the photo: the name there opens its licence
     [...dots.children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
   }
-  track.addEventListener('scroll', () => {
-    if (!track.clientWidth) return;
-    const i = Math.round(track.scrollLeft / track.clientWidth);
-    if (i !== index && photos[i]) mark(i);
-  });
-  mark(index);
-  // A redraw keeps the photo he was on; the track has no width until it is on the page.
-  if (index) { const at = index; requestAnimationFrame(() => go(at, 'instant')); }
+  // A redraw keeps the photo he was on.
+  const { go } = goRound(track, photos.length, start, shot, mark);
+  mark(start);
   return el('div', { class: 'ph' }, el('figure', { class: 'in-hero' }, track, el('figcaption', {}, label, caption)), dots);
 }
 
 /** Full screen, uncropped, swipe between views. The phone's back button closes it. */
 export function openViewer(sp, photos, start, onMove = () => {}) {
   let index = start;
-  const track = el('div', { class: 'pv-track', tabindex: '0', 'aria-label': 'Photos, swipe or use the arrow keys' }, ...photos.map((p) => el('figure', { class: 'pv-slide' },
+  const track = el('div', { class: 'pv-track', tabindex: '0', 'aria-label': 'Photos, swipe or use the arrow keys' });
+  const slide = (p) => el('figure', { class: 'pv-slide' },
     el('img', { src: photoUrl(p, 'large'), alt: altFor(p, sp), decoding: 'async' }),
-    el('figcaption', {}, el('b', {}, captionFor(p)), photoCredit(p, sp)))));
+    el('figcaption', {}, el('b', {}, captionFor(p)), photoCredit(p, sp)));
   const count = el('span', { class: 'pv-count' });
   const close = el('button', { type: 'button', class: 'pv-close', 'aria-label': 'Close photos' }, '\u00d7');
   const box = el('dialog', { class: 'pv', 'aria-label': `${sp.commonName} photos` }, el('div', { class: 'pv-top' }, el('span', { class: 'pv-name' }, sp.commonName), count, close), track);
   const mark = () => { count.textContent = `${index + 1} of ${photos.length}`; };
-  const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(photos.length - 1, i)) * track.clientWidth });
-  track.addEventListener('scroll', () => {
-    const i = Math.round(track.scrollLeft / (track.clientWidth || 1));
-    if (i !== index) { index = i; mark(); }
-  });
+  const { go, step } = goRound(track, photos.length, start, (i) => slide(photos[i]), (i) => { index = i; mark(); });
   const done = () => { window.removeEventListener('popstate', done); box.close(); box.remove(); onMove(index); };
   close.addEventListener('click', () => history.back());
   box.addEventListener('cancel', (e) => { e.preventDefault(); history.back(); });
   box.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(index + (e.key === 'ArrowRight' ? 1 : -1)); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); }
   });
   document.body.append(box);
   history.pushState({ photos: sp.id }, '');
   window.addEventListener('popstate', done);
   box.showModal();
   mark();
-  track.scrollLeft = start * track.clientWidth;
+  go(start, 'instant');
 }

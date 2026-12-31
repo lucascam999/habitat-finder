@@ -580,11 +580,11 @@ test('ID photos: swipe between views, full screen, back closes it', async ({ pag
   await page.getByRole('button', { name: /^Head, photo 2 of/ }).click();
   await expect(page.locator('#tab-intel .in-hero figcaption')).toHaveText(/^Head\w/);
   await expect(page.locator('#tab-intel .in-hero figcaption')).not.toContainText(/CC|iNaturalist/);
-  await page.locator('#tab-intel .ph-open').nth(1).click();
+  await page.locator('#tab-intel .ph-open:not([data-copy])').nth(1).click();
   const viewer = page.getByRole('dialog', { name: 'Bandy-bandy photos' });
   await expect(viewer).toContainText('2 of');
   // Only the name shows; its licence and iNaturalist's page are behind a tap on it.
-  const by = viewer.locator('.pv-slide').nth(1).locator('.by');
+  const by = viewer.locator('.pv-slide:not([data-copy])').nth(1).locator('.by');
   await expect(by.locator('a').first()).toBeHidden();
   await by.locator('summary').click();
   await expect(by.locator('a').first()).toHaveAttribute('href', /creativecommons\.org/);
@@ -596,9 +596,9 @@ test('ID photos: swipe between views, full screen, back closes it', async ({ pag
   await expect(page.locator('#tab-intel h2')).toHaveText('Bandy-bandy');
   // The page follows to the photo he was on.
   await expect(page.locator('#tab-intel .ph-dot').nth(2)).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('#tab-intel .ph-track').evaluate((t) => t.scrollTo({ left: 0, behavior: 'instant' }));
+  await page.locator('#tab-intel .ph-dot').first().click();
   await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText('Whole animal');
-  await page.locator('#tab-intel .ph-open').first().click();
+  await page.locator('#tab-intel .ph-open:not([data-copy])').first().click();
   await page.getByRole('button', { name: 'Close photos' }).click();
   await expect(viewer).toHaveCount(0);
   await page.goBack();
@@ -611,9 +611,9 @@ test('ID photos: a feature photo says what to look for and zooms in on it', asyn
   await openIntel(page, '#species=giant-burrowing-frog');
   await page.locator('#tab-intel').getByRole('button', { name: /^Look for: .+, photo 4 of/ }).click();
   await expect(page.locator('#tab-intel .in-hero figcaption')).toContainText(/Look for: .+/);
-  const shot = page.locator('#tab-intel .ph-open').nth(3);
+  const shot = page.locator('#tab-intel .ph-open:not([data-copy])').nth(3);
   await expect(shot).toHaveClass(/zoomed/);
-  const [frame, img, first] = await Promise.all([shot.boundingBox(), shot.locator('img').boundingBox(), page.locator('#tab-intel .ph-open').first().boundingBox()]);
+  const [frame, img, first] = await Promise.all([shot.boundingBox(), shot.locator('img').boundingBox(), page.locator('#tab-intel .ph-open:not([data-copy])').first().boundingBox()]);
   expect(img.width).toBeGreaterThan(frame.width * 1.05);
   expect(Math.abs(frame.height - first.height)).toBeLessThan(2);
   expect(img.y).toBeLessThanOrEqual(frame.y + 1);
@@ -622,7 +622,7 @@ test('ID photos: a feature photo says what to look for and zooms in on it', asyn
   await shot.click();
   const viewer = page.getByRole('dialog', { name: 'Giant Burrowing Frog photos' });
   await expect(viewer).toContainText('Look for:');
-  await expect(viewer.locator('.pv-slide').nth(3).locator('img')).toHaveCSS('object-fit', 'contain');
+  await expect(viewer.locator('.pv-slide:not([data-copy])').nth(3).locator('img')).toHaveCSS('object-fit', 'contain');
 });
 
 test('life list: an animal from overseas shows the photo they put on iNaturalist, and never counts for their range', async ({ page }) => {
@@ -1074,4 +1074,50 @@ test('the Life list button at the top of Intel opens it; the phone\'s back goes 
   await intel.getByRole('button', { name: 'Back to all species' }).click();
   await expect(btn).toBeVisible();
   expect(new URL(page.url()).hash).toBe('');
+});
+
+test('photos go round past the last and back from the first, and never change the animal', async ({ page }) => {
+  await openIntel(page, '#species=bandy-bandy');
+  const dots = page.locator('#tab-intel .ph-dot');
+  const n = await dots.count();
+  const on = (i) => expect(dots.nth(((i % n) + n) % n)).toHaveAttribute('aria-pressed', 'true');
+  const rests = (i) => expect.poll(() => page.locator('#tab-intel .ph-open:not([data-copy])').nth(i).evaluate((b) => Math.abs(Math.round(b.getBoundingClientRect().left - b.parentElement.getBoundingClientRect().left)))).toBeLessThan(2);
+  const swipe = await finger(page);
+  const { y } = await page.locator('#tab-intel .ph-track').boundingBox();
+  await rests(0);
+  await swipe(80, y + 100, 260);
+  await on(-1);
+  await rests(n - 1);
+  await swipe(330, y + 100, -260);
+  await on(0);
+  await rests(0);
+  // Quickly, twice round without waiting.
+  for (let i = 0; i < n * 2 + 1; i++) await swipe(330, y + 100, -260, 0, { steps: 4 });
+  await expect(dots.and(page.locator('[aria-pressed="true"]'))).toHaveCount(1);
+  await expect(openName(page)).toHaveText('Bandy-bandy');
+  // Full screen goes round too, with its counter.
+  await dots.first().click();
+  await rests(0);
+  await page.locator('#tab-intel .ph-open:not([data-copy])').first().click();
+  const viewer = page.getByRole('dialog', { name: 'Bandy-bandy photos' });
+  await expect(viewer.locator('.pv-count')).toHaveText(`1 of ${n}`);
+  await swipe(80, 400, 260);
+  await expect(viewer.locator('.pv-count')).toHaveText(`${n} of ${n}`);
+  await page.keyboard.press('ArrowRight');
+  await expect(viewer.locator('.pv-count')).toHaveText(`1 of ${n}`);
+  await page.goBack();
+  await on(0);
+});
+
+test('an animal with one photo stays put when the photo is swiped', async ({ page }) => {
+  await openIntel(page, '#species=condamine-earless-dragon');
+  await expect(page.locator('#tab-intel .ph-open')).toHaveCount(1);
+  const name = await openName(page).textContent();
+  const swipe = await finger(page);
+  const { y } = await page.locator('#tab-intel .ph-track').boundingBox();
+  await swipe(330, y + 100, -260);
+  await page.waitForTimeout(400);
+  await expect(openName(page)).toHaveText(name);
+  await swipe(330, 640, -260); // below the photo, the animal changes
+  await expect(openName(page)).not.toHaveText(name);
 });
