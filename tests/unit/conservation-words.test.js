@@ -31,7 +31,19 @@ test('species pages name the place instead of "the area", "this area" or "out we
     const texts = [p.summary, p.when?.text, p.where?.text, p.how?.text, ...(p.identification?.lookAlikes || []).map((l) => l.howToTell)];
     for (const text of texts) assert.doesNotMatch(text || '', vague, `${p.id}: name the place`);
   }
+  for (const l of read('lookalikes').pairs) {
+    for (const text of [l.a.says, l.b.says, l.tell, ...(l.compare || []).flatMap((c) => [c.a, c.b])]) assert.doesNotMatch(text || '', vague, `${l.id}: name the place`);
+  }
   for (const r of read('field-tips').records) {
     for (const t of [...(r.tips || []), ...(r.facts || [])]) assert.doesNotMatch(`${t.title || ''}. ${t.text}`, vague, `${r.id} tip: name the place`);
+  }
+});
+
+// In winter few reptiles are reported, so a burrower turned up under cover makes
+// a bigger share of them without being out more (fact check, 31 Dec 2026).
+test('a share of sightings that peaks in winter says how little it means', () => {
+  for (const { id, when } of read('species-profiles').profiles) {
+    const share = /share of (?:all )?reptile sightings(?![^.]*none in)[^.]*\b(?:June|July)\b/.test(when?.text || '');
+    if (share) assert.match(when.text, /says little about when it is out/, `${id}: a winter share is not a season`);
   }
 });
