@@ -1,0 +1,50 @@
+{
+  "spotId": "black-range-rd-side-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Black Range Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.060994,
+          -33.754476
+        ],
+        [
+          150.051557,
+          -33.759151
+        ],
+        [
+          150.051715,
+          -33.760365
+        ],
+        [
+          150.051323,
+          -33.761618
+        ],
+        [
+          150.050749,
+          -33.762657
+        ],
+        [
+          150.050519,
+          -33.76395
+        ],
+        [
+          150.051862,
+          -33.76624
+        ],
+        [
+          150.053384,
+          -33.766907
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The trail runs through State forest, on the NSW Government map of state forest land. The bushland layer leaves out part of it."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "kings-tableland-south-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 9,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-throated-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "small-eyed-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.843&lng=150.422&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

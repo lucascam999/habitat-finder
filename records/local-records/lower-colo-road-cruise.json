@@ -1,0 +1,42 @@
+{
+  "id": "lower-colo-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 7,
+  "species": [
+    {
+      "id": "broad-tailed-gecko",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "cunninghams-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "yellow-faced-whipsnake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.425&lng=150.85&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,46 @@
+{
+  "spotId": "sydney-st-track-grantham-farm",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Sydney Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          150.872929,
+          -33.662863
+        ],
+        [
+          150.871632,
+          -33.662242
+        ],
+        [
+          150.870142,
+          -33.661511
+        ],
+        [
+          150.868877,
+          -33.660956
+        ],
+        [
+          150.867344,
+          -33.660395
+        ],
+        [
+          150.866126,
+          -33.659907
+        ],
+        [
+          150.864912,
+          -33.6594
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

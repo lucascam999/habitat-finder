@@ -21,7 +21,7 @@
   "methods": [
     "trail"
   ],
-  "accessId": "blue-mountains-np",
+  "accessId": "blue-mountains-council-bushland",
   "route": {
     "kind": "fire-trail",
     "name": "Trail off De Quency Road",
@@ -32,11 +32,11 @@
     }
   },
   "tenure": {
-    "landManager": "NSW National Parks and Wildlife Service",
+    "landManager": "Blue Mountains City Council",
     "publicLand": true,
     "source": {
-      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
-      "title": "NSW Government: land managed by National Parks",
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning map: the land is zoned for conservation",
       "checked": "2026-12-31"
     }
   },
@@ -273,11 +273,6 @@
         "checked": "2026-12-31"
       },
       {
-        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
-        "title": "NSW Government: land managed by National Parks",
-        "checked": "2026-12-31"
-      },
-      {
         "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
         "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
         "checked": "2026-12-26"
@@ -290,6 +285,11 @@
       {
         "url": "https://www.inaturalist.org/observations?lat=-33.729&lng=150.414&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
         "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning map: the land is zoned for conservation",
         "checked": "2026-12-31"
       }
     ]

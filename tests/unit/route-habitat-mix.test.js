@@ -10,6 +10,8 @@ const BLANK = new Set(['ration-point-turon-river-sofala', 'government-road-track
   'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee',
   // Paperbark forest on land beside the park that the map leaves out.
   'keatings-lagoon-walk',
+  // A cleared road reserve between forest, on the edge of Wollemi.
+  'cerones-trail',
   // Forest on private and Crown land the map leaves out.
   'lawsons-long-alley',
   // Bidjigal Reserve's western side: council bushland the map leaves out.

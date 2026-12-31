@@ -1,0 +1,38 @@
+{
+  "spotId": "little-switzerland-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Hordern Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.372822,
+          -33.738093
+        ],
+        [
+          150.372759,
+          -33.73834
+        ],
+        [
+          150.372737,
+          -33.739118
+        ],
+        [
+          150.372499,
+          -33.740276
+        ],
+        [
+          150.372106,
+          -33.741684
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,58 @@
+{
+  "spotId": "gilbraltar-trail-south",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bush track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.093993,
+          -33.732489
+        ],
+        [
+          150.093477,
+          -33.733744
+        ],
+        [
+          150.092886,
+          -33.727338
+        ],
+        [
+          150.092919,
+          -33.725924
+        ],
+        [
+          150.091154,
+          -33.724005
+        ],
+        [
+          150.090387,
+          -33.722002
+        ],
+        [
+          150.088965,
+          -33.721185
+        ],
+        [
+          150.087871,
+          -33.720529
+        ],
+        [
+          150.087361,
+          -33.719499
+        ],
+        [
+          150.086975,
+          -33.718303
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The trail runs through State forest, on the NSW Government map of state forest land. The bushland layer leaves out part of it."
+    }
+  ],
+  "noBestHabitat": true
+}
