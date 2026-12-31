@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from shapely import STRtree
+from shapely import STRtree, prepare
 from shapely.geometry import shape
 
 BOX = (150.1, -34.1, 151.6, -33.2)
@@ -114,11 +114,13 @@ def orders(lines, box):
 def tidal_lines(lines, box, cache, name):
     """Ids of lines with more than half their length in mapped tidal water."""
     est = [shape(f['geometry']).buffer(0) for f in query(ESTUARY, box, "TYPE='ESTUARY'", 'TYPE', cache, name) if f['geometry']]
+    for p in est:
+        prepare(p)
     tree = STRtree(est)
     tidal = []
     for i, f in lines.items():
         g = shape(f['geometry'])
-        near = [est[k] for k in tree.query(g)]
+        near = [est[k] for k in tree.query(g) if est[k].intersects(g)]
         if near and sum(g.intersection(p).length for p in near) > 0.5 * g.length:
             tidal.append(i)
     return tidal
