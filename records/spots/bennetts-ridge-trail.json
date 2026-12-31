@@ -331,5 +331,16 @@
         "checked": "2026-12-31"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "steep",
+      "where": "Parts of the longer route climb very steeply.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Elevation_and_Depth_Theme/MapServer",
+        "title": "NSW Spatial Services: height lines",
+        "checked": "2027-01-01"
+      }
+    }
+  ]
 }
