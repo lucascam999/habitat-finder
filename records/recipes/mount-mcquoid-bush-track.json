@@ -1,0 +1,30 @@
+{
+    "spotId": "mount-mcquoid-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Great Northern Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.13578,
+            -33.109907
+          ],
+          [
+            151.13474,
+            -33.10865
+          ],
+          [
+            151.13517,
+            -33.10744
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

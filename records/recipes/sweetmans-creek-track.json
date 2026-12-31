@@ -1,0 +1,38 @@
+{
+    "spotId": "sweetmans-creek-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Trig Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.23816,
+            -32.94561
+          ],
+          [
+            151.23607,
+            -32.9451
+          ],
+          [
+            151.23464,
+            -32.94381
+          ],
+          [
+            151.23326,
+            -32.94247
+          ],
+          [
+            151.23354,
+            -32.94262
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

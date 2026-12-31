@@ -1,0 +1,30 @@
+{
+    "spotId": "shepherds-creek-track-eleebana",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Gleeson Crescent",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.64608,
+            -32.99982
+          ],
+          [
+            151.64401,
+            -33.00019
+          ],
+          [
+            151.64258,
+            -33.00112
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }
