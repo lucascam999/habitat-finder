@@ -559,6 +559,11 @@ body[data-view="map"] #day-night { display: inline-grid; }
   #tab-tonight > .q-body-list > :first-child { margin-top: 4px; }
 
   /* A chart, its heading and both axes fit on the screen together. */
+  .cc-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; align-items: start; }
+  .cc-top > .cc-matrix, .cc-top > .cc-under { grid-column: 1; }
+  #tab-intel .cc-top > .cc-matrix { position: static; width: 100%; margin: 0; padding: 0; }
+  #tab-intel .cc-row, #tab-intel .cc-rest > summary { scroll-margin: 0; }
+  .cc-top > .cc-list { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   .cc-matrix { max-width: max(360px, min(620px, calc((100dvh - 250px) * 1.24))); margin-left: auto; margin-right: auto; }
   .bt-plot { max-width: 520px; margin-left: auto; margin-right: auto; }
   .in-hero { max-width: max(380px, min(700px, calc((100dvh - 190px) * 1.6))); margin-left: auto; margin-right: auto; }
