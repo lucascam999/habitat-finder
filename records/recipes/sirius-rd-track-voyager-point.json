@@ -1,0 +1,42 @@
+{
+    "spotId": "sirius-rd-track-voyager-point",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Sirius Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.973491,
+            -33.960245
+          ],
+          [
+            150.973263,
+            -33.959038
+          ],
+          [
+            150.971959,
+            -33.955696
+          ],
+          [
+            150.971613,
+            -33.954295
+          ],
+          [
+            150.970838,
+            -33.953706
+          ],
+          [
+            150.969953,
+            -33.954896
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land and public recreation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

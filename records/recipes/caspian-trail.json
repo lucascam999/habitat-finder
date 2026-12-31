@@ -1,0 +1,46 @@
+{
+    "spotId": "caspian-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Caspian Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.034618,
+            -34.036193
+          ],
+          [
+            151.035439,
+            -34.035532
+          ],
+          [
+            151.035948,
+            -34.034867
+          ],
+          [
+            151.036862,
+            -34.034367
+          ],
+          [
+            151.037807,
+            -34.034098
+          ],
+          [
+            151.038795,
+            -34.033634
+          ],
+          [
+            151.039245,
+            -34.032834
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

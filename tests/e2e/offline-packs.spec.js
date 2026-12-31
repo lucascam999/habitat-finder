@@ -54,8 +54,9 @@ async function setUp(context, page, world = {}) {
   return errors;
 }
 const walks = JSON.parse(readFileSync('data/routes-light.json')).routes.filter((r) => r.options[0]?.mode === 'walk').map((r) => r.id);
-/** The areas nearest to where the app starts, as many as a phone keeps. */
-const near = () => areasNear(list.areas, { from: START }).flatMap((a) => a.parts);
+/** The areas a phone keeps: the nearest ones, as many as fit (they stopped all fitting on 1 Jan 2027). */
+const kept = () => areasNear(list.areas, { from: START });
+const near = () => kept().flatMap((a) => a.parts);
 const parts = (page) => page.evaluate(async () => (await caches.has('hf-pack-v1') ? (await (await caches.open('hf-pack-v1')).keys()).length : 0));
 
 test('offline map: download NSW, open with no signal, then remove it', async ({ page, context }) => {
@@ -176,7 +177,8 @@ test('nothing downloaded: the app still opens with no signal, on any spot page',
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
-  const id = walks.at(-1);
+  const { spots } = JSON.parse(readFileSync(`data/areas/${kept().at(-1).id}.json`));
+  const id = spots.map((x) => x.id).filter((x) => walks.includes(x)).at(-1);
   await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
   await expect(page.locator('#map .hf-route').first()).toBeVisible();
   await context.setOffline(false);

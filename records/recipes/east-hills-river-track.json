@@ -1,0 +1,42 @@
+{
+    "spotId": "east-hills-river-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "River track at East Hills",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.981647,
+            -33.961257
+          ],
+          [
+            150.979558,
+            -33.961298
+          ],
+          [
+            150.979286,
+            -33.961687
+          ],
+          [
+            150.979237,
+            -33.962723
+          ],
+          [
+            150.979141,
+            -33.963329
+          ],
+          [
+            150.978226,
+            -33.963738
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

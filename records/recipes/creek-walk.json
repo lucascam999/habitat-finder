@@ -1,0 +1,42 @@
+{
+    "spotId": "creek-walk",
+    "options": [
+      {
+        "id": "track",
+        "label": "Creek Walk",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            150.973491,
+            -33.960245
+          ],
+          [
+            150.971502,
+            -33.958962
+          ],
+          [
+            150.967817,
+            -33.957562
+          ],
+          [
+            150.966426,
+            -33.95693
+          ],
+          [
+            150.965829,
+            -33.955534
+          ],
+          [
+            150.966529,
+            -33.95472
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as public recreation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }
