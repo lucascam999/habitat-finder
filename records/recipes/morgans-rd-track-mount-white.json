@@ -1,0 +1,38 @@
+{
+    "spotId": "morgans-rd-track-mount-white",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Morgans Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.193163,
+            -33.468488
+          ],
+          [
+            151.192029,
+            -33.467755
+          ],
+          [
+            151.190763,
+            -33.466698
+          ],
+          [
+            151.1896,
+            -33.465758
+          ],
+          [
+            151.189123,
+            -33.46432
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

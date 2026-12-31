@@ -1,0 +1,38 @@
+{
+    "spotId": "parkes-st-track-helensburgh",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Parkes Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.991813,
+            -34.185831
+          ],
+          [
+            150.994363,
+            -34.186401
+          ],
+          [
+            150.994654,
+            -34.185873
+          ],
+          [
+            150.994998,
+            -34.185858
+          ],
+          [
+            150.99518,
+            -34.186555
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,30 @@
+{
+    "spotId": "lynwood-rd-track-st-helens-park",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Lynwood Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through open grassy woodland, dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.822146,
+            -34.099347
+          ],
+          [
+            150.826856,
+            -34.098379
+          ],
+          [
+            150.826416,
+            -34.100004
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

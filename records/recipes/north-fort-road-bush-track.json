@@ -1,0 +1,46 @@
+{
+    "spotId": "north-fort-road-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off North Fort Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through heath, then back the same way.",
+        "waypoints": [
+          [
+            151.298569,
+            -33.817045
+          ],
+          [
+            151.299296,
+            -33.815964
+          ],
+          [
+            151.298638,
+            -33.81517
+          ],
+          [
+            151.299311,
+            -33.813927
+          ],
+          [
+            151.299665,
+            -33.812812
+          ],
+          [
+            151.299583,
+            -33.811528
+          ],
+          [
+            151.300272,
+            -33.810592
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

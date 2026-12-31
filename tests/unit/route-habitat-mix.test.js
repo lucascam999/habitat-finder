@@ -19,6 +19,8 @@ const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-c
   'western-sydney-parklands-track',
   // Forest around Mount Tomah, Bell and Clarence the state map leaves out.
   'mount-tomah-forest-track', 'sandham-rd-track-bell', 'donald-rd-track-clarence', 'chifley-rd-track-dargan',
+  // Heath above Killcare Heights the map leaves out.
+  'baden-st-track-killcare-heights',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 
