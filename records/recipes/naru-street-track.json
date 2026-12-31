@@ -1,0 +1,46 @@
+{
+  "spotId": "naru-street-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Naru Street Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.64935,
+          -33.06428
+        ],
+        [
+          151.64746,
+          -33.06372
+        ],
+        [
+          151.64561,
+          -33.06475
+        ],
+        [
+          151.64419,
+          -33.06396
+        ],
+        [
+          151.64228,
+          -33.06443
+        ],
+        [
+          151.64131,
+          -33.06567
+        ],
+        [
+          151.64131,
+          -33.06594
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

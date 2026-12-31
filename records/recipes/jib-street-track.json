@@ -1,0 +1,46 @@
+{
+  "spotId": "jib-street-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Jib Street Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.65104,
+          -33.02108
+        ],
+        [
+          151.6502,
+          -33.01956
+        ],
+        [
+          151.65225,
+          -33.01991
+        ],
+        [
+          151.65375,
+          -33.02083
+        ],
+        [
+          151.65551,
+          -33.02115
+        ],
+        [
+          151.65472,
+          -33.01964
+        ],
+        [
+          151.65357,
+          -33.01888
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land and road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

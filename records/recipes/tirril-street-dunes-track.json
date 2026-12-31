@@ -1,0 +1,30 @@
+{
+  "spotId": "tirril-street-dunes-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Tirril Street dunes track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          151.65545,
+          -33.0774
+        ],
+        [
+          151.65649,
+          -33.07659
+        ],
+        [
+          151.65678,
+          -33.07528
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,38 @@
+{
+  "spotId": "ocean-view-parade-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Ocean View Parade Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath, then back the same way.",
+      "waypoints": [
+        [
+          151.645015,
+          -33.114286
+        ],
+        [
+          151.64572,
+          -33.11301
+        ],
+        [
+          151.64634,
+          -33.11187
+        ],
+        [
+          151.64655,
+          -33.11064
+        ],
+        [
+          151.64715,
+          -33.10987
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}
