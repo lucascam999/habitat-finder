@@ -1,0 +1,24 @@
+{
+  "id": "clyde-ridge-road-track",
+  "asOf": "2026-12-31",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "common-scaly-foot",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "verreauxs-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.477&lng=150.198&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
