@@ -1,0 +1,127 @@
+{
+  "id": "mcrae-place-track-lovers-jump",
+  "name": "McRae Place Track, Lovers Jump",
+  "suburb": "North Turramurra",
+  "subareaId": "cowan-creek-headwaters",
+  "location": {
+    "lat": -33.709,
+    "lng": 151.145,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "McRae Place at the trail (street)",
+    "lat": -33.71733,
+    "lng": 151.14391,
+    "note": "Street parking. Keep driveways clear and be quiet: houses are close.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "krg-council-bushland",
+  "route": {
+    "kind": "walking-track",
+    "name": "Clissold Link Trail",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "Ku-ring-gai Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning map: the bush is zoned C2 Environmental Conservation",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.709&lng=151.145&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 743,
+    "last90Days": 61,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Wet forest beside the trail",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 4.9,
+    "ascentM": 150,
+    "surface": "Bush track"
+  },
+  "howTo": [
+    "Listen and look for frogs at creek crossings, gullies and wet ground beside the trail.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Leeches and ticks",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+        "title": "NSW planning map: the bush is zoned C2 Environmental Conservation",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.709&lng=151.145&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 790 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2026-12-31"
+      }
+    },
+    {
+      "kind": "houses",
+      "where": "Houses stand close to part of the track.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: track seen from above",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
+}

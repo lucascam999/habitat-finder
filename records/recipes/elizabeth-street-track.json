@@ -1,0 +1,50 @@
+{
+    "spotId": "elizabeth-street-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Elizabeth Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.103126,
+            -33.730169
+          ],
+          [
+            151.102204,
+            -33.730142
+          ],
+          [
+            151.100816,
+            -33.730519
+          ],
+          [
+            151.099615,
+            -33.731364
+          ],
+          [
+            151.098144,
+            -33.731635
+          ],
+          [
+            151.097199,
+            -33.732405
+          ],
+          [
+            151.096332,
+            -33.734361
+          ],
+          [
+            151.096537,
+            -33.735191
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }
