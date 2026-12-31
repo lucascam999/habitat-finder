@@ -1,42 +1,90 @@
 {
-    "spotId": "byrons-gully-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Mandalong Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.408024,
-            -33.153359
-          ],
-          [
-            151.405324,
-            -33.15442
-          ],
-          [
-            151.404085,
-            -33.155223
-          ],
-          [
-            151.401032,
-            -33.15451
-          ],
-          [
-            151.404335,
-            -33.150709
-          ],
-          [
-            151.40521,
-            -33.149835
-          ]
+  "spotId": "byrons-gully-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mandalong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.408024,
+          -33.153359
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.405324,
+          -33.15442
+        ],
+        [
+          151.404085,
+          -33.155223
+        ],
+        [
+          151.401032,
+          -33.15451
+        ],
+        [
+          151.404335,
+          -33.150709
+        ],
+        [
+          151.40521,
+          -33.149835
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.40802,
+          -33.15336
+        ],
+        [
+          151.405474,
+          -33.154137
+        ],
+        [
+          151.402733,
+          -33.155206
+        ],
+        [
+          151.400496,
+          -33.154069
+        ],
+        [
+          151.400212,
+          -33.152439
+        ],
+        [
+          151.402659,
+          -33.151384
+        ],
+        [
+          151.40521,
+          -33.149835
+        ],
+        [
+          151.411224,
+          -33.145169
+        ],
+        [
+          151.411515,
+          -33.144823
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

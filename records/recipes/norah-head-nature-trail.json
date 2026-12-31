@@ -1,45 +1,80 @@
 {
- "spotId": "norah-head-nature-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Norah Head Nature Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, dry forest and open grassy woodland, then back the same way.",
-   "waypoints": [
-    [
-     151.573686,
-     -33.282141
-    ],
-    [
-     151.57293,
-     -33.281429
-    ],
-    [
-     151.571787,
-     -33.280826
-    ],
-    [
-     151.570934,
-     -33.280037
-    ],
-    [
-     151.569644,
-     -33.279728
-    ],
-    [
-     151.570088,
-     -33.279089
-    ],
-    [
-     151.571684,
-     -33.279336
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "norah-head-nature-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Norah Head Nature Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          151.573686,
+          -33.282141
+        ],
+        [
+          151.57293,
+          -33.281429
+        ],
+        [
+          151.571787,
+          -33.280826
+        ],
+        [
+          151.570934,
+          -33.280037
+        ],
+        [
+          151.569644,
+          -33.279728
+        ],
+        [
+          151.570088,
+          -33.279089
+        ],
+        [
+          151.571684,
+          -33.279336
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.57371,
+          -33.28212
+        ],
+        [
+          151.57222,
+          -33.28136
+        ],
+        [
+          151.57164,
+          -33.28009
+        ],
+        [
+          151.57352,
+          -33.28059
+        ],
+        [
+          151.57532,
+          -33.2807
+        ],
+        [
+          151.57704,
+          -33.2808
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

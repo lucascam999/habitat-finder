@@ -1,29 +1,76 @@
 {
-    "spotId": "ridge-road-south-oakdale",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Ridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.49535,
-            -34.053511
-          ],
-          [
-            150.488466,
-            -34.050049
-          ],
-          [
-            150.485819,
-            -34.044205
-          ]
+  "spotId": "ridge-road-south-oakdale",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.49535,
+          -34.053511
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.488466,
+          -34.050049
+        ],
+        [
+          150.485819,
+          -34.044205
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.49535,
+          -34.05351
+        ],
+        [
+          150.493064,
+          -34.052155
+        ],
+        [
+          150.489113,
+          -34.050419
+        ],
+        [
+          150.48746,
+          -34.048445
+        ],
+        [
+          150.487546,
+          -34.046827
+        ],
+        [
+          150.486928,
+          -34.04505
+        ],
+        [
+          150.486208,
+          -34.044438
+        ],
+        [
+          150.483706,
+          -34.0444
+        ],
+        [
+          150.477246,
+          -34.042595
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

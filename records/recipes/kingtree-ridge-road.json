@@ -1,34 +1,82 @@
 {
-    "spotId": "kingtree-ridge-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "Kingtree Ridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.25427,
-            -33.101153
-          ],
-          [
-            151.255679,
-            -33.101926
-          ],
-          [
-            151.257668,
-            -33.108357
-          ],
-          [
-            151.258181,
-            -33.116116
-          ]
+  "spotId": "kingtree-ridge-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Kingtree Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.25427,
+          -33.101153
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.255679,
+          -33.101926
+        ],
+        [
+          151.257668,
+          -33.108357
+        ],
+        [
+          151.258181,
+          -33.116116
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Kingtree Ridge Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.25427,
+          -33.10115
+        ],
+        [
+          151.256033,
+          -33.10271
+        ],
+        [
+          151.257183,
+          -33.105269
+        ],
+        [
+          151.257668,
+          -33.108357
+        ],
+        [
+          151.25816,
+          -33.110632
+        ],
+        [
+          151.25726,
+          -33.113363
+        ],
+        [
+          151.257739,
+          -33.115566
+        ],
+        [
+          151.258082,
+          -33.116181
+        ],
+        [
+          151.260065,
+          -33.121692
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

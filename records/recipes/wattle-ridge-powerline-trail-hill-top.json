@@ -1,74 +1,141 @@
 {
- "spotId": "wattle-ridge-powerline-trail-hill-top",
- "options": [
-  {
-   "id": "track",
-   "label": "Fire trail beside the powerline",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Wattle Ridge Road north-east on the fire trail through sandstone bush, and back.",
-   "waypoints": [
-    [
-     150.462543,
-     -34.31837
-    ],
-    [
-     150.46319,
-     -34.317698
-    ],
-    [
-     150.463149,
-     -34.316739
-    ],
-    [
-     150.463005,
-     -34.315813
-    ],
-    [
-     150.463638,
-     -34.315237
-    ],
-    [
-     150.464402,
-     -34.315405
-    ],
-    [
-     150.465336,
-     -34.315259
-    ],
-    [
-     150.465907,
-     -34.314774
-    ],
-    [
-     150.467028,
-     -34.314493
-    ],
-    [
-     150.468211,
-     -34.313832
-    ],
-    [
-     150.468868,
-     -34.312917
-    ],
-    [
-     150.470078,
-     -34.312446
-    ],
-    [
-     150.471137,
-     -34.312146
-    ],
-    [
-     150.472105,
-     -34.311364
-    ]
-   ],
-   "return": "same-way",
-   "cutAtM": 1429,
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "wattle-ridge-powerline-trail-hill-top",
+  "options": [
+    {
+      "id": "track",
+      "label": "Fire trail beside the powerline",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Wattle Ridge Road north-east on the fire trail through sandstone bush, and back.",
+      "waypoints": [
+        [
+          150.462543,
+          -34.31837
+        ],
+        [
+          150.46319,
+          -34.317698
+        ],
+        [
+          150.463149,
+          -34.316739
+        ],
+        [
+          150.463005,
+          -34.315813
+        ],
+        [
+          150.463638,
+          -34.315237
+        ],
+        [
+          150.464402,
+          -34.315405
+        ],
+        [
+          150.465336,
+          -34.315259
+        ],
+        [
+          150.465907,
+          -34.314774
+        ],
+        [
+          150.467028,
+          -34.314493
+        ],
+        [
+          150.468211,
+          -34.313832
+        ],
+        [
+          150.468868,
+          -34.312917
+        ],
+        [
+          150.470078,
+          -34.312446
+        ],
+        [
+          150.471137,
+          -34.312146
+        ],
+        [
+          150.472105,
+          -34.311364
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 1429,
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.46254,
+          -34.31837
+        ],
+        [
+          150.46324,
+          -34.3169
+        ],
+        [
+          150.46328,
+          -34.31528
+        ],
+        [
+          150.46498,
+          -34.31538
+        ],
+        [
+          150.46665,
+          -34.31476
+        ],
+        [
+          150.46854,
+          -34.31353
+        ],
+        [
+          150.47008,
+          -34.31245
+        ],
+        [
+          150.4721,
+          -34.31136
+        ],
+        [
+          150.4742,
+          -34.31004
+        ],
+        [
+          150.47581,
+          -34.30949
+        ],
+        [
+          150.47712,
+          -34.30856
+        ],
+        [
+          150.4789,
+          -34.30846
+        ],
+        [
+          150.48038,
+          -34.30779
+        ],
+        [
+          150.48124,
+          -34.30664
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

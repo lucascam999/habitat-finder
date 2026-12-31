@@ -1,38 +1,97 @@
 {
- "spotId": "putty-road-trail-yengo-west",
- "options": [
-  {
-   "id": "track",
-   "label": "Fire trail off Putty Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Along the ridge trail into the national park and back the same way.",
-   "waypoints": [
-    [
-     150.687632,
-     -32.973852
-    ],
-    [
-     150.689568,
-     -32.973394
-    ],
-    [
-     150.691392,
-     -32.96959
-    ],
-    [
-     150.696857,
-     -32.964572
-    ],
-    [
-     150.699497,
-     -32.959458
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "cutAtM": 1900
-  }
- ],
- "noBestHabitat": true
+  "spotId": "putty-road-trail-yengo-west",
+  "options": [
+    {
+      "id": "track",
+      "label": "Fire trail off Putty Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Along the ridge trail into the national park and back the same way.",
+      "waypoints": [
+        [
+          150.687632,
+          -32.973852
+        ],
+        [
+          150.689568,
+          -32.973394
+        ],
+        [
+          150.691392,
+          -32.96959
+        ],
+        [
+          150.696857,
+          -32.964572
+        ],
+        [
+          150.699497,
+          -32.959458
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "cutAtM": 1900
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.68763,
+          -32.97385
+        ],
+        [
+          150.68977,
+          -32.97338
+        ],
+        [
+          150.69089,
+          -32.97068
+        ],
+        [
+          150.69164,
+          -32.96867
+        ],
+        [
+          150.6928,
+          -32.9673
+        ],
+        [
+          150.6945,
+          -32.96602
+        ],
+        [
+          150.69701,
+          -32.96442
+        ],
+        [
+          150.69722,
+          -32.96274
+        ],
+        [
+          150.69807,
+          -32.96102
+        ],
+        [
+          150.6995,
+          -32.95946
+        ],
+        [
+          150.69926,
+          -32.95808
+        ],
+        [
+          150.69993,
+          -32.95727
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,37 +1,88 @@
 {
-    "spotId": "mcgees-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "McGees Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.35732,
-            -33.145553
-          ],
-          [
-            151.356367,
-            -33.1432
-          ],
-          [
-            151.356968,
-            -33.133942
-          ],
-          [
-            151.356558,
-            -33.133003
-          ],
-          [
-            151.357314,
-            -33.131518
-          ]
+  "spotId": "mcgees-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "McGees Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.35732,
+          -33.145553
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.356367,
+          -33.1432
+        ],
+        [
+          151.356968,
+          -33.133942
+        ],
+        [
+          151.356558,
+          -33.133003
+        ],
+        [
+          151.357314,
+          -33.131518
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along McGees Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.35732,
+          -33.14555
+        ],
+        [
+          151.356795,
+          -33.14392
+        ],
+        [
+          151.358034,
+          -33.142225
+        ],
+        [
+          151.359055,
+          -33.139846
+        ],
+        [
+          151.356968,
+          -33.133942
+        ],
+        [
+          151.356822,
+          -33.132365
+        ],
+        [
+          151.357314,
+          -33.131518
+        ],
+        [
+          151.356813,
+          -33.129696
+        ],
+        [
+          151.357852,
+          -33.126333
+        ],
+        [
+          151.357287,
+          -33.124702
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}
