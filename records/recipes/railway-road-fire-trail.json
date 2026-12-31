@@ -1,0 +1,42 @@
+{
+  "spotId": "railway-road-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Railway Road Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.43086,
+          -33.263509
+        ],
+        [
+          151.431777,
+          -33.262788
+        ],
+        [
+          151.434741,
+          -33.262491
+        ],
+        [
+          151.435736,
+          -33.261511
+        ],
+        [
+          151.436303,
+          -33.260501
+        ],
+        [
+          151.436935,
+          -33.25946
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

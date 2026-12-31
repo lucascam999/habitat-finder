@@ -1,0 +1,38 @@
+{
+  "spotId": "kyola-road-reserve-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Kyola Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          151.200145,
+          -33.210086
+        ],
+        [
+          151.1999,
+          -33.210768
+        ],
+        [
+          151.199427,
+          -33.211312
+        ],
+        [
+          151.198761,
+          -33.211644
+        ],
+        [
+          151.19799,
+          -33.211361
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

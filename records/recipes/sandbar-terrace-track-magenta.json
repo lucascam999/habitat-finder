@@ -1,0 +1,42 @@
+{
+  "spotId": "sandbar-terrace-track-magenta",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Sandbar Terrace",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath, then back the same way.",
+      "waypoints": [
+        [
+          151.524075,
+          -33.312457
+        ],
+        [
+          151.524482,
+          -33.312804
+        ],
+        [
+          151.525004,
+          -33.312836
+        ],
+        [
+          151.525457,
+          -33.312641
+        ],
+        [
+          151.526003,
+          -33.312603
+        ],
+        [
+          151.526935,
+          -33.313259
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

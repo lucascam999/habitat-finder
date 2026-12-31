@@ -1,0 +1,38 @@
+{
+  "spotId": "websters-road-wyee",
+  "options": [
+    {
+      "id": "track",
+      "label": "Websters Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.450841,
+          -33.185995
+        ],
+        [
+          151.452354,
+          -33.183995
+        ],
+        [
+          151.45311,
+          -33.183317
+        ],
+        [
+          151.453767,
+          -33.182823
+        ],
+        [
+          151.454569,
+          -33.182037
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

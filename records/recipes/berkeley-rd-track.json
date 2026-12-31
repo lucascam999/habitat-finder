@@ -1,0 +1,38 @@
+{
+  "spotId": "berkeley-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Berkeley Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.410685,
+          -33.331308
+        ],
+        [
+          151.410366,
+          -33.331725
+        ],
+        [
+          151.409833,
+          -33.332142
+        ],
+        [
+          151.409367,
+          -33.332506
+        ],
+        [
+          151.409416,
+          -33.333
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

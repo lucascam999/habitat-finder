@@ -1,0 +1,49 @@
+{
+  "id": "whitemans-lane-trail",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 11,
+  "species": [
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "dwarf-crowned-snake",
+      "allTime": 2,
+      "last90": 2
+    },
+    {
+      "id": "giant-barred-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "giant-burrowing-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "land-mullet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-crowned-toadlet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-eyed-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-stuttering-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.186&lng=151.342&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

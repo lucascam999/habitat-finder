@@ -1,0 +1,30 @@
+{
+  "spotId": "mountain-rd-track-halloran",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mountain Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.442391,
+          -33.223962
+        ],
+        [
+          151.448999,
+          -33.224589
+        ],
+        [
+          151.448049,
+          -33.228858
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

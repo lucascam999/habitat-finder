@@ -1,0 +1,38 @@
+{
+  "spotId": "yuruga-ave-track-san-remo",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Yuruga Avenue",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.522097,
+          -33.209588
+        ],
+        [
+          151.522114,
+          -33.208622
+        ],
+        [
+          151.524894,
+          -33.208206
+        ],
+        [
+          151.525029,
+          -33.209146
+        ],
+        [
+          151.524256,
+          -33.209469
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as public recreation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

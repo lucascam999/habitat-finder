@@ -1,0 +1,46 @@
+{
+  "spotId": "kowandi-close-track-buff-point",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Kowandi Close",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.529829,
+          -33.226115
+        ],
+        [
+          151.528834,
+          -33.22618
+        ],
+        [
+          151.527381,
+          -33.225667
+        ],
+        [
+          151.527263,
+          -33.224624
+        ],
+        [
+          151.527752,
+          -33.223375
+        ],
+        [
+          151.527888,
+          -33.222146
+        ],
+        [
+          151.527618,
+          -33.22111
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+    }
+  ],
+  "noBestHabitat": true
+}
