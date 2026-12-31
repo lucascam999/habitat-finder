@@ -55,11 +55,11 @@ test('walking routes start near their parking and stay near their spot', () => {
   }
 });
 
-test('route options are unique per spot and at most one per pick', () => {
+test('route options are unique per spot and at most one per pick, but a trail may go on to several longer ones', () => {
   for (const r of data.routes) {
     const ids = r.options.map((o) => o.id);
     assert.equal(new Set(ids).size, ids.length, r.id);
-    const picks = r.options.map((o) => o.pick);
+    const picks = r.options.map((o) => o.pick).filter((p) => p !== 'long');
     assert.equal(new Set(picks).size, picks.length, `${r.id} repeats a pick`);
   }
 });
