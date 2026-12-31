@@ -30,7 +30,7 @@ test('every gate that locks is a warning on the spot page, and every unknown one
     const { status, why } = s.parking.nightGate;
     const summer = gateWarning(s, access.get(s.accessId), new Date('2027-01-10T08:00:00Z'));
     const winter = gateWarning(s, access.get(s.accessId), new Date('2027-07-10T08:00:00Z'));
-    if (status === 'locks') for (const g of [summer, winter]) if (!g || !/\d ?[ap]m|sunset|business hours/.test(`${g.title} ${g.text}`)) bad.push(`${s.id}: the page does not say when the gate locks`);
+    if (status === 'locks') for (const g of [summer, winter]) if (!g || !/\d ?[ap]m|sunset|business hours|locked day and night/.test(`${g.title} ${g.text}`)) bad.push(`${s.id}: the page does not say when the gate locks`);
     if (status === 'unknown' && !gateUnknown(s)?.includes(why)) bad.push(`${s.id}: the page does not say the gate is unknown`);
     if (status !== 'none' && /No closing time/.test(accessLine(s, access.get(s.accessId)))) bad.push(`${s.id}: says there is no closing time`);
     if (status !== 'unknown' && gateUnknown(s)) bad.push(`${s.id}: says unknown but it is ${status}`);

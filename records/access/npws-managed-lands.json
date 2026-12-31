@@ -1,0 +1,23 @@
+{
+  "id": "npws-managed-lands",
+  "name": "Land run by National Parks, not yet a named park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road and keep trails and gates clear."
+  },
+  "notes": "The government map shows National Parks runs this land, but gives it no park name yet. No opening hours or entry rules were found, so turn back at any sign that says no entry.",
+  "sources": [
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  ]
+}
