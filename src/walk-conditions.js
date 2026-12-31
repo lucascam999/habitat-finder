@@ -10,7 +10,9 @@ import { localIso, pastWeatherUrl, sunsetMinutes, walkWindows, windowInputs } fr
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 
 export const WALK_WX_KEY = 'hf.walkWeather.v1';
-const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax', 'rainDuring', 'cloudWindow', 'dayMax'];
+const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax', 'rainDuring', 'cloudWindow', 'dayMax', 'rain240', 'meanMin10', 'moonlight', 'dayPart'];
+/** Kept before every condition could go on the chart: looked up once more. */
+const short = (got) => [got.night, got.dusk].some((w) => w && !('moonlight' in w));
 const slim = (w) => (w ? Object.fromEntries(KEEP.map((k) => [k, w[k] ?? null])) : null);
 const isTimed = (log) => Boolean(log.startedAt && log.endedAt);
 
@@ -48,7 +50,7 @@ export async function loadWalkWeather(logs, { locOf, usual, today, store = globa
     if (!loc) return;
     const key = weatherKey(log, loc);
     let got = had[key];
-    if (!got?.settled) {
+    if (!got?.settled || short(got)) {
       try {
         const res = await fetcher(pastWeatherUrl(forecastUrl(loc.lat, loc.lng), log.date, today));
         const om = res.ok ? await res.json() : null;
@@ -76,16 +78,17 @@ export const fitOf = (v) => (v >= RIGHT ? 'right' : v < WRONG ? 'wrong' : 'betwe
  * One row per walk for a species, newest first.
  * lives: the species is listed at that spot, or he found it there. Only those
  * walks count, because perfect weather in the wrong place says nothing.
- * @param {(temp: number, rain: number) => number} valueAt  chart value 0 to 1
+ * @param {string[]} inputs  the two conditions on the chart
+ * @param {(wx: object) => number} valueAt  chart value 0 to 1
  */
-export function walkRows(logs, weather, { speciesId, dusk = false, rainInput, valueAt, listedAt }) {
+export function walkRows(logs, weather, { speciesId, dusk = false, inputs, valueAt, listedAt }) {
   const rows = [];
   for (const log of logs) {
     const wx = weather.get(log.id)?.[dusk ? 'dusk' : 'night'];
-    if (!wx || !Number.isFinite(wx.tempWindow) || !Number.isFinite(wx[rainInput])) continue;
+    if (!wx || !inputs.every((k) => Number.isFinite(wx[k]))) continue;
     const find = (log.found || []).find((f) => f.speciesId === speciesId);
     if (find?.guess) continue; // only a sound guess: neither found nor missed
-    const v = valueAt(wx.tempWindow, wx[rainInput]);
+    const v = valueAt(wx);
     rows.push({ id: log.id, date: log.date, log, wx, v, fit: fitOf(v), how: find?.how ?? null, lives: Boolean(find) || listedAt(log), timed: isTimed(log) });
   }
   return rows.sort((a, b) => b.date.localeCompare(a.date));

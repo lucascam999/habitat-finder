@@ -217,7 +217,15 @@ details.in-venom[open] > summary { margin-bottom: 6px; }
 .cc-key { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.82rem; }
 .cc-key li { display: flex; align-items: center; gap: 8px; }
 .cc-key svg { width: 26px; height: 26px; flex: none; }
-.cc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cc-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.cc-picks label { display: grid; gap: 4px; min-width: 0; font-size: 0.78rem; color: var(--muted); }
+.cc-pick { width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--text); font: inherit; font-size: 1rem; text-overflow: ellipsis; }
+.cc-blank { fill: var(--panel-2); }
+.cc-how { margin: 14px 0 0; font-size: 0.88rem; }
+.cc-how dt { font-weight: 600; }
+.cc-how dd { margin: 2px 0 10px; }
+.cc-size { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: 0.74rem; font-weight: 400; }
+.cc-head { display: flex; margin: 10px 0 6px; }
 .cc-toggle { min-height: 38px; }
 .cc-past:not(:empty) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 .cc-past p { margin: 0 0 8px; }

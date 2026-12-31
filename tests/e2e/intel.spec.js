@@ -449,9 +449,9 @@ test('conditions chart: temperature x rain matrix and one strip per condition, w
   await expect(box).toBeVisible();
   await expect(box.locator('svg.cc-grid rect')).toHaveCount(21 * 17);
   await expect(box.locator('.cc-grid circle.cc-best')).toHaveCount(1);
-  await expect(box.locator('.cc-row')).toHaveCount(5);
-  await expect(box).toContainText('Rain 3 days');
-  await expect(box).toContainText('Rain 10 days');
+  await expect(box.locator('.cc-row')).toHaveCount(8);
+  await expect(box).toContainText('Rain, last 3 days');
+  await expect(box).toContainText('Rain, last 10 days');
   await expect(box).toContainText('Shares its curves with the other toadlets');
   await expect(box).toContainText('fitted for toadlets');
   await expect(box).toContainText('frog group curve');
@@ -503,6 +503,49 @@ test('conditions chart: past walks show only while the button is on', async ({ p
   await page.locator('#tab-intel .in-back').click();
   await page.locator('#tab-intel [data-species-id="red-crowned-toadlet"]').click();
   await expect(page.locator('[data-past-walks]')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('conditions chart: any condition goes on either side, with the walks still on it, and what is not known is said', async ({ page }) => {
+  let lookups = 0;
+  await page.route(/(archive-)?api\.open-meteo\.com/, (r) => { lookups++; return r.fulfill({ contentType: 'application/json', body: fakeForecastBody(r.request().url()) }); });
+  await page.addInitScript(() => {
+    const day = (n) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date(Date.now() - n * 86400000));
+    const log = (n, found) => ({ id: `w${n}`, date: day(n), spotId: 'darri-track', hours: 2, method: 'walk', found, targets: [], modelVersion: 'pending', source: 'test' });
+    localStorage.setItem('hf.inatUser.v1', '');
+    localStorage.setItem('hf.walkLogs.v1', JSON.stringify([log(2, [{ speciesId: 'golden-crowned-snake', how: 'seen' }]), log(3, []), log(5, [])]));
+  });
+  await openIntel(page, '#species=golden-crowned-snake');
+  await pane(page, 'Season');
+  const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
+  const [up, across] = [box.getByLabel('Up the side'), box.getByLabel('Along the bottom')];
+  await expect(up).toHaveValue('rhWindow'); // its own curve, never rain
+  await expect(across).toHaveValue('tempWindow');
+  await box.locator('[data-past-walks]').click();
+  await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
+  const before = lookups;
+  await up.selectOption('windMax');
+  await expect(box.locator('.cc-ylab')).toHaveText('Wind');
+  await expect(box.locator('.cc-how')).toContainText('Best up to 12 km/h. Falls to about 40% of that at 25 km/h.');
+  await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
+  await box.getByText('See each walk').click();
+  await expect(box.locator('[data-walk]').first()).toContainText('km/h wind');
+  // The one already on the other side: the two change places.
+  await across.selectOption('windMax');
+  await expect(up).toHaveValue('tempWindow');
+  await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
+  // Nothing known on either side: no colours, no perfect ring and nothing rated.
+  await up.selectOption('cloudWindow');
+  await across.selectOption('rain72');
+  await expect(box.locator('.cc-how')).toContainText('Not enough evidence either way');
+  await expect(box).toContainText('No colours, because neither of these');
+  await expect(box.locator('.cc-best')).toHaveCount(0);
+  await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
+  await expect(box.locator('.cc-count')).toHaveCount(0);
+  expect(lookups, 'the weather is looked up once').toBe(before);
+  // Another animal opens on what matters to it.
+  await page.goto('/index.html#species=lesueurs-velvet-gecko');
+  await pane(page, 'Season');
+  await expect(up).toHaveValue('windMax');
 });
 
 test('conditions chart: a failed weather lookup says so and leaves the walk out', async ({ page }) => {

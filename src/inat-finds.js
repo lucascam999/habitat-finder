@@ -11,10 +11,11 @@ import { readSpotOf } from './inat-assign.js';
 import { readWalkOf, readPicks, unagreed, walkOf } from './inat-walks.js';
 import { metresBetween, readStore, writeStore } from './log-core.js';
 import { metresToPath, nightDate, pastWeatherUrl } from './walk-core.js';
+import { dayLengthMin } from './scoring/astro.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 
 export const FIND_WX_KEY = 'hf.findWeather.v1';
-const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax'];
+const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax', 'rainDuring', 'cloudWindow', 'rain240', 'meanMin10', 'moonlight'];
 /** Weather lookups per app open. A long history fills in over a few opens, newest first. */
 const PER_OPEN = 150;
 const AT_ONCE = 4;
@@ -41,7 +42,13 @@ export function findInputs(om, o) {
   const w = nightInputs(om, iso.slice(0, 10), { start: `${h}:00`, end: `${h + 1}:00` }, coarse(o));
   const next = om.daily.sunset.map((s) => Date.parse(`${s}Z`)).filter((s) => s > t).sort((a, b) => a - b)[0];
   const toSunset = (next - t) / HOUR;
-  return { ...Object.fromEntries(KEEP.map((k) => [k, w[k] ?? null])), day: next ? toSunset > 1 && toSunset < 14 : null };
+  // The day it was found in, by the sun: the times here are in UTC, so a clock day would be the wrong one.
+  const light = dayLengthMin(iso.slice(0, 10), o.lat, o.lng) * 60000;
+  const set = next && t < next - light ? next - 24 * HOUR : next;
+  const rose = set - light;
+  const heat = om.hourly.time.flatMap((x, i) => { const at = Date.parse(`${x}Z`); const v = om.hourly.temperature_2m[i]; return at >= rose && at <= set && Number.isFinite(v) ? [v] : []; });
+  const sun = { dayMax: heat.length ? Math.max(...heat) : null, dayPart: set ? Math.min(1, Math.round(((t - rose) / light) * 100) / 100) : null };
+  return { ...sun, ...Object.fromEntries(KEEP.map((k) => [k, w[k] ?? null])), day: next ? toSunset > 1 && toSunset < 14 : null };
 }
 
 /**
@@ -55,7 +62,8 @@ export async function fillFindWeather(obs, { today, store = globalThis.localStor
   // Sightings from one outing share a request.
   const jobs = new Map();
   for (const o of [...can].sort((a, b) => Date.parse(b.at) - Date.parse(a.at))) {
-    if (keep[wxKey(o)]?.settled) continue;
+    // Kept before every condition could go on the chart: looked up once more.
+    if (keep[wxKey(o)]?.settled && 'moonlight' in keep[wxKey(o)]) continue;
     const c = coarse(o);
     const date = new Date(o.at).toISOString().slice(0, 10);
     const k = `${date}|${c.lat}|${c.lng}`;
@@ -146,10 +154,10 @@ export function placedFinds({ speciesByTaxon, spots = [], walks = [], store = gl
 }
 
 /** One species' finds on the conditions chart: walks gain the finds made on them, the rest stand alone. */
-export function addFinds(rows, finds, { speciesId, rainInput, valueAt, fitOf, dayAnimal = false }) {
+export function addFinds(rows, finds, { speciesId, inputs, valueAt, fitOf, dayAnimal = false }) {
   const mine = finds.filter((f) => f.speciesId === speciesId);
-  const usable = (f) => f.wx && Number.isFinite(f.wx.tempWindow) && Number.isFinite(f.wx[rainInput]);
-  const value = (f) => { const v = valueAt(f.wx.tempWindow, f.wx[rainInput]); return { wx: f.wx, v, fit: fitOf(v) }; };
+  const usable = (f) => f.wx && inputs.every((k) => Number.isFinite(f.wx[k]));
+  const value = (f) => { const v = valueAt(f.wx); return { wx: f.wx, v, fit: fitOf(v) }; };
   const used = new Set();
   const out = rows.map((r) => {
     const f = mine.find((x) => x.walkId === r.id);

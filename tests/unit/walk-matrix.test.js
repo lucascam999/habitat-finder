@@ -13,7 +13,7 @@ const cond = (id) => speciesConditions(groupModels.get(species.get(id).group), i
 test('a bubble sits where Intel puts its perfect ring, and no rain curve means no rain claim', () => {
   const m = matrix(cond('red-crowned-toadlet'));
   const p = idealPoint(cond('red-crowned-toadlet'));
-  assert.ok(Math.abs(p.temp - m.best.temp) <= 1 && Math.abs(p.up - m.best.rain) <= 2.5, JSON.stringify([p, m.best]));
+  assert.ok(Math.abs(p.temp - m.best.x) <= 1 && Math.abs(p.up - m.best.y) <= 2.5, JSON.stringify([p, m.best]));
   assert.equal(idealPoint(cond('golden-crowned-snake')).up, null);
 });
 

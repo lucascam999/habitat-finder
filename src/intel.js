@@ -32,7 +32,7 @@ import { foundMark, targetIcon, targetMark } from './marks.js';
 import { LEVELS, LEVEL_NAME, levelOf, levelTag, listings, statusTag } from './status.js';
 import { FIRST, newForYou, nextWords } from './next-new.js';
 import { PEAK_AT, peakingList, seasonSource, seasonStage } from './peaking.js';
-import { speciesConditions, matrix, strip, shade, stripAxes, TEMP, WIND } from './scoring/conditions.js';
+import { RAIN24, RAIN72, WIND, along, chartChoices, choiceBasis, choiceText, defaultPair, matrix, shade, sizeOf, speciesConditions, strip } from './scoring/conditions.js';
 import { localDate } from './scoring/live.js';
 import { regionalContext, regionFor } from './scoring/regions.js';
 import { addFinds, fillFindWeather, findSummary, placedFinds, spotsNearFinds } from './inat-finds.js';
@@ -168,68 +168,118 @@ const MARK = {
 const keyItem = (mark, text) => el('li', { 'data-key': mark }, svg('svg', { viewBox: '0 0 18 18', 'aria-hidden': 'true' }, MARK[mark](9, 9)), el('span', {}, text));
 
 /**
- * Conditions chart (option C): temperature x rain matrix plus one strip per
+ * Conditions chart (option C): a grid of any two conditions plus one strip per
  * condition, drawn from the same curves as the scores. tonight: that group's
  * inputs for tonight near home, or null. past: the past-walks layer, off until
- * asked for: { on, onToggle(on), load(matrix) -> { rows, finds, missing: { failed, noPlace, notOut, noTime, noWeather } }, where(log), when(date) }.
+ * asked for: { on, onToggle(on), pair: { across, up } kept by the caller, load(matrix) -> { rows, finds, missing: { failed, noPlace, notOut, noReading, noTime, noWeather } }, where(log), when(date) }.
  * said: what to call `tonight` when it is a past walk (the night review).
  */
 export function conditionsChart(groupModel, sp, tonight = null, past = null, said = { title: 'Tonight', place: ' near home' }) {
   const nowWord = said.title.toLowerCase();
   const cond = speciesConditions(groupModel, sp.id);
-  const m = matrix(cond);
-  const cw = 10; const ch = 10;
-  const W = m.temps.length * cw; const H = m.rains.length * ch;
-  const cells = m.cells.flatMap((row, i) => row.map((v, j) => svg('rect', { x: j * cw, y: i * ch, width: cw + 0.5, height: ch + 0.5, style: `fill: ${shade(v)}` })));
-  const px = (t) => ((Math.max(TEMP.min, Math.min(TEMP.max, t)) - TEMP.min) / (TEMP.max - TEMP.min)) * (W - cw) + cw / 2;
-  const py = (r) => (1 - (Math.max(m.rain.min, Math.min(m.rain.max, r)) - m.rain.min) / (m.rain.max - m.rain.min)) * (H - ch) + ch / 2;
-  // Marks near an edge move in just enough to show whole.
-  const inside = (v, max, r) => Math.max(r, Math.min(max - r, v));
-  const put = (mark, wx, r) => MARK[mark](inside(px(wx[TEMP.input]), W, r), inside(py(wx[m.rain.input]), H, r));
-  const best = put('best', { [TEMP.input]: m.best.temp, [m.rain.input]: m.best.rain }, 8.5);
-  const tv = tonight && Number.isFinite(tonight[TEMP.input]) && Number.isFinite(tonight[m.rain.input]) ? tonight : null;
-  const ring = tv ? put('now', tv, 8.5) : null;
-  const walkLayer = svg('g', { class: 'cc-walks' });
-  const grid = svg('svg', { class: 'cc-grid', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': `Chance by ${TEMP.label.toLowerCase()} and ${m.rain.label.toLowerCase()}` }, ...cells, walkLayer, best, ring);
-  const rainShort = m.rain.input === 'rain24' ? 'Rain, 24 h' : 'Rain, 3 days';
-  const matrixBox = el('div', { class: 'cc-matrix' },
-    el('div', { class: 'cc-y' }, el('span', {}, `${m.rain.max} mm`), el('span', { class: 'cc-ylab' }, rainShort), el('span', {}, '0')),
-    el('div', { class: 'cc-plot' }, grid,
-      el('div', { class: 'cc-x' }, el('span', {}, `${TEMP.min} C`), el('span', {}, said.past ? 'Temperature while you were out' : groupModel.id === 'dusk' ? 'Temperature, best hours by day' : 'Temperature, 8 to 11pm'), el('span', {}, `${TEMP.max} C`))));
-  const legend = el('div', { class: 'cc-legend' }, el('i', { class: 'cc-ramp', style: `background: linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(shade).join(', ')})` }),
-    el('div', { class: 'cc-ends' }, el('span', {}, 'Not worth going'), el('span', {}, 'Perfect')));
-  const rainWord = m.rain.input === 'rain24' ? 'in 24 hours' : 'in 3 days';
-  const key = el('ul', { class: 'cc-key' },
-    keyItem('best', `Perfect: ${fmt(m.best.temp, 'C')}, ${cond.factor(m.rain.input) ? `${fmt(m.best.rain, 'mm')} ${rainWord}` : 'any rain'}`),
-    tv ? keyItem('now', `${said.title}${said.place}: ${fmt(tv[TEMP.input], 'C')}, ${fmt(tv[m.rain.input], 'mm')}`) : null);
-
   const group = GROUP_NAME[groupModel.id] || groupModel.id;
-  const source = (input) => (cond.own(input) ? `fitted for ${cond.guild.species.length === 1 ? 'this species' : cond.guild.label.toLowerCase()}` : cond.factor(input) ? `${group} group curve` : `no effect found for the ${group} group`);
-  const NAMES = { tempWindow: 'Temp', rain72: 'Rain 3 days', rain24: 'Rain 24 h', rain240: 'Rain 10 days', dayMax: 'Hottest today', rainDuring: 'Rain falling', rhWindow: 'Humidity', windMax: 'Wind' };
+  const choices = chartChoices(cond, groupModel.id);
+  const choice = (input) => choices.find((c) => c.axis.input === input);
+  const reading = (wx, c) => (wx && Number.isFinite(wx[c.axis.input]) ? wx[c.axis.input] : null);
+  const word = (c) => (c.axis.input === 'dayPart' ? 'time of day' : c.name.toLowerCase());
+  const say = (wx, c) => (reading(wx, c) === null ? null : c.full(wx[c.axis.input]));
+
+  // Any condition goes on either side (Lucas, 31 Dec 2026). It opens on what matters most.
+  const opening = defaultPair(cond, groupModel.id);
+  // An older logged walk has no reading for some conditions: rain is always there.
+  if (tonight && reading(tonight, choice(opening.up)) === null) opening.up = [RAIN72.input, RAIN24.input].find(choice) ?? opening.up;
+  const pair = past?.pair ?? opening;
+  if (!choice(pair.across) || !choice(pair.up)) Object.assign(pair, opening);
+
+  const matrixBox = el('div', { class: 'cc-matrix' });
+  const key = el('ul', { class: 'cc-key' });
+  const legend = el('div', { class: 'cc-legend' });
+  const how = el('dl', { class: 'cc-how', role: 'status' });
+  let walkLayer; let put; let m; let blank;
+
+  function drawChart() {
+    const [x, y] = [choice(pair.across), choice(pair.up)];
+    m = matrix(cond, { across: x.axis, up: y.axis });
+    blank = x.known !== 'curve' && y.known !== 'curve';
+    const cw = 10; const ch = 10;
+    const W = m.xs.length * cw; const H = m.ys.length * ch;
+    const cells = blank ? [svg('rect', { class: 'cc-blank', width: W, height: H })]
+      : m.cells.flatMap((row, i) => row.map((v, j) => svg('rect', { x: j * cw, y: i * ch, width: cw + 0.5, height: ch + 0.5, style: `fill: ${shade(v)}` })));
+    // Marks near an edge move in just enough to show whole.
+    const inside = (v, max, r) => Math.max(r, Math.min(max - r, v));
+    const px = (v) => along(x.axis, v) * (W - cw) + cw / 2;
+    const py = (v) => (1 - along(y.axis, v, true)) * (H - ch) + ch / 2;
+    put = (mark, wx, r) => MARK[mark](inside(px(wx[x.axis.input]), W, r), inside(py(wx[y.axis.input]), H, r));
+    const tv = reading(tonight, x) !== null && reading(tonight, y) !== null ? tonight : null;
+    // A condition that makes no difference is as good anywhere, so the ring sits in the middle of it.
+    const middle = (c) => (c.axis.min + c.axis.max) / 2;
+    const best = blank ? null : put('best', { [x.axis.input]: x.known === 'curve' ? m.best.x : middle(x), [y.axis.input]: y.known === 'curve' ? m.best.y : middle(y) }, 8.5);
+    walkLayer = svg('g', { class: 'cc-walks' });
+    const across = x.axis.input === 'tempWindow' ? (said.past ? 'Temperature while you were out' : groupModel.id === 'dusk' ? 'Temperature, best hours by day' : 'Temperature, 8 to 11pm') : x.name;
+    const grid = svg('svg', { class: 'cc-grid', viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': blank ? 'Not enough evidence on either condition to colour this chart' : `Chance by ${word(x)} and ${word(y)}` }, ...cells, walkLayer, best, tv ? put('now', tv, 8.5) : null);
+    const top = y.axis.flip ? y.ends : [...y.ends].reverse();
+    matrixBox.replaceChildren(
+      el('div', { class: 'cc-y' }, el('span', {}, top[0]), el('span', { class: 'cc-ylab' }, y.name), el('span', {}, top[1])),
+      el('div', { class: 'cc-plot' }, grid,
+        el('div', { class: 'cc-x' }, el('span', {}, x.ends[0]), el('span', {}, across), el('span', {}, x.ends[1]))));
+    legend.replaceChildren(...(blank ? [el('p', { class: 'meta' }, 'No colours, because neither of these is known to change the chance of finding it.')]
+      : [el('i', { class: 'cc-ramp', style: `background: linear-gradient(90deg, ${[0, 0.25, 0.5, 0.75, 1].map(shade).join(', ')})` }), el('div', { class: 'cc-ends' }, el('span', {}, 'Not worth going'), el('span', {}, 'Perfect'))]));
+    const ideal = (c, v) => (c.known === 'curve' ? c.full(v) : `any ${({ rainDuring: 'rain while out', dayMax: 'day before it' })[c.axis.input] ?? word(c)}`);
+    key.replaceChildren(...[
+      blank ? null : keyItem('best', `Perfect: ${ideal(x, m.best.x)}, ${ideal(y, m.best.y)}`),
+      tv ? keyItem('now', `${said.title}${said.place}: ${say(tv, x)}, ${say(tv, y)}`) : null].filter(Boolean));
+    how.replaceChildren(...[x, y].flatMap((c) => [
+      el('dt', {}, c.name, el('span', { class: 'cc-size' }, c.known === 'curve' ? `${sizeOf(c.effect)} effect` : c.known === 'flat' ? 'no difference' : 'not enough evidence')),
+      el('dd', {}, choiceText(cond, c), choiceBasis(cond, c, group) ? el('span', { class: 'meta' }, ` ${choiceBasis(cond, c, group)}`) : null)]));
+  }
+
+  const HEADS = [['Big effect', (c) => c.known === 'curve' && sizeOf(c.effect) === 'big'], ['Medium effect', (c) => c.known === 'curve' && sizeOf(c.effect) === 'medium'], ['Small effect', (c) => c.known === 'curve' && sizeOf(c.effect) === 'small'],
+    ['No difference found', (c) => c.known === 'flat'], ['Not enough evidence', (c) => c.known === 'none']];
+  const boxes = {};
+  const picker = (side, label) => {
+    const box = boxes[side] = el('select', { class: 'cc-pick', 'data-axis': side }, ...HEADS.map(([head, test]) => [head, choices.filter(test)]).filter(([, list]) => list.length)
+      .map(([head, list]) => el('optgroup', { label: head }, ...list.map((c) => el('option', { value: c.axis.input }, c.name)))));
+    box.value = pair[side];
+    box.addEventListener('change', () => {
+      const other = side === 'up' ? 'across' : 'up';
+      // The one already on the other side: the two change places.
+      if (box.value === pair[other]) { pair[other] = pair[side]; boxes[other].value = pair[other]; }
+      pair[side] = box.value;
+      drawChart();
+      if (toggle?.getAttribute('aria-pressed') === 'true') showWalks();
+    });
+    return el('label', {}, el('span', {}, label), box);
+  };
+  const picks = el('div', { class: 'cc-picks' }, picker('up', 'Up the side'), picker('across', 'Along the bottom'));
+  drawChart();
+  const source = (input) => (cond.own(input) ? `fitted for ${cond.guild.species.length === 1 ? 'this species' : cond.guild.label.toLowerCase()}` : cond.factor(input) ? `${group} group curve` : 'only the safety limit, no effect known');
   const strips = new Map();
   const tickAt = (axis, x, cls, title) => el('i', { class: cls, style: `left: ${Math.max(0, Math.min(100, ((x - axis.min) / (axis.max - axis.min)) * 100))}%`, title });
-  const rows = stripAxes(cond).map((axis) => {
+  // Wind always has a row, for the safety limit on gusts. The rest only where something is known.
+  const rows = choices.filter((c) => c.known !== 'none' || c.axis.input === WIND.input).map((c) => {
+    const axis = c.axis.input === WIND.input ? WIND : c.axis;
     const pts = strip(cond, axis);
     const bg = `linear-gradient(90deg, ${pts.map(([, v], i) => `${shade(v)} ${Math.round((i / (pts.length - 1)) * 100)}%`).join(', ')})`;
-    const now = tonight && Number.isFinite(tonight[axis.input]) ? tonight[axis.input] : null;
-    const bar = el('div', { class: 'cc-strip', style: `background: ${bg}` }, now === null ? null : tickAt(axis, now, 'cc-tick', `${said.title} ${fmt(now, axis.unit)}`));
+    const now = reading(tonight, c);
+    const bar = el('div', { class: 'cc-strip', style: `background: ${bg}` }, now === null ? null : tickAt(axis, now, 'cc-tick', `${said.title} ${c.say(now)}`));
     // The red end of the wind strip is a gust limit, so gusts get their own tick
     // (24 Dec: a steady 23 km/h looked fine on a night gusts ruled out).
-    const gust = axis.input === 'windMax' && now !== null && Number.isFinite(tonight.gustMax) ? tonight.gustMax : null;
-    if (gust !== null) bar.append(tickAt(axis, gust, 'cc-tick cc-gust', `${said.title}, gusts ${fmt(gust, axis.unit)}`));
-    strips.set(axis, bar);
+    const gust = axis === WIND && now !== null && Number.isFinite(tonight.gustMax) ? tonight.gustMax : null;
+    if (gust !== null) bar.append(tickAt(axis, gust, 'cc-tick cc-gust', `${said.title}, gusts ${c.say(gust)}`));
+    strips.set(c, { axis, bar });
     return el('div', { class: 'cc-row' },
-      el('span', { class: 'cc-name' }, NAMES[axis.input]),
+      el('span', { class: 'cc-name' }, c.name),
       el('div', { class: 'cc-track' }, bar,
-        el('div', { class: 'cc-ends' }, el('span', {}, fmt(axis.min, axis.unit)), el('span', {}, fmt(axis.max, axis.unit)))),
-      el('span', { class: 'cc-src' }, gust === null ? source(axis.input) : `${nowWord}: steady ${fmt(now, axis.unit)}, gusts ${fmt(gust, axis.unit)} (dashed)${gust > cond.gustVeto && cond.gustVeto !== null ? ', over the safety limit' : ''}; ${source(axis.input)}`));
+        el('div', { class: 'cc-ends' }, el('span', {}, c.ends[0]), el('span', {}, axis === WIND ? c.say(axis.max) : c.ends[1]))),
+      el('span', { class: 'cc-src' }, gust === null ? source(axis.input) : `${nowWord}: steady ${c.say(now)}, gusts ${c.say(gust)} (dashed)${gust > cond.gustVeto && cond.gustVeto !== null ? ', over the safety limit' : ''}; ${source(axis.input)}`));
   });
+  const unknown = choices.filter((c) => c.known === 'none').map(word);
   // Most species have no weather study or enough records of their own, so they
   // share their group's curves and look alike here: say so (Lucas, 27 Dec).
   const shared = !cond.guild
-    ? `Uses the shared ${group} pattern: no study or enough records yet to give it its own, so it looks the same as other ${group} without one.`
+    ? `Uses the shared ${group} pattern: no study or enough records yet to give it its own, so it looks the same as other ${group}s without one.`
     : cond.guild.species.length > 1 ? `Shares its curves with the other ${cond.guild.label.toLowerCase()}.` : null;
-  const notes = [shared, cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe to be out, whatever the score says.` : null,
+  const notes = [shared, unknown.length ? `Not enough evidence for this animal on: ${unknown.join(', ')}.` : null, cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe to be out, whatever the score says.` : null,
     'Curves are estimates from Sydney records and papers. Season is separate.'].filter(Boolean).join(' ');
   const tickNote = el('p', { class: 'meta' });
   const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: ${nowWord}${said.place}.` : null, walks ? 'Thin ticks: your past walks where we expect it, and your finds.' : null].filter(Boolean).join(' '); };
@@ -238,20 +288,25 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
   // ---- Past walks, only while the button is on ----
   const walksOut = el('div', { class: 'cc-past', role: 'status' });
   let showing = 0;
+  function clearMarks() {
+    walkLayer.replaceChildren();
+    key.querySelectorAll('[data-past]').forEach((x) => x.remove());
+    for (const { bar } of strips.values()) bar.querySelectorAll('.cc-tick-walk').forEach((x) => x.remove());
+  }
   function hideWalks() {
     showing++;
-    walkLayer.replaceChildren();
+    clearMarks();
     walksOut.replaceChildren();
-    key.querySelectorAll('[data-past]').forEach((x) => x.remove());
-    for (const bar of strips.values()) bar.querySelectorAll('.cc-tick-walk').forEach((x) => x.remove());
     sayTicks(false);
   }
   async function showWalks() {
-    hideWalks();
-    const turn = showing;
-    walksOut.replaceChildren(el('p', { class: 'meta' }, 'Looking up the weather on your walks and finds...'));
-    const { rows: list, finds = [], missing } = await past.load(m);
-    if (turn !== showing) return; // switched off while loading
+    const turn = ++showing;
+    // Changing a side keeps what is there until the new counts are in, so the page does not jump.
+    if (!walksOut.childNodes.length) walksOut.replaceChildren(el('p', { class: 'meta' }, 'Looking up the weather on your walks and finds...'));
+    const drawn = m;
+    const { rows: list, finds = [], missing } = await past.load(drawn);
+    if (turn !== showing) return; // switched off or changed while loading
+    clearMarks();
     const kind = (r) => (r.how ? 'found' : r.lives ? 'walk' : 'away');
     const order = { away: 0, walk: 1, found: 2 };
     // iNaturalist finds with no walk behind them. The colours are for this
@@ -267,8 +322,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
     addKey(rated.length, 'find', 'Your iNaturalist find, no walk logged');
     addKey(byDay.length, 'dayfind', 'Your iNaturalist find, by day (not rated)');
     const here = list.filter((r) => r.lives);
-    for (const [axis, bar] of strips) for (const r of here) if (Number.isFinite(r.wx[axis.input])) bar.prepend(tickAt(axis, r.wx[axis.input], 'cc-tick-walk', `${past.when(r.date)} ${fmt(r.wx[axis.input], axis.unit)}`));
-    for (const [axis, bar] of strips) for (const f of finds) if (Number.isFinite(f.wx[axis.input])) bar.prepend(tickAt(axis, f.wx[axis.input], 'cc-tick-walk', `${past.when(f.date)} ${fmt(f.wx[axis.input], axis.unit)}`));
+    for (const [c, { axis, bar }] of strips) for (const r of [...here, ...finds]) if (reading(r.wx, c) !== null) bar.prepend(tickAt(axis, r.wx[axis.input], 'cc-tick-walk', `${past.when(r.date)} ${c.say(r.wx[axis.input])}`));
     sayTicks(here.length + finds.length > 0);
     const t = tally(list);
     const FIT = { right: 'Right', between: 'In between', wrong: 'Poor' };
@@ -276,28 +330,33 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
       missing.failed ? `Could not look up the weather for ${plural(missing.failed, 'walk')}. Try again with a connection.` : null,
       missing.noPlace ? `${plural(missing.noPlace, 'walk')} left out: no place saved.` : null,
       missing.notOut ? `${plural(missing.notOut, 'walk')} left out: you were not out in this species' hours.` : null,
+      missing.noReading ? `${plural(missing.noReading, 'walk')} left out: no reading for one of these two conditions.` : null,
       missing.noTime ? `${plural(missing.noTime, 'iNaturalist find')} left out: no time on the observation.` : null,
       missing.noWeather ? `${plural(missing.noWeather, 'iNaturalist find')} left out: no public position, or the weather has not been looked up yet.` : null
     ].filter(Boolean).join(' ');
     const lost = gaps ? el('p', { class: 'meta' }, gaps) : null;
     if (!list.length && !finds.length) { walksOut.replaceChildren(lost ?? el('p', {}, 'No walks or finds yet.')); return; }
+    // With nothing known about either side there is no right or wrong to count.
+    const rate = !blank;
+    const dot = (v, on = true) => el('i', { class: 'cc-dot', style: rate && on ? `background: ${shade(v)}` : false, 'aria-hidden': 'true' });
+    const line = (wx) => [...new Set(['tempWindow', drawn.across.input, drawn.up.input, 'rhWindow'])].map(choice).filter(Boolean).map((c) => say(wx, c)).concat(Number.isFinite(wx.gustMax) ? `gusts ${fmt(wx.gustMax, 'km/h')}` : null).filter(Boolean).join(', ');
     const count = (fit) => el('div', { class: `cc-count ${fit}`, 'data-fit': fit }, el('b', {}, String(t[fit])), el('span', {}, FIT[fit]));
     walksOut.replaceChildren(...[
-      t.walks ? el('p', {}, `${plural(t.walks, 'walk')} where we expect it. ${t.found ? `Found on ${t.found}, ${t.foundRight} of them in the right conditions.` : 'Not found yet.'}`) : list.length ? el('p', {}, 'None of your logged walks were at a spot where we expect this animal, so they are not counted.') : null,
-      t.walks ? el('div', { class: 'cc-counts' }, count('right'), count('between'), count('wrong')) : null,
-      rated.length ? el('p', { 'data-finds': '' }, `${plural(rated.length, 'more iNaturalist find')} with no walk logged: ${['right', 'between', 'wrong'].map((k) => [rated.filter((f) => f.fit === k).length, FIT[k].toLowerCase()]).filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(', ')}.`) : null,
+      t.walks ? el('p', {}, `${plural(t.walks, 'walk')} where we expect it. ${t.found ? `Found on ${t.found}${rate ? `, ${t.foundRight} of them in the right conditions` : ''}.` : 'Not found yet.'}`) : list.length ? el('p', {}, 'None of your logged walks were at a spot where we expect this animal, so they are not counted.') : null,
+      t.walks && rate ? el('div', { class: 'cc-counts' }, count('right'), count('between'), count('wrong')) : null,
+      rated.length ? el('p', { 'data-finds': '' }, `${plural(rated.length, 'more iNaturalist find')} with no walk logged${rate ? `: ${['right', 'between', 'wrong'].map((k) => [rated.filter((f) => f.fit === k).length, FIT[k].toLowerCase()]).filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(', ')}` : ''}.`) : null,
       byDay.length ? el('p', { 'data-day-finds': '' }, `${plural(byDay.length, 'iNaturalist find')} by day. The colours are for after dark, so these are shown but not rated.`) : null,
       finds.length ? el('details', { class: 'cc-each' }, el('summary', {}, 'See each iNaturalist find'), el('ul', {}, ...finds.map((f) => el('li', { 'data-find-id': f.id },
-        el('i', { class: 'cc-dot', style: f.day ? false : `background: ${shade(f.v)}`, 'aria-hidden': 'true' }),
+        dot(f.v, !f.day),
         el('div', {}, el('b', {}, el('a', { href: f.url, target: '_blank', rel: 'noopener' }, `${past.when(f.at)}, ${past.clock(f.at)}`)),
-          el('div', { class: 'meta' }, [fmt(f.wx.tempWindow, 'C'), `${fmt(f.wx[m.rain.input], 'mm')} ${rainWord}`, `${fmt(f.wx.rhWindow, '%')} humidity`, `gusts ${fmt(f.wx.gustMax, 'km/h')}`].join(', ')),
-          el('div', { class: 'meta' }, [f.hidden ? 'Position hidden by iNaturalist, so the weather is for the wider area' : f.spot?.id ? `At ${past.spotName(f.spot.id)}` : f.spot?.near ? `Could be ${f.spot.near.map(past.spotName).join(' or ')}` : 'Not at one of our spots', f.day ? 'by day' : `${FIT[f.fit].toLowerCase()} conditions`].join(', '))))))) : null,
+          el('div', { class: 'meta' }, line(f.wx)),
+          el('div', { class: 'meta' }, [f.hidden ? 'Position hidden by iNaturalist, so the weather is for the wider area' : f.spot?.id ? `At ${past.spotName(f.spot.id)}` : f.spot?.near ? `Could be ${f.spot.near.map(past.spotName).join(' or ')}` : 'Not at one of our spots', f.day ? 'by day' : rate ? `${FIT[f.fit].toLowerCase()} conditions` : null].filter(Boolean).join(', '))))))) : null,
       list.length ? el('details', { class: 'cc-each' }, el('summary', {}, 'See each walk'), el('ul', {}, ...list.map((r) => el('li', { 'data-walk': r.id },
-        el('i', { class: 'cc-dot', style: `background: ${shade(r.v)}`, 'aria-hidden': 'true' }),
+        dot(r.v),
         el('div', {}, el('b', {}, `${past.when(r.date)}, ${past.where(r.log)}`),
-          el('div', { class: 'meta' }, [fmt(r.wx.tempWindow, 'C'), `${fmt(r.wx[m.rain.input], 'mm')} ${rainWord}`, `${fmt(r.wx.rhWindow, '%')} humidity`, `gusts ${fmt(r.wx.gustMax, 'km/h')}`].join(', ')),
-          el('div', { class: 'meta' }, [r.how ? `${r.how === 'seen' ? 'Seen' : 'Heard'}${r.inat ? ' (iNaturalist)' : ''}` : r.lives ? 'Not found' : 'Not expected at this spot, so not counted', r.lives ? `${FIT[r.fit].toLowerCase()} conditions` : null, r.findTime ? `weather at the time you found it, ${past.clock(r.findTime)}` : r.timed ? null : 'usual hours used, no times logged'].filter(Boolean).join(', '))))))) : null,
-      el('p', { class: 'meta' }, `Right is ${RIGHT * 100}% of perfect or better on temperature and rain, poor is under ${WRONG * 100}%. Those cut-offs are our own judgement. Weather is modelled for the area, not measured on the track. Finds show where you had luck, not how often you looked.`),
+          el('div', { class: 'meta' }, line(r.wx)),
+          el('div', { class: 'meta' }, [r.how ? `${r.how === 'seen' ? 'Seen' : 'Heard'}${r.inat ? ' (iNaturalist)' : ''}` : r.lives ? 'Not found' : 'Not expected at this spot, so not counted', r.lives && rate ? `${FIT[r.fit].toLowerCase()} conditions` : null, r.findTime ? `weather at the time you found it, ${past.clock(r.findTime)}` : r.timed ? null : 'usual hours used, no times logged'].filter(Boolean).join(', '))))))) : null,
+      el('p', { class: 'meta' }, `${rate ? `Right is ${RIGHT * 100}% of perfect or better on the two conditions picked, poor is under ${WRONG * 100}%. Those cut-offs are our own judgement. ` : ''}Weather is modelled for the area, not measured on the track. Finds show where you had luck, not how often you looked.`),
       lost
     ].filter(Boolean));
   }
@@ -313,7 +372,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
     if (past.on) showWalks();
   }
   return [
-    el('div', { class: 'cc-box' }, el('div', { class: 'cc-head' }, el('div', { class: 'label in-sub' }, `Temperature x rain`), toggle), matrixBox, legend, key, walksOut),
+    el('div', { class: 'cc-box' }, picks, matrixBox, legend, toggle ? el('div', { class: 'cc-head' }, toggle) : null, key, how, walksOut),
     el('details', { class: 'cc-box cc-each-axis' }, el('summary', {}, 'Each condition on its own'), ...rows, tickNote, el('p', { class: 'meta' }, notes))
   ];
 }
@@ -936,26 +995,33 @@ export function renderIntel(root, data, ctx = {}) {
     const spotOf = (log) => data.spots.find((s) => s.id === log.spotId) ?? null;
     const locOf = (log) => log.place ?? spotOf(log)?.location ?? null;
     const usual = { night: groupModels.get(sp.group === 'dusk' ? 'frogs' : sp.group)?.window ?? { start: '20:00', end: '23:00' }, dusk: LOGGED_WINDOW };
+    if (state.pair?.id !== sp.id) state.pair = null; // each animal opens on what matters most to it
+    let looked = null; // looked up once, however often a side of the chart is changed
     return {
       on: state.walksFor === sp.id,
-      onToggle: (on) => { state.walksFor = on ? sp.id : null; },
+      onToggle: (on) => { state.walksFor = on ? sp.id : null; looked = null; },
+      get pair() { return (state.pair ??= { id: sp.id, ...defaultPair(speciesConditions(modelNow(sp.group), sp.id), sp.group) }); },
       where: (log) => log.place?.name || spotName(log.spotId),
       spotName,
       // The clock where the sighting was made, as iNaturalist wrote it.
       clock: (at) => { const [h, m] = at.slice(11, 16).split(':'); return `${h % 12 || 12}:${m}${h < 12 ? 'am' : 'pm'}`; },
       when: (d) => new Date(`${d.slice(0, 10)}T12:00:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }),
       load: async (m) => {
-        const logs = readLogs();
-        const weather = await loadWalkWeather(logs, { locOf, usual, today: localDate(), store });
-        const rows = walkRows(logs, weather, {
-          speciesId: sp.id, dusk: sp.group === 'dusk', rainInput: m.rain.input, valueAt: m.at,
-          listedAt: (log) => Boolean(spotsFor.get(sp.id)?.has(log.spotId))
-        });
+        const lookUp = async () => {
+          const logs = readLogs();
+          const weather = await loadWalkWeather(logs, { locOf, usual, today: localDate(), store });
+          await fillFinds();
+          await ctx.lines?.loadAll(linesLeft());
+          return { logs, weather, finds: myFinds() };
+        };
+        const { logs, weather, finds } = await (looked ??= lookUp());
+        const dusk = sp.group === 'dusk';
+        const chart = { speciesId: sp.id, inputs: [m.across.input, m.up.input], valueAt: m.at };
+        const rows = walkRows(logs, weather, { ...chart, dusk, listedAt: (log) => Boolean(spotsFor.get(sp.id)?.has(log.spotId)) });
         const noPlace = logs.filter((l) => !locOf(l)).length;
-        await fillFinds();
-        await ctx.lines?.loadAll(linesLeft());
-        const all = addFinds(rows, myFinds(), { speciesId: sp.id, rainInput: m.rain.input, valueAt: m.at, fitOf, dayAnimal: sp.group === 'dusk' });
-        return { rows: all.rows, finds: all.finds, missing: { noPlace, failed: logs.length - noPlace - weather.size, notOut: weather.size - rows.length, noTime: all.noTime, noWeather: all.noWeather } };
+        const out = [...weather.values()].filter((w) => w[dusk ? 'dusk' : 'night']).length;
+        const all = addFinds(rows, finds, { ...chart, fitOf, dayAnimal: dusk });
+        return { rows: all.rows, finds: all.finds, missing: { noPlace, failed: logs.length - noPlace - weather.size, notOut: weather.size - out, noReading: Math.max(0, out - rows.length), noTime: all.noTime, noWeather: all.noWeather } };
       }
     };
   }

@@ -398,6 +398,14 @@ The heat map on Today, Plan and the walk review: temperature across, and up the 
 - **Match %** on the chart counts every weather curve, for reptiles also sun or cloud, rain falling and, for the Diamond Python, the day's heat.
 - **Judgement calls.** The order of a species' own curves, and flat below 24 C and past 34 C.
 
+### Any two conditions on an animal's own page (Lucas, 31 Dec 2026)
+
+On the Season tab in Intel each side of the chart is a drop-down (`chartChoices` in `src/scoring/conditions.js`, `conditionsChart` in `src/intel.js`), with walks and finds plotted on whichever two are picked. It opens on temperature and the condition in the table above.
+
+- **Every curve the scores use can be picked**, plus the main conditions with no curve, listed under "Not enough evidence". One of those never changes a colour, and two of them together leave the chart grey with nothing rated. A curve that is flat on purpose (Diamond Python and rain while out) reads "no difference found" instead.
+- **The words** come from the curve: best is within a tenth of the top, and the worst value on the axis is given as a share of the best. Each says whether the curve is the animal's own, its small group's or its whole kind's, and whether it is from records or our estimate (`judgementCall`).
+- **Judgement calls.** Big effect is a condition that alone can cost half or more, medium a fifth or more, small under that. Right and Poor for a walk count only the two conditions picked.
+
 ## Best times (Lucas, 24 Dec 2026)
 
 The chart on Today shows the average of every spot in the chosen radius that passes the filters, not one spot (Lucas, 26 Dec 2026: "best average time for all spots across the day, given the weather forecast"). It scores each spot again for every half hour: day animals from sunrise to 30 minutes after sunset, night animals from an hour before sunset to 1am. With All on, the line is the better of the two. Each point answers "what if the whole 2-hour search were like this moment", so each spot's own points sit on the same scale as its score in the list. Code: `src/scoring/times.js`, `src/scoring/average-times.js`, `src/scoring/night-clock.js`, `src/best-times.js`.

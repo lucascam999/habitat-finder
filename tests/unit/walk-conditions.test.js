@@ -58,7 +58,7 @@ test('only walks where the species lives are counted', () => {
     { id: 'e', date: '2026-01-05', spotId: 's', found: [] }
   ];
   const weather = new Map([['a', wx(10)], ['b', wx(20)], ['c', wx(20)], ['d', wx(15)]]);
-  const o = { speciesId: 'x', rainInput: 'rain72', valueAt: (t) => t / 20 - (t === 15 ? 0.25 : t === 10 ? 0.3 : 0), listedAt: (l) => l.spotId === 's' };
+  const o = { speciesId: 'x', inputs: ['tempWindow', 'rain72'], valueAt: ({ tempWindow: t }) => t / 20 - (t === 15 ? 0.25 : t === 10 ? 0.3 : 0), listedAt: (l) => l.spotId === 's' };
   const rows = walkRows(logs, weather, o);
   assert.deepEqual(rows.map((r) => r.id), ['d', 'c', 'b', 'a']);
   assert.deepEqual(tally(rows), { walks: 3, right: 1, between: 1, wrong: 1, found: 2, foundRight: 1, elsewhere: 1 });
