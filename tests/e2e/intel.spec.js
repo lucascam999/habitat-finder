@@ -1052,3 +1052,26 @@ test('the life list on Me sorts by family and genus and can be searched, with an
   await expect(names).toHaveCount(5);
   await expect(me.locator('.in-top .meta')).toHaveText('5 species: 5 seen, 0 heard only');
 });
+
+test('the Life list button at the top of Intel opens it; the phone\'s back goes from an animal to the life list to Intel', async ({ page }) => {
+  await openIntel(page);
+  const intel = page.locator('#tab-intel');
+  const btn = intel.getByRole('button', { name: /^Life list/ });
+  await expect(btn).toBeInViewport();
+  const n = Number(await btn.locator('b').textContent());
+  expect(n).toBeGreaterThan(0);
+  if (process.env.INTEL_SHOT) await page.screenshot({ path: process.env.INTEL_SHOT });
+  await btn.click();
+  await expect(intel.locator('.in-lifelist .in-row')).toHaveCount(n);
+  await expect(intel.getByRole('group', { name: 'Sort life list' })).toBeVisible();
+  await intel.locator('.in-lifelist [data-species-id]').first().click();
+  await expect(intel.locator('.in-tabs')).toBeVisible();
+  await page.goBack();
+  await expect(intel.locator('.in-lifelist .in-row')).toHaveCount(n);
+  await page.goBack();
+  await expect(btn).toBeVisible();
+  await btn.click();
+  await intel.getByRole('button', { name: 'Back to all species' }).click();
+  await expect(btn).toBeVisible();
+  expect(new URL(page.url()).hash).toBe('');
+});
