@@ -1,0 +1,50 @@
+{
+  "spotId": "woodgrove-ave-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Woodgrove Avenue",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          150.744401,
+          -34.018354
+        ],
+        [
+          150.745766,
+          -34.01857
+        ],
+        [
+          150.747438,
+          -34.019016
+        ],
+        [
+          150.748179,
+          -34.020034
+        ],
+        [
+          150.748818,
+          -34.020949
+        ],
+        [
+          150.750017,
+          -34.021629
+        ],
+        [
+          150.751171,
+          -34.022557
+        ],
+        [
+          150.751234,
+          -34.023913
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

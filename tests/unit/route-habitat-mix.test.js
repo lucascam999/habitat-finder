@@ -12,6 +12,8 @@ const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-c
   'keatings-lagoon-walk',
   // Forest on private and Crown land the map leaves out.
   'lawsons-long-alley',
+  // Bidjigal Reserve's western side: council bushland the map leaves out.
+  'bidjigal-reserve-baulkham-hills',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 

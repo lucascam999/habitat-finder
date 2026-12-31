@@ -1,0 +1,28 @@
+{
+  "id": "camden-council-bushland",
+  "name": "Camden council bushland",
+  "landManager": "Camden Council",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Street parking: keep driveways clear."
+  },
+  "notes": "No opening hours were found for these reserves. That is absence of a stated closure, not written permission, so check signs at each entry.",
+  "sources": [
+    {
+      "url": "https://www.camden.nsw.gov.au/environment/biodiversity/bushland-restoration",
+      "title": "Camden Council: bushland restoration",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2",
+      "title": "NSW planning map: the bush is zoned C2 Environmental Conservation",
+      "checked": "2026-12-31"
+    }
+  ]
+}
