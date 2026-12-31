@@ -1,0 +1,54 @@
+{
+  "id": "mountain-lagoon-side-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "bandy-bandy",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "bar-sided-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.452&lng=150.646&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

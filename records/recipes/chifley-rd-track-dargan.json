@@ -1,0 +1,38 @@
+{
+  "spotId": "chifley-rd-track-dargan",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Chifley Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.239583,
+          -33.47332
+        ],
+        [
+          150.240686,
+          -33.475429
+        ],
+        [
+          150.244079,
+          -33.477528
+        ],
+        [
+          150.245165,
+          -33.479254
+        ],
+        [
+          150.245563,
+          -33.481828
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

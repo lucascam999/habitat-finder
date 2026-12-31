@@ -1,0 +1,54 @@
+{
+  "spotId": "pony-express",
+  "options": [
+    {
+      "id": "track",
+      "label": "Pony Express",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          150.150968,
+          -33.512046
+        ],
+        [
+          150.151369,
+          -33.510752
+        ],
+        [
+          150.151369,
+          -33.509599
+        ],
+        [
+          150.151969,
+          -33.508511
+        ],
+        [
+          150.152787,
+          -33.507582
+        ],
+        [
+          150.152878,
+          -33.506316
+        ],
+        [
+          150.153712,
+          -33.50512
+        ],
+        [
+          150.153956,
+          -33.503866
+        ],
+        [
+          150.154002,
+          -33.502686
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}
