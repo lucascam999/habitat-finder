@@ -10,6 +10,8 @@ const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-c
   'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee',
   // Paperbark forest on land beside the park that the map leaves out.
   'keatings-lagoon-walk',
+  // Forest on private and Crown land the map leaves out.
+  'lawsons-long-alley',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 
