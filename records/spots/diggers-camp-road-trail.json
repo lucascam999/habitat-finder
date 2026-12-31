@@ -1,0 +1,291 @@
+{
+  "id": "diggers-camp-road-trail",
+  "name": "Diggers Camp Road trail",
+  "suburb": "Diggers Camp",
+  "subareaId": "yuraygir-np",
+  "location": {
+    "lat": -29.829,
+    "lng": 153.284,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Diggers Camp Road at the trail",
+    "lat": -29.82758,
+    "lng": 153.28285,
+    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail clear.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-31"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "yuraygir-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Trail off Diggers Camp Road",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/yuraygir-national-park-state-conservation-area-plan-of-management-030808.pdf",
+      "title": "NPWS plan of management: management trails may be used for walking without specific approval",
+      "checked": "2026-12-29"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-29"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-29.829&lng=153.284&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-29"
+    },
+    "radiusKm": 3,
+    "allTime": 78,
+    "last90Days": 6,
+    "checked": "2026-12-29"
+  },
+  "zones": [
+    {
+      "name": "Heath beside the trail",
+      "habitat": "heath-rock",
+      "targets": [
+        {
+          "speciesId": "wallum-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sand-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creeks and swampy ground",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wallum-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dusky-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wallum-sedge-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whirring-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-and-golden-bell-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "scarlet-sided-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "rough-scaled-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 0.8,
+    "ascentM": 13,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Listen and look for frogs at creek crossings, gullies and wet ground beside the trail.",
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Side trails look alike: follow the map line",
+    "Boggy after rain",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-29",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/yuraygir-national-park-state-conservation-area-plan-of-management-030808.pdf",
+        "title": "NPWS plan of management: management trails may be used for walking without specific approval",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/yuraygir-national-park/visitor-info",
+        "title": "NPWS: Yuraygir National Park visitor info",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-29"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-29.829&lng=153.284&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-29"
+      }
+    ]
+  }
+}
