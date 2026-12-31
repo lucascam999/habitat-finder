@@ -43,6 +43,52 @@
    ],
    "return": "same-way",
    "source": "osm"
+  },
+  {
+   "id": "further",
+   "label": "The other way from the start",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "A different track from the same start, 0.5 km each way of the same bush, then back the same way.",
+   "waypoints": [
+    [
+     151.13458,
+     -33.81556
+    ],
+    [
+     151.1351,
+     -33.81401
+    ],
+    [
+     151.13642,
+     -33.81451
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
+  },
+  {
+   "id": "further2",
+   "label": "Further along the track",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "x",
+   "waypoints": [
+    [
+     151.13458,
+     -33.81556
+    ],
+    [
+     151.1351,
+     -33.81401
+    ],
+    [
+     151.13642,
+     -33.81451
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
  ],
  "noBestHabitat": true

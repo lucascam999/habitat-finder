@@ -57,6 +57,38 @@
    "cutAtM": 1200,
    "source": "osm",
    "allowOffBushland": "The first 144 m crosses the small council reserve at the end of Pamela Avenue, zoned public recreation (RE1), where the published walk starts."
+  },
+  {
+   "id": "further",
+   "label": "The other way from the start",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "A different track from the same start, 0.7 km each way of the same bush, then back the same way.",
+   "waypoints": [
+    [
+     151.05824,
+     -33.97638
+    ],
+    [
+     151.0581,
+     -33.97853
+    ],
+    [
+     151.05738,
+     -33.97975
+    ],
+    [
+     151.05587,
+     -33.98037
+    ],
+    [
+     151.05428,
+     -33.98002
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way",
+   "allowOffBushland": "The NSW planning map zones the reserve public recreation land. The short link at the street crosses one lot."
   }
  ],
  "noBestHabitat": true

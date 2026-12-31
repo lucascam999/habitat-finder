@@ -60,6 +60,34 @@
    "return": "same-way",
    "source": "osm",
    "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+  },
+  {
+   "id": "further",
+   "label": "Further along the track",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+   "waypoints": [
+    [
+     151.22623,
+     -33.73891
+    ],
+    [
+     151.2267,
+     -33.73792
+    ],
+    [
+     151.2258,
+     -33.7369
+    ],
+    [
+     151.22541,
+     -33.73598
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way",
+   "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
   }
  ],
  "noBestHabitat": true

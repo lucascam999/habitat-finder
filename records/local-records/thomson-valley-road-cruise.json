@@ -1,6 +1,6 @@
 {
   "id": "thomson-valley-road-cruise",
-  "asOf": "2026-12-29",
+  "asOf": "2027-01-01",
   "radiusKm": 3,
   "herpTotal": 12,
   "species": [
@@ -37,7 +37,8 @@
     {
       "id": "water-dragon",
       "allTime": 4,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     }
   ],
   "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.85&lng=146.374&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
