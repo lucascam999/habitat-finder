@@ -17,6 +17,8 @@ const BLANK = new Set(['ration-point-turon-river-sofala', 'castlereagh-reserve-c
   // Council reserves in western Sydney the map leaves out.
   'morreau-reserve', 'morreau-reserve-church-st', 'nurragingy-reserve', 'nurragingy-reserve-doonside',
   'western-sydney-parklands-track',
+  // Heath above Killcare Heights the map leaves out.
+  'baden-st-track-killcare-heights',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 
