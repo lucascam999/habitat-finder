@@ -5,6 +5,8 @@ import { test, expect } from '@playwright/test';
 import { fakeForecastBody } from './fake-forecast.js';
 import { build } from '../../scripts/packs/build.mjs';
 import { madeUpMap } from './made-up-map.js';
+import { areasNear } from '../../src/packs.js';
+import { START } from '../../src/spot-filter.js';
 
 // A downloaded state, with the app's real data and a real service worker.
 test.use({ serviceWorkers: 'allow' });
@@ -52,8 +54,8 @@ async function setUp(context, page, world = {}) {
   return errors;
 }
 const walks = JSON.parse(readFileSync('data/routes-light.json')).routes.filter((r) => r.options[0]?.mode === 'walk').map((r) => r.id);
-/** Every area fits on a phone today, so it keeps them all. */
-const near = () => list.areas.flatMap((a) => a.parts);
+/** The areas nearest to where the app starts, as many as a phone keeps. */
+const near = () => areasNear(list.areas, { from: START }).flatMap((a) => a.parts);
 const parts = (page) => page.evaluate(async () => (await caches.has('hf-pack-v1') ? (await (await caches.open('hf-pack-v1')).keys()).length : 0));
 
 test('offline map: download NSW, open with no signal, then remove it', async ({ page, context }) => {
