@@ -1,0 +1,132 @@
+{
+  "id": "wattamolla-road-cruise",
+  "name": "Wattamolla Road cruise",
+  "suburb": "Wattamolla",
+  "subareaId": "royal-np-coast",
+  "location": {
+    "lat": -34.137,
+    "lng": 151.096,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Wattamolla car park, end of the road",
+    "lat": -34.13757,
+    "lng": 151.1142,
+    "note": "Car park inside the park gate. It fills up on summer days.",
+    "nightGate": {
+      "status": "locks",
+      "why": "The road is behind a gate that locks when the park shuts at 8:30pm."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "royal-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Wattamolla Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+      "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.137&lng=151.096&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 516,
+    "last90Days": 38,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Heath beside the road",
+      "habitat": "heath-rock",
+      "targets": []
+    },
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 6.4,
+    "ascentM": 126,
+    "surface": "Sealed park road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still morning or late afternoon, when reptiles bask on or beside the road.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Busy with beach traffic on summer days",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+        "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+        "title": "NPWS: Royal and Heathcote plan of management",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.137&lng=151.096&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "gated",
+    "note": "Wattamolla Road runs inside Royal National Park, which is open 7am to 8:30pm. A gate is mapped at the turnoff. Cruise it only while the park is open.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+      "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+      "checked": "2026-12-31"
+    }
+  },
+  "openHoursOnly": {
+    "reason": "park-closes",
+    "outByMinutes": 15,
+    "backupSpotId": "sir-bertram-stevens-drive-night-cruise",
+    "note": "The park shuts at 8:30pm and the gate on this road locks: have the car out by 8:15pm."
+  }
+}

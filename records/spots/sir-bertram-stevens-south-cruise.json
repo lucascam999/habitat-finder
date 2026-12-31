@@ -1,0 +1,131 @@
+{
+  "id": "sir-bertram-stevens-south-cruise",
+  "name": "Sir Bertram Stevens south cruise",
+  "suburb": "Garie",
+  "subareaId": "royal-np-hacking-valley",
+  "location": {
+    "lat": -34.162,
+    "lng": 151.033,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Car park at the Garie Road turnoff",
+    "lat": -34.17055,
+    "lng": 151.05052,
+    "note": "Roadside car park where Garie Road leaves Sir Bertram Stevens Drive. Start and finish the drive here.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "royal-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Sir Bertram Stevens Drive",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+      "title": "NPWS: Royal and Heathcote plan of management",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.162&lng=151.033&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 262,
+    "last90Days": 20,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    },
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": []
+    },
+    {
+      "name": "Heath beside the road",
+      "habitat": "heath-rock",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 8.6,
+    "ascentM": 222,
+    "surface": "Sealed public road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after a hot day or after rain.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Winding road, signed up to 80 km/h in places: pull right off before you stop",
+    "Fog on the ridge",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+        "title": "NPWS: Royal and Heathcote plan of management",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+        "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.162&lng=151.033&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "The through road from Waterfall to the coast. No locked gate is mapped on this section. The park itself closes at 8:30pm, so stay on the road.",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/royal-heathcote-national-parks-garawarra-plan-of-management-220657.pdf",
+      "title": "NPWS: Royal and Heathcote plan of management",
+      "checked": "2026-12-31"
+    }
+  }
+}

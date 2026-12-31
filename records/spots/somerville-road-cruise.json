@@ -1,0 +1,133 @@
+{
+  "id": "somerville-road-cruise",
+  "name": "Somerville Road cruise",
+  "suburb": "Hornsby Heights",
+  "subareaId": "berowra-valley-hornsby",
+  "location": {
+    "lat": -33.631,
+    "lng": 151.118,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Crosslands Reserve car park",
+    "lat": -33.62789,
+    "lng": 151.10977,
+    "note": "Reserve car park at the bottom, inside the gate.",
+    "nightGate": {
+      "status": "locks",
+      "why": "Hornsby Council locks the reserve gate at 7:30pm in daylight saving and 5pm the rest of the year."
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "crosslands-reserve-somerville-road",
+  "route": {
+    "kind": "public-road",
+    "name": "Somerville Road",
+    "source": {
+      "url": "https://www.hornsby.nsw.gov.au/lifestyle/sports-and-recreation/parks-and-playgrounds/crosslands-reserve",
+      "title": "Hornsby Shire Council: Crosslands Reserve, Somerville Road, gate closes 7:30pm in daylight saving, 5pm the rest of the year",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "Hornsby Shire Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.631&lng=151.118&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 460,
+    "last90Days": 41,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": []
+    },
+    {
+      "name": "Creeks and swampy ground",
+      "habitat": "wetland-creek",
+      "targets": []
+    },
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 4.0,
+    "ascentM": 155,
+    "surface": "Sealed, narrow and winding"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still morning or late afternoon, when reptiles bask on or beside the road.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Narrow, steep road with blind bends",
+    "The council shuts it on days of very high fire danger and in floods",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.hornsby.nsw.gov.au/lifestyle/sports-and-recreation/parks-and-playgrounds/crosslands-reserve",
+        "title": "Hornsby Shire Council: Crosslands Reserve, Somerville Road, gate closes 7:30pm in daylight saving, 5pm the rest of the year",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.631&lng=151.118&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "gated",
+    "note": "Hornsby Shire Council shuts the reserve gate at 7:30pm in daylight saving and 5pm the rest of the year.",
+    "source": {
+      "url": "https://www.hornsby.nsw.gov.au/lifestyle/sports-and-recreation/parks-and-playgrounds/crosslands-reserve",
+      "title": "Hornsby Shire Council: Crosslands Reserve, Somerville Road, gate closes 7:30pm in daylight saving, 5pm the rest of the year",
+      "checked": "2026-12-31"
+    }
+  },
+  "openHoursOnly": {
+    "reason": "vehicle-gate",
+    "outByMinutes": 15,
+    "backupSpotId": "crosslands-road-walk-hornsby-heights",
+    "note": "The council locks the gate at 7:30pm in daylight saving and 5pm the rest of the year: have the car out 15 minutes before."
+  }
+}
