@@ -1,0 +1,50 @@
+{
+    "spotId": "watagan-forest-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Watagan Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.336985,
+            -33.108788
+          ],
+          [
+            151.331141,
+            -33.108917
+          ],
+          [
+            151.330064,
+            -33.109589
+          ],
+          [
+            151.328966,
+            -33.107281
+          ],
+          [
+            151.327309,
+            -33.105238
+          ],
+          [
+            151.321122,
+            -33.105008
+          ],
+          [
+            151.320978,
+            -33.103669
+          ],
+          [
+            151.318857,
+            -33.100322
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

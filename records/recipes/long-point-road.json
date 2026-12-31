@@ -1,0 +1,54 @@
+{
+    "spotId": "long-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Long Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.277766,
+            -33.113727
+          ],
+          [
+            151.278297,
+            -33.11505
+          ],
+          [
+            151.282929,
+            -33.118745
+          ],
+          [
+            151.284733,
+            -33.119192
+          ],
+          [
+            151.286134,
+            -33.119235
+          ],
+          [
+            151.287946,
+            -33.119875
+          ],
+          [
+            151.292381,
+            -33.120521
+          ],
+          [
+            151.292789,
+            -33.121672
+          ],
+          [
+            151.294154,
+            -33.122648
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

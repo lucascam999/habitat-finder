@@ -1,0 +1,46 @@
+{
+    "spotId": "cut-rock-fire-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Cut Rock Fire Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.379098,
+            -33.103139
+          ],
+          [
+            151.381176,
+            -33.101422
+          ],
+          [
+            151.382142,
+            -33.100294
+          ],
+          [
+            151.382319,
+            -33.099278
+          ],
+          [
+            151.383325,
+            -33.098304
+          ],
+          [
+            151.38883,
+            -33.089446
+          ],
+          [
+            151.39181,
+            -33.084808
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

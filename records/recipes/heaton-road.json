@@ -1,0 +1,58 @@
+{
+  "spotId": "heaton-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Heaton Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.445556,
+          -32.993606
+        ],
+        [
+          151.446717,
+          -32.993063
+        ],
+        [
+          151.448621,
+          -32.990478
+        ],
+        [
+          151.449633,
+          -32.989659
+        ],
+        [
+          151.451631,
+          -32.987293
+        ],
+        [
+          151.452429,
+          -32.986057
+        ],
+        [
+          151.453377,
+          -32.984605
+        ],
+        [
+          151.45448,
+          -32.984197
+        ],
+        [
+          151.453846,
+          -32.983553
+        ],
+        [
+          151.447927,
+          -32.982821
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,38 @@
+{
+    "spotId": "wyong-river-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Beavans Ridge Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.287515,
+            -33.099018
+          ],
+          [
+            151.292194,
+            -33.099782
+          ],
+          [
+            151.294617,
+            -33.101678
+          ],
+          [
+            151.295383,
+            -33.102771
+          ],
+          [
+            151.299046,
+            -33.10525
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,34 @@
+{
+    "spotId": "mccormicks-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "McCormicks Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.331723,
+            -33.065052
+          ],
+          [
+            151.32567,
+            -33.066778
+          ],
+          [
+            151.321196,
+            -33.066585
+          ],
+          [
+            151.318163,
+            -33.06656
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,46 @@
+{
+    "spotId": "gwandalan-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bush track at Gwandalan",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            151.589121,
+            -33.147918
+          ],
+          [
+            151.588721,
+            -33.148315
+          ],
+          [
+            151.588219,
+            -33.148809
+          ],
+          [
+            151.587764,
+            -33.149261
+          ],
+          [
+            151.587702,
+            -33.149771
+          ],
+          [
+            151.587599,
+            -33.150276
+          ],
+          [
+            151.587338,
+            -33.150771
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

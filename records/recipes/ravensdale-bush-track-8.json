@@ -1,0 +1,42 @@
+{
+    "spotId": "ravensdale-bush-track-8",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Watagan Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.342658,
+            -33.121459
+          ],
+          [
+            151.343225,
+            -33.120486
+          ],
+          [
+            151.344039,
+            -33.11949
+          ],
+          [
+            151.34597,
+            -33.117491
+          ],
+          [
+            151.346958,
+            -33.116513
+          ],
+          [
+            151.348014,
+            -33.115626
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

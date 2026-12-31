@@ -1,0 +1,38 @@
+{
+  "spotId": "olney-bush-track-3",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Walkers Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.297797,
+          -33.052679
+        ],
+        [
+          151.296972,
+          -33.051872
+        ],
+        [
+          151.297771,
+          -33.051477
+        ],
+        [
+          151.298447,
+          -33.049417
+        ],
+        [
+          151.297955,
+          -33.048472
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

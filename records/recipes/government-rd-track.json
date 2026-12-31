@@ -1,0 +1,46 @@
+{
+    "spotId": "government-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Government Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.608108,
+            -33.130199
+          ],
+          [
+            151.608451,
+            -33.129845
+          ],
+          [
+            151.608824,
+            -33.12955
+          ],
+          [
+            151.609302,
+            -33.129243
+          ],
+          [
+            151.609802,
+            -33.128585
+          ],
+          [
+            151.610277,
+            -33.128378
+          ],
+          [
+            151.610416,
+            -33.128109
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

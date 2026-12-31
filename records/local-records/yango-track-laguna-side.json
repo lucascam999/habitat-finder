@@ -1,0 +1,29 @@
+{
+  "id": "yango-track-laguna-side",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "heath-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-death-adder",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.014&lng=151.044&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

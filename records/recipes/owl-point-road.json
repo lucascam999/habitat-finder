@@ -1,0 +1,42 @@
+{
+    "spotId": "owl-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Owl Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.262104,
+            -33.091027
+          ],
+          [
+            151.262107,
+            -33.090891
+          ],
+          [
+            151.262094,
+            -33.090602
+          ],
+          [
+            151.261737,
+            -33.090285
+          ],
+          [
+            151.261445,
+            -33.089888
+          ],
+          [
+            151.261088,
+            -33.089687
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

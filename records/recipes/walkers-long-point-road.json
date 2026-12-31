@@ -1,0 +1,46 @@
+{
+    "spotId": "walkers-long-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Walkers Long Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.266441,
+            -33.067799
+          ],
+          [
+            151.267844,
+            -33.067179
+          ],
+          [
+            151.269051,
+            -33.067898
+          ],
+          [
+            151.271472,
+            -33.071636
+          ],
+          [
+            151.275372,
+            -33.078725
+          ],
+          [
+            151.275609,
+            -33.080165
+          ],
+          [
+            151.272548,
+            -33.083135
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as State Forest land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

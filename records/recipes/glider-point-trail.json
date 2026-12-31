@@ -1,0 +1,46 @@
+{
+    "spotId": "glider-point-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Glider Point Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.220405,
+            -33.068692
+          ],
+          [
+            151.218619,
+            -33.068885
+          ],
+          [
+            151.217191,
+            -33.069034
+          ],
+          [
+            151.214189,
+            -33.068457
+          ],
+          [
+            151.21225,
+            -33.071506
+          ],
+          [
+            151.210498,
+            -33.069217
+          ],
+          [
+            151.204012,
+            -33.067551
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

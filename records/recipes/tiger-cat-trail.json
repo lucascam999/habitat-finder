@@ -1,0 +1,42 @@
+{
+    "spotId": "tiger-cat-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Tiger Cat Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.238107,
+            -33.057765
+          ],
+          [
+            151.234511,
+            -33.049697
+          ],
+          [
+            151.233246,
+            -33.048997
+          ],
+          [
+            151.231919,
+            -33.048243
+          ],
+          [
+            151.224037,
+            -33.04872
+          ],
+          [
+            151.223909,
+            -33.049813
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

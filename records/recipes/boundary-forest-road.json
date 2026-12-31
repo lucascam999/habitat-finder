@@ -1,0 +1,58 @@
+{
+    "spotId": "boundary-forest-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Boundary Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.393387,
+            -33.136503
+          ],
+          [
+            151.390204,
+            -33.136006
+          ],
+          [
+            151.388157,
+            -33.134123
+          ],
+          [
+            151.387551,
+            -33.132868
+          ],
+          [
+            151.38715,
+            -33.130463
+          ],
+          [
+            151.388389,
+            -33.129588
+          ],
+          [
+            151.391341,
+            -33.130043
+          ],
+          [
+            151.396116,
+            -33.129314
+          ],
+          [
+            151.400727,
+            -33.128403
+          ],
+          [
+            151.402203,
+            -33.128513
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

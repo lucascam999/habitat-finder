@@ -25,6 +25,8 @@ const BLANK = new Set(['ration-point-turon-river-sofala', 'government-road-track
   'mount-annan-garden-woodland-loop', 'palm-grove-landcare-track', 'palm-grove-highway-track',
   // A reed swamp by the Hawkesbury the map leaves out.
   'river-rd-swamp-track-leets-vale',
+  // Bush at Hill Top and beside Wirrimbirra Road the state map leaves out.
+  'wilson-drive-track', 'wirrimbirra-road',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 

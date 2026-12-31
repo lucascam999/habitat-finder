@@ -1,0 +1,42 @@
+{
+    "spotId": "creek-rd-martinsville",
+    "options": [
+      {
+        "id": "track",
+        "label": "Creek Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.333267,
+            -33.058296
+          ],
+          [
+            151.331938,
+            -33.058003
+          ],
+          [
+            151.330281,
+            -33.058053
+          ],
+          [
+            151.326557,
+            -33.054894
+          ],
+          [
+            151.325369,
+            -33.054399
+          ],
+          [
+            151.325354,
+            -33.053323
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

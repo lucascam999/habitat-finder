@@ -1,0 +1,34 @@
+{
+    "spotId": "kingtree-ridge-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kingtree Ridge Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.25427,
+            -33.101153
+          ],
+          [
+            151.255679,
+            -33.101926
+          ],
+          [
+            151.257668,
+            -33.108357
+          ],
+          [
+            151.258181,
+            -33.116116
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

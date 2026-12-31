@@ -1,0 +1,70 @@
+{
+  "spotId": "trig-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Trig Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.248438,
+          -32.984207
+        ],
+        [
+          151.247138,
+          -32.984877
+        ],
+        [
+          151.246982,
+          -32.986195
+        ],
+        [
+          151.246309,
+          -32.987366
+        ],
+        [
+          151.244941,
+          -32.987969
+        ],
+        [
+          151.243426,
+          -32.988238
+        ],
+        [
+          151.242278,
+          -32.988922
+        ],
+        [
+          151.241046,
+          -32.991195
+        ],
+        [
+          151.240229,
+          -32.99226
+        ],
+        [
+          151.239274,
+          -32.994677
+        ],
+        [
+          151.239333,
+          -32.997318
+        ],
+        [
+          151.237933,
+          -33.001133
+        ],
+        [
+          151.236594,
+          -33.00171
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

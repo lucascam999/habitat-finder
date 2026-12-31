@@ -1,0 +1,46 @@
+{
+  "spotId": "soapy-flat-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Soapy Flat Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.334781,
+          -34.385165
+        ],
+        [
+          150.333797,
+          -34.38528
+        ],
+        [
+          150.333057,
+          -34.384952
+        ],
+        [
+          150.332399,
+          -34.384664
+        ],
+        [
+          150.331647,
+          -34.38513
+        ],
+        [
+          150.330789,
+          -34.385062
+        ],
+        [
+          150.329735,
+          -34.385063
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

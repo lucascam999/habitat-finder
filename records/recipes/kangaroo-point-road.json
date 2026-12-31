@@ -1,0 +1,38 @@
+{
+    "spotId": "kangaroo-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kangaroo Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.259649,
+            -33.057049
+          ],
+          [
+            151.254787,
+            -33.070418
+          ],
+          [
+            151.254264,
+            -33.073416
+          ],
+          [
+            151.251609,
+            -33.072027
+          ],
+          [
+            151.251115,
+            -33.070835
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

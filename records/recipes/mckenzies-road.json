@@ -1,0 +1,38 @@
+{
+    "spotId": "mckenzies-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "McKenzies Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.361414,
+            -33.091476
+          ],
+          [
+            151.359285,
+            -33.085842
+          ],
+          [
+            151.354688,
+            -33.086275
+          ],
+          [
+            151.347726,
+            -33.089155
+          ],
+          [
+            151.346733,
+            -33.090275
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,54 @@
+{
+  "spotId": "reservoir-trail-awaba",
+  "options": [
+    {
+      "id": "track",
+      "label": "Reservoir Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.541562,
+          -33.023251
+        ],
+        [
+          151.544593,
+          -33.022724
+        ],
+        [
+          151.546101,
+          -33.022405
+        ],
+        [
+          151.547426,
+          -33.022603
+        ],
+        [
+          151.548783,
+          -33.021681
+        ],
+        [
+          151.549545,
+          -33.020686
+        ],
+        [
+          151.550323,
+          -33.019701
+        ],
+        [
+          151.551556,
+          -33.01833
+        ],
+        [
+          151.552661,
+          -33.018096
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,46 @@
+{
+  "spotId": "reserve-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Reserve Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.607884,
+          -33.078237
+        ],
+        [
+          151.608136,
+          -33.076926
+        ],
+        [
+          151.608001,
+          -33.07595
+        ],
+        [
+          151.606657,
+          -33.076378
+        ],
+        [
+          151.605036,
+          -33.075736
+        ],
+        [
+          151.605802,
+          -33.074264
+        ],
+        [
+          151.607163,
+          -33.074131
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

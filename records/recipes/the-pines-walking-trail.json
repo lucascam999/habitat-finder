@@ -1,0 +1,54 @@
+{
+    "spotId": "the-pines-walking-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "The Pines Walking Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.335187,
+            -33.070836
+          ],
+          [
+            151.335514,
+            -33.066183
+          ],
+          [
+            151.336112,
+            -33.065116
+          ],
+          [
+            151.336976,
+            -33.063888
+          ],
+          [
+            151.338085,
+            -33.063153
+          ],
+          [
+            151.338898,
+            -33.06225
+          ],
+          [
+            151.339459,
+            -33.063249
+          ],
+          [
+            151.339571,
+            -33.064426
+          ],
+          [
+            151.338109,
+            -33.064569
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

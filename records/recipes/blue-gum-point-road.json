@@ -1,0 +1,42 @@
+{
+    "spotId": "blue-gum-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Blue Gum Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.337714,
+            -33.103239
+          ],
+          [
+            151.336698,
+            -33.103359
+          ],
+          [
+            151.335368,
+            -33.103314
+          ],
+          [
+            151.333361,
+            -33.102793
+          ],
+          [
+            151.332353,
+            -33.102173
+          ],
+          [
+            151.331387,
+            -33.101588
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

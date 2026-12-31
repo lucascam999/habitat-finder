@@ -1,0 +1,38 @@
+{
+    "spotId": "magpie-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Magpie Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.281543,
+            -33.127599
+          ],
+          [
+            151.281558,
+            -33.127905
+          ],
+          [
+            151.281184,
+            -33.12828
+          ],
+          [
+            151.280483,
+            -33.128855
+          ],
+          [
+            151.279766,
+            -33.129168
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

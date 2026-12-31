@@ -1,0 +1,50 @@
+{
+  "spotId": "mt-faulk-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mount Faulk Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.455607,
+          -33.025925
+        ],
+        [
+          151.45407,
+          -33.028393
+        ],
+        [
+          151.453591,
+          -33.029619
+        ],
+        [
+          151.453657,
+          -33.03097
+        ],
+        [
+          151.454174,
+          -33.03232
+        ],
+        [
+          151.455735,
+          -33.03295
+        ],
+        [
+          151.457045,
+          -33.033689
+        ],
+        [
+          151.458573,
+          -33.033913
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

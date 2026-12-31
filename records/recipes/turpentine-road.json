@@ -1,0 +1,46 @@
+{
+  "spotId": "turpentine-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Turpentine Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.254961,
+          -32.989463
+        ],
+        [
+          151.254493,
+          -32.990083
+        ],
+        [
+          151.253173,
+          -32.99051
+        ],
+        [
+          151.2524,
+          -32.990717
+        ],
+        [
+          151.252476,
+          -32.991424
+        ],
+        [
+          151.25203,
+          -32.992148
+        ],
+        [
+          151.251078,
+          -32.992649
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

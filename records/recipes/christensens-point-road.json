@@ -1,0 +1,38 @@
+{
+    "spotId": "christensens-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Christensens Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.283822,
+            -33.134708
+          ],
+          [
+            151.273879,
+            -33.137925
+          ],
+          [
+            151.272366,
+            -33.137634
+          ],
+          [
+            151.271218,
+            -33.137251
+          ],
+          [
+            151.271619,
+            -33.136413
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

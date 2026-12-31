@@ -1,0 +1,42 @@
+{
+    "spotId": "wirrimbirra-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Wirrimbirra Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.22222,
+            -33.133944
+          ],
+          [
+            151.223526,
+            -33.136186
+          ],
+          [
+            151.224004,
+            -33.137315
+          ],
+          [
+            151.224706,
+            -33.138308
+          ],
+          [
+            151.224559,
+            -33.13964
+          ],
+          [
+            151.22487,
+            -33.140965
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }
