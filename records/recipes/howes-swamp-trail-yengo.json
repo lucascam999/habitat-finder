@@ -1,61 +1,124 @@
 {
- "spotId": "howes-swamp-trail-yengo",
- "options": [
-  {
-   "id": "track",
-   "label": "Howes Swamp Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "East through low sandy woodland from Putty Road, back the same way.",
-   "waypoints": [
-    [
-     150.691661,
-     -33.129539
-    ],
-    [
-     150.693241,
-     -33.129529
-    ],
-    [
-     150.69588,
-     -33.130297
-    ],
-    [
-     150.697924,
-     -33.130225
-    ],
-    [
-     150.700086,
-     -33.129789
-    ],
-    [
-     150.702296,
-     -33.129722
-    ],
-    [
-     150.703916,
-     -33.129484
-    ],
-    [
-     150.7053,
-     -33.128208
-    ],
-    [
-     150.707532,
-     -33.128126
-    ],
-    [
-     150.70908,
-     -33.127544
-    ],
-    [
-     150.710362,
-     -33.127023
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "howes-swamp-trail-yengo",
+  "options": [
+    {
+      "id": "track",
+      "label": "Howes Swamp Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "East through low sandy woodland from Putty Road, back the same way.",
+      "waypoints": [
+        [
+          150.691661,
+          -33.129539
+        ],
+        [
+          150.693241,
+          -33.129529
+        ],
+        [
+          150.69588,
+          -33.130297
+        ],
+        [
+          150.697924,
+          -33.130225
+        ],
+        [
+          150.700086,
+          -33.129789
+        ],
+        [
+          150.702296,
+          -33.129722
+        ],
+        [
+          150.703916,
+          -33.129484
+        ],
+        [
+          150.7053,
+          -33.128208
+        ],
+        [
+          150.707532,
+          -33.128126
+        ],
+        [
+          150.70908,
+          -33.127544
+        ],
+        [
+          150.710362,
+          -33.127023
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Howes Swamp Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.69166,
+          -33.12954
+        ],
+        [
+          150.69389,
+          -33.12943
+        ],
+        [
+          150.69588,
+          -33.1303
+        ],
+        [
+          150.69792,
+          -33.13023
+        ],
+        [
+          150.70068,
+          -33.1297
+        ],
+        [
+          150.70354,
+          -33.12966
+        ],
+        [
+          150.7053,
+          -33.12821
+        ],
+        [
+          150.70753,
+          -33.12813
+        ],
+        [
+          150.70924,
+          -33.1273
+        ],
+        [
+          150.71036,
+          -33.12702
+        ],
+        [
+          150.7125,
+          -33.12794
+        ],
+        [
+          150.71432,
+          -33.12804
+        ],
+        [
+          150.71581,
+          -33.12829
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,33 +1,88 @@
 {
- "spotId": "pile-road",
- "options": [
-  {
-   "id": "track",
-   "label": "Pile Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.384125,
-     -33.008948
-    ],
-    [
-     151.38372,
-     -33.01026
-    ],
-    [
-     151.38276,
-     -33.011291
-    ],
-    [
-     151.371002,
-     -33.010714
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "pile-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Pile Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.384125,
+          -33.008948
+        ],
+        [
+          151.38372,
+          -33.01026
+        ],
+        [
+          151.38276,
+          -33.011291
+        ],
+        [
+          151.371002,
+          -33.010714
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Pile Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.38413,
+          -33.00895
+        ],
+        [
+          151.38276,
+          -33.011291
+        ],
+        [
+          151.38078,
+          -33.011851
+        ],
+        [
+          151.378633,
+          -33.011221
+        ],
+        [
+          151.376548,
+          -33.010732
+        ],
+        [
+          151.37415,
+          -33.011501
+        ],
+        [
+          151.37194,
+          -33.011448
+        ],
+        [
+          151.371002,
+          -33.010714
+        ],
+        [
+          151.366666,
+          -33.006903
+        ],
+        [
+          151.366291,
+          -33.005714
+        ],
+        [
+          151.365373,
+          -33.004525
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

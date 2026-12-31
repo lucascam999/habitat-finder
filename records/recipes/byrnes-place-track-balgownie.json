@@ -60,6 +60,62 @@
       "return": "same-way",
       "source": "osm",
       "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.881082,
+          -34.381732
+        ],
+        [
+          150.880628,
+          -34.380876
+        ],
+        [
+          150.879229,
+          -34.380626
+        ],
+        [
+          150.877876,
+          -34.380367
+        ],
+        [
+          150.876169,
+          -34.380467
+        ],
+        [
+          150.874658,
+          -34.380505
+        ],
+        [
+          150.873938,
+          -34.379442
+        ],
+        [
+          150.872754,
+          -34.379343
+        ],
+        [
+          150.86642,
+          -34.37806
+        ],
+        [
+          150.86472,
+          -34.38004
+        ],
+        [
+          150.8632,
+          -34.38214
+        ]
+      ],
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land.",
+      "source": "osm"
     }
   ],
   "noBestHabitat": true

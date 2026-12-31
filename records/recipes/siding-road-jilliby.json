@@ -1,29 +1,80 @@
 {
- "spotId": "siding-road-jilliby",
- "options": [
-  {
-   "id": "track",
-   "label": "Siding Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.317913,
-     -33.197753
-    ],
-    [
-     151.317589,
-     -33.198948
-    ],
-    [
-     151.300233,
-     -33.199107
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "siding-road-jilliby",
+  "options": [
+    {
+      "id": "track",
+      "label": "Siding Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.317913,
+          -33.197753
+        ],
+        [
+          151.317589,
+          -33.198948
+        ],
+        [
+          151.300233,
+          -33.199107
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Siding Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.31791,
+          -33.19775
+        ],
+        [
+          151.317024,
+          -33.199204
+        ],
+        [
+          151.313944,
+          -33.197436
+        ],
+        [
+          151.311374,
+          -33.196907
+        ],
+        [
+          151.309169,
+          -33.196616
+        ],
+        [
+          151.304832,
+          -33.196762
+        ],
+        [
+          151.302846,
+          -33.198019
+        ],
+        [
+          151.300233,
+          -33.199107
+        ],
+        [
+          151.298107,
+          -33.195686
+        ],
+        [
+          151.296668,
+          -33.194866
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

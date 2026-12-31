@@ -1,45 +1,80 @@
 {
- "spotId": "nellies-glen-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Nellies Glen Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.656059,
-     -34.619926
-    ],
-    [
-     150.655644,
-     -34.620487
-    ],
-    [
-     150.655562,
-     -34.621005
-    ],
-    [
-     150.65535,
-     -34.621301
-    ],
-    [
-     150.654639,
-     -34.621645
-    ],
-    [
-     150.654684,
-     -34.622275
-    ],
-    [
-     150.655068,
-     -34.622783
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "nellies-glen-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Nellies Glen Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.656059,
+          -34.619926
+        ],
+        [
+          150.655644,
+          -34.620487
+        ],
+        [
+          150.655562,
+          -34.621005
+        ],
+        [
+          150.65535,
+          -34.621301
+        ],
+        [
+          150.654639,
+          -34.621645
+        ],
+        [
+          150.654684,
+          -34.622275
+        ],
+        [
+          150.655068,
+          -34.622783
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Nellies Glen Loop Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.65606,
+          -34.61993
+        ],
+        [
+          150.65489,
+          -34.62142
+        ],
+        [
+          150.65468,
+          -34.62228
+        ],
+        [
+          150.65302,
+          -34.62307
+        ],
+        [
+          150.65286,
+          -34.62168
+        ],
+        [
+          150.65207,
+          -34.62064
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

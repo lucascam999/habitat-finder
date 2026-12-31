@@ -64,6 +64,42 @@
       "return": "same-way",
       "source": "osm",
       "allowOffBushland": "NSW government maps show this ground as State Forest land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.43223,
+          -33.03497
+        ],
+        [
+          151.430259,
+          -33.035277
+        ],
+        [
+          151.428977,
+          -33.034948
+        ],
+        [
+          151.428291,
+          -33.032352
+        ],
+        [
+          151.42846,
+          -33.031429
+        ],
+        [
+          151.428455,
+          -33.029819
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as State Forest land, with no private lot on the line."
     }
   ],
   "noBestHabitat": true

@@ -1,33 +1,88 @@
 {
- "spotId": "carrolls-road",
- "options": [
-  {
-   "id": "track",
-   "label": "Carrolls Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     151.37884,
-     -33.026272
-    ],
-    [
-     151.36996,
-     -33.023146
-    ],
-    [
-     151.365353,
-     -33.019406
-    ],
-    [
-     151.364102,
-     -33.018584
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "carrolls-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Carrolls Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.37884,
+          -33.026272
+        ],
+        [
+          151.36996,
+          -33.023146
+        ],
+        [
+          151.365353,
+          -33.019406
+        ],
+        [
+          151.364102,
+          -33.018584
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Carrolls Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.37884,
+          -33.02627
+        ],
+        [
+          151.376548,
+          -33.025366
+        ],
+        [
+          151.37388,
+          -33.023898
+        ],
+        [
+          151.371045,
+          -33.023898
+        ],
+        [
+          151.369773,
+          -33.022325
+        ],
+        [
+          151.367605,
+          -33.020787
+        ],
+        [
+          151.36454,
+          -33.018759
+        ],
+        [
+          151.364102,
+          -33.018584
+        ],
+        [
+          151.361288,
+          -33.018514
+        ],
+        [
+          151.359495,
+          -33.016346
+        ],
+        [
+          151.358181,
+          -33.015245
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }
