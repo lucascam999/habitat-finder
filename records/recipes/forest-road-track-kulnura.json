@@ -1,0 +1,33 @@
+{
+    "spotId": "forest-road-track-kulnura",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.262562,
+            -33.245983
+          ],
+          [
+            151.264057,
+            -33.244883
+          ],
+          [
+            151.265786,
+            -33.243662
+          ],
+          [
+            151.267299,
+            -33.242406
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
+    ],
+    "noBestHabitat": true
+  }

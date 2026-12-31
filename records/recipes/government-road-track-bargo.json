@@ -1,0 +1,38 @@
+{
+  "spotId": "government-road-track-bargo",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Government Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.595177,
+          -34.27678
+        ],
+        [
+          150.594897,
+          -34.278411
+        ],
+        [
+          150.594686,
+          -34.279501
+        ],
+        [
+          150.598116,
+          -34.281598
+        ],
+        [
+          150.599755,
+          -34.282081
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

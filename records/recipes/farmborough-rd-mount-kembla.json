@@ -1,0 +1,42 @@
+{
+  "spotId": "farmborough-rd-mount-kembla",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Farmborough Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.803249,
+          -34.44862
+        ],
+        [
+          150.803069,
+          -34.449854
+        ],
+        [
+          150.803318,
+          -34.450996
+        ],
+        [
+          150.802742,
+          -34.451994
+        ],
+        [
+          150.799947,
+          -34.450856
+        ],
+        [
+          150.79554,
+          -34.447529
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "spotted-gum-point-road-jilliby",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 4,
+  "species": [
+    {
+      "id": "giant-barred-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "southern-stuttering-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tylers-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.204&lng=151.326&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

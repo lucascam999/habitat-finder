@@ -1,0 +1,38 @@
+{
+  "spotId": "wyong-forest-gully-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Watagan Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.353079,
+          -33.254122
+        ],
+        [
+          151.353117,
+          -33.255069
+        ],
+        [
+          151.353117,
+          -33.258058
+        ],
+        [
+          151.352624,
+          -33.25906
+        ],
+        [
+          151.351659,
+          -33.259607
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}
