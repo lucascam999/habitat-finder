@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib';
 import { test, expect } from '@playwright/test';
 import { recordFailedRequests } from './request-errors.js';
 import { readFileSync } from 'node:fs';
@@ -144,4 +145,20 @@ test('theme follows the phone, live, and a choice in Me sticks', async ({ page }
   await page.locator('.me-editbtn').click();
   await page.locator('[data-theme-choice="auto"]').click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
+});
+
+test('the copy of the page a phone keeps asks for files by the names this site has @site', async ({ request }) => {
+  const list = await request.get('/packs/index.json');
+  test.skip(!list.ok(), 'only a built site has downloads');
+  const bytes = await (await request.get(`/packs/${(await list.json()).app.find((p) => p.id === 'app').hash}.bin`)).body();
+  let at = 4 + bytes.readUInt32LE(0);
+  let kept = null;
+  for (const [path, , size] of JSON.parse(bytes.subarray(4, at).toString())) {
+    if (path === 'index.html') kept = gunzipSync(bytes.subarray(at, at + size)).toString();
+    at += size;
+  }
+  // It once missed the note that small files are zipped: no walk newer than the phone's download had its line.
+  const tag = (html) => /<html[^>]*>/.exec(html)[0];
+  expect(tag(kept)).toBe(tag(await (await request.get('/index.html')).text()));
+  expect(tag(kept)).toContain('data-packed="gz"');
 });
