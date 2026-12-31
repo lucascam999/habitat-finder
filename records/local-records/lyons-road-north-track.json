@@ -1,0 +1,34 @@
+{
+  "id": "lyons-road-north-track",
+  "asOf": "2026-12-31",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mustard-bellied-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.554&lng=150.098&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
