@@ -1,85 +1,187 @@
 {
- "spotId": "lyrebird-track-forestville",
- "options": [
-  {
-   "id": "track",
-   "label": "Lyrebird Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
-   "waypoints": [
-    [
-     151.212497,
-     -33.752202
-    ],
-    [
-     151.21138,
-     -33.751726
-    ],
-    [
-     151.210679,
-     -33.752818
-    ],
-    [
-     151.209634,
-     -33.753845
-    ],
-    [
-     151.208361,
-     -33.753968
-    ],
-    [
-     151.206999,
-     -33.754131
-    ],
-    [
-     151.205624,
-     -33.753513
-    ],
-    [
-     151.204367,
-     -33.753061
-    ],
-    [
-     151.202741,
-     -33.753172
-    ],
-    [
-     151.20135,
-     -33.753199
-    ],
-    [
-     151.199832,
-     -33.753406
-    ],
-    [
-     151.198981,
-     -33.754503
-    ],
-    [
-     151.197526,
-     -33.754009
-    ],
-    [
-     151.196079,
-     -33.75424
-    ],
-    [
-     151.194683,
-     -33.754761
-    ],
-    [
-     151.192148,
-     -33.75591
-    ],
-    [
-     151.191647,
-     -33.757134
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "lyrebird-track-forestville",
+  "options": [
+    {
+      "id": "track",
+      "label": "Lyrebird Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.212497,
+          -33.752202
+        ],
+        [
+          151.21138,
+          -33.751726
+        ],
+        [
+          151.210679,
+          -33.752818
+        ],
+        [
+          151.209634,
+          -33.753845
+        ],
+        [
+          151.208361,
+          -33.753968
+        ],
+        [
+          151.206999,
+          -33.754131
+        ],
+        [
+          151.205624,
+          -33.753513
+        ],
+        [
+          151.204367,
+          -33.753061
+        ],
+        [
+          151.202741,
+          -33.753172
+        ],
+        [
+          151.20135,
+          -33.753199
+        ],
+        [
+          151.199832,
+          -33.753406
+        ],
+        [
+          151.198981,
+          -33.754503
+        ],
+        [
+          151.197526,
+          -33.754009
+        ],
+        [
+          151.196079,
+          -33.75424
+        ],
+        [
+          151.194683,
+          -33.754761
+        ],
+        [
+          151.192148,
+          -33.75591
+        ],
+        [
+          151.191647,
+          -33.757134
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Casuarina Track",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Along the main walk, then 1.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.2125,
+          -33.7522
+        ],
+        [
+          151.21093,
+          -33.75203
+        ],
+        [
+          151.20983,
+          -33.75373
+        ],
+        [
+          151.2077,
+          -33.75421
+        ],
+        [
+          151.207,
+          -33.75413
+        ],
+        [
+          151.2052,
+          -33.75536
+        ],
+        [
+          151.20373,
+          -33.75494
+        ],
+        [
+          151.20216,
+          -33.75516
+        ],
+        [
+          151.20055,
+          -33.75557
+        ],
+        [
+          151.1987,
+          -33.7555
+        ],
+        [
+          151.19697,
+          -33.75525
+        ],
+        [
+          151.19544,
+          -33.75575
+        ],
+        [
+          151.19444,
+          -33.75679
+        ],
+        [
+          151.19529,
+          -33.75747
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    },
+    {
+      "id": "further2",
+      "label": "Further along Governor Philip Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.2125,
+          -33.7522
+        ],
+        [
+          151.21093,
+          -33.75203
+        ],
+        [
+          151.20983,
+          -33.75373
+        ],
+        [
+          151.20934,
+          -33.75403
+        ],
+        [
+          151.20995,
+          -33.75529
+        ],
+        [
+          151.20953,
+          -33.75592
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

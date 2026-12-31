@@ -1,77 +1,100 @@
 {
-    "spotId": "holy-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Holy Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.065849,
-            -34.042633
-          ],
-          [
-            151.066248,
-            -34.043366
-          ],
-          [
-            151.066869,
-            -34.04429
-          ],
-          [
-            151.067548,
-            -34.045423
-          ],
-          [
-            151.068717,
-            -34.046441
-          ],
-          [
-            151.067996,
-            -34.04763
-          ],
-          [
-            151.067019,
-            -34.048491
-          ],
-          [
-            151.0668,
-            -34.049833
-          ],
-          [
-            151.0669,
-            -34.052183
-          ],
-          [
-            151.065665,
-            -34.054601
-          ],
-          [
-            151.065087,
-            -34.055608
-          ],
-          [
-            151.064796,
-            -34.056787
-          ],
-          [
-            151.063444,
-            -34.058017
-          ],
-          [
-            151.062722,
-            -34.058684
-          ],
-          [
-            151.061009,
-            -34.058693
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "holy-trail",
+ "options": [
+  {
+   "id": "track",
+   "label": "Holy Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+   "waypoints": [
+    [
+     151.065849,
+     -34.042633
     ],
-    "noBestHabitat": true
+    [
+     151.066248,
+     -34.043366
+    ],
+    [
+     151.066869,
+     -34.04429
+    ],
+    [
+     151.067548,
+     -34.045423
+    ],
+    [
+     151.068717,
+     -34.046441
+    ],
+    [
+     151.067996,
+     -34.04763
+    ],
+    [
+     151.067019,
+     -34.048491
+    ],
+    [
+     151.0668,
+     -34.049833
+    ],
+    [
+     151.0669,
+     -34.052183
+    ],
+    [
+     151.065665,
+     -34.054601
+    ],
+    [
+     151.065087,
+     -34.055608
+    ],
+    [
+     151.064796,
+     -34.056787
+    ],
+    [
+     151.063444,
+     -34.058017
+    ],
+    [
+     151.062722,
+     -34.058684
+    ],
+    [
+     151.061009,
+     -34.058693
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "further",
+   "label": "The other way from the start",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "A different track from the same start, 0.3 km each way of the same bush, then back the same way.",
+   "waypoints": [
+    [
+     151.06585,
+     -34.04263
+    ],
+    [
+     151.06328,
+     -34.0421
+    ],
+    [
+     151.06212,
+     -34.04144
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
+ ],
+ "noBestHabitat": true
+}

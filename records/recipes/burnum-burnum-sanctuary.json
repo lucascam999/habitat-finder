@@ -1,69 +1,108 @@
 {
-    "spotId": "burnum-burnum-sanctuary",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bush track at Bonnet Bay",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.051561,
-            -34.015712
-          ],
-          [
-            151.051428,
-            -34.017076
-          ],
-          [
-            151.051089,
-            -34.018395
-          ],
-          [
-            151.051289,
-            -34.019372
-          ],
-          [
-            151.052459,
-            -34.019322
-          ],
-          [
-            151.053291,
-            -34.019529
-          ],
-          [
-            151.054634,
-            -34.019387
-          ],
-          [
-            151.056129,
-            -34.019872
-          ],
-          [
-            151.05692,
-            -34.020777
-          ],
-          [
-            151.057765,
-            -34.020303
-          ],
-          [
-            151.057709,
-            -34.019128
-          ],
-          [
-            151.057969,
-            -34.01791
-          ],
-          [
-            151.058828,
-            -34.017045
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "burnum-burnum-sanctuary",
+ "options": [
+  {
+   "id": "track",
+   "label": "Bush track at Bonnet Bay",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+   "waypoints": [
+    [
+     151.051561,
+     -34.015712
     ],
-    "noBestHabitat": true
+    [
+     151.051428,
+     -34.017076
+    ],
+    [
+     151.051089,
+     -34.018395
+    ],
+    [
+     151.051289,
+     -34.019372
+    ],
+    [
+     151.052459,
+     -34.019322
+    ],
+    [
+     151.053291,
+     -34.019529
+    ],
+    [
+     151.054634,
+     -34.019387
+    ],
+    [
+     151.056129,
+     -34.019872
+    ],
+    [
+     151.05692,
+     -34.020777
+    ],
+    [
+     151.057765,
+     -34.020303
+    ],
+    [
+     151.057709,
+     -34.019128
+    ],
+    [
+     151.057969,
+     -34.01791
+    ],
+    [
+     151.058828,
+     -34.017045
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "further",
+   "label": "Further along the track",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+   "waypoints": [
+    [
+     151.05156,
+     -34.01571
+    ],
+    [
+     151.0513,
+     -34.01743
+    ],
+    [
+     151.05128,
+     -34.01891
+    ],
+    [
+     151.0526,
+     -34.0193
+    ],
+    [
+     151.05398,
+     -34.01753
+    ],
+    [
+     151.05512,
+     -34.01654
+    ],
+    [
+     151.05635,
+     -34.01561
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
+ ],
+ "noBestHabitat": true
+}

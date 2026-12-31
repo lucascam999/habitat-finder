@@ -1,82 +1,121 @@
 {
-    "spotId": "bundy-run-terrey-hills",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bundy Run and Five Mile Creek Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, heath and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.223159,
-            -33.691986
-          ],
-          [
-            151.224445,
-            -33.691079
-          ],
-          [
-            151.224942,
-            -33.689985
-          ],
-          [
-            151.226753,
-            -33.69196
-          ],
-          [
-            151.227089,
-            -33.692623
-          ],
-          [
-            151.226949,
-            -33.693419
-          ],
-          [
-            151.227703,
-            -33.694563
-          ],
-          [
-            151.228374,
-            -33.695536
-          ],
-          [
-            151.229774,
-            -33.695647
-          ],
-          [
-            151.231046,
-            -33.696392
-          ],
-          [
-            151.231603,
-            -33.697626
-          ],
-          [
-            151.232741,
-            -33.69852
-          ],
-          [
-            151.233549,
-            -33.699565
-          ],
-          [
-            151.234518,
-            -33.700584
-          ],
-          [
-            151.234889,
-            -33.701585
-          ],
-          [
-            151.233927,
-            -33.702672
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
-      }
+ "spotId": "bundy-run-terrey-hills",
+ "options": [
+  {
+   "id": "track",
+   "label": "Bundy Run and Five Mile Creek Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, heath and dry forest, then back the same way.",
+   "waypoints": [
+    [
+     151.223159,
+     -33.691986
     ],
-    "noBestHabitat": true
+    [
+     151.224445,
+     -33.691079
+    ],
+    [
+     151.224942,
+     -33.689985
+    ],
+    [
+     151.226753,
+     -33.69196
+    ],
+    [
+     151.227089,
+     -33.692623
+    ],
+    [
+     151.226949,
+     -33.693419
+    ],
+    [
+     151.227703,
+     -33.694563
+    ],
+    [
+     151.228374,
+     -33.695536
+    ],
+    [
+     151.229774,
+     -33.695647
+    ],
+    [
+     151.231046,
+     -33.696392
+    ],
+    [
+     151.231603,
+     -33.697626
+    ],
+    [
+     151.232741,
+     -33.69852
+    ],
+    [
+     151.233549,
+     -33.699565
+    ],
+    [
+     151.234518,
+     -33.700584
+    ],
+    [
+     151.234889,
+     -33.701585
+    ],
+    [
+     151.233927,
+     -33.702672
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+  },
+  {
+   "id": "further",
+   "label": "Further along the track",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+   "waypoints": [
+    [
+     151.22316,
+     -33.69199
+    ],
+    [
+     151.22499,
+     -33.69057
+    ],
+    [
+     151.22519,
+     -33.68994
+    ],
+    [
+     151.22706,
+     -33.69061
+    ],
+    [
+     151.22812,
+     -33.6916
+    ],
+    [
+     151.22811,
+     -33.69291
+    ],
+    [
+     151.22756,
+     -33.69321
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
+ ],
+ "noBestHabitat": true
+}

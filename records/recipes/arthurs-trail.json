@@ -1,53 +1,85 @@
 {
-    "spotId": "arthurs-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Arthurs Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.119757,
-            -33.656928
-          ],
-          [
-            151.120585,
-            -33.656298
-          ],
-          [
-            151.119711,
-            -33.655074
-          ],
-          [
-            151.119733,
-            -33.652508
-          ],
-          [
-            151.118368,
-            -33.651768
-          ],
-          [
-            151.117641,
-            -33.650662
-          ],
-          [
-            151.11864,
-            -33.648679
-          ],
-          [
-            151.119852,
-            -33.648178
-          ],
-          [
-            151.120461,
-            -33.649324
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "arthurs-trail",
+ "options": [
+  {
+   "id": "track",
+   "label": "Arthurs Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     151.119757,
+     -33.656928
     ],
-    "noBestHabitat": true
+    [
+     151.120585,
+     -33.656298
+    ],
+    [
+     151.119711,
+     -33.655074
+    ],
+    [
+     151.119733,
+     -33.652508
+    ],
+    [
+     151.118368,
+     -33.651768
+    ],
+    [
+     151.117641,
+     -33.650662
+    ],
+    [
+     151.11864,
+     -33.648679
+    ],
+    [
+     151.119852,
+     -33.648178
+    ],
+    [
+     151.120461,
+     -33.649324
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "further",
+   "label": "Further along Arthurs Trail",
+   "mode": "walk",
+   "pick": "short",
+   "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+   "waypoints": [
+    [
+     151.11976,
+     -33.65693
+    ],
+    [
+     151.12041,
+     -33.65688
+    ],
+    [
+     151.12231,
+     -33.65773
+    ],
+    [
+     151.12192,
+     -33.6591
+    ],
+    [
+     151.1218,
+     -33.65953
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way",
+   "allowOffBushland": "The trail runs along the edge of a sports ground lot the open maps do not show an owner for, between public reserves."
   }
+ ],
+ "noBestHabitat": true
+}

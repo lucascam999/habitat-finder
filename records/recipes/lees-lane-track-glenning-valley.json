@@ -1,0 +1,29 @@
+{
+  "spotId": "lees-lane-track-glenning-valley",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Lees Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.42126,
+          -33.36978
+        ],
+        [
+          151.42229,
+          -33.36819
+        ],
+        [
+          151.42403,
+          -33.36565
+        ]
+      ],
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

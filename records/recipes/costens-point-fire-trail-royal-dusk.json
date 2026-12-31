@@ -60,6 +60,45 @@
    "return": "same-way",
    "source": "osm",
    "cutAtM": 860
+  },
+  {
+   "id": "further",
+   "label": "Further along the track",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "Along the main walk, then 0.4 km more of the same bush past where it turns, and back the same way.",
+   "waypoints": [
+    [
+     151.11078,
+     -34.08813
+    ],
+    [
+     151.11134,
+     -34.08612
+    ],
+    [
+     151.11192,
+     -34.08449
+    ],
+    [
+     151.11006,
+     -34.08371
+    ],
+    [
+     151.11094,
+     -34.08236
+    ],
+    [
+     151.11065,
+     -34.08007
+    ],
+    [
+     151.11062,
+     -34.07884
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
  ],
  "noBestHabitat": true

@@ -1,45 +1,68 @@
 {
-    "spotId": "myra-wall-garden-track-oatley",
-    "options": [
-      {
-        "id": "track",
-        "label": "Myra Wall Garden Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.062929,
-            -33.980922
-          ],
-          [
-            151.063045,
-            -33.981553
-          ],
-          [
-            151.063485,
-            -33.982158
-          ],
-          [
-            151.062726,
-            -33.982043
-          ],
-          [
-            151.062369,
-            -33.981577
-          ],
-          [
-            151.061637,
-            -33.981467
-          ],
-          [
-            151.060968,
-            -33.981592
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "myra-wall-garden-track-oatley",
+ "options": [
+  {
+   "id": "track",
+   "label": "Myra Wall Garden Track",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     151.062929,
+     -33.980922
     ],
-    "noBestHabitat": true
+    [
+     151.063045,
+     -33.981553
+    ],
+    [
+     151.063485,
+     -33.982158
+    ],
+    [
+     151.062726,
+     -33.982043
+    ],
+    [
+     151.062369,
+     -33.981577
+    ],
+    [
+     151.061637,
+     -33.981467
+    ],
+    [
+     151.060968,
+     -33.981592
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "further",
+   "label": "The other way from the start",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "A different track from the same start, 0.4 km each way of the same bush, then back the same way.",
+   "waypoints": [
+    [
+     151.06293,
+     -33.98092
+    ],
+    [
+     151.06136,
+     -33.98076
+    ],
+    [
+     151.05999,
+     -33.98125
+    ]
+   ],
+   "source": "osm",
+   "return": "same-way"
   }
+ ],
+ "noBestHabitat": true
+}
