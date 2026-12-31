@@ -1,0 +1,29 @@
+{
+  "id": "cpt-431-2-road-yadboro",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "diamond-python",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "lesueurs-stony-creek-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "narrow-fringed-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.393&lng=150.215&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
