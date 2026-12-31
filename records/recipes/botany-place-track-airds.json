@@ -1,0 +1,54 @@
+{
+    "spotId": "botany-place-track-airds",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Botany Place",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.843376,
+            -34.080078
+          ],
+          [
+            150.843983,
+            -34.081
+          ],
+          [
+            150.842717,
+            -34.0818
+          ],
+          [
+            150.838938,
+            -34.084161
+          ],
+          [
+            150.838267,
+            -34.085133
+          ],
+          [
+            150.83635,
+            -34.086933
+          ],
+          [
+            150.834983,
+            -34.0864
+          ],
+          [
+            150.83435,
+            -34.0874
+          ],
+          [
+            150.832223,
+            -34.08899
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }
