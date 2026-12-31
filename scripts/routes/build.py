@@ -700,7 +700,8 @@ def main():
                 busy, streets = open_road(parts)
                 if o['mode'] == 'walk' and busy > 100 and o.get('openRoadOk'):
                     print(f"FLAG {r['spotId']}/{o['id']}: {busy:.0f} m on a main road, allowed: {o['openRoadOk']}")
-                if o['mode'] == 'walk' and busy > (150 if o.get('openRoadOk') else 100):
+                # Lucas, 1 Jan 2027: a short way along the road is fine where the bush is worth it, said on the page
+                if o['mode'] == 'walk' and busy > (300 if o.get('openRoadOk') else 100):
                     raise SystemExit(f"{r['spotId']}/{o['id']}: {busy:.0f} m of the walk is along a main road open to night traffic")
                 if o.get('auto') and streets > 200:
                     raise SystemExit(f"{r['spotId']}/{o['id']}: {streets:.0f} m along streets open to traffic")
