@@ -1,0 +1,46 @@
+{
+  "spotId": "loop-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Loop Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.541349,
+          -33.695759
+        ],
+        [
+          150.54198,
+          -33.695182
+        ],
+        [
+          150.543158,
+          -33.695202
+        ],
+        [
+          150.544408,
+          -33.69528
+        ],
+        [
+          150.544377,
+          -33.694778
+        ],
+        [
+          150.543549,
+          -33.693978
+        ],
+        [
+          150.54233,
+          -33.693715
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+    }
+  ],
+  "noBestHabitat": true
+}

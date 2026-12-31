@@ -1,0 +1,42 @@
+{
+  "spotId": "lidsdale-forest-west-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bush track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.057353,
+          -33.457729
+        ],
+        [
+          150.055213,
+          -33.459561
+        ],
+        [
+          150.056985,
+          -33.461901
+        ],
+        [
+          150.054532,
+          -33.460456
+        ],
+        [
+          150.05303,
+          -33.460127
+        ],
+        [
+          150.055414,
+          -33.457382
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The trail runs through State forest, on the NSW Government map of state forest land. The bushland layer leaves out part of it."
+    }
+  ],
+  "noBestHabitat": true
+}

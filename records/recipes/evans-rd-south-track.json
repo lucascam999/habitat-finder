@@ -1,0 +1,42 @@
+{
+  "spotId": "evans-rd-south-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Evans Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          150.012364,
+          -33.690883
+        ],
+        [
+          150.012817,
+          -33.695861
+        ],
+        [
+          150.011916,
+          -33.695075
+        ],
+        [
+          150.011058,
+          -33.695941
+        ],
+        [
+          150.010178,
+          -33.697226
+        ],
+        [
+          150.006126,
+          -33.698011
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The trail runs through State forest, on the NSW Government map of state forest land. The bushland layer leaves out part of it."
+    }
+  ],
+  "noBestHabitat": true
+}

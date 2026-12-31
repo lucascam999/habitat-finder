@@ -1,0 +1,46 @@
+{
+  "spotId": "turpins-rd-track-portland",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Turpins Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.923487,
+          -33.354384
+        ],
+        [
+          149.924948,
+          -33.353638
+        ],
+        [
+          149.926338,
+          -33.353352
+        ],
+        [
+          149.927717,
+          -33.354049
+        ],
+        [
+          149.928335,
+          -33.353181
+        ],
+        [
+          149.929516,
+          -33.352621
+        ],
+        [
+          149.930613,
+          -33.351831
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The trail runs through State forest, on the NSW Government map of state forest land. The bushland layer leaves out part of it."
+    }
+  ],
+  "noBestHabitat": true
+}

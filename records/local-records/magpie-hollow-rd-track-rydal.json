@@ -1,0 +1,54 @@
+{
+  "id": "magpie-hollow-rd-track-rydal",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "cunninghams-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 3,
+      "last90": 1
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "small-eyed-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "verreauxs-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.517&lng=150.075&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
