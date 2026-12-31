@@ -1,0 +1,42 @@
+{
+    "spotId": "saara-close-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Saara Close",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.60731,
+            -32.9846
+          ],
+          [
+            151.60892,
+            -32.98373
+          ],
+          [
+            151.61014,
+            -32.98273
+          ],
+          [
+            151.61189,
+            -32.98308
+          ],
+          [
+            151.61354,
+            -32.98407
+          ],
+          [
+            151.61389,
+            -32.98468
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

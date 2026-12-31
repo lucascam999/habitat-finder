@@ -1,0 +1,30 @@
+{
+    "spotId": "frazer-creek-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Sunrise Close",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.6758,
+            -33.00872
+          ],
+          [
+            151.67707,
+            -33.00716
+          ],
+          [
+            151.67826,
+            -33.00604
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

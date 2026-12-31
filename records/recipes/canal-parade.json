@@ -1,0 +1,30 @@
+{
+    "spotId": "canal-parade",
+    "options": [
+      {
+        "id": "track",
+        "label": "Canal Parade",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            151.58422,
+            -33.00619
+          ],
+          [
+            151.58241,
+            -33.00679
+          ],
+          [
+            151.58062,
+            -33.00614
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

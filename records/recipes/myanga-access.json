@@ -1,0 +1,30 @@
+{
+    "spotId": "myanga-access",
+    "options": [
+      {
+        "id": "track",
+        "label": "Myanga Access",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.09476,
+            -34.16688
+          ],
+          [
+            150.09343,
+            -34.16558
+          ],
+          [
+            150.09343,
+            -34.16494
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

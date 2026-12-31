@@ -1,0 +1,30 @@
+{
+    "spotId": "crooked-river-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Crooked River Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, open grassy woodland and heath, then back the same way.",
+        "waypoints": [
+          [
+            150.80436,
+            -34.77335
+          ],
+          [
+            150.80465,
+            -34.77505
+          ],
+          [
+            150.80487,
+            -34.77528
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

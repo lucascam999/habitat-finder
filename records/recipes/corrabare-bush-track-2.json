@@ -1,0 +1,38 @@
+{
+    "spotId": "corrabare-bush-track-2",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Trig Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.23745,
+            -32.95992
+          ],
+          [
+            151.23591,
+            -32.95861
+          ],
+          [
+            151.23427,
+            -32.95754
+          ],
+          [
+            151.23244,
+            -32.95666
+          ],
+          [
+            151.2318,
+            -32.95647
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,42 @@
+{
+    "spotId": "halyard-way-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Halyard Way",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.65025,
+            -33.018
+          ],
+          [
+            151.65156,
+            -33.01745
+          ],
+          [
+            151.65307,
+            -33.01855
+          ],
+          [
+            151.65472,
+            -33.01964
+          ],
+          [
+            151.65551,
+            -33.02115
+          ],
+          [
+            151.65513,
+            -33.02167
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

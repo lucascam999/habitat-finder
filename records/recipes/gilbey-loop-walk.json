@@ -1,0 +1,34 @@
+{
+    "spotId": "gilbey-loop-walk",
+    "options": [
+      {
+        "id": "track",
+        "label": "Gilbey Loop Walk",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.68667,
+            -33.02061
+          ],
+          [
+            151.68766,
+            -33.02001
+          ],
+          [
+            151.6882,
+            -33.02072
+          ],
+          [
+            151.68941,
+            -33.02127
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

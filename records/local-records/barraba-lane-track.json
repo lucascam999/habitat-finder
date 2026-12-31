@@ -1,0 +1,50 @@
+{
+  "id": "barraba-lane-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "broad-palmed-rocket-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "brown-tree-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "dwarf-crowned-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "thick-tailed-gecko",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.967&lng=151.334&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
