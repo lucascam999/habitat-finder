@@ -1,0 +1,55 @@
+{
+  "id": "ross-ridge-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 26,
+  "species": [
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 3,
+      "last90": 1
+    },
+    {
+      "id": "southern-death-adder",
+      "allTime": 5,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 7,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.761&lng=150.124&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
