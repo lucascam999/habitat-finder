@@ -168,10 +168,10 @@ const MARK = {
 const keyItem = (mark, text) => el('li', { 'data-key': mark }, svg('svg', { viewBox: '0 0 18 18', 'aria-hidden': 'true' }, MARK[mark](9, 9)), el('span', {}, text));
 
 /**
- * Conditions chart (option C): a grid of any two conditions plus one strip per
+ * Conditions chart (option C): a grid of any two conditions, picked from a list of one strip per
  * condition, drawn from the same curves as the scores. tonight: that group's
  * inputs for tonight near home, or null. past: the past-walks layer, off until
- * asked for: { on, onToggle(on), pair: { across, up } kept by the caller, load(matrix) -> { rows, finds, missing: { failed, noPlace, notOut, noReading, noTime, noWeather } }, where(log), when(date) }.
+ * asked for: { on, onToggle(on), pair: { across, up, next } kept by the caller, load(matrix) -> { rows, finds, missing: { failed, noPlace, notOut, noReading, noTime, noWeather } }, where(log), when(date) }.
  * said: what to call `tonight` when it is a past walk (the night review).
  */
 export function conditionsChart(groupModel, sp, tonight = null, past = null, said = { title: 'Tonight', place: ' near home' }) {
@@ -184,7 +184,7 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
   const word = (c) => (c.axis.input === 'dayPart' ? 'time of day' : c.name.toLowerCase());
   const say = (wx, c) => (reading(wx, c) === null ? null : c.full(wx[c.axis.input]));
 
-  // Any condition goes on either side (Lucas, 31 Dec 2026). It opens on what matters most.
+  // Any two conditions go on it, picked from the list under it (layout C, Lucas, 31 Dec 2026). It opens on what matters most.
   const opening = defaultPair(cond, groupModel.id);
   // An older logged walk has no reading for some conditions: rain is always there.
   if (tonight && reading(tonight, choice(opening.up)) === null) opening.up = [RAIN72.input, RAIN24.input].find(choice) ?? opening.up;
@@ -229,57 +229,59 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
       blank ? null : keyItem('best', `Perfect: ${ideal(x, m.best.x)}, ${ideal(y, m.best.y)}`),
       tv ? keyItem('now', `${said.title}${said.place}: ${say(tv, x)}, ${say(tv, y)}`) : null].filter(Boolean));
     how.replaceChildren(...[x, y].flatMap((c) => [
-      el('dt', {}, c.name, el('span', { class: 'cc-size' }, c.known === 'curve' ? `${sizeOf(c.effect)} effect` : c.known === 'flat' ? 'no difference' : 'not enough evidence')),
+      el('dt', {}, c.name),
       el('dd', {}, choiceText(cond, c), choiceBasis(cond, c, group) ? el('span', { class: 'meta' }, ` ${choiceBasis(cond, c, group)}`) : null)]));
+    for (const [c, { row }] of strips) row.setAttribute('aria-pressed', String(c === x || c === y));
   }
 
-  const HEADS = [['Big effect', (c) => c.known === 'curve' && sizeOf(c.effect) === 'big'], ['Medium effect', (c) => c.known === 'curve' && sizeOf(c.effect) === 'medium'], ['Small effect', (c) => c.known === 'curve' && sizeOf(c.effect) === 'small'],
-    ['No difference found', (c) => c.known === 'flat'], ['Not enough evidence', (c) => c.known === 'none']];
-  const boxes = {};
-  const picker = (side, label) => {
-    const box = boxes[side] = el('select', { class: 'cc-pick', 'data-axis': side }, ...HEADS.map(([head, test]) => [head, choices.filter(test)]).filter(([, list]) => list.length)
-      .map(([head, list]) => el('optgroup', { label: head }, ...list.map((c) => el('option', { value: c.axis.input }, c.name)))));
-    box.value = pair[side];
-    box.addEventListener('change', () => {
-      const other = side === 'up' ? 'across' : 'up';
-      // The one already on the other side: the two change places.
-      if (box.value === pair[other]) { pair[other] = pair[side]; boxes[other].value = pair[other]; }
-      pair[side] = box.value;
-      drawChart();
-      if (toggle?.getAttribute('aria-pressed') === 'true') showWalks();
-    });
-    return el('label', {}, el('span', {}, label), box);
-  };
-  const picks = el('div', { class: 'cc-picks' }, picker('up', 'Up the side'), picker('across', 'Along the bottom'));
-  drawChart();
-  const source = (input) => (cond.own(input) ? `fitted for ${cond.guild.species.length === 1 ? 'this species' : cond.guild.label.toLowerCase()}` : cond.factor(input) ? `${group} group curve` : 'only the safety limit, no effect known');
+  // Two are always on. One tap changes what runs up the side, a second the bottom,
+  // so two taps show the two tapped. Tapping one that is on turns the chart round.
+  function pick(input) {
+    const other = { up: 'across', across: 'up' };
+    const side = pair.next ?? 'up';
+    if (input === pair.up || input === pair.across) Object.assign(pair, { up: pair.across, across: pair.up, next: other[side] });
+    else Object.assign(pair, { [side]: input, next: other[side] });
+    drawChart();
+    if (toggle?.getAttribute('aria-pressed') === 'true') showWalks();
+  }
   const strips = new Map();
   const tickAt = (axis, x, cls, title) => el('i', { class: cls, style: `left: ${Math.max(0, Math.min(100, ((x - axis.min) / (axis.max - axis.min)) * 100))}%`, title });
-  // Wind always has a row, for the safety limit on gusts. The rest only where something is known.
-  const rows = choices.filter((c) => c.known !== 'none' || c.axis.input === WIND.input).map((c) => {
-    const axis = c.axis.input === WIND.input ? WIND : c.axis;
+  const rowOf = (c) => {
+    const windy = c.axis.input === WIND.input;
+    const axis = windy ? WIND : c.axis;
     const pts = strip(cond, axis);
-    const bg = `linear-gradient(90deg, ${pts.map(([, v], i) => `${shade(v)} ${Math.round((i / (pts.length - 1)) * 100)}%`).join(', ')})`;
+    // Nothing known stays grey, but for the safety limit on wind.
+    const colour = (v) => (c.known === 'none' && v > 0 ? 'var(--line)' : shade(v));
+    const bg = `linear-gradient(90deg, ${pts.map(([, v], i) => `${colour(v)} ${Math.round((i / (pts.length - 1)) * 100)}%`).join(', ')})`;
     const now = reading(tonight, c);
-    const bar = el('div', { class: 'cc-strip', style: `background: ${bg}` }, now === null ? null : tickAt(axis, now, 'cc-tick', `${said.title} ${c.say(now)}`));
+    const bar = el('span', { class: 'cc-strip', style: `background: ${bg}` }, now === null ? null : tickAt(axis, now, 'cc-tick', `${said.title} ${c.say(now)}`));
     // The red end of the wind strip is a gust limit, so gusts get their own tick
     // (24 Dec: a steady 23 km/h looked fine on a night gusts ruled out).
-    const gust = axis === WIND && now !== null && Number.isFinite(tonight.gustMax) ? tonight.gustMax : null;
+    const gust = windy && now !== null && Number.isFinite(tonight.gustMax) ? tonight.gustMax : null;
     if (gust !== null) bar.append(tickAt(axis, gust, 'cc-tick cc-gust', `${said.title}, gusts ${c.say(gust)}`));
-    strips.set(c, { axis, bar });
-    return el('div', { class: 'cc-row' },
-      el('span', { class: 'cc-name' }, c.name),
-      el('div', { class: 'cc-track' }, bar,
-        el('div', { class: 'cc-ends' }, el('span', {}, c.ends[0]), el('span', {}, axis === WIND ? c.say(axis.max) : c.ends[1]))),
-      el('span', { class: 'cc-src' }, gust === null ? source(axis.input) : `${nowWord}: steady ${c.say(now)}, gusts ${c.say(gust)} (dashed)${gust > cond.gustVeto && cond.gustVeto !== null ? ', over the safety limit' : ''}; ${source(axis.input)}`));
-  });
-  const unknown = choices.filter((c) => c.known === 'none').map(word);
+    const size = c.known === 'curve' ? `${sizeOf(c.effect)} effect` : c.known === 'flat' ? 'no difference found' : windy ? 'safety limit only' : 'not known';
+    const row = el('button', { type: 'button', class: 'cc-row', 'data-cond': c.axis.input },
+      el('span', { class: 'cc-name' }, c.name, el('small', {}, size)),
+      el('span', { class: 'cc-track' }, bar,
+        el('span', { class: 'cc-ends' }, el('span', {}, c.ends[0]), el('span', {}, windy ? c.say(axis.max) : c.ends[1]))),
+      gust !== null && cond.gustVeto !== null && gust > cond.gustVeto ? el('span', { class: 'cc-src' }, `${said.title}: steady ${c.say(now)}, gusts ${c.say(gust)} (dashed), over the safety limit`) : null);
+    row.addEventListener('click', () => pick(c.axis.input));
+    strips.set(c, { axis, bar, row });
+    return row;
+  };
+  // Wind is always in the list, for the safety limit on gusts. The rest only where something is known.
+  const listed = (c) => c.known !== 'none' || c.axis.input === WIND.input;
+  const rows = choices.filter(listed).map(rowOf);
+  const others = choices.filter((c) => !listed(c)).map(rowOf);
+  const rest = others.length ? el('details', { class: 'cc-rest' }, el('summary', {}, `${others.length} more, not enough evidence`), ...others) : null;
+  if (rest) rest.open = [...strips].some(([c]) => !listed(c) && [pair.up, pair.across].includes(c.axis.input));
+  drawChart();
   // Most species have no weather study or enough records of their own, so they
   // share their group's curves and look alike here: say so (Lucas, 27 Dec).
   const shared = !cond.guild
     ? `Uses the shared ${group} pattern: no study or enough records yet to give it its own, so it looks the same as other ${group}s without one.`
     : cond.guild.species.length > 1 ? `Shares its curves with the other ${cond.guild.label.toLowerCase()}.` : null;
-  const notes = [shared, unknown.length ? `Not enough evidence for this animal on: ${unknown.join(', ')}.` : null, cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe to be out, whatever the score says.` : null,
+  const notes = [shared, cond.gustVeto !== null ? `Wind turns red past ${cond.gustVeto} km/h gusts: not safe to be out, whatever the score says.` : null,
     'Curves are estimates from Sydney records and papers. Season is separate.'].filter(Boolean).join(' ');
   const tickNote = el('p', { class: 'meta' });
   const sayTicks = (walks) => { tickNote.textContent = [tonight ? `${walks ? 'Thick tick' : 'Tick'}: ${nowWord}${said.place}.` : null, walks ? 'Thin ticks: your past walks where we expect it, and your finds.' : null].filter(Boolean).join(' '); };
@@ -372,8 +374,9 @@ export function conditionsChart(groupModel, sp, tonight = null, past = null, sai
     if (past.on) showWalks();
   }
   return [
-    el('div', { class: 'cc-box' }, picks, matrixBox, legend, toggle ? el('div', { class: 'cc-head' }, toggle) : null, key, how, walksOut),
-    el('details', { class: 'cc-box cc-each-axis' }, el('summary', {}, 'Each condition on its own'), ...rows, tickNote, el('p', { class: 'meta' }, notes))
+    el('div', { class: 'cc-box' }, el('div', { class: 'cc-top' }, matrixBox, el('div', { class: 'cc-under' }, legend, toggle ? el('div', { class: 'cc-head' }, toggle) : null, key),
+      el('div', { class: 'cc-list', role: 'group', 'aria-label': 'Conditions on the chart' }, el('div', { class: 'label in-sub' }, 'Tap two to compare, strongest first'), ...rows, rest)), how, walksOut,
+      el('details', { class: 'cc-each-axis' }, el('summary', {}, 'About these bars'), tickNote, el('p', { class: 'meta' }, notes)))
   ];
 }
 

@@ -400,9 +400,9 @@ The heat map on Today, Plan and the walk review: temperature across, and up the 
 
 ### Any two conditions on an animal's own page (Lucas, 31 Dec 2026)
 
-On the Season tab in Intel each side of the chart is a drop-down (`chartChoices` in `src/scoring/conditions.js`, `conditionsChart` in `src/intel.js`), with walks and finds plotted on whichever two are picked. It opens on temperature and the condition in the table above.
+On the Season tab in Intel any two conditions go on the chart, tapped in a list of coloured bars under it, strongest first (`chartChoices` in `src/scoring/conditions.js`, `conditionsChart` in `src/intel.js`), with walks and finds plotted on whichever two are picked. It opens on temperature and the condition in the table above.
 
-- **Every curve the scores use can be picked**, plus the main conditions with no curve, listed under "Not enough evidence". One of those never changes a colour, and two of them together leave the chart grey with nothing rated. A curve that is flat on purpose (Diamond Python and rain while out) reads "no difference found" instead.
+- **Every curve the scores use can be picked**, plus the main conditions with no curve, folded under "not enough evidence". One of those never changes a colour, and two of them together leave the chart grey with nothing rated. A curve that is flat on purpose (Diamond Python and rain while out) reads "no difference found" instead.
 - **The words** come from the curve: best is within a tenth of the top, and the worst value on the axis is given as a share of the best. Each says whether the curve is the animal's own, its small group's or its whole kind's, and whether it is from records or our estimate (`judgementCall`).
 - **Judgement calls.** Big effect is a condition that alone can cost half or more, medium a fifth or more, small under that. Right and Poor for a walk count only the two conditions picked.
 

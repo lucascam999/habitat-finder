@@ -449,12 +449,12 @@ test('conditions chart: temperature x rain matrix and one strip per condition, w
   await expect(box).toBeVisible();
   await expect(box.locator('svg.cc-grid rect')).toHaveCount(21 * 17);
   await expect(box.locator('.cc-grid circle.cc-best')).toHaveCount(1);
-  await expect(box.locator('.cc-row')).toHaveCount(8);
+  await expect(box.locator('.cc-list > .cc-row')).toHaveCount(8);
   await expect(box).toContainText('Rain, last 3 days');
   await expect(box).toContainText('Rain, last 10 days');
   await expect(box).toContainText('Shares its curves with the other toadlets');
-  await expect(box).toContainText('fitted for toadlets');
-  await expect(box).toContainText('frog group curve');
+  await expect(box.locator('.cc-how')).toContainText('From records, shared by the toadlets.');
+  await expect(box.locator('.cc-how')).toContainText('From records of frogs in general, not this species.');
   await expect(box).toContainText('40 km/h gusts');
   await page.screenshot({ path: 'test-results/intel-conditions.png', fullPage: false });
 });
@@ -517,25 +517,37 @@ test('conditions chart: any condition goes on either side, with the walks still 
   await openIntel(page, '#species=golden-crowned-snake');
   await pane(page, 'Season');
   const box = page.locator('section.in-sec', { hasText: 'Best conditions to find it' });
-  const [up, across] = [box.getByLabel('Up the side'), box.getByLabel('Along the bottom')];
-  await expect(up).toHaveValue('rhWindow'); // its own curve, never rain
-  await expect(across).toHaveValue('tempWindow');
+  const side = box.locator('.cc-ylab');
+  const foot = box.locator('.cc-x span').nth(1);
+  const row = (name) => box.locator('.cc-row', { hasText: name });
+  const on = box.locator('.cc-row[aria-pressed="true"]');
+  await expect(side).toHaveText('Humidity'); // its own curve, never rain
+  await expect(foot).toContainText('Temperature');
   await box.locator('[data-past-walks]').click();
   await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
   const before = lookups;
-  await up.selectOption('windMax');
+  await row('Wind').click();
   await expect(box.locator('.cc-ylab')).toHaveText('Wind');
   await expect(box.locator('.cc-how')).toContainText('Best up to 12 km/h. Falls to about 40% of that at 25 km/h.');
   await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
   await box.getByText('See each walk').click();
   await expect(box.locator('[data-walk]').first()).toContainText('km/h wind');
-  // The one already on the other side: the two change places.
-  await across.selectOption('windMax');
-  await expect(up).toHaveValue('tempWindow');
+  await expect(on).toHaveCount(2);
+  // The second tap changes the bottom, so the two tapped are the two shown.
+  await row('Moonlight').click();
+  await expect(side).toHaveText('Wind');
+  await expect(foot).toHaveText('Moonlight');
+  await expect(box.locator('.cc-grid'), 'the chart stays on screen beside the row').toBeInViewport({ ratio: 0.9 });
+  // One that is already on turns the chart round.
+  await row('Wind').click();
+  await expect(side).toHaveText('Moonlight');
+  await expect(foot).toHaveText('Wind');
+  await expect(on).toHaveCount(2);
   await expect(box.locator('.cc-grid .cc-walk')).toHaveCount(3);
   // Nothing known on either side: no colours, no perfect ring and nothing rated.
-  await up.selectOption('cloudWindow');
-  await across.selectOption('rain72');
+  await box.getByText('more, not enough evidence').click();
+  await row('Cloud').click();
+  await row('Rain, last 3 days').click();
   await expect(box.locator('.cc-how')).toContainText('Not enough evidence either way');
   await expect(box).toContainText('No colours, because neither of these');
   await expect(box.locator('.cc-best')).toHaveCount(0);
@@ -545,7 +557,7 @@ test('conditions chart: any condition goes on either side, with the walks still 
   // Another animal opens on what matters to it.
   await page.goto('/index.html#species=lesueurs-velvet-gecko');
   await pane(page, 'Season');
-  await expect(up).toHaveValue('windMax');
+  await expect(side).toHaveText('Wind');
 });
 
 test('conditions chart: a failed weather lookup says so and leaves the walk out', async ({ page }) => {

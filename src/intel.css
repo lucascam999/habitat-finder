@@ -217,14 +217,10 @@ details.in-venom[open] > summary { margin-bottom: 6px; }
 .cc-key { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.82rem; }
 .cc-key li { display: flex; align-items: center; gap: 8px; }
 .cc-key svg { width: 26px; height: 26px; flex: none; }
-.cc-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.cc-picks label { display: grid; gap: 4px; min-width: 0; font-size: 0.78rem; color: var(--muted); }
-.cc-pick { width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--text); font: inherit; font-size: 1rem; text-overflow: ellipsis; }
 .cc-blank { fill: var(--panel-2); }
 .cc-how { margin: 14px 0 0; font-size: 0.88rem; }
 .cc-how dt { font-weight: 600; }
 .cc-how dd { margin: 2px 0 10px; }
-.cc-size { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-size: 0.74rem; font-weight: 400; }
 .cc-head { display: flex; margin: 10px 0 6px; }
 .cc-toggle { min-height: 38px; }
 .cc-past:not(:empty) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
@@ -242,12 +238,21 @@ details.in-venom[open] > summary { margin-bottom: 6px; }
 .cc-x, .cc-ends { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
 .cc-legend { margin: 10px 0 4px; }
 .cc-ramp { display: block; height: 6px; border-radius: 3px; }
-.cc-row { display: grid; grid-template-columns: 5.5em 1fr; gap: 2px 10px; align-items: start; margin: 8px 0; }
-.cc-name { font-size: 0.82rem; padding-top: 1px; }
-.cc-strip { position: relative; height: 14px; border-radius: 4px; }
+/* The chart stays on the screen while a row further down is tapped. */
+@media (min-height: 600px) { #tab-intel .cc-top > .cc-matrix { position: sticky; top: -14px; z-index: 2; margin: 0 -3px; padding: 6px 3px 4px; background: var(--panel); }
+  #tab-intel .cc-row, #tab-intel .cc-rest > summary { scroll-margin: 78vw 0 20px; } }
+.cc-list { display: grid; gap: 6px; margin-top: 14px; }
+.cc-row { display: grid; grid-template-columns: 7.6em 1fr; gap: 2px 10px; align-items: center; width: 100%; min-height: 52px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.cc-row[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); color: var(--on-accent-soft); }
+.cc-row[aria-pressed="true"] small, .cc-row[aria-pressed="true"] .cc-ends { color: inherit; }
+.cc-name { font-size: 0.84rem; line-height: 1.2; }
+.cc-name small { display: block; margin-top: 2px; font-size: 0.72rem; color: var(--muted); }
+.cc-strip { display: block; position: relative; height: 14px; border-radius: 4px; }
+.cc-rest > summary { cursor: pointer; padding: 10px 2px; font-size: 0.86rem; color: var(--accent); }
+.cc-rest .cc-row { margin-bottom: 6px; }
 .cc-tick { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
 .cc-tick-walk { position: absolute; top: 0; bottom: 0; width: 1.5px; margin-left: -0.75px; background: var(--text); }
-.cc-src { grid-column: 2; font-size: 0.72rem; color: var(--muted); }
+.cc-src { grid-column: 1 / -1; font-size: 0.72rem; color: var(--muted); }
 .cc-tick.cc-gust { width: 0; background: none; border-left: 3px dashed var(--text); }
 
 /* Lookalikes: a row under the name, then two photos side by side with a ring on the one thing to check. */
