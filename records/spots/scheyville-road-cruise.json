@@ -1,0 +1,115 @@
+{
+  "id": "scheyville-road-cruise",
+  "name": "Scheyville Road cruise",
+  "suburb": "Scheyville",
+  "subareaId": "scheyville-longneck-lagoon",
+  "location": {
+    "lat": -33.6,
+    "lng": 150.899,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Scheyville Road at the trail",
+    "lat": -33.597799,
+    "lng": 150.904305,
+    "note": "Road edge at the park trail. Pull right off.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "hawkesbury-council-roads",
+  "route": {
+    "kind": "public-road",
+    "name": "Scheyville Road",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Government road map",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "Hawkesbury City Council",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+      "title": "NSW Government map of property lots: the road is public road land, outside every lot",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.6&lng=150.899&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 59,
+    "last90Days": 4,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 7.2,
+    "ascentM": 33,
+    "surface": "Sealed public road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after a hot day or after rain.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Through traffic: pull right off before you stop",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots: the road is public road land, outside every lot",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.6&lng=150.899&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "Public road through the park. No gate is mapped on it.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: Scheyville Road, a public road with no gate mapped on it",
+      "checked": "2026-12-31"
+    }
+  }
+}

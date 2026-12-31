@@ -1,0 +1,147 @@
+{
+  "id": "warumbul-road-cruise",
+  "name": "Warumbul Road cruise",
+  "suburb": "Warumbul",
+  "subareaId": "royal-np-maianbar",
+  "location": {
+    "lat": -34.081,
+    "lng": 151.087,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Warumbul picnic area, end of Warumbul Road",
+    "lat": -34.07627,
+    "lng": 151.10312,
+    "note": "Picnic area car park inside the park gate.",
+    "nightGate": {
+      "status": "locks",
+      "why": "The road is behind a gate that locks when the park shuts at 8:30pm."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 1,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-31"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "royal-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Warumbul Road",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/warumbul-picnic-area/visitor-info",
+      "title": "NPWS: Warumbul picnic area, reached by the unsealed road through the gate, 4WD needed in wet weather",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.081&lng=151.087&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 471,
+    "last90Days": 26,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": []
+    },
+    {
+      "name": "Heath beside the road",
+      "habitat": "heath-rock",
+      "targets": []
+    },
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 7.2,
+    "ascentM": 112,
+    "surface": "Sealed, then unsealed near the end"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still morning or late afternoon, when reptiles bask on or beside the road.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Unsealed at the river end: National Parks says 4WD in wet weather",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/warumbul-picnic-area/visitor-info",
+        "title": "NPWS: Warumbul picnic area, reached by the unsealed road through the gate, 4WD needed in wet weather",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+        "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.081&lng=151.087&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "gated",
+    "note": "Warumbul Road runs inside Royal National Park, which is open 7am to 8:30pm. A gate is mapped at the turnoff. Cruise it only while the park is open.",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/royal-national-park/visitor-info",
+      "title": "NPWS: Royal National Park, open 7am to 8:30pm",
+      "checked": "2026-12-31"
+    }
+  },
+  "openHoursOnly": {
+    "reason": "park-closes",
+    "outByMinutes": 15,
+    "backupSpotId": "maianbar-road-night-cruise",
+    "note": "The park shuts at 8:30pm and the gate on this road locks: have the car out by 8:15pm."
+  }
+}

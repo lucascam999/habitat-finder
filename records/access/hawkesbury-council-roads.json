@@ -1,0 +1,23 @@
+{
+  "id": "hawkesbury-council-roads",
+  "name": "Hawkesbury council roads",
+  "landManager": "Hawkesbury City Council",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road where there is room, clear of driveways and gates."
+  },
+  "notes": "Public road, open day and night. Stay on the road: some of the land beside it is private.",
+  "sources": [
+    {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+      "title": "NSW Government map of property lots: the road is public road land, outside every lot",
+      "checked": "2026-12-31"
+    }
+  ]
+}

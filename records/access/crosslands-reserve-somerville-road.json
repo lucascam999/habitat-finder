@@ -1,0 +1,34 @@
+{
+  "id": "crosslands-reserve-somerville-road",
+  "name": "Crosslands Reserve, Somerville Road",
+  "landManager": "Hornsby Shire Council",
+  "closure": "vehicle-gate",
+  "hours": {
+    "daylightSaving": {
+      "open": "08:00",
+      "close": "19:30"
+    },
+    "standard": {
+      "open": "09:00",
+      "close": "17:00"
+    }
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Park in the reserve car park only while the gate is open."
+  },
+  "notes": "The council shuts the gate at 7:30pm in daylight saving and 5pm the rest of the year. It also shuts the reserve on days of very high fire danger and in floods.",
+  "sources": [
+    {
+      "url": "https://www.hornsby.nsw.gov.au/lifestyle/sports-and-recreation/parks-and-playgrounds/crosslands-reserve",
+      "title": "Hornsby Shire Council: Crosslands Reserve, Somerville Road, gate closes 7:30pm in daylight saving, 5pm the rest of the year",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/berowra-valley-national-park/visitor-info",
+      "title": "NPWS: Crosslands Reserve open 8am to 7:30pm in daylight saving, 9am to 5pm the rest of the year",
+      "checked": "2026-12-31"
+    }
+  ]
+}
