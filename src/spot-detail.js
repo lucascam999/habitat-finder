@@ -558,6 +558,11 @@ export function renderSpotDetail(root, ctx) {
     const stats = el('div', { class: 'sd-stats' });
     for (const s of routeStats(o)) stats.append(el('div', {}, el('b', {}, s.value), el('span', {}, s.label)));
     parts.push(stats);
+    if (waiting && ctx.linesFailed) {
+      const again = el('button', { type: 'button', class: 'linkish', 'data-lines-again': '' }, 'Try again');
+      again.addEventListener('click', () => ctx.onRetryLines?.());
+      parts.push(el('div', { class: 'card sd-note', role: 'status', 'data-lines-failed': '' }, 'The line of this walk could not load, so it is not on the map. ', again));
+    }
   }
   const parkAt = parkLine(spot, o, Boolean(gate));
   parts.push(el('p', { class: 'meta sd-park' }, el('b', {}, 'Park at '), `${parkAt.name}.${parkAt.gate}`));
@@ -591,11 +596,6 @@ export function renderSpotDetail(root, ctx) {
     parts.push(el('p', { class: 'sd-summary' }, o.summary), el('div', { class: 'sd-buttons' },
       google ? el('a', { class: 'btn', href: google, target: '_blank', rel: 'noopener', 'data-google-route': '' }, `${o.mode === 'cruise' ? 'Road' : 'Trail'} on Google Maps`) : null,
       el('a', { class: 'btn', href: spot.route.source.url, target: '_blank', rel: 'noopener' }, 'Track info')));
-    if (waiting && ctx.linesFailed) {
-      const again = el('button', { type: 'button', class: 'linkish', 'data-lines-again': '' }, 'Try again');
-      again.addEventListener('click', () => ctx.onRetryLines?.());
-      parts.push(el('div', { class: 'card sd-note', role: 'status', 'data-lines-failed': '' }, 'The route line could not load without signal. ', again));
-    }
     if (o.accessLeg) parts.push(el('div', { class: `gate-warn note sd-access${o.accessLeg.openRoadM ? ' road' : ''}`, role: 'note', 'data-access-leg': '' }, accessLegLine(o.accessLeg, o.parking)));
     if (o.parking) {
       parts.push(el('div', { class: 'card sd-note' }, `Starts from ${o.parking.name}, not the main spot parking.`));

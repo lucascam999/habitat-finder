@@ -8,6 +8,7 @@ import { validate } from './validate.js';
 
 export const routeFile = (id) => `records/routes/${id}.json`;
 const WAIT_MS = 4000; // weak signal: ask once more after this, when the worker looks on the phone first
+const LIVE_WAIT_MS = 8000;
 const AT_ONCE = 4;
 
 /** Whether a route has its lines, not only the light part. */
@@ -40,7 +41,7 @@ export function optionBounds(o) {
  * @param {object} o
  * @param {Map<string, object>} o.routes  Routes by spot id. A light one is swapped for the whole one when it arrives.
  * @param {object} o.schema     The full routes schema.
- * @param {(url: string, signal?: AbortSignal) => Promise<object>} o.get
+ * @param {(url: string, signal?: AbortSignal, live?: boolean) => Promise<object>} o.get  `live`: from the website, not the phone's copy.
  * @param {(route: object) => object} [o.finish]    Last touch before a route is used (walk stops on cruises).
  * @param {(id: string) => object|null} [o.lightOf]  The short copy of a spot whose area is not here (spot-index.js), or null.
  */
@@ -54,10 +55,20 @@ export function createRouteLines({ routes, schema, get, finish = (r) => r, light
     const ids = (r) => r.options.map((x) => x.id).join();
     return !routes.has(id) || ids(record) === ids(routes.get(id)) ? record : null;
   }
-  const fromNet = async (id, signal) => { try { return good(await get(routeFile(id), signal), id); } catch { return null; } };
+  /** Has the walk been changed since this record was made? A downloaded state can hold an older one than the light copy on screen. */
+  function outdated(record) {
+    const marks = (r) => JSON.stringify(r.options.map((o) => [o.lengthKm, optionBounds(o), o.stops?.length ?? 0]));
+    return routes.has(record.id) && marks(record) !== marks(routes.get(record.id));
+  }
+  /** { record: usable or null, came: whether anything answered }. */
+  const ask = async (id, signal, live) => { try { return { record: good(await get(routeFile(id), signal, live), id), came: true }; } catch { return { record: null, came: false }; } };
 
   async function fetchOne(id) {
-    const record = await fromNet(id, AbortSignal.timeout(WAIT_MS)) || await fromNet(id);
+    let got = await ask(id, AbortSignal.timeout(WAIT_MS));
+    if (!got.came) got = await ask(id);
+    let { record } = got;
+    // The phone's copy is from before the walk changed: the website has the one that fits.
+    if (got.came && (!record || outdated(record))) record = (await ask(id, AbortSignal.timeout(LIVE_WAIT_MS), true)).record || record;
     if (!record) return false;
     routes.set(id, finish(record));
     return true;
