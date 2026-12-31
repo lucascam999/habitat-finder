@@ -1,0 +1,38 @@
+{
+  "spotId": "barniers-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Barniers Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.443309,
+          -32.992519
+        ],
+        [
+          151.442214,
+          -32.991662
+        ],
+        [
+          151.441338,
+          -32.979287
+        ],
+        [
+          151.440409,
+          -32.976899
+        ],
+        [
+          151.440846,
+          -32.974275
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

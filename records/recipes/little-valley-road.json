@@ -1,0 +1,38 @@
+{
+    "spotId": "little-valley-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Little Valley Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.416388,
+            -33.143665
+          ],
+          [
+            151.411799,
+            -33.143088
+          ],
+          [
+            151.408741,
+            -33.14307
+          ],
+          [
+            151.404519,
+            -33.144498
+          ],
+          [
+            151.394112,
+            -33.147466
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

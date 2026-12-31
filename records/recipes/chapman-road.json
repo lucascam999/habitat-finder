@@ -1,0 +1,30 @@
+{
+    "spotId": "chapman-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Chapman Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.416611,
+            -33.143456
+          ],
+          [
+            151.418038,
+            -33.143664
+          ],
+          [
+            151.428723,
+            -33.14529
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

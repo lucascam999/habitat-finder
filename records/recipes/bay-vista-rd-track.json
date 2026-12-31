@@ -1,0 +1,50 @@
+{
+    "spotId": "bay-vista-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Bay Vista Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.54119,
+            -33.107764
+          ],
+          [
+            151.542264,
+            -33.108153
+          ],
+          [
+            151.543537,
+            -33.108395
+          ],
+          [
+            151.544513,
+            -33.109241
+          ],
+          [
+            151.543949,
+            -33.1101
+          ],
+          [
+            151.545043,
+            -33.11106
+          ],
+          [
+            151.546425,
+            -33.113441
+          ],
+          [
+            151.544547,
+            -33.113715
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

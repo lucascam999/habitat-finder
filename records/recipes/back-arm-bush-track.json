@@ -1,0 +1,42 @@
+{
+    "spotId": "back-arm-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Murrays Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.247834,
+            -33.056033
+          ],
+          [
+            151.247387,
+            -33.055541
+          ],
+          [
+            151.24557,
+            -33.055782
+          ],
+          [
+            151.244498,
+            -33.055686
+          ],
+          [
+            151.243802,
+            -33.055541
+          ],
+          [
+            151.243342,
+            -33.055147
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

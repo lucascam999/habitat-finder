@@ -1,0 +1,38 @@
+{
+    "spotId": "morisset-park-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Morisset Park Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.519895,
+            -33.118565
+          ],
+          [
+            151.520623,
+            -33.118039
+          ],
+          [
+            151.521817,
+            -33.116667
+          ],
+          [
+            151.522313,
+            -33.115257
+          ],
+          [
+            151.522468,
+            -33.114494
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

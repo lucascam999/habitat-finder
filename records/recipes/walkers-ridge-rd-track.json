@@ -1,0 +1,30 @@
+{
+    "spotId": "walkers-ridge-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Walkers Ridge Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.252969,
+            -33.100117
+          ],
+          [
+            151.253459,
+            -33.098369
+          ],
+          [
+            151.253478,
+            -33.096575
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

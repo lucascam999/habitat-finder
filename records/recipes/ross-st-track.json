@@ -1,0 +1,30 @@
+{
+  "spotId": "ross-st-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Ross Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.650547,
+          -33.096968
+        ],
+        [
+          151.655148,
+          -33.094329
+        ],
+        [
+          151.657568,
+          -33.093009
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

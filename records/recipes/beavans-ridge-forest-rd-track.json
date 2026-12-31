@@ -1,0 +1,26 @@
+{
+    "spotId": "beavans-ridge-forest-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Beavans Ridge Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.288046,
+            -33.09561
+          ],
+          [
+            151.292959,
+            -33.093787
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

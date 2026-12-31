@@ -1,0 +1,50 @@
+{
+    "spotId": "kings-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kings Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.430912,
+            -33.076484
+          ],
+          [
+            151.429912,
+            -33.077503
+          ],
+          [
+            151.427294,
+            -33.078584
+          ],
+          [
+            151.424376,
+            -33.079861
+          ],
+          [
+            151.418628,
+            -33.08203
+          ],
+          [
+            151.415734,
+            -33.08284
+          ],
+          [
+            151.412125,
+            -33.081793
+          ],
+          [
+            151.413207,
+            -33.079408
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

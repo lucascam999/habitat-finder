@@ -1,0 +1,38 @@
+{
+    "spotId": "walkers-short-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Walkers Short Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.264198,
+            -33.080949
+          ],
+          [
+            151.264695,
+            -33.079824
+          ],
+          [
+            151.265758,
+            -33.079514
+          ],
+          [
+            151.267404,
+            -33.0824
+          ],
+          [
+            151.267694,
+            -33.083434
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

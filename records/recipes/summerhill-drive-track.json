@@ -1,0 +1,46 @@
+{
+  "spotId": "summerhill-drive-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Summerhill Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.567623,
+          -33.065462
+        ],
+        [
+          151.568318,
+          -33.065383
+        ],
+        [
+          151.568901,
+          -33.065595
+        ],
+        [
+          151.569538,
+          -33.065847
+        ],
+        [
+          151.570253,
+          -33.065667
+        ],
+        [
+          151.570975,
+          -33.065427
+        ],
+        [
+          151.571352,
+          -33.064948
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,38 @@
+{
+    "spotId": "magpie-point-rd-olney",
+    "options": [
+      {
+        "id": "track",
+        "label": "Magpie Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.264139,
+            -33.078951
+          ],
+          [
+            151.264695,
+            -33.079824
+          ],
+          [
+            151.26422,
+            -33.08076
+          ],
+          [
+            151.261632,
+            -33.080775
+          ],
+          [
+            151.260539,
+            -33.080993
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

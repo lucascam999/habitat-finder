@@ -1,0 +1,38 @@
+{
+    "spotId": "pearce-st-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Pearce Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.486027,
+            -34.34779
+          ],
+          [
+            150.485689,
+            -34.348385
+          ],
+          [
+            150.485276,
+            -34.349015
+          ],
+          [
+            150.485037,
+            -34.350043
+          ],
+          [
+            150.484739,
+            -34.351423
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

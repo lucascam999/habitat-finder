@@ -1,0 +1,30 @@
+{
+    "spotId": "blue-leaf-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Blue Leaf Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.284315,
+            -33.134003
+          ],
+          [
+            151.28664,
+            -33.135776
+          ],
+          [
+            151.292355,
+            -33.134853
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

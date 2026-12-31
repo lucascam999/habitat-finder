@@ -1,0 +1,42 @@
+{
+    "spotId": "schofield-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Schofield Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.46256,
+            -33.157853
+          ],
+          [
+            151.463254,
+            -33.156624
+          ],
+          [
+            151.461631,
+            -33.155314
+          ],
+          [
+            151.456771,
+            -33.149583
+          ],
+          [
+            151.456519,
+            -33.148209
+          ],
+          [
+            151.458293,
+            -33.146014
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

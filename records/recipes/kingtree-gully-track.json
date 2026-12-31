@@ -1,0 +1,38 @@
+{
+    "spotId": "kingtree-gully-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Beavans Ridge Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.283036,
+            -33.090913
+          ],
+          [
+            151.278717,
+            -33.092746
+          ],
+          [
+            151.27729,
+            -33.092413
+          ],
+          [
+            151.272001,
+            -33.089923
+          ],
+          [
+            151.270926,
+            -33.088994
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,30 @@
+{
+    "spotId": "ravensdale-bush-track-11",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Beavans Ridge Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.276626,
+            -33.118465
+          ],
+          [
+            151.277517,
+            -33.11878
+          ],
+          [
+            151.278157,
+            -33.119244
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

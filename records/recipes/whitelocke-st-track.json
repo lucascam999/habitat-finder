@@ -1,0 +1,46 @@
+{
+  "spotId": "whitelocke-st-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Whitelocke Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.607913,
+          -33.032297
+        ],
+        [
+          151.608444,
+          -33.033485
+        ],
+        [
+          151.608934,
+          -33.034399
+        ],
+        [
+          151.609672,
+          -33.035218
+        ],
+        [
+          151.610661,
+          -33.036042
+        ],
+        [
+          151.611014,
+          -33.037084
+        ],
+        [
+          151.611274,
+          -33.03829
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

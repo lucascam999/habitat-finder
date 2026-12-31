@@ -1,0 +1,34 @@
+{
+    "spotId": "lyrebird-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Lyrebird Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.26265,
+            -33.087198
+          ],
+          [
+            151.257502,
+            -33.086903
+          ],
+          [
+            151.254598,
+            -33.088064
+          ],
+          [
+            151.253067,
+            -33.088265
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

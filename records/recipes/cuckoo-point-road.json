@@ -1,0 +1,38 @@
+{
+    "spotId": "cuckoo-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Cuckoo Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.26148,
+            -33.091917
+          ],
+          [
+            151.260237,
+            -33.091897
+          ],
+          [
+            151.258365,
+            -33.091128
+          ],
+          [
+            151.256783,
+            -33.091052
+          ],
+          [
+            151.254498,
+            -33.091029
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

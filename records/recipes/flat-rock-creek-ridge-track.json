@@ -1,0 +1,34 @@
+{
+    "spotId": "flat-rock-creek-ridge-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Walkers Ridge Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.21887,
+            -33.126162
+          ],
+          [
+            151.222044,
+            -33.12437
+          ],
+          [
+            151.222925,
+            -33.123856
+          ],
+          [
+            151.223765,
+            -33.123787
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

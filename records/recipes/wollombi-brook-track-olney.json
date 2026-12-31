@@ -1,0 +1,38 @@
+{
+    "spotId": "wollombi-brook-track-olney",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Murrays Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.230556,
+            -33.093077
+          ],
+          [
+            151.233795,
+            -33.093031
+          ],
+          [
+            151.23415,
+            -33.093987
+          ],
+          [
+            151.236428,
+            -33.099946
+          ],
+          [
+            151.23692,
+            -33.101441
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

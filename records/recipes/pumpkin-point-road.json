@@ -1,0 +1,46 @@
+{
+    "spotId": "pumpkin-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Pumpkin Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.2602,
+            -33.09435
+          ],
+          [
+            151.258583,
+            -33.094505
+          ],
+          [
+            151.257376,
+            -33.094415
+          ],
+          [
+            151.256389,
+            -33.093876
+          ],
+          [
+            151.255053,
+            -33.093601
+          ],
+          [
+            151.253784,
+            -33.093443
+          ],
+          [
+            151.252957,
+            -33.09273
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

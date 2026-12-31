@@ -1,0 +1,30 @@
+{
+    "spotId": "wollombi-brook-spur-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Murrays Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.228498,
+            -33.084263
+          ],
+          [
+            151.229284,
+            -33.084274
+          ],
+          [
+            151.23005,
+            -33.083818
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

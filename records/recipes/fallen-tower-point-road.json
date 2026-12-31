@@ -1,0 +1,30 @@
+{
+    "spotId": "fallen-tower-point-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Fallen Tower Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.342925,
+            -33.074448
+          ],
+          [
+            151.341607,
+            -33.074553
+          ],
+          [
+            151.337653,
+            -33.081964
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

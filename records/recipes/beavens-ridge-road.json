@@ -1,0 +1,38 @@
+{
+    "spotId": "beavens-ridge-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Beavens Ridge Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.28535,
+            -33.139794
+          ],
+          [
+            151.287746,
+            -33.149198
+          ],
+          [
+            151.286228,
+            -33.151071
+          ],
+          [
+            151.285708,
+            -33.153667
+          ],
+          [
+            151.288532,
+            -33.158529
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

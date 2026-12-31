@@ -1,0 +1,50 @@
+{
+  "spotId": "osland-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Osland Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.485971,
+          -32.99204
+        ],
+        [
+          151.486617,
+          -32.996018
+        ],
+        [
+          151.486762,
+          -32.997098
+        ],
+        [
+          151.48696,
+          -32.998483
+        ],
+        [
+          151.487153,
+          -33.001165
+        ],
+        [
+          151.487234,
+          -33.002258
+        ],
+        [
+          151.488877,
+          -33.006477
+        ],
+        [
+          151.486802,
+          -33.00814
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

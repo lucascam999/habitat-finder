@@ -1,0 +1,46 @@
+{
+  "spotId": "burma-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Burma Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.294505,
+          -33.019399
+        ],
+        [
+          151.294718,
+          -33.020635
+        ],
+        [
+          151.295722,
+          -33.021614
+        ],
+        [
+          151.299243,
+          -33.024104
+        ],
+        [
+          151.30185,
+          -33.025085
+        ],
+        [
+          151.303138,
+          -33.027531
+        ],
+        [
+          151.306395,
+          -33.02776
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,30 @@
+{
+    "spotId": "olney-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Murrays Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.228693,
+            -33.084981
+          ],
+          [
+            151.227535,
+            -33.085094
+          ],
+          [
+            151.226259,
+            -33.085604
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

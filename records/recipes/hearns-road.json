@@ -1,0 +1,50 @@
+{
+  "spotId": "hearns-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Hearns Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.27486,
+          -33.010232
+        ],
+        [
+          151.274915,
+          -33.011615
+        ],
+        [
+          151.272179,
+          -33.015177
+        ],
+        [
+          151.271001,
+          -33.016141
+        ],
+        [
+          151.269692,
+          -33.01669
+        ],
+        [
+          151.268037,
+          -33.017219
+        ],
+        [
+          151.265057,
+          -33.015907
+        ],
+        [
+          151.263649,
+          -33.015564
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,38 @@
+{
+    "spotId": "cedar-brush-creek-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Beavans Ridge Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.276825,
+            -33.117376
+          ],
+          [
+            151.276195,
+            -33.118474
+          ],
+          [
+            151.271838,
+            -33.122289
+          ],
+          [
+            151.270981,
+            -33.123346
+          ],
+          [
+            151.270088,
+            -33.124221
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

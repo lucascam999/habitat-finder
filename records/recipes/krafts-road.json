@@ -1,0 +1,42 @@
+{
+  "spotId": "krafts-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Krafts Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.266482,
+          -33.001933
+        ],
+        [
+          151.26741,
+          -33.002667
+        ],
+        [
+          151.267764,
+          -33.003625
+        ],
+        [
+          151.267152,
+          -33.004493
+        ],
+        [
+          151.266589,
+          -33.005362
+        ],
+        [
+          151.264918,
+          -33.006942
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}
