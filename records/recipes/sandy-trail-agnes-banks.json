@@ -1,52 +1,183 @@
 {
-    "spotId": "sandy-trail-agnes-banks",
-    "options": [
-      {
-        "id": "track",
-        "label": "Sandy Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From Rickards Road east along Sandy Trail through the sand heath and back.",
-        "waypoints": [
-          [
-            150.687126,
-            -33.640264
-          ],
-          [
-            150.689824,
-            -33.64075
-          ],
-          [
-            150.697578,
-            -33.641831
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      },
-      {
-        "id": "dixons-east",
-        "label": "On to the east side",
-        "mode": "walk",
-        "pick": "long",
-        "summary": "All of Sandy Trail, then on through the woodland on the Dixons trail to the east side, and back.",
-        "waypoints": [
-          [
-            150.687126,
-            -33.640264
-          ],
-          [
-            150.69729,
-            -33.64132
-          ],
-          [
-            150.70102,
-            -33.63991
-          ]
-        ],
-        "return": "same-way",
-        "source": "osm"
-      }
+ "spotId": "sandy-trail-agnes-banks",
+ "options": [
+  {
+   "id": "track",
+   "label": "Sandy Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "From Rickards Road east along Sandy Trail through the sand heath and back.",
+   "waypoints": [
+    [
+     150.687126,
+     -33.640264
     ],
-    "noBestHabitat": true
+    [
+     150.689824,
+     -33.64075
+    ],
+    [
+     150.697578,
+     -33.641831
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "dixons-east",
+   "label": "On to the east side",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "All of Sandy Trail, then on through the woodland on the Dixons trail to the east side, and back.",
+   "waypoints": [
+    [
+     150.687126,
+     -33.640264
+    ],
+    [
+     150.697288,
+     -33.641324
+    ],
+    [
+     150.701021,
+     -33.639909
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
+  },
+  {
+   "id": "west-trail",
+   "label": "On to West Trail",
+   "mode": "walk",
+   "pick": "long",
+   "summary": "On past the usual turnaround through heath and dry forest, then back the same way.",
+   "waypoints": [
+    [
+     150.687126,
+     -33.640264
+    ],
+    [
+     150.687176,
+     -33.640299
+    ],
+    [
+     150.68726,
+     -33.640345
+    ],
+    [
+     150.687886,
+     -33.640478
+    ],
+    [
+     150.689824,
+     -33.64075
+    ],
+    [
+     150.689753,
+     -33.640923
+    ],
+    [
+     150.689762,
+     -33.641178
+    ],
+    [
+     150.690006,
+     -33.641613
+    ],
+    [
+     150.690211,
+     -33.641858
+    ],
+    [
+     150.690371,
+     -33.641972
+    ],
+    [
+     150.690561,
+     -33.642226
+    ],
+    [
+     150.690823,
+     -33.642739
+    ],
+    [
+     150.690805,
+     -33.642946
+    ],
+    [
+     150.690823,
+     -33.642739
+    ],
+    [
+     150.690561,
+     -33.642226
+    ],
+    [
+     150.690371,
+     -33.641972
+    ],
+    [
+     150.690211,
+     -33.641858
+    ],
+    [
+     150.690006,
+     -33.641613
+    ],
+    [
+     150.689762,
+     -33.641178
+    ],
+    [
+     150.689753,
+     -33.640923
+    ],
+    [
+     150.689824,
+     -33.64075
+    ],
+    [
+     150.690133,
+     -33.640354
+    ],
+    [
+     150.690068,
+     -33.639874
+    ],
+    [
+     150.689715,
+     -33.63952
+    ],
+    [
+     150.689596,
+     -33.639313
+    ],
+    [
+     150.689691,
+     -33.63882
+    ],
+    [
+     150.68961,
+     -33.638617
+    ],
+    [
+     150.689718,
+     -33.638474
+    ],
+    [
+     150.689774,
+     -33.638442
+    ],
+    [
+     150.690119,
+     -33.638531
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm"
   }
+ ],
+ "noBestHabitat": true
+}
