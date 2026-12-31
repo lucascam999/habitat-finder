@@ -1,0 +1,46 @@
+{
+    "spotId": "lyons-road-north-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Lyons Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.094565,
+            -35.551678
+          ],
+          [
+            150.095317,
+            -35.552471
+          ],
+          [
+            150.096213,
+            -35.553472
+          ],
+          [
+            150.097575,
+            -35.553924
+          ],
+          [
+            150.099036,
+            -35.554492
+          ],
+          [
+            150.100236,
+            -35.555212
+          ],
+          [
+            150.101262,
+            -35.55626
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The trail runs through Currowan State Forest, public land the National Parks map leaves out."
+      }
+    ],
+    "noBestHabitat": true
+  }

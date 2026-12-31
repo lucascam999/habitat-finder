@@ -1,0 +1,38 @@
+{
+    "spotId": "black-flat-road-track-currowan",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Black Flat Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.105177,
+            -35.599981
+          ],
+          [
+            150.102038,
+            -35.595484
+          ],
+          [
+            150.099193,
+            -35.589641
+          ],
+          [
+            150.097304,
+            -35.587449
+          ],
+          [
+            150.096157,
+            -35.583147
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The trail runs through Currowan State Forest, public land the National Parks map leaves out."
+      }
+    ],
+    "noBestHabitat": true
+  }
