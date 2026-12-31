@@ -75,8 +75,12 @@ export function spotClosure(spot, access, alerts, routeNames = []) {
   const named = (s) => names.some((n) => tidy(s).includes(` ${n} `));
   const areas = mine.filter((a) => a.kind === 'area-closed');
   const hit = areas.find((a) => !a.state && named(a.title) && !/partial/i.test(a.title));
+  // A road shut to cars but open on foot takes a road cruise out, not a walk.
+  const cruiseOnly = spot.methods?.length > 0 && spot.methods.every((m) => m === 'road-cruise');
+  const noCars = cruiseOnly && areas.find((a) => !a.state && named(a.title) && /\broad\b|\brd\b/i.test(a.title) && /walkers?\b[^.)]*\b(permitted|allowed|welcome)/i.test(a.title));
   const rest = (used) => mine.filter((a) => !used.includes(a));
   if (hit) return { status: 'closed', alerts: [hit], others: rest([hit]), reason: `Closed: ${hit.title}` };
+  if (noCars) return { status: 'closed', alerts: [noCars], others: rest([noCars]), reason: `Closed to cars: ${noCars.title}` };
   const near = mine.filter((a) => a.spots || named(`${a.title} ${a.text}`));
   if (near.length) return { status: 'alert', alerts: near, others: rest(near), reason: near.map((a) => a.title).join('; ') };
   // Nothing names the spot: keep the park's alerts folded away on its page,

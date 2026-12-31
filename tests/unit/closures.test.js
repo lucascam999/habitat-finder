@@ -75,6 +75,13 @@ test('a road named only in the body, or a partial closure, is an alert, not a cl
   assert.equal(spotClosure(spot('p', 'eg', 'Possum Gully', 'Possum Gully Track'), access[0], alerts).status, 'alert');
 });
 
+test('a road shut to cars but open on foot closes a road cruise, not a walk', () => {
+  const alerts = [{ park: 'Example Gully National Park', kind: 'area-closed', title: 'Closure due to wet conditions: Possum Gully Road (partial: Possum Gully Rd Closed due to rain.. Cycling and Walkers permitted)', text: 'Shut to cars.' }];
+  const s = spot('r', 'eg', 'Possum Gully Road cruise', 'Possum Gully Road');
+  assert.equal(spotClosure({ ...s, methods: ['road-cruise'] }, access[0], alerts).status, 'closed');
+  assert.equal(spotClosure({ ...s, methods: ['walk'] }, access[0], alerts).status, 'alert');
+});
+
 test('norm expands common road abbreviations', () => {
   assert.equal(norm('West Rd').trim(), 'west road');
   assert.equal(norm('Ck Tk').trim(), 'creek track');
