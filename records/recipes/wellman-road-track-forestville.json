@@ -1,0 +1,34 @@
+{
+ "spotId": "wellman-road-track-forestville",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Wellman Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+   "waypoints": [
+    [
+     151.220379,
+     -33.753192
+    ],
+    [
+     151.221243,
+     -33.752823
+    ],
+    [
+     151.220726,
+     -33.751184
+    ],
+    [
+     151.220155,
+     -33.749584
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "NSW government maps show this ground as public recreation land and road reserve, with no private lot on the line."
+  }
+ ],
+ "noBestHabitat": true
+}

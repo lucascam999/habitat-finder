@@ -1,0 +1,38 @@
+{
+ "spotId": "plassey-road-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Plassey Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     151.142228,
+     -33.793647
+    ],
+    [
+     151.14228,
+     -33.793681
+    ],
+    [
+     151.143531,
+     -33.792471
+    ],
+    [
+     151.143884,
+     -33.792113
+    ],
+    [
+     151.144311,
+     -33.792209
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+  }
+ ],
+ "noBestHabitat": true
+}
