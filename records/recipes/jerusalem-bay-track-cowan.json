@@ -1,28 +1,100 @@
 {
- "spotId": "jerusalem-bay-track-cowan",
- "options": [
-  {
-   "id": "track",
-   "label": "Jerusalem Bay track (Great North Walk)",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Cowan station down the Great North Walk to Jerusalem Bay, back the same way.",
-   "waypoints": [
-    [
-     151.17161,
-     -33.59375
-    ],
-    [
-     151.17309,
-     -33.59222
-    ],
-    [
-     151.1873,
-     -33.59206
-    ]
-   ],
-   "allowOffBushland": "The first 300 m is the signed Great North Walk link from Cowan station over the railway and motorway footbridges to the park.",
-   "source": "osm"
-  }
- ]
+  "spotId": "jerusalem-bay-track-cowan",
+  "options": [
+    {
+      "id": "track",
+      "label": "Jerusalem Bay track (Great North Walk)",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Cowan station down the Great North Walk to Jerusalem Bay, back the same way.",
+      "waypoints": [
+        [
+          151.17161,
+          -33.59375
+        ],
+        [
+          151.17309,
+          -33.59222
+        ],
+        [
+          151.1873,
+          -33.59206
+        ]
+      ],
+      "allowOffBushland": "The first 300 m is the signed Great North Walk link from Cowan station over the railway and motorway footbridges to the park.",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Jerusalem Bay Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.17166,
+          -33.59372
+        ],
+        [
+          151.17193,
+          -33.59213
+        ],
+        [
+          151.17396,
+          -33.59223
+        ],
+        [
+          151.17578,
+          -33.5915
+        ],
+        [
+          151.1774,
+          -33.5906
+        ],
+        [
+          151.17905,
+          -33.58937
+        ],
+        [
+          151.18105,
+          -33.58912
+        ],
+        [
+          151.18296,
+          -33.58991
+        ],
+        [
+          151.1845,
+          -33.59096
+        ],
+        [
+          151.18631,
+          -33.59159
+        ],
+        [
+          151.18715,
+          -33.5919
+        ],
+        [
+          151.1894,
+          -33.59172
+        ],
+        [
+          151.19103,
+          -33.59141
+        ],
+        [
+          151.19247,
+          -33.59072
+        ],
+        [
+          151.19286,
+          -33.5904
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ]
 }

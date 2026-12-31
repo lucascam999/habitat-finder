@@ -1,39 +1,123 @@
 {
- "spotId": "north-arm-track-castle-cove",
- "options": [
-  {
-   "id": "track",
-   "label": "North Arm Walking Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "North Arm Walking Track from the end of Cammaray Rd past Explosives Reserve to the Scotts Creek side, back the same way.",
-   "waypoints": [
-    [
-     151.22864,
-     -33.78949
-    ],
-    [
-     151.22907,
-     -33.79124
-    ],
-    [
-     151.22569,
-     -33.79211
-    ],
-    [
-     151.22266,
-     -33.79173
-    ],
-    [
-     151.21739,
-     -33.78975
-    ],
-    [
-     151.21273,
-     -33.78917
-    ]
-   ],
-   "source": "osm"
-  }
- ]
+  "spotId": "north-arm-track-castle-cove",
+  "options": [
+    {
+      "id": "track",
+      "label": "North Arm Walking Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "North Arm Walking Track from the end of Cammaray Rd past Explosives Reserve to the Scotts Creek side, back the same way.",
+      "waypoints": [
+        [
+          151.22864,
+          -33.78949
+        ],
+        [
+          151.22907,
+          -33.79124
+        ],
+        [
+          151.22569,
+          -33.79211
+        ],
+        [
+          151.22266,
+          -33.79173
+        ],
+        [
+          151.21739,
+          -33.78975
+        ],
+        [
+          151.21273,
+          -33.78917
+        ]
+      ],
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along North Arm Walking Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.22864,
+          -33.78949
+        ],
+        [
+          151.22943,
+          -33.79054
+        ],
+        [
+          151.22827,
+          -33.79134
+        ],
+        [
+          151.22604,
+          -33.79131
+        ],
+        [
+          151.22584,
+          -33.79242
+        ],
+        [
+          151.22291,
+          -33.79199
+        ],
+        [
+          151.22123,
+          -33.79092
+        ],
+        [
+          151.21988,
+          -33.78963
+        ],
+        [
+          151.21793,
+          -33.78972
+        ],
+        [
+          151.21637,
+          -33.79046
+        ],
+        [
+          151.21481,
+          -33.78934
+        ],
+        [
+          151.21342,
+          -33.78822
+        ],
+        [
+          151.21273,
+          -33.78917
+        ],
+        [
+          151.21098,
+          -33.78894
+        ],
+        [
+          151.21177,
+          -33.78975
+        ],
+        [
+          151.21206,
+          -33.79117
+        ],
+        [
+          151.21333,
+          -33.79052
+        ],
+        [
+          151.21473,
+          -33.79087
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ]
 }

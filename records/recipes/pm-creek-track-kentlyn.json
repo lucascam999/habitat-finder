@@ -1,86 +1,122 @@
 {
-    "spotId": "pm-creek-track-kentlyn",
-    "options": [
-      {
-        "id": "track",
-        "label": "PM Creek Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the end of Waratah Road along the PM Creek track through dry woodland and across the creek, then back the same way.",
-        "waypoints": [
-          [
-            150.861824,
-            -34.051766
-          ],
-          [
-            150.860921,
-            -34.050698
-          ],
-          [
-            150.860578,
-            -34.050305
-          ],
-          [
-            150.860634,
-            -34.049934
-          ],
-          [
-            150.859984,
-            -34.050207
-          ],
-          [
-            150.859544,
-            -34.050797
-          ],
-          [
-            150.859232,
-            -34.051253
-          ],
-          [
-            150.858915,
-            -34.051742
-          ],
-          [
-            150.858613,
-            -34.052362
-          ],
-          [
-            150.858373,
-            -34.053007
-          ],
-          [
-            150.858443,
-            -34.053753
-          ],
-          [
-            150.858059,
-            -34.054408
-          ],
-          [
-            150.857118,
-            -34.0546
-          ],
-          [
-            150.856422,
-            -34.054492
-          ],
-          [
-            150.855669,
-            -34.054502
-          ],
-          [
-            150.855552,
-            -34.055571
-          ],
-          [
-            150.855392,
-            -34.055797
-          ]
+  "spotId": "pm-creek-track-kentlyn",
+  "options": [
+    {
+      "id": "track",
+      "label": "PM Creek Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the end of Waratah Road along the PM Creek track through dry woodland and across the creek, then back the same way.",
+      "waypoints": [
+        [
+          150.861824,
+          -34.051766
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": true
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.860921,
+          -34.050698
+        ],
+        [
+          150.860578,
+          -34.050305
+        ],
+        [
+          150.860634,
+          -34.049934
+        ],
+        [
+          150.859984,
+          -34.050207
+        ],
+        [
+          150.859544,
+          -34.050797
+        ],
+        [
+          150.859232,
+          -34.051253
+        ],
+        [
+          150.858915,
+          -34.051742
+        ],
+        [
+          150.858613,
+          -34.052362
+        ],
+        [
+          150.858373,
+          -34.053007
+        ],
+        [
+          150.858443,
+          -34.053753
+        ],
+        [
+          150.858059,
+          -34.054408
+        ],
+        [
+          150.857118,
+          -34.0546
+        ],
+        [
+          150.856422,
+          -34.054492
+        ],
+        [
+          150.855669,
+          -34.054502
+        ],
+        [
+          150.855552,
+          -34.055571
+        ],
+        [
+          150.855392,
+          -34.055797
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": true
+    },
+    {
+      "id": "further",
+      "label": "The other way from the start",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "A different track from the same start, 0.8 km each way of the same bush, then back the same way.",
+      "waypoints": [
+        [
+          150.86181,
+          -34.05174
+        ],
+        [
+          150.86405,
+          -34.05188
+        ],
+        [
+          150.86499,
+          -34.05152
+        ],
+        [
+          150.86641,
+          -34.05093
+        ],
+        [
+          150.86752,
+          -34.04994
+        ],
+        [
+          150.86779,
+          -34.04933
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

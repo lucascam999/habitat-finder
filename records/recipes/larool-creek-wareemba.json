@@ -1,34 +1,85 @@
 {
- "spotId": "larool-creek-wareemba",
- "options": [
-  {
-   "id": "creek",
-   "label": "Along Larool Creek",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Wareemba Ave down to Larool Creek and along it about 1 km, back the same way.",
-   "waypoints": [
-    [
-     151.0806,
-     -33.7098
-    ],
-    [
-     151.0787,
-     -33.7074
-    ],
-    [
-     151.0808,
-     -33.7055
-    ]
-   ],
-   "stops": [
+  "spotId": "larool-creek-wareemba",
+  "options": [
     {
-     "atFrac": 1.0,
-     "title": "Turn back point",
-     "habitat": "wet-forest-gully",
-     "text": "About 1 km along the creek. Come back the same way, staying on the track."
+      "id": "creek",
+      "label": "Along Larool Creek",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Wareemba Ave down to Larool Creek and along it about 1 km, back the same way.",
+      "waypoints": [
+        [
+          151.0806,
+          -33.7098
+        ],
+        [
+          151.0787,
+          -33.7074
+        ],
+        [
+          151.0808,
+          -33.7055
+        ]
+      ],
+      "stops": [
+        {
+          "atFrac": 1.0,
+          "title": "Turn back point",
+          "habitat": "wet-forest-gully",
+          "text": "About 1 km along the creek. Come back the same way, staying on the track."
+        }
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.08059,
+          -33.70976
+        ],
+        [
+          151.07915,
+          -33.70797
+        ],
+        [
+          151.08005,
+          -33.70653
+        ],
+        [
+          151.08065,
+          -33.70576
+        ],
+        [
+          151.08214,
+          -33.70693
+        ],
+        [
+          151.08288,
+          -33.70842
+        ],
+        [
+          151.08408,
+          -33.70943
+        ],
+        [
+          151.08541,
+          -33.71057
+        ],
+        [
+          151.08674,
+          -33.71171
+        ],
+        [
+          151.08785,
+          -33.71213
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
     }
-   ]
-  }
- ]
+  ]
 }

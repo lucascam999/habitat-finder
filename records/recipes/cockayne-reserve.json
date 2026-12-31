@@ -1,0 +1,42 @@
+{
+    "spotId": "cockayne-reserve",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Facer Court",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.986707,
+            -33.732722
+          ],
+          [
+            150.987153,
+            -33.732275
+          ],
+          [
+            150.988014,
+            -33.732707
+          ],
+          [
+            150.98934,
+            -33.732763
+          ],
+          [
+            150.990196,
+            -33.733028
+          ],
+          [
+            150.99021,
+            -33.732686
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

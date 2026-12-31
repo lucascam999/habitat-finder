@@ -1,42 +1,105 @@
 {
- "spotId": "the-basin-track-west-head",
- "options": [
-  {
-   "id": "track",
-   "label": "The Basin Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From West Head Rd through the heath, then down through forest to The Basin, back the same way.",
-   "waypoints": [
-    [
-     151.28217,
-     -33.5902
-    ],
-    [
-     151.2919,
-     -33.5995
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "stops": [
+  "spotId": "the-basin-track-west-head",
+  "options": [
     {
-     "kind": "site",
-     "near": [
-      151.28232,
-      -33.59256
-     ],
-     "title": "Basin Aboriginal art site",
-     "habitat": "heath-rock",
-     "text": "Rock engravings of animals and people. They show best in low light. Look from the track. Never touch, step on or wet the rock.",
-     "source": {
-      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/basin-aboriginal-art-site",
-      "title": "NPWS: Basin Aboriginal art site",
-      "checked": "2026-12-27"
-     }
+      "id": "track",
+      "label": "The Basin Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From West Head Rd through the heath, then down through forest to The Basin, back the same way.",
+      "waypoints": [
+        [
+          151.28217,
+          -33.5902
+        ],
+        [
+          151.2919,
+          -33.5995
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "stops": [
+        {
+          "kind": "site",
+          "near": [
+            151.28232,
+            -33.59256
+          ],
+          "title": "Basin Aboriginal art site",
+          "habitat": "heath-rock",
+          "text": "Rock engravings of animals and people. They show best in low light. Look from the track. Never touch, step on or wet the rock.",
+          "source": {
+            "url": "https://www.nationalparks.nsw.gov.au/things-to-do/aboriginal-sites/basin-aboriginal-art-site",
+            "title": "NPWS: Basin Aboriginal art site",
+            "checked": "2026-12-27"
+          }
+        }
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along Basin Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.28216,
+          -33.5902
+        ],
+        [
+          151.28116,
+          -33.5917
+        ],
+        [
+          151.28279,
+          -33.59318
+        ],
+        [
+          151.28484,
+          -33.5945
+        ],
+        [
+          151.28555,
+          -33.59603
+        ],
+        [
+          151.28767,
+          -33.59828
+        ],
+        [
+          151.28978,
+          -33.59779
+        ],
+        [
+          151.29152,
+          -33.59822
+        ],
+        [
+          151.29257,
+          -33.59905
+        ],
+        [
+          151.29407,
+          -33.60021
+        ],
+        [
+          151.29495,
+          -33.60071
+        ],
+        [
+          151.29338,
+          -33.60141
+        ],
+        [
+          151.29313,
+          -33.60187
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
     }
-   ]
-  }
- ],
- "noBestHabitat": true
+  ],
+  "noBestHabitat": true
 }

@@ -1,35 +1,75 @@
 {
- "spotId": "terrys-creek-epping",
- "options": [
-  {
-   "id": "track",
-   "label": "Terrys Creek Track",
-   "mode": "walk",
-   "pick": "main",
-   "source": "osm",
-   "summary": "From Vimiera Rd down to Terrys Creek and north along the creek, back the same way.",
-   "waypoints": [
-    [
-     151.09586,
-     -33.7784
-    ],
-    [
-     151.0936,
-     -33.7768
-    ],
-    [
-     151.0935,
-     -33.774
-    ],
-    [
-     151.0942,
-     -33.7724
-    ],
-    [
-     151.0938,
-     -33.7716
-    ]
-   ]
-  }
- ]
+  "spotId": "terrys-creek-epping",
+  "options": [
+    {
+      "id": "track",
+      "label": "Terrys Creek Track",
+      "mode": "walk",
+      "pick": "main",
+      "source": "osm",
+      "summary": "From Vimiera Rd down to Terrys Creek and north along the creek, back the same way.",
+      "waypoints": [
+        [
+          151.09586,
+          -33.7784
+        ],
+        [
+          151.0936,
+          -33.7768
+        ],
+        [
+          151.0935,
+          -33.774
+        ],
+        [
+          151.0942,
+          -33.7724
+        ],
+        [
+          151.0938,
+          -33.7716
+        ]
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along Terrys Creek Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.09586,
+          -33.7784
+        ],
+        [
+          151.09488,
+          -33.77814
+        ],
+        [
+          151.09274,
+          -33.77938
+        ],
+        [
+          151.09162,
+          -33.78041
+        ],
+        [
+          151.08986,
+          -33.78099
+        ],
+        [
+          151.08842,
+          -33.78164
+        ],
+        [
+          151.08778,
+          -33.78222
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ]
 }

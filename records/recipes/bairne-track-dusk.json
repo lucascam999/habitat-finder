@@ -1,31 +1,98 @@
 {
- "spotId": "bairne-track-dusk",
- "options": [
-  {
-   "id": "ridge",
-   "label": "First 1.5 km",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Bairne track from Number 8 post along the ridge, back the same way before the gate deadline.",
-   "waypoints": [
-    [
-     151.26979,
-     -33.60777
-    ],
-    [
-     151.29092,
-     -33.61332
-    ]
-   ],
-   "cutAtM": 1500,
-   "stops": [
+  "spotId": "bairne-track-dusk",
+  "options": [
     {
-     "atFrac": 1.0,
-     "title": "Turn back",
-     "habitat": "heath-rock",
-     "text": "Turn back here to be through the gate by 8:15pm."
+      "id": "ridge",
+      "label": "First 1.5 km",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Bairne track from Number 8 post along the ridge, back the same way before the gate deadline.",
+      "waypoints": [
+        [
+          151.26979,
+          -33.60777
+        ],
+        [
+          151.29092,
+          -33.61332
+        ]
+      ],
+      "cutAtM": 1500,
+      "stops": [
+        {
+          "atFrac": 1.0,
+          "title": "Turn back",
+          "habitat": "heath-rock",
+          "text": "Turn back here to be through the gate by 8:15pm."
+        }
+      ]
+    },
+    {
+      "id": "further",
+      "label": "Further along Bairne Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.26987,
+          -33.60779
+        ],
+        [
+          151.27188,
+          -33.60861
+        ],
+        [
+          151.27387,
+          -33.60914
+        ],
+        [
+          151.27623,
+          -33.60987
+        ],
+        [
+          151.27792,
+          -33.6109
+        ],
+        [
+          151.27971,
+          -33.61125
+        ],
+        [
+          151.28191,
+          -33.61113
+        ],
+        [
+          151.28333,
+          -33.61213
+        ],
+        [
+          151.28543,
+          -33.61196
+        ],
+        [
+          151.28677,
+          -33.6123
+        ],
+        [
+          151.28891,
+          -33.6134
+        ],
+        [
+          151.29057,
+          -33.6132
+        ],
+        [
+          151.29064,
+          -33.61224
+        ],
+        [
+          151.29038,
+          -33.6117
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
     }
-   ]
-  }
- ]
+  ]
 }

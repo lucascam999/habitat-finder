@@ -1,49 +1,89 @@
 {
- "spotId": "allenby-park-brookvale-creek",
- "options": [
-  {
-   "id": "track",
-   "label": "Brookvale Creek",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Clearview Place up Brookvale Creek past Allenby Falls and back.",
-   "waypoints": [
-    [
-     151.26106,
-     -33.76104
-    ],
-    [
-     151.26028,
-     -33.76074
-    ],
-    [
-     151.25878,
-     -33.76084
-    ],
-    [
-     151.2577,
-     -33.76085
-    ],
-    [
-     151.25662,
-     -33.76135
-    ],
-    [
-     151.25574,
-     -33.76222
-    ],
-    [
-     151.25479,
-     -33.76196
-    ],
-    [
-     151.25317,
-     -33.76119
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "allenby-park-brookvale-creek",
+  "options": [
+    {
+      "id": "track",
+      "label": "Brookvale Creek",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Clearview Place up Brookvale Creek past Allenby Falls and back.",
+      "waypoints": [
+        [
+          151.26106,
+          -33.76104
+        ],
+        [
+          151.26028,
+          -33.76074
+        ],
+        [
+          151.25878,
+          -33.76084
+        ],
+        [
+          151.2577,
+          -33.76085
+        ],
+        [
+          151.25662,
+          -33.76135
+        ],
+        [
+          151.25574,
+          -33.76222
+        ],
+        [
+          151.25479,
+          -33.76196
+        ],
+        [
+          151.25317,
+          -33.76119
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "The other way from the start",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "A different track from the same start, 0.7 km each way of the same bush, then back the same way.",
+      "waypoints": [
+        [
+          151.26106,
+          -33.76104
+        ],
+        [
+          151.26012,
+          -33.76056
+        ],
+        [
+          151.25868,
+          -33.75903
+        ],
+        [
+          151.25865,
+          -33.75775
+        ],
+        [
+          151.25805,
+          -33.75707
+        ],
+        [
+          151.2565,
+          -33.75723
+        ],
+        [
+          151.25622,
+          -33.75693
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+    }
+  ],
+  "noBestHabitat": true
 }

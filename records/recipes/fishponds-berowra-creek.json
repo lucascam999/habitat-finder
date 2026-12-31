@@ -1,23 +1,50 @@
 {
- "spotId": "fishponds-berowra-creek",
- "options": [
-  {
-   "id": "fishponds",
-   "level": "hard",
-   "label": "To Fishponds",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Rosemead Rd down to the Great North Walk and the side track to the Fishponds, back the same way.",
-   "waypoints": [
-    [
-     151.0868,
-     -33.7005
-    ],
-    [
-     151.0841,
-     -33.6926
-    ]
-   ]
-  }
- ]
+  "spotId": "fishponds-berowra-creek",
+  "options": [
+    {
+      "id": "fishponds",
+      "level": "hard",
+      "label": "To Fishponds",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Rosemead Rd down to the Great North Walk and the side track to the Fishponds, back the same way.",
+      "waypoints": [
+        [
+          151.0868,
+          -33.7005
+        ],
+        [
+          151.0841,
+          -33.6926
+        ]
+      ]
+    },
+    {
+      "id": "further",
+      "label": "The other way from the start",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "A different track from the same start, 0.5 km each way of the same bush, then back the same way.",
+      "waypoints": [
+        [
+          151.08696,
+          -33.70038
+        ],
+        [
+          151.0892,
+          -33.70072
+        ],
+        [
+          151.09044,
+          -33.70036
+        ],
+        [
+          151.09173,
+          -33.70066
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ]
 }

@@ -1,49 +1,120 @@
 {
-    "spotId": "harold-reid-foreshore-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Harold Reid Foreshore Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the reserve gate around the headland above Sugarloaf Bay and back.",
-        "waypoints": [
-          [
-            151.21593,
-            -33.79459
-          ],
-          [
-            151.21658,
-            -33.79329
-          ],
-          [
-            151.21935,
-            -33.79232
-          ],
-          [
-            151.22106,
-            -33.79339
-          ],
-          [
-            151.22189,
-            -33.7955
-          ],
-          [
-            151.2194,
-            -33.79597
-          ],
-          [
-            151.2171,
-            -33.79667
-          ],
-          [
-            151.21635,
-            -33.7975
-          ]
+  "spotId": "harold-reid-foreshore-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Harold Reid Foreshore Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the reserve gate around the headland above Sugarloaf Bay and back.",
+      "waypoints": [
+        [
+          151.21593,
+          -33.79459
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.21658,
+          -33.79329
+        ],
+        [
+          151.21935,
+          -33.79232
+        ],
+        [
+          151.22106,
+          -33.79339
+        ],
+        [
+          151.22189,
+          -33.7955
+        ],
+        [
+          151.2194,
+          -33.79597
+        ],
+        [
+          151.2171,
+          -33.79667
+        ],
+        [
+          151.21635,
+          -33.7975
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Harold Reid Foreshore Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.21592,
+          -33.79461
+        ],
+        [
+          151.21774,
+          -33.79396
+        ],
+        [
+          151.21687,
+          -33.79341
+        ],
+        [
+          151.21865,
+          -33.79278
+        ],
+        [
+          151.22013,
+          -33.79279
+        ],
+        [
+          151.22189,
+          -33.79379
+        ],
+        [
+          151.22204,
+          -33.79533
+        ],
+        [
+          151.22026,
+          -33.7961
+        ],
+        [
+          151.21807,
+          -33.79639
+        ],
+        [
+          151.21638,
+          -33.79713
+        ],
+        [
+          151.21755,
+          -33.79787
+        ],
+        [
+          151.21882,
+          -33.7984
+        ],
+        [
+          151.22061,
+          -33.79855
+        ],
+        [
+          151.2198,
+          -33.79938
+        ],
+        [
+          151.21876,
+          -33.79898
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

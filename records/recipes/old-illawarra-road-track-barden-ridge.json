@@ -1,62 +1,125 @@
 {
- "spotId": "old-illawarra-road-track-barden-ridge",
- "options": [
-  {
-   "id": "track",
-   "label": "Old Illawarra Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the edge of Barden Ridge down an old road through sandstone bush to the Woronora River, and back.",
-   "waypoints": [
-    [
-     151.005549,
-     -34.040116
-    ],
-    [
-     151.00485,
-     -34.040017
-    ],
-    [
-     151.004622,
-     -34.0408
-    ],
-    [
-     151.005302,
-     -34.042315
-    ],
-    [
-     151.005272,
-     -34.043067
-    ],
-    [
-     151.005052,
-     -34.044113
-    ],
-    [
-     151.005211,
-     -34.044924
-    ],
-    [
-     151.005764,
-     -34.045513
-    ],
-    [
-     151.006674,
-     -34.045448
-    ],
-    [
-     151.006756,
-     -34.045982
-    ],
-    [
-     151.006564,
-     -34.046091
-    ]
-   ],
-   "return": "same-way",
-   "cutAtM": 926,
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "old-illawarra-road-track-barden-ridge",
+  "options": [
+    {
+      "id": "track",
+      "label": "Old Illawarra Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the edge of Barden Ridge down an old road through sandstone bush to the Woronora River, and back.",
+      "waypoints": [
+        [
+          151.005549,
+          -34.040116
+        ],
+        [
+          151.00485,
+          -34.040017
+        ],
+        [
+          151.004622,
+          -34.0408
+        ],
+        [
+          151.005302,
+          -34.042315
+        ],
+        [
+          151.005272,
+          -34.043067
+        ],
+        [
+          151.005052,
+          -34.044113
+        ],
+        [
+          151.005211,
+          -34.044924
+        ],
+        [
+          151.005764,
+          -34.045513
+        ],
+        [
+          151.006674,
+          -34.045448
+        ],
+        [
+          151.006756,
+          -34.045982
+        ],
+        [
+          151.006564,
+          -34.046091
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 926,
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Waterboard Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.00552,
+          -34.04007
+        ],
+        [
+          151.00465,
+          -34.04088
+        ],
+        [
+          151.00535,
+          -34.04253
+        ],
+        [
+          151.00508,
+          -34.04454
+        ],
+        [
+          151.00689,
+          -34.04544
+        ],
+        [
+          151.00676,
+          -34.04598
+        ],
+        [
+          151.00596,
+          -34.04712
+        ],
+        [
+          151.00486,
+          -34.04684
+        ],
+        [
+          151.00447,
+          -34.04563
+        ],
+        [
+          151.00392,
+          -34.04428
+        ],
+        [
+          151.00337,
+          -34.04302
+        ],
+        [
+          151.00205,
+          -34.04276
+        ],
+        [
+          151.00213,
+          -34.04321
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

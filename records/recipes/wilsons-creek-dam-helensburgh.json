@@ -1,38 +1,73 @@
 {
- "spotId": "wilsons-creek-dam-helensburgh",
- "options": [
-  {
-   "id": "track",
-   "label": "Wilsons Creek Dam Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Along the fire trail from The Ridge down to Wilsons Creek and the old colliery dam, and back.",
-   "waypoints": [
-    [
-     150.986436,
-     -34.182512
-    ],
-    [
-     150.985485,
-     -34.180143
-    ],
-    [
-     150.983428,
-     -34.178395
-    ],
-    [
-     150.981596,
-     -34.180541
-    ],
-    [
-     150.979987,
-     -34.180337
-    ]
-   ],
-   "return": "same-way",
-   "cutAtM": 1050,
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "wilsons-creek-dam-helensburgh",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wilsons Creek Dam Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Along the fire trail from The Ridge down to Wilsons Creek and the old colliery dam, and back.",
+      "waypoints": [
+        [
+          150.986436,
+          -34.182512
+        ],
+        [
+          150.985485,
+          -34.180143
+        ],
+        [
+          150.983428,
+          -34.178395
+        ],
+        [
+          150.981596,
+          -34.180541
+        ],
+        [
+          150.979987,
+          -34.180337
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 1050,
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "The other way from the start",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "A different track from the same start, 0.9 km each way of the same bush, then back the same way.",
+      "waypoints": [
+        [
+          150.98639,
+          -34.18251
+        ],
+        [
+          150.98408,
+          -34.18338
+        ],
+        [
+          150.98258,
+          -34.18386
+        ],
+        [
+          150.9811,
+          -34.18445
+        ],
+        [
+          150.97965,
+          -34.18487
+        ],
+        [
+          150.97836,
+          -34.18522
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

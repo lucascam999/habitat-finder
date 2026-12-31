@@ -1,45 +1,120 @@
 {
-    "spotId": "gundamaian-fire-trail-royal",
-    "options": [
-      {
-        "id": "track",
-        "label": "Gundamaian Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the Warumbul picnic area back up Warumbul Road to the Gundamaian fire trail, then north through woodland toward Port Hacking, and back.",
-        "waypoints": [
-          [
-            151.10312,
-            -34.07627
-          ],
-          [
-            151.10217,
-            -34.07733
-          ],
-          [
-            151.10029,
-            -34.07846
-          ],
-          [
-            151.09428,
-            -34.0794
-          ],
-          [
-            151.09379,
-            -34.07288
-          ],
-          [
-            151.09463,
-            -34.06939
-          ],
-          [
-            151.09992,
-            -34.06638
-          ]
+  "spotId": "gundamaian-fire-trail-royal",
+  "options": [
+    {
+      "id": "track",
+      "label": "Gundamaian Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the Warumbul picnic area back up Warumbul Road to the Gundamaian fire trail, then north through woodland toward Port Hacking, and back.",
+      "waypoints": [
+        [
+          151.10312,
+          -34.07627
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.10217,
+          -34.07733
+        ],
+        [
+          151.10029,
+          -34.07846
+        ],
+        [
+          151.09428,
+          -34.0794
+        ],
+        [
+          151.09379,
+          -34.07288
+        ],
+        [
+          151.09463,
+          -34.06939
+        ],
+        [
+          151.09992,
+          -34.06638
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Gundamaian Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.1033,
+          -34.07613
+        ],
+        [
+          151.10198,
+          -34.07717
+        ],
+        [
+          151.10293,
+          -34.07846
+        ],
+        [
+          151.10203,
+          -34.07914
+        ],
+        [
+          151.10059,
+          -34.0784
+        ],
+        [
+          151.09754,
+          -34.07948
+        ],
+        [
+          151.09485,
+          -34.08042
+        ],
+        [
+          151.09428,
+          -34.0794
+        ],
+        [
+          151.09391,
+          -34.07516
+        ],
+        [
+          151.09367,
+          -34.07088
+        ],
+        [
+          151.09375,
+          -34.07022
+        ],
+        [
+          151.09406,
+          -34.06777
+        ],
+        [
+          151.09379,
+          -34.06629
+        ],
+        [
+          151.09283,
+          -34.06601
+        ],
+        [
+          151.09136,
+          -34.06557
+        ],
+        [
+          151.09065,
+          -34.0647
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

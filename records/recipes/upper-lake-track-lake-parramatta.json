@@ -1,38 +1,102 @@
 {
- "spotId": "upper-lake-track-lake-parramatta",
- "options": [
-  {
-   "id": "track",
-   "label": "Upper Lake Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Lackey Street up Illawong Drive to the dam, then north along the Upper Lake Track and back.",
-   "waypoints": [
-    [
-     151.00616,
-     -33.79345
-    ],
-    [
-     151.00735,
-     -33.79131
-    ],
-    [
-     151.00525,
-     -33.79105
-    ],
-    [
-     151.00865,
-     -33.78999
-    ],
-    [
-     151.00995,
-     -33.78645
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "Illawong Drive and the mown visitor area by the dam wall are part of Lake Parramatta Reserve (Crown lots 7022 and 7023//DP1124101 and 7028//DP1124167, NSW Cadastre), not private land. The bushland layer leaves out cleared parts of the reserve."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "upper-lake-track-lake-parramatta",
+  "options": [
+    {
+      "id": "track",
+      "label": "Upper Lake Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Lackey Street up Illawong Drive to the dam, then north along the Upper Lake Track and back.",
+      "waypoints": [
+        [
+          151.00616,
+          -33.79345
+        ],
+        [
+          151.00735,
+          -33.79131
+        ],
+        [
+          151.00525,
+          -33.79105
+        ],
+        [
+          151.00865,
+          -33.78999
+        ],
+        [
+          151.00995,
+          -33.78645
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "Illawong Drive and the mown visitor area by the dam wall are part of Lake Parramatta Reserve (Crown lots 7022 and 7023//DP1124101 and 7028//DP1124167, NSW Cadastre), not private land. The bushland layer leaves out cleared parts of the reserve."
+    },
+    {
+      "id": "further",
+      "label": "Further along Upper Lake Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.00616,
+          -33.79345
+        ],
+        [
+          151.00716,
+          -33.79207
+        ],
+        [
+          151.0067,
+          -33.79182
+        ],
+        [
+          151.00518,
+          -33.79135
+        ],
+        [
+          151.00667,
+          -33.78925
+        ],
+        [
+          151.00816,
+          -33.78963
+        ],
+        [
+          151.00832,
+          -33.78927
+        ],
+        [
+          151.00968,
+          -33.78804
+        ],
+        [
+          151.0112,
+          -33.78676
+        ],
+        [
+          151.01009,
+          -33.78639
+        ],
+        [
+          151.01026,
+          -33.78491
+        ],
+        [
+          151.01083,
+          -33.78378
+        ],
+        [
+          151.01093,
+          -33.78323
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,23 +1,66 @@
 {
- "spotId": "rocky-point-trail-bouddi",
- "options": [
-  {
-   "id": "trail",
-   "label": "Rocky Point trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Wards Hill Rd to Allen Strom lookout, back the same way.",
-   "waypoints": [
-    [
-     151.36945,
-     -33.5143
-    ],
-    [
-     151.36124,
-     -33.51616
-    ]
-   ],
-   "source": "osm"
-  }
- ]
+  "spotId": "rocky-point-trail-bouddi",
+  "options": [
+    {
+      "id": "trail",
+      "label": "Rocky Point trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Wards Hill Rd to Allen Strom lookout, back the same way.",
+      "waypoints": [
+        [
+          151.36945,
+          -33.5143
+        ],
+        [
+          151.36124,
+          -33.51616
+        ]
+      ],
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.36953,
+          -33.51426
+        ],
+        [
+          151.36823,
+          -33.51537
+        ],
+        [
+          151.36566,
+          -33.51557
+        ],
+        [
+          151.36386,
+          -33.51635
+        ],
+        [
+          151.36299,
+          -33.51688
+        ],
+        [
+          151.36185,
+          -33.51874
+        ],
+        [
+          151.36213,
+          -33.51947
+        ],
+        [
+          151.36253,
+          -33.51954
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ]
 }
