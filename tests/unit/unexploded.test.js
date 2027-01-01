@@ -17,7 +17,7 @@ test('every walk and drive inside an old army range carries the red warning with
   for (const r of readJson('data/routes.json').routes) for (const area of areas) {
     const hit = (ring) => ring && r.options.some((o) => (o.path ?? []).some((p) => inside(p, ring)));
     const spot = spots.get(r.id);
-    if (!hit(area.slight) && !hit(area.high) && !(area.accessId && spot?.accessId === area.accessId)) continue;
+    if (!hit(area.slight) && !hit(area.high) && !area.accessIds?.includes(spot?.accessId)) continue;
     found += 1;
     const c = spot?.cautions?.find((x) => x.kind === 'unexploded');
     if (!c || c.source.url !== area.source.url) bad.push(`${r.id}: needs an unexploded caution`);
