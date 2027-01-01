@@ -1,0 +1,30 @@
+{
+ "spotId": "conglomerate-forest-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Sherwood Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     153.064434,
+     -30.109406
+    ],
+    [
+     153.059628,
+     -30.10901
+    ],
+    [
+     153.058562,
+     -30.108594
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Conglomerate State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

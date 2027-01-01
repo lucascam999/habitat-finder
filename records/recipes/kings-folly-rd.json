@@ -1,54 +1,122 @@
 {
-    "spotId": "kings-folly-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Kings Folly Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.490967,
-            -31.282465
-          ],
-          [
-            152.491036,
-            -31.277854
-          ],
-          [
-            152.491637,
-            -31.2769
-          ],
-          [
-            152.495462,
-            -31.274172
-          ],
-          [
-            152.497264,
-            -31.271935
-          ],
-          [
-            152.49617,
-            -31.271219
-          ],
-          [
-            152.495397,
-            -31.272063
-          ],
-          [
-            152.494732,
-            -31.273494
-          ],
-          [
-            152.492737,
-            -31.273384
-          ]
+  "spotId": "kings-folly-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Kings Folly Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.490967,
+          -31.282465
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bellangry State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.491036,
+          -31.277854
+        ],
+        [
+          152.491637,
+          -31.2769
+        ],
+        [
+          152.495462,
+          -31.274172
+        ],
+        [
+          152.497264,
+          -31.271935
+        ],
+        [
+          152.49617,
+          -31.271219
+        ],
+        [
+          152.495397,
+          -31.272063
+        ],
+        [
+          152.494732,
+          -31.273494
+        ],
+        [
+          152.492737,
+          -31.273384
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bellangry State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Kings Folly Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.49097,
+          -31.28246
+        ],
+        [
+          152.4897,
+          -31.28146
+        ],
+        [
+          152.49045,
+          -31.27994
+        ],
+        [
+          152.49039,
+          -31.27813
+        ],
+        [
+          152.49164,
+          -31.2769
+        ],
+        [
+          152.49383,
+          -31.27584
+        ],
+        [
+          152.49546,
+          -31.27417
+        ],
+        [
+          152.49705,
+          -31.27296
+        ],
+        [
+          152.49653,
+          -31.2714
+        ],
+        [
+          152.49518,
+          -31.27269
+        ],
+        [
+          152.49362,
+          -31.27395
+        ],
+        [
+          152.49274,
+          -31.27338
+        ],
+        [
+          152.49278,
+          -31.27188
+        ],
+        [
+          152.490183,
+          -31.271494
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bellangry State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

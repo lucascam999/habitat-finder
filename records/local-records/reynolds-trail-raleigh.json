@@ -1,0 +1,54 @@
+{
+  "id": "reynolds-trail-raleigh",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 19,
+  "species": [
+    {
+      "id": "bandy-bandy",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "dark-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "golden-crowned-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "great-barred-frog",
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-backed-toadlet",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.446&lng=152.963&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

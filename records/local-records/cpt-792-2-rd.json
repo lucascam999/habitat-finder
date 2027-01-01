@@ -1,0 +1,29 @@
+{
+  "id": "cpt-792-2-rd",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "giant-barred-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.189&lng=152.971&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

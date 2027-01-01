@@ -1,86 +1,166 @@
 {
-    "spotId": "emily-close-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Smiths Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.448311,
-            -31.950335
-          ],
-          [
-            152.44827,
-            -31.952434
-          ],
-          [
-            152.448308,
-            -31.95304
-          ],
-          [
-            152.448761,
-            -31.954103
-          ],
-          [
-            152.450602,
-            -31.954769
-          ],
-          [
-            152.451198,
-            -31.955365
-          ],
-          [
-            152.450215,
-            -31.956948
-          ],
-          [
-            152.450048,
-            -31.957653
-          ],
-          [
-            152.450213,
-            -31.959301
-          ],
-          [
-            152.449907,
-            -31.960472
-          ],
-          [
-            152.449092,
-            -31.961599
-          ],
-          [
-            152.447569,
-            -31.962322
-          ],
-          [
-            152.445928,
-            -31.962512
-          ],
-          [
-            152.443728,
-            -31.961884
-          ],
-          [
-            152.442718,
-            -31.961896
-          ],
-          [
-            152.441275,
-            -31.963048
-          ],
-          [
-            152.440507,
-            -31.963991
-          ]
+  "spotId": "emily-close-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Smiths Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.448311,
+          -31.950335
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.44827,
+          -31.952434
+        ],
+        [
+          152.448308,
+          -31.95304
+        ],
+        [
+          152.448761,
+          -31.954103
+        ],
+        [
+          152.450602,
+          -31.954769
+        ],
+        [
+          152.451198,
+          -31.955365
+        ],
+        [
+          152.450215,
+          -31.956948
+        ],
+        [
+          152.450048,
+          -31.957653
+        ],
+        [
+          152.450213,
+          -31.959301
+        ],
+        [
+          152.449907,
+          -31.960472
+        ],
+        [
+          152.449092,
+          -31.961599
+        ],
+        [
+          152.447569,
+          -31.962322
+        ],
+        [
+          152.445928,
+          -31.962512
+        ],
+        [
+          152.443728,
+          -31.961884
+        ],
+        [
+          152.442718,
+          -31.961896
+        ],
+        [
+          152.441275,
+          -31.963048
+        ],
+        [
+          152.440507,
+          -31.963991
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Breakneck Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.44831,
+          -31.95033
+        ],
+        [
+          152.44831,
+          -31.95304
+        ],
+        [
+          152.4506,
+          -31.95477
+        ],
+        [
+          152.45087,
+          -31.95618
+        ],
+        [
+          152.45023,
+          -31.95909
+        ],
+        [
+          152.44961,
+          -31.96085
+        ],
+        [
+          152.44757,
+          -31.96232
+        ],
+        [
+          152.44373,
+          -31.96188
+        ],
+        [
+          152.44127,
+          -31.96305
+        ],
+        [
+          152.44051,
+          -31.96399
+        ],
+        [
+          152.440826,
+          -31.966041
+        ],
+        [
+          152.439014,
+          -31.967953
+        ],
+        [
+          152.436753,
+          -31.969216
+        ],
+        [
+          152.433245,
+          -31.969648
+        ],
+        [
+          152.430585,
+          -31.971211
+        ],
+        [
+          152.429283,
+          -31.97307
+        ],
+        [
+          152.425322,
+          -31.973462
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

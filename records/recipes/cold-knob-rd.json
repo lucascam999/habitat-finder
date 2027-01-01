@@ -1,62 +1,138 @@
 {
-    "spotId": "cold-knob-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cold Knob Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.633673,
-            -31.57992
-          ],
-          [
-            152.631952,
-            -31.579683
-          ],
-          [
-            152.630487,
-            -31.579596
-          ],
-          [
-            152.629184,
-            -31.578526
-          ],
-          [
-            152.624849,
-            -31.577237
-          ],
-          [
-            152.622666,
-            -31.575336
-          ],
-          [
-            152.619377,
-            -31.571196
-          ],
-          [
-            152.618578,
-            -31.570067
-          ],
-          [
-            152.617704,
-            -31.568992
-          ],
-          [
-            152.619131,
-            -31.568234
-          ],
-          [
-            152.619496,
-            -31.567063
-          ]
+  "spotId": "cold-knob-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cold Knob Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.633673,
+          -31.57992
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.631952,
+          -31.579683
+        ],
+        [
+          152.630487,
+          -31.579596
+        ],
+        [
+          152.629184,
+          -31.578526
+        ],
+        [
+          152.624849,
+          -31.577237
+        ],
+        [
+          152.622666,
+          -31.575336
+        ],
+        [
+          152.619377,
+          -31.571196
+        ],
+        [
+          152.618578,
+          -31.570067
+        ],
+        [
+          152.617704,
+          -31.568992
+        ],
+        [
+          152.619131,
+          -31.568234
+        ],
+        [
+          152.619496,
+          -31.567063
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Causeway Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.63367,
+          -31.57992
+        ],
+        [
+          152.63049,
+          -31.5796
+        ],
+        [
+          152.62898,
+          -31.5783
+        ],
+        [
+          152.62665,
+          -31.57797
+        ],
+        [
+          152.62416,
+          -31.57676
+        ],
+        [
+          152.62267,
+          -31.57534
+        ],
+        [
+          152.62272,
+          -31.57324
+        ],
+        [
+          152.61938,
+          -31.5712
+        ],
+        [
+          152.61828,
+          -31.56962
+        ],
+        [
+          152.61882,
+          -31.56863
+        ],
+        [
+          152.6195,
+          -31.56706
+        ],
+        [
+          152.621515,
+          -31.566154
+        ],
+        [
+          152.622191,
+          -31.564255
+        ],
+        [
+          152.624264,
+          -31.562722
+        ],
+        [
+          152.625997,
+          -31.561446
+        ],
+        [
+          152.627134,
+          -31.56061
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

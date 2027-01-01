@@ -1,66 +1,154 @@
 {
-    "spotId": "barrington-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Barrington Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            151.44918,
-            -31.89837
-          ],
-          [
-            151.45001,
-            -31.8966
-          ],
-          [
-            151.44979,
-            -31.89511
-          ],
-          [
-            151.44955,
-            -31.89322
-          ],
-          [
-            151.44894,
-            -31.89162
-          ],
-          [
-            151.44859,
-            -31.88991
-          ],
-          [
-            151.44766,
-            -31.88828
-          ],
-          [
-            151.44366,
-            -31.88775
-          ],
-          [
-            151.43999,
-            -31.88649
-          ],
-          [
-            151.43876,
-            -31.88523
-          ],
-          [
-            151.43746,
-            -31.88405
-          ],
-          [
-            151.43686,
-            -31.88282
-          ]
+  "spotId": "barrington-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Barrington Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          151.44918,
+          -31.89837
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.45001,
+          -31.8966
+        ],
+        [
+          151.44979,
+          -31.89511
+        ],
+        [
+          151.44955,
+          -31.89322
+        ],
+        [
+          151.44894,
+          -31.89162
+        ],
+        [
+          151.44859,
+          -31.88991
+        ],
+        [
+          151.44766,
+          -31.88828
+        ],
+        [
+          151.44366,
+          -31.88775
+        ],
+        [
+          151.43999,
+          -31.88649
+        ],
+        [
+          151.43876,
+          -31.88523
+        ],
+        [
+          151.43746,
+          -31.88405
+        ],
+        [
+          151.43686,
+          -31.88282
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Barrington Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.44918,
+          -31.89837
+        ],
+        [
+          151.45017,
+          -31.89632
+        ],
+        [
+          151.4497,
+          -31.89353
+        ],
+        [
+          151.44881,
+          -31.89129
+        ],
+        [
+          151.44845,
+          -31.88931
+        ],
+        [
+          151.44641,
+          -31.8878
+        ],
+        [
+          151.44366,
+          -31.88775
+        ],
+        [
+          151.44105,
+          -31.88709
+        ],
+        [
+          151.43942,
+          -31.88581
+        ],
+        [
+          151.43762,
+          -31.88435
+        ],
+        [
+          151.43679,
+          -31.88257
+        ],
+        [
+          151.434804,
+          -31.881186
+        ],
+        [
+          151.433145,
+          -31.879526
+        ],
+        [
+          151.430895,
+          -31.87759
+        ],
+        [
+          151.429474,
+          -31.875302
+        ],
+        [
+          151.429289,
+          -31.873478
+        ],
+        [
+          151.42967,
+          -31.871536
+        ],
+        [
+          151.428834,
+          -31.868909
+        ],
+        [
+          151.428204,
+          -31.867721
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    }
+  ],
+  "noBestHabitat": true
+}

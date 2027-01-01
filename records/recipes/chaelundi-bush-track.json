@@ -1,0 +1,38 @@
+{
+ "spotId": "chaelundi-bush-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Chaelundi Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     152.384317,
+     -29.964683
+    ],
+    [
+     152.383965,
+     -29.963233
+    ],
+    [
+     152.384048,
+     -29.962898
+    ],
+    [
+     152.384472,
+     -29.962345
+    ],
+    [
+     152.384566,
+     -29.962027
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground RU3, Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

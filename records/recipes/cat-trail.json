@@ -1,0 +1,38 @@
+{
+ "spotId": "cat-trail",
+ "options": [
+  {
+   "id": "track",
+   "label": "Cat Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     152.991896,
+     -30.180655
+    ],
+    [
+     152.992721,
+     -30.180631
+    ],
+    [
+     152.993712,
+     -30.18024
+    ],
+    [
+     152.995581,
+     -30.179836
+    ],
+    [
+     152.997096,
+     -30.17904
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Bagawa State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

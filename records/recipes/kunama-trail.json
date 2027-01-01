@@ -1,49 +1,112 @@
 {
-    "spotId": "kunama-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Kunama Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.394456,
-            -31.91117
-          ],
-          [
-            151.391098,
-            -31.908145
-          ],
-          [
-            151.388509,
-            -31.906579
-          ],
-          [
-            151.388144,
-            -31.903679
-          ],
-          [
-            151.389058,
-            -31.90018
-          ],
-          [
-            151.392431,
-            -31.897465
-          ],
-          [
-            151.39067,
-            -31.895407
-          ],
-          [
-            151.391544,
-            -31.894368
-          ]
+  "spotId": "kunama-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Kunama Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.394456,
+          -31.91117
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.391098,
+          -31.908145
+        ],
+        [
+          151.388509,
+          -31.906579
+        ],
+        [
+          151.388144,
+          -31.903679
+        ],
+        [
+          151.389058,
+          -31.90018
+        ],
+        [
+          151.392431,
+          -31.897465
+        ],
+        [
+          151.39067,
+          -31.895407
+        ],
+        [
+          151.391544,
+          -31.894368
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Omadale Brook Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.39446,
+          -31.91117
+        ],
+        [
+          151.39289,
+          -31.90964
+        ],
+        [
+          151.3911,
+          -31.90815
+        ],
+        [
+          151.38851,
+          -31.90658
+        ],
+        [
+          151.38836,
+          -31.90441
+        ],
+        [
+          151.38743,
+          -31.90236
+        ],
+        [
+          151.38906,
+          -31.90018
+        ],
+        [
+          151.39206,
+          -31.89823
+        ],
+        [
+          151.3905,
+          -31.89632
+        ],
+        [
+          151.39154,
+          -31.89437
+        ],
+        [
+          151.393422,
+          -31.892623
+        ],
+        [
+          151.394307,
+          -31.892571
+        ],
+        [
+          151.394779,
+          -31.892306
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

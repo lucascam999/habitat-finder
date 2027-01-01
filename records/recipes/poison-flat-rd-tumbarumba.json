@@ -1,86 +1,162 @@
 {
-    "spotId": "poison-flat-rd-tumbarumba",
-    "options": [
-      {
-        "id": "track",
-        "label": "Poison Flat Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.095647,
-            -35.634146
-          ],
-          [
-            148.097284,
-            -35.6342
-          ],
-          [
-            148.097938,
-            -35.635639
-          ],
-          [
-            148.097916,
-            -35.636581
-          ],
-          [
-            148.097626,
-            -35.63815
-          ],
-          [
-            148.098184,
-            -35.639371
-          ],
-          [
-            148.098291,
-            -35.640191
-          ],
-          [
-            148.097369,
-            -35.641045
-          ],
-          [
-            148.096757,
-            -35.641673
-          ],
-          [
-            148.094955,
-            -35.643713
-          ],
-          [
-            148.093603,
-            -35.644158
-          ],
-          [
-            148.092509,
-            -35.643547
-          ],
-          [
-            148.091382,
-            -35.642824
-          ],
-          [
-            148.09135,
-            -35.644097
-          ],
-          [
-            148.09283,
-            -35.646503
-          ],
-          [
-            148.09312,
-            -35.647663
-          ],
-          [
-            148.093088,
-            -35.649075
-          ]
+  "spotId": "poison-flat-rd-tumbarumba",
+  "options": [
+    {
+      "id": "track",
+      "label": "Poison Flat Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.095647,
+          -35.634146
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.097284,
+          -35.6342
+        ],
+        [
+          148.097938,
+          -35.635639
+        ],
+        [
+          148.097916,
+          -35.636581
+        ],
+        [
+          148.097626,
+          -35.63815
+        ],
+        [
+          148.098184,
+          -35.639371
+        ],
+        [
+          148.098291,
+          -35.640191
+        ],
+        [
+          148.097369,
+          -35.641045
+        ],
+        [
+          148.096757,
+          -35.641673
+        ],
+        [
+          148.094955,
+          -35.643713
+        ],
+        [
+          148.093603,
+          -35.644158
+        ],
+        [
+          148.092509,
+          -35.643547
+        ],
+        [
+          148.091382,
+          -35.642824
+        ],
+        [
+          148.09135,
+          -35.644097
+        ],
+        [
+          148.09283,
+          -35.646503
+        ],
+        [
+          148.09312,
+          -35.647663
+        ],
+        [
+          148.093088,
+          -35.649075
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Poison Flat Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.09565,
+          -35.63415
+        ],
+        [
+          148.09794,
+          -35.63564
+        ],
+        [
+          148.09763,
+          -35.63815
+        ],
+        [
+          148.09829,
+          -35.64019
+        ],
+        [
+          148.09676,
+          -35.64167
+        ],
+        [
+          148.09495,
+          -35.64371
+        ],
+        [
+          148.09251,
+          -35.64355
+        ],
+        [
+          148.09121,
+          -35.64338
+        ],
+        [
+          148.09283,
+          -35.6465
+        ],
+        [
+          148.09328,
+          -35.64841
+        ],
+        [
+          148.09309,
+          -35.64908
+        ],
+        [
+          148.094021,
+          -35.649956
+        ],
+        [
+          148.095963,
+          -35.649328
+        ],
+        [
+          148.098291,
+          -35.648892
+        ],
+        [
+          148.100791,
+          -35.647541
+        ],
+        [
+          148.102583,
+          -35.647445
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

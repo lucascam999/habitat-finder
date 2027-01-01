@@ -1,70 +1,182 @@
 {
-    "spotId": "coperlands-knob-firetrail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Coperlands Knob Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.821931,
-            -37.094418
-          ],
-          [
-            149.822257,
-            -37.093231
-          ],
-          [
-            149.822708,
-            -37.092165
-          ],
-          [
-            149.823024,
-            -37.091023
-          ],
-          [
-            149.826844,
-            -37.092046
-          ],
-          [
-            149.827632,
-            -37.091066
-          ],
-          [
-            149.827638,
-            -37.089654
-          ],
-          [
-            149.826865,
-            -37.088567
-          ],
-          [
-            149.826082,
-            -37.087514
-          ],
-          [
-            149.823571,
-            -37.085892
-          ],
-          [
-            149.821216,
-            -37.084304
-          ],
-          [
-            149.82002,
-            -37.083401
-          ],
-          [
-            149.818706,
-            -37.081048
-          ]
+  "spotId": "coperlands-knob-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Coperlands Knob Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.821931,
+          -37.094418
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.822257,
+          -37.093231
+        ],
+        [
+          149.822708,
+          -37.092165
+        ],
+        [
+          149.823024,
+          -37.091023
+        ],
+        [
+          149.826844,
+          -37.092046
+        ],
+        [
+          149.827632,
+          -37.091066
+        ],
+        [
+          149.827638,
+          -37.089654
+        ],
+        [
+          149.826865,
+          -37.088567
+        ],
+        [
+          149.826082,
+          -37.087514
+        ],
+        [
+          149.823571,
+          -37.085892
+        ],
+        [
+          149.821216,
+          -37.084304
+        ],
+        [
+          149.82002,
+          -37.083401
+        ],
+        [
+          149.818706,
+          -37.081048
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Coperlands Knob Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.82193,
+          -37.09442
+        ],
+        [
+          149.82278,
+          -37.09288
+        ],
+        [
+          149.8231,
+          -37.09065
+        ],
+        [
+          149.82535,
+          -37.09063
+        ],
+        [
+          149.82672,
+          -37.09198
+        ],
+        [
+          149.8277,
+          -37.09066
+        ],
+        [
+          149.82703,
+          -37.08876
+        ],
+        [
+          149.82515,
+          -37.08725
+        ],
+        [
+          149.82357,
+          -37.08589
+        ],
+        [
+          149.82175,
+          -37.08459
+        ],
+        [
+          149.82002,
+          -37.0834
+        ],
+        [
+          149.81869,
+          -37.0818
+        ],
+        [
+          149.81871,
+          -37.08105
+        ],
+        [
+          149.818754,
+          -37.07949
+        ],
+        [
+          149.816721,
+          -37.078818
+        ],
+        [
+          149.815187,
+          -37.077453
+        ],
+        [
+          149.813106,
+          -37.076271
+        ],
+        [
+          149.811469,
+          -37.074962
+        ],
+        [
+          149.810595,
+          -37.073241
+        ],
+        [
+          149.810305,
+          -37.071225
+        ],
+        [
+          149.808819,
+          -37.069766
+        ],
+        [
+          149.808095,
+          -37.068169
+        ],
+        [
+          149.807076,
+          -37.06647
+        ],
+        [
+          149.806159,
+          -37.064745
+        ],
+        [
+          149.805134,
+          -37.063529
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

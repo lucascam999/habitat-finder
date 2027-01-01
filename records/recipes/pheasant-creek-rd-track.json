@@ -1,86 +1,178 @@
 {
-    "spotId": "pheasant-creek-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Thunderbolts Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.494947,
-            -31.878917
-          ],
-          [
-            151.496399,
-            -31.87953
-          ],
-          [
-            151.497584,
-            -31.880419
-          ],
-          [
-            151.497828,
-            -31.881584
-          ],
-          [
-            151.499062,
-            -31.882336
-          ],
-          [
-            151.49989,
-            -31.883136
-          ],
-          [
-            151.498948,
-            -31.884466
-          ],
-          [
-            151.499557,
-            -31.885528
-          ],
-          [
-            151.499188,
-            -31.886516
-          ],
-          [
-            151.498787,
-            -31.887685
-          ],
-          [
-            151.497729,
-            -31.888932
-          ],
-          [
-            151.49705,
-            -31.8901
-          ],
-          [
-            151.497752,
-            -31.891386
-          ],
-          [
-            151.498589,
-            -31.892392
-          ],
-          [
-            151.498652,
-            -31.893854
-          ],
-          [
-            151.499806,
-            -31.894578
-          ],
-          [
-            151.501227,
-            -31.894873
-          ]
+  "spotId": "pheasant-creek-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Thunderbolts Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.494947,
+          -31.878917
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.496399,
+          -31.87953
+        ],
+        [
+          151.497584,
+          -31.880419
+        ],
+        [
+          151.497828,
+          -31.881584
+        ],
+        [
+          151.499062,
+          -31.882336
+        ],
+        [
+          151.49989,
+          -31.883136
+        ],
+        [
+          151.498948,
+          -31.884466
+        ],
+        [
+          151.499557,
+          -31.885528
+        ],
+        [
+          151.499188,
+          -31.886516
+        ],
+        [
+          151.498787,
+          -31.887685
+        ],
+        [
+          151.497729,
+          -31.888932
+        ],
+        [
+          151.49705,
+          -31.8901
+        ],
+        [
+          151.497752,
+          -31.891386
+        ],
+        [
+          151.498589,
+          -31.892392
+        ],
+        [
+          151.498652,
+          -31.893854
+        ],
+        [
+          151.499806,
+          -31.894578
+        ],
+        [
+          151.501227,
+          -31.894873
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.49495,
+          -31.87892
+        ],
+        [
+          151.49706,
+          -31.87994
+        ],
+        [
+          151.49829,
+          -31.8817
+        ],
+        [
+          151.49989,
+          -31.88314
+        ],
+        [
+          151.49883,
+          -31.88473
+        ],
+        [
+          151.49952,
+          -31.88594
+        ],
+        [
+          151.49837,
+          -31.88809
+        ],
+        [
+          151.4971,
+          -31.88965
+        ],
+        [
+          151.49775,
+          -31.89139
+        ],
+        [
+          151.49865,
+          -31.89385
+        ],
+        [
+          151.50066,
+          -31.89481
+        ],
+        [
+          151.50123,
+          -31.89487
+        ],
+        [
+          151.503218,
+          -31.89443
+        ],
+        [
+          151.504892,
+          -31.893894
+        ],
+        [
+          151.507198,
+          -31.894162
+        ],
+        [
+          151.508951,
+          -31.893022
+        ],
+        [
+          151.511163,
+          -31.892486
+        ],
+        [
+          151.513517,
+          -31.8927
+        ],
+        [
+          151.515144,
+          -31.891668
+        ],
+        [
+          151.515238,
+          -31.891144
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

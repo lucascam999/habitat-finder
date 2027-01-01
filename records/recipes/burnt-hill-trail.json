@@ -1,70 +1,174 @@
 {
-    "spotId": "burnt-hill-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Burnt Hill Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.411288,
-            -32.311701
-          ],
-          [
-            152.414049,
-            -32.316594
-          ],
-          [
-            152.414899,
-            -32.317535
-          ],
-          [
-            152.418938,
-            -32.319375
-          ],
-          [
-            152.420229,
-            -32.319785
-          ],
-          [
-            152.421557,
-            -32.320501
-          ],
-          [
-            152.422747,
-            -32.321368
-          ],
-          [
-            152.424298,
-            -32.321263
-          ],
-          [
-            152.425487,
-            -32.320949
-          ],
-          [
-            152.427059,
-            -32.321276
-          ],
-          [
-            152.428403,
-            -32.321969
-          ],
-          [
-            152.429726,
-            -32.322314
-          ],
-          [
-            152.429874,
-            -32.323565
-          ]
+  "spotId": "burnt-hill-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Burnt Hill Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.411288,
+          -32.311701
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wallingat State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.414049,
+          -32.316594
+        ],
+        [
+          152.414899,
+          -32.317535
+        ],
+        [
+          152.418938,
+          -32.319375
+        ],
+        [
+          152.420229,
+          -32.319785
+        ],
+        [
+          152.421557,
+          -32.320501
+        ],
+        [
+          152.422747,
+          -32.321368
+        ],
+        [
+          152.424298,
+          -32.321263
+        ],
+        [
+          152.425487,
+          -32.320949
+        ],
+        [
+          152.427059,
+          -32.321276
+        ],
+        [
+          152.428403,
+          -32.321969
+        ],
+        [
+          152.429726,
+          -32.322314
+        ],
+        [
+          152.429874,
+          -32.323565
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wallingat State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Burnt Hill Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.41129,
+          -32.3117
+        ],
+        [
+          152.41345,
+          -32.31424
+        ],
+        [
+          152.41393,
+          -32.3162
+        ],
+        [
+          152.41544,
+          -32.31799
+        ],
+        [
+          152.41829,
+          -32.31923
+        ],
+        [
+          152.42069,
+          -32.31995
+        ],
+        [
+          152.4223,
+          -32.3212
+        ],
+        [
+          152.42472,
+          -32.32132
+        ],
+        [
+          152.42722,
+          -32.32133
+        ],
+        [
+          152.42926,
+          -32.32206
+        ],
+        [
+          152.42987,
+          -32.32357
+        ],
+        [
+          152.430786,
+          -32.325418
+        ],
+        [
+          152.432747,
+          -32.326476
+        ],
+        [
+          152.434387,
+          -32.32772
+        ],
+        [
+          152.434994,
+          -32.329506
+        ],
+        [
+          152.435657,
+          -32.331207
+        ],
+        [
+          152.436543,
+          -32.333033
+        ],
+        [
+          152.437033,
+          -32.334759
+        ],
+        [
+          152.438346,
+          -32.336114
+        ],
+        [
+          152.439806,
+          -32.337392
+        ],
+        [
+          152.440914,
+          -32.338895
+        ],
+        [
+          152.441285,
+          -32.340756
+        ],
+        [
+          152.442247,
+          -32.342152
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wallingat State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

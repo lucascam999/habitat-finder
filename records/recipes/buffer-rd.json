@@ -1,0 +1,50 @@
+{
+ "spotId": "buffer-rd",
+ "options": [
+  {
+   "id": "track",
+   "label": "Buffer Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+   "waypoints": [
+    [
+     153.216527,
+     -29.710828
+    ],
+    [
+     153.215518,
+     -29.713082
+    ],
+    [
+     153.21378,
+     -29.71284
+    ],
+    [
+     153.209295,
+     -29.712747
+    ],
+    [
+     153.207343,
+     -29.714443
+    ],
+    [
+     153.205369,
+     -29.7164
+    ],
+    [
+     153.204789,
+     -29.721264
+    ],
+    [
+     153.204532,
+     -29.723947
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Candole State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

@@ -1,86 +1,154 @@
 {
-    "spotId": "slaters-rd-bulga-forest",
-    "options": [
-      {
-        "id": "track",
-        "label": "Slaters Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.174412,
-            -31.584099
-          ],
-          [
-            152.175283,
-            -31.584901
-          ],
-          [
-            152.176581,
-            -31.585787
-          ],
-          [
-            152.177837,
-            -31.587295
-          ],
-          [
-            152.178684,
-            -31.588246
-          ],
-          [
-            152.179929,
-            -31.588949
-          ],
-          [
-            152.182042,
-            -31.58926
-          ],
-          [
-            152.183147,
-            -31.588794
-          ],
-          [
-            152.184628,
-            -31.588474
-          ],
-          [
-            152.185315,
-            -31.588785
-          ],
-          [
-            152.187192,
-            -31.587378
-          ],
-          [
-            152.188479,
-            -31.587295
-          ],
-          [
-            152.188115,
-            -31.588054
-          ],
-          [
-            152.188383,
-            -31.589187
-          ],
-          [
-            152.187535,
-            -31.590467
-          ],
-          [
-            152.188415,
-            -31.591134
-          ],
-          [
-            152.189177,
-            -31.591938
-          ]
+  "spotId": "slaters-rd-bulga-forest",
+  "options": [
+    {
+      "id": "track",
+      "label": "Slaters Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.174412,
+          -31.584099
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.175283,
+          -31.584901
+        ],
+        [
+          152.176581,
+          -31.585787
+        ],
+        [
+          152.177837,
+          -31.587295
+        ],
+        [
+          152.178684,
+          -31.588246
+        ],
+        [
+          152.179929,
+          -31.588949
+        ],
+        [
+          152.182042,
+          -31.58926
+        ],
+        [
+          152.183147,
+          -31.588794
+        ],
+        [
+          152.184628,
+          -31.588474
+        ],
+        [
+          152.185315,
+          -31.588785
+        ],
+        [
+          152.187192,
+          -31.587378
+        ],
+        [
+          152.188479,
+          -31.587295
+        ],
+        [
+          152.188115,
+          -31.588054
+        ],
+        [
+          152.188383,
+          -31.589187
+        ],
+        [
+          152.187535,
+          -31.590467
+        ],
+        [
+          152.188415,
+          -31.591134
+        ],
+        [
+          152.189177,
+          -31.591938
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Pole Dump Forest Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.17441,
+          -31.5841
+        ],
+        [
+          152.17627,
+          -31.5855
+        ],
+        [
+          152.17784,
+          -31.5873
+        ],
+        [
+          152.17952,
+          -31.58876
+        ],
+        [
+          152.18204,
+          -31.58926
+        ],
+        [
+          152.18439,
+          -31.58849
+        ],
+        [
+          152.1863,
+          -31.5879
+        ],
+        [
+          152.18848,
+          -31.5873
+        ],
+        [
+          152.18814,
+          -31.5888
+        ],
+        [
+          152.18737,
+          -31.59068
+        ],
+        [
+          152.18918,
+          -31.59167
+        ],
+        [
+          152.19025,
+          -31.594012
+        ],
+        [
+          152.192106,
+          -31.594853
+        ],
+        [
+          152.193769,
+          -31.593953
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

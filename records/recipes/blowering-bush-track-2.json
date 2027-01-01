@@ -1,90 +1,194 @@
 {
-    "spotId": "blowering-bush-track-2",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Blowering Camp Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.224165,
-            -35.565185
-          ],
-          [
-            148.223382,
-            -35.564327
-          ],
-          [
-            148.222181,
-            -35.563245
-          ],
-          [
-            148.220593,
-            -35.564117
-          ],
-          [
-            148.219252,
-            -35.563642
-          ],
-          [
-            148.218715,
-            -35.563651
-          ],
-          [
-            148.218941,
-            -35.565025
-          ],
-          [
-            148.22025,
-            -35.565322
-          ],
-          [
-            148.219305,
-            -35.566317
-          ],
-          [
-            148.219735,
-            -35.56712
-          ],
-          [
-            148.220743,
-            -35.567853
-          ],
-          [
-            148.220571,
-            -35.568952
-          ],
-          [
-            148.221001,
-            -35.570192
-          ],
-          [
-            148.2207,
-            -35.571064
-          ],
-          [
-            148.22188,
-            -35.571706
-          ],
-          [
-            148.221644,
-            -35.572081
-          ],
-          [
-            148.219971,
-            -35.571697
-          ],
-          [
-            148.21879,
-            -35.570977
-          ]
+  "spotId": "blowering-bush-track-2",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Blowering Camp Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.224165,
+          -35.565185
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.223382,
+          -35.564327
+        ],
+        [
+          148.222181,
+          -35.563245
+        ],
+        [
+          148.220593,
+          -35.564117
+        ],
+        [
+          148.219252,
+          -35.563642
+        ],
+        [
+          148.218715,
+          -35.563651
+        ],
+        [
+          148.218941,
+          -35.565025
+        ],
+        [
+          148.22025,
+          -35.565322
+        ],
+        [
+          148.219305,
+          -35.566317
+        ],
+        [
+          148.219735,
+          -35.56712
+        ],
+        [
+          148.220743,
+          -35.567853
+        ],
+        [
+          148.220571,
+          -35.568952
+        ],
+        [
+          148.221001,
+          -35.570192
+        ],
+        [
+          148.2207,
+          -35.571064
+        ],
+        [
+          148.22188,
+          -35.571706
+        ],
+        [
+          148.221644,
+          -35.572081
+        ],
+        [
+          148.219971,
+          -35.571697
+        ],
+        [
+          148.21879,
+          -35.570977
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.22416,
+          -35.56518
+        ],
+        [
+          148.22289,
+          -35.56352
+        ],
+        [
+          148.22059,
+          -35.56412
+        ],
+        [
+          148.21848,
+          -35.56343
+        ],
+        [
+          148.21894,
+          -35.56502
+        ],
+        [
+          148.22001,
+          -35.56602
+        ],
+        [
+          148.21961,
+          -35.56743
+        ],
+        [
+          148.22081,
+          -35.56852
+        ],
+        [
+          148.221,
+          -35.57019
+        ],
+        [
+          148.22158,
+          -35.57166
+        ],
+        [
+          148.22125,
+          -35.57212
+        ],
+        [
+          148.21879,
+          -35.57098
+        ],
+        [
+          148.217503,
+          -35.569546
+        ],
+        [
+          148.215658,
+          -35.568289
+        ],
+        [
+          148.214864,
+          -35.566282
+        ],
+        [
+          148.213684,
+          -35.564497
+        ],
+        [
+          148.212986,
+          -35.562813
+        ],
+        [
+          148.214005,
+          -35.561346
+        ],
+        [
+          148.214713,
+          -35.560434
+        ],
+        [
+          148.214713,
+          -35.558955
+        ],
+        [
+          148.214746,
+          -35.557105
+        ],
+        [
+          148.213565,
+          -35.555498
+        ],
+        [
+          148.21422,
+          -35.553858
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

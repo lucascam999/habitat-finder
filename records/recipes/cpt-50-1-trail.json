@@ -1,82 +1,154 @@
 {
-    "spotId": "cpt-50-1-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cpt 50/1 Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.656263,
-            -31.524824
-          ],
-          [
-            152.657898,
-            -31.525308
-          ],
-          [
-            152.659078,
-            -31.525893
-          ],
-          [
-            152.660312,
-            -31.526561
-          ],
-          [
-            152.661278,
-            -31.527585
-          ],
-          [
-            152.662629,
-            -31.527393
-          ],
-          [
-            152.664174,
-            -31.527347
-          ],
-          [
-            152.665111,
-            -31.526931
-          ],
-          [
-            152.666611,
-            -31.52607
-          ],
-          [
-            152.668113,
-            -31.526444
-          ],
-          [
-            152.669151,
-            -31.527352
-          ],
-          [
-            152.670006,
-            -31.528354
-          ],
-          [
-            152.671805,
-            -31.528564
-          ],
-          [
-            152.673534,
-            -31.528508
-          ],
-          [
-            152.673037,
-            -31.527117
-          ],
-          [
-            152.672346,
-            -31.525892
-          ]
+  "spotId": "cpt-50-1-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 50/1 Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.656263,
+          -31.524824
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Broken Bago State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.657898,
+          -31.525308
+        ],
+        [
+          152.659078,
+          -31.525893
+        ],
+        [
+          152.660312,
+          -31.526561
+        ],
+        [
+          152.661278,
+          -31.527585
+        ],
+        [
+          152.662629,
+          -31.527393
+        ],
+        [
+          152.664174,
+          -31.527347
+        ],
+        [
+          152.665111,
+          -31.526931
+        ],
+        [
+          152.666611,
+          -31.52607
+        ],
+        [
+          152.668113,
+          -31.526444
+        ],
+        [
+          152.669151,
+          -31.527352
+        ],
+        [
+          152.670006,
+          -31.528354
+        ],
+        [
+          152.671805,
+          -31.528564
+        ],
+        [
+          152.673534,
+          -31.528508
+        ],
+        [
+          152.673037,
+          -31.527117
+        ],
+        [
+          152.672346,
+          -31.525892
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Broken Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.65626,
+          -31.52482
+        ],
+        [
+          152.6585,
+          -31.52576
+        ],
+        [
+          152.66017,
+          -31.52647
+        ],
+        [
+          152.66164,
+          -31.52736
+        ],
+        [
+          152.6638,
+          -31.52712
+        ],
+        [
+          152.66573,
+          -31.52631
+        ],
+        [
+          152.66795,
+          -31.52637
+        ],
+        [
+          152.66928,
+          -31.52774
+        ],
+        [
+          152.67122,
+          -31.52846
+        ],
+        [
+          152.67357,
+          -31.52899
+        ],
+        [
+          152.67331,
+          -31.52775
+        ],
+        [
+          152.67235,
+          -31.52589
+        ],
+        [
+          152.671581,
+          -31.524109
+        ],
+        [
+          152.671209,
+          -31.522268
+        ],
+        [
+          152.671376,
+          -31.520531
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Broken Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

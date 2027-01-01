@@ -1,70 +1,122 @@
 {
-    "spotId": "snake-rd-baradine",
-    "options": [
-      {
-        "id": "track",
-        "label": "Snake Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.174064,
-            -31.012657
-          ],
-          [
-            149.174017,
-            -31.012145
-          ],
-          [
-            149.173551,
-            -31.009909
-          ],
-          [
-            149.173111,
-            -31.007736
-          ],
-          [
-            149.17299,
-            -31.006529
-          ],
-          [
-            149.173145,
-            -31.004513
-          ],
-          [
-            149.173397,
-            -31.002006
-          ],
-          [
-            149.173529,
-            -31.000485
-          ],
-          [
-            149.173729,
-            -30.997591
-          ],
-          [
-            149.173975,
-            -30.994937
-          ],
-          [
-            149.174287,
-            -30.992913
-          ],
-          [
-            149.174071,
-            -30.991869
-          ],
-          [
-            149.173246,
-            -30.9906
-          ]
+  "spotId": "snake-rd-baradine",
+  "options": [
+    {
+      "id": "track",
+      "label": "Snake Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.174064,
+          -31.012657
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.174017,
+          -31.012145
+        ],
+        [
+          149.173551,
+          -31.009909
+        ],
+        [
+          149.173111,
+          -31.007736
+        ],
+        [
+          149.17299,
+          -31.006529
+        ],
+        [
+          149.173145,
+          -31.004513
+        ],
+        [
+          149.173397,
+          -31.002006
+        ],
+        [
+          149.173529,
+          -31.000485
+        ],
+        [
+          149.173729,
+          -30.997591
+        ],
+        [
+          149.173975,
+          -30.994937
+        ],
+        [
+          149.174287,
+          -30.992913
+        ],
+        [
+          149.174071,
+          -30.991869
+        ],
+        [
+          149.173246,
+          -30.9906
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Snake Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.17406,
+          -31.01266
+        ],
+        [
+          149.173,
+          -31.00711
+        ],
+        [
+          149.17398,
+          -30.99494
+        ],
+        [
+          149.17443,
+          -30.99241
+        ],
+        [
+          149.17325,
+          -30.9906
+        ],
+        [
+          149.171978,
+          -30.989027
+        ],
+        [
+          149.170509,
+          -30.986647
+        ],
+        [
+          149.169396,
+          -30.984961
+        ],
+        [
+          149.167976,
+          -30.982837
+        ],
+        [
+          149.167462,
+          -30.981803
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

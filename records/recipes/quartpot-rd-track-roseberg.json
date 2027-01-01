@@ -1,70 +1,178 @@
 {
- "spotId": "quartpot-rd-track-roseberg",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Quartpot Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, then back the same way.",
-   "waypoints": [
-    [
-     149.013454,
-     -33.846203
-    ],
-    [
-     149.014933,
-     -33.846292
-    ],
-    [
-     149.015984,
-     -33.847567
-    ],
-    [
-     149.016859,
-     -33.848127
-    ],
-    [
-     149.022855,
-     -33.847656
-    ],
-    [
-     149.024841,
-     -33.847723
-    ],
-    [
-     149.026241,
-     -33.847703
-    ],
-    [
-     149.027702,
-     -33.848073
-    ],
-    [
-     149.029631,
-     -33.847871
-    ],
-    [
-     149.03093,
-     -33.84771
-    ],
-    [
-     149.032759,
-     -33.847952
-    ],
-    [
-     149.035421,
-     -33.847226
-    ],
-    [
-     149.037003,
-     -33.84683
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Roseberg State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "quartpot-rd-track-roseberg",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Quartpot Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.013454,
+          -33.846203
+        ],
+        [
+          149.014933,
+          -33.846292
+        ],
+        [
+          149.015984,
+          -33.847567
+        ],
+        [
+          149.016859,
+          -33.848127
+        ],
+        [
+          149.022855,
+          -33.847656
+        ],
+        [
+          149.024841,
+          -33.847723
+        ],
+        [
+          149.026241,
+          -33.847703
+        ],
+        [
+          149.027702,
+          -33.848073
+        ],
+        [
+          149.029631,
+          -33.847871
+        ],
+        [
+          149.03093,
+          -33.84771
+        ],
+        [
+          149.032759,
+          -33.847952
+        ],
+        [
+          149.035421,
+          -33.847226
+        ],
+        [
+          149.037003,
+          -33.84683
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Roseberg State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.01345,
+          -33.8462
+        ],
+        [
+          149.01552,
+          -33.84678
+        ],
+        [
+          149.01686,
+          -33.84813
+        ],
+        [
+          149.01961,
+          -33.84818
+        ],
+        [
+          149.02192,
+          -33.84805
+        ],
+        [
+          149.02411,
+          -33.84783
+        ],
+        [
+          149.02624,
+          -33.8477
+        ],
+        [
+          149.0289,
+          -33.84802
+        ],
+        [
+          149.03141,
+          -33.84774
+        ],
+        [
+          149.03445,
+          -33.84752
+        ],
+        [
+          149.03644,
+          -33.84687
+        ],
+        [
+          149.037,
+          -33.84683
+        ],
+        [
+          149.038572,
+          -33.845739
+        ],
+        [
+          149.039683,
+          -33.844152
+        ],
+        [
+          149.040195,
+          -33.842308
+        ],
+        [
+          149.04153,
+          -33.840815
+        ],
+        [
+          149.043326,
+          -33.839742
+        ],
+        [
+          149.045141,
+          -33.838617
+        ],
+        [
+          149.0469,
+          -33.837434
+        ],
+        [
+          149.047869,
+          -33.834091
+        ],
+        [
+          149.048973,
+          -33.832689
+        ],
+        [
+          149.049291,
+          -33.83101
+        ],
+        [
+          149.048772,
+          -33.829358
+        ],
+        [
+          149.048943,
+          -33.828354
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Roseberg State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

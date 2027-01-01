@@ -1,86 +1,150 @@
 {
-    "spotId": "coyles-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Coyles Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.759232,
-            -31.543339
-          ],
-          [
-            152.759936,
-            -31.542005
-          ],
-          [
-            152.759571,
-            -31.54056
-          ],
-          [
-            152.759409,
-            -31.539476
-          ],
-          [
-            152.758748,
-            -31.538298
-          ],
-          [
-            152.758851,
-            -31.537007
-          ],
-          [
-            152.759491,
-            -31.535518
-          ],
-          [
-            152.760546,
-            -31.534648
-          ],
-          [
-            152.761727,
-            -31.533605
-          ],
-          [
-            152.763094,
-            -31.532859
-          ],
-          [
-            152.764222,
-            -31.53278
-          ],
-          [
-            152.765536,
-            -31.532678
-          ],
-          [
-            152.767513,
-            -31.532512
-          ],
-          [
-            152.769116,
-            -31.531835
-          ],
-          [
-            152.769871,
-            -31.530867
-          ],
-          [
-            152.770803,
-            -31.530039
-          ],
-          [
-            152.770536,
-            -31.528416
-          ]
+  "spotId": "coyles-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Coyles Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.759232,
+          -31.543339
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.759936,
+          -31.542005
+        ],
+        [
+          152.759571,
+          -31.54056
+        ],
+        [
+          152.759409,
+          -31.539476
+        ],
+        [
+          152.758748,
+          -31.538298
+        ],
+        [
+          152.758851,
+          -31.537007
+        ],
+        [
+          152.759491,
+          -31.535518
+        ],
+        [
+          152.760546,
+          -31.534648
+        ],
+        [
+          152.761727,
+          -31.533605
+        ],
+        [
+          152.763094,
+          -31.532859
+        ],
+        [
+          152.764222,
+          -31.53278
+        ],
+        [
+          152.765536,
+          -31.532678
+        ],
+        [
+          152.767513,
+          -31.532512
+        ],
+        [
+          152.769116,
+          -31.531835
+        ],
+        [
+          152.769871,
+          -31.530867
+        ],
+        [
+          152.770803,
+          -31.530039
+        ],
+        [
+          152.770536,
+          -31.528416
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Coyles Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.75923,
+          -31.54334
+        ],
+        [
+          152.75965,
+          -31.54123
+        ],
+        [
+          152.75875,
+          -31.5383
+        ],
+        [
+          152.75897,
+          -31.53605
+        ],
+        [
+          152.76091,
+          -31.53417
+        ],
+        [
+          152.7627,
+          -31.53293
+        ],
+        [
+          152.76678,
+          -31.53263
+        ],
+        [
+          152.7688,
+          -31.53204
+        ],
+        [
+          152.77086,
+          -31.53042
+        ],
+        [
+          152.77054,
+          -31.52842
+        ],
+        [
+          152.770858,
+          -31.526039
+        ],
+        [
+          152.769549,
+          -31.52463
+        ],
+        [
+          152.767026,
+          -31.524277
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

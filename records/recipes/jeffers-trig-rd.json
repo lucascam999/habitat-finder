@@ -1,66 +1,138 @@
 {
-    "spotId": "jeffers-trig-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Jeffers Trig Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, wet forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            149.957544,
-            -36.265555
-          ],
-          [
-            149.956239,
-            -36.266551
-          ],
-          [
-            149.954635,
-            -36.268403
-          ],
-          [
-            149.953809,
-            -36.269657
-          ],
-          [
-            149.952478,
-            -36.270418
-          ],
-          [
-            149.950483,
-            -36.272269
-          ],
-          [
-            149.948434,
-            -36.274245
-          ],
-          [
-            149.947087,
-            -36.274297
-          ],
-          [
-            149.94595,
-            -36.275331
-          ],
-          [
-            149.944539,
-            -36.276023
-          ],
-          [
-            149.942769,
-            -36.278124
-          ],
-          [
-            149.941964,
-            -36.280442
-          ]
+  "spotId": "jeffers-trig-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Jeffers Trig Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          149.957544,
+          -36.265555
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.956239,
+          -36.266551
+        ],
+        [
+          149.954635,
+          -36.268403
+        ],
+        [
+          149.953809,
+          -36.269657
+        ],
+        [
+          149.952478,
+          -36.270418
+        ],
+        [
+          149.950483,
+          -36.272269
+        ],
+        [
+          149.948434,
+          -36.274245
+        ],
+        [
+          149.947087,
+          -36.274297
+        ],
+        [
+          149.94595,
+          -36.275331
+        ],
+        [
+          149.944539,
+          -36.276023
+        ],
+        [
+          149.942769,
+          -36.278124
+        ],
+        [
+          149.941964,
+          -36.280442
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Jeffers Trig Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.95754,
+          -36.26555
+        ],
+        [
+          149.95581,
+          -36.26685
+        ],
+        [
+          149.95454,
+          -36.26822
+        ],
+        [
+          149.95381,
+          -36.26966
+        ],
+        [
+          149.95188,
+          -36.27069
+        ],
+        [
+          149.95048,
+          -36.27227
+        ],
+        [
+          149.94934,
+          -36.27377
+        ],
+        [
+          149.94709,
+          -36.2743
+        ],
+        [
+          149.94501,
+          -36.27545
+        ],
+        [
+          149.94277,
+          -36.27812
+        ],
+        [
+          149.94196,
+          -36.28044
+        ],
+        [
+          149.940548,
+          -36.282371
+        ],
+        [
+          149.936847,
+          -36.285026
+        ],
+        [
+          149.935226,
+          -36.287119
+        ],
+        [
+          149.936246,
+          -36.288183
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

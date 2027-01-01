@@ -1,86 +1,158 @@
 {
-    "spotId": "dividing-ridge-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Dividing Ridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.685716,
-            -31.557358
-          ],
-          [
-            152.684041,
-            -31.557123
-          ],
-          [
-            152.682782,
-            -31.557815
-          ],
-          [
-            152.681567,
-            -31.558128
-          ],
-          [
-            152.680124,
-            -31.557415
-          ],
-          [
-            152.678815,
-            -31.556487
-          ],
-          [
-            152.677555,
-            -31.556267
-          ],
-          [
-            152.675477,
-            -31.555853
-          ],
-          [
-            152.674032,
-            -31.555803
-          ],
-          [
-            152.672629,
-            -31.556249
-          ],
-          [
-            152.671144,
-            -31.555855
-          ],
-          [
-            152.669839,
-            -31.555189
-          ],
-          [
-            152.668407,
-            -31.554371
-          ],
-          [
-            152.667206,
-            -31.554037
-          ],
-          [
-            152.668183,
-            -31.555093
-          ],
-          [
-            152.667968,
-            -31.556199
-          ],
-          [
-            152.666722,
-            -31.557125
-          ]
+  "spotId": "dividing-ridge-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Dividing Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.685716,
+          -31.557358
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bulls Ground State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.684041,
+          -31.557123
+        ],
+        [
+          152.682782,
+          -31.557815
+        ],
+        [
+          152.681567,
+          -31.558128
+        ],
+        [
+          152.680124,
+          -31.557415
+        ],
+        [
+          152.678815,
+          -31.556487
+        ],
+        [
+          152.677555,
+          -31.556267
+        ],
+        [
+          152.675477,
+          -31.555853
+        ],
+        [
+          152.674032,
+          -31.555803
+        ],
+        [
+          152.672629,
+          -31.556249
+        ],
+        [
+          152.671144,
+          -31.555855
+        ],
+        [
+          152.669839,
+          -31.555189
+        ],
+        [
+          152.668407,
+          -31.554371
+        ],
+        [
+          152.667206,
+          -31.554037
+        ],
+        [
+          152.668183,
+          -31.555093
+        ],
+        [
+          152.667968,
+          -31.556199
+        ],
+        [
+          152.666722,
+          -31.557125
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bulls Ground State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.68572,
+          -31.55736
+        ],
+        [
+          152.68359,
+          -31.55716
+        ],
+        [
+          152.68172,
+          -31.55834
+        ],
+        [
+          152.67962,
+          -31.55719
+        ],
+        [
+          152.67756,
+          -31.55627
+        ],
+        [
+          152.67442,
+          -31.5558
+        ],
+        [
+          152.67206,
+          -31.55637
+        ],
+        [
+          152.66984,
+          -31.55519
+        ],
+        [
+          152.66779,
+          -31.5538
+        ],
+        [
+          152.66836,
+          -31.55533
+        ],
+        [
+          152.66715,
+          -31.55688
+        ],
+        [
+          152.66672,
+          -31.55712
+        ],
+        [
+          152.664574,
+          -31.556934
+        ],
+        [
+          152.662775,
+          -31.557634
+        ],
+        [
+          152.662438,
+          -31.558674
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bulls Ground State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

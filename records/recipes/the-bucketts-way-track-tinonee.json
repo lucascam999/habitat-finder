@@ -1,90 +1,170 @@
 {
-    "spotId": "the-bucketts-way-track-tinonee",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off The Bucketts Way",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.435137,
-            -31.947827
-          ],
-          [
-            152.434861,
-            -31.949181
-          ],
-          [
-            152.434359,
-            -31.950176
-          ],
-          [
-            152.433912,
-            -31.951672
-          ],
-          [
-            152.433752,
-            -31.952869
-          ],
-          [
-            152.434106,
-            -31.954155
-          ],
-          [
-            152.433724,
-            -31.955369
-          ],
-          [
-            152.433401,
-            -31.956703
-          ],
-          [
-            152.433246,
-            -31.957946
-          ],
-          [
-            152.433677,
-            -31.959161
-          ],
-          [
-            152.432936,
-            -31.960289
-          ],
-          [
-            152.432572,
-            -31.961451
-          ],
-          [
-            152.432322,
-            -31.962726
-          ],
-          [
-            152.431759,
-            -31.963833
-          ],
-          [
-            152.432357,
-            -31.964561
-          ],
-          [
-            152.432017,
-            -31.965602
-          ],
-          [
-            152.431166,
-            -31.966176
-          ],
-          [
-            152.429444,
-            -31.967218
-          ]
+  "spotId": "the-bucketts-way-track-tinonee",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off The Bucketts Way",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.435137,
+          -31.947827
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.434861,
+          -31.949181
+        ],
+        [
+          152.434359,
+          -31.950176
+        ],
+        [
+          152.433912,
+          -31.951672
+        ],
+        [
+          152.433752,
+          -31.952869
+        ],
+        [
+          152.434106,
+          -31.954155
+        ],
+        [
+          152.433724,
+          -31.955369
+        ],
+        [
+          152.433401,
+          -31.956703
+        ],
+        [
+          152.433246,
+          -31.957946
+        ],
+        [
+          152.433677,
+          -31.959161
+        ],
+        [
+          152.432936,
+          -31.960289
+        ],
+        [
+          152.432572,
+          -31.961451
+        ],
+        [
+          152.432322,
+          -31.962726
+        ],
+        [
+          152.431759,
+          -31.963833
+        ],
+        [
+          152.432357,
+          -31.964561
+        ],
+        [
+          152.432017,
+          -31.965602
+        ],
+        [
+          152.431166,
+          -31.966176
+        ],
+        [
+          152.429444,
+          -31.967218
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Breakneck Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.43514,
+          -31.94783
+        ],
+        [
+          152.43436,
+          -31.95018
+        ],
+        [
+          152.4339,
+          -31.95195
+        ],
+        [
+          152.43413,
+          -31.95396
+        ],
+        [
+          152.43364,
+          -31.95597
+        ],
+        [
+          152.43328,
+          -31.95824
+        ],
+        [
+          152.43323,
+          -31.95993
+        ],
+        [
+          152.43246,
+          -31.96179
+        ],
+        [
+          152.43155,
+          -31.96353
+        ],
+        [
+          152.43208,
+          -31.96507
+        ],
+        [
+          152.42976,
+          -31.9669
+        ],
+        [
+          152.42944,
+          -31.96722
+        ],
+        [
+          152.429572,
+          -31.969281
+        ],
+        [
+          152.431333,
+          -31.97038
+        ],
+        [
+          152.42982,
+          -31.971826
+        ],
+        [
+          152.428317,
+          -31.973386
+        ],
+        [
+          152.425322,
+          -31.973462
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

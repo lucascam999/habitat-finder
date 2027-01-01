@@ -1,46 +1,118 @@
 {
- "spotId": "slarkes-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Slarkes Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.940983,
-     -30.430516
-    ],
-    [
-     152.940184,
-     -30.429607
-    ],
-    [
-     152.940531,
-     -30.428404
-    ],
-    [
-     152.939406,
-     -30.427709
-    ],
-    [
-     152.938868,
-     -30.426543
-    ],
-    [
-     152.937604,
-     -30.425871
-    ],
-    [
-     152.936443,
-     -30.425072
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Pine Creek State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "slarkes-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Slarkes Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.940983,
+          -30.430516
+        ],
+        [
+          152.940184,
+          -30.429607
+        ],
+        [
+          152.940531,
+          -30.428404
+        ],
+        [
+          152.939406,
+          -30.427709
+        ],
+        [
+          152.938868,
+          -30.426543
+        ],
+        [
+          152.937604,
+          -30.425871
+        ],
+        [
+          152.936443,
+          -30.425072
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pine Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.940983,
+          -30.430516
+        ],
+        [
+          152.940216,
+          -30.429448
+        ],
+        [
+          152.940369,
+          -30.428148
+        ],
+        [
+          152.939292,
+          -30.427327
+        ],
+        [
+          152.938432,
+          -30.426225
+        ],
+        [
+          152.93719,
+          -30.425398
+        ],
+        [
+          152.936357,
+          -30.424324
+        ],
+        [
+          152.935631,
+          -30.423366
+        ],
+        [
+          152.934912,
+          -30.422056
+        ],
+        [
+          152.934285,
+          -30.42088
+        ],
+        [
+          152.933765,
+          -30.419762
+        ],
+        [
+          152.932093,
+          -30.419964
+        ],
+        [
+          152.930481,
+          -30.419092
+        ],
+        [
+          152.930195,
+          -30.416392
+        ],
+        [
+          152.931487,
+          -30.416116
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pine Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

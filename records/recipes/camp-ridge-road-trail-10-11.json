@@ -1,54 +1,138 @@
 {
-    "spotId": "camp-ridge-road-trail-10-11",
-    "options": [
-      {
-        "id": "track",
-        "label": "Camp Ridge Road Trail 10/11",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            152.805787,
-            -31.581599
-          ],
-          [
-            152.801051,
-            -31.580378
-          ],
-          [
-            152.798083,
-            -31.580036
-          ],
-          [
-            152.796755,
-            -31.580123
-          ],
-          [
-            152.796264,
-            -31.579141
-          ],
-          [
-            152.796523,
-            -31.576679
-          ],
-          [
-            152.79506,
-            -31.576002
-          ],
-          [
-            152.790081,
-            -31.570606
-          ],
-          [
-            152.788764,
-            -31.569989
-          ]
+  "spotId": "camp-ridge-road-trail-10-11",
+  "options": [
+    {
+      "id": "track",
+      "label": "Camp Ridge Road Trail 10/11",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          152.805787,
+          -31.581599
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Queens Lake State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.801051,
+          -31.580378
+        ],
+        [
+          152.798083,
+          -31.580036
+        ],
+        [
+          152.796755,
+          -31.580123
+        ],
+        [
+          152.796264,
+          -31.579141
+        ],
+        [
+          152.796523,
+          -31.576679
+        ],
+        [
+          152.79506,
+          -31.576002
+        ],
+        [
+          152.790081,
+          -31.570606
+        ],
+        [
+          152.788764,
+          -31.569989
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Queens Lake State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cpt 11/13 trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.80579,
+          -31.5816
+        ],
+        [
+          152.80242,
+          -31.58082
+        ],
+        [
+          152.79977,
+          -31.5803
+        ],
+        [
+          152.79789,
+          -31.57991
+        ],
+        [
+          152.7966,
+          -31.57977
+        ],
+        [
+          152.79641,
+          -31.57785
+        ],
+        [
+          152.79583,
+          -31.57633
+        ],
+        [
+          152.7941,
+          -31.57573
+        ],
+        [
+          152.79258,
+          -31.57375
+        ],
+        [
+          152.79119,
+          -31.57223
+        ],
+        [
+          152.79008,
+          -31.57061
+        ],
+        [
+          152.78876,
+          -31.56999
+        ],
+        [
+          152.786527,
+          -31.569802
+        ],
+        [
+          152.785265,
+          -31.570941
+        ],
+        [
+          152.786229,
+          -31.572441
+        ],
+        [
+          152.788054,
+          -31.573626
+        ],
+        [
+          152.788427,
+          -31.575665
+        ],
+        [
+          152.788653,
+          -31.57677
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Queens Lake State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

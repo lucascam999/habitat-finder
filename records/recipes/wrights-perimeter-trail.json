@@ -1,57 +1,121 @@
 {
-    "spotId": "wrights-perimeter-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Wrights Perimeter Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.458673,
-            -31.872805
-          ],
-          [
-            151.45707,
-            -31.873078
-          ],
-          [
-            151.455796,
-            -31.874199
-          ],
-          [
-            151.454582,
-            -31.877297
-          ],
-          [
-            151.454354,
-            -31.878309
-          ],
-          [
-            151.454236,
-            -31.878687
-          ],
-          [
-            151.443109,
-            -31.877089
-          ],
-          [
-            151.440338,
-            -31.876709
-          ],
-          [
-            151.438715,
-            -31.876609
-          ],
-          [
-            151.437509,
-            -31.876773
-          ]
+  "spotId": "wrights-perimeter-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wrights Perimeter Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.458673,
+          -31.872805
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.45707,
+          -31.873078
+        ],
+        [
+          151.455796,
+          -31.874199
+        ],
+        [
+          151.454582,
+          -31.877297
+        ],
+        [
+          151.454354,
+          -31.878309
+        ],
+        [
+          151.454236,
+          -31.878687
+        ],
+        [
+          151.443109,
+          -31.877089
+        ],
+        [
+          151.440338,
+          -31.876709
+        ],
+        [
+          151.438715,
+          -31.876609
+        ],
+        [
+          151.437509,
+          -31.876773
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Barrington Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.458673,
+          -31.872805
+        ],
+        [
+          151.456441,
+          -31.873148
+        ],
+        [
+          151.454582,
+          -31.877297
+        ],
+        [
+          151.440338,
+          -31.876709
+        ],
+        [
+          151.437509,
+          -31.876773
+        ],
+        [
+          151.435362,
+          -31.877752
+        ],
+        [
+          151.433127,
+          -31.878435
+        ],
+        [
+          151.430895,
+          -31.87759
+        ],
+        [
+          151.429474,
+          -31.875302
+        ],
+        [
+          151.429289,
+          -31.873478
+        ],
+        [
+          151.42967,
+          -31.871536
+        ],
+        [
+          151.428834,
+          -31.868909
+        ],
+        [
+          151.428204,
+          -31.867721
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground RU3, Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

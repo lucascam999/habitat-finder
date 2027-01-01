@@ -1,86 +1,158 @@
 {
-    "spotId": "bobin-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bobin Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.168522,
-            -31.622094
-          ],
-          [
-            152.170099,
-            -31.621774
-          ],
-          [
-            152.171301,
-            -31.622286
-          ],
-          [
-            152.172696,
-            -31.622259
-          ],
-          [
-            152.174369,
-            -31.622533
-          ],
-          [
-            152.175228,
-            -31.623684
-          ],
-          [
-            152.174959,
-            -31.624753
-          ],
-          [
-            152.17511,
-            -31.626068
-          ],
-          [
-            152.174734,
-            -31.627283
-          ],
-          [
-            152.172846,
-            -31.628306
-          ],
-          [
-            152.172213,
-            -31.629046
-          ],
-          [
-            152.171687,
-            -31.630426
-          ],
-          [
-            152.171816,
-            -31.631723
-          ],
-          [
-            152.172878,
-            -31.63239
-          ],
-          [
-            152.174251,
-            -31.632883
-          ],
-          [
-            152.175678,
-            -31.632974
-          ],
-          [
-            152.17717,
-            -31.632828
-          ]
+  "spotId": "bobin-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bobin Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.168522,
+          -31.622094
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.170099,
+          -31.621774
+        ],
+        [
+          152.171301,
+          -31.622286
+        ],
+        [
+          152.172696,
+          -31.622259
+        ],
+        [
+          152.174369,
+          -31.622533
+        ],
+        [
+          152.175228,
+          -31.623684
+        ],
+        [
+          152.174959,
+          -31.624753
+        ],
+        [
+          152.17511,
+          -31.626068
+        ],
+        [
+          152.174734,
+          -31.627283
+        ],
+        [
+          152.172846,
+          -31.628306
+        ],
+        [
+          152.172213,
+          -31.629046
+        ],
+        [
+          152.171687,
+          -31.630426
+        ],
+        [
+          152.171816,
+          -31.631723
+        ],
+        [
+          152.172878,
+          -31.63239
+        ],
+        [
+          152.174251,
+          -31.632883
+        ],
+        [
+          152.175678,
+          -31.632974
+        ],
+        [
+          152.17717,
+          -31.632828
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bobin Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.16852,
+          -31.62209
+        ],
+        [
+          152.17095,
+          -31.62172
+        ],
+        [
+          152.1727,
+          -31.62226
+        ],
+        [
+          152.17453,
+          -31.62307
+        ],
+        [
+          152.175,
+          -31.6245
+        ],
+        [
+          152.17502,
+          -31.62663
+        ],
+        [
+          152.17344,
+          -31.62797
+        ],
+        [
+          152.1722,
+          -31.62928
+        ],
+        [
+          152.17158,
+          -31.6312
+        ],
+        [
+          152.17302,
+          -31.63286
+        ],
+        [
+          152.17524,
+          -31.63309
+        ],
+        [
+          152.17717,
+          -31.63283
+        ],
+        [
+          152.179047,
+          -31.633687
+        ],
+        [
+          152.181547,
+          -31.633184
+        ],
+        [
+          152.183274,
+          -31.63376
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

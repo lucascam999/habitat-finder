@@ -1,66 +1,146 @@
 {
-    "spotId": "dundundra-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Dundundra Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.354506,
-            -31.933815
-          ],
-          [
-            151.353925,
-            -31.931244
-          ],
-          [
-            151.354149,
-            -31.930065
-          ],
-          [
-            151.355394,
-            -31.927552
-          ],
-          [
-            151.355152,
-            -31.925012
-          ],
-          [
-            151.356363,
-            -31.92295
-          ],
-          [
-            151.357887,
-            -31.923342
-          ],
-          [
-            151.358713,
-            -31.924371
-          ],
-          [
-            151.360225,
-            -31.923988
-          ],
-          [
-            151.362124,
-            -31.922777
-          ],
-          [
-            151.362854,
-            -31.922103
-          ],
-          [
-            151.364367,
-            -31.922613
-          ]
+  "spotId": "dundundra-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Dundundra Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.354506,
+          -31.933815
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Stewarts Brook State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.353925,
+          -31.931244
+        ],
+        [
+          151.354149,
+          -31.930065
+        ],
+        [
+          151.355394,
+          -31.927552
+        ],
+        [
+          151.355152,
+          -31.925012
+        ],
+        [
+          151.356363,
+          -31.92295
+        ],
+        [
+          151.357887,
+          -31.923342
+        ],
+        [
+          151.358713,
+          -31.924371
+        ],
+        [
+          151.360225,
+          -31.923988
+        ],
+        [
+          151.362124,
+          -31.922777
+        ],
+        [
+          151.362854,
+          -31.922103
+        ],
+        [
+          151.364367,
+          -31.922613
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Stewarts Brook State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Falls Point Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.35451,
+          -31.93381
+        ],
+        [
+          151.35401,
+          -31.93041
+        ],
+        [
+          151.35539,
+          -31.92755
+        ],
+        [
+          151.3549,
+          -31.92542
+        ],
+        [
+          151.35564,
+          -31.92356
+        ],
+        [
+          151.3573,
+          -31.92312
+        ],
+        [
+          151.35895,
+          -31.9244
+        ],
+        [
+          151.36204,
+          -31.92431
+        ],
+        [
+          151.36212,
+          -31.92278
+        ],
+        [
+          151.36336,
+          -31.92246
+        ],
+        [
+          151.36437,
+          -31.92261
+        ],
+        [
+          151.366598,
+          -31.922686
+        ],
+        [
+          151.368809,
+          -31.922704
+        ],
+        [
+          151.369281,
+          -31.924489
+        ],
+        [
+          151.369613,
+          -31.927084
+        ],
+        [
+          151.371566,
+          -31.928514
+        ],
+        [
+          151.373712,
+          -31.929005
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Stewarts Brook State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

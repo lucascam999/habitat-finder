@@ -1,26 +1,130 @@
 {
-    "spotId": "koolonock-rd-track-upper-myall",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Koolonock Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.193461,
-            -32.25261
-          ],
-          [
-            152.177674,
-            -32.243213
-          ]
+  "spotId": "koolonock-rd-track-upper-myall",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Koolonock Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.193461,
+          -32.25261
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bulahdelah State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.177674,
+          -32.243213
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bulahdelah State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.19346,
+          -32.25261
+        ],
+        [
+          152.1928,
+          -32.25075
+        ],
+        [
+          152.19279,
+          -32.24874
+        ],
+        [
+          152.19233,
+          -32.24602
+        ],
+        [
+          152.19096,
+          -32.24446
+        ],
+        [
+          152.19015,
+          -32.2417
+        ],
+        [
+          152.18911,
+          -32.23963
+        ],
+        [
+          152.18764,
+          -32.23835
+        ],
+        [
+          152.18546,
+          -32.23757
+        ],
+        [
+          152.18354,
+          -32.23731
+        ],
+        [
+          152.18279,
+          -32.23918
+        ],
+        [
+          152.18114,
+          -32.24109
+        ],
+        [
+          152.17984,
+          -32.24284
+        ],
+        [
+          152.17767,
+          -32.24321
+        ],
+        [
+          152.179063,
+          -32.244761
+        ],
+        [
+          152.181009,
+          -32.245585
+        ],
+        [
+          152.181961,
+          -32.247272
+        ],
+        [
+          152.183398,
+          -32.248329
+        ],
+        [
+          152.185613,
+          -32.248044
+        ],
+        [
+          152.187229,
+          -32.249455
+        ],
+        [
+          152.1876,
+          -32.251425
+        ],
+        [
+          152.189016,
+          -32.253017
+        ],
+        [
+          152.190044,
+          -32.253338
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bulahdelah State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,42 @@
+{
+ "spotId": "battery-trail",
+ "options": [
+  {
+   "id": "track",
+   "label": "Battery Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     152.814458,
+     -30.176285
+    ],
+    [
+     152.814562,
+     -30.176068
+    ],
+    [
+     152.814776,
+     -30.175883
+    ],
+    [
+     152.815205,
+     -30.175957
+    ],
+    [
+     152.81557,
+     -30.175994
+    ],
+    [
+     152.816085,
+     -30.17605
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Wild Cattle Creek State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

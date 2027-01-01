@@ -1,54 +1,122 @@
 {
-    "spotId": "bago-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Buddong Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.2566,
-            -35.661275
-          ],
-          [
-            148.252602,
-            -35.657401
-          ],
-          [
-            148.249846,
-            -35.652907
-          ],
-          [
-            148.247602,
-            -35.650619
-          ],
-          [
-            148.247495,
-            -35.64748
-          ],
-          [
-            148.245671,
-            -35.645475
-          ],
-          [
-            148.245147,
-            -35.644163
-          ],
-          [
-            148.245493,
-            -35.64317
-          ],
-          [
-            148.246153,
-            -35.642083
-          ]
+  "spotId": "bago-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Buddong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.2566,
+          -35.661275
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.252602,
+          -35.657401
+        ],
+        [
+          148.249846,
+          -35.652907
+        ],
+        [
+          148.247602,
+          -35.650619
+        ],
+        [
+          148.247495,
+          -35.64748
+        ],
+        [
+          148.245671,
+          -35.645475
+        ],
+        [
+          148.245147,
+          -35.644163
+        ],
+        [
+          148.245493,
+          -35.64317
+        ],
+        [
+          148.246153,
+          -35.642083
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.2566,
+          -35.66128
+        ],
+        [
+          148.2526,
+          -35.6574
+        ],
+        [
+          148.24985,
+          -35.65291
+        ],
+        [
+          148.2476,
+          -35.65062
+        ],
+        [
+          148.24749,
+          -35.64748
+        ],
+        [
+          148.24567,
+          -35.64547
+        ],
+        [
+          148.24549,
+          -35.64317
+        ],
+        [
+          148.24613,
+          -35.64212
+        ],
+        [
+          148.246852,
+          -35.640489
+        ],
+        [
+          148.248934,
+          -35.640721
+        ],
+        [
+          148.250552,
+          -35.639699
+        ],
+        [
+          148.251544,
+          -35.640867
+        ],
+        [
+          148.253925,
+          -35.640954
+        ],
+        [
+          148.254655,
+          -35.64146
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

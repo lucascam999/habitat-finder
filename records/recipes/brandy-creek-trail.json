@@ -1,78 +1,170 @@
 {
-    "spotId": "brandy-creek-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Brandy Creek Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.84333,
-            -37.08984
-          ],
-          [
-            149.84365,
-            -37.09003
-          ],
-          [
-            149.846577,
-            -37.089115
-          ],
-          [
-            149.847923,
-            -37.088303
-          ],
-          [
-            149.849175,
-            -37.088864
-          ],
-          [
-            149.850358,
-            -37.089676
-          ],
-          [
-            149.8515,
-            -37.090359
-          ],
-          [
-            149.852862,
-            -37.090075
-          ],
-          [
-            149.854643,
-            -37.089892
-          ],
-          [
-            149.856753,
-            -37.088013
-          ],
-          [
-            149.859339,
-            -37.087305
-          ],
-          [
-            149.860858,
-            -37.087244
-          ],
-          [
-            149.862569,
-            -37.086744
-          ],
-          [
-            149.864106,
-            -37.086816
-          ],
-          [
-            149.864046,
-            -37.08804
-          ]
+  "spotId": "brandy-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Brandy Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.84333,
+          -37.08984
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.84365,
+          -37.09003
+        ],
+        [
+          149.846577,
+          -37.089115
+        ],
+        [
+          149.847923,
+          -37.088303
+        ],
+        [
+          149.849175,
+          -37.088864
+        ],
+        [
+          149.850358,
+          -37.089676
+        ],
+        [
+          149.8515,
+          -37.090359
+        ],
+        [
+          149.852862,
+          -37.090075
+        ],
+        [
+          149.854643,
+          -37.089892
+        ],
+        [
+          149.856753,
+          -37.088013
+        ],
+        [
+          149.859339,
+          -37.087305
+        ],
+        [
+          149.860858,
+          -37.087244
+        ],
+        [
+          149.862569,
+          -37.086744
+        ],
+        [
+          149.864106,
+          -37.086816
+        ],
+        [
+          149.864046,
+          -37.08804
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.84333,
+          -37.08984
+        ],
+        [
+          149.84353,
+          -37.09048
+        ],
+        [
+          149.84562,
+          -37.09028
+        ],
+        [
+          149.84705,
+          -37.0888
+        ],
+        [
+          149.84898,
+          -37.08843
+        ],
+        [
+          149.85061,
+          -37.08975
+        ],
+        [
+          149.85252,
+          -37.09028
+        ],
+        [
+          149.85464,
+          -37.08989
+        ],
+        [
+          149.8562,
+          -37.08859
+        ],
+        [
+          149.85844,
+          -37.08727
+        ],
+        [
+          149.86061,
+          -37.0873
+        ],
+        [
+          149.86359,
+          -37.08673
+        ],
+        [
+          149.86405,
+          -37.08804
+        ],
+        [
+          149.864016,
+          -37.089931
+        ],
+        [
+          149.86385,
+          -37.091614
+        ],
+        [
+          149.86249,
+          -37.092524
+        ],
+        [
+          149.860522,
+          -37.091956
+        ],
+        [
+          149.858294,
+          -37.091725
+        ],
+        [
+          149.856682,
+          -37.089962
+        ],
+        [
+          149.85638,
+          -37.089009
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
