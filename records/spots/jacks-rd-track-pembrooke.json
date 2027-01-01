@@ -1,0 +1,196 @@
+{
+  "id": "jacks-rd-track-pembrooke",
+  "name": "Jacks Rd Track, Pembrooke",
+  "suburb": "Pembrooke",
+  "subareaId": "cairncross-state-forest",
+  "location": {
+    "lat": -31.362,
+    "lng": 152.705,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Jacks Road at the trail (street)",
+    "lat": -31.35812,
+    "lng": 152.70981,
+    "note": "Street parking. Keep driveways clear and be quiet: houses are close.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 6,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-01"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "cairncross-state-forest",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Trail off Jacks Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2027-01-01"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+      "title": "NSW Government map: State Forest boundaries",
+      "checked": "2027-01-01"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.362&lng=152.705&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
+    },
+    "radiusKm": 3,
+    "allTime": 3,
+    "last90Days": 0,
+    "checked": "2027-01-01"
+  },
+  "zones": [
+    {
+      "name": "Wet forest beside the trail",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tusked-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-backed-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "great-barred-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-tree-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3,
+    "ascentM": 127,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Listen and look for frogs at creek crossings, gullies and wet ground beside the trail.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Parts can close for logging or burning: check the state forest closures the same day",
+    "Hunters with permits may use some state forests",
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+        "title": "NSW Government map: State Forest boundaries",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.362&lng=152.705&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-01"
+      }
+    ]
+  }
+}

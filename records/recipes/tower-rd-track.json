@@ -1,0 +1,38 @@
+{
+    "spotId": "tower-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Tower Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.744039,
+            -31.368552
+          ],
+          [
+            152.7436,
+            -31.370242
+          ],
+          [
+            152.743293,
+            -31.371659
+          ],
+          [
+            152.743111,
+            -31.372615
+          ],
+          [
+            152.743248,
+            -31.373409
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

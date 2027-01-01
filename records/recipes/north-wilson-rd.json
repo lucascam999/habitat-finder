@@ -1,0 +1,38 @@
+{
+    "spotId": "north-wilson-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "North Wilson Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.521565,
+            -31.207487
+          ],
+          [
+            152.512109,
+            -31.204843
+          ],
+          [
+            152.513732,
+            -31.204424
+          ],
+          [
+            152.515145,
+            -31.204242
+          ],
+          [
+            152.526019,
+            -31.200693
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Kippara State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

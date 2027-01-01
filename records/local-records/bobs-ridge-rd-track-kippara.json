@@ -1,0 +1,34 @@
+{
+  "id": "bobs-ridge-rd-track-kippara",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 16,
+  "species": [
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-stony-creek-frog",
+      "allTime": 3,
+      "last90": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 10,
+      "last90": 0
+    },
+    {
+      "id": "southern-death-adder",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "yellow-faced-whipsnake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.224&lng=152.529&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

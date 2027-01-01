@@ -1,0 +1,58 @@
+{
+    "spotId": "turret-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Turret Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.516579,
+            -31.286251
+          ],
+          [
+            152.518004,
+            -31.285578
+          ],
+          [
+            152.518428,
+            -31.284572
+          ],
+          [
+            152.520058,
+            -31.2847
+          ],
+          [
+            152.520831,
+            -31.284132
+          ],
+          [
+            152.521346,
+            -31.283233
+          ],
+          [
+            152.52671,
+            -31.286351
+          ],
+          [
+            152.53211,
+            -31.28497
+          ],
+          [
+            152.532644,
+            -31.282615
+          ],
+          [
+            152.533034,
+            -31.281195
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bellangry State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
