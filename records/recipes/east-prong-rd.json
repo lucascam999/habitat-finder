@@ -1,0 +1,39 @@
+{
+ "spotId": "east-prong-rd",
+ "options": [
+  {
+   "id": "track",
+   "label": "East Prong Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     149.132802,
+     -30.936831
+    ],
+    [
+     149.132758,
+     -30.93671
+    ],
+    [
+     149.132742,
+     -30.936657
+    ],
+    [
+     149.132827,
+     -30.936253
+    ],
+    [
+     149.136872,
+     -30.912318
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry.",
+   "cutAtM": 2470
+  }
+ ],
+ "noBestHabitat": true
+}

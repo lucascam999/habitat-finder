@@ -1,0 +1,34 @@
+{
+ "spotId": "forest-oak-rd-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Forest Oak Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     152.7622,
+     -31.483402
+    ],
+    [
+     152.758684,
+     -31.487189
+    ],
+    [
+     152.758218,
+     -31.489939
+    ],
+    [
+     152.757882,
+     -31.491211
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Cowarra State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

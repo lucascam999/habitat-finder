@@ -2914,7 +2914,7 @@ async function start() {
     offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat',
       files: (spots) => (dataDir() === 'data' ? [PARK_SPECIES, ...spots.filter((s) => spotRoutes.has(s.id)).map((s) => packedName(routeFile(s.id)))] : []),
       near: () => ({ first: wantedAreas(), from: currentFilter.origin || START }) });
-    window.__hfOffline = offlineApi;
+    window.__hfOffline = Object.assign(offlineApi, { near: () => ({ first: wantedAreas(), from: currentFilter.origin || START }) });
     offlineApi.spotsChanged();
   } catch (err) {
     console.warn('[habitat-finder] map failed', err);

@@ -1,0 +1,35 @@
+{
+ "spotId": "nickel-rd",
+ "options": [
+  {
+   "id": "track",
+   "label": "Nickel Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     149.607591,
+     -30.660875
+    ],
+    [
+     149.609951,
+     -30.645646
+    ],
+    [
+     149.610252,
+     -30.644981
+    ],
+    [
+     149.615165,
+     -30.639425
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry.",
+   "cutAtM": 2481
+  }
+ ],
+ "noBestHabitat": true
+}

@@ -1,0 +1,54 @@
+{
+  "id": "river-drive-track-menindee",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 25,
+  "species": [
+    {
+      "id": "bynoes-gecko",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "central-bearded-dragon",
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "eastern-robust-slider",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-tree-dtella",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "painted-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 6,
+      "last90": 2
+    },
+    {
+      "id": "shingleback",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.442&lng=142.37&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

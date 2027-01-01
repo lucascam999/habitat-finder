@@ -6,7 +6,6 @@ import { fakeForecastBody } from './fake-forecast.js';
 import { build } from '../../scripts/packs/build.mjs';
 import { madeUpMap } from './made-up-map.js';
 import { areasNear } from '../../src/packs.js';
-import { START } from '../../src/spot-filter.js';
 
 // A downloaded state, with the app's real data and a real service worker.
 test.use({ serviceWorkers: 'allow' });
@@ -54,9 +53,9 @@ async function setUp(context, page, world = {}) {
   return errors;
 }
 const walks = JSON.parse(readFileSync('data/routes-light.json')).routes.filter((r) => r.options[0]?.mode === 'walk').map((r) => r.id);
-/** The areas a phone keeps: the nearest ones, as many as fit (they stopped all fitting on 1 Jan 2027). */
-const kept = () => areasNear(list.areas, { from: START });
-const near = () => kept().flatMap((a) => a.parts);
+/** The areas a phone keeps: those the search needs, then the nearest others, as many as fit (they stopped all fitting on 1 Jan 2027). */
+const kept = async (page) => areasNear(list.areas, await page.evaluate(() => window.__hfOffline.near()));
+const near = async (page) => (await kept(page)).flatMap((a) => a.parts);
 const parts = (page) => page.evaluate(async () => (await caches.has('hf-pack-v1') ? (await (await caches.open('hf-pack-v1')).keys()).length : 0));
 
 test('offline map: download NSW, open with no signal, then remove it', async ({ page, context }) => {
@@ -81,7 +80,7 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await expect(sheet.locator('[data-state-tap="NSW"]')).toHaveAttribute('data-kind', 'saved', { timeout: 60000 });
   await expect(sheet.locator('[data-pack="NSW"]')).toContainText('On your phone and up to date');
   await expect(btn).toHaveAttribute('data-state', 'ready');
-  expect(await parts(page)).toBe(new Set([...list.app, ...near(), ...list.packs.NSW.parts, ...list.packs.NSW.lines].map((p) => p.hash)).size + 1);
+  expect(await parts(page)).toBe(new Set([...list.app, ...await near(page), ...list.packs.NSW.parts, ...list.packs.NSW.lines].map((p) => p.hash)).size + 1);
 
   // Every file comes from the phone, and only the list and the first page are asked for.
   await page.reload();
@@ -118,7 +117,7 @@ test('offline map: download NSW, open with no signal, then remove it', async ({ 
   await sheet.locator('[data-pack-remove]').click();
   await expect(sheet.locator('[data-pack-get="NSW"]')).toBeVisible();
   // The app itself stays, so it still opens with no signal.
-  expect(await parts(page)).toBe(list.app.length + near().length + 1);
+  expect(await parts(page)).toBe(list.app.length + (await near(page)).length + 1);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   expect(errors).toEqual([]);
@@ -171,14 +170,14 @@ test('nothing downloaded: the app still opens with no signal, on any spot page',
   const errors = await setUp(context, page, world);
   // A phone does this by itself a few seconds after opening.
   await page.evaluate(() => window.__hfOffline.checkPack());
-  expect(await parts(page)).toBe(list.app.length + near().length + 1);
+  expect(await parts(page)).toBe(list.app.length + (await near(page)).length + 1);
   await expect(page.locator('#offline-btn')).toHaveAttribute('data-state', 'off');
   world.offline = true;
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   // The furthest walk kept: a small area can hold drives alone.
-  const id = kept().flatMap((a) => JSON.parse(readFileSync(`data/areas/${a.id}.json`)).spots).map((x) => x.id).filter((x) => walks.includes(x)).at(-1);
+  const id = (await kept(page)).flatMap((a) => JSON.parse(readFileSync(`data/areas/${a.id}.json`)).spots).map((x) => x.id).filter((x) => walks.includes(x)).at(-1);
   await page.evaluate((x) => { location.hash = `#spot=${x}`; }, id);
   await expect(page.locator('#map .hf-route').first()).toBeVisible();
   await context.setOffline(false);

@@ -1,0 +1,36 @@
+{
+  "id": "magazine-trail-bellangry",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "bandy-bandy",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-death-adder",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.315&lng=152.582&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

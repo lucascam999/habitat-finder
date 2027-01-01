@@ -1,0 +1,35 @@
+{
+ "spotId": "cadet-rd",
+ "options": [
+  {
+   "id": "track",
+   "label": "Cadet Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     149.180205,
+     -30.757922
+    ],
+    [
+     149.177998,
+     -30.77194
+    ],
+    [
+     149.177205,
+     -30.776697
+    ],
+    [
+     149.176258,
+     -30.782038
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Euligal State Forest, which the NSW planning map zones RU3 Forestry.",
+   "cutAtM": 2504
+  }
+ ],
+ "noBestHabitat": true
+}

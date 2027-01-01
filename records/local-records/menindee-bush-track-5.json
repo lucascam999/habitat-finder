@@ -1,0 +1,38 @@
+{
+  "id": "menindee-bush-track-5",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 18,
+  "species": [
+    {
+      "id": "central-bearded-dragon",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "painted-dragon",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "shingleback",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "strap-snouted-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.407&lng=142.296&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
