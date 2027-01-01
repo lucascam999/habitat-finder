@@ -1689,11 +1689,16 @@ function pressOne(group, btn) {
  * Intel's My range list. It follows the ring while it is dragged.
  */
 let speciesReach = { key: null, at: null };
-function sayReach(km = currentFilter.radiusKm) {
+function speciesInReach(km = currentFilter.radiusKm) {
   const o = currentFilter.origin || START;
   const key = `${o.lat},${o.lng}`;
   if (speciesReach.key !== key) speciesReach = { key, at: speciesWithin(appData, o, RADIUS_MAX) };
-  const n = speciesReach.at?.(km).size;
+  return speciesReach.at?.(km) ?? null;
+}
+/** The start point's name inside a sentence. */
+const startWord = (o) => ({ 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point'));
+function sayReach(km = currentFilter.radiusKm) {
+  const n = speciesInReach(km)?.size;
   for (const [node, words] of [[document.querySelector('.place-species'), `${n} species`], [document.querySelector('.km-species'), `${n} species possible within ${km} km`]]) {
     if (!node) continue;
     node.hidden = !n; // not worked out this far from our spots
@@ -2552,6 +2557,7 @@ const RENDERERS = {
   explore(root, data) {
     exploreApi = renderExplore(root, data, {
       kmTo: (at) => kmBetween(currentFilter.origin || START, at),
+      near: () => ({ ids: speciesInReach(), words: `${currentFilter.radiusKm} km of ${startWord(currentFilter.origin || START)}` }),
       month: () => Number(localDate().slice(5, 7)) - 1,
       closures: () => closures,
       today: localDate,
@@ -2587,7 +2593,7 @@ const RENDERERS = {
       monthChances: dataDir() === 'data' ? chancesThisMonth : null,
       today: () => scorer.date,
       kmTo,
-      getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: { 'My location': 'you', Home: 'home' }[o.name] || shortName(o.name || 'your start point') }; },
+      getStart: () => { const o = currentFilter.origin || START; return { lat: o.lat, lng: o.lng, radiusKm: currentFilter.radiusKm || 30, label: startWord(o) }; },
       // The state of the nearest spot; none when that is too far off to say.
       getState: () => { const near = nearestSpot(); return near && near.km <= 300 ? near.state ?? 'NSW' : null; },
       getTonight: (group) => scorer?.inputsNear?.(currentFilter.origin || START, group) ?? null,

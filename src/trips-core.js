@@ -120,3 +120,20 @@ export function datesLabel(from, to, { weekday = true } = {}) {
   const day = (d) => (weekday ? nightLabel(d) : String(Number(d.slice(8))));
   return `${day(from)}${month(from) === month(to) ? '' : ` ${month(from)}`} to ${day(to)} ${month(to)}`;
 }
+
+/**
+ * A trip's animals in the order Lucas asked for (1 Jan 2027): targets, then
+ * what does not live within the search distance, then what does. Each keeps
+ * the order it came in, likeliest first.
+ * @param {[string, number][]} rows  species id and chance
+ * @param {Set<string>} targets
+ * @param {Set<string>|null} near  the species within the search distance, null where that can't be worked out
+ */
+export function splitFinds(rows, targets, near) {
+  const rest = rows.filter(([id]) => !targets.has(id));
+  return {
+    targets: rows.filter(([id]) => targets.has(id)),
+    different: near ? rest.filter(([id]) => !near.has(id)) : [],
+    same: near ? rest.filter(([id]) => near.has(id)) : rest
+  };
+}
