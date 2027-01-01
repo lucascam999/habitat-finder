@@ -1,0 +1,42 @@
+{
+  "spotId": "goonawarra-drive-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Goonawarra Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.552,
+          -35.19498
+        ],
+        [
+          150.55157,
+          -35.19848
+        ],
+        [
+          150.55255,
+          -35.19975
+        ],
+        [
+          150.55434,
+          -35.20025
+        ],
+        [
+          150.55381,
+          -35.20168
+        ],
+        [
+          150.55288,
+          -35.20291
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

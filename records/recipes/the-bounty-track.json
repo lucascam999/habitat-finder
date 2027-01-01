@@ -1,0 +1,30 @@
+{
+  "spotId": "the-bounty-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off The Bounty",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.50931,
+          -35.26033
+        ],
+        [
+          150.50818,
+          -35.26124
+        ],
+        [
+          150.50755,
+          -35.26137
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,30 @@
+{
+  "spotId": "sassafras-roadside-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Braidwood Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          150.121028,
+          -35.088829
+        ],
+        [
+          150.12123,
+          -35.08963
+        ],
+        [
+          150.12,
+          -35.08948
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}
