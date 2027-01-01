@@ -1,0 +1,30 @@
+{
+  "id": "border-trail-yambulla",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lesueurs-stony-creek-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "narrow-fringed-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.362&lng=149.626&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
