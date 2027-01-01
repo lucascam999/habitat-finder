@@ -1,0 +1,30 @@
+{
+  "spotId": "braidwood-rd-track-coolumburra",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Braidwood Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.14566,
+          -35.08789
+        ],
+        [
+          150.14727,
+          -35.08772
+        ],
+        [
+          150.14783,
+          -35.08783
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

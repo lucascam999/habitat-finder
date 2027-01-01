@@ -1,0 +1,34 @@
+{
+ "spotId": "yadboro-bush-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Western Distributor Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+   "waypoints": [
+    [
+     150.183151,
+     -35.336004
+    ],
+    [
+     150.18774,
+     -35.33581
+    ],
+    [
+     150.190551,
+     -35.336571
+    ],
+    [
+     150.192321,
+     -35.336886
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Yadboro State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

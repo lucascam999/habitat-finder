@@ -1,0 +1,43 @@
+{
+  "spotId": "east-st-track-peel",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off East Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.635978,
+          -33.312631
+        ],
+        [
+          149.635031,
+          -33.314192
+        ],
+        [
+          149.63693,
+          -33.31453
+        ],
+        [
+          149.63893,
+          -33.31448
+        ],
+        [
+          149.64077,
+          -33.31469
+        ],
+        [
+          149.64166,
+          -33.31506
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "openRoadOk": true,
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

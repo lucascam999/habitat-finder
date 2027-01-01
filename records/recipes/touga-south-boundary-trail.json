@@ -1,0 +1,50 @@
+{
+  "spotId": "touga-south-boundary-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Touga South Boundary Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.0998,
+          -34.96806
+        ],
+        [
+          150.09822,
+          -34.96897
+        ],
+        [
+          150.09622,
+          -34.96924
+        ],
+        [
+          150.09402,
+          -34.96941
+        ],
+        [
+          150.09202,
+          -34.96935
+        ],
+        [
+          150.08994,
+          -34.96912
+        ],
+        [
+          150.08767,
+          -34.96882
+        ],
+        [
+          150.08736,
+          -34.96875
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,42 @@
+{
+  "spotId": "braidwood-rd-track-sassafras",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Braidwood Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.1337,
+          -35.09198
+        ],
+        [
+          150.13401,
+          -35.09447
+        ],
+        [
+          150.13219,
+          -35.09494
+        ],
+        [
+          150.13035,
+          -35.09547
+        ],
+        [
+          150.13096,
+          -35.09699
+        ],
+        [
+          150.13116,
+          -35.09725
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "carrollina-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 2,
+  "species": [
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "shingleback",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.799&lng=149.074&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

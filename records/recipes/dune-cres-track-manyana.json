@@ -1,0 +1,30 @@
+{
+  "spotId": "dune-cres-track-manyana",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Dune Crescent",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.51454,
+          -35.26088
+        ],
+        [
+          150.51382,
+          -35.26148
+        ],
+        [
+          150.51351,
+          -35.2608
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}
