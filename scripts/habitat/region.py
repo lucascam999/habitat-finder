@@ -539,21 +539,26 @@ def main():
             by_unit[u] = z['id']
         for c in z.get('communities', []):
             by_name[c] = z['id']
-    failed = []
     keys = sys.argv[4:]
     with_forests, reserves = '--forests' in keys, []
     if '--reserves' in keys:
         i = keys.index('--reserves')
         reserves = [shapely.make_valid(shape(f['geometry'])) for f in json.load(open(keys[i + 1]))['features']]
         del keys[i:i + 2]
-    for key in (k for k in keys if k != '--forests'):
-        t = time.time()
-        try:
-            r = build_tile(key, by_form, by_unit, by_name, out, with_forests, reserves)
-            print(key, r and {k: r[k] for k in ('shapes', 'overlaps')}, f'{time.time() - t:.0f}s', flush=True)
-        except Exception as e:  # one bad tile must not sink the shard: report it
-            print('FAILED', key, e, flush=True)
-            failed.append(key)
+    todo = [k for k in keys if k != '--forests']
+    for again in range(3):  # a map server that times out once must not cost a run of thousands of tiles
+        failed = []
+        for key in todo:
+            t = time.time()
+            try:
+                r = build_tile(key, by_form, by_unit, by_name, out, with_forests, reserves)
+                print(key, r and {k: r[k] for k in ('shapes', 'overlaps')}, f'{time.time() - t:.0f}s', flush=True)
+            except Exception as e:  # one bad tile must not sink the shard: report it
+                print('FAILED', key, e, flush=True)
+                failed.append(key)
+        todo = failed
+        if not todo: break
+        if again < 2: time.sleep(60)
     if failed:
         print('failed tiles:', ' '.join(failed))
         sys.exit(1)

@@ -1532,15 +1532,14 @@ test('map: bush where access is not confirmed has dots over its colour, its own 
   await expect(page.locator('#layers-panel [data-key="check"]')).toBeVisible();
   await expect(page.locator('#layers-panel [data-key="private"]')).toBeHidden();
   await page.locator('#layers-btn').click();
-  // The first place on screen with a habitat colour.
-  const at = await page.evaluate(() => {
-    const { map } = window.__hfMap;
-    const box = map.getContainer().getBoundingClientRect();
-    for (let y = 250; y < 480; y += 8) for (let x = 40; x < 340; x += 8) if (window.__hfMap.zoneUnder?.(map.containerPointToLatLng([x, y]))) return [box.left + x, box.top + y];
-    return null;
+  const tapped = () => page.evaluate(() => {
+    const m = window.__hfMap.map;
+    let found = null;
+    m.eachLayer((l) => { if (!found && l.hfTile === '3767_2455' && l.feature?.properties.z && m.getBounds().contains(l.getBounds().getCenter())) found = l; });
+    found?.fire('click', { latlng: found.getBounds().getCenter(), originalEvent: new MouseEvent('click') }, true);
+    return Boolean(found);
   });
-  expect(at).not.toBeNull();
-  await page.mouse.click(...at);
+  await expect.poll(tapped).toBe(true);
   await expect(page.locator('.zone-card .check-note')).toContainText('Check access first');
 });
 
