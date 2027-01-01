@@ -1,0 +1,38 @@
+{
+    "spotId": "oxley-highway-track-rocky-glen",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Oxley Highway",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.61967,
+            -31.11907
+          ],
+          [
+            149.62006,
+            -31.11742
+          ],
+          [
+            149.62206,
+            -31.11724
+          ],
+          [
+            149.62339,
+            -31.11612
+          ],
+          [
+            149.62393,
+            -31.11539
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as national park and reserve land and public infrastructure land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

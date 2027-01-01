@@ -1,0 +1,30 @@
+{
+    "spotId": "timor-rd-track-coonabarabran",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Timor Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+        "waypoints": [
+          [
+            149.15901,
+            -31.26762
+          ],
+          [
+            149.15732,
+            -31.26707
+          ],
+          [
+            149.15578,
+            -31.27299
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,42 @@
+{
+    "spotId": "wapengo-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Lizard Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.9515,
+            -36.55486
+          ],
+          [
+            149.95329,
+            -36.55464
+          ],
+          [
+            149.95441,
+            -36.55327
+          ],
+          [
+            149.95532,
+            -36.55202
+          ],
+          [
+            149.95576,
+            -36.55048
+          ],
+          [
+            149.95589,
+            -36.54995
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }
