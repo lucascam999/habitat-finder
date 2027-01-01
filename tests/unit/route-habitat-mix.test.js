@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 
 // The finished map really has no habitat colour along these.
 const BLANK = new Set(['forbes-rd-track', 'upper-pappinbarra-bush-track-4', 'reids-rd-track', 'cpt-76-2-trail', 'pipers-creek-rd-track', 'bakers-trail', 'comboyne-forest-track', 
+  // Native woodland near Kyeamba, seen on the aerial photo, that the map leaves out.
+  'kyeamba-bush-track-3', 'tumbarumba-rd-track-kyeamba',
   // Woodland and restored wetland at Mookerawa, Mudgee and a town common, seen on the aerial photo, that the map leaves out.
   'bulls-ground-forest-track', 'common-park', 'mookerawa-state-recreation-area', 'putta-bucca-wetlands',
   // Native forest in and beside Carrai and Capoompeta National Parks, seen on the aerial photo, that the map leaves out.

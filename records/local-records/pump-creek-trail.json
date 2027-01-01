@@ -1,0 +1,59 @@
+{
+  "id": "pump-creek-trail",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 26,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 9,
+      "last90": 3
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 7,
+      "last90": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.083&lng=149.858&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
