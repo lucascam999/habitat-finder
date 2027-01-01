@@ -1,0 +1,50 @@
+{
+  "spotId": "lloyds-road-west-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Lloyds Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.488751,
+          -29.747363
+        ],
+        [
+          152.490235,
+          -29.747005
+        ],
+        [
+          152.493142,
+          -29.746301
+        ],
+        [
+          152.494456,
+          -29.746039
+        ],
+        [
+          152.495883,
+          -29.745563
+        ],
+        [
+          152.497349,
+          -29.745796
+        ],
+        [
+          152.498605,
+          -29.745644
+        ],
+        [
+          152.5002,
+          -29.745116
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}
