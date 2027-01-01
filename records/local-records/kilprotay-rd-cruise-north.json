@@ -1,0 +1,30 @@
+{
+  "id": "kilprotay-rd-cruise-north",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "angle-headed-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "blue-speckled-forest-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-scaly-foot",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sphagnum-frog",
+      "allTime": 7,
+      "last90": 0,
+      "visits": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.555&lng=152.521&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

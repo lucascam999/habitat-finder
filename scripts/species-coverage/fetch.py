@@ -26,6 +26,9 @@ BOXES = [
     (-376, -358, 1490, 1506),  # South coast to Eden
     (-316, -290, 1516, 1536),  # North coast, Port Macquarie to the Clarence
     (-324, -290, 1500, 1516),  # New England and the Liverpool Range, Nundle to Walcha
+    (-340, -290, 1410, 1484),  # Western NSW, for the walks out to the border
+    (-360, -340, 1410, 1492),  # the Riverina and South West Slopes
+    (-290, -282, 1484, 1538),  # NSW along the Queensland line
     (-318, -298, 1484, 1506),  # Warrumbungles, Pilliga and Kaputar
     (-296, -290, 1508, 1516),  # New England tablelands, Torrington and Kwiambal
     (-290, -286, 1508, 1522),  # the same, up to the Queensland line

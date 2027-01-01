@@ -1,0 +1,38 @@
+{
+    "spotId": "fiat-road-cruise",
+    "options": [
+      {
+        "id": "track",
+        "label": "Fiat Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "Through dry forest in Pilliga East State Forest, and back.",
+        "waypoints": [
+          [
+            149.243055,
+            -30.71383
+          ],
+          [
+            149.241956,
+            -30.713566
+          ],
+          [
+            149.237705,
+            -30.71298
+          ],
+          [
+            149.231507,
+            -30.712183
+          ],
+          [
+            149.221245,
+            -30.711189
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "trackIsRoad": true
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,39 @@
+{
+  "id": "guthega-road-cruise-west",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 14,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 7,
+      "last90": 0,
+      "visits": 5
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.369&lng=148.389&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
