@@ -1,0 +1,34 @@
+{
+  "id": "capertee-national-park",
+  "name": "Capertee National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Capertee National Park",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": false,
+  "parking": {
+    "rule": "Pull right off the road and keep trails and gates clear."
+  },
+  "notes": "The park gate on Port Macquarie Road is always locked. National Parks gives the code to anyone who books a stay, and to day visitors who ring its Mudgee office on weekdays or the Blue Mountains Heritage Centre on weekends. Its plan says walkers may use the management trails.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/capertee-national-park/visitor-info",
+      "title": "NPWS: Capertee National Park visitor info",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/capertee-national-park-plan-of-management-230303.pdf",
+      "title": "NPWS: Capertee National Park plan of management",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  ]
+}

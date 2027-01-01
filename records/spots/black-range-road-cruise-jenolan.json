@@ -1,0 +1,199 @@
+{
+  "id": "black-range-road-cruise-jenolan",
+  "name": "Black Range Road cruise, Jenolan",
+  "suburb": "Hampton",
+  "subareaId": "jenolan-black-range",
+  "location": {
+    "lat": -33.7611,
+    "lng": 150.0515,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Black Range Road, start of the drive",
+    "lat": -33.746741,
+    "lng": 150.045335,
+    "note": "Trail edge at the start. Pull right off, clear of the trail and any gate.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "4wd-advised",
+      "wet": "can-close",
+      "source": {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/blue-mountains-kanangra-boyd-np-planning-considerations-fig-5-roads.pdf",
+        "title": "NPWS: Blue Mountains and Kanangra-Boyd roads map, showing Black Range Road open to cars",
+        "checked": "2027-01-01"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kanangra-boyd-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Black Range Road",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/blue-mountains-kanangra-boyd-np-planning-considerations-fig-5-roads.pdf",
+      "title": "NPWS: Blue Mountains and Kanangra-Boyd roads map, showing Black Range Road open to cars",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-33.7611&lng=150.0515&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 2,
+    "last90Days": 0,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-forest-coolskink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-grass-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 19.8,
+    "ascentM": 406,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off the trail, then search the edge on foot with a headlamp.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Dirt four-wheel-drive trail: ruts, rock steps and deep puddles after rain",
+    "It can be shut in wet weather or high fire danger: check the park alerts the same day",
+    "Trail bikes, other cars and wildlife on the trail",
+    "No phone signal on most of it: go with a second car if you can"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/blue-mountains-kanangra-boyd-np-planning-considerations-fig-5-roads.pdf",
+        "title": "NPWS: Blue Mountains and Kanangra-Boyd roads map, showing Black Range Road open to cars",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-33.7611&lng=150.0515&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "National Parks maps this as an open road. A gate is mapped near the start and it can close after rain, so check on the day and turn round if it is shut.",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/blue-mountains-kanangra-boyd-np-planning-considerations-fig-5-roads.pdf",
+      "title": "NPWS: Blue Mountains and Kanangra-Boyd roads map, showing Black Range Road open to cars",
+      "checked": "2027-01-01"
+    }
+  }
+}
