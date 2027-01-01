@@ -1,0 +1,30 @@
+{
+  "spotId": "morris-lane",
+  "options": [
+    {
+      "id": "track",
+      "label": "Morris Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.762851,
+          -32.591809
+        ],
+        [
+          151.76131,
+          -32.59062
+        ],
+        [
+          151.75986,
+          -32.58962
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}
