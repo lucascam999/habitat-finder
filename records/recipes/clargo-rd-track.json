@@ -1,82 +1,142 @@
 {
-    "spotId": "clargo-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Clargo Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and mallee, then back the same way.",
-        "waypoints": [
-          [
-            147.254734,
-            -33.450858
-          ],
-          [
-            147.255895,
-            -33.451323
-          ],
-          [
-            147.257534,
-            -33.451529
-          ],
-          [
-            147.258693,
-            -33.451656
-          ],
-          [
-            147.261727,
-            -33.451988
-          ],
-          [
-            147.263497,
-            -33.452193
-          ],
-          [
-            147.26534,
-            -33.452404
-          ],
-          [
-            147.267298,
-            -33.452619
-          ],
-          [
-            147.267442,
-            -33.453646
-          ],
-          [
-            147.267129,
-            -33.455747
-          ],
-          [
-            147.266954,
-            -33.456985
-          ],
-          [
-            147.266726,
-            -33.458459
-          ],
-          [
-            147.266525,
-            -33.459813
-          ],
-          [
-            147.266316,
-            -33.461084
-          ],
-          [
-            147.266144,
-            -33.462333
-          ],
-          [
-            147.265973,
-            -33.463398
-          ]
+  "spotId": "clargo-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Clargo Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and mallee, then back the same way.",
+      "waypoints": [
+        [
+          147.254734,
+          -33.450858
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Euglo South State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.255895,
+          -33.451323
+        ],
+        [
+          147.257534,
+          -33.451529
+        ],
+        [
+          147.258693,
+          -33.451656
+        ],
+        [
+          147.261727,
+          -33.451988
+        ],
+        [
+          147.263497,
+          -33.452193
+        ],
+        [
+          147.26534,
+          -33.452404
+        ],
+        [
+          147.267298,
+          -33.452619
+        ],
+        [
+          147.267442,
+          -33.453646
+        ],
+        [
+          147.267129,
+          -33.455747
+        ],
+        [
+          147.266954,
+          -33.456985
+        ],
+        [
+          147.266726,
+          -33.458459
+        ],
+        [
+          147.266525,
+          -33.459813
+        ],
+        [
+          147.266316,
+          -33.461084
+        ],
+        [
+          147.266144,
+          -33.462333
+        ],
+        [
+          147.265973,
+          -33.463398
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Euglo South State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 3.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.25473,
+          -33.45086
+        ],
+        [
+          147.25753,
+          -33.45153
+        ],
+        [
+          147.26742,
+          -33.45265
+        ],
+        [
+          147.26597,
+          -33.4634
+        ],
+        [
+          147.265549,
+          -33.466228
+        ],
+        [
+          147.265173,
+          -33.468788
+        ],
+        [
+          147.264758,
+          -33.471554
+        ],
+        [
+          147.264347,
+          -33.474145
+        ],
+        [
+          147.263947,
+          -33.476887
+        ],
+        [
+          147.263571,
+          -33.479453
+        ],
+        [
+          147.263089,
+          -33.48248
+        ],
+        [
+          147.261408,
+          -33.493492
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Euglo South State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

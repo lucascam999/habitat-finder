@@ -1,86 +1,190 @@
 {
-    "spotId": "shannon-harbour-rd-track-wean",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Shannon Harbour Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.249962,
-            -30.777173
-          ],
-          [
-            150.248731,
-            -30.777176
-          ],
-          [
-            150.247272,
-            -30.777591
-          ],
-          [
-            150.245595,
-            -30.777271
-          ],
-          [
-            150.244596,
-            -30.776243
-          ],
-          [
-            150.243683,
-            -30.775147
-          ],
-          [
-            150.242261,
-            -30.774705
-          ],
-          [
-            150.240758,
-            -30.775088
-          ],
-          [
-            150.239085,
-            -30.775195
-          ],
-          [
-            150.237922,
-            -30.774396
-          ],
-          [
-            150.238476,
-            -30.772984
-          ],
-          [
-            150.239142,
-            -30.771936
-          ],
-          [
-            150.239432,
-            -30.770476
-          ],
-          [
-            150.239791,
-            -30.769208
-          ],
-          [
-            150.240323,
-            -30.767962
-          ],
-          [
-            150.241198,
-            -30.766587
-          ],
-          [
-            150.241843,
-            -30.765562
-          ]
+  "spotId": "shannon-harbour-rd-track-wean",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Shannon Harbour Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.249962,
+          -30.777173
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Vickery State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.248731,
+          -30.777176
+        ],
+        [
+          150.247272,
+          -30.777591
+        ],
+        [
+          150.245595,
+          -30.777271
+        ],
+        [
+          150.244596,
+          -30.776243
+        ],
+        [
+          150.243683,
+          -30.775147
+        ],
+        [
+          150.242261,
+          -30.774705
+        ],
+        [
+          150.240758,
+          -30.775088
+        ],
+        [
+          150.239085,
+          -30.775195
+        ],
+        [
+          150.237922,
+          -30.774396
+        ],
+        [
+          150.238476,
+          -30.772984
+        ],
+        [
+          150.239142,
+          -30.771936
+        ],
+        [
+          150.239432,
+          -30.770476
+        ],
+        [
+          150.239791,
+          -30.769208
+        ],
+        [
+          150.240323,
+          -30.767962
+        ],
+        [
+          150.241198,
+          -30.766587
+        ],
+        [
+          150.241843,
+          -30.765562
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Vickery State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.24996,
+          -30.77717
+        ],
+        [
+          150.24818,
+          -30.77744
+        ],
+        [
+          150.2456,
+          -30.77727
+        ],
+        [
+          150.24341,
+          -30.77482
+        ],
+        [
+          150.24121,
+          -30.77496
+        ],
+        [
+          150.23863,
+          -30.7751
+        ],
+        [
+          150.23814,
+          -30.77345
+        ],
+        [
+          150.23918,
+          -30.77094
+        ],
+        [
+          150.23987,
+          -30.76898
+        ],
+        [
+          150.24087,
+          -30.76686
+        ],
+        [
+          150.24184,
+          -30.76556
+        ],
+        [
+          150.240828,
+          -30.763627
+        ],
+        [
+          150.241386,
+          -30.761878
+        ],
+        [
+          150.242596,
+          -30.76043
+        ],
+        [
+          150.243536,
+          -30.758819
+        ],
+        [
+          150.242208,
+          -30.757431
+        ],
+        [
+          150.240704,
+          -30.75604
+        ],
+        [
+          150.238702,
+          -30.756178
+        ],
+        [
+          150.236493,
+          -30.75677
+        ],
+        [
+          150.23453,
+          -30.757941
+        ],
+        [
+          150.232638,
+          -30.758976
+        ],
+        [
+          150.230289,
+          -30.758922
+        ],
+        [
+          150.228266,
+          -30.758326
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Vickery State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

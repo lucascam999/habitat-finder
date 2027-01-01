@@ -1,86 +1,154 @@
 {
-    "spotId": "bakers-creek-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Western Range Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.677451,
-            -30.849
-          ],
-          [
-            152.678984,
-            -30.848758
-          ],
-          [
-            152.680679,
-            -30.848426
-          ],
-          [
-            152.681967,
-            -30.848426
-          ],
-          [
-            152.68275,
-            -30.848187
-          ],
-          [
-            152.684917,
-            -30.847947
-          ],
-          [
-            152.685797,
-            -30.846925
-          ],
-          [
-            152.686999,
-            -30.845902
-          ],
-          [
-            152.688147,
-            -30.845083
-          ],
-          [
-            152.689842,
-            -30.844604
-          ],
-          [
-            152.691323,
-            -30.844134
-          ],
-          [
-            152.692696,
-            -30.843314
-          ],
-          [
-            152.6935,
-            -30.842724
-          ],
-          [
-            152.695593,
-            -30.842328
-          ],
-          [
-            152.696955,
-            -30.842715
-          ],
-          [
-            152.696168,
-            -30.843556
-          ],
-          [
-            152.694849,
-            -30.844224
-          ]
+  "spotId": "bakers-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Western Range Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.677451,
+          -30.849
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.678984,
+          -30.848758
+        ],
+        [
+          152.680679,
+          -30.848426
+        ],
+        [
+          152.681967,
+          -30.848426
+        ],
+        [
+          152.68275,
+          -30.848187
+        ],
+        [
+          152.684917,
+          -30.847947
+        ],
+        [
+          152.685797,
+          -30.846925
+        ],
+        [
+          152.686999,
+          -30.845902
+        ],
+        [
+          152.688147,
+          -30.845083
+        ],
+        [
+          152.689842,
+          -30.844604
+        ],
+        [
+          152.691323,
+          -30.844134
+        ],
+        [
+          152.692696,
+          -30.843314
+        ],
+        [
+          152.6935,
+          -30.842724
+        ],
+        [
+          152.695593,
+          -30.842328
+        ],
+        [
+          152.696955,
+          -30.842715
+        ],
+        [
+          152.696168,
+          -30.843556
+        ],
+        [
+          152.694849,
+          -30.844224
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bakers Creek Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.67745,
+          -30.849
+        ],
+        [
+          152.68036,
+          -30.84845
+        ],
+        [
+          152.68275,
+          -30.84819
+        ],
+        [
+          152.68492,
+          -30.84795
+        ],
+        [
+          152.6864,
+          -30.8463
+        ],
+        [
+          152.68815,
+          -30.84508
+        ],
+        [
+          152.69055,
+          -30.84457
+        ],
+        [
+          152.6927,
+          -30.84331
+        ],
+        [
+          152.69488,
+          -30.84239
+        ],
+        [
+          152.69696,
+          -30.84271
+        ],
+        [
+          152.69485,
+          -30.84422
+        ],
+        [
+          152.69472,
+          -30.846048
+        ],
+        [
+          152.694613,
+          -30.847724
+        ],
+        [
+          152.69432,
+          -30.84921
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

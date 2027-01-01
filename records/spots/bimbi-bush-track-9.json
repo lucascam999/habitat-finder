@@ -9,10 +9,10 @@
     "precision": "area"
   },
   "parking": {
-    "name": "Nowlans Road at the trail (street)",
+    "name": "Nowlans Road at the trail (roadside)",
     "lat": -33.91705,
     "lng": 147.92246,
-    "note": "Street parking. Keep driveways clear and be quiet: houses are close.",
+    "note": "Roadside parking. Pull right off the road and leave trails and gates clear.",
     "nightGate": {
       "status": "none"
     },
@@ -199,5 +199,16 @@
         "checked": "2027-01-01"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "traffic",
+      "where": "The longer route follows Nowlans Road for about 190 m each way, with no footpath. Walk on the edge facing the traffic, with a light on.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2027-01-01"
+      }
+    }
+  ]
 }

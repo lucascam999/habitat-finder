@@ -1,82 +1,182 @@
 {
-    "spotId": "boundary-rd-pulfords-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Boundary Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.259245,
-            -31.412568
-          ],
-          [
-            151.259547,
-            -31.411427
-          ],
-          [
-            151.259035,
-            -31.410401
-          ],
-          [
-            151.258164,
-            -31.407662
-          ],
-          [
-            151.2584,
-            -31.405611
-          ],
-          [
-            151.259065,
-            -31.405025
-          ],
-          [
-            151.260288,
-            -31.404915
-          ],
-          [
-            151.262434,
-            -31.405025
-          ],
-          [
-            151.264666,
-            -31.404787
-          ],
-          [
-            151.26606,
-            -31.404329
-          ],
-          [
-            151.26649,
-            -31.402626
-          ],
-          [
-            151.26649,
-            -31.401875
-          ],
-          [
-            151.265846,
-            -31.400648
-          ],
-          [
-            151.265953,
-            -31.399403
-          ],
-          [
-            151.267155,
-            -31.397992
-          ],
-          [
-            151.26812,
-            -31.39726
-          ]
+  "spotId": "boundary-rd-pulfords-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Boundary Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.259245,
+          -31.412568
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nundle State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.259547,
+          -31.411427
+        ],
+        [
+          151.259035,
+          -31.410401
+        ],
+        [
+          151.258164,
+          -31.407662
+        ],
+        [
+          151.2584,
+          -31.405611
+        ],
+        [
+          151.259065,
+          -31.405025
+        ],
+        [
+          151.260288,
+          -31.404915
+        ],
+        [
+          151.262434,
+          -31.405025
+        ],
+        [
+          151.264666,
+          -31.404787
+        ],
+        [
+          151.26606,
+          -31.404329
+        ],
+        [
+          151.26649,
+          -31.402626
+        ],
+        [
+          151.26649,
+          -31.401875
+        ],
+        [
+          151.265846,
+          -31.400648
+        ],
+        [
+          151.265953,
+          -31.399403
+        ],
+        [
+          151.267155,
+          -31.397992
+        ],
+        [
+          151.26812,
+          -31.39726
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nundle State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Boundary Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.25924,
+          -31.41257
+        ],
+        [
+          151.25932,
+          -31.41083
+        ],
+        [
+          151.25816,
+          -31.40766
+        ],
+        [
+          151.2584,
+          -31.40561
+        ],
+        [
+          151.26029,
+          -31.40491
+        ],
+        [
+          151.26323,
+          -31.40515
+        ],
+        [
+          151.26542,
+          -31.40466
+        ],
+        [
+          151.26649,
+          -31.40263
+        ],
+        [
+          151.26585,
+          -31.40065
+        ],
+        [
+          151.26617,
+          -31.39825
+        ],
+        [
+          151.26812,
+          -31.39726
+        ],
+        [
+          151.270352,
+          -31.397168
+        ],
+        [
+          151.272605,
+          -31.398066
+        ],
+        [
+          151.275395,
+          -31.397974
+        ],
+        [
+          151.277626,
+          -31.398523
+        ],
+        [
+          151.280115,
+          -31.396728
+        ],
+        [
+          151.282476,
+          -31.396747
+        ],
+        [
+          151.284299,
+          -31.397186
+        ],
+        [
+          151.286295,
+          -31.398414
+        ],
+        [
+          151.288655,
+          -31.398029
+        ],
+        [
+          151.290672,
+          -31.397718
+        ],
+        [
+          151.291514,
+          -31.397002
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nundle State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

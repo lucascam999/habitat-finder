@@ -1,78 +1,182 @@
 {
-    "spotId": "cubbo-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cubbo Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.296674,
-            -30.646154
-          ],
-          [
-            149.295743,
-            -30.645074
-          ],
-          [
-            149.292862,
-            -30.643939
-          ],
-          [
-            149.291137,
-            -30.644067
-          ],
-          [
-            149.28996,
-            -30.644865
-          ],
-          [
-            149.288693,
-            -30.645679
-          ],
-          [
-            149.287434,
-            -30.646355
-          ],
-          [
-            149.285787,
-            -30.646473
-          ],
-          [
-            149.284536,
-            -30.646275
-          ],
-          [
-            149.282739,
-            -30.645805
-          ],
-          [
-            149.281112,
-            -30.645707
-          ],
-          [
-            149.27995,
-            -30.644858
-          ],
-          [
-            149.27891,
-            -30.643816
-          ],
-          [
-            149.276356,
-            -30.641463
-          ],
-          [
-            149.275834,
-            -30.640265
-          ]
+  "spotId": "cubbo-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cubbo Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.296674,
+          -30.646154
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.295743,
+          -30.645074
+        ],
+        [
+          149.292862,
+          -30.643939
+        ],
+        [
+          149.291137,
+          -30.644067
+        ],
+        [
+          149.28996,
+          -30.644865
+        ],
+        [
+          149.288693,
+          -30.645679
+        ],
+        [
+          149.287434,
+          -30.646355
+        ],
+        [
+          149.285787,
+          -30.646473
+        ],
+        [
+          149.284536,
+          -30.646275
+        ],
+        [
+          149.282739,
+          -30.645805
+        ],
+        [
+          149.281112,
+          -30.645707
+        ],
+        [
+          149.27995,
+          -30.644858
+        ],
+        [
+          149.27891,
+          -30.643816
+        ],
+        [
+          149.276356,
+          -30.641463
+        ],
+        [
+          149.275834,
+          -30.640265
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cubbo Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.29667,
+          -30.64615
+        ],
+        [
+          149.29519,
+          -30.64439
+        ],
+        [
+          149.29286,
+          -30.64394
+        ],
+        [
+          149.28996,
+          -30.64486
+        ],
+        [
+          149.28832,
+          -30.64607
+        ],
+        [
+          149.28579,
+          -30.64647
+        ],
+        [
+          149.2835,
+          -30.64585
+        ],
+        [
+          149.28111,
+          -30.64571
+        ],
+        [
+          149.27891,
+          -30.64382
+        ],
+        [
+          149.27742,
+          -30.64238
+        ],
+        [
+          149.27583,
+          -30.64026
+        ],
+        [
+          149.273681,
+          -30.638694
+        ],
+        [
+          149.272107,
+          -30.637469
+        ],
+        [
+          149.270076,
+          -30.636799
+        ],
+        [
+          149.267972,
+          -30.636381
+        ],
+        [
+          149.26596,
+          -30.636273
+        ],
+        [
+          149.264147,
+          -30.637241
+        ],
+        [
+          149.261662,
+          -30.637164
+        ],
+        [
+          149.259534,
+          -30.635991
+        ],
+        [
+          149.257647,
+          -30.634901
+        ],
+        [
+          149.256749,
+          -30.633288
+        ],
+        [
+          149.255304,
+          -30.631819
+        ],
+        [
+          149.254632,
+          -30.630938
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

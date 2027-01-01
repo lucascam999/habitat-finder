@@ -1,53 +1,108 @@
 {
-    "spotId": "trinkey-lister-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Lister Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.991247,
-            -31.302863
-          ],
-          [
-            149.990984,
-            -31.303854
-          ],
-          [
-            149.990523,
-            -31.303791
-          ],
-          [
-            149.988109,
-            -31.303507
-          ],
-          [
-            149.983624,
-            -31.302966
-          ],
-          [
-            149.980314,
-            -31.302567
-          ],
-          [
-            149.976329,
-            -31.302077
-          ],
-          [
-            149.971109,
-            -31.301444
-          ],
-          [
-            149.965879,
-            -31.300816
-          ]
+  "spotId": "trinkey-lister-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Lister Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.991247,
+          -31.302863
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.990984,
+          -31.303854
+        ],
+        [
+          149.990523,
+          -31.303791
+        ],
+        [
+          149.988109,
+          -31.303507
+        ],
+        [
+          149.983624,
+          -31.302966
+        ],
+        [
+          149.980314,
+          -31.302567
+        ],
+        [
+          149.976329,
+          -31.302077
+        ],
+        [
+          149.971109,
+          -31.301444
+        ],
+        [
+          149.965879,
+          -31.300816
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along North West Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.99125,
+          -31.30286
+        ],
+        [
+          149.96588,
+          -31.30082
+        ],
+        [
+          149.961276,
+          -31.300257
+        ],
+        [
+          149.956888,
+          -31.299721
+        ],
+        [
+          149.955788,
+          -31.300956
+        ],
+        [
+          149.955265,
+          -31.303997
+        ],
+        [
+          149.954844,
+          -31.306575
+        ],
+        [
+          149.954506,
+          -31.308647
+        ],
+        [
+          149.954203,
+          -31.310473
+        ],
+        [
+          149.95383,
+          -31.312618
+        ],
+        [
+          149.953535,
+          -31.314259
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

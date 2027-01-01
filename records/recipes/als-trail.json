@@ -1,74 +1,178 @@
 {
-    "spotId": "als-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Al's Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.316504,
-            -30.695713
-          ],
-          [
-            149.317936,
-            -30.69647
-          ],
-          [
-            149.319236,
-            -30.696947
-          ],
-          [
-            149.320729,
-            -30.697198
-          ],
-          [
-            149.321963,
-            -30.69782
-          ],
-          [
-            149.322194,
-            -30.699038
-          ],
-          [
-            149.322322,
-            -30.700622
-          ],
-          [
-            149.322574,
-            -30.701715
-          ],
-          [
-            149.324732,
-            -30.703614
-          ],
-          [
-            149.325058,
-            -30.705302
-          ],
-          [
-            149.326014,
-            -30.707979
-          ],
-          [
-            149.326529,
-            -30.709008
-          ],
-          [
-            149.327542,
-            -30.711876
-          ],
-          [
-            149.32808,
-            -30.713102
-          ]
+  "spotId": "als-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Al's Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.316504,
+          -30.695713
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.317936,
+          -30.69647
+        ],
+        [
+          149.319236,
+          -30.696947
+        ],
+        [
+          149.320729,
+          -30.697198
+        ],
+        [
+          149.321963,
+          -30.69782
+        ],
+        [
+          149.322194,
+          -30.699038
+        ],
+        [
+          149.322322,
+          -30.700622
+        ],
+        [
+          149.322574,
+          -30.701715
+        ],
+        [
+          149.324732,
+          -30.703614
+        ],
+        [
+          149.325058,
+          -30.705302
+        ],
+        [
+          149.326014,
+          -30.707979
+        ],
+        [
+          149.326529,
+          -30.709008
+        ],
+        [
+          149.327542,
+          -30.711876
+        ],
+        [
+          149.32808,
+          -30.713102
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Al's Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.3165,
+          -30.69571
+        ],
+        [
+          149.31826,
+          -30.69686
+        ],
+        [
+          149.3204,
+          -30.69717
+        ],
+        [
+          149.32197,
+          -30.69805
+        ],
+        [
+          149.32214,
+          -30.70029
+        ],
+        [
+          149.32285,
+          -30.70195
+        ],
+        [
+          149.32473,
+          -30.70361
+        ],
+        [
+          149.32511,
+          -30.70559
+        ],
+        [
+          149.32588,
+          -30.70742
+        ],
+        [
+          149.32668,
+          -30.70963
+        ],
+        [
+          149.32754,
+          -30.71188
+        ],
+        [
+          149.32808,
+          -30.7131
+        ],
+        [
+          149.328945,
+          -30.715168
+        ],
+        [
+          149.3295,
+          -30.716994
+        ],
+        [
+          149.330536,
+          -30.718608
+        ],
+        [
+          149.331635,
+          -30.720335
+        ],
+        [
+          149.332659,
+          -30.72218
+        ],
+        [
+          149.333592,
+          -30.724483
+        ],
+        [
+          149.333346,
+          -30.726574
+        ],
+        [
+          149.331783,
+          -30.728699
+        ],
+        [
+          149.330054,
+          -30.73015
+        ],
+        [
+          149.328275,
+          -30.731803
+        ],
+        [
+          149.326661,
+          -30.733038
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

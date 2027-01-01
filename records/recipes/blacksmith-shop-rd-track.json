@@ -1,0 +1,42 @@
+{
+ "spotId": "blacksmith-shop-rd-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Blacksmith Shop Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+   "waypoints": [
+    [
+     152.321432,
+     -29.784529
+    ],
+    [
+     152.322264,
+     -29.783752
+    ],
+    [
+     152.32373,
+     -29.783468
+    ],
+    [
+     152.323542,
+     -29.782431
+    ],
+    [
+     152.325164,
+     -29.781271
+    ],
+    [
+     152.326592,
+     -29.780718
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Dalmorton State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

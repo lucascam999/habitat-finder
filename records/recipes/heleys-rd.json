@@ -1,46 +1,94 @@
 {
-    "spotId": "heleys-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Heleys Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.151479,
-            -30.880139
-          ],
-          [
-            149.159511,
-            -30.881148
-          ],
-          [
-            149.162688,
-            -30.881546
-          ],
-          [
-            149.165538,
-            -30.882209
-          ],
-          [
-            149.166024,
-            -30.885116
-          ],
-          [
-            149.166315,
-            -30.886419
-          ],
-          [
-            149.165789,
-            -30.891812
-          ]
+  "spotId": "heleys-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Heleys Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.151479,
+          -30.880139
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.159511,
+          -30.881148
+        ],
+        [
+          149.162688,
+          -30.881546
+        ],
+        [
+          149.165538,
+          -30.882209
+        ],
+        [
+          149.166024,
+          -30.885116
+        ],
+        [
+          149.166315,
+          -30.886419
+        ],
+        [
+          149.165789,
+          -30.891812
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Heleys Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.15148,
+          -30.88014
+        ],
+        [
+          149.16486,
+          -30.88179
+        ],
+        [
+          149.16602,
+          -30.88478
+        ],
+        [
+          149.16631,
+          -30.88678
+        ],
+        [
+          149.16549,
+          -30.89135
+        ],
+        [
+          149.16579,
+          -30.89181
+        ],
+        [
+          149.169197,
+          -30.892278
+        ],
+        [
+          149.171407,
+          -30.892579
+        ],
+        [
+          149.174527,
+          -30.892837
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

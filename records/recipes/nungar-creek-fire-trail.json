@@ -1,49 +1,144 @@
 {
-    "spotId": "nungar-creek-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Nungar Creek Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.628292,
-            -35.869232
-          ],
-          [
-            148.626796,
-            -35.869403
-          ],
-          [
-            148.626879,
-            -35.867081
-          ],
-          [
-            148.625712,
-            -35.866895
-          ],
-          [
-            148.626566,
-            -35.858548
-          ],
-          [
-            148.625795,
-            -35.856251
-          ],
-          [
-            148.62494,
-            -35.853834
-          ],
-          [
-            148.624523,
-            -35.852432
-          ]
+  "spotId": "nungar-creek-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Nungar Creek Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.628292,
+          -35.869232
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.626796,
+          -35.869403
+        ],
+        [
+          148.626879,
+          -35.867081
+        ],
+        [
+          148.625712,
+          -35.866895
+        ],
+        [
+          148.626566,
+          -35.858548
+        ],
+        [
+          148.625795,
+          -35.856251
+        ],
+        [
+          148.62494,
+          -35.853834
+        ],
+        [
+          148.624523,
+          -35.852432
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Nungar Creek Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.62829,
+          -35.86923
+        ],
+        [
+          148.62751,
+          -35.86765
+        ],
+        [
+          148.62571,
+          -35.86689
+        ],
+        [
+          148.62592,
+          -35.86429
+        ],
+        [
+          148.62738,
+          -35.862
+        ],
+        [
+          148.62819,
+          -35.86009
+        ],
+        [
+          148.62657,
+          -35.85855
+        ],
+        [
+          148.62632,
+          -35.85693
+        ],
+        [
+          148.62494,
+          -35.85383
+        ],
+        [
+          148.62452,
+          -35.85243
+        ],
+        [
+          148.624273,
+          -35.850286
+        ],
+        [
+          148.622793,
+          -35.84819
+        ],
+        [
+          148.622042,
+          -35.846281
+        ],
+        [
+          148.621625,
+          -35.844303
+        ],
+        [
+          148.622584,
+          -35.841481
+        ],
+        [
+          148.622522,
+          -35.839064
+        ],
+        [
+          148.621042,
+          -35.837171
+        ],
+        [
+          148.620437,
+          -35.835194
+        ],
+        [
+          148.622334,
+          -35.833284
+        ],
+        [
+          148.623543,
+          -35.831391
+        ],
+        [
+          148.624002,
+          -35.829532
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

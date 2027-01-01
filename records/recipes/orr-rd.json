@@ -1,62 +1,134 @@
 {
-    "spotId": "orr-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Orr Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.201409,
-            -30.807461
-          ],
-          [
-            149.20179,
-            -30.808862
-          ],
-          [
-            149.202506,
-            -30.81165
-          ],
-          [
-            149.202825,
-            -30.812894
-          ],
-          [
-            149.203788,
-            -30.814105
-          ],
-          [
-            149.203788,
-            -30.816582
-          ],
-          [
-            149.204893,
-            -30.820783
-          ],
-          [
-            149.205548,
-            -30.823423
-          ],
-          [
-            149.205891,
-            -30.824754
-          ],
-          [
-            149.20632,
-            -30.826348
-          ],
-          [
-            149.206991,
-            -30.828978
-          ]
+  "spotId": "orr-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Orr Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.201409,
+          -30.807461
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Orr State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.20179,
+          -30.808862
+        ],
+        [
+          149.202506,
+          -30.81165
+        ],
+        [
+          149.202825,
+          -30.812894
+        ],
+        [
+          149.203788,
+          -30.814105
+        ],
+        [
+          149.203788,
+          -30.816582
+        ],
+        [
+          149.204893,
+          -30.820783
+        ],
+        [
+          149.205548,
+          -30.823423
+        ],
+        [
+          149.205891,
+          -30.824754
+        ],
+        [
+          149.20632,
+          -30.826348
+        ],
+        [
+          149.206991,
+          -30.828978
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Orr State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Orr Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.20141,
+          -30.80746
+        ],
+        [
+          149.20282,
+          -30.81289
+        ],
+        [
+          149.20406,
+          -30.81454
+        ],
+        [
+          149.20379,
+          -30.81658
+        ],
+        [
+          149.20448,
+          -30.81914
+        ],
+        [
+          149.20699,
+          -30.82898
+        ],
+        [
+          149.207602,
+          -30.831369
+        ],
+        [
+          149.208181,
+          -30.833571
+        ],
+        [
+          149.208705,
+          -30.835574
+        ],
+        [
+          149.209284,
+          -30.837776
+        ],
+        [
+          149.209866,
+          -30.840107
+        ],
+        [
+          149.210451,
+          -30.842248
+        ],
+        [
+          149.211212,
+          -30.845196
+        ],
+        [
+          149.211414,
+          -30.847727
+        ],
+        [
+          149.21052,
+          -30.851842
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Orr State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

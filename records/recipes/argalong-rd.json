@@ -1,90 +1,186 @@
 {
-    "spotId": "argalong-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Argalong Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.525854,
-            -35.308304
-          ],
-          [
-            148.526508,
-            -35.309388
-          ],
-          [
-            148.526038,
-            -35.310222
-          ],
-          [
-            148.52533,
-            -35.310992
-          ],
-          [
-            148.523866,
-            -35.312868
-          ],
-          [
-            148.52333,
-            -35.314217
-          ],
-          [
-            148.523227,
-            -35.315212
-          ],
-          [
-            148.522901,
-            -35.31665
-          ],
-          [
-            148.521656,
-            -35.317631
-          ],
-          [
-            148.520519,
-            -35.318244
-          ],
-          [
-            148.520497,
-            -35.318979
-          ],
-          [
-            148.520523,
-            -35.320509
-          ],
-          [
-            148.518946,
-            -35.321191
-          ],
-          [
-            148.517519,
-            -35.321778
-          ],
-          [
-            148.517368,
-            -35.32317
-          ],
-          [
-            148.516467,
-            -35.323923
-          ],
-          [
-            148.515282,
-            -35.32517
-          ],
-          [
-            148.513911,
-            -35.325587
-          ]
+  "spotId": "argalong-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Argalong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.525854,
+          -35.308304
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.526508,
+          -35.309388
+        ],
+        [
+          148.526038,
+          -35.310222
+        ],
+        [
+          148.52533,
+          -35.310992
+        ],
+        [
+          148.523866,
+          -35.312868
+        ],
+        [
+          148.52333,
+          -35.314217
+        ],
+        [
+          148.523227,
+          -35.315212
+        ],
+        [
+          148.522901,
+          -35.31665
+        ],
+        [
+          148.521656,
+          -35.317631
+        ],
+        [
+          148.520519,
+          -35.318244
+        ],
+        [
+          148.520497,
+          -35.318979
+        ],
+        [
+          148.520523,
+          -35.320509
+        ],
+        [
+          148.518946,
+          -35.321191
+        ],
+        [
+          148.517519,
+          -35.321778
+        ],
+        [
+          148.517368,
+          -35.32317
+        ],
+        [
+          148.516467,
+          -35.323923
+        ],
+        [
+          148.515282,
+          -35.32517
+        ],
+        [
+          148.513911,
+          -35.325587
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Argalong Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.52585,
+          -35.3083
+        ],
+        [
+          148.52533,
+          -35.31099
+        ],
+        [
+          148.52357,
+          -35.31325
+        ],
+        [
+          148.52323,
+          -35.31521
+        ],
+        [
+          148.52266,
+          -35.31726
+        ],
+        [
+          148.52052,
+          -35.31824
+        ],
+        [
+          148.52068,
+          -35.32021
+        ],
+        [
+          148.51851,
+          -35.32138
+        ],
+        [
+          148.51755,
+          -35.32283
+        ],
+        [
+          148.5159,
+          -35.32432
+        ],
+        [
+          148.51391,
+          -35.32559
+        ],
+        [
+          148.511416,
+          -35.326026
+        ],
+        [
+          148.507994,
+          -35.325973
+        ],
+        [
+          148.505323,
+          -35.325798
+        ],
+        [
+          148.502469,
+          -35.324967
+        ],
+        [
+          148.500473,
+          -35.325431
+        ],
+        [
+          148.498896,
+          -35.32754
+        ],
+        [
+          148.496954,
+          -35.32705
+        ],
+        [
+          148.493746,
+          -35.326989
+        ],
+        [
+          148.492051,
+          -35.328669
+        ],
+        [
+          148.491987,
+          -35.329553
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

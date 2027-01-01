@@ -1,57 +1,108 @@
 {
-    "spotId": "burks-trail-goonoo-forest",
-    "options": [
-      {
-        "id": "track",
-        "label": "Burks Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.763583,
-            -32.05564
-          ],
-          [
-            148.763707,
-            -32.054781
-          ],
-          [
-            148.76434,
-            -32.050391
-          ],
-          [
-            148.764651,
-            -32.047975
-          ],
-          [
-            148.765933,
-            -32.039367
-          ],
-          [
-            148.765993,
-            -32.038971
-          ],
-          [
-            148.765306,
-            -32.037862
-          ],
-          [
-            148.766282,
-            -32.036907
-          ],
-          [
-            148.766373,
-            -32.036629
-          ],
-          [
-            148.76676,
-            -32.034192
-          ]
+  "spotId": "burks-trail-goonoo-forest",
+  "options": [
+    {
+      "id": "track",
+      "label": "Burks Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.763583,
+          -32.05564
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.763707,
+          -32.054781
+        ],
+        [
+          148.76434,
+          -32.050391
+        ],
+        [
+          148.764651,
+          -32.047975
+        ],
+        [
+          148.765933,
+          -32.039367
+        ],
+        [
+          148.765993,
+          -32.038971
+        ],
+        [
+          148.765306,
+          -32.037862
+        ],
+        [
+          148.766282,
+          -32.036907
+        ],
+        [
+          148.766373,
+          -32.036629
+        ],
+        [
+          148.76676,
+          -32.034192
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Burks Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 3.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.76358,
+          -32.05564
+        ],
+        [
+          148.76465,
+          -32.04798
+        ],
+        [
+          148.76599,
+          -32.03897
+        ],
+        [
+          148.76556,
+          -32.03739
+        ],
+        [
+          148.76676,
+          -32.03419
+        ],
+        [
+          148.767511,
+          -32.028889
+        ],
+        [
+          148.768144,
+          -32.02506
+        ],
+        [
+          148.769002,
+          -32.019802
+        ],
+        [
+          148.770053,
+          -32.013389
+        ],
+        [
+          148.771116,
+          -32.007148
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

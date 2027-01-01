@@ -1,53 +1,144 @@
 {
-    "spotId": "gooandra-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Gooandra Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.496312,
-            -35.813904
-          ],
-          [
-            148.496547,
-            -35.816294
-          ],
-          [
-            148.502838,
-            -35.819316
-          ],
-          [
-            148.50474,
-            -35.817474
-          ],
-          [
-            148.505842,
-            -35.816972
-          ],
-          [
-            148.507688,
-            -35.817251
-          ],
-          [
-            148.509018,
-            -35.81739
-          ],
-          [
-            148.510834,
-            -35.817115
-          ],
-          [
-            148.51347,
-            -35.813957
-          ]
+  "spotId": "gooandra-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Gooandra Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.496312,
+          -35.813904
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.496547,
+          -35.816294
+        ],
+        [
+          148.502838,
+          -35.819316
+        ],
+        [
+          148.50474,
+          -35.817474
+        ],
+        [
+          148.505842,
+          -35.816972
+        ],
+        [
+          148.507688,
+          -35.817251
+        ],
+        [
+          148.509018,
+          -35.81739
+        ],
+        [
+          148.510834,
+          -35.817115
+        ],
+        [
+          148.51347,
+          -35.813957
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Gooandra Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.49631,
+          -35.8139
+        ],
+        [
+          148.49655,
+          -35.81629
+        ],
+        [
+          148.49766,
+          -35.81735
+        ],
+        [
+          148.50105,
+          -35.81864
+        ],
+        [
+          148.50284,
+          -35.81932
+        ],
+        [
+          148.50473,
+          -35.81749
+        ],
+        [
+          148.50694,
+          -35.81713
+        ],
+        [
+          148.51093,
+          -35.8171
+        ],
+        [
+          148.5127,
+          -35.81463
+        ],
+        [
+          148.51347,
+          -35.81396
+        ],
+        [
+          148.515347,
+          -35.811844
+        ],
+        [
+          148.517932,
+          -35.810576
+        ],
+        [
+          148.519871,
+          -35.809088
+        ],
+        [
+          148.522789,
+          -35.80902
+        ],
+        [
+          148.525896,
+          -35.807549
+        ],
+        [
+          148.528669,
+          -35.80476
+        ],
+        [
+          148.530211,
+          -35.803491
+        ],
+        [
+          148.532379,
+          -35.802037
+        ],
+        [
+          148.534089,
+          -35.799805
+        ],
+        [
+          148.53486,
+          -35.797844
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

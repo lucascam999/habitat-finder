@@ -1,61 +1,121 @@
 {
-    "spotId": "pattons-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Pattons Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.112265,
-            -31.113593
-          ],
-          [
-            149.113604,
-            -31.113148
-          ],
-          [
-            149.114945,
-            -31.113291
-          ],
-          [
-            149.11762,
-            -31.11341
-          ],
-          [
-            149.117929,
-            -31.111766
-          ],
-          [
-            149.122569,
-            -31.112358
-          ],
-          [
-            149.127517,
-            -31.113043
-          ],
-          [
-            149.127198,
-            -31.114461
-          ],
-          [
-            149.12698,
-            -31.115665
-          ],
-          [
-            149.126415,
-            -31.118492
-          ],
-          [
-            149.125816,
-            -31.119782
-          ]
+  "spotId": "pattons-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Pattons Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.112265,
+          -31.113593
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.113604,
+          -31.113148
+        ],
+        [
+          149.114945,
+          -31.113291
+        ],
+        [
+          149.11762,
+          -31.11341
+        ],
+        [
+          149.117929,
+          -31.111766
+        ],
+        [
+          149.122569,
+          -31.112358
+        ],
+        [
+          149.127517,
+          -31.113043
+        ],
+        [
+          149.127198,
+          -31.114461
+        ],
+        [
+          149.12698,
+          -31.115665
+        ],
+        [
+          149.126415,
+          -31.118492
+        ],
+        [
+          149.125816,
+          -31.119782
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along High Street",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.112265,
+          -31.113593
+        ],
+        [
+          149.115299,
+          -31.113335
+        ],
+        [
+          149.117577,
+          -31.113849
+        ],
+        [
+          149.117929,
+          -31.111766
+        ],
+        [
+          149.127517,
+          -31.113043
+        ],
+        [
+          149.126347,
+          -31.118849
+        ],
+        [
+          149.125816,
+          -31.119782
+        ],
+        [
+          149.125867,
+          -31.121835
+        ],
+        [
+          149.123654,
+          -31.12217
+        ],
+        [
+          149.121168,
+          -31.122367
+        ],
+        [
+          149.11941,
+          -31.123436
+        ],
+        [
+          149.117679,
+          -31.124214
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The NSW land map shows no private lot here, only road or Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

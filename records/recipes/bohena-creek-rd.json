@@ -1,42 +1,126 @@
 {
-    "spotId": "bohena-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bohena Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.608661,
-            -30.635828
-          ],
-          [
-            149.611789,
-            -30.627642
-          ],
-          [
-            149.608003,
-            -30.62572
-          ],
-          [
-            149.606678,
-            -30.62488
-          ],
-          [
-            149.605413,
-            -30.62405
-          ],
-          [
-            149.604127,
-            -30.623234
-          ]
+  "spotId": "bohena-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bohena Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.608661,
+          -30.635828
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.611789,
+          -30.627642
+        ],
+        [
+          149.608003,
+          -30.62572
+        ],
+        [
+          149.606678,
+          -30.62488
+        ],
+        [
+          149.605413,
+          -30.62405
+        ],
+        [
+          149.604127,
+          -30.623234
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.60866,
+          -30.63583
+        ],
+        [
+          149.61372,
+          -30.62986
+        ],
+        [
+          149.61616,
+          -30.62794
+        ],
+        [
+          149.61179,
+          -30.62764
+        ],
+        [
+          149.60668,
+          -30.62488
+        ],
+        [
+          149.60413,
+          -30.62323
+        ],
+        [
+          149.602344,
+          -30.622071
+        ],
+        [
+          149.600633,
+          -30.621336
+        ],
+        [
+          149.601216,
+          -30.619595
+        ],
+        [
+          149.600783,
+          -30.617704
+        ],
+        [
+          149.600783,
+          -30.615521
+        ],
+        [
+          149.600854,
+          -30.613542
+        ],
+        [
+          149.600518,
+          -30.611597
+        ],
+        [
+          149.601128,
+          -30.609945
+        ],
+        [
+          149.602303,
+          -30.608398
+        ],
+        [
+          149.602444,
+          -30.606304
+        ],
+        [
+          149.602895,
+          -30.603918
+        ],
+        [
+          149.603311,
+          -30.602265
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
