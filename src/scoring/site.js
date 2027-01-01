@@ -25,13 +25,16 @@
 // Adding, not taking the best, is what rewards variety.
 //
 //   Tonight = 1 - exp(-interest tonight / SCALE)
-//   Place   = 1 - exp(-interest on a perfect night / SCALE), shown, not scored
+//   Place   = 1 - exp(-interest on a perfect night / SCALE), x the bush around, shown, not scored
 //   Trip    = search time at the spot, slowed on harder tracks and by a
 //             walk-in past a locked gate (the drive from home no longer
 //             counts: Lucas, 28 Dec 2026, the score says how good the spot is)
 //   value   = Tonight x (75% + 25% Trip)
 //   score   = value against the best real nights in the spot's region
-//             (src/scoring/scale.js): 100 at or above it
+//             (src/scoring/scale.js): 100 at or above it,
+//             x the bush around the walk ^ 0.4 (bigBush in spot-habitat.js;
+//             Lucas, 1 Jan 2027: big bush first). The size of that is a
+//             judgement call. Chances, `value` and the stored bests are before it.
 //
 // Tonight's real chances lead: a spot's potential never lifts a night with
 // low chances (26 Dec 2026; it was 30% of the score before).
@@ -112,6 +115,9 @@ export function gateWalkInKm(spot, spots = [], route = null) {
   return best === null ? null : Math.round(best * GATE.pathFactor * 10) / 10;
 }
 
+/** A score out of 10 after the bush around the walk, to one decimal. */
+const inBush = (ten, bush) => (ten === null || ten === undefined || bush === 1 ? ten : Math.floor(ten * bush * 10 + 1e-9) / 10);
+
 /** What every list of spots sorts by: the score shown, ties on the value under it. */
 export const siteRank = (st) => (st?.ten ?? 0) + Math.min(1, st?.value ?? 0) * 1e-3;
 
@@ -146,6 +152,7 @@ export function worthOf(sp, profile, hours = DEFAULT_HOURS) {
  * @param {number|null} [opts.km]  Straight-line km from the start location.
  * @param {number|null} [opts.gateWalkKm]  One-way walk-in after the gate locks (gateWalkInKm); nights only.
  * @param {'night'|'day'} [opts.part]  Which outing.
+ * @param {number} [opts.bush]  What the score is multiplied by for the bush around the walk (bigBush).
  */
 /**
  * A set of species against the best for that same set: each species' interest
@@ -178,7 +185,7 @@ export function setScore(score, { part, speciesById, profiles, set, tripF = 1, v
   return { ten, best: Math.max(ten, tenOf((1 - Math.exp(-bestI / sc)) * tripF, n)), count: ids.length };
 }
 
-export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night', ref = null, best = null, national = null, kindBest = null, set = null }) {
+export function siteScore(score, { spot, speciesById, profiles, km = null, gateWalkKm = null, part = 'night', ref = null, best = null, national = null, kindBest = null, set = null, bush = 1 }) {
   let tonightI = 0;
   let placeI = 0;
   const parts = [];
@@ -212,24 +219,26 @@ export function siteScore(score, { spot, speciesById, profiles, km = null, gateW
   const kinds = Object.fromEntries(Object.entries(kindI).map(([k, i]) => {
     const v = (1 - Math.exp(-i / KIND_SCALE[part])) * tripF;
     const n = national?.[part]?.[k];
-    return [k, { value: v, ten: n ? kindTen(v, n, part) : null, best: kindBest?.[k] ?? null }];
+    return [k, { value: v, ten: n ? inBush(kindTen(v, n, part), bush) : null, raw: n ? kindTen(v, n, part) : null, best: kindBest?.[k] ?? null }];
   }));
   // A set of species (Targets only, Unseen only): against the best for that same set (Lucas, 29 Dec 2026).
-  const forSet = set ? setScore(score, { part, speciesById, profiles, set, tripF, vetoed }) : null;
+  const own = set ? setScore(score, { part, speciesById, profiles, set, tripF, vetoed }) : null;
+  const forSet = own && { ...own, ten: inBush(own.ten, bush), best: inBush(own.best, bush) };
   const names = Object.keys(kinds);
-  const balanced = names.every((k) => kinds[k].ten !== null) ? balancedTen(names.map((k) => kinds[k].ten), part) : null;
+  const balanced = names.every((k) => kinds[k].raw !== null) ? balancedTen(names.map((k) => kinds[k].raw), part) : null;
   // The old reading against the region's own best nights: the go word and colour still follow it, so they say whether to go there (Lucas, 29 Dec 2026).
-  const goTen = ref ? tenOf(value, ref) : Math.floor(value * 100 + 1e-9) / 10;
-  if (forSet) return { part, ten: forSet.ten, goTen: forSet.ten, set: forSet, kinds, ref, best: forSet.best, value, parts: { tonight, place, trip }, interest: { tonight: tonightI, place: placeI }, top: parts.slice(0, 3), fresh: [], hours: Math.round(hours * 10) / 10, drive: Math.round(drive * 10) / 10, vetoed, gateWalk: null };
+  const goTen = inBush(ref ? tenOf(value, ref) : Math.floor(value * 100 + 1e-9) / 10, bush);
+  if (forSet) return { part, ten: forSet.ten, goTen: forSet.ten, set: forSet, kinds, ref, best: forSet.best, bush, value, parts: { tonight, place: place * bush, trip }, interest: { tonight: tonightI, place: placeI }, top: parts.slice(0, 3), fresh: [], hours: Math.round(hours * 10) / 10, drive: Math.round(drive * 10) / 10, vetoed, gateWalk: null };
   return {
     part,
-    ten: balanced !== null ? balanced : goTen,
+    ten: balanced !== null ? inBush(balanced, bush) : goTen,
     goTen,
     kinds,
     ref,
     best,
+    bush,
     value,
-    parts: { tonight, place, trip },
+    parts: { tonight, place: place * bush, trip },
     interest: { tonight: tonightI, place: placeI },
     top: parts.slice(0, 3),
     // Species someone found beside the walk lately, which lifts their chance a little (recent.js).
@@ -251,8 +260,8 @@ export const bestTen = (site) => {
   // Never below today's own score: the best is a 98th percentile, so a rare night can pass it.
   if (site.set) return Math.max(site.ten ?? 0, site.set.best);
   // On the balanced scale `best` is already out of 10.
-  if (site.kinds && Object.values(site.kinds).every((k) => k.ten !== null) && site.best !== null && site.best !== undefined) return Math.max(site.ten ?? 0, site.best);
-  if (site.best !== null && site.best !== undefined && site.ref) return Math.max(site.ten ?? 0, tenOf(site.best, site.ref));
+  if (site.kinds && Object.values(site.kinds).every((k) => k.ten !== null) && site.best !== null && site.best !== undefined) return Math.max(site.ten ?? 0, inBush(site.best, site.bush ?? 1));
+  if (site.best !== null && site.best !== undefined && site.ref) return Math.max(site.ten ?? 0, inBush(tenOf(site.best, site.ref), site.bush ?? 1));
   const v = site.parts.place * (PARTS.tripFloor + (1 - PARTS.tripFloor) * site.parts.trip);
-  return site.ref ? tenOf(v, site.ref) : Math.floor(v * 100 + 1e-9) / 10;
+  return site.ref ? tenOf(v, site.ref) : Math.floor(v * 100 + 1e-9) / 10; // its Place part already counts the bush
 };

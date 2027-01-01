@@ -6,6 +6,8 @@ const F = { mode: 'all', group: 'all', effort: 'any', time: 'night', top: 20, ra
 
 test('the map line names every filter that is on', () => {
   assert.equal(filtersText(F), 'Top 20 tonight within 30 km');
+  assert.equal(filtersText({ ...F, late: true }), 'Top 20 tonight within 30 km: late night');
+  assert.equal(filtersText({ ...F, late: true, time: 'day' }), 'Top 20 today within 30 km');
   assert.equal(filtersText({ ...F, unseen: true }), 'Top 20 tonight within 30 km: unseen species');
   assert.equal(filtersText({ ...F, targetsOnly: true }), 'Top 20 tonight within 30 km: target species');
   assert.equal(filtersText({ ...F, newOnly: true, unseen: true, targetsOnly: true, group: 'snakes', mode: 'walk', effort: 'easy' }),

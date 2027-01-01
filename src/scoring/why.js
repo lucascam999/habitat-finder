@@ -23,11 +23,15 @@ export const WHY = Object.freeze({
   badTo: 0.7, // a multiplier this low holds a group back
   minPoints: 0.3, // points out of 10 a drawback must cost to be mentioned
   goodSpotPct: 60, // habitat better than this percent of spots in range is a plus
+  littleBush: 0.5, // less natural land than this within 3 km (cut-off pieces count half) is worth saying
   weakSpotPct: 40 // and below this a minus
 });
 
 const NOUN = { frogs: 'frogs', snakes: 'snakes', geckos: 'geckos', [DAY_GROUP]: 'day reptiles' };
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Why little natural land costs a walk its place, in the numbers its reader can check on the map. */
+const littleBush = ({ natural, joined }) => `${natural < 0.5 ? 'Only ' : ''}${Math.round(natural * 100)}% of the land within 3 km is natural habitat${joined < natural / 2 ? `, ${natural < 0.5 ? 'and' : 'but'} most of it is cut off from this walk` : ''}. Small patches hold fewer kinds of animal`;
+
 const HABITAT = { 'wet-forest-gully': 'wet gully forest', 'woodland-ridge': 'woodland', 'heath-rock': 'rocky heath', 'wetland-creek': 'wetland', 'grassy-woodland': 'grassy woodland', 'mallee-woodland': 'dry inland woodland', 'saltbush-mulga': 'saltbush and mulga', spinifex: 'spinifex' };
 // Plainly good weather is often just the absence of bad, so it ranks lower.
 const DEFAULT_GOOD = new Set(['rainDuring', 'windMax', 'cloudWindow', 'moonlight', 'meanMin10']);
@@ -142,11 +146,12 @@ const hoursText = (h) => { const x = Math.max(0.5, Math.round(h * 2) / 2); retur
  * @param {Map<string, object>} o.profiles   Activity profiles for this spot's region.
  * @param {object|null} [o.route]  Its record in data/routes.json.
  * @param {object|null} [o.check]  Its record in data/spot-habitat.json.
+ * @param {{share: number|null, natural: number|null, joined: number|null, factor: number}|null} [o.bush]  The natural land around its walk (scorer.bushAt).
  * @param {number|null} [o.km]   Straight-line km from the start point.
  * @param {{speciesId?: string|null, group?: string, parts?: string[]}} [o.filter]
  * @returns {{title: string, weak: boolean, reasons: {id: string, good: boolean, text: string}[], part: string}|null}
  */
-export function whySpot({ spot, score, site, speciesById, profiles, route = null, check = null, km = null, filter = {} }) {
+export function whySpot({ spot, score, site, speciesById, profiles, route = null, check = null, km = null, filter = {}, bush = null }) {
   if (!score?.forecast || !site) return null;
   const focus = focusOf(score, site, filter, speciesById);
   const { part, kind } = focus;
@@ -240,6 +245,12 @@ export function whySpot({ spot, score, site, speciesById, profiles, route = null
     const place = PARTS.tonight * site.parts.tonight + PARTS.place * site.parts.place;
     const cost = 10 * per * place * (1 - PARTS.tripFloor) * (1 - site.parts.trip);
     if (cost >= WHY.minPoints) bad.push({ id: 'trip', points: cost, text: `${site.gateWalk.km} km walk in each way once the gate locks, which leaves about ${hoursText(site.hours)} to search` });
+  }
+
+  // Little natural land around the walk (bigBush in spot-habitat.js), said once it costs a good part of the score.
+  if (kind === 'all' && bush?.share !== null && bush?.share !== undefined && bush.share < WHY.littleBush) {
+    const cost = ((site.ten ?? 0) * (1 - bush.factor)) / bush.factor;
+    if (cost >= WHY.minPoints) bad.push({ id: 'bush', points: cost, text: littleBush(bush) });
   }
 
   good.sort((a, b) => b.points - a.points);

@@ -303,6 +303,43 @@ export function coverShare(checks = [], routes = [], profiles = []) {
   };
 }
 
+/**
+ * Big bush first (Lucas, 1 Jan 2027: "big bush bias"). `power`: how hard the
+ * score out of 100 falls as the natural land around a walk shrinks: score x share ^ power.
+ * Studies of bush cut off inside towns find fewer kinds of animal in smaller
+ * patches, above all snakes; across 207 sets of patches the middle figure was 0.22
+ * for all and 0.27 for patches surrounded by town (Matthews et al. 2015, all
+ * back-boned animals, not only reptiles and frogs). 0.4 is his pick from three
+ * sizes, harder than that: a judgement call. `floor`: the least counted.
+ */
+export const BIG_BUSH = Object.freeze({ power: 0.4, floor: 0.02 });
+
+/**
+ * How much natural habitat is around a walk option: { share, natural, joined },
+ * each 0 to 1 of the dry land within 3 km, or null when it was never measured.
+ * Natural is any kind of potential habitat, open arid country too, never towns,
+ * farmland or plantations (scripts/spot-habitat/cover.py). `joined` is the part
+ * joined up with the walk; `share`, what the score uses, counts cut-off pieces
+ * half. That mix at 3 km told finds near Sydney apart best of 500 m to 10 km.
+ */
+export function bushAround(option) {
+  const c = option?.bushCover;
+  if (c?.natural3000 === undefined || c.joined3000 === undefined) return null;
+  return { share: (c.natural3000 + c.joined3000) / 200, natural: c.natural3000 / 100, joined: c.joined3000 / 100 };
+}
+
+const UNMEASURED = Object.freeze({ share: null, natural: null, joined: null });
+
+/** What each spot's score out of 100 is multiplied by for the natural land around its main walk: bushAround's numbers and `factor`, 1 where it is unknown. */
+export function bigBush(checks = [], routes = []) {
+  const main = new Map(routes.map((r) => [r.id, (r.options || []).find((o) => o.pick === 'main')?.id]));
+  const at = new Map(checks.map((c) => [c.id, bushAround(c.options.find((x) => x.id === main.get(c.id)) ?? c.options[0])]));
+  return (spotId) => {
+    const around = at.get(spotId) ?? UNMEASURED;
+    return { ...around, factor: around.share === null ? 1 : Math.pow(Math.max(BIG_BUSH.floor, around.share), BIG_BUSH.power) };
+  };
+}
+
 export const LIMITS = {
   cleanPct: 5, // built-up share of a catchment that still reads as clean (Tippler et al. 2012)
   tidalM: 100, // this much tidal creek beside the walk...
