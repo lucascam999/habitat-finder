@@ -25,7 +25,7 @@ export function animalsText(f) {
 export function filtersText(f, species = null) {
   const when = { day: 'today', all: 'today and tonight' }[f.time] ?? 'tonight';
   const show = f.savedOnly ? `saved spots ${when}` : `top ${f.top} ${when}${f.radiusKm ? ` within ${f.radiusKm} km` : ''}`;
-  const rest = [f.newOnly && 'new spots', animalsText(f), f.mode !== 'all' && MODE_TEXT[f.mode], f.effort !== 'any' && EFFORT_TEXT[f.effort]].filter(Boolean).join(', ');
+  const rest = [f.late && f.time === 'night' && 'late night', f.newOnly && 'new spots', animalsText(f), f.mode !== 'all' && MODE_TEXT[f.mode], f.effort !== 'any' && EFFORT_TEXT[f.effort]].filter(Boolean).join(', ');
   if (species) return [`${species.commonName}: ${show}`, rest].filter(Boolean).join(', ');
   return `${show[0].toUpperCase()}${show.slice(1)}${rest ? `: ${rest}` : ''}`;
 }

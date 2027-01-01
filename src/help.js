@@ -54,7 +54,7 @@ function sections({ spotCount, speciesCount, warnings }) {
       ['Find a spot by name?', 'Tap the magnifying glass at the top and type a name, suburb, park or animal. It looks through every spot, however far away.'],
       ['Look for one animal?', 'On Map, tap Target and pick it. Spots are ranked for that animal, and red shows where people have reported it.'],
       ['Save a spot?', 'Open it and tap the star. It is then on Me.'],
-      ['Stay out late?', 'Read the spot page first. It says when a gate locks or the park closes, or that nobody could find out.'],
+      ['Stay out late?', 'Turn on Late night, under Filter on Map, Today or Plan. It leaves out spots where a gate locks at night, or where nobody could find out. A park can still close without a gate, so read the spot page.'],
       ['Record a walk?', 'Log in on Me, then open a spot and tap Log a walk.'],
       ['Add a friend to a walk?', 'On Me, tap Log, then Review on the walk, and pick who was with you.'],
       ['Get back a deleted walk?', 'On Me, tap Settings.'],

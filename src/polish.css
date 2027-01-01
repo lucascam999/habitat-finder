@@ -57,7 +57,7 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .go-legend-ends { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 .q-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .chip.unseen-chip[aria-pressed="true"], #unseen-only[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
-.q-keep { display: flex; flex: 1 0 100%; gap: 6px; } /* a row of its own, first (Lucas, 26 Dec) */
+.q-keep { display: flex; flex-wrap: wrap; flex: 1 0 100%; gap: 6px; } /* a row of its own, first (Lucas, 26 Dec) */
 .why-sp b[class*="go-"], .me-score [class*="go-"] b, .plan-day .sc[class*="go-"] { color: var(--go); }
 .me-bar[class*="go-"] i { background: var(--go-bar); }
 .evening { margin: 0 4px 8px; }
@@ -210,6 +210,7 @@ html, html .leaflet-container a { -webkit-tap-highlight-color: transparent; }
 .me-setup > .btn, .me-setup > .linkish { display: block; margin: 8px 0; }
 
 /* Folded controls: one small button on a list screen (src/fold.js) */
+.only-chips #late-only { grid-column: 1 / -1; }
 .tool-fold { margin: 8px 0; }
 .tool-fold > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 0.82rem; cursor: pointer; list-style: none; }
 .tool-fold > summary::-webkit-details-marker { display: none; }
