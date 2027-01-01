@@ -1,0 +1,34 @@
+{
+    "spotId": "baradine-creek-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Baradine Creek Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.045219,
+            -30.874928
+          ],
+          [
+            149.043735,
+            -30.874662
+          ],
+          [
+            149.040624,
+            -30.87436
+          ],
+          [
+            149.033041,
+            -30.865747
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

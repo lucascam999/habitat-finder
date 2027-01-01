@@ -1,0 +1,26 @@
+{
+    "spotId": "creenaunes-lane-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Creenaunes Lane",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.143943,
+            -30.935902
+          ],
+          [
+            149.145493,
+            -30.926762
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

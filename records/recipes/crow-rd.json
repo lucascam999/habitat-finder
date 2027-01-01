@@ -1,0 +1,30 @@
+{
+    "spotId": "crow-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Crow Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.528371,
+            -30.600481
+          ],
+          [
+            149.542817,
+            -30.60236
+          ],
+          [
+            149.554242,
+            -30.603514
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,45 @@
+{
+  "id": "sandstone-caves-walk",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 14,
+  "species": [
+    {
+      "id": "blue-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "nobbi-dragon",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "ragged-snake-eyed-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 4
+    },
+    {
+      "id": "whites-skink",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 3
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.014&lng=149.414&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
