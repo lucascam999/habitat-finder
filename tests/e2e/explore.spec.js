@@ -236,7 +236,7 @@ test('trips: pick a time, a range of places, each named once, and a plan behind 
 
 test('trips: the animals go targets, then not near the start, then near it, and filter by kind @site', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['striped-marsh-frog'])));
-  await withTrips(page, () => ['perons-tree-frog', 'common-tree-snake', 'boyds-forest-dragon', 'striped-marsh-frog', 'australian-scrub-python']);
+  await withTrips(page, () => ['perons-tree-frog', 'common-tree-snake', 'boyds-forest-dragon', 'striped-marsh-frog', 'australian-scrub-python', 'cane-toad']);
   await open(page);
   await page.click('[data-tab="explore"]');
   await tab(page).locator('.ex-trip').first().click();
