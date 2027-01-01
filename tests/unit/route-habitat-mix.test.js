@@ -11,6 +11,8 @@ const BLANK = new Set([
   'cochrane-fire-trail', 'warrick-road-carrai', 'coxs-road-trail',
   // Forest at the edge of Cooperabung and Bago country, seen on the aerial photo.
   'forest-range-road-trail',
+  // Forest at Falls Creek and Penrose, seen on the aerial photo.
+  'sinclair-rd-track-falls-creek', 'victoria-st-track-penrose',
   // Native forest at Hazelgrove, seen on the aerial photo, that the map leaves out.
   'town-view-rd-track-hazelgrove',
   'ration-point-turon-river-sofala', 'government-road-track-bargo', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',

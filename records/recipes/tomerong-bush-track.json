@@ -1,0 +1,30 @@
+{
+    "spotId": "tomerong-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Blackbutt Range Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.512333,
+            -35.029709
+          ],
+          [
+            150.511481,
+            -35.028587
+          ],
+          [
+            150.50218,
+            -35.026876
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

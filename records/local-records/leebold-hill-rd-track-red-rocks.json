@@ -1,0 +1,44 @@
+{
+  "id": "leebold-hill-rd-track-red-rocks",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "great-barred-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "mustard-bellied-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-eyed-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "verreauxs-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.774&lng=150.519&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

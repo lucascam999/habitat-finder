@@ -1,0 +1,46 @@
+{
+    "spotId": "meryla-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Meryla Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.3957,
+            -34.65337
+          ],
+          [
+            150.39392,
+            -34.65269
+          ],
+          [
+            150.39198,
+            -34.65257
+          ],
+          [
+            150.39143,
+            -34.65106
+          ],
+          [
+            150.39122,
+            -34.6494
+          ],
+          [
+            150.39053,
+            -34.64761
+          ],
+          [
+            150.38934,
+            -34.64757
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

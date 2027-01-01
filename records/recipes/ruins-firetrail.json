@@ -1,0 +1,92 @@
+{
+    "spotId": "ruins-firetrail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Ruins Firetrail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.415508,
+            -34.783473
+          ],
+          [
+            150.416675,
+            -34.784245
+          ],
+          [
+            150.418024,
+            -34.785254
+          ],
+          [
+            150.418636,
+            -34.786466
+          ],
+          [
+            150.417768,
+            -34.792943
+          ],
+          [
+            150.413561,
+            -34.804017
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      },
+      {
+        "id": "further",
+        "label": "Further along Ruins Firetrail",
+        "mode": "walk",
+        "pick": "long",
+        "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+        "waypoints": [
+          [
+            150.41551,
+            -34.78347
+          ],
+          [
+            150.41771,
+            -34.7849
+          ],
+          [
+            150.41875,
+            -34.78675
+          ],
+          [
+            150.417768,
+            -34.792943
+          ],
+          [
+            150.416116,
+            -34.796756
+          ],
+          [
+            150.413906,
+            -34.800634
+          ],
+          [
+            150.413969,
+            -34.80251
+          ],
+          [
+            150.413969,
+            -34.80458
+          ],
+          [
+            150.414312,
+            -34.806228
+          ],
+          [
+            150.416297,
+            -34.808245
+          ]
+        ],
+        "source": "osm",
+        "return": "same-way"
+      }
+    ],
+    "noBestHabitat": true
+  }

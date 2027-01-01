@@ -1,0 +1,90 @@
+{
+    "spotId": "tomerong-bush-track-7",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Blackbutt Range Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.55737,
+            -35.024841
+          ],
+          [
+            150.554451,
+            -35.015219
+          ],
+          [
+            150.555009,
+            -35.013655
+          ],
+          [
+            150.553178,
+            -35.008708
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+      },
+      {
+        "id": "further",
+        "label": "Further along the track",
+        "mode": "walk",
+        "pick": "long",
+        "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+        "waypoints": [
+          [
+            150.55737,
+            -35.02484
+          ],
+          [
+            150.55587,
+            -35.02349
+          ],
+          [
+            150.55563,
+            -35.02083
+          ],
+          [
+            150.55544,
+            -35.01808
+          ],
+          [
+            150.55445,
+            -35.01522
+          ],
+          [
+            150.554923,
+            -35.01209
+          ],
+          [
+            150.55643,
+            -35.00909
+          ],
+          [
+            150.556854,
+            -35.006097
+          ],
+          [
+            150.558335,
+            -35.00441
+          ],
+          [
+            150.560609,
+            -35.002143
+          ],
+          [
+            150.563699,
+            -35.000807
+          ]
+        ],
+        "source": "osm",
+        "return": "same-way",
+        "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

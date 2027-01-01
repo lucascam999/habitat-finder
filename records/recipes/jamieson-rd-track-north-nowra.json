@@ -1,0 +1,38 @@
+{
+    "spotId": "jamieson-rd-track-north-nowra",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Jamieson Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.58784,
+            -34.8568
+          ],
+          [
+            150.58942,
+            -34.85573
+          ],
+          [
+            150.59057,
+            -34.85499
+          ],
+          [
+            150.59221,
+            -34.85438
+          ],
+          [
+            150.59266,
+            -34.85456
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land and public recreation land and road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

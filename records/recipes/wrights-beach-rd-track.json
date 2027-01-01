@@ -1,0 +1,38 @@
+{
+    "spotId": "wrights-beach-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Wrights Beach Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.659246,
+            -35.105226
+          ],
+          [
+            150.65962,
+            -35.10653
+          ],
+          [
+            150.66008,
+            -35.10814
+          ],
+          [
+            150.66036,
+            -35.10975
+          ],
+          [
+            150.66171,
+            -35.11081
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

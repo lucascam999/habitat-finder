@@ -1,0 +1,42 @@
+{
+    "spotId": "filter-rd-track-west-nowra",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Filter Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.58204,
+            -34.88691
+          ],
+          [
+            150.58033,
+            -34.88796
+          ],
+          [
+            150.57873,
+            -34.8883
+          ],
+          [
+            150.57896,
+            -34.88944
+          ],
+          [
+            150.58106,
+            -34.88989
+          ],
+          [
+            150.58146,
+            -34.88996
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,30 @@
+{
+    "spotId": "red-rocks-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Leebold Hill Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            150.54265,
+            -34.78476
+          ],
+          [
+            150.54155,
+            -34.78762
+          ],
+          [
+            150.54249,
+            -34.78817
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

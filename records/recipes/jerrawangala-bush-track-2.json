@@ -1,0 +1,30 @@
+{
+    "spotId": "jerrawangala-bush-track-2",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Turpentine Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.47272,
+            -35.03303
+          ],
+          [
+            150.47554,
+            -35.02839
+          ],
+          [
+            150.47606,
+            -35.02674
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,30 @@
+{
+    "spotId": "culburra-beach-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bush track at Culburra Beach",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.76569,
+            -34.90603
+          ],
+          [
+            150.76578,
+            -34.90707
+          ],
+          [
+            150.76609,
+            -34.90715
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }
