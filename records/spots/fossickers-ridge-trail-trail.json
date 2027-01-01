@@ -4,22 +4,22 @@
   "suburb": "Dalmorton",
   "subareaId": "guy-fawkes-river-sca",
   "location": {
-    "lat": -29.874,
-    "lng": 152.453,
+    "lat": -29.875,
+    "lng": 152.451,
     "precision": "area"
   },
   "parking": {
-    "name": "Fossickers Ridge Trail at the trail",
-    "lat": -29.88165,
-    "lng": 152.45404,
-    "note": "Under trees, so the space can’t be seen from the air: pull right off the road where there is room, clear of the trail.",
+    "name": "Chaelundi Road at the trail",
+    "lat": -29.86679,
+    "lng": 152.45419,
+    "note": "Roadside parking. Pull right off the road and leave trails and gates clear.",
     "nightGate": {
       "status": "none"
     },
     "roadIn": {
       "level": "unsealed",
       "normalCar": "not-confirmed",
-      "dirtKm": 39,
+      "dirtKm": 37,
       "source": {
         "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
         "title": "NSW Government road map: road surface",
@@ -53,7 +53,7 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-29.874&lng=152.453&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-29.875&lng=152.451&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-31"
     },
@@ -107,14 +107,19 @@
           "speciesId": "perons-tree-frog",
           "group": "frogs",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
         }
       ]
     }
   ],
   "difficulty": {
     "level": "hard",
-    "distanceKm": 4.3,
-    "ascentM": 239,
+    "distanceKm": 4.2,
+    "ascentM": 245,
     "surface": "Dirt trail"
   },
   "howTo": [
