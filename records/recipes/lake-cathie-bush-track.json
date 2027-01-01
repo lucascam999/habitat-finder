@@ -1,0 +1,30 @@
+{
+    "spotId": "lake-cathie-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bush track at Lake Cathie",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.84629,
+            -31.56611
+          ],
+          [
+            152.84785,
+            -31.56687
+          ],
+          [
+            152.84797,
+            -31.56695
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

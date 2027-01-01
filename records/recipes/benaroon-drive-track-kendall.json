@@ -1,0 +1,30 @@
+{
+    "spotId": "benaroon-drive-track-kendall",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kendall Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.688547,
+            -31.641208
+          ],
+          [
+            152.687252,
+            -31.647599
+          ],
+          [
+            152.683427,
+            -31.650259
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Kendall State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
