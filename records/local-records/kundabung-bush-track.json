@@ -1,0 +1,29 @@
+{
+  "id": "kundabung-bush-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 4,
+  "species": [
+    {
+      "id": "bandy-bandy",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "brown-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "stephens-banded-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.242&lng=152.81&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
