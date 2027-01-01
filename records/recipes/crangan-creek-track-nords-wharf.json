@@ -1,58 +1,126 @@
 {
-    "spotId": "crangan-creek-track-nords-wharf",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Awabakal Drive",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.610206,
-            -33.143281
-          ],
-          [
-            151.610776,
-            -33.144357
-          ],
-          [
-            151.611105,
-            -33.145699
-          ],
-          [
-            151.611868,
-            -33.14945
-          ],
-          [
-            151.605504,
-            -33.155395
-          ],
-          [
-            151.60404,
-            -33.155292
-          ],
-          [
-            151.603265,
-            -33.154195
-          ],
-          [
-            151.602623,
-            -33.153102
-          ],
-          [
-            151.601818,
-            -33.15197
-          ],
-          [
-            151.601954,
-            -33.150731
-          ]
+  "spotId": "crangan-creek-track-nords-wharf",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Awabakal Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.610206,
+          -33.143281
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.610776,
+          -33.144357
+        ],
+        [
+          151.611105,
+          -33.145699
+        ],
+        [
+          151.611868,
+          -33.14945
+        ],
+        [
+          151.605504,
+          -33.155395
+        ],
+        [
+          151.60404,
+          -33.155292
+        ],
+        [
+          151.603265,
+          -33.154195
+        ],
+        [
+          151.602623,
+          -33.153102
+        ],
+        [
+          151.601818,
+          -33.15197
+        ],
+        [
+          151.601954,
+          -33.150731
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.61021,
+          -33.14328
+        ],
+        [
+          151.6109,
+          -33.14503
+        ],
+        [
+          151.61175,
+          -33.14661
+        ],
+        [
+          151.61203,
+          -33.14888
+        ],
+        [
+          151.61196,
+          -33.15055
+        ],
+        [
+          151.6109,
+          -33.15204
+        ],
+        [
+          151.60629,
+          -33.15496
+        ],
+        [
+          151.60426,
+          -33.15533
+        ],
+        [
+          151.60311,
+          -33.15353
+        ],
+        [
+          151.60182,
+          -33.15197
+        ],
+        [
+          151.60195,
+          -33.15073
+        ],
+        [
+          151.600738,
+          -33.14898
+        ],
+        [
+          151.599011,
+          -33.147706
+        ],
+        [
+          151.598372,
+          -33.146735
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

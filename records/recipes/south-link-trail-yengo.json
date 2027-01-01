@@ -1,41 +1,132 @@
 {
-    "spotId": "south-link-trail-yengo",
-    "options": [
-      {
-        "id": "track",
-        "label": "South Link Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From the junction with Howes Trail east along the South Link Trail through ridge woodland and heath, and back the same way.",
-        "waypoints": [
-          [
-            150.87878,
-            -32.88936
-          ],
-          [
-            150.88412,
-            -32.89006
-          ],
-          [
-            150.88839,
-            -32.88795
-          ],
-          [
-            150.89305,
-            -32.8824
-          ],
-          [
-            150.9015,
-            -32.87983
-          ],
-          [
-            150.90602,
-            -32.87813
-          ]
+  "spotId": "south-link-trail-yengo",
+  "options": [
+    {
+      "id": "track",
+      "label": "South Link Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the junction with Howes Trail east along the South Link Trail through ridge woodland and heath, and back the same way.",
+      "waypoints": [
+        [
+          150.87878,
+          -32.88936
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.88412,
+          -32.89006
+        ],
+        [
+          150.88839,
+          -32.88795
+        ],
+        [
+          150.89305,
+          -32.8824
+        ],
+        [
+          150.9015,
+          -32.87983
+        ],
+        [
+          150.90602,
+          -32.87813
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along South Link Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.87878,
+          -32.88936
+        ],
+        [
+          150.88051,
+          -32.89055
+        ],
+        [
+          150.88325,
+          -32.89011
+        ],
+        [
+          150.88594,
+          -32.88879
+        ],
+        [
+          150.88839,
+          -32.88795
+        ],
+        [
+          150.89236,
+          -32.88647
+        ],
+        [
+          150.89327,
+          -32.8848
+        ],
+        [
+          150.89305,
+          -32.8824
+        ],
+        [
+          150.89509,
+          -32.88181
+        ],
+        [
+          150.8981,
+          -32.88215
+        ],
+        [
+          150.90006,
+          -32.88085
+        ],
+        [
+          150.90263,
+          -32.87901
+        ],
+        [
+          150.90431,
+          -32.87853
+        ],
+        [
+          150.90602,
+          -32.87813
+        ],
+        [
+          150.90812,
+          -32.875881
+        ],
+        [
+          150.906992,
+          -32.873894
+        ],
+        [
+          150.907023,
+          -32.871904
+        ],
+        [
+          150.90636,
+          -32.869758
+        ],
+        [
+          150.905595,
+          -32.867958
+        ],
+        [
+          150.910239,
+          -32.865794
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

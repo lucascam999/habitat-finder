@@ -1,74 +1,150 @@
 {
-    "spotId": "owl-creek-track-belmont",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off The Shores Way",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.64442,
-            -33.02817
-          ],
-          [
-            151.64266,
-            -33.02715
-          ],
-          [
-            151.64075,
-            -33.02631
-          ],
-          [
-            151.63899,
-            -33.02697
-          ],
-          [
-            151.63707,
-            -33.02726
-          ],
-          [
-            151.63702,
-            -33.02622
-          ],
-          [
-            151.637,
-            -33.02472
-          ],
-          [
-            151.63624,
-            -33.02349
-          ],
-          [
-            151.63461,
-            -33.02256
-          ],
-          [
-            151.63288,
-            -33.02157
-          ],
-          [
-            151.63139,
-            -33.02044
-          ],
-          [
-            151.63285,
-            -33.01975
-          ],
-          [
-            151.63437,
-            -33.01875
-          ],
-          [
-            151.63352,
-            -33.01833
-          ]
+  "spotId": "owl-creek-track-belmont",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off The Shores Way",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.64442,
+          -33.02817
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.64266,
+          -33.02715
+        ],
+        [
+          151.64075,
+          -33.02631
+        ],
+        [
+          151.63899,
+          -33.02697
+        ],
+        [
+          151.63707,
+          -33.02726
+        ],
+        [
+          151.63702,
+          -33.02622
+        ],
+        [
+          151.637,
+          -33.02472
+        ],
+        [
+          151.63624,
+          -33.02349
+        ],
+        [
+          151.63461,
+          -33.02256
+        ],
+        [
+          151.63288,
+          -33.02157
+        ],
+        [
+          151.63139,
+          -33.02044
+        ],
+        [
+          151.63285,
+          -33.01975
+        ],
+        [
+          151.63437,
+          -33.01875
+        ],
+        [
+          151.63352,
+          -33.01833
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.64448,
+          -33.0282
+        ],
+        [
+          151.64266,
+          -33.02715
+        ],
+        [
+          151.64075,
+          -33.02631
+        ],
+        [
+          151.63879,
+          -33.02703
+        ],
+        [
+          151.63712,
+          -33.02688
+        ],
+        [
+          151.63708,
+          -33.02567
+        ],
+        [
+          151.63685,
+          -33.02388
+        ],
+        [
+          151.63338,
+          -33.02187
+        ],
+        [
+          151.63155,
+          -33.02066
+        ],
+        [
+          151.63285,
+          -33.01975
+        ],
+        [
+          151.63398,
+          -33.01868
+        ],
+        [
+          151.63355,
+          -33.01832
+        ],
+        [
+          151.634955,
+          -33.017131
+        ],
+        [
+          151.636513,
+          -33.015778
+        ],
+        [
+          151.635735,
+          -33.015232
+        ],
+        [
+          151.63349,
+          -33.016499
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

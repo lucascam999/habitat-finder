@@ -1,45 +1,136 @@
 {
-    "spotId": "kowmung-river-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Kowmung River Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.05807,
-            -33.928792
-          ],
-          [
-            150.053689,
-            -33.935678
-          ],
-          [
-            150.052383,
-            -33.936388
-          ],
-          [
-            150.051492,
-            -33.93739
-          ],
-          [
-            150.049714,
-            -33.937784
-          ],
-          [
-            150.045829,
-            -33.939961
-          ],
-          [
-            150.038968,
-            -33.943023
-          ]
+  "spotId": "kowmung-river-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Kowmung River Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.05807,
+          -33.928792
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.053689,
+          -33.935678
+        ],
+        [
+          150.052383,
+          -33.936388
+        ],
+        [
+          150.051492,
+          -33.93739
+        ],
+        [
+          150.049714,
+          -33.937784
+        ],
+        [
+          150.045829,
+          -33.939961
+        ],
+        [
+          150.038968,
+          -33.943023
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Kowmung River Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.05804,
+          -33.92886
+        ],
+        [
+          150.05724,
+          -33.93095
+        ],
+        [
+          150.05582,
+          -33.93294
+        ],
+        [
+          150.05435,
+          -33.9352
+        ],
+        [
+          150.05238,
+          -33.93639
+        ],
+        [
+          150.05087,
+          -33.93762
+        ],
+        [
+          150.04884,
+          -33.93819
+        ],
+        [
+          150.04583,
+          -33.93996
+        ],
+        [
+          150.04211,
+          -33.9419
+        ],
+        [
+          150.03897,
+          -33.94302
+        ],
+        [
+          150.037297,
+          -33.944923
+        ],
+        [
+          150.034145,
+          -33.947496
+        ],
+        [
+          150.030325,
+          -33.948026
+        ],
+        [
+          150.0281,
+          -33.948327
+        ],
+        [
+          150.026406,
+          -33.94952
+        ],
+        [
+          150.02509,
+          -33.951201
+        ],
+        [
+          150.023722,
+          -33.952485
+        ],
+        [
+          150.021848,
+          -33.953421
+        ],
+        [
+          150.021533,
+          -33.955578
+        ],
+        [
+          150.021128,
+          -33.956878
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

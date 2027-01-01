@@ -1,86 +1,194 @@
 {
-    "spotId": "manus-creek-rd-track-gurnang",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Manus Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, wet forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            149.860839,
-            -34.082927
-          ],
-          [
-            149.861994,
-            -34.083707
-          ],
-          [
-            149.862218,
-            -34.084954
-          ],
-          [
-            149.861135,
-            -34.085943
-          ],
-          [
-            149.860376,
-            -34.087417
-          ],
-          [
-            149.859667,
-            -34.088231
-          ],
-          [
-            149.859194,
-            -34.090674
-          ],
-          [
-            149.858548,
-            -34.09094
-          ],
-          [
-            149.857791,
-            -34.089939
-          ],
-          [
-            149.856366,
-            -34.089174
-          ],
-          [
-            149.854902,
-            -34.08871
-          ],
-          [
-            149.853497,
-            -34.0881
-          ],
-          [
-            149.852092,
-            -34.087595
-          ],
-          [
-            149.850686,
-            -34.087115
-          ],
-          [
-            149.850284,
-            -34.086366
-          ],
-          [
-            149.850785,
-            -34.085186
-          ],
-          [
-            149.851414,
-            -34.084136
-          ]
+  "spotId": "manus-creek-rd-track-gurnang",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Manus Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, wet forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.860839,
+          -34.082927
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Gurnang State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.861994,
+          -34.083707
+        ],
+        [
+          149.862218,
+          -34.084954
+        ],
+        [
+          149.861135,
+          -34.085943
+        ],
+        [
+          149.860376,
+          -34.087417
+        ],
+        [
+          149.859667,
+          -34.088231
+        ],
+        [
+          149.859194,
+          -34.090674
+        ],
+        [
+          149.858548,
+          -34.09094
+        ],
+        [
+          149.857791,
+          -34.089939
+        ],
+        [
+          149.856366,
+          -34.089174
+        ],
+        [
+          149.854902,
+          -34.08871
+        ],
+        [
+          149.853497,
+          -34.0881
+        ],
+        [
+          149.852092,
+          -34.087595
+        ],
+        [
+          149.850686,
+          -34.087115
+        ],
+        [
+          149.850284,
+          -34.086366
+        ],
+        [
+          149.850785,
+          -34.085186
+        ],
+        [
+          149.851414,
+          -34.084136
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Gurnang State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.86084,
+          -34.08293
+        ],
+        [
+          149.86232,
+          -34.08438
+        ],
+        [
+          149.86077,
+          -34.08615
+        ],
+        [
+          149.85944,
+          -34.08845
+        ],
+        [
+          149.85936,
+          -34.09046
+        ],
+        [
+          149.85844,
+          -34.09018
+        ],
+        [
+          149.85666,
+          -34.08929
+        ],
+        [
+          149.85428,
+          -34.08845
+        ],
+        [
+          149.85209,
+          -34.0876
+        ],
+        [
+          149.85007,
+          -34.0871
+        ],
+        [
+          149.85079,
+          -34.08519
+        ],
+        [
+          149.85141,
+          -34.08414
+        ],
+        [
+          149.850745,
+          -34.082435
+        ],
+        [
+          149.850932,
+          -34.080661
+        ],
+        [
+          149.850156,
+          -34.079277
+        ],
+        [
+          149.849488,
+          -34.077519
+        ],
+        [
+          149.848476,
+          -34.075891
+        ],
+        [
+          149.8471,
+          -34.074434
+        ],
+        [
+          149.846127,
+          -34.072945
+        ],
+        [
+          149.845066,
+          -34.07117
+        ],
+        [
+          149.843061,
+          -34.070332
+        ],
+        [
+          149.843385,
+          -34.0685
+        ],
+        [
+          149.84536,
+          -34.068028
+        ],
+        [
+          149.846697,
+          -34.067524
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Gurnang State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

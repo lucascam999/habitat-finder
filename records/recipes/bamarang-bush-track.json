@@ -1,69 +1,169 @@
 {
-    "spotId": "bamarang-bush-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Yalwal Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.53407,
-            -34.89436
-          ],
-          [
-            150.53359,
-            -34.89607
-          ],
-          [
-            150.53307,
-            -34.89788
-          ],
-          [
-            150.53186,
-            -34.89951
-          ],
-          [
-            150.53109,
-            -34.90125
-          ],
-          [
-            150.53044,
-            -34.90276
-          ],
-          [
-            150.53002,
-            -34.90462
-          ],
-          [
-            150.52959,
-            -34.9062
-          ],
-          [
-            150.52836,
-            -34.9078
-          ],
-          [
-            150.52744,
-            -34.9093
-          ],
-          [
-            150.52746,
-            -34.91108
-          ],
-          [
-            150.52594,
-            -34.91218
-          ],
-          [
-            150.52739,
-            -34.91276
-          ]
+  "spotId": "bamarang-bush-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Yalwal Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.53407,
+          -34.89436
         ],
-        "return": "same-way",
-        "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.53359,
+          -34.89607
+        ],
+        [
+          150.53307,
+          -34.89788
+        ],
+        [
+          150.53186,
+          -34.89951
+        ],
+        [
+          150.53109,
+          -34.90125
+        ],
+        [
+          150.53044,
+          -34.90276
+        ],
+        [
+          150.53002,
+          -34.90462
+        ],
+        [
+          150.52959,
+          -34.9062
+        ],
+        [
+          150.52836,
+          -34.9078
+        ],
+        [
+          150.52744,
+          -34.9093
+        ],
+        [
+          150.52746,
+          -34.91108
+        ],
+        [
+          150.52594,
+          -34.91218
+        ],
+        [
+          150.52739,
+          -34.91276
+        ]
+      ],
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.53409,
+          -34.89439
+        ],
+        [
+          150.53351,
+          -34.89667
+        ],
+        [
+          150.53192,
+          -34.89922
+        ],
+        [
+          150.53085,
+          -34.90122
+        ],
+        [
+          150.53016,
+          -34.90309
+        ],
+        [
+          150.52998,
+          -34.90497
+        ],
+        [
+          150.52927,
+          -34.90679
+        ],
+        [
+          150.52802,
+          -34.90834
+        ],
+        [
+          150.52762,
+          -34.91016
+        ],
+        [
+          150.52652,
+          -34.91191
+        ],
+        [
+          150.52739,
+          -34.91276
+        ],
+        [
+          150.530216,
+          -34.913107
+        ],
+        [
+          150.533078,
+          -34.913451
+        ],
+        [
+          150.534198,
+          -34.912433
+        ],
+        [
+          150.534509,
+          -34.910564
+        ],
+        [
+          150.534929,
+          -34.908278
+        ],
+        [
+          150.535135,
+          -34.906262
+        ],
+        [
+          150.535428,
+          -34.903819
+        ],
+        [
+          150.535629,
+          -34.901848
+        ],
+        [
+          150.535974,
+          -34.899994
+        ],
+        [
+          150.536848,
+          -34.898307
+        ],
+        [
+          150.538363,
+          -34.897726
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

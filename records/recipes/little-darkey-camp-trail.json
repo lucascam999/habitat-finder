@@ -1,78 +1,186 @@
 {
-    "spotId": "little-darkey-camp-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Little Darkey Camp Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.91808,
-            -32.77688
-          ],
-          [
-            150.91822,
-            -32.77843
-          ],
-          [
-            150.91942,
-            -32.77952
-          ],
-          [
-            150.9209,
-            -32.78048
-          ],
-          [
-            150.92067,
-            -32.77909
-          ],
-          [
-            150.92019,
-            -32.77747
-          ],
-          [
-            150.92144,
-            -32.77732
-          ],
-          [
-            150.92223,
-            -32.77875
-          ],
-          [
-            150.92341,
-            -32.78008
-          ],
-          [
-            150.92348,
-            -32.78177
-          ],
-          [
-            150.92313,
-            -32.78348
-          ],
-          [
-            150.92346,
-            -32.78505
-          ],
-          [
-            150.92528,
-            -32.78527
-          ],
-          [
-            150.92721,
-            -32.78563
-          ],
-          [
-            150.92741,
-            -32.78552
-          ]
+  "spotId": "little-darkey-camp-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Little Darkey Camp Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.91808,
+          -32.77688
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as Crown land and public infrastructure land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.91822,
+          -32.77843
+        ],
+        [
+          150.91942,
+          -32.77952
+        ],
+        [
+          150.9209,
+          -32.78048
+        ],
+        [
+          150.92067,
+          -32.77909
+        ],
+        [
+          150.92019,
+          -32.77747
+        ],
+        [
+          150.92144,
+          -32.77732
+        ],
+        [
+          150.92223,
+          -32.77875
+        ],
+        [
+          150.92341,
+          -32.78008
+        ],
+        [
+          150.92348,
+          -32.78177
+        ],
+        [
+          150.92313,
+          -32.78348
+        ],
+        [
+          150.92346,
+          -32.78505
+        ],
+        [
+          150.92528,
+          -32.78527
+        ],
+        [
+          150.92721,
+          -32.78563
+        ],
+        [
+          150.92741,
+          -32.78552
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and public infrastructure land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Old Bulga Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.91808,
+          -32.77688
+        ],
+        [
+          150.91877,
+          -32.77849
+        ],
+        [
+          150.92025,
+          -32.78039
+        ],
+        [
+          150.92081,
+          -32.77934
+        ],
+        [
+          150.92022,
+          -32.77721
+        ],
+        [
+          150.92203,
+          -32.77804
+        ],
+        [
+          150.92315,
+          -32.77974
+        ],
+        [
+          150.92349,
+          -32.78153
+        ],
+        [
+          150.92305,
+          -32.7837
+        ],
+        [
+          150.92384,
+          -32.78526
+        ],
+        [
+          150.92619,
+          -32.78553
+        ],
+        [
+          150.92741,
+          -32.78552
+        ],
+        [
+          150.929056,
+          -32.783496
+        ],
+        [
+          150.929377,
+          -32.78167
+        ],
+        [
+          150.930856,
+          -32.780251
+        ],
+        [
+          150.931205,
+          -32.778155
+        ],
+        [
+          150.933035,
+          -32.776865
+        ],
+        [
+          150.933994,
+          -32.775121
+        ],
+        [
+          150.934377,
+          -32.773656
+        ],
+        [
+          150.936382,
+          -32.773055
+        ],
+        [
+          150.935824,
+          -32.772439
+        ],
+        [
+          150.934116,
+          -32.772058
+        ],
+        [
+          150.935284,
+          -32.770387
+        ],
+        [
+          150.936103,
+          -32.769537
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and public infrastructure land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

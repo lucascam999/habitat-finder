@@ -1,62 +1,142 @@
 {
-    "spotId": "yetholme-bush-track-4",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Gulf Boundary Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.790644,
-            -33.421138
-          ],
-          [
-            149.789261,
-            -33.42171
-          ],
-          [
-            149.788402,
-            -33.422597
-          ],
-          [
-            149.787072,
-            -33.423654
-          ],
-          [
-            149.784894,
-            -33.426859
-          ],
-          [
-            149.7841,
-            -33.427978
-          ],
-          [
-            149.783907,
-            -33.429268
-          ],
-          [
-            149.783006,
-            -33.433127
-          ],
-          [
-            149.781407,
-            -33.435249
-          ],
-          [
-            149.779251,
-            -33.437174
-          ],
-          [
-            149.781067,
-            -33.437239
-          ]
+  "spotId": "yetholme-bush-track-4",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Gulf Boundary Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.790644,
+          -33.421138
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.789261,
+          -33.42171
+        ],
+        [
+          149.788402,
+          -33.422597
+        ],
+        [
+          149.787072,
+          -33.423654
+        ],
+        [
+          149.784894,
+          -33.426859
+        ],
+        [
+          149.7841,
+          -33.427978
+        ],
+        [
+          149.783907,
+          -33.429268
+        ],
+        [
+          149.783006,
+          -33.433127
+        ],
+        [
+          149.781407,
+          -33.435249
+        ],
+        [
+          149.779251,
+          -33.437174
+        ],
+        [
+          149.781067,
+          -33.437239
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.79064,
+          -33.42114
+        ],
+        [
+          149.78846,
+          -33.42245
+        ],
+        [
+          149.78691,
+          -33.4237
+        ],
+        [
+          149.78562,
+          -33.42603
+        ],
+        [
+          149.78444,
+          -33.42766
+        ],
+        [
+          149.78391,
+          -33.42954
+        ],
+        [
+          149.78341,
+          -33.43154
+        ],
+        [
+          149.78289,
+          -33.43344
+        ],
+        [
+          149.78141,
+          -33.43525
+        ],
+        [
+          149.78018,
+          -33.43687
+        ],
+        [
+          149.77988,
+          -33.43769
+        ],
+        [
+          149.78107,
+          -33.43724
+        ],
+        [
+          149.781796,
+          -33.438662
+        ],
+        [
+          149.781989,
+          -33.440309
+        ],
+        [
+          149.784178,
+          -33.439978
+        ],
+        [
+          149.785369,
+          -33.441634
+        ],
+        [
+          149.786195,
+          -33.442037
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

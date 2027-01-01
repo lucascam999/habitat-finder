@@ -1,54 +1,142 @@
 {
-    "spotId": "gurnang-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Sheepstation Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.956793,
-            -33.91166
-          ],
-          [
-            149.953618,
-            -33.912115
-          ],
-          [
-            149.951193,
-            -33.911162
-          ],
-          [
-            149.950463,
-            -33.909043
-          ],
-          [
-            149.949154,
-            -33.909711
-          ],
-          [
-            149.945474,
-            -33.910218
-          ],
-          [
-            149.941912,
-            -33.911696
-          ],
-          [
-            149.940821,
-            -33.911038
-          ],
-          [
-            149.939426,
-            -33.909101
-          ]
+  "spotId": "gurnang-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Sheepstation Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.956793,
+          -33.91166
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Gurnang State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.953618,
+          -33.912115
+        ],
+        [
+          149.951193,
+          -33.911162
+        ],
+        [
+          149.950463,
+          -33.909043
+        ],
+        [
+          149.949154,
+          -33.909711
+        ],
+        [
+          149.945474,
+          -33.910218
+        ],
+        [
+          149.941912,
+          -33.911696
+        ],
+        [
+          149.940821,
+          -33.911038
+        ],
+        [
+          149.939426,
+          -33.909101
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Gurnang State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.95679,
+          -33.91166
+        ],
+        [
+          149.95448,
+          -33.91205
+        ],
+        [
+          149.95168,
+          -33.91195
+        ],
+        [
+          149.9508,
+          -33.90903
+        ],
+        [
+          149.94868,
+          -33.90965
+        ],
+        [
+          149.94797,
+          -33.91136
+        ],
+        [
+          149.94617,
+          -33.91082
+        ],
+        [
+          149.94468,
+          -33.91146
+        ],
+        [
+          149.94257,
+          -33.91204
+        ],
+        [
+          149.94082,
+          -33.91104
+        ],
+        [
+          149.93994,
+          -33.90929
+        ],
+        [
+          149.93943,
+          -33.9091
+        ],
+        [
+          149.937559,
+          -33.910546
+        ],
+        [
+          149.937626,
+          -33.912063
+        ],
+        [
+          149.936803,
+          -33.914131
+        ],
+        [
+          149.935813,
+          -33.915751
+        ],
+        [
+          149.932345,
+          -33.918071
+        ],
+        [
+          149.942485,
+          -33.919611
+        ],
+        [
+          149.943163,
+          -33.91782
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Gurnang State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,86 +1,154 @@
 {
-    "spotId": "tiembula-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Tiembula Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.569486,
-            -33.15015
-          ],
-          [
-            151.569646,
-            -33.151347
-          ],
-          [
-            151.570574,
-            -33.152434
-          ],
-          [
-            151.571534,
-            -33.153519
-          ],
-          [
-            151.572423,
-            -33.154525
-          ],
-          [
-            151.573301,
-            -33.155585
-          ],
-          [
-            151.574407,
-            -33.156245
-          ],
-          [
-            151.575487,
-            -33.157179
-          ],
-          [
-            151.576632,
-            -33.158142
-          ],
-          [
-            151.57721,
-            -33.15901
-          ],
-          [
-            151.578735,
-            -33.159332
-          ],
-          [
-            151.579282,
-            -33.15824
-          ],
-          [
-            151.578721,
-            -33.156895
-          ],
-          [
-            151.577884,
-            -33.155951
-          ],
-          [
-            151.576747,
-            -33.15506
-          ],
-          [
-            151.575518,
-            -33.154258
-          ],
-          [
-            151.574314,
-            -33.153379
-          ]
+  "spotId": "tiembula-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Tiembula Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.569486,
+          -33.15015
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "own look on the NSW aerial photo: open track or path from the road into the bush; owner of the first lot not shown on open maps, said in the caution"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.569646,
+          -33.151347
+        ],
+        [
+          151.570574,
+          -33.152434
+        ],
+        [
+          151.571534,
+          -33.153519
+        ],
+        [
+          151.572423,
+          -33.154525
+        ],
+        [
+          151.573301,
+          -33.155585
+        ],
+        [
+          151.574407,
+          -33.156245
+        ],
+        [
+          151.575487,
+          -33.157179
+        ],
+        [
+          151.576632,
+          -33.158142
+        ],
+        [
+          151.57721,
+          -33.15901
+        ],
+        [
+          151.578735,
+          -33.159332
+        ],
+        [
+          151.579282,
+          -33.15824
+        ],
+        [
+          151.578721,
+          -33.156895
+        ],
+        [
+          151.577884,
+          -33.155951
+        ],
+        [
+          151.576747,
+          -33.15506
+        ],
+        [
+          151.575518,
+          -33.154258
+        ],
+        [
+          151.574314,
+          -33.153379
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "own look on the NSW aerial photo: open track or path from the road into the bush; owner of the first lot not shown on open maps, said in the caution"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.56948,
+          -33.15018
+        ],
+        [
+          151.57109,
+          -33.15299
+        ],
+        [
+          151.57242,
+          -33.15452
+        ],
+        [
+          151.57388,
+          -33.15575
+        ],
+        [
+          151.57568,
+          -33.15736
+        ],
+        [
+          151.57702,
+          -33.1589
+        ],
+        [
+          151.5789,
+          -33.15924
+        ],
+        [
+          151.57884,
+          -33.15724
+        ],
+        [
+          151.5775,
+          -33.15582
+        ],
+        [
+          151.57541,
+          -33.1542
+        ],
+        [
+          151.57431,
+          -33.15338
+        ],
+        [
+          151.572669,
+          -33.152112
+        ],
+        [
+          151.573168,
+          -33.1505
+        ],
+        [
+          151.574345,
+          -33.14897
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "own look on the NSW aerial photo: open track or path from the road into the bush; owner of the first lot not shown on open maps, said in the caution"
+    }
+  ],
+  "noBestHabitat": true
+}

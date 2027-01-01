@@ -1,66 +1,150 @@
 {
-    "spotId": "bayswood-firetrail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bayswood Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            150.6584,
-            -35.06953
-          ],
-          [
-            150.6595,
-            -35.06807
-          ],
-          [
-            150.6598,
-            -35.0667
-          ],
-          [
-            150.65847,
-            -35.0657
-          ],
-          [
-            150.65711,
-            -35.06531
-          ],
-          [
-            150.65513,
-            -35.06553
-          ],
-          [
-            150.65321,
-            -35.06484
-          ],
-          [
-            150.65154,
-            -35.06528
-          ],
-          [
-            150.64986,
-            -35.06612
-          ],
-          [
-            150.64667,
-            -35.06438
-          ],
-          [
-            150.64531,
-            -35.06308
-          ],
-          [
-            150.64189,
-            -35.06311
-          ]
+  "spotId": "bayswood-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bayswood Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          150.6584,
+          -35.06953
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as conservation land and public infrastructure land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.6595,
+          -35.06807
+        ],
+        [
+          150.6598,
+          -35.0667
+        ],
+        [
+          150.65847,
+          -35.0657
+        ],
+        [
+          150.65711,
+          -35.06531
+        ],
+        [
+          150.65513,
+          -35.06553
+        ],
+        [
+          150.65321,
+          -35.06484
+        ],
+        [
+          150.65154,
+          -35.06528
+        ],
+        [
+          150.64986,
+          -35.06612
+        ],
+        [
+          150.64667,
+          -35.06438
+        ],
+        [
+          150.64531,
+          -35.06308
+        ],
+        [
+          150.64189,
+          -35.06311
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land and public infrastructure land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Parnell Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.6584,
+          -35.06953
+        ],
+        [
+          150.66021,
+          -35.06747
+        ],
+        [
+          150.65871,
+          -35.06625
+        ],
+        [
+          150.65757,
+          -35.06497
+        ],
+        [
+          150.65556,
+          -35.0658
+        ],
+        [
+          150.65371,
+          -35.06481
+        ],
+        [
+          150.65154,
+          -35.06528
+        ],
+        [
+          150.64955,
+          -35.06627
+        ],
+        [
+          150.64755,
+          -35.06503
+        ],
+        [
+          150.64502,
+          -35.06282
+        ],
+        [
+          150.64281,
+          -35.06274
+        ],
+        [
+          150.6416,
+          -35.06332
+        ],
+        [
+          150.639498,
+          -35.065273
+        ],
+        [
+          150.637448,
+          -35.066198
+        ],
+        [
+          150.634998,
+          -35.066794
+        ],
+        [
+          150.631955,
+          -35.067124
+        ],
+        [
+          150.629909,
+          -35.067799
+        ],
+        [
+          150.626747,
+          -35.067432
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as conservation land and public infrastructure land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

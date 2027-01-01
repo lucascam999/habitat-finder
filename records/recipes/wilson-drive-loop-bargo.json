@@ -1,77 +1,148 @@
 {
-    "spotId": "wilson-drive-loop-bargo",
-    "options": [
-      {
-        "id": "track",
-        "label": "Fire trail off Wilson Drive",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From Wilson Drive west into the conservation area along the fire trail, then south along the ridge, and back the same way.",
-        "waypoints": [
-          [
-            150.523,
-            -34.27517
-          ],
-          [
-            150.52258,
-            -34.2764
-          ],
-          [
-            150.52007,
-            -34.27696
-          ],
-          [
-            150.51855,
-            -34.27577
-          ],
-          [
-            150.51722,
-            -34.27485
-          ],
-          [
-            150.516,
-            -34.27601
-          ],
-          [
-            150.51585,
-            -34.27766
-          ],
-          [
-            150.51534,
-            -34.28017
-          ],
-          [
-            150.5157,
-            -34.28278
-          ],
-          [
-            150.51736,
-            -34.28361
-          ],
-          [
-            150.51764,
-            -34.28361
-          ],
-          [
-            150.5185,
-            -34.28304
-          ],
-          [
-            150.51954,
-            -34.28301
-          ],
-          [
-            150.52106,
-            -34.28224
-          ],
-          [
-            150.52122,
-            -34.28283
-          ]
+  "spotId": "wilson-drive-loop-bargo",
+  "options": [
+    {
+      "id": "track",
+      "label": "Fire trail off Wilson Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Wilson Drive west into the conservation area along the fire trail, then south along the ridge, and back the same way.",
+      "waypoints": [
+        [
+          150.523,
+          -34.27517
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.52258,
+          -34.2764
+        ],
+        [
+          150.52007,
+          -34.27696
+        ],
+        [
+          150.51855,
+          -34.27577
+        ],
+        [
+          150.51722,
+          -34.27485
+        ],
+        [
+          150.516,
+          -34.27601
+        ],
+        [
+          150.51585,
+          -34.27766
+        ],
+        [
+          150.51534,
+          -34.28017
+        ],
+        [
+          150.5157,
+          -34.28278
+        ],
+        [
+          150.51736,
+          -34.28361
+        ],
+        [
+          150.51764,
+          -34.28361
+        ],
+        [
+          150.5185,
+          -34.28304
+        ],
+        [
+          150.51954,
+          -34.28301
+        ],
+        [
+          150.52106,
+          -34.28224
+        ],
+        [
+          150.52122,
+          -34.28283
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.52295,
+          -34.27519
+        ],
+        [
+          150.52193,
+          -34.27688
+        ],
+        [
+          150.51986,
+          -34.27683
+        ],
+        [
+          150.518,
+          -34.27567
+        ],
+        [
+          150.51649,
+          -34.2748
+        ],
+        [
+          150.51601,
+          -34.27651
+        ],
+        [
+          150.5156,
+          -34.2783
+        ],
+        [
+          150.51534,
+          -34.281
+        ],
+        [
+          150.5157,
+          -34.28278
+        ],
+        [
+          150.51754,
+          -34.28369
+        ],
+        [
+          150.51971,
+          -34.28301
+        ],
+        [
+          150.5213,
+          -34.28259
+        ],
+        [
+          150.523086,
+          -34.282783
+        ],
+        [
+          150.524158,
+          -34.28142
+        ],
+        [
+          150.525142,
+          -34.281181
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

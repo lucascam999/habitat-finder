@@ -1,45 +1,100 @@
 {
-    "spotId": "abermain-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Abermain Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.42987,
-            -32.799728
-          ],
-          [
-            151.429032,
-            -32.798962
-          ],
-          [
-            151.422504,
-            -32.797361
-          ],
-          [
-            151.41933,
-            -32.802042
-          ],
-          [
-            151.417831,
-            -32.801736
-          ],
-          [
-            151.413115,
-            -32.8018
-          ],
-          [
-            151.413215,
-            -32.798383
-          ]
+  "spotId": "abermain-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Abermain Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.42987,
+          -32.799728
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.429032,
+          -32.798962
+        ],
+        [
+          151.422504,
+          -32.797361
+        ],
+        [
+          151.41933,
+          -32.802042
+        ],
+        [
+          151.417831,
+          -32.801736
+        ],
+        [
+          151.413115,
+          -32.8018
+        ],
+        [
+          151.413215,
+          -32.798383
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.42987,
+          -32.79973
+        ],
+        [
+          151.42804,
+          -32.79895
+        ],
+        [
+          151.42556,
+          -32.79829
+        ],
+        [
+          151.4228,
+          -32.79661
+        ],
+        [
+          151.42055,
+          -32.80019
+        ],
+        [
+          151.4198,
+          -32.80211
+        ],
+        [
+          151.4167,
+          -32.80154
+        ],
+        [
+          151.41312,
+          -32.8018
+        ],
+        [
+          151.41297,
+          -32.79989
+        ],
+        [
+          151.41322,
+          -32.79838
+        ],
+        [
+          151.408521,
+          -32.796777
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

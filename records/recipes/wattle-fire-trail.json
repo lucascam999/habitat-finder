@@ -1,73 +1,173 @@
 {
-    "spotId": "wattle-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Wattle Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.45528,
-            -34.93889
-          ],
-          [
-            150.45705,
-            -34.93959
-          ],
-          [
-            150.45639,
-            -34.94094
-          ],
-          [
-            150.45521,
-            -34.94245
-          ],
-          [
-            150.4553,
-            -34.94352
-          ],
-          [
-            150.45728,
-            -34.94392
-          ],
-          [
-            150.45918,
-            -34.94448
-          ],
-          [
-            150.46092,
-            -34.9456
-          ],
-          [
-            150.46258,
-            -34.94644
-          ],
-          [
-            150.46464,
-            -34.94691
-          ],
-          [
-            150.46663,
-            -34.94709
-          ],
-          [
-            150.46842,
-            -34.94779
-          ],
-          [
-            150.47066,
-            -34.94795
-          ],
-          [
-            150.47253,
-            -34.94795
-          ]
+  "spotId": "wattle-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wattle Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.45528,
+          -34.93889
         ],
-        "return": "same-way",
-        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.45705,
+          -34.93959
+        ],
+        [
+          150.45639,
+          -34.94094
+        ],
+        [
+          150.45521,
+          -34.94245
+        ],
+        [
+          150.4553,
+          -34.94352
+        ],
+        [
+          150.45728,
+          -34.94392
+        ],
+        [
+          150.45918,
+          -34.94448
+        ],
+        [
+          150.46092,
+          -34.9456
+        ],
+        [
+          150.46258,
+          -34.94644
+        ],
+        [
+          150.46464,
+          -34.94691
+        ],
+        [
+          150.46663,
+          -34.94709
+        ],
+        [
+          150.46842,
+          -34.94779
+        ],
+        [
+          150.47066,
+          -34.94795
+        ],
+        [
+          150.47253,
+          -34.94795
+        ]
+      ],
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Yerriyong Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.45527,
+          -34.93888
+        ],
+        [
+          150.45694,
+          -34.93995
+        ],
+        [
+          150.4555,
+          -34.94192
+        ],
+        [
+          150.45787,
+          -34.94399
+        ],
+        [
+          150.4603,
+          -34.9448
+        ],
+        [
+          150.4621,
+          -34.94632
+        ],
+        [
+          150.46388,
+          -34.94719
+        ],
+        [
+          150.46613,
+          -34.94738
+        ],
+        [
+          150.46832,
+          -34.94788
+        ],
+        [
+          150.47128,
+          -34.9479
+        ],
+        [
+          150.47247,
+          -34.9479
+        ],
+        [
+          150.47504,
+          -34.948403
+        ],
+        [
+          150.477765,
+          -34.949027
+        ],
+        [
+          150.4789,
+          -34.950662
+        ],
+        [
+          150.480768,
+          -34.951733
+        ],
+        [
+          150.481764,
+          -34.953361
+        ],
+        [
+          150.483577,
+          -34.953352
+        ],
+        [
+          150.484181,
+          -34.951649
+        ],
+        [
+          150.485723,
+          -34.950112
+        ],
+        [
+          150.487955,
+          -34.949776
+        ],
+        [
+          150.490114,
+          -34.94945
+        ],
+        [
+          150.491224,
+          -34.950338
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

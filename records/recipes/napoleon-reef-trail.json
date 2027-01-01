@@ -1,74 +1,178 @@
 {
-    "spotId": "napoleon-reef-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Napoleon Reef Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            149.781181,
-            -33.410689
-          ],
-          [
-            149.781161,
-            -33.408008
-          ],
-          [
-            149.781338,
-            -33.406544
-          ],
-          [
-            149.782158,
-            -33.405415
-          ],
-          [
-            149.781168,
-            -33.404157
-          ],
-          [
-            149.779773,
-            -33.403396
-          ],
-          [
-            149.778646,
-            -33.402758
-          ],
-          [
-            149.777101,
-            -33.402811
-          ],
-          [
-            149.773754,
-            -33.402086
-          ],
-          [
-            149.770803,
-            -33.400966
-          ],
-          [
-            149.769205,
-            -33.400599
-          ],
-          [
-            149.767681,
-            -33.400769
-          ],
-          [
-            149.766297,
-            -33.401154
-          ],
-          [
-            149.76751,
-            -33.401978
-          ]
+  "spotId": "napoleon-reef-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Napoleon Reef Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.781181,
+          -33.410689
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.781161,
+          -33.408008
+        ],
+        [
+          149.781338,
+          -33.406544
+        ],
+        [
+          149.782158,
+          -33.405415
+        ],
+        [
+          149.781168,
+          -33.404157
+        ],
+        [
+          149.779773,
+          -33.403396
+        ],
+        [
+          149.778646,
+          -33.402758
+        ],
+        [
+          149.777101,
+          -33.402811
+        ],
+        [
+          149.773754,
+          -33.402086
+        ],
+        [
+          149.770803,
+          -33.400966
+        ],
+        [
+          149.769205,
+          -33.400599
+        ],
+        [
+          149.767681,
+          -33.400769
+        ],
+        [
+          149.766297,
+          -33.401154
+        ],
+        [
+          149.76751,
+          -33.401978
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Napoleon Reef Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.78118,
+          -33.41069
+        ],
+        [
+          149.78116,
+          -33.40801
+        ],
+        [
+          149.78216,
+          -33.40541
+        ],
+        [
+          149.78014,
+          -33.40375
+        ],
+        [
+          149.77838,
+          -33.40269
+        ],
+        [
+          149.77463,
+          -33.40223
+        ],
+        [
+          149.77252,
+          -33.40177
+        ],
+        [
+          149.77055,
+          -33.40095
+        ],
+        [
+          149.76827,
+          -33.40063
+        ],
+        [
+          149.7663,
+          -33.40115
+        ],
+        [
+          149.76751,
+          -33.40198
+        ],
+        [
+          149.768411,
+          -33.403537
+        ],
+        [
+          149.766276,
+          -33.404307
+        ],
+        [
+          149.765847,
+          -33.406278
+        ],
+        [
+          149.765332,
+          -33.407944
+        ],
+        [
+          149.76486,
+          -33.409547
+        ],
+        [
+          149.764613,
+          -33.411517
+        ],
+        [
+          149.764431,
+          -33.413362
+        ],
+        [
+          149.765053,
+          -33.414983
+        ],
+        [
+          149.766576,
+          -33.416532
+        ],
+        [
+          149.766694,
+          -33.418233
+        ],
+        [
+          149.767123,
+          -33.419639
+        ],
+        [
+          149.76692,
+          -33.421233
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
