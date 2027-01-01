@@ -1,0 +1,42 @@
+{
+    "spotId": "brushbox-rd-track-way-way",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Brushbox Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.907136,
+            -30.828131
+          ],
+          [
+            152.907244,
+            -30.827265
+          ],
+          [
+            152.907153,
+            -30.826241
+          ],
+          [
+            152.905829,
+            -30.824713
+          ],
+          [
+            152.905007,
+            -30.824383
+          ],
+          [
+            152.904128,
+            -30.824843
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Way Way State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

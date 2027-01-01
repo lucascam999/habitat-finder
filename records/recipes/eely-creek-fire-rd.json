@@ -1,0 +1,34 @@
+{
+    "spotId": "eely-creek-fire-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Eely Creek Fire Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.220876,
+            -30.601548
+          ],
+          [
+            152.22043,
+            -30.600443
+          ],
+          [
+            152.221023,
+            -30.59351
+          ],
+          [
+            152.218834,
+            -30.592051
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

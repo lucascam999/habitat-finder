@@ -1,0 +1,38 @@
+{
+    "spotId": "styx-river-forest-track-jeogla",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Kempsey Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.193938,
+            -30.625158
+          ],
+          [
+            152.191358,
+            -30.630179
+          ],
+          [
+            152.188279,
+            -30.63912
+          ],
+          [
+            152.187249,
+            -30.640191
+          ],
+          [
+            152.184932,
+            -30.643883
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

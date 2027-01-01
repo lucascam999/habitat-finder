@@ -1,0 +1,42 @@
+{
+    "spotId": "merimbula-drive-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Merimbula Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            149.89141,
+            -36.88177
+          ],
+          [
+            149.89188,
+            -36.88071
+          ],
+          [
+            149.89375,
+            -36.87968
+          ],
+          [
+            149.89548,
+            -36.87966
+          ],
+          [
+            149.89761,
+            -36.88007
+          ],
+          [
+            149.89777,
+            -36.88021
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

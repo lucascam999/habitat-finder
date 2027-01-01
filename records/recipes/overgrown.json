@@ -1,0 +1,34 @@
+{
+    "spotId": "overgrown",
+    "options": [
+      {
+        "id": "track",
+        "label": "Overgrown",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.157438,
+            -30.566056
+          ],
+          [
+            152.157735,
+            -30.567126
+          ],
+          [
+            152.158304,
+            -30.568096
+          ],
+          [
+            152.16252,
+            -30.570183
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

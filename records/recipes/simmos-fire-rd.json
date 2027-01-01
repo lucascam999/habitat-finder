@@ -1,0 +1,34 @@
+{
+    "spotId": "simmos-fire-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Simmos Fire Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.158795,
+            -30.644191
+          ],
+          [
+            152.171244,
+            -30.646283
+          ],
+          [
+            152.172918,
+            -30.646154
+          ],
+          [
+            152.174484,
+            -30.646892
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

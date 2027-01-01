@@ -1,0 +1,30 @@
+{
+    "spotId": "dolphin-cove-drive-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Dolphin Cove Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and heath, then back the same way.",
+        "waypoints": [
+          [
+            149.93171,
+            -36.84627
+          ],
+          [
+            149.93347,
+            -36.84564
+          ],
+          [
+            149.93427,
+            -36.84529
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as public recreation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }
