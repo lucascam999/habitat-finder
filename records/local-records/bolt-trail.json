@@ -1,0 +1,39 @@
+{
+  "id": "bolt-trail",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "small-eyed-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "southern-death-adder",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "stephens-banded-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.303&lng=152.547&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

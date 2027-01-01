@@ -1,0 +1,38 @@
+{
+    "spotId": "mount-boss-forest-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Cobrabald Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.514571,
+            -31.265779
+          ],
+          [
+            152.513992,
+            -31.265887
+          ],
+          [
+            152.512549,
+            -31.264946
+          ],
+          [
+            152.512314,
+            -31.264391
+          ],
+          [
+            152.512025,
+            -31.263712
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Mount Boss State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,42 @@
+{
+    "spotId": "southern-boundary-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Southern Boundary Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.702294,
+            -31.375175
+          ],
+          [
+            152.70337,
+            -31.374676
+          ],
+          [
+            152.70424,
+            -31.374214
+          ],
+          [
+            152.705504,
+            -31.374464
+          ],
+          [
+            152.706451,
+            -31.374568
+          ],
+          [
+            152.708619,
+            -31.373722
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

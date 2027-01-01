@@ -1,0 +1,35 @@
+{
+  "id": "wilson-river-rd-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "blue-speckled-forest-skink",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "eastern-stony-creek-frog",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "marsh-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-stream-frog",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.201&lng=152.483&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
