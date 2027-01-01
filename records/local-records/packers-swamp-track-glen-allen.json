@@ -1,0 +1,41 @@
+{
+  "id": "packers-swamp-track-glen-allen",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.665&lng=149.439&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

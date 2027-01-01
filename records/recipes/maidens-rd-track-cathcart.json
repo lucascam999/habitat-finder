@@ -1,54 +1,114 @@
 {
-    "spotId": "maidens-rd-track-cathcart",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Maidens Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.508182,
-            -36.865332
-          ],
-          [
-            149.507983,
-            -36.86411
-          ],
-          [
-            149.507572,
-            -36.862897
-          ],
-          [
-            149.507083,
-            -36.861565
-          ],
-          [
-            149.505763,
-            -36.860905
-          ],
-          [
-            149.504349,
-            -36.861733
-          ],
-          [
-            149.503129,
-            -36.862526
-          ],
-          [
-            149.503168,
-            -36.861316
-          ],
-          [
-            149.501715,
-            -36.861733
-          ]
+  "spotId": "maidens-rd-track-cathcart",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Maidens Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.508182,
+          -36.865332
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Cathcart State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.507983,
+          -36.86411
+        ],
+        [
+          149.507572,
+          -36.862897
+        ],
+        [
+          149.507083,
+          -36.861565
+        ],
+        [
+          149.505763,
+          -36.860905
+        ],
+        [
+          149.504349,
+          -36.861733
+        ],
+        [
+          149.503129,
+          -36.862526
+        ],
+        [
+          149.503168,
+          -36.861316
+        ],
+        [
+          149.501715,
+          -36.861733
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Cathcart State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.508182,
+          -36.865332
+        ],
+        [
+          149.507983,
+          -36.86411
+        ],
+        [
+          149.507451,
+          -36.862647
+        ],
+        [
+          149.50698,
+          -36.861451
+        ],
+        [
+          149.50542,
+          -36.860998
+        ],
+        [
+          149.504021,
+          -36.861876
+        ],
+        [
+          149.502957,
+          -36.862386
+        ],
+        [
+          149.502833,
+          -36.861398
+        ],
+        [
+          149.501369,
+          -36.861633
+        ],
+        [
+          149.50007,
+          -36.862558
+        ],
+        [
+          149.499845,
+          -36.861772
+        ],
+        [
+          149.499751,
+          -36.860568
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Cathcart State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

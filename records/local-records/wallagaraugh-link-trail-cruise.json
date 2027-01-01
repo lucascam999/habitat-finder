@@ -1,0 +1,39 @@
+{
+  "id": "wallagaraugh-link-trail-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "lesueurs-stony-creek-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 3,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.275&lng=149.691&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
