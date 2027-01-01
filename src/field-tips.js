@@ -10,7 +10,7 @@ import { readStore, writeStore } from './log-core.js';
 export const BASIS = { study: 'From a study', guide: 'Expert advice', account: 'From a real find', estimate: 'Our estimate' };
 
 /** Chip labels for the general tips, in the order they show. */
-export const KINDS = [['any', 'Any trip'], ['frog', 'Frogs'], ['snake', 'Snakes'], ['gecko', 'Geckos'], ['dayreptile', 'Day reptiles'], ['turtle', 'Turtles']];
+export const KINDS = [['any', 'Any trip'], ['frog', 'Frogs'], ['snake', 'Snakes'], ['gecko', 'Geckos'], ['dayreptile', 'Day reptiles'], ['skink', 'Skinks'], ['dragon', 'Dragons and goannas'], ['turtle', 'Turtles']];
 
 function el(tag, attrs = {}, ...kids) {
   const node = document.createElement(tag);
