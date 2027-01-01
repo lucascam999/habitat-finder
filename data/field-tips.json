@@ -12226,6 +12226,23 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Shade right beside a sunny gap",
+     "text": "It basks only when it needs to and spends the rest of its time hunting skinks in the shade.",
+     "about": "look",
+     "if": [
+      "sunny",
+      "warm"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-103922",
+       "title": "Coventry and Rawlinson 1980, Taxonomic revision of the elapid snake genus Drysdalia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Rocky heath and dry ridge forest",
      "text": "It is most frequent in the north-east of Blue Mountains National Park. Check bare ground between low plants.",
      "about": "look",
@@ -14470,6 +14487,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Trees along creeks",
+     "text": "Many records are from woodland beside creeks. Some were in the litter under river red gums.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-240395",
+       "title": "Horner 2007, Systematics of the snake-eyed skinks, Cryptoblepharus",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Trunks, posts and buildings",
      "text": "Look at upright surfaces, in towns as well as bush.",
      "about": "look",
@@ -15137,15 +15167,28 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Bare ground at dusk and after dark",
-     "text": "It lives under rocks and logs, which should stay where they are.",
+     "title": "Quiet roads from about 7 to 9 pm",
+     "text": "Four were found active on roads between 7.15 and 9 pm.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/Excitable_delma",
-       "title": "Wikipedia: Excitable delma (used only for statements it cites to a named source)",
-       "checked": "2026-12-26"
+       "url": "https://archive.org/details/biostor-114164",
+       "title": "Shea 1991, Revisionary notes on the genus Delma in South Australia and the Northern Territory",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Long grass by day",
+     "text": "It is not only a night animal: one was active in long grass at 1 pm.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-114164",
+       "title": "Shea 1991, Revisionary notes on the genus Delma in South Australia and the Northern Territory",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -17149,18 +17192,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Check logs on warm afternoons",
-     "text": "It perches on rocks and logs on the forest floor.",
+     "title": "Logs and rocks, in sun or shade",
+     "text": "On two warm December afternoons every one was on a log or rock, and not always in the sun.",
      "about": "look",
-     "if": [
-      "warm"
-     ],
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://blog.qm.qld.gov.au/2021/09/22/a-rare-skink-and-a-case-of-mistaken-identity/",
-       "title": "Queensland Museum: Tryon's Skink (2021)",
-       "checked": "2026-12-26"
+       "url": "https://archive.org/details/biostor-260443",
+       "title": "Sadlier 1998, Recognition of Eulamprus tryoni, a scincid lizard endemic to the McPherson Ranges",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -17337,15 +17377,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Try sunny open forest",
-     "text": "Its close relatives live in dry open forest with grass and litter.",
+     "title": "Grass on rocky ridges",
+     "text": "It lives in grassy open forest and woodland and on rocky ridges. Watch where grass meets stone.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://mapress.com/zootaxa/2012/f/zt03546p028.pdf",
-       "title": "Hoskin & Couper 2012, Two new Carlia species from north-east Australia, Zootaxa 3546",
-       "checked": "2026-12-26"
+       "url": "https://archive.org/details/biostor-109646",
+       "title": "Ingram and Covacevich 1989, Revision of the genus Carlia in Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -17375,6 +17415,19 @@
        "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Carlia/schmeltzii",
        "title": "Australian Reptile Online Database: Robust Rainbow-skink",
        "checked": "2026-12-26"
+      }
+     ]
+    },
+    {
+     "title": "Go higher in the south",
+     "text": "In south-east Queensland it is mostly in hill country.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-109646",
+       "title": "Ingram and Covacevich 1989, Revision of the genus Carlia in Australia",
+       "checked": "2027-01-01"
       }
      ]
     }
@@ -19276,23 +19329,26 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Quiet pools between rapids",
-     "text": "Look down into still pools under 3 m deep with a sandy or rocky bottom.",
+     "title": "Basking spots near midday",
+     "text": "In spring, cameras caught it out of the water mostly around midday. In summer it was spread through the day.",
      "about": "look",
-     "basis": "guide",
+     "if": [
+      "sunny"
+     ],
+     "basis": "study",
      "sources": [
       {
-       "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10266",
-       "title": "NSW BioNet profile: Bell's Turtle",
-       "checked": "2026-12-27"
+       "url": "https://researchonline.jcu.edu.au/78303/",
+       "title": "McKnight and others 2023, Nocturnal basking in freshwater turtles: a global assessment",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Rocks and logs in the sun",
-     "text": "Scan the edges of the pool for a turtle warming up.",
+     "title": "Quiet pools between rapids",
+     "text": "Look down into still pools under 3 m deep with a sandy or rocky bottom.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "guide",
      "sources": [
       {
        "url": "https://threatenedspecies.bionet.nsw.gov.au/profile?id=10266",
@@ -20603,15 +20659,31 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sand beside spinifex",
-     "text": "It never strays far from the clumps it shelters in.",
+     "title": "Bare sand beside big spinifex",
+     "text": "It was not seen more than a few metres from a clump. Watch the sand around large, healthy ones.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/Eastern_mallee_dragon",
-       "title": "Wikipedia: Eastern mallee dragon (used only for statements it cites to a named source)",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-257549",
+       "title": "Sadlier and others 2019, A new species of Ctenophorus from Triodia mallee habitat of southeast Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Before or after the hottest hours",
+     "text": "In the heat of the day most go inside the clumps.",
+     "about": "look",
+     "if": [
+      "hot"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-257549",
+       "title": "Sadlier and others 2019, A new species of Ctenophorus from Triodia mallee habitat of southeast Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -20641,6 +20713,19 @@
        "url": "https://en.wikipedia.org/wiki/Eastern_mallee_dragon",
        "title": "Wikipedia: Eastern mallee dragon (used only for statements it cites to a named source)",
        "checked": "2026-12-27"
+      }
+     ]
+    },
+    {
+     "title": "Mallee long unburnt",
+     "text": "It is most common where the spinifex has had 20 to 50 years to grow back after fire.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-257549",
+       "title": "Sadlier and others 2019, A new species of Ctenophorus from Triodia mallee habitat of southeast Australia",
+       "checked": "2027-01-01"
       }
      ]
     }
@@ -20673,15 +20758,31 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Bare ground beside spinifex",
-     "text": "It is seen most on open ground next to the clumps.",
+     "title": "In and against the spinifex",
+     "text": "Skinks that were followed spent most of their time in the clumps, not on open sand. Look into the outer edge.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/Ctenotus_atlas",
-       "title": "Wikipedia: Ctenotus atlas (used only for statements it cites to a named source)",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-256184",
+       "title": "Craig, Withers and Bradshaw 2006, Patterns of diet and microhabitat use by four species of sympatric Ctenotus lizards",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Mid morning to mid afternoon",
+     "text": "The ones followed were out between about 10.45 am and 3.30 pm.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-256184",
+       "title": "Craig, Withers and Bradshaw 2006, Patterns of diet and microhabitat use by four species of sympatric Ctenotus lizards",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -21661,19 +21762,29 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Open track ahead of you",
-     "text": "On warm days, look well ahead along sunny tracks and road edges.",
+     "title": "Track edges near farms and towns",
+     "text": "Around Geraldton it was very common near settlements and seemed scarce in uncleared inland bush. Look well ahead.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://australian.museum/learn/animals/reptiles/western-brown-snakes/",
-       "title": "Australian Museum: Western Brown Snakes",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-206925",
+       "title": "Storr, Hanlon and Dunlop 1983, Herpetofauna of the Geraldton region, Western Australia",
+       "checked": "2027-01-01"
       }
-     ],
-     "if": [
-      "warm"
+     ]
+    },
+    {
+     "title": "Holes and piles, from well back",
+     "text": "Near Northam, one hunted in and out of holes in debris at about 1 pm. Never go close to a pile to check.",
+     "about": "look",
+     "basis": "account",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-264170",
+       "title": "Milhinch 1967, Observations on a Gwardar, Western Australian Naturalist",
+       "checked": "2027-01-01"
+      }
      ]
     },
     {
@@ -21960,6 +22071,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Low shrubs under banksias",
+     "text": "Four adults were out there on 30 August, so a late winter day can work.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-262769",
+       "title": "Maryan 1993, Herpetofauna of an urban area near Perth, Western Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Open ground with thin cover",
      "text": "It is most common in open patches and at the edge of bush, and scarce in thick growth.",
      "about": "look",
@@ -22099,6 +22223,19 @@
    "id": "mallee-tree-dragon",
    "kind": "species",
    "tips": [
+    {
+     "title": "Low branches over bare sand",
+     "text": "It sits on a low branch and darts down for food, so check branches above open ground.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://doi.org/10.1071/9781486309993",
+       "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing, Dragons chapter (pages 192 to 220)",
+       "checked": "2026-12-30"
+      }
+     ]
+    },
     {
      "title": "Tops of low shrubs",
      "text": "It was often seen basking on low shrubs in the Big Desert.",
@@ -22767,6 +22904,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Shaded clearings at the forest edge",
+     "text": "In one forest it was the most common skink, in a small shady clearing 5 m from the edge.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-260362",
+       "title": "Communal nesting in the small skink, Lampropholis adonis, Memoirs of the Queensland Museum 38 (1995)",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Sun patches on rainforest litter",
      "text": "Scan leaf litter where light reaches the ground beside the track.",
      "about": "look",
@@ -22887,6 +23037,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Woodland with grass trees",
+     "text": "In the north of its range it was caught in open woodland with grass trees and a grassy floor.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-224708",
+       "title": "Northerly range extension for Ctenotus arcanus in Queensland, Memoirs of the Queensland Museum 49 (2004)",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Rocky rises in open forest",
      "text": "Scan bare ground and low rocks where the sun gets in.",
      "about": "look",
@@ -22946,6 +23109,19 @@
    "id": "collared-delma",
    "kind": "species",
    "tips": [
+    {
+     "title": "Stony ground with few plants",
+     "text": "At one well-studied place it was found where plants were thinner. It is active by day, so watch the gaps and never lift a rock.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-260442",
+       "title": "Porter 1998, Observations on a large population of the vulnerable pygopodid, Delma torquata",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
     {
      "title": "Track edges on rocky ridges",
      "text": "Watch bare ground beside small loose rocks. Look at the surface only.",
@@ -23014,15 +23190,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Open grassy tracks ahead of you",
-     "text": "Look 20 m or more ahead, where grass meets bare track.",
+     "title": "Wheel ruts on grassy dirt tracks",
+     "text": "In paperbark country, two wrestled in a wheel rut for about 45 minutes from 4 pm. Look well ahead along the ruts.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://cqclandcarenetwork.org.au/wildlife/whipsnake-lesser-black/",
-       "title": "Central Queensland Coast Landcare Network: Lesser Black Whipsnake",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-260343",
+       "title": "Male combat in the black whip snake, Demansia vestigiata, Memoirs of the Queensland Museum 37 (1994)",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -23909,23 +24085,23 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Litter under low plants",
-     "text": "Look at sand and leaf litter beneath flax lilies and small shrubs beside the track.",
+     "title": "Foot of granite and limestone",
+     "text": "Look at the litter where it meets the rock, in the damper spots.",
      "about": "look",
      "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/download/biostor-114344/biostor-114344.pdf",
-       "title": "Smyth 1968, The distribution and life history of the skink Hemiergis peronii, Transactions of the Royal Society of South Australia 92",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-206689",
+       "title": "Storr 1981, Herpetofauna of the shores and hinterland of the Great Australian Bight, Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Sandy track edges",
-     "text": "Watch loose sand where the litter starts, for a thin shiny body slipping away.",
+     "title": "Litter under low plants",
+     "text": "Look at sand and leaf litter beneath flax lilies and small shrubs beside the track.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
        "url": "https://archive.org/download/biostor-114344/biostor-114344.pdf",
@@ -27555,6 +27731,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Tall rocks, late in the day too",
+     "text": "One turtle, either this or the Saw-shelled Turtle, climbed a rock 1.5 m above the water at 4 pm and stayed past sunset.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://researchonline.jcu.edu.au/78303/",
+       "title": "McKnight and others 2023, Nocturnal basking in freshwater turtles: a global assessment",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Clear pools from a bridge",
      "text": "Look down into still water beside logs and boulders.",
      "about": "look",
@@ -27565,22 +27754,6 @@
        "title": "Reptile Database: Elseya irwini",
        "checked": "2026-12-27"
       }
-     ]
-    },
-    {
-     "title": "Rocks in the river",
-     "text": "One may sit out on a rock or log in the sun.",
-     "about": "look",
-     "basis": "estimate",
-     "sources": [
-      {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Elseya&species=irwini",
-       "title": "Reptile Database: Elseya irwini",
-       "checked": "2026-12-27"
-      }
-     ],
-     "if": [
-      "sunny"
      ]
     },
     {
@@ -27965,31 +28138,31 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Small sun patches",
-     "text": "Watch litter where light reaches the rainforest floor.",
+     "title": "Leaf litter on the rainforest floor",
+     "text": "It lives right in the leaves. Stand beside one patch and wait for it to move.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
-       "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
-       "checked": "2026-12-27"
+       "url": "https://researchonline.jcu.edu.au/4784/",
+       "title": "Goodman 2006, Ecomorphology, microhabitat use, performance and reproductive output in tropical lygosomine lizards, PhD thesis, James Cook University (chapters 1 to 8; the appendices are not in the open copy)",
+       "checked": "2026-12-30"
       }
-     ],
-     "if": [
-      "sunny"
      ]
     },
     {
-     "title": "Litter against logs and roots",
-     "text": "It dashes along the edge of logs. Wait and it comes back.",
+     "title": "Before 1 pm or after 3 pm",
+     "text": "It is out from 7 am to 7 pm, with a lull in the hottest part of the day.",
      "about": "look",
-     "basis": "estimate",
+     "if": [
+      "hot"
+     ],
+     "basis": "study",
      "sources": [
       {
-       "url": "http://singhallab.org/assets/docs/Singhal_species_appendix_2018.pdf",
-       "title": "Singhal and others 2018: species accounts for rainforest skinks of the Wet Tropics",
-       "checked": "2026-12-27"
+       "url": "https://doi.org/10.1071/ZO06066",
+       "title": "Goodman 2007, Microhabitat separation and niche overlap among five assemblages of tropical skinks, Australian Journal of Zoology 55: 15-27",
+       "checked": "2026-12-30"
       }
      ]
     },
@@ -28060,6 +28233,19 @@
        "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/czechurai",
        "title": "Australian Reptile Online Database: Wedge-snouted Shadeskink",
        "checked": "2026-12-27"
+      }
+     ]
+    },
+    {
+     "title": "Go above 600 m",
+     "text": "In a large set of Wet Tropics records it was always in rainforest, between about 600 and 1540 m.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://esapubs.org/archive/ecol/E091/181/",
+       "title": "Williams et al. 2010, Distributions, life-history specialization, and phylogeny of the rain forest vertebrates in the Australian Wet Tropics, Ecology 91: 2493 (Ecological Archives E091-181, data table and metadata)",
+       "checked": "2026-12-30"
       }
      ]
     }
@@ -28392,6 +28578,19 @@
        "checked": "2026-12-27"
       }
      ]
+    },
+    {
+     "title": "Rainforest, high or low",
+     "text": "It is on record from near sea level to 1300 m. Rainforest is its main home, with some in wet gum forest.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://esapubs.org/archive/ecol/E091/181/",
+       "title": "Williams et al. 2010, Distributions, life-history specialization, and phylogeny of the rain forest vertebrates in the Australian Wet Tropics, Ecology 91: 2493 (Ecological Archives E091-181, data table and metadata)",
+       "checked": "2026-12-30"
+      }
+     ]
     }
    ],
    "facts": [
@@ -28412,6 +28611,36 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Logs and banks away from houses",
+     "text": "At night on a Townsville river it was out of the water more often on the bush side than beside homes.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://researchonline.jcu.edu.au/78463/",
+       "title": "Nordberg and McKnight 2023, Seasonal, environmental and anthropogenic influences on nocturnal basking in turtles and crocodiles",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Out of the water on hot nights",
+     "text": "It climbs out more when the water is very warm. Scan with a torch from a bridge or lookout, never from the bank.",
+     "about": "look",
+     "if": [
+      "warm",
+      "hot"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://researchonline.jcu.edu.au/78463/",
+       "title": "Nordberg and McKnight 2023, Seasonal, environmental and anthropogenic influences on nocturnal basking in turtles and crocodiles",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Far banks and sandbars",
      "text": "Scan sunny banks from a safe distance with binoculars.",
      "about": "look",
@@ -28425,19 +28654,6 @@
      ],
      "if": [
       "sunny"
-     ]
-    },
-    {
-     "title": "Still water by reeds and lilies",
-     "text": "Look for two bumps, the eyes and the snout tip.",
-     "about": "look",
-     "basis": "estimate",
-     "sources": [
-      {
-       "url": "https://en.wikipedia.org/wiki/Freshwater_crocodile",
-       "title": "Wikipedia: Freshwater crocodile",
-       "checked": "2026-12-27"
-      }
      ]
     },
     {
@@ -28517,6 +28733,19 @@
        "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=tetradactylus",
        "title": "Reptile Database: Saproscincus tetradactylus",
        "checked": "2026-12-27"
+      }
+     ]
+    },
+    {
+     "title": "Any height, but only rainforest",
+     "text": "It is on record from 40 m to almost 1200 m above sea level, always in rainforest.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://esapubs.org/archive/ecol/E091/181/",
+       "title": "Williams et al. 2010, Distributions, life-history specialization, and phylogeny of the rain forest vertebrates in the Australian Wet Tropics, Ecology 91: 2493 (Ecological Archives E091-181, data table and metadata)",
+       "checked": "2026-12-30"
       }
      ]
     }
@@ -28679,6 +28908,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Leaf litter near watercourses",
+     "text": "It lives in rainforest and vine thicket, mostly close to a creek. Watch the deep litter from the track, back from the water.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://doi.org/10.1071/9781486312696",
+       "title": "Jolly, Schembri and Macdonald 2023, Field Guide to the Reptiles of the Northern Territory, CSIRO Publishing, Skinks chapter (pages 106 to 212)",
+       "checked": "2026-12-30"
+      }
+     ]
+    },
+    {
      "title": "Shaded side of logs",
      "text": "Look along the ground line of a big log without moving it.",
      "about": "look",
@@ -28689,22 +28931,6 @@
        "title": "Australian Reptile Online Database: Black-tailed Bar-lipped Skink",
        "checked": "2026-12-27"
       }
-     ]
-    },
-    {
-     "title": "Deep litter by the track",
-     "text": "One may cross after rain.",
-     "about": "look",
-     "basis": "estimate",
-     "sources": [
-      {
-       "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Glaphyromorphus/nigricaudis",
-       "title": "Australian Reptile Online Database: Black-tailed Bar-lipped Skink",
-       "checked": "2026-12-27"
-      }
-     ],
-     "if": [
-      "wet"
      ]
     },
     {
@@ -28739,32 +28965,29 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sunny tree trunks",
-     "text": "Look side on along rough bark from ground to head height.",
+     "title": "Rough bark, not smooth",
+     "text": "In one Northern Territory park it liked rough trunks such as paperbark and was never seen on smooth gums.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Cryptoblepharus&species=metallicus",
-       "title": "Reptile Database: Cryptoblepharus metallicus",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-240395",
+       "title": "Horner 2007, Systematics of the snake-eyed skinks, Cryptoblepharus",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Fence posts and stumps",
-     "text": "Check the sunny side.",
+     "title": "Old wood, rails and sign posts",
+     "text": "In towns it also uses palms, walls and fences.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Cryptoblepharus&species=metallicus",
-       "title": "Reptile Database: Cryptoblepharus metallicus",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-240395",
+       "title": "Horner 2007, Systematics of the snake-eyed skinks, Cryptoblepharus",
+       "checked": "2027-01-01"
       }
-     ],
-     "if": [
-      "sunny"
      ]
     },
     {
@@ -28942,15 +29165,32 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Litter on the forest edge",
-     "text": "Watch where the trees open onto a track or clearing.",
+     "title": "Leaf litter inside the rainforest",
+     "text": "Despite its name, it lives in the leaves on the rainforest floor. Check both the edge and a little way in.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Lygisaurus&species=laevis",
-       "title": "Reptile Database: Lygisaurus laevis",
-       "checked": "2026-12-27"
+       "url": "https://researchonline.jcu.edu.au/4784/",
+       "title": "Goodman 2006, Ecomorphology, microhabitat use, performance and reproductive output in tropical lygosomine lizards, PhD thesis, James Cook University (chapters 1 to 8; the appendices are not in the open copy)",
+       "checked": "2026-12-30"
+      }
+     ]
+    },
+    {
+     "title": "Morning or late afternoon",
+     "text": "It is active from 7 am to 7 pm, but less so from about 1 to 3 pm.",
+     "about": "look",
+     "if": [
+      "warm",
+      "hot"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://doi.org/10.1071/ZO06066",
+       "title": "Goodman 2007, Microhabitat separation and niche overlap among five assemblages of tropical skinks, Australian Journal of Zoology 55: 15-27",
+       "checked": "2026-12-30"
       }
      ]
     },
@@ -29072,32 +29312,29 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sunny trunks near the coast",
-     "text": "Look side on along the bark.",
+     "title": "Gum, fig and grass tree trunks",
+     "text": "It has been found on gums in tall woodland, on grass trees and on figs behind the beach.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Cryptoblepharus/adamsi",
-       "title": "Australian Reptile Online Database: Adams' Snake-eyed Skink",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-240395",
+       "title": "Horner 2007, Systematics of the snake-eyed skinks, Cryptoblepharus",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Posts and rails",
-     "text": "Check timber beside the track.",
+     "title": "Trees and pine logs in town parks",
+     "text": "It lives in parks too, so check timber edging and trunks.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Cryptoblepharus/adamsi",
-       "title": "Australian Reptile Online Database: Adams' Snake-eyed Skink",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-240395",
+       "title": "Horner 2007, Systematics of the snake-eyed skinks, Cryptoblepharus",
+       "checked": "2027-01-01"
       }
-     ],
-     "if": [
-      "sunny"
      ]
     },
     {
@@ -29230,6 +29467,19 @@
        "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Coeranoscincus/frontalis",
        "title": "Australian Reptile Online Database: Limbless Snake-tooth Skink",
        "checked": "2026-12-27"
+      }
+     ]
+    },
+    {
+     "title": "Only in rainforest",
+     "text": "In a large set of Wet Tropics records it was always in rainforest, from 40 m to about 1040 m above sea level.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://esapubs.org/archive/ecol/E091/181/",
+       "title": "Williams et al. 2010, Distributions, life-history specialization, and phylogeny of the rain forest vertebrates in the Australian Wet Tropics, Ecology 91: 2493 (Ecological Archives E091-181, data table and metadata)",
+       "checked": "2026-12-30"
       }
      ]
     }
@@ -30214,28 +30464,28 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Shady litter in rainforest",
-     "text": "Watch the ground beside roots.",
+     "title": "Edges of rainforest creeks",
+     "text": "It is most common there. Scan the litter along the bank from the track.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
-       "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-205379",
+       "title": "Couper and Keim 1998, Two new species of Saproscincus from Queensland",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Low plants at the track edge",
-     "text": "Look on low leaves and twigs too.",
+     "title": "One step from cover",
+     "text": "It never goes far from a hiding place, so watch the ground beside roots and logs.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://rainforest-crc.jcu.edu.au/publications/vertebrate_distributions_full.pdf",
-       "title": "Williams 2006: Vertebrates of the Wet Tropics Rainforests of Australia",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-205379",
+       "title": "Couper and Keim 1998, Two new species of Saproscincus from Queensland",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -30281,19 +30531,36 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Logs in slow pools",
-     "text": "Look for turtles lined up in the sun.",
+     "title": "Logs in the cool months",
+     "text": "In Townsville, a close relative came out most in winter, in the morning and again about 2 to 3 pm.",
      "about": "look",
+     "if": [
+      "sunny",
+      "cool"
+     ],
      "basis": "estimate",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Emydura&species=tanybaraga",
-       "title": "Reptile Database: Emydura tanybaraga",
-       "checked": "2026-12-27"
+       "url": "https://researchonline.jcu.edu.au/85994/",
+       "title": "Kidman and others 2024, How turtles keep their cool: seasonal and diel basking patterns in a tropical turtle",
+       "checked": "2027-01-01"
       }
-     ],
+     ]
+    },
+    {
+     "title": "First light on hot days",
+     "text": "In summer that relative was out most in the small hours and avoided the hottest part of the day.",
+     "about": "look",
      "if": [
-      "sunny"
+      "hot"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://researchonline.jcu.edu.au/85994/",
+       "title": "Kidman and others 2024, How turtles keep their cool: seasonal and diel basking patterns in a tropical turtle",
+       "checked": "2027-01-01"
+      }
      ]
     },
     {
@@ -30350,6 +30617,19 @@
    "id": "orange-flanked-rainbow-skink",
    "kind": "species",
    "tips": [
+    {
+     "title": "Grassy gaps in open woodland",
+     "text": "It was long counted as the Open-litter Rainbow Skink, which lives in grassy forest and woodland.",
+     "about": "look",
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-109646",
+       "title": "Ingram and Covacevich 1989, Revision of the genus Carlia in Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
     {
      "title": "Litter in dry woodland",
      "text": "Watch the edge of leaf litter in the sun.",
@@ -31486,21 +31766,21 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sandy track edges",
-     "text": "Look for a thin, shiny skink on open sand.",
+     "title": "Woodland on dry hillsides",
+     "text": "It shelters in deep leaf litter and under rocks and logs. Watch the edges and leave them as they are.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=orientalis",
-       "title": "Reptile Database: Lerista orientalis",
-       "checked": "2026-12-27"
+       "url": "https://doi.org/10.1071/9781486312696",
+       "title": "Jolly, Schembri and Macdonald 2023, Field Guide to the Reptiles of the Northern Territory, CSIRO Publishing, Skinks chapter (pages 106 to 212)",
+       "checked": "2026-12-30"
       }
      ]
     },
     {
-     "title": "Leaf piles on sand",
-     "text": "Watch the edge without raking it.",
+     "title": "Sandy track edges",
+     "text": "Look for a thin, shiny skink on open sand.",
      "about": "look",
      "basis": "estimate",
      "sources": [
@@ -32541,15 +32821,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Litter around logs",
-     "text": "Watch for a flash of orange.",
+     "title": "Dry woodland along creeks",
+     "text": "It uses many kinds of spots there, so check the litter as well as fallen wood.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Morethia/taeniopleura",
-       "title": "Australian Reptile Online Database: Eastern Firetail Skink",
-       "checked": "2026-12-27"
+       "url": "https://researchonline.jcu.edu.au/4784/",
+       "title": "Goodman 2006, Ecomorphology, microhabitat use, performance and reproductive output in tropical lygosomine lizards, PhD thesis, James Cook University (chapters 1 to 8; the appendices are not in the open copy)",
+       "checked": "2026-12-30"
       }
      ]
     },
@@ -34093,31 +34373,31 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Low branches and logs",
-     "text": "Look for a long-tailed dragon sitting up in the sun.",
+     "title": "Big bushes and the trees above them",
+     "text": "Young of a close relative live in large shrubs, and adults are often higher up in the trees. Look up as well as along.",
      "about": "look",
      "basis": "estimate",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Lophognathus&species=horneri",
-       "title": "Reptile Database: Lophognathus horneri",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-264661",
+       "title": "Pianka 2013, Notes on the ecology and natural history of two uncommon arboreal agamid lizards in the Great Victoria Desert",
+       "checked": "2027-01-01"
       }
-     ],
-     "if": [
-      "sunny"
      ]
     },
     {
-     "title": "Shady trunks at midday",
-     "text": "Check trunks at head height.",
+     "title": "Around midday",
+     "text": "That relative was most active near noon, and it often came down to feed on the ground.",
      "about": "look",
+     "if": [
+      "sunny"
+     ],
      "basis": "estimate",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Lophognathus&species=horneri",
-       "title": "Reptile Database: Lophognathus horneri",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-264661",
+       "title": "Pianka 2013, Notes on the ecology and natural history of two uncommon arboreal agamid lizards in the Great Victoria Desert",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -34768,23 +35048,23 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Shaded rocks along creeks",
-     "text": "Check boulders on both sides of a crossing before you step up to it.",
+     "title": "Wet rock, not logs",
+     "text": "It is nearly always on or right beside rock in damp places. A similar skink nearby prefers rotting logs and big trees.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://cqclandcarenetwork.org.au/wildlife/lemon-barred-forest-skink/",
-       "title": "Central Queensland Coast Landcare Network: Lemon-barred Forest Skink",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-151865",
+       "title": "Covacevich and McDonald 1980, Two new species of skinks from mid-eastern Queensland rainforest",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Wet rock and logs in the forest",
-     "text": "Look for one sitting still in the shade.",
+     "title": "Shaded rocks along creeks",
+     "text": "Check boulders on both sides of a crossing before you step up to it.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "guide",
      "sources": [
       {
        "url": "https://cqclandcarenetwork.org.au/wildlife/lemon-barred-forest-skink/",
@@ -34835,15 +35115,28 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Big rotting logs in sun gaps",
-     "text": "Stop well back and scan the top of the log.",
+     "title": "Big logs on the rainforest floor",
+     "text": "It picks warm ground close to thick logs. Stop well back and scan the top and both sides.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://reefcatchments.com.au/species_ecosystems/orange-speckled-forest-skink/",
-       "title": "Reef Catchments: Orange-speckled Forest-skink",
-       "checked": "2026-12-27"
+       "url": "https://researchonline.jcu.edu.au/88005/",
+       "title": "Farquhar and others 2025, Microhabitat preferences, climate vulnerability and conservation status of the Orange-speckled Forest Skink, Austral Ecology",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Palm trunks and fallen fronds",
+     "text": "It suns itself on these on the forest floor, as well as on dead logs.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-151865",
+       "title": "Covacevich and McDonald 1980, Two new species of skinks from mid-eastern Queensland rainforest",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -34864,6 +35157,19 @@
      ]
     },
     {
+     "title": "Keep looking low",
+     "text": "It feeds in the leaf litter and does not climb when disturbed.",
+     "about": "spot",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-151865",
+       "title": "Covacevich and McDonald 1980, Two new species of skinks from mid-eastern Queensland rainforest",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Orange sides, black patch",
      "text": "The black patch sits just above the front leg.",
      "about": "spot",
@@ -34873,6 +35179,19 @@
        "url": "https://reefcatchments.com.au/species_ecosystems/orange-speckled-forest-skink/",
        "title": "Reef Catchments: Orange-speckled Forest-skink",
        "checked": "2026-12-27"
+      }
+     ]
+    },
+    {
+     "title": "Morning, above 800 m",
+     "text": "More were counted from 9 am to noon than after 1 pm, and hardly any live below 800 m.",
+     "about": "plan",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://researchonline.jcu.edu.au/88005/",
+       "title": "Farquhar and others 2025, Microhabitat preferences, climate vulnerability and conservation status of the Orange-speckled Forest Skink, Austral Ecology",
+       "checked": "2027-01-01"
       }
      ]
     }
@@ -34905,23 +35224,23 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Shady litter by creeks",
-     "text": "Watch damp litter where plants shade the bank.",
+     "title": "The cover right beside it",
+     "text": "It is secretive and always stays close to something to hide under. Watch the gap between a log and the creek.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://cqclandcarenetwork.org.au/wildlife/hannahs-shadeskink/",
-       "title": "Central Queensland Coast Landcare Network: Hannah's Shadeskink",
-       "checked": "2026-12-27"
+       "url": "https://archive.org/details/biostor-205379",
+       "title": "Couper and Keim 1998, Two new species of Saproscincus from Queensland",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Litter at the foot of trees",
-     "text": "Stand still for a minute and let it come out.",
+     "title": "Shady litter by creeks",
+     "text": "Watch damp litter where plants shade the bank.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "guide",
      "sources": [
       {
        "url": "https://cqclandcarenetwork.org.au/wildlife/hannahs-shadeskink/",
@@ -36211,6 +36530,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Stony ground with spinifex",
+     "text": "It usually lives on stony soil under scattered low trees. Watch the gaps between clumps.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://doi.org/10.1071/9781486312696",
+       "title": "Jolly, Schembri and Macdonald 2023, Field Guide to the Reptiles of the Northern Territory, CSIRO Publishing, Skinks chapter (pages 106 to 212)",
+       "checked": "2026-12-30"
+      }
+     ]
+    },
+    {
      "title": "Stony ground with grass",
      "text": "Watch gaps between clumps for quick movement.",
      "about": "look",
@@ -36224,19 +36556,6 @@
      ],
      "if": [
       "sunny"
-     ]
-    },
-    {
-     "title": "Edges of rocky tracks",
-     "text": "Look where gravel meets grass.",
-     "about": "look",
-     "basis": "estimate",
-     "sources": [
-      {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=lateralis",
-       "title": "Reptile Database: Ctenotus lateralis",
-       "checked": "2026-12-27"
-      }
      ]
     },
     {
@@ -37576,6 +37895,22 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Late morning to midday",
+     "text": "Across many river turtles, basking starts about three hours before midday and peaks close to it. Scan logs then.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
+     "basis": "estimate",
+     "sources": [
+      {
+       "url": "https://researchonline.jcu.edu.au/78303/",
+       "title": "McKnight and others 2023, Nocturnal basking in freshwater turtles: a global assessment",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Clear pools below shallows",
      "text": "Look down into clear water where a shallow run meets a deeper pool.",
      "about": "look",
@@ -37586,22 +37921,6 @@
        "title": "Wikipedia: Mary River turtle",
        "checked": "2026-12-27"
       }
-     ]
-    },
-    {
-     "title": "Slow, sunlit water",
-     "text": "Scan the river bed in slow, clear water when the sun is high.",
-     "about": "look",
-     "basis": "estimate",
-     "sources": [
-      {
-       "url": "https://en.wikipedia.org/wiki/Mary_River_turtle",
-       "title": "Wikipedia: Mary River turtle",
-       "checked": "2026-12-27"
-      }
-     ],
-     "if": [
-      "sunny"
      ]
     },
     {
@@ -39440,6 +39759,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Where small lizards are running",
+     "text": "It chases down small, fast lizards, so stop and look around when several dart off at once.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://en.wikipedia.org/wiki/Desert_whip_snake",
+       "title": "Wikipedia: Desert whip snake (used only for statements it cites to a named source)",
+       "checked": "2026-12-28"
+      }
+     ]
+    },
+    {
      "title": "Sunny gaps between shrubs",
      "text": "Look 5 to 10 metres ahead on open ground.",
      "about": "look",
@@ -39796,6 +40128,23 @@
    "id": "masters-snake",
    "kind": "species",
    "tips": [
+    {
+     "title": "The shady side as well",
+     "text": "It suns itself only until it is warm enough, then hunts in the shade.",
+     "about": "look",
+     "if": [
+      "warm",
+      "hot"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-103922",
+       "title": "Coventry and Rawlinson 1980, Taxonomic revision of the elapid snake genus Drysdalia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
     {
      "title": "Edges of spinifex clumps",
      "text": "Scan the sunny side of spinifex and low heath beside the track.",
@@ -40250,6 +40599,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Plants around swamps and rivers",
+     "text": "Near Perth it was very common beside wetlands and active in the plants along the edge.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-262769",
+       "title": "Maryan 1993, Herpetofauna of an urban area near Perth, Western Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Edges of thick heath",
      "text": "Scan the sunny edge where heath meets sand or track.",
      "about": "look",
@@ -40380,6 +40742,23 @@
    "id": "bight-coast-skink",
    "kind": "species",
    "tips": [
+    {
+     "title": "Cool, grey days too",
+     "text": "Two were active a few metres apart under cloud, in less than 20 C.",
+     "about": "look",
+     "if": [
+      "cool",
+      "cloudy"
+     ],
+     "basis": "account",
+     "sources": [
+      {
+       "url": "https://bushblitz.org.au/wp-content/uploads/2023/06/Reptiles.pdf",
+       "title": "Fowlers Bay Bush Blitz 2021, reptiles",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
     {
      "title": "Heath on clifftops",
      "text": "Scan small sunny gaps in low, dense heath near the sea.",
@@ -44148,32 +44527,23 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Posts, stumps and grass trees",
-     "text": "Scan the top of anything that sticks up beside the track.",
+     "title": "Banksias, alive or dead",
+     "text": "Near Perth it was mostly seen sunning itself on banksia trees and grass trees.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/Pogona_minor",
-       "title": "Wikipedia: Pogona minor",
-       "checked": "2026-12-28"
-      },
-      {
        "url": "https://archive.org/details/biostor-262769",
-       "title": "Maryan: a ten year survey of reptiles and frogs south of the Canning River, Perth (The Western Australian Naturalist)",
-       "checked": "2026-12-28"
+       "title": "Maryan 1993, Herpetofauna of an urban area near Perth, Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Warm, sunny mornings",
-     "text": "Look at bare branches and rocks that get the first sun.",
+     "title": "Posts, stumps and grass trees",
+     "text": "Scan the top of anything that sticks up beside the track.",
      "about": "look",
-     "if": [
-      "sunny",
-      "warm"
-     ],
-     "basis": "estimate",
+     "basis": "guide",
      "sources": [
       {
        "url": "https://en.wikipedia.org/wiki/Pogona_minor",
@@ -44297,6 +44667,19 @@
    "id": "western-heath-dragon",
    "kind": "species",
    "tips": [
+    {
+     "title": "Low shrubs under banksias",
+     "text": "Near Perth, four adults were caught among low shrubs in banksia woodland in mid December.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-262769",
+       "title": "Maryan 1993, Herpetofauna of an urban area near Perth, Western Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
     {
      "title": "Pale sand between shrubs",
      "text": "Look at small patches of bare sand a few metres ahead.",
@@ -44450,6 +44833,19 @@
    "kind": "species",
    "tips": [
     {
+     "title": "Fences as well as trees",
+     "text": "Near Perth it was very common on trees and shrubs, and often on wood, brick and cement fences.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-262769",
+       "title": "Maryan 1993, Herpetofauna of an urban area near Perth, Western Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
      "title": "Tree trunks in the sun",
      "text": "Check the sunny side of trunks and branches.",
      "about": "look",
@@ -44601,15 +44997,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Litter beside logs",
-     "text": "Watch the litter along fallen timber beside the track.",
+     "title": "Litter under gums on loam",
+     "text": "Leaf litter below gum trees on loamy soil is its main place in the east. It seems to like drier spots than the Lowlands Earless Skink.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-206907",
-       "title": "Storr 1975: the genus Hemiergis in Western Australia, Western Australian Museum",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-206689",
+       "title": "Storr 1981, Herpetofauna of the shores and hinterland of the Great Australian Bight, Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -44662,20 +45058,28 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sunny gaps in low plants",
-     "text": "Scan sunny sand and bare soil a few metres ahead.",
+     "title": "Low, damp ground",
+     "text": "Near Perth it seemed to prefer lower, damper places, such as flooded gum woodland beside a river.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
        "url": "https://archive.org/details/biostor-262769",
-       "title": "Maryan: a ten year survey of reptiles and frogs south of the Canning River, Perth (The Western Australian Naturalist)",
-       "checked": "2026-12-28"
-      },
+       "title": "Maryan 1993, Herpetofauna of an urban area near Perth, Western Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Limestone and beach spinifex",
+     "text": "Around Shark Bay, look on coastal limestone and in the spinifex on dunes.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
       {
-       "url": "https://archive.org/details/biostor-175851",
-       "title": "Storr: the genus Ctenotus in the south-west of Western Australia (Journal of the Royal Society of Western Australia)",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-207774",
+       "title": "Storr and Harold 1978, Herpetofauna of the Shark Bay region, Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -44815,20 +45219,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Logs and rocks in the sun",
-     "text": "Look along logs, rocks and sunny track edges in the forest.",
+     "title": "Edges of granite outcrops",
+     "text": "It is most plentiful where granite is exposed, as in the Darling and Porongurup Ranges. Leave the slabs alone.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-175851",
-       "title": "Storr: the genus Ctenotus in the south-west of Western Australia (Journal of the Royal Society of Western Australia)",
-       "checked": "2026-12-28"
-      },
-      {
-       "url": "https://library.dbca.wa.gov.au/FullTextFiles/069590.pdf",
-       "title": "How and others: reptiles and frogs between Dawesville and Binningup, Western Australian Museum",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-256777",
+       "title": "Ford 1968, Distribution and variation of the skink Ctenotus labillardieri of southwestern Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -45487,32 +45886,23 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Dead trees and grass trees",
-     "text": "Look at bare trunks, stumps and grass trees in the sun.",
+     "title": "Rocks along limestone cliff tops",
+     "text": "In the far east of its range it is common there. Watch from the track, well back from the edge.",
      "about": "look",
      "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-262769",
-       "title": "Maryan: a ten year survey of reptiles and frogs south of the Canning River, Perth (The Western Australian Naturalist)",
-       "checked": "2026-12-28"
-      },
-      {
-       "url": "https://archive.org/details/biostor-207758",
-       "title": "Storr 1978: the genus Egernia in Western Australia, Western Australian Museum",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-206689",
+       "title": "Storr 1981, Herpetofauna of the shores and hinterland of the Great Australian Bight, Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Warm, sunny mornings",
-     "text": "Look at the top of logs that get early sun.",
+     "title": "Dead trees and grass trees",
+     "text": "Look at bare trunks, stumps and grass trees in the sun.",
      "about": "look",
-     "if": [
-      "sunny",
-      "warm"
-     ],
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
        "url": "https://archive.org/details/biostor-262769",
@@ -45563,15 +45953,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sunny gaps in swamp plants",
-     "text": "Look at logs, boardwalk edges and mats of sedge in the sun.",
+     "title": "Edges of thick, wet swamp plants",
+     "text": "It seldom leaves cover and swims or dives when chased. Watch from a boardwalk or track, and stay still.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-207758",
-       "title": "Storr 1978: the genus Egernia in Western Australia, Western Australian Museum",
-       "checked": "2026-12-28"
+       "url": "https://www.jstor.org/stable/1467016",
+       "title": "Chapple 2003, Ecology, life-history, and behavior in the Australian scincid genus Egernia, with comments on the evolution of complex sociality in lizards, Herpetological Monographs 17: 145-180 (review)",
+       "checked": "2026-12-30"
       }
      ]
     },
@@ -49322,15 +49712,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Track edges in the sun",
-     "text": "Look 10 m ahead along sunny track edges.",
+     "title": "Dunes and plains near the west coast",
+     "text": "Look along open gaps between wattles and low plants, well ahead of you.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-207763",
-       "title": "Storr 1978: whip snakes of Western Australia, Western Australian Museum",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-207709",
+       "title": "Storr and Hanlon 1980, Herpetofauna of the Exmouth region, Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -50189,6 +50579,19 @@
    "id": "checker-sided-ctenotus",
    "kind": "species",
    "tips": [
+    {
+     "title": "Open wattle scrub on red clay",
+     "text": "Near the Zuytdorp coast it was fairly common on red, clayey ground over limestone.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-207703",
+       "title": "Storr and Harold 1980, Herpetofauna of the Zuytdorp Coast and hinterland, Western Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
     {
      "title": "Litter under wattles",
      "text": "Watch the edge of shade and litter.",
@@ -51834,32 +52237,23 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Open sand between low shrubs",
-     "text": "Look under the edge of low bushes on the dunes.",
+     "title": "White dunes by the sea",
+     "text": "Look among beach spinifex and other low plants. It is only now and then on the sandplain behind.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-207749",
-       "title": "Storr 1977: the Amphibolurus adelaidensis species group in Western Australia, Western Australian Museum",
-       "checked": "2026-12-28"
-      },
-      {
        "url": "https://archive.org/details/biostor-207709",
-       "title": "Storr and Hanlon 1980: reptiles and frogs of the Exmouth region, Western Australian Museum",
-       "checked": "2026-12-28"
+       "title": "Storr and Hanlon 1980, Herpetofauna of the Exmouth region, Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Sunny mornings",
-     "text": "Watch for a small lizard running from one bush to the next.",
+     "title": "Open sand between low shrubs",
+     "text": "Look under the edge of low bushes on the dunes.",
      "about": "look",
-     "if": [
-      "sunny",
-      "warm"
-     ],
-     "basis": "estimate",
+     "basis": "guide",
      "sources": [
       {
        "url": "https://archive.org/details/biostor-207749",
@@ -51909,6 +52303,19 @@
    "id": "military-dragon",
    "kind": "species",
    "tips": [
+    {
+     "title": "Red sand with scattered spinifex",
+     "text": "Near Exmouth it lived on red sandplains and the flats between dunes, where clumps stand well apart.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-207709",
+       "title": "Storr and Hanlon 1980, Herpetofauna of the Exmouth region, Western Australia",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
     {
      "title": "Bare gaps between spinifex",
      "text": "Scan red sand 5 to 10 m ahead. It sprints from clump to clump.",
@@ -51986,42 +52393,41 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Crests of red dunes",
-     "text": "Look along the top of the ridge, on bare sand.",
+     "title": "Crest and upper slopes of dunes",
+     "text": "It keeps to the top. Similar dragons on the lower slopes and flats are often another species.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-207709",
-       "title": "Storr and Hanlon 1980: reptiles and frogs of the Exmouth region, Western Australian Museum",
-       "checked": "2026-12-28"
-      },
-      {
-       "url": "https://archive.org/details/biostor-181776",
-       "title": "Storr 1965: the Amphibolurus maculatus species group in Western Australia (Journal of the Royal Society of Western Australia)",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-263140",
+       "title": "Greer, Observations on the osteology and natural history of the agamid lizard Ctenophorus femoralis",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Sunny mornings",
-     "text": "Look for fresh tracks and a small red lizard near them.",
+     "title": "Foot of low, thick plants",
+     "text": "It does not climb. If one runs, look behind or inside the nearest low clump.",
      "about": "look",
-     "if": [
-      "sunny",
-      "warm"
-     ],
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-207709",
-       "title": "Storr and Hanlon 1980: reptiles and frogs of the Exmouth region, Western Australian Museum",
-       "checked": "2026-12-28"
-      },
+       "url": "https://archive.org/details/biostor-263140",
+       "title": "Greer, Observations on the osteology and natural history of the agamid lizard Ctenophorus femoralis",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "It can sink into the sand",
+     "text": "It may drop flat and wriggle until loose sand half covers it. Look again at the spot where it stopped.",
+     "about": "spot",
+     "basis": "study",
+     "sources": [
       {
-       "url": "https://archive.org/details/biostor-181776",
-       "title": "Storr 1965: the Amphibolurus maculatus species group in Western Australia (Journal of the Royal Society of Western Australia)",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-255461",
+       "title": "Bell, Mead and Hollenshead 2009, Sand shimmying as predator avoidance behaviour in two agamid lizards",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -52062,32 +52468,47 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sand beside low shrubs",
-     "text": "Scan the shaded edge of bushes and clumps.",
+     "title": "Small stones and bare sand",
+     "text": "On red sandplain, look on small stones and on open ground between low shrubs.",
      "about": "look",
-     "basis": "guide",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-207709",
-       "title": "Storr and Hanlon 1980: reptiles and frogs of the Exmouth region, Western Australian Museum",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-263102",
+       "title": "Greer, Observations on the osteology and natural history of the agamid lizard Ctenophorus clayi",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Sunny mornings",
-     "text": "Go while the sand is still cool enough to touch.",
+     "title": "Low in small, open shrubs",
+     "text": "When the sand is hot it climbs to about 30 cm. Check there before the ground.",
      "about": "look",
      "if": [
-      "sunny",
-      "warm"
+      "hot"
      ],
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://archive.org/details/biostor-207709",
-       "title": "Storr and Hanlon 1980: reptiles and frogs of the Exmouth region, Western Australian Museum",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-263102",
+       "title": "Greer, Observations on the osteology and natural history of the agamid lizard Ctenophorus clayi",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Around 11 am to noon",
+     "text": "That was its average time out. Scan open sand and the sunny side of spinifex.",
+     "about": "look",
+     "if": [
+      "sunny"
+     ],
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-264662",
+       "title": "Pianka 2013, Notes on the ecology and natural history of Ctenophorus clayi and C. fordi in the Great Victoria Desert",
+       "checked": "2027-01-01"
       }
      ]
     },
@@ -53486,15 +53907,15 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Cracks and spinifex edges",
-     "text": "Look at stony ground right beside spinifex.",
+     "title": "Spinifex on rocky ranges and sandplain",
+     "text": "It is uncommon and rarely seen. Watch the ground right beside the clumps.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://reptile-database.reptarium.cz/species?genus=Proablepharus&species=reginae",
-       "title": "The Reptile Database: Proablepharus reginae",
-       "checked": "2026-12-28"
+       "url": "https://doi.org/10.1071/9781486312696",
+       "title": "Jolly, Schembri and Macdonald 2023, Field Guide to the Reptiles of the Northern Territory, CSIRO Publishing, Skinks chapter (pages 106 to 212)",
+       "checked": "2026-12-30"
       }
      ]
     },
@@ -56696,32 +57117,32 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Tops of boulders",
-     "text": "Check the highest points on a rocky slope, where a dragon can see around it.",
+     "title": "High rock above open ground",
+     "text": "A close relative perches about 80 cm up, feeds on the ground below and never strays far from rock.",
      "about": "look",
      "basis": "estimate",
      "sources": [
       {
-       "url": "https://ausemade.com.au/destinations/northern-territory-nt-australia/watarrka-national-park-kings-canyon/wnp-fauna-of-watarrka-national-park/wnp-ring-tailed-dragon/",
-       "title": "Ausemade: Slater's Ring-tailed Dragon at Watarrka",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-253511",
+       "title": "Pianka 2014, Notes on the ecology and natural history of Ctenophorus caudicinctus in Western Australia",
+       "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Sunny rock faces",
-     "text": "Look on rock in full sun in the morning.",
+     "title": "Early and late in summer",
+     "text": "In the hot months that relative was out at each end of the day.",
      "about": "look",
+     "if": [
+      "hot"
+     ],
      "basis": "estimate",
      "sources": [
       {
-       "url": "https://ausemade.com.au/destinations/northern-territory-nt-australia/watarrka-national-park-kings-canyon/wnp-fauna-of-watarrka-national-park/wnp-ring-tailed-dragon/",
-       "title": "Ausemade: Slater's Ring-tailed Dragon at Watarrka",
-       "checked": "2026-12-28"
+       "url": "https://archive.org/details/biostor-253511",
+       "title": "Pianka 2014, Notes on the ecology and natural history of Ctenophorus caudicinctus in Western Australia",
+       "checked": "2027-01-01"
       }
-     ],
-     "if": [
-      "sunny"
      ]
     },
     {
@@ -58332,14 +58753,27 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Sunny gaps in inland forest",
-     "text": "Check bare ground beside grass and logs.",
+     "title": "Beside old man saltbush",
+     "text": "In one area it kept close to these big grey saltbushes on red-brown clay loam. Watch the bare ground around them.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://en.wikipedia.org/wiki/Ctenotus_ingrami",
-       "title": "Wikipedia: Ctenotus ingrami (used only for statements it cites to a named source)",
+       "url": "https://archive.org/details/biostor-206685",
+       "title": "Czechura and Wombey 1982, Three new striped skinks (Ctenotus) from Queensland",
+       "checked": "2027-01-01"
+      }
+     ]
+    },
+    {
+     "title": "Open wattle forest on stony ground",
+     "text": "It has been found where shrubs and ground plants are sparse.",
+     "about": "look",
+     "basis": "study",
+     "sources": [
+      {
+       "url": "https://archive.org/details/biostor-206685",
+       "title": "Czechura and Wombey 1982, Three new striped skinks (Ctenotus) from Queensland",
        "checked": "2027-01-01"
       }
      ]
@@ -58449,27 +58883,27 @@
    "kind": "species",
    "tips": [
     {
-     "title": "Shaded edges of heath tracks",
-     "text": "It keeps to low dense cover near the coast.",
+     "title": "Shrubs and ferns in paperbark swamp",
+     "text": "It likes thick plants on the coastal plain. Look from the track edge.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://www.environment.nsw.gov.au/sites/default/files/2024-09/data-deficient-conservation-assessment-saproscincus-oriarus.pdf",
-       "title": "NSW Threatened Species Scientific Committee: conservation assessment of Saproscincus oriarus",
+       "url": "https://archive.org/details/biostor-205381",
+       "title": "Sadlier 1998, Saproscincus oriarus, a new scincid lizard from the north coast of New South Wales",
        "checked": "2027-01-01"
       }
      ]
     },
     {
-     "title": "Wait beside damp, grassy cover",
-     "text": "It is secretive, so stand still for a few minutes.",
+     "title": "Late afternoon or early morning",
+     "text": "It seems to be out at each end of the day. The ones trapped near Byron Bay were caught between late afternoon and early morning.",
      "about": "look",
-     "basis": "estimate",
+     "basis": "study",
      "sources": [
       {
-       "url": "https://www.environment.nsw.gov.au/sites/default/files/2024-09/data-deficient-conservation-assessment-saproscincus-oriarus.pdf",
-       "title": "NSW Threatened Species Scientific Committee: conservation assessment of Saproscincus oriarus",
+       "url": "https://archive.org/details/biostor-205381",
+       "title": "Sadlier 1998, Saproscincus oriarus, a new scincid lizard from the north coast of New South Wales",
        "checked": "2027-01-01"
       }
      ]
