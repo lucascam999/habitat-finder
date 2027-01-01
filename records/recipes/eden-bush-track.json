@@ -1,0 +1,46 @@
+{
+    "spotId": "eden-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Broadwater Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.889703,
+            -36.999874
+          ],
+          [
+            149.888871,
+            -36.999994
+          ],
+          [
+            149.888018,
+            -37.000737
+          ],
+          [
+            149.88719,
+            -37.00139
+          ],
+          [
+            149.886501,
+            -37.002204
+          ],
+          [
+            149.885712,
+            -37.002632
+          ],
+          [
+            149.885655,
+            -37.003614
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,46 @@
+{
+    "spotId": "pipeclay-firetrail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Pipeclay Firetrail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.849467,
+            -36.965072
+          ],
+          [
+            149.85032,
+            -36.966114
+          ],
+          [
+            149.851739,
+            -36.966525
+          ],
+          [
+            149.852565,
+            -36.967543
+          ],
+          [
+            149.853767,
+            -36.968305
+          ],
+          [
+            149.855142,
+            -36.968721
+          ],
+          [
+            149.855806,
+            -36.969874
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

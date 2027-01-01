@@ -1,0 +1,34 @@
+{
+    "spotId": "duck-hole-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Duck Hole Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            149.926797,
+            -37.174087
+          ],
+          [
+            149.927395,
+            -37.170132
+          ],
+          [
+            149.927372,
+            -37.161271
+          ],
+          [
+            149.923449,
+            -37.157919
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

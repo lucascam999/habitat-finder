@@ -1,0 +1,50 @@
+{
+  "id": "edrom-bush-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "giant-burrowing-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.133&lng=149.927&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

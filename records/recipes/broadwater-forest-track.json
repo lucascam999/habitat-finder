@@ -1,0 +1,46 @@
+{
+    "spotId": "broadwater-forest-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Broadwater Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            149.900893,
+            -37.009573
+          ],
+          [
+            149.900452,
+            -37.008582
+          ],
+          [
+            149.899705,
+            -37.007428
+          ],
+          [
+            149.89903,
+            -37.006452
+          ],
+          [
+            149.898132,
+            -37.005703
+          ],
+          [
+            149.897598,
+            -37.004723
+          ],
+          [
+            149.896841,
+            -37.003603
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Broadwater State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

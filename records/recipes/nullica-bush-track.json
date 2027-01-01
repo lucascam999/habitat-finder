@@ -1,0 +1,54 @@
+{
+    "spotId": "nullica-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Nullica Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            149.823331,
+            -37.068859
+          ],
+          [
+            149.824389,
+            -37.068767
+          ],
+          [
+            149.82576,
+            -37.069176
+          ],
+          [
+            149.827236,
+            -37.068798
+          ],
+          [
+            149.828438,
+            -37.068025
+          ],
+          [
+            149.829757,
+            -37.068204
+          ],
+          [
+            149.831285,
+            -37.068213
+          ],
+          [
+            149.832826,
+            -37.068587
+          ],
+          [
+            149.83408,
+            -37.069197
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

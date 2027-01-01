@@ -1,0 +1,49 @@
+{
+  "id": "kingfisher-rd-track-wyndham",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "screaming-tree-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 4,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.922&lng=149.707&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

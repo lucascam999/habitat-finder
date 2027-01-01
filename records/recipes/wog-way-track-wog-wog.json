@@ -1,0 +1,34 @@
+{
+    "spotId": "wog-way-track-wog-wog",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Wog Way",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.487751,
+            -37.069104
+          ],
+          [
+            149.486924,
+            -37.068014
+          ],
+          [
+            149.487072,
+            -37.064319
+          ],
+          [
+            149.482331,
+            -37.063696
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bondi State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

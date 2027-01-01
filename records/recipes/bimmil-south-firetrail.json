@@ -1,0 +1,38 @@
+{
+    "spotId": "bimmil-south-firetrail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bimmil South Firetrail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            149.821686,
+            -37.057566
+          ],
+          [
+            149.822996,
+            -37.057417
+          ],
+          [
+            149.824596,
+            -37.055617
+          ],
+          [
+            149.826816,
+            -37.054853
+          ],
+          [
+            149.827477,
+            -37.053951
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
