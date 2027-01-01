@@ -1122,6 +1122,7 @@ test('same conditions, same answer: reloads give identical spots, order, scores 
 });
 
 for (const hour of [12, 21]) test(`the ideal weather chart uses the top spot in the list, as sorted, and says so, at ${hour}:00`, async ({ page }) => {
+  test.setTimeout(60000); // six lists of every spot within 100 km: 18 to 28 s on GitHub's machines
   await atHour(page, hour);
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });

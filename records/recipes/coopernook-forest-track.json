@@ -1,0 +1,54 @@
+{
+    "spotId": "coopernook-forest-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.605179,
+            -31.793614
+          ],
+          [
+            152.606691,
+            -31.793522
+          ],
+          [
+            152.608158,
+            -31.794173
+          ],
+          [
+            152.609103,
+            -31.795062
+          ],
+          [
+            152.609535,
+            -31.796222
+          ],
+          [
+            152.610557,
+            -31.796841
+          ],
+          [
+            152.609794,
+            -31.797559
+          ],
+          [
+            152.608216,
+            -31.797884
+          ],
+          [
+            152.606843,
+            -31.798107
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

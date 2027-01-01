@@ -1,0 +1,71 @@
+{
+  "id": "crowdy-bay-rd-track-crowdy-head",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 36,
+  "species": [
+    {
+      "id": "common-tree-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "green-sea-turtle",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "hawksbill-sea-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 13,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "land-mullet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "wallum-rocket-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-sea-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.836&lng=152.725&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
