@@ -1,0 +1,35 @@
+{
+    "spotId": "kangaroo-point-boardwalk",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kangaroo Point Boardwalk",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.198481,
+            -33.548832
+          ],
+          [
+            151.199067,
+            -33.548033
+          ],
+          [
+            151.199256,
+            -33.547235
+          ],
+          [
+            151.198923,
+            -33.546487
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land.",
+        "openRoadOk": "Lucas, 1 Jan 2027: a short way along the road is fine where the bush is worth it. The page warns about cars."
+      }
+    ],
+    "noBestHabitat": true
+  }
