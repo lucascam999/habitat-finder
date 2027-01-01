@@ -228,12 +228,14 @@ export function mountMap(el, options = {}) {
       text: cssVar('--text', '#e6eee8'),
       zoneOpacity: Number(cssVar('--zone-opacity', '0.82')),
       privateBush: cssVar('--private-bush', 'rgba(120, 120, 120, 0.55)'),
+      checkDots: cssVar('--check-dots', 'rgba(0, 0, 0, 0.5)'),
       target: document.documentElement.dataset.theme === 'light' ? 0 : 255
     };
   }
   readTheme();
-  // Native bush on private land: a faint grey hatch, "private, no access" (Lucas,
-  // 26 Dec 2026: blank bush looked like a fault). Not tappable, never habitat.
+  // Native bush on private or closed land: a faint grey hatch (Lucas, 26 Dec 2026: blank
+  // bush looked like a fault). Not tappable, never habitat. Dots over a habitat colour
+  // ({ m: 1 }) are bush no map shows is open to the public (Lucas, 1 Jan 2027).
   function privatePattern() {
     const c = document.createElement('canvas');
     c.width = c.height = 8;
@@ -247,8 +249,17 @@ export function mountMap(el, options = {}) {
     x.stroke();
     return x.createPattern(c, 'repeat');
   }
+  function checkPattern() {
+    const c = document.createElement('canvas');
+    c.width = c.height = 8;
+    const x = c.getContext('2d');
+    x.fillStyle = ink.checkDots;
+    for (const [cx, cy] of [[2, 2], [6, 6]]) { x.beginPath(); x.arc(cx, cy, 1, 0, 7); x.fill(); }
+    return x.createPattern(c, 'repeat');
+  }
   let privateFill = privatePattern();
-  const privateStyle = () => ({ stroke: false, fill: true, fillColor: privateFill, fillOpacity: 1 });
+  let checkFill = checkPattern();
+  const privateStyle = (f) => ({ stroke: false, fill: true, fillColor: f.properties?.m ? checkFill : privateFill, fillOpacity: 1 });
   // Zone tiles hold one joined shape per zone (Lucas, 20 Dec: no breaks inside the
   // same woodland), plus outline-only swamp and soak shapes ({ s: 1 }).
   const zoneStyle = (f) => (f.properties.s
@@ -274,7 +285,7 @@ export function mountMap(el, options = {}) {
     if (rockOn || !index?.bushlandTiles) return null;
     const { origin, radiusKm } = filter ?? {};
     const km = dragKm ?? radiusKm;
-    const colours = { ...zoneColour, swamp: ink.swamp, private: ink.privateBush };
+    const colours = { ...zoneColour, swamp: ink.swamp, private: ink.privateBush, check: ink.checkDots };
     const key = JSON.stringify([habitatDir, index.built, colours]);
     if (painted?.key !== key) {
       const { built, gz, parts, tileZoom, overviewZoom, bushlandZoom } = index;
@@ -379,6 +390,12 @@ export function mountMap(el, options = {}) {
     const f = fc?.features.find((ft) => containsPoint(ft.geometry, latlng.lng, latlng.lat));
     return f ? index?.communities?.[f.properties.c] ?? null : null;
   }
+  /** True where no map shows the bush is open to the public. */
+  async function toCheck(tile, latlng) {
+    if (!index?.privateTiles?.includes(tile)) return false;
+    const fc = await detailTile(habitatDir, 'private', tile, index).catch(() => null);
+    return Boolean(fc?.features.some((f) => f.properties?.m && containsPoint(f.geometry, latlng.lng, latlng.lat)));
+  }
 
   let build = null; // the parts the habitat on the map came from
   /**
@@ -410,7 +427,7 @@ export function mountMap(el, options = {}) {
   };
   function restyle(l) {
     if (!l.feature) return;
-    if (l.hfPrivate) { l.setStyle(privateStyle()); return; }
+    if (l.hfPrivate) { l.setStyle(privateStyle(l.feature)); return; }
     l.setStyle(l.feature.properties.g !== undefined && l.feature.properties.g === selectedGroup ? selectedStyle(l.feature) : zoneStyle(l.feature));
   }
   function select(group) {
@@ -438,13 +455,14 @@ export function mountMap(el, options = {}) {
     select(layer.feature.properties.g);
     selected = layer;
     const p = layer.feature.properties;
-    const [name, rocks] = await Promise.all([communityAt(layer.hfTile, latlng), loadRock(geologyUrl)]);
+    const [name, rocks, check] = await Promise.all([communityAt(layer.hfTile, latlng), loadRock(geologyUrl), toCheck(layer.hfTile, latlng)]);
     if (selected !== layer) return;
     onZoneTap({
       zone: p.z,
       zoneLabel: ZONES[p.z],
       community: name ?? 'Mixed vegetation communities',
       swamp: SWAMP_COMMUNITY.test(name || ''),
+      check,
       rock: rockAt(rocks, latlng.lng, latlng.lat),
       latlng
     });
@@ -566,7 +584,7 @@ export function mountMap(el, options = {}) {
 
   /**
    * The habitats on the part of the map in view, inside the search circle, as zone names
-   * plus 'swamp' and 'private'. Null when that can't be told, such as with no signal.
+   * plus 'swamp', 'private' and 'check' (access not confirmed). Null when that can't be told, such as with no signal.
    */
   async function zonesInView() {
     if (!index || rockOn) return null;
@@ -579,7 +597,7 @@ export function mountMap(el, options = {}) {
     try {
       const tiles = kinds.flatMap(([kind, list, z]) => tilesFor({ west: w, east: e, north: n, south: s }, z).filter((k) => list?.includes(k)).map((k) => {
         const layer = kind === 'zones' ? loaded.get(k) : null; // read already
-        return layer && layer !== 'loading' ? layer.getLayers().map((l) => l.feature) : detailTile(habitatDir, kind, k, index).then((fc) => fc.features.map((f) => (kind === 'private' ? { geometry: f.geometry, properties: { private: 1 } } : f)));
+        return layer && layer !== 'loading' ? layer.getLayers().map((l) => l.feature) : detailTile(habitatDir, kind, k, index).then((fc) => fc.features.map((f) => (kind === 'private' ? { geometry: f.geometry, properties: { land: f.properties?.m ? 'check' : 'private' } } : f)));
       }));
       features = features.concat(...await Promise.all(tiles));
     } catch { return null; }
@@ -590,7 +608,7 @@ export function mountMap(el, options = {}) {
     const places = [0.02, 0.25, 0.5, 0.75, 0.98].flatMap((x) => [0.02, 0.25, 0.5, 0.75, 0.98].map((y) => [w + (e - w) * x, s + (n - s) * y])).filter((p) => inRing(...p));
     const here = new Set();
     for (const f of features) {
-      const key = f.properties.private ? 'private' : f.properties.s ? 'swamp' : f.properties.z;
+      const key = f.properties.land ? f.properties.land : f.properties.s ? 'swamp' : f.properties.z;
       if (here.has(key)) continue;
       const polys = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : [];
       if (polys.some((rings) => rings[0].some(inView)) || places.some((p) => containsPoint(f.geometry, ...p))) here.add(key);
@@ -1093,6 +1111,7 @@ export function mountMap(el, options = {}) {
     look = null;
     own?.redraw();
     privateFill = privatePattern();
+    checkFill = checkPattern();
     restyleZones();
     rockLayer.setStyle({ color: cssVar('--rock-line', '#0e1411') });
     if (heat) drawHeat(heat.grid);

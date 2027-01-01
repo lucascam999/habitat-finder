@@ -516,6 +516,8 @@ body[data-view="map"] .map-fab { display: block; }
 .legend i.swamp-sw { background: transparent; border: 1.6px dashed var(--swamp); }
 .legend i.private-sw { background: repeating-linear-gradient(135deg, var(--private-bush) 0 1.5px, transparent 1.5px 5px); }
 .zone-card .suits { font-size: 0.78rem; color: var(--text); line-height: 1.3; }
+.legend i.check-sw { background: radial-gradient(circle at 2px 2px, var(--check-dots) 1px, transparent 1.4px) 0 0 / 5px 5px var(--zone-woodland-ridge); }
+.zone-card .check-note { font-size: 0.78rem; color: var(--text); line-height: 1.3; }
 .zone-card .swamp-note { font-size: 0.76rem; color: var(--swamp); line-height: 1.3; }
 .zone-card .why { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
 .plan-day.lo .r { color: var(--coral); }

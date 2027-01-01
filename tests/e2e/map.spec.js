@@ -1516,6 +1516,34 @@ test('map: private bush shows as a faint grey hatch from zoom 13, and the key ex
   await expect(page.locator('#layers-panel [data-key="woodland-ridge"]')).toBeVisible();
 });
 
+test('map: bush where access is not confirmed has dots over its colour, its own line in the Legend, and says so when tapped @site', async ({ page }) => {
+  // Made-up squares over real habitat colours: only checks the drawing.
+  await page.route(/data\/habitat\/index\.json/, async (route) => {
+    const res = await route.fetch();
+    await route.fulfill({ response: res, json: { ...await res.json(), privateTiles: ['3767_2455'] } });
+  });
+  const square = [[[151.05, -33.79], [151.18, -33.79], [151.18, -33.69], [151.05, -33.69], [151.05, -33.79]]];
+  await page.route(/data\/habitat\/private\/3767_2455\.json/, (route) => route.fulfill({ json: { type: 'FeatureCollection', features: [
+    { type: 'Feature', properties: { m: 1 }, geometry: { type: 'Polygon', coordinates: square } }] } }));
+  await openMap(page);
+  await page.evaluate(() => window.__hfMap.map.setView([-33.7225, 151.1425], 13, { animate: false }));
+  await expect(page.locator('#map')).toHaveAttribute('data-private-tiles', '1');
+  await page.locator('#layers-btn').click();
+  await expect(page.locator('#layers-panel [data-key="check"]')).toBeVisible();
+  await expect(page.locator('#layers-panel [data-key="private"]')).toBeHidden();
+  await page.locator('#layers-btn').click();
+  // The first place on screen with a habitat colour.
+  const at = await page.evaluate(() => {
+    const { map } = window.__hfMap;
+    const box = map.getContainer().getBoundingClientRect();
+    for (let y = 250; y < 480; y += 8) for (let x = 40; x < 340; x += 8) if (window.__hfMap.zoneUnder?.(map.containerPointToLatLng([x, y]))) return [box.left + x, box.top + y];
+    return null;
+  });
+  expect(at).not.toBeNull();
+  await page.mouse.click(...at);
+  await expect(page.locator('.zone-card .check-note')).toContainText('Check access first');
+});
+
 test('an open spot past the search distance still shows its habitat colours @site', async ({ page }) => {
   await page.goto('/index.html#spot=darri-track');
   await expect(page.locator('#map')).toHaveAttribute('data-site', 'darri-track');

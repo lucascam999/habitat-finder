@@ -331,10 +331,12 @@ def ground(box):
     freehold = [(geom(f), f) for f in private.result() if f['properties']['tenure'] != 'Lands Lease']
     if ours is not None: freehold = [(g, f) for g, f in freehold if g.intersection(ours).area < 0.5 * g.area]
     closed = shapely.union_all(shut.result()) if shut.result() else None
-    open_land = [geom(f) for f in parks.result() + public.result()] + parks_council
-    if closed is not None: open_land = [g.difference(closed) for g in open_land]
+    open_land = [geom(f) for f in parks.result()] + parks_council
+    # The register doesn't say what a reserve is for, or that the public may walk on State land: to check, not open.
+    held = [geom(f) for f in public.result()]
+    if closed is not None: open_land, held = ([g.difference(closed) for g in x] for x in (open_land, held))
     homes = [g for g, f in freehold if (f['properties']['lot_area'] or 0) <= 4000]
-    return {'public': open_land, 'private': [g for g, _ in freehold], 'lots': homes, 'veg': veg.result()}
+    return {'public': open_land, 'check': held, 'private': [g for g, _ in freehold], 'lots': homes, 'veg': veg.result()}
 
 
 # ---- Rock and fire --------------------------------------------------------

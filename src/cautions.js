@@ -7,6 +7,7 @@ const KINDS = {
   steep: { danger: true, title: 'Danger: steep ground', text: 'Take a strong light and proper shoes, and leave it for another night when it is wet.' },
   traffic: { danger: true, title: 'Danger: cars on part of this walk', text: 'Stay off the road, wear something bright and keep a light on.' },
   open: { title: 'Not confirmed open', text: 'No official page says so either way. Obey any sign or closed gate.' },
+  'stock-reserve': { title: 'Stock reserve: open by day only', text: 'The public may use these reserves only from sunrise to sunset, so the rules do not allow a night walk across it.' },
   land: { title: 'Land owner not confirmed', text: 'Turn back at any private or no entry sign.' },
   'private-land': { title: 'Crosses private land', text: 'Keep to the track, leave gates as you find them and obey any sign.' },
   houses: { title: 'Beside houses', text: 'Keep voices and lights low.' },
@@ -18,6 +19,7 @@ export const ANSWERS = {
   traffic: ['busy-road', 'access-road', 'ends-on-road'],
   houses: ['houses', 'late-bush', 'streets'],
   parking: ['streets', 'late-bush'],
+  'stock-reserve': ['stock-reserve'],
   land: ['land'],
   'private-land': ['land']
 };

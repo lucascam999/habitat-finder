@@ -14,6 +14,8 @@ map. A point counts as public when it is on:
 Anything else is inside a lot nobody has shown to be public. That is a question, not an answer: councils own a lot of
 bush that no open map names, and NSW doesn't publish who owns a lot. So this never takes a place out by itself. It says
 which lots to look up, and a person settles each one with a source. A gap in the maps is never a reason to drop a place.
+It also measures how much of a walk is on a travelling stock reserve run by Local Land Services (stockReserveM). That is
+public land, but the public may use it only from sunrise to sunset, and not at all in the Western Division, so the page says so.
 Outside NSW the land comes from public() and road_land() in scripts/states/<state>.py. A state with no road reserve map
 gives driveUnprovenM and parkingUnproven as null: not known, never "all public".
 """
@@ -32,7 +34,7 @@ OPEN = [(f'{ENV}/Tenure/NPWS_AllManagedLand/MapServer/0', '1=1'), ('https://port
         (f'{CROWN}/258', '1=1'), (f'{CROWN}/312', '1=1'), (f'{ENV}/Planning/EPI_Primary_Planning_Layers/MapServer/2', "SYM_CODE='RE1'"),
         (f'{ENV}/ePlanning/Planning_Portal_Public_Spaces/MapServer/252', "LAND_STATUS='Public'")]
 ROADS = ('https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5', 'functionhierarchy <= 6')  # 6 is a street; 7 a service road and 8 a vehicle track prove nothing
-LET = [(f'{CROWN}/{n}', '1=1') for n in (313, 314, 315)]  # leased, licensed or enclosed Crown land
+LET = [(f'{CROWN}/{n}', '1=1') for n in (313, 314)]  # leased or licensed Crown land. An enclosure permit (315) doesn't let its holder keep people off a Crown road
 STEP, DRIVE_M = 10, 5000
 GIVE_M, ROAD_GIVE_M, ON_ROAD_M = 6, 12, 15  # lines and boundaries are both a few metres out, and a road can be wider than its line
 spec = importlib.util.spec_from_file_location('states', ROOT / 'scripts' / 'states' / 'states.py')
@@ -71,12 +73,13 @@ class Ground:
         w, s, e, n = line.bounds
         box = (w - 0.0005, s - 0.0005, e + 0.0005, n + 0.0005)
         flat = lambda fs: [shapely.make_valid(self.m(shape(f['geometry']))) for f in fs]
-        self.lots, public, let, roads, self.roads_known = [], [], [], [], True
+        self.lots, public, let, roads, self.roads_known, stock = [], [], [], [], True, []
         if 'NSW' in states.states_in(box):
             with ThreadPoolExecutor(4) as pool: got = list(pool.map(lambda x: touching(x, line), [(LOTS, '1=1'), *OPEN, *LET]))
             self.lots = list(zip(flat(got[0]), [f['properties'].get('lotidstring') for f in got[0]]))
             leasable = flat(got[3]) + flat(got[4]) + flat(got[6])
-            let = flat(got[7]) + flat(got[8]) + flat(got[9])
+            let = flat(got[7]) + flat(got[8])
+            stock = flat([f for f in got[4] if 'LLS' in (f['properties'].get('management_type') or '')])
             roads += flat(touching(ROADS, line, box=True))
             public = flat(got[1]) + flat(got[2]) + flat(got[5]) + [shapely.union_all(leasable).difference(shapely.union_all(let))]
         for s in states.beyond(box):
@@ -91,10 +94,17 @@ class Ground:
             rest = shapely.box(*self.m(shapely.box(*box)).bounds).difference(shapely.union_all(open_land + land))
             self.lots.append((rest, None))
         public += [g.buffer(ON_ROAD_M - GIVE_M) for g in roads]
+        self.stock = shapely.Polygon()
+        if stock:
+            crown_roads = flat([f for f in got[3] if f['properties'].get('CLASSSUBTYPE') == 3])
+            self.stock = shapely.union_all(stock).buffer(-GIVE_M).difference(shapely.union_all(flat(got[1]) + flat(got[2]) + crown_roads + [g.buffer(ON_ROAD_M) for g in roads]))
         self.public = shapely.union_all(public) if public else shapely.Polygon()
         shapely.prepare(self.public)
 
     def m(self, g): return shapely.transform(g, lambda a: a[:, :2] * self.k)
+
+    def stock_m(self, line):
+        return round(self.m(line).intersection(self.stock).length)
 
     def unproven(self, line, give, step=STEP):
         """Metres of this line inside lots nobody has shown to be public, and those lots."""
@@ -126,8 +136,10 @@ def measure(paths, parking, way):
     out = {'options': {}}
     for i, p in paths.items():
         line = LineString([(x[1], x[0]) for x in p])
-        m, lots = Ground(line).unproven(line, GIVE_M)
+        g = Ground(line)
+        m, lots = g.unproven(line, GIVE_M)
         out['options'][i] = {'unprovenM': m, 'unprovenLots': lots[:8]}
+        if g.stock_m(line): out['options'][i]['stockReserveM'] = g.stock_m(line)
     pin = Point(parking[1], parking[0])
     near = LineString([(pin.x - 0.0002, pin.y), (pin.x + 0.0002, pin.y)])
     g = Ground(near)

@@ -30,6 +30,7 @@
               "housesPct": { "type": "number", "minimum": 0, "maximum": 100 },
               "bushStartM": { "type": "number", "minimum": 0 },
               "unprovenM": { "type": "number", "minimum": 0, "description": "Metres of the line inside property lots no open map shows as public. From lots.py." },
+              "stockReserveM": { "type": "number", "minimum": 0, "description": "Metres of the line on a travelling stock reserve run by Local Land Services, open to the public only from sunrise to sunset. Left out when none. From lots.py." },
               "unprovenLots": { "type": "array", "items": { "type": "string" } },
               "noEntryM": { "type": "number", "minimum": 0 },
               "aboriginalPlace": { "enum": ["clear", "near", "inside", "no-list"], "description": "no-list: the state keeps its list private, so nothing was checked." }

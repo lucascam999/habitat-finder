@@ -2356,6 +2356,7 @@ function showZone(info, data) {
       el('b', { class: 'name' }, el('i', { class: 'sw', style: `background: var(--zone-${info.zone})` }), info.zoneLabel),
       el('span', { class: 'community' }, info.community),
       info.swamp ? el('span', { class: 'swamp-note' }, SWAMP_TEXT) : '',
+      info.check ? el('span', { class: 'check-note' }, el('b', {}, 'Check access first. '), CHECK_TEXT) : '',
       rock ? el('span', { class: 'rock-line' }, el('i', { class: 'sw', style: `background: ${ROCK_COLOURS[info.rock]}` }), `On ${rock.name}`) : '',
       el('span', { class: 'suits' }, suitsText(zoneResearch(data, info.zone))),
       ...Object.values(zoneResearch(data, info.zone)?.potential || {})
@@ -2363,6 +2364,9 @@ function showZone(info, data) {
       el('small', {}, near ? `Nearest spot: ${near.spot.name}, ${near.km} km` : 'Potential habitat only, never a guarantee.')),
     close));
 }
+
+// Bush drawn with dots on the map. Walks in the app have their access looked up one by one.
+const CHECK_TEXT = 'Small dots. Not confirmed as open to the public, or open only by day. Walks in the app have their own access notes.';
 
 // In the spot view a tapped zone shows its community name in a small label.
 function zoneToast(info) {
@@ -2400,7 +2404,9 @@ const RENDERERS = {
     legend.append(el('span', { class: 'zone-key swamp', 'data-key': 'swamp' }, el('i', { class: 'swamp-sw' }),
       el('span', {}, el('b', {}, 'Swamp and soak hotspot'), el('small', {}, 'Dashed outline. ' + SWAMP_TEXT.replace('Hanging swamp or soak: p', 'P')))));
     legend.append(el('span', { class: 'zone-key private', 'data-key': 'private' }, el('i', { class: 'private-sw' }),
-      el('span', {}, el('b', {}, 'Private bush, no access'), el('small', {}, 'Faint grey lines. Native bush on private land, so no habitat colours there.'))));
+      el('span', {}, el('b', {}, 'Private or closed bush'), el('small', {}, 'Faint grey lines. Private, leased or closed to the public, or no map says who may go there.'))));
+    legend.append(el('span', { class: 'zone-key check', 'data-key': 'check' }, el('i', { class: 'check-sw' }),
+      el('span', {}, el('b', {}, 'Check access first'), el('small', {}, CHECK_TEXT))));
     const rockKey = el('div', { class: 'legend rock-key', hidden: '' }, el('div', { class: 'label' }, 'Rock type (NSW Seamless Geology)'));
     for (const [key, colour] of Object.entries(ROCK_COLOURS)) {
       rockKey.append(el('span', {}, el('i', { style: `background: ${colour}` }), rockType(data, key)?.name || key));
