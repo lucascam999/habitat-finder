@@ -394,7 +394,7 @@ export function spotSpecies({ spot, profiles, local = {}, herpTotal = 0, threate
   // Prior for a target: the best habitat rate across the spot's habitats.
   const rateFor = (t) => {
     if (!habitat || (runoff && CLEAN_WATER_FROGS.has(t.speciesId))) return null;
-    const rs = habitats.map((h) => habitat.rate(h, t.speciesId)).filter((r) => r !== null);
+    const rs = habitats.map((h) => habitat.rate(h, t.speciesId, Boolean(t.inferred))).filter((r) => r !== null);
     return rs.length ? Math.max(...rs) : null;
   };
 

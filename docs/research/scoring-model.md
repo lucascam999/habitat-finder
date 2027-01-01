@@ -629,6 +629,27 @@ Gusty nights around Sydney are mostly warm northwesterly nights, so the warmth l
 
 Each species' wind and rain are already drawn in Intel's Best conditions to find it (the wind strip, with gusts dashed and the safety limit marked), so nothing new is needed on screen.
 
+## Quiet country (1 Jan 2027)
+
+Lucas asked why walks around Deua and Wamban score low in good bush: fewer animals, or observer bias? Both. Two faults in "Thin country" above made quiet areas lower than they should be, and a third put hill walks in a coastal climate.
+
+- **Range gaps.** A species counted only with an Atlas square within 20 km. German Creek Road had no Diamond Python or Small-eyed Snake, because their nearest squares are 23 km off. Now a species 20 to 30 km off is added at 0.5 of its habitat rate and 30 to 40 km off at 0.3 (`FAR_RANGE`), nothing beyond. One tied to a kind of ground is not guessed at from further out where the ground was never measured.
+  - **Test.** 264 species, 690 tenth-degree squares holding NSW walks, Atlas records from 1980 to 2012 against records since 2013. Share with records within 20 km since 2013, by how far off the nearest square was before, and that as a share of species that already had one:
+
+| Records nearby since 2013 | Within 20 km before | 20 to 30 km | 30 to 40 km | 40 to 50 km | 50 to 70 km |
+|---|---|---|---|---|---|
+| Under 100 | 31% | 15% (0.48) | 8% (0.26) | 4% (0.14) | 1% (0.05) |
+| 100 to 1,000 | 69% | 36% (0.52) | 20% (0.29) | 14% (0.20) | 7% (0.10) |
+| Over 1,000 | 87% | 41% (0.47) | 29% (0.33) | 19% (0.22) | 12% (0.14) |
+
+  - The share holds however much people looked, so it is not only effort. The Atlas asked us to slow down before 12 of 276 species were read: those are left out.
+- **Blanks from places an animal never lived.** The country-wide rate divided by every well-surveyed spot in Australia, so a southern frog was marked down for being missing from Cairns. Now a blank counts only at spots in the species' range (`r` beside `n` and `k`).
+  - **Test.** Each region with 3 or more well-surveyed spots was left out in turn and its records predicted from the rest (4,713 region, habitat and species rows). Recorded on average 0.457; the old rates said 0.303, the new 0.462. Squared error 0.180 before, 0.137 after; in NSW outside Sydney 0.125 before, 0.122 after.
+  - **Toned down.** High rates carried from elsewhere still ran high (0.87 said, 0.74 found), so what is over 0.3 keeps 0.75 of itself (`CARRIED`). Fitted on half the regions and tested on the other half, both ways round: 0.155 to 0.121 and 0.214 to 0.145. In NSW outside Sydney about 0.115.
+- **Climate at the height of the walks.** Regions whose walks' median height was more than 150 m from where their climate was read now read it at a walk near the median (`climatePoint`, `--climate-only` in `scripts/fit-regions.mjs`). Narooma's was at sea level. Regions with under 5 walks are left.
+- **What changes.** Only habitats with fewer than 3 well-surveyed spots in their region: Sydney, Batemans Bay and the Blue Mountains keep the same scores from the first two changes. Widening the range to a flat 45 km, or counting every animal inside the experts' range outlines in full, was tried and turned down: it lifted some areas far more than the records support.
+- **Limits.** Records near a walk are not proof an animal is on it, and its absence from records is not proof it is not. The best nights stored for each region (`data/score-scale.json`) catch up at the next monthly refit.
+
 ## Big bush first (Lucas, 1 Jan 2027)
 
 Lucas saw suburban strips (Smalls Creek, Lane Cove Valley) in Sydney's top 10 and asked for a bias to big bush, then said "real bush" means any potential habitat, open arid country too, and not towns or backyards. The score out of 100, and each kind's, is multiplied by the natural land around the walk to the power 0.4 (`bigBush()` in `src/spot-habitat.js`): 95% keeps 98% of its score, 50% keeps 76%, 15% keeps 47%.

@@ -41,10 +41,12 @@ const PRIOR = { a: 0.5, b: 1.5 };
  *    skip: spot ids to leave out (validation).
  *   exclude: species that are not field targets. zones: species id to the habitat zones its profile
  *   says it uses (species-profiles where.zones): the science gate, so a species is only expected in its own habitat.
- *   counted: { n, k } counted before, from every spot, when only some of them are here (src/areas.js).
+ *   inRange: (spot, species id) => whether its known range reaches a spot. Given, a blank counts only at spots it could
+ *   live at (r), so a rate for the whole country is not diluted by places the species has never lived.
+ *   counted: { n, k, r } counted before, from every spot, when only some of them are here (src/areas.js).
  * @returns {{rate: (habitat: string, speciesId: string) => number|null, pool: (habitat: string) => {speciesId: string, group: string, rate: number}[], n: Record<string, number>}}
  */
-export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null, routes = null, hidden = new Set(), groundOf = null, counted = null } = {}) {
+export function buildHabitatPrior(spots, records, species, { skip = new Set(), exclude = new Set(), zones = null, routes = null, hidden = new Set(), groundOf = null, counted = null, inRange = null } = {}) {
   // A spot's habitats: its researched zones plus what the vegetation map shows
   // along its main route (the map misses soaks and rock; the zones can miss
   // whole ridges, as at Long Trail).
@@ -61,6 +63,8 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
   const fits = (id, key) => !zones || (zones.get(id) ?? []).includes(key.split('|')[0]);
   const n = counted?.n ?? {};
   const k = counted?.k ?? {};
+  const r = counted?.r ?? (inRange ? {} : null);
+  const surveyed = [];
   for (const spot of counted ? [] : spots) {
     if (skip.has(spot.id)) continue;
     const rec = records.get(spot.id);
@@ -70,10 +74,23 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     for (const h of habitats) {
       n[h] = (n[h] ?? 0) + 1;
       k[h] ??= {};
-      for (const [id, r] of Object.entries(rec.local)) if (usable.has(id) && fits(id, h) && (r.allTime ?? 0) > 0) k[h][id] = (k[h][id] ?? 0) + 1;
+      for (const [id, x] of Object.entries(rec.local)) if (usable.has(id) && fits(id, h) && (x.allTime ?? 0) > 0) k[h][id] = (k[h][id] ?? 0) + 1;
+    }
+    surveyed.push([spot, habitats, rec]);
+  }
+  for (const [spot, habitats, rec] of inRange ? surveyed : []) {
+    const here = new Map(); // species id -> recorded here or in range here
+    for (const h of habitats) {
+      r[h] ??= {};
+      for (const id of Object.keys(k[h])) {
+        if (!here.has(id)) here.set(id, (rec.local[id]?.allTime ?? 0) > 0 || inRange(spot, id));
+        if (here.get(id)) r[h][id] = (r[h][id] ?? 0) + 1;
+      }
     }
   }
-  const plain = (h, id) => (n[h] && fits(id, h) ? ((k[h]?.[id] ?? 0) + PRIOR.a) / (n[h] + PRIOR.a + PRIOR.b) : null);
+  /** Well-surveyed spots behind a rate: those in the species' range, where that is known. */
+  const of = (key, id) => r?.[key]?.[id] ?? n[key];
+  const plain = (h, id) => (n[h] && fits(id, h) ? ((k[h]?.[id] ?? 0) + PRIOR.a) / (of(h, id) + PRIOR.a + PRIOR.b) : null);
   // On one kind of ground the habitat's own rate is the prior, worth
   // GROUND_PRIOR spots, so a few clay spots (often side by side, sharing
   // records) shift it rather than replace it.
@@ -81,7 +98,7 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     const [h, g] = key.split('|');
     if (!g) return plain(h, id);
     const base = plain(h, id);
-    return base === null || !n[key] ? base : ((k[key]?.[id] ?? 0) + GROUND_PRIOR * base) / (n[key] + GROUND_PRIOR);
+    return base === null || !n[key] ? base : ((k[key]?.[id] ?? 0) + GROUND_PRIOR * base) / (of(key, id) + GROUND_PRIOR);
   };
   const pools = {};
   for (const h of Object.keys(n)) {
@@ -105,7 +122,7 @@ export function buildHabitatPrior(spots, records, species, { skip = new Set(), e
     }
     return nearby.get(spot.id).has(id);
   };
-  return { rate, pool: (h) => pools[h] ?? [], n, k, habitatsOf, uses: (h, id) => usable.has(id) && fits(id, h), near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
+  return { rate, pool: (h) => pools[h] ?? [], n, k, r, habitatsOf, uses: (h, id) => usable.has(id) && fits(id, h), near, seen: (h, id) => (k[h]?.[id] ?? 0) > 0 };
 }
 
 /**
@@ -127,7 +144,44 @@ export function regionsOf(spots, regions = []) {
 export const MIN_SURVEYED = 3;
 /** A species counts as in range when one of its 20 km squares is centred this close (judgement call). */
 export const RANGE_KM = 20;
+/**
+ * Quiet country has gaps in its records, not in its animals: German Creek Road
+ * near Moruya had no Diamond Python because the nearest square with one is 23 km
+ * off (Lucas, 1 Jan 2027). So a species recorded a little further out still
+ * counts, for less: [up to km, share]. Measured: of species without a square
+ * within 20 km before 2013, the share recorded there since, against those with
+ * one (docs/research/scoring-model.md, "Quiet country").
+ */
+export const FAR_RANGE = Object.freeze([[RANGE_KM, 1], [30, 0.5], [40, 0.3]]);
+/**
+ * Rates carried from other regions ran too high at the top: a habitat rate above
+ * ADD_FROM keeps this share of what is over it. Fitted leaving each region out.
+ */
+export const CARRIED = 0.75;
+const carried = (rate) => (rate > ADD_FROM ? ADD_FROM + CARRIED * (rate - ADD_FROM) : rate);
 const SQUARE = 0.2; // degrees, as in scripts/species-ranges.py
+
+/** (place, species id) => km from a place to the middle of the nearest square the species is recorded in, up to FAR_RANGE; Infinity beyond. */
+export function rangeKm(ranges) {
+  const key = (a, b) => a * 10000 + b;
+  const squares = new Map(ranges.map((r) => [r.id, new Set(r.squares.map(([lat, lng]) => key(Math.round(lat / SQUARE), Math.round(lng / SQUARE))))]));
+  const around = new Map(); // place -> the squares near it, nearest first
+  const reach = FAR_RANGE.at(-1)[0];
+  return (at, id) => {
+    const where = `${at.lat},${at.lng}`;
+    if (!around.has(where)) {
+      const [a, b] = [Math.floor(at.lat / SQUARE), Math.floor(at.lng / SQUARE)];
+      const list = [];
+      for (let i = -3; i <= 3; i++) for (let j = -4; j <= 4; j++) {
+        const km = kmBetween(at, { lat: (a + i + 0.5) * SQUARE, lng: (b + j + 0.5) * SQUARE });
+        if (km <= reach) list.push([key(a + i, b + j), km]);
+      }
+      around.set(where, list.sort((x, y) => x[1] - y[1]));
+    }
+    const own = squares.get(id);
+    return own ? around.get(where).find(([k]) => own.has(k))?.[1] ?? Infinity : Infinity;
+  };
+}
 
 /**
  * The ground a spot stands on, from NSW Seamless Geology within 100 m of its
@@ -175,9 +229,10 @@ export const profileNeeds = (profiles = []) => new Map(profiles.filter((p) => p.
  *   that habitat's rates come from the same habitat across every region, but
  *   only for species whose known range (data/species-ranges.json: museum,
  *   survey and citizen science records in the Atlas of Living Australia)
- *   reaches the spot.
+ *   reaches the spot. Blanks count only at spots in that range, and a species
+ *   recorded 20 to 40 km off is added for less (FAR_RANGE).
  * All of these are labelled estimates, like every habitat inference.
- * @param {{known?: object[], checks?: object[], needs?: Map<string, object>, ranges?: object[], regions?: object[], everywhere?: {n: object, k: object}}} [opts]
+ * @param {{known?: object[], checks?: object[], needs?: Map<string, object>, ranges?: object[], regions?: object[], everywhere?: {n: object, k: object, r: object}}} [opts]
  *   known: data/known-here.json, threatened species published as living in each spot's park.
  *   everywhere: the counts over every spot in the app, when `spots` holds only those of the areas loaded.
  * @returns {((spot: object) => ReturnType<typeof buildHabitatPrior> & {lacks: (id: string) => boolean}) & {everywhere: object|null}}
@@ -196,8 +251,8 @@ export function regionalPriors(spots, records, species, opts = {}) {
   for (const r of opts.routes ?? []) file(r, 'routes');
   for (const [n, own] of inRegion) priors.set(n, buildHabitatPrior(own.spots, records, species, { ...o, routes: own.routes }));
   const empty = buildHabitatPrior([], records, species, o);
-  const ranges = opts.ranges?.length ? new Map(opts.ranges.map((r) => [r.id, r.squares])) : null;
-  const everywhere = ranges ? buildHabitatPrior(spots, records, species, { ...o, counted: opts.everywhere ?? null }) : null;
+  const kmTo = opts.ranges?.length ? rangeKm(opts.ranges) : null;
+  const everywhere = kmTo ? buildHabitatPrior(spots, records, species, { ...o, counted: opts.everywhere ?? null, inRange: (s, id) => kmTo(s.location, id) <= RANGE_KM }) : null;
   const cache = new Map();
   const priorOf = (spot) => {
     if (cache.has(spot.id)) return cache.get(spot.id);
@@ -206,29 +261,34 @@ export function regionalPriors(spots, records, species, opts = {}) {
     const check = checks.get(spot.id);
     const lacks = (id) => !needsMet(needs.get(id), check);
     const thin = (h) => Boolean(everywhere && spot.location) && (own.n[h] ?? 0) < MIN_SURVEYED;
-    const reach = new Map(); // species id -> in range here, asked for every habitat and species
-    const inRange = (id) => {
+    // How much a species counts here for how near it is recorded: 1 in range, less a little further out, 0 beyond.
+    // One tied to a kind of ground nobody has measured here is not guessed at from further out.
+    const reach = new Map();
+    const reaches = (id) => {
       if (!reach.has(id)) {
-        reach.set(id, (ranges.get(id) ?? []).some(([lat, lng]) => Math.abs(lat + SQUARE / 2 - spot.location.lat) * 110 <= RANGE_KM
-          && kmBetween(spot.location, { lat: lat + SQUARE / 2, lng: lng + SQUARE / 2 }) <= RANGE_KM));
+        const km = kmTo(spot.location, id);
+        const share = FAR_RANGE.find(([to]) => km <= to)?.[1] ?? 0;
+        reach.set(id, share < 1 && needs.get(id)?.ground && !check?.ground ? 0 : share);
       }
       return reach.get(id);
     };
     // The habitat on this ground when enough spots show it, else the habitat.
     const key = (p, h) => (g && p.n[`${h}|${g}`] ? `${h}|${g}` : h);
     // A species the wider pool never saw in this habitat (one found only out here) keeps its own label.
-    const rate = (h, id) => {
+    // `added`: for a species this estimate itself put on the spot's list. One listed by hand keeps its label unless it is in range.
+    const rate = (h, id, added = false) => {
       if (lacks(id)) return null;
       if (!thin(h)) return own.rate(key(own, h), id);
       const k = key(everywhere, h);
-      return inRange(id) && everywhere.seen(k, id) ? everywhere.rate(k, id) : null;
+      const share = reaches(id);
+      return (added ? share > 0 : share === 1) && everywhere.seen(k, id) ? share * carried(everywhere.rate(k, id)) : null;
     };
-    const pool = (h) => (thin(h) ? everywhere.pool(key(everywhere, h)).filter((x) => inRange(x.speciesId)) : own.pool(key(own, h))).filter((x) => !lacks(x.speciesId));
+    const pool = (h) => (thin(h) ? everywhere.pool(key(everywhere, h)).filter((x) => reaches(x.speciesId) > 0) : own.pool(key(own, h))).filter((x) => !lacks(x.speciesId));
     const prior = { ...own, rate, pool, lacks, ground: g, known: known.get(spot.id) ?? new Map() };
     cache.set(spot.id, prior);
     return prior;
   };
-  return Object.assign(priorOf, { everywhere: everywhere && { n: everywhere.n, k: everywhere.k } });
+  return Object.assign(priorOf, { everywhere: everywhere && { n: everywhere.n, k: everywhere.k, r: everywhere.r } });
 }
 
 /** Species that are not field targets (strays, pets, marine), from species-profiles. */

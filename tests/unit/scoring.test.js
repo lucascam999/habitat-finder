@@ -658,6 +658,46 @@ test('thin country: habitat elsewhere fills a spot only with species whose range
   assert.deepEqual(priorFor(coast[0]).pool('wet-forest-gully'), without(coast[0]).pool('wet-forest-gully'), 'well-surveyed regions unchanged');
 });
 
+test('quiet country: an animal recorded a little further out counts for less, and blanks count only in range (1 Jan 2027)', async () => {
+  const { regionalPriors, rangeKm, FAR_RANGE } = await import('../../src/scoring/habitat-prior.js');
+  // Made-up regions, spots, records and ranges.
+  const regions = [
+    { id: 'coast', reference: true, centre: { lat: -33.7, lng: 151.3 }, radiusKm: 40 },
+    { id: 'north', centre: { lat: -17, lng: 145.5 }, radiusKm: 40 },
+    { id: 'west', centre: { lat: -34.1, lng: 149.5 }, radiusKm: 35 }
+  ];
+  const gully = [{ name: 'Gully', habitat: 'wet-forest-gully', targets: [] }];
+  const coast = [0, 1, 2, 3].map((i) => ({ id: `coast-${i}`, location: { lat: -33.7, lng: 151.2 + i * 0.05 }, zones: gully }));
+  const north = [0, 1, 2, 3].map((i) => ({ id: `north-${i}`, location: { lat: -17, lng: 145.4 + i * 0.05 }, zones: gully }));
+  const far = { id: 'far', location: { lat: -34.1, lng: 149.5 }, zones: gully };
+  const ids = ['near', 'further', 'furthest', 'beyond', 'rock'];
+  const found = Object.fromEntries(ids.map((id) => [id, { allTime: 3 }]));
+  const records = new Map([...coast.map((s) => [s.id, { herpTotal: 150, local: found }]), ...north.map((s) => [s.id, { herpTotal: 150, local: {} }])]);
+  // Square middles: here, 22 km north, 37 km east and 67 km north of the quiet spot.
+  const squares = { near: [-34.2, 149.4], further: [-34, 149.4], furthest: [-34.2, 149.8], beyond: [-33.6, 149.4], rock: [-34, 149.4] };
+  const km = rangeKm(ids.map((id) => ({ id, squares: [squares[id]] })));
+  assert.ok(km(far.location, 'near') < 1);
+  assert.ok(km(far.location, 'further') > 20 && km(far.location, 'further') <= 30);
+  assert.ok(km(far.location, 'furthest') > 30 && km(far.location, 'furthest') <= 40);
+  assert.equal(km(far.location, 'beyond'), Infinity);
+  const needs = new Map([['rock', { ground: 'rock', why: 'made up' }]]);
+  const spots = [...coast, ...north, far];
+  const all = regionalPriors(spots, records, ids.map((id) => ({ id, group: 'frogs' })), { regions, needs, ranges: ids.map((id) => ({ id, squares: [squares[id], [-33.8, 151.2]] })) });
+  const at = all(far);
+  const rate = (id) => at.rate('wet-forest-gully', id, true);
+  // Recorded at 4 of the 4 surveyed spots in its range: 4.5 / 6 is 0.75, and a carried rate keeps 0.75 of what is over 0.3.
+  assert.ok(Math.abs(rate('near') - (0.3 + 0.75 * 0.45)) < 1e-9, 'the far north, where it never lived, is not held against it');
+  assert.ok(Math.abs(rate('further') / rate('near') - FAR_RANGE[1][1]) < 1e-9);
+  assert.ok(Math.abs(rate('furthest') / rate('near') - FAR_RANGE[2][1]) < 1e-9);
+  assert.equal(rate('beyond'), null);
+  assert.equal(rate('rock'), null, 'its ground was never measured here, so it is not guessed at from further out');
+  assert.equal(at.rate('wet-forest-gully', 'further'), null, 'one listed by hand keeps its own label');
+  assert.deepEqual(at.pool('wet-forest-gully').map((x) => x.speciesId).sort(), ['further', 'furthest', 'near']);
+  // The counts made before, from every spot, give the same answer.
+  const again = regionalPriors([far], new Map(), ids.map((id) => ({ id, group: 'frogs' })), { regions, needs, everywhere: all.everywhere, ranges: ids.map((id) => ({ id, squares: [squares[id], [-33.8, 151.2]] })) });
+  assert.equal(again(far).rate('wet-forest-gully', 'further', true), rate('further'));
+});
+
 test('ground and needs: a sandstone frog is never estimated on clay, and clay woodland is read from clay woodland (26 Dec)', async () => {
   const { regionalPriors, needsMet, groundClass } = await import('../../src/scoring/habitat-prior.js');
   // Made-up spots, records, geology and needs.

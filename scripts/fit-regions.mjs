@@ -3,6 +3,7 @@
 // Rebuilds data/regional-profiles.json. Run after refit-profiles.mjs (it leans
 // on the Sydney profiles it writes). Weekly in .github/workflows/refit.yml, or:
 //   node scripts/fit-regions.mjs [--cache /tmp/regions-cache.json] [--climate] [--minutes 45]
+//   node scripts/fit-regions.mjs --climate-only narooma,watagans   (their climate and nothing else)
 //
 // Regions are listed in the data file itself: to cover a new area, add
 // { id, label, centre, radiusKm } and run this. Method (docs/research/scoring-model.md,
@@ -38,6 +39,7 @@ const args = process.argv.slice(2);
 const budgetMin = args.includes('--minutes') ? Number(args[args.indexOf('--minutes') + 1]) : 0;
 const cachePath = args.includes('--cache') ? args[args.indexOf('--cache') + 1] : null;
 const refreshClimate = args.includes('--climate');
+const climateOnly = args.includes('--climate-only') ? args[args.indexOf('--climate-only') + 1].split(',') : null;
 const today = new Date().toISOString().slice(0, 10);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -116,6 +118,16 @@ async function main() {
   const sydney = new Map(JSON.parse(readFileSync(new URL('data/activity-profiles.json', ROOT))).profiles.map((p) => [p.id, p]));
   const cache = cachePath && existsSync(cachePath) ? JSON.parse(readFileSync(cachePath)) : {};
   const save = () => cachePath && writeFileSync(cachePath, JSON.stringify(cache));
+
+  // Once a region's climatePoint has moved to the height its walks are at.
+  if (climateOnly) {
+    for (const region of file.regions.filter((r) => climateOnly.includes(r.id))) {
+      region.climate = await fetchClimate(region.climatePoint ?? region.centre);
+      console.log(`${region.id}: climate at ${region.climate.elevationM} m`);
+      writeFileSync(new URL('data/regional-profiles.json', ROOT), `${JSON.stringify(file, null, 2)}\n`);
+    }
+    return;
+  }
 
   // With 100+ regions a full pass takes hours of iNaturalist requests, so
   // --minutes N refits the regions updated longest ago until N minutes have
