@@ -1,0 +1,34 @@
+{
+ "spotId": "colongon-rd-track-boorook",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Colongon Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     152.182355,
+     -28.854095
+    ],
+    [
+     152.183091,
+     -28.852881
+    ],
+    [
+     152.187683,
+     -28.850654
+    ],
+    [
+     152.188477,
+     -28.849507
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The public land map leaves out a short piece of this trail. The NSW land map shows no private lot here, only road or Crown land."
+  }
+ ],
+ "noBestHabitat": true
+}

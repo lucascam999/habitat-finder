@@ -1,50 +1,146 @@
 {
-    "spotId": "salt-water-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Salt Water Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.939651,
-            -37.136882
-          ],
-          [
-            149.939303,
-            -37.138173
-          ],
-          [
-            149.93832,
-            -37.138938
-          ],
-          [
-            149.936686,
-            -37.13928
-          ],
-          [
-            149.937496,
-            -37.14638
-          ],
-          [
-            149.938963,
-            -37.150073
-          ],
-          [
-            149.937909,
-            -37.150793
-          ],
-          [
-            149.942458,
-            -37.152369
-          ]
+  "spotId": "salt-water-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Salt Water Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.939651,
+          -37.136882
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.939303,
+          -37.138173
+        ],
+        [
+          149.93832,
+          -37.138938
+        ],
+        [
+          149.936686,
+          -37.13928
+        ],
+        [
+          149.937496,
+          -37.14638
+        ],
+        [
+          149.938963,
+          -37.150073
+        ],
+        [
+          149.937909,
+          -37.150793
+        ],
+        [
+          149.942458,
+          -37.152369
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Salt Water Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.93965,
+          -37.13688
+        ],
+        [
+          149.93902,
+          -37.13867
+        ],
+        [
+          149.93669,
+          -37.13928
+        ],
+        [
+          149.93591,
+          -37.14523
+        ],
+        [
+          149.93806,
+          -37.14674
+        ],
+        [
+          149.93939,
+          -37.14906
+        ],
+        [
+          149.93791,
+          -37.15079
+        ],
+        [
+          149.93832,
+          -37.15257
+        ],
+        [
+          149.94147,
+          -37.15236
+        ],
+        [
+          149.94246,
+          -37.15237
+        ],
+        [
+          149.943638,
+          -37.153827
+        ],
+        [
+          149.943681,
+          -37.156144
+        ],
+        [
+          149.943638,
+          -37.158299
+        ],
+        [
+          149.944153,
+          -37.161104
+        ],
+        [
+          149.94454,
+          -37.163327
+        ],
+        [
+          149.945913,
+          -37.1649
+        ],
+        [
+          149.948034,
+          -37.163879
+        ],
+        [
+          149.949992,
+          -37.163829
+        ],
+        [
+          149.952071,
+          -37.164034
+        ],
+        [
+          149.953979,
+          -37.163274
+        ],
+        [
+          149.954438,
+          -37.163934
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

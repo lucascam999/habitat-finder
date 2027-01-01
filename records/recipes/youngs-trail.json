@@ -1,62 +1,142 @@
 {
-    "spotId": "youngs-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Youngs Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.460072,
-            -32.019066
-          ],
-          [
-            152.459557,
-            -32.020247
-          ],
-          [
-            152.456857,
-            -32.025018
-          ],
-          [
-            152.455142,
-            -32.027079
-          ],
-          [
-            152.454713,
-            -32.029414
-          ],
-          [
-            152.452768,
-            -32.030528
-          ],
-          [
-            152.452268,
-            -32.031732
-          ],
-          [
-            152.452135,
-            -32.034477
-          ],
-          [
-            152.451341,
-            -32.035607
-          ],
-          [
-            152.449998,
-            -32.036411
-          ],
-          [
-            152.448451,
-            -32.03603
-          ]
+  "spotId": "youngs-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Youngs Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.460072,
+          -32.019066
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.459557,
+          -32.020247
+        ],
+        [
+          152.456857,
+          -32.025018
+        ],
+        [
+          152.455142,
+          -32.027079
+        ],
+        [
+          152.454713,
+          -32.029414
+        ],
+        [
+          152.452768,
+          -32.030528
+        ],
+        [
+          152.452268,
+          -32.031732
+        ],
+        [
+          152.452135,
+          -32.034477
+        ],
+        [
+          152.451341,
+          -32.035607
+        ],
+        [
+          152.449998,
+          -32.036411
+        ],
+        [
+          152.448451,
+          -32.03603
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.46007,
+          -32.01907
+        ],
+        [
+          152.4593,
+          -32.0213
+        ],
+        [
+          152.45821,
+          -32.02296
+        ],
+        [
+          152.45715,
+          -32.02477
+        ],
+        [
+          152.45585,
+          -32.02688
+        ],
+        [
+          152.45454,
+          -32.02846
+        ],
+        [
+          152.4533,
+          -32.03
+        ],
+        [
+          152.45226,
+          -32.03149
+        ],
+        [
+          152.45235,
+          -32.0335
+        ],
+        [
+          152.45134,
+          -32.03561
+        ],
+        [
+          152.44885,
+          -32.03624
+        ],
+        [
+          152.44845,
+          -32.03603
+        ],
+        [
+          152.446833,
+          -32.036508
+        ],
+        [
+          152.446398,
+          -32.038357
+        ],
+        [
+          152.445926,
+          -32.040149
+        ],
+        [
+          152.446952,
+          -32.04174
+        ],
+        [
+          152.447311,
+          -32.043568
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

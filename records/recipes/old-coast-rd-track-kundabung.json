@@ -1,78 +1,186 @@
 {
-    "spotId": "old-coast-rd-track-kundabung",
-    "options": [
-      {
-        "id": "track",
-        "label": "McIllwains Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.811197,
-            -31.155208
-          ],
-          [
-            152.809963,
-            -31.154831
-          ],
-          [
-            152.807968,
-            -31.154831
-          ],
-          [
-            152.806745,
-            -31.154886
-          ],
-          [
-            152.804749,
-            -31.154831
-          ],
-          [
-            152.802947,
-            -31.155088
-          ],
-          [
-            152.801573,
-            -31.1554
-          ],
-          [
-            152.799835,
-            -31.155767
-          ],
-          [
-            152.796874,
-            -31.155822
-          ],
-          [
-            152.795436,
-            -31.155896
-          ],
-          [
-            152.79372,
-            -31.155786
-          ],
-          [
-            152.792175,
-            -31.155363
-          ],
-          [
-            152.789235,
-            -31.155014
-          ],
-          [
-            152.78724,
-            -31.154812
-          ],
-          [
-            152.785888,
-            -31.154353
-          ]
+  "spotId": "old-coast-rd-track-kundabung",
+  "options": [
+    {
+      "id": "track",
+      "label": "McIllwains Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.811197,
+          -31.155208
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Maria River State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.809963,
+          -31.154831
+        ],
+        [
+          152.807968,
+          -31.154831
+        ],
+        [
+          152.806745,
+          -31.154886
+        ],
+        [
+          152.804749,
+          -31.154831
+        ],
+        [
+          152.802947,
+          -31.155088
+        ],
+        [
+          152.801573,
+          -31.1554
+        ],
+        [
+          152.799835,
+          -31.155767
+        ],
+        [
+          152.796874,
+          -31.155822
+        ],
+        [
+          152.795436,
+          -31.155896
+        ],
+        [
+          152.79372,
+          -31.155786
+        ],
+        [
+          152.792175,
+          -31.155363
+        ],
+        [
+          152.789235,
+          -31.155014
+        ],
+        [
+          152.78724,
+          -31.154812
+        ],
+        [
+          152.785888,
+          -31.154353
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Maria River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Simons Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.8112,
+          -31.15521
+        ],
+        [
+          152.80891,
+          -31.15474
+        ],
+        [
+          152.80675,
+          -31.15489
+        ],
+        [
+          152.80426,
+          -31.15487
+        ],
+        [
+          152.80211,
+          -31.15531
+        ],
+        [
+          152.79984,
+          -31.15577
+        ],
+        [
+          152.7972,
+          -31.15595
+        ],
+        [
+          152.79503,
+          -31.15597
+        ],
+        [
+          152.7914,
+          -31.15511
+        ],
+        [
+          152.78872,
+          -31.15496
+        ],
+        [
+          152.78636,
+          -31.15478
+        ],
+        [
+          152.78589,
+          -31.15435
+        ],
+        [
+          152.783742,
+          -31.154427
+        ],
+        [
+          152.782218,
+          -31.152958
+        ],
+        [
+          152.780178,
+          -31.152293
+        ],
+        [
+          152.7783,
+          -31.151678
+        ],
+        [
+          152.776991,
+          -31.150071
+        ],
+        [
+          152.775404,
+          -31.148786
+        ],
+        [
+          152.774159,
+          -31.149879
+        ],
+        [
+          152.773944,
+          -31.151605
+        ],
+        [
+          152.771624,
+          -31.152066
+        ],
+        [
+          152.769232,
+          -31.152176
+        ],
+        [
+          152.767289,
+          -31.151211
+        ],
+        [
+          152.767804,
+          -31.14917
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Maria River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

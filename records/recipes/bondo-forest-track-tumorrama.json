@@ -1,90 +1,190 @@
 {
-    "spotId": "bondo-forest-track-tumorrama",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Wee Jasper Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.543668,
-            -35.238262
-          ],
-          [
-            148.545016,
-            -35.238583
-          ],
-          [
-            148.5461,
-            -35.239757
-          ],
-          [
-            148.54721,
-            -35.240217
-          ],
-          [
-            148.548261,
-            -35.241439
-          ],
-          [
-            148.549308,
-            -35.242473
-          ],
-          [
-            148.5503,
-            -35.243253
-          ],
-          [
-            148.551153,
-            -35.24441
-          ],
-          [
-            148.552564,
-            -35.244931
-          ],
-          [
-            148.553519,
-            -35.245637
-          ],
-          [
-            148.554801,
-            -35.246241
-          ],
-          [
-            148.556442,
-            -35.247415
-          ],
-          [
-            148.557885,
-            -35.248861
-          ],
-          [
-            148.55847,
-            -35.249733
-          ],
-          [
-            148.559183,
-            -35.250469
-          ],
-          [
-            148.559999,
-            -35.251485
-          ],
-          [
-            148.561179,
-            -35.252366
-          ],
-          [
-            148.562102,
-            -35.25357
-          ]
+  "spotId": "bondo-forest-track-tumorrama",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Wee Jasper Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.543668,
+          -35.238262
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.545016,
+          -35.238583
+        ],
+        [
+          148.5461,
+          -35.239757
+        ],
+        [
+          148.54721,
+          -35.240217
+        ],
+        [
+          148.548261,
+          -35.241439
+        ],
+        [
+          148.549308,
+          -35.242473
+        ],
+        [
+          148.5503,
+          -35.243253
+        ],
+        [
+          148.551153,
+          -35.24441
+        ],
+        [
+          148.552564,
+          -35.244931
+        ],
+        [
+          148.553519,
+          -35.245637
+        ],
+        [
+          148.554801,
+          -35.246241
+        ],
+        [
+          148.556442,
+          -35.247415
+        ],
+        [
+          148.557885,
+          -35.248861
+        ],
+        [
+          148.55847,
+          -35.249733
+        ],
+        [
+          148.559183,
+          -35.250469
+        ],
+        [
+          148.559999,
+          -35.251485
+        ],
+        [
+          148.561179,
+          -35.252366
+        ],
+        [
+          148.562102,
+          -35.25357
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Hume and Hovell Walking Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.54367,
+          -35.23826
+        ],
+        [
+          148.54556,
+          -35.2394
+        ],
+        [
+          148.5476,
+          -35.24046
+        ],
+        [
+          148.54908,
+          -35.24224
+        ],
+        [
+          148.55076,
+          -35.24407
+        ],
+        [
+          148.55352,
+          -35.24564
+        ],
+        [
+          148.55583,
+          -35.2468
+        ],
+        [
+          148.55788,
+          -35.24886
+        ],
+        [
+          148.55918,
+          -35.25047
+        ],
+        [
+          148.5606,
+          -35.25212
+        ],
+        [
+          148.5621,
+          -35.25357
+        ],
+        [
+          148.563598,
+          -35.254595
+        ],
+        [
+          148.565428,
+          -35.252747
+        ],
+        [
+          148.567029,
+          -35.251162
+        ],
+        [
+          148.567738,
+          -35.249401
+        ],
+        [
+          148.568621,
+          -35.247513
+        ],
+        [
+          148.571518,
+          -35.246676
+        ],
+        [
+          148.574294,
+          -35.246599
+        ],
+        [
+          148.575999,
+          -35.245222
+        ],
+        [
+          148.575945,
+          -35.243142
+        ],
+        [
+          148.577407,
+          -35.241509
+        ],
+        [
+          148.578379,
+          -35.24015
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

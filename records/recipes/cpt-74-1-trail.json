@@ -1,86 +1,158 @@
 {
-    "spotId": "cpt-74-1-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "CPT 74/1 Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.81573,
-            -31.264047
-          ],
-          [
-            152.815848,
-            -31.265487
-          ],
-          [
-            152.816669,
-            -31.265918
-          ],
-          [
-            152.818353,
-            -31.266267
-          ],
-          [
-            152.819608,
-            -31.266743
-          ],
-          [
-            152.821153,
-            -31.265845
-          ],
-          [
-            152.821432,
-            -31.265083
-          ],
-          [
-            152.821958,
-            -31.26313
-          ],
-          [
-            152.822291,
-            -31.262323
-          ],
-          [
-            152.823138,
-            -31.261378
-          ],
-          [
-            152.824747,
-            -31.259801
-          ],
-          [
-            152.825144,
-            -31.259104
-          ],
-          [
-            152.825735,
-            -31.258123
-          ],
-          [
-            152.826346,
-            -31.256307
-          ],
-          [
-            152.826459,
-            -31.2556
-          ],
-          [
-            152.827242,
-            -31.254197
-          ],
-          [
-            152.827907,
-            -31.252739
-          ]
+  "spotId": "cpt-74-1-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "CPT 74/1 Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.81573,
+          -31.264047
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Ballengarra State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.815848,
+          -31.265487
+        ],
+        [
+          152.816669,
+          -31.265918
+        ],
+        [
+          152.818353,
+          -31.266267
+        ],
+        [
+          152.819608,
+          -31.266743
+        ],
+        [
+          152.821153,
+          -31.265845
+        ],
+        [
+          152.821432,
+          -31.265083
+        ],
+        [
+          152.821958,
+          -31.26313
+        ],
+        [
+          152.822291,
+          -31.262323
+        ],
+        [
+          152.823138,
+          -31.261378
+        ],
+        [
+          152.824747,
+          -31.259801
+        ],
+        [
+          152.825144,
+          -31.259104
+        ],
+        [
+          152.825735,
+          -31.258123
+        ],
+        [
+          152.826346,
+          -31.256307
+        ],
+        [
+          152.826459,
+          -31.2556
+        ],
+        [
+          152.827242,
+          -31.254197
+        ],
+        [
+          152.827907,
+          -31.252739
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Ballengarra State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along CPT 74/1 Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.81573,
+          -31.26405
+        ],
+        [
+          152.8163,
+          -31.26603
+        ],
+        [
+          152.81835,
+          -31.26627
+        ],
+        [
+          152.82064,
+          -31.26617
+        ],
+        [
+          152.82196,
+          -31.26313
+        ],
+        [
+          152.82314,
+          -31.26138
+        ],
+        [
+          152.82475,
+          -31.2598
+        ],
+        [
+          152.82574,
+          -31.25812
+        ],
+        [
+          152.82635,
+          -31.25631
+        ],
+        [
+          152.82724,
+          -31.2542
+        ],
+        [
+          152.82791,
+          -31.25274
+        ],
+        [
+          152.827988,
+          -31.250042
+        ],
+        [
+          152.827741,
+          -31.247701
+        ],
+        [
+          152.828846,
+          -31.246165
+        ],
+        [
+          152.829485,
+          -31.245088
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Ballengarra State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

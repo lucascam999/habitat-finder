@@ -1,86 +1,150 @@
 {
-    "spotId": "roseholm-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Roseholm Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.958479,
-            -32.629443
-          ],
-          [
-            147.958328,
-            -32.628232
-          ],
-          [
-            147.958559,
-            -32.626924
-          ],
-          [
-            147.95875,
-            -32.625784
-          ],
-          [
-            147.958967,
-            -32.624498
-          ],
-          [
-            147.959224,
-            -32.623047
-          ],
-          [
-            147.959543,
-            -32.621191
-          ],
-          [
-            147.959814,
-            -32.619621
-          ],
-          [
-            147.960061,
-            -32.61824
-          ],
-          [
-            147.96026,
-            -32.617048
-          ],
-          [
-            147.960608,
-            -32.614987
-          ],
-          [
-            147.960799,
-            -32.61391
-          ],
-          [
-            147.960812,
-            -32.612719
-          ],
-          [
-            147.959246,
-            -32.612276
-          ],
-          [
-            147.958428,
-            -32.612098
-          ],
-          [
-            147.957392,
-            -32.611185
-          ],
-          [
-            147.957771,
-            -32.609859
-          ]
+  "spotId": "roseholm-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Roseholm Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.958479,
+          -32.629443
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Strahorn State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.958328,
+          -32.628232
+        ],
+        [
+          147.958559,
+          -32.626924
+        ],
+        [
+          147.95875,
+          -32.625784
+        ],
+        [
+          147.958967,
+          -32.624498
+        ],
+        [
+          147.959224,
+          -32.623047
+        ],
+        [
+          147.959543,
+          -32.621191
+        ],
+        [
+          147.959814,
+          -32.619621
+        ],
+        [
+          147.960061,
+          -32.61824
+        ],
+        [
+          147.96026,
+          -32.617048
+        ],
+        [
+          147.960608,
+          -32.614987
+        ],
+        [
+          147.960799,
+          -32.61391
+        ],
+        [
+          147.960812,
+          -32.612719
+        ],
+        [
+          147.959246,
+          -32.612276
+        ],
+        [
+          147.958428,
+          -32.612098
+        ],
+        [
+          147.957392,
+          -32.611185
+        ],
+        [
+          147.957771,
+          -32.609859
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Strahorn State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Allwood Lane",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.95848,
+          -32.62944
+        ],
+        [
+          147.961,
+          -32.61278
+        ],
+        [
+          147.95722,
+          -32.61181
+        ],
+        [
+          147.95777,
+          -32.60986
+        ],
+        [
+          147.957688,
+          -32.608061
+        ],
+        [
+          147.959541,
+          -32.606863
+        ],
+        [
+          147.961426,
+          -32.605873
+        ],
+        [
+          147.964127,
+          -32.605643
+        ],
+        [
+          147.966748,
+          -32.605925
+        ],
+        [
+          147.969269,
+          -32.606266
+        ],
+        [
+          147.971852,
+          -32.606598
+        ],
+        [
+          147.974993,
+          -32.606994
+        ],
+        [
+          147.978799,
+          -32.607461
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Strahorn State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

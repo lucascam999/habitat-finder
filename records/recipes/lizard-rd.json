@@ -1,57 +1,108 @@
 {
-    "spotId": "lizard-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Lizard Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.073652,
-            -31.085244
-          ],
-          [
-            149.072045,
-            -31.08482
-          ],
-          [
-            149.071092,
-            -31.083701
-          ],
-          [
-            149.070268,
-            -31.082805
-          ],
-          [
-            149.069192,
-            -31.083692
-          ],
-          [
-            149.066106,
-            -31.082565
-          ],
-          [
-            149.06005,
-            -31.080516
-          ],
-          [
-            149.055585,
-            -31.078962
-          ],
-          [
-            149.052417,
-            -31.077854
-          ],
-          [
-            149.051043,
-            -31.077217
-          ]
+  "spotId": "lizard-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Lizard Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.073652,
+          -31.085244
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.072045,
+          -31.08482
+        ],
+        [
+          149.071092,
+          -31.083701
+        ],
+        [
+          149.070268,
+          -31.082805
+        ],
+        [
+          149.069192,
+          -31.083692
+        ],
+        [
+          149.066106,
+          -31.082565
+        ],
+        [
+          149.06005,
+          -31.080516
+        ],
+        [
+          149.055585,
+          -31.078962
+        ],
+        [
+          149.052417,
+          -31.077854
+        ],
+        [
+          149.051043,
+          -31.077217
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Todd Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.07365,
+          -31.08524
+        ],
+        [
+          149.07163,
+          -31.08454
+        ],
+        [
+          149.07058,
+          -31.08278
+        ],
+        [
+          149.06672,
+          -31.0828
+        ],
+        [
+          149.05242,
+          -31.07785
+        ],
+        [
+          149.05104,
+          -31.07722
+        ],
+        [
+          149.048986,
+          -31.076709
+        ],
+        [
+          149.048919,
+          -31.074437
+        ],
+        [
+          149.049256,
+          -31.072491
+        ],
+        [
+          149.049246,
+          -31.07131
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,90 +1,174 @@
 {
-    "spotId": "balook-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Balook Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.541279,
-            -36.112032
-          ],
-          [
-            149.542365,
-            -36.112705
-          ],
-          [
-            149.543284,
-            -36.113692
-          ],
-          [
-            149.544307,
-            -36.114823
-          ],
-          [
-            149.545109,
-            -36.115898
-          ],
-          [
-            149.546296,
-            -36.116267
-          ],
-          [
-            149.547924,
-            -36.11609
-          ],
-          [
-            149.548448,
-            -36.117214
-          ],
-          [
-            149.549149,
-            -36.118178
-          ],
-          [
-            149.549964,
-            -36.119463
-          ],
-          [
-            149.549851,
-            -36.120872
-          ],
-          [
-            149.549506,
-            -36.122026
-          ],
-          [
-            149.548091,
-            -36.122663
-          ],
-          [
-            149.547781,
-            -36.123924
-          ],
-          [
-            149.547644,
-            -36.125007
-          ],
-          [
-            149.547329,
-            -36.126446
-          ],
-          [
-            149.548727,
-            -36.127309
-          ],
-          [
-            149.549649,
-            -36.128207
-          ]
+  "spotId": "balook-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Balook Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.541279,
+          -36.112032
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Badja State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.542365,
+          -36.112705
+        ],
+        [
+          149.543284,
+          -36.113692
+        ],
+        [
+          149.544307,
+          -36.114823
+        ],
+        [
+          149.545109,
+          -36.115898
+        ],
+        [
+          149.546296,
+          -36.116267
+        ],
+        [
+          149.547924,
+          -36.11609
+        ],
+        [
+          149.548448,
+          -36.117214
+        ],
+        [
+          149.549149,
+          -36.118178
+        ],
+        [
+          149.549964,
+          -36.119463
+        ],
+        [
+          149.549851,
+          -36.120872
+        ],
+        [
+          149.549506,
+          -36.122026
+        ],
+        [
+          149.548091,
+          -36.122663
+        ],
+        [
+          149.547781,
+          -36.123924
+        ],
+        [
+          149.547644,
+          -36.125007
+        ],
+        [
+          149.547329,
+          -36.126446
+        ],
+        [
+          149.548727,
+          -36.127309
+        ],
+        [
+          149.549649,
+          -36.128207
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Badja State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Balook Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.54128,
+          -36.11207
+        ],
+        [
+          149.54302,
+          -36.1129
+        ],
+        [
+          149.54409,
+          -36.11461
+        ],
+        [
+          149.54546,
+          -36.11623
+        ],
+        [
+          149.54759,
+          -36.116
+        ],
+        [
+          149.54992,
+          -36.11919
+        ],
+        [
+          149.54983,
+          -36.12109
+        ],
+        [
+          149.54842,
+          -36.1223
+        ],
+        [
+          149.5477,
+          -36.12478
+        ],
+        [
+          149.54741,
+          -36.12651
+        ],
+        [
+          149.54945,
+          -36.12797
+        ],
+        [
+          149.550648,
+          -36.129786
+        ],
+        [
+          149.550836,
+          -36.131485
+        ],
+        [
+          149.552626,
+          -36.131115
+        ],
+        [
+          149.554616,
+          -36.131868
+        ],
+        [
+          149.556698,
+          -36.132602
+        ],
+        [
+          149.558639,
+          -36.133876
+        ],
+        [
+          149.559744,
+          -36.135029
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Badja State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

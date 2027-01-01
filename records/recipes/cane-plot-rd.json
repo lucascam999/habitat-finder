@@ -1,86 +1,150 @@
 {
-    "spotId": "cane-plot-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cane Plot Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.623069,
-            -31.786492
-          ],
-          [
-            152.624484,
-            -31.786514
-          ],
-          [
-            152.626,
-            -31.7863
-          ],
-          [
-            152.627587,
-            -31.786392
-          ],
-          [
-            152.629266,
-            -31.787113
-          ],
-          [
-            152.630222,
-            -31.786959
-          ],
-          [
-            152.632297,
-            -31.78679
-          ],
-          [
-            152.633636,
-            -31.787198
-          ],
-          [
-            152.634625,
-            -31.786162
-          ],
-          [
-            152.635743,
-            -31.785165
-          ],
-          [
-            152.636861,
-            -31.784417
-          ],
-          [
-            152.636562,
-            -31.78598
-          ],
-          [
-            152.636349,
-            -31.787021
-          ],
-          [
-            152.636078,
-            -31.788567
-          ],
-          [
-            152.635885,
-            -31.789952
-          ],
-          [
-            152.635573,
-            -31.791379
-          ],
-          [
-            152.635338,
-            -31.792782
-          ]
+  "spotId": "cane-plot-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cane Plot Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.623069,
+          -31.786492
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.624484,
+          -31.786514
+        ],
+        [
+          152.626,
+          -31.7863
+        ],
+        [
+          152.627587,
+          -31.786392
+        ],
+        [
+          152.629266,
+          -31.787113
+        ],
+        [
+          152.630222,
+          -31.786959
+        ],
+        [
+          152.632297,
+          -31.78679
+        ],
+        [
+          152.633636,
+          -31.787198
+        ],
+        [
+          152.634625,
+          -31.786162
+        ],
+        [
+          152.635743,
+          -31.785165
+        ],
+        [
+          152.636861,
+          -31.784417
+        ],
+        [
+          152.636562,
+          -31.78598
+        ],
+        [
+          152.636349,
+          -31.787021
+        ],
+        [
+          152.636078,
+          -31.788567
+        ],
+        [
+          152.635885,
+          -31.789952
+        ],
+        [
+          152.635573,
+          -31.791379
+        ],
+        [
+          152.635338,
+          -31.792782
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.62307,
+          -31.78649
+        ],
+        [
+          152.62506,
+          -31.7863
+        ],
+        [
+          152.62737,
+          -31.78627
+        ],
+        [
+          152.62927,
+          -31.78711
+        ],
+        [
+          152.63174,
+          -31.78674
+        ],
+        [
+          152.63419,
+          -31.78668
+        ],
+        [
+          152.63663,
+          -31.78438
+        ],
+        [
+          152.63602,
+          -31.78887
+        ],
+        [
+          152.63568,
+          -31.79116
+        ],
+        [
+          152.63534,
+          -31.79278
+        ],
+        [
+          152.635118,
+          -31.794662
+        ],
+        [
+          152.633406,
+          -31.795209
+        ],
+        [
+          152.633117,
+          -31.796591
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

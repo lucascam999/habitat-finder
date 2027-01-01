@@ -1,82 +1,186 @@
 {
-    "spotId": "mckays-track-allgomera",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Mckays",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.775571,
-            -30.864109
-          ],
-          [
-            152.774307,
-            -30.863589
-          ],
-          [
-            152.773184,
-            -30.863734
-          ],
-          [
-            152.770575,
-            -30.865327
-          ],
-          [
-            152.769127,
-            -30.865957
-          ],
-          [
-            152.76749,
-            -30.866183
-          ],
-          [
-            152.765964,
-            -30.866081
-          ],
-          [
-            152.764309,
-            -30.866318
-          ],
-          [
-            152.763167,
-            -30.867282
-          ],
-          [
-            152.761857,
-            -30.867897
-          ],
-          [
-            152.760468,
-            -30.868566
-          ],
-          [
-            152.759459,
-            -30.869506
-          ],
-          [
-            152.758106,
-            -30.870464
-          ],
-          [
-            152.756913,
-            -30.869793
-          ],
-          [
-            152.755454,
-            -30.87025
-          ],
-          [
-            152.754157,
-            -30.870253
-          ]
+  "spotId": "mckays-track-allgomera",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mckays",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.775571,
+          -30.864109
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.774307,
+          -30.863589
+        ],
+        [
+          152.773184,
+          -30.863734
+        ],
+        [
+          152.770575,
+          -30.865327
+        ],
+        [
+          152.769127,
+          -30.865957
+        ],
+        [
+          152.76749,
+          -30.866183
+        ],
+        [
+          152.765964,
+          -30.866081
+        ],
+        [
+          152.764309,
+          -30.866318
+        ],
+        [
+          152.763167,
+          -30.867282
+        ],
+        [
+          152.761857,
+          -30.867897
+        ],
+        [
+          152.760468,
+          -30.868566
+        ],
+        [
+          152.759459,
+          -30.869506
+        ],
+        [
+          152.758106,
+          -30.870464
+        ],
+        [
+          152.756913,
+          -30.869793
+        ],
+        [
+          152.755454,
+          -30.87025
+        ],
+        [
+          152.754157,
+          -30.870253
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Taylors Arm Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.77557,
+          -30.86411
+        ],
+        [
+          152.77366,
+          -30.8632
+        ],
+        [
+          152.77139,
+          -30.86463
+        ],
+        [
+          152.77001,
+          -30.86576
+        ],
+        [
+          152.76749,
+          -30.86618
+        ],
+        [
+          152.76489,
+          -30.86612
+        ],
+        [
+          152.76317,
+          -30.86728
+        ],
+        [
+          152.76047,
+          -30.86856
+        ],
+        [
+          152.75871,
+          -30.87024
+        ],
+        [
+          152.75685,
+          -30.86983
+        ],
+        [
+          152.75422,
+          -30.87026
+        ],
+        [
+          152.751975,
+          -30.870612
+        ],
+        [
+          152.750397,
+          -30.872237
+        ],
+        [
+          152.748819,
+          -30.873539
+        ],
+        [
+          152.746959,
+          -30.874269
+        ],
+        [
+          152.74512,
+          -30.874377
+        ],
+        [
+          152.742768,
+          -30.874351
+        ],
+        [
+          152.741134,
+          -30.873488
+        ],
+        [
+          152.739216,
+          -30.873583
+        ],
+        [
+          152.737702,
+          -30.872102
+        ],
+        [
+          152.736775,
+          -30.870512
+        ],
+        [
+          152.735702,
+          -30.8689
+        ],
+        [
+          152.734619,
+          -30.867114
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

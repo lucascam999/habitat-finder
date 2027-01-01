@@ -1,68 +1,152 @@
 {
-    "spotId": "north-kinki-spur-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "North Kinki Spur Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.99204,
-            -30.79437
-          ],
-          [
-            152.99055,
-            -30.79547
-          ],
-          [
-            152.98859,
-            -30.79607
-          ],
-          [
-            152.98651,
-            -30.79628
-          ],
-          [
-            152.98455,
-            -30.79579
-          ],
-          [
-            152.98261,
-            -30.79551
-          ],
-          [
-            152.98105,
-            -30.79528
-          ],
-          [
-            152.97992,
-            -30.79439
-          ],
-          [
-            152.97789,
-            -30.79399
-          ],
-          [
-            152.9759,
-            -30.79377
-          ],
-          [
-            152.97533,
-            -30.79261
-          ],
-          [
-            152.97178,
-            -30.79213
-          ],
-          [
-            152.97086,
-            -30.79139
-          ]
+  "spotId": "north-kinki-spur-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "North Kinki Spur Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.99204,
+          -30.79437
         ],
-        "return": "same-way"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.99055,
+          -30.79547
+        ],
+        [
+          152.98859,
+          -30.79607
+        ],
+        [
+          152.98651,
+          -30.79628
+        ],
+        [
+          152.98455,
+          -30.79579
+        ],
+        [
+          152.98261,
+          -30.79551
+        ],
+        [
+          152.98105,
+          -30.79528
+        ],
+        [
+          152.97992,
+          -30.79439
+        ],
+        [
+          152.97789,
+          -30.79399
+        ],
+        [
+          152.9759,
+          -30.79377
+        ],
+        [
+          152.97533,
+          -30.79261
+        ],
+        [
+          152.97178,
+          -30.79213
+        ],
+        [
+          152.97086,
+          -30.79139
+        ]
+      ],
+      "return": "same-way"
+    },
+    {
+      "id": "further",
+      "label": "Further along Scotts Mountain Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.992036,
+          -30.794366
+        ],
+        [
+          152.990218,
+          -30.795718
+        ],
+        [
+          152.987252,
+          -30.796253
+        ],
+        [
+          152.984554,
+          -30.795787
+        ],
+        [
+          152.982006,
+          -30.795704
+        ],
+        [
+          152.980805,
+          -30.794401
+        ],
+        [
+          152.978295,
+          -30.794037
+        ],
+        [
+          152.975403,
+          -30.79364
+        ],
+        [
+          152.971782,
+          -30.792127
+        ],
+        [
+          152.970857,
+          -30.791392
+        ],
+        [
+          152.969266,
+          -30.789788
+        ],
+        [
+          152.968191,
+          -30.788523
+        ],
+        [
+          152.968381,
+          -30.786703
+        ],
+        [
+          152.969054,
+          -30.785467
+        ],
+        [
+          152.971125,
+          -30.785654
+        ],
+        [
+          152.972471,
+          -30.784627
+        ],
+        [
+          152.971342,
+          -30.782956
+        ],
+        [
+          152.971259,
+          -30.78197
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The NSW land map shows no private lot here, only road or Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

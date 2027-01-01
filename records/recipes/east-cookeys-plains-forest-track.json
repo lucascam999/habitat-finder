@@ -1,86 +1,154 @@
 {
-    "spotId": "east-cookeys-plains-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Cookeys Lane",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.682324,
-            -33.063882
-          ],
-          [
-            147.681511,
-            -33.062805
-          ],
-          [
-            147.680666,
-            -33.061528
-          ],
-          [
-            147.679762,
-            -33.060705
-          ],
-          [
-            147.6791,
-            -33.0595
-          ],
-          [
-            147.677686,
-            -33.058388
-          ],
-          [
-            147.677558,
-            -33.057075
-          ],
-          [
-            147.677576,
-            -33.055818
-          ],
-          [
-            147.677576,
-            -33.054845
-          ],
-          [
-            147.677539,
-            -33.052824
-          ],
-          [
-            147.677456,
-            -33.051648
-          ],
-          [
-            147.677029,
-            -33.050602
-          ],
-          [
-            147.676562,
-            -33.049278
-          ],
-          [
-            147.675932,
-            -33.047671
-          ],
-          [
-            147.67546,
-            -33.046497
-          ],
-          [
-            147.674773,
-            -33.044831
-          ],
-          [
-            147.674449,
-            -33.043846
-          ]
+  "spotId": "east-cookeys-plains-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Cookeys Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.682324,
+          -33.063882
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Cookeys Plains State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.681511,
+          -33.062805
+        ],
+        [
+          147.680666,
+          -33.061528
+        ],
+        [
+          147.679762,
+          -33.060705
+        ],
+        [
+          147.6791,
+          -33.0595
+        ],
+        [
+          147.677686,
+          -33.058388
+        ],
+        [
+          147.677558,
+          -33.057075
+        ],
+        [
+          147.677576,
+          -33.055818
+        ],
+        [
+          147.677576,
+          -33.054845
+        ],
+        [
+          147.677539,
+          -33.052824
+        ],
+        [
+          147.677456,
+          -33.051648
+        ],
+        [
+          147.677029,
+          -33.050602
+        ],
+        [
+          147.676562,
+          -33.049278
+        ],
+        [
+          147.675932,
+          -33.047671
+        ],
+        [
+          147.67546,
+          -33.046497
+        ],
+        [
+          147.674773,
+          -33.044831
+        ],
+        [
+          147.674449,
+          -33.043846
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Cookeys Plains State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.68232,
+          -33.06388
+        ],
+        [
+          147.68067,
+          -33.06153
+        ],
+        [
+          147.67926,
+          -33.05972
+        ],
+        [
+          147.67769,
+          -33.05839
+        ],
+        [
+          147.67754,
+          -33.052
+        ],
+        [
+          147.6767,
+          -33.04978
+        ],
+        [
+          147.6756,
+          -33.04695
+        ],
+        [
+          147.67449,
+          -33.04419
+        ],
+        [
+          147.674824,
+          -33.041276
+        ],
+        [
+          147.672252,
+          -33.039738
+        ],
+        [
+          147.668969,
+          -33.037751
+        ],
+        [
+          147.666432,
+          -33.036226
+        ],
+        [
+          147.663717,
+          -33.034576
+        ],
+        [
+          147.662552,
+          -33.034046
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Cookeys Plains State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

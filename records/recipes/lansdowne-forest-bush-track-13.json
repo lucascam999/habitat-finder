@@ -1,86 +1,170 @@
 {
-    "spotId": "lansdowne-forest-bush-track-13",
-    "options": [
-      {
-        "id": "track",
-        "label": "Time Sheet Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.636975,
-            -31.739048
-          ],
-          [
-            152.635292,
-            -31.739565
-          ],
-          [
-            152.634004,
-            -31.739568
-          ],
-          [
-            152.632577,
-            -31.739842
-          ],
-          [
-            152.631086,
-            -31.739486
-          ],
-          [
-            152.629957,
-            -31.740199
-          ],
-          [
-            152.629616,
-            -31.741411
-          ],
-          [
-            152.629026,
-            -31.742689
-          ],
-          [
-            152.629971,
-            -31.744118
-          ],
-          [
-            152.631379,
-            -31.74351
-          ],
-          [
-            152.633168,
-            -31.743026
-          ],
-          [
-            152.634388,
-            -31.743123
-          ],
-          [
-            152.63603,
-            -31.742542
-          ],
-          [
-            152.637478,
-            -31.743137
-          ],
-          [
-            152.637673,
-            -31.743386
-          ],
-          [
-            152.636583,
-            -31.74481
-          ],
-          [
-            152.635835,
-            -31.745792
-          ]
+  "spotId": "lansdowne-forest-bush-track-13",
+  "options": [
+    {
+      "id": "track",
+      "label": "Time Sheet Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.636975,
+          -31.739048
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Lansdowne State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.635292,
+          -31.739565
+        ],
+        [
+          152.634004,
+          -31.739568
+        ],
+        [
+          152.632577,
+          -31.739842
+        ],
+        [
+          152.631086,
+          -31.739486
+        ],
+        [
+          152.629957,
+          -31.740199
+        ],
+        [
+          152.629616,
+          -31.741411
+        ],
+        [
+          152.629026,
+          -31.742689
+        ],
+        [
+          152.629971,
+          -31.744118
+        ],
+        [
+          152.631379,
+          -31.74351
+        ],
+        [
+          152.633168,
+          -31.743026
+        ],
+        [
+          152.634388,
+          -31.743123
+        ],
+        [
+          152.63603,
+          -31.742542
+        ],
+        [
+          152.637478,
+          -31.743137
+        ],
+        [
+          152.637673,
+          -31.743386
+        ],
+        [
+          152.636583,
+          -31.74481
+        ],
+        [
+          152.635835,
+          -31.745792
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Lansdowne State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bark Hut Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.63698,
+          -31.73905
+        ],
+        [
+          152.63474,
+          -31.73944
+        ],
+        [
+          152.63258,
+          -31.73984
+        ],
+        [
+          152.63066,
+          -31.73933
+        ],
+        [
+          152.62968,
+          -31.74092
+        ],
+        [
+          152.62903,
+          -31.74269
+        ],
+        [
+          152.6324,
+          -31.7431
+        ],
+        [
+          152.63497,
+          -31.74279
+        ],
+        [
+          152.63707,
+          -31.74318
+        ],
+        [
+          152.63694,
+          -31.74408
+        ],
+        [
+          152.63583,
+          -31.74579
+        ],
+        [
+          152.634011,
+          -31.746863
+        ],
+        [
+          152.632064,
+          -31.747995
+        ],
+        [
+          152.629498,
+          -31.747322
+        ],
+        [
+          152.627945,
+          -31.746301
+        ],
+        [
+          152.625864,
+          -31.745471
+        ],
+        [
+          152.623781,
+          -31.745299
+        ],
+        [
+          152.623051,
+          -31.745171
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Lansdowne State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

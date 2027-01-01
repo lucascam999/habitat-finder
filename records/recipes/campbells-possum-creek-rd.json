@@ -1,86 +1,190 @@
 {
-    "spotId": "campbells-possum-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Campbells Possum Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.803907,
-            -31.119494
-          ],
-          [
-            152.802935,
-            -31.120762
-          ],
-          [
-            152.801825,
-            -31.121464
-          ],
-          [
-            152.800361,
-            -31.122355
-          ],
-          [
-            152.79939,
-            -31.123421
-          ],
-          [
-            152.798574,
-            -31.124568
-          ],
-          [
-            152.79741,
-            -31.125583
-          ],
-          [
-            152.796332,
-            -31.126584
-          ],
-          [
-            152.794948,
-            -31.127439
-          ],
-          [
-            152.794004,
-            -31.127912
-          ],
-          [
-            152.792727,
-            -31.128061
-          ],
-          [
-            152.790882,
-            -31.126748
-          ],
-          [
-            152.789458,
-            -31.126413
-          ],
-          [
-            152.788163,
-            -31.126105
-          ],
-          [
-            152.786558,
-            -31.126545
-          ],
-          [
-            152.786408,
-            -31.127473
-          ],
-          [
-            152.785657,
-            -31.129264
-          ]
+  "spotId": "campbells-possum-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Campbells Possum Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.803907,
+          -31.119494
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kalateenee State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.802935,
+          -31.120762
+        ],
+        [
+          152.801825,
+          -31.121464
+        ],
+        [
+          152.800361,
+          -31.122355
+        ],
+        [
+          152.79939,
+          -31.123421
+        ],
+        [
+          152.798574,
+          -31.124568
+        ],
+        [
+          152.79741,
+          -31.125583
+        ],
+        [
+          152.796332,
+          -31.126584
+        ],
+        [
+          152.794948,
+          -31.127439
+        ],
+        [
+          152.794004,
+          -31.127912
+        ],
+        [
+          152.792727,
+          -31.128061
+        ],
+        [
+          152.790882,
+          -31.126748
+        ],
+        [
+          152.789458,
+          -31.126413
+        ],
+        [
+          152.788163,
+          -31.126105
+        ],
+        [
+          152.786558,
+          -31.126545
+        ],
+        [
+          152.786408,
+          -31.127473
+        ],
+        [
+          152.785657,
+          -31.129264
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kalateenee State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Simons Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.80391,
+          -31.11949
+        ],
+        [
+          152.80239,
+          -31.12129
+        ],
+        [
+          152.80013,
+          -31.12251
+        ],
+        [
+          152.79879,
+          -31.12433
+        ],
+        [
+          152.79698,
+          -31.12596
+        ],
+        [
+          152.794,
+          -31.12791
+        ],
+        [
+          152.79069,
+          -31.12658
+        ],
+        [
+          152.78823,
+          -31.1261
+        ],
+        [
+          152.78643,
+          -31.12702
+        ],
+        [
+          152.78604,
+          -31.12901
+        ],
+        [
+          152.78566,
+          -31.12926
+        ],
+        [
+          152.784627,
+          -31.131652
+        ],
+        [
+          152.783414,
+          -31.133543
+        ],
+        [
+          152.78203,
+          -31.134811
+        ],
+        [
+          152.779788,
+          -31.134783
+        ],
+        [
+          152.778012,
+          -31.135669
+        ],
+        [
+          152.77716,
+          -31.137104
+        ],
+        [
+          152.775582,
+          -31.138491
+        ],
+        [
+          152.774359,
+          -31.140392
+        ],
+        [
+          152.774574,
+          -31.142173
+        ],
+        [
+          152.773383,
+          -31.143734
+        ],
+        [
+          152.772385,
+          -31.145029
+        ],
+        [
+          152.771677,
+          -31.144928
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kalateenee State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

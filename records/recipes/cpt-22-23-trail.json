@@ -1,78 +1,150 @@
 {
-    "spotId": "cpt-22-23-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cpt 22/23 Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.698731,
-            -31.361297
-          ],
-          [
-            152.699742,
-            -31.36211
-          ],
-          [
-            152.701279,
-            -31.362744
-          ],
-          [
-            152.701762,
-            -31.363675
-          ],
-          [
-            152.701791,
-            -31.364849
-          ],
-          [
-            152.706412,
-            -31.363925
-          ],
-          [
-            152.707897,
-            -31.364308
-          ],
-          [
-            152.709381,
-            -31.364105
-          ],
-          [
-            152.7101,
-            -31.365358
-          ],
-          [
-            152.711523,
-            -31.365784
-          ],
-          [
-            152.712631,
-            -31.366245
-          ],
-          [
-            152.713189,
-            -31.367527
-          ],
-          [
-            152.714112,
-            -31.368718
-          ],
-          [
-            152.71555,
-            -31.369121
-          ],
-          [
-            152.716258,
-            -31.37006
-          ]
+  "spotId": "cpt-22-23-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 22/23 Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.698731,
+          -31.361297
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.699742,
+          -31.36211
+        ],
+        [
+          152.701279,
+          -31.362744
+        ],
+        [
+          152.701762,
+          -31.363675
+        ],
+        [
+          152.701791,
+          -31.364849
+        ],
+        [
+          152.706412,
+          -31.363925
+        ],
+        [
+          152.707897,
+          -31.364308
+        ],
+        [
+          152.709381,
+          -31.364105
+        ],
+        [
+          152.7101,
+          -31.365358
+        ],
+        [
+          152.711523,
+          -31.365784
+        ],
+        [
+          152.712631,
+          -31.366245
+        ],
+        [
+          152.713189,
+          -31.367527
+        ],
+        [
+          152.714112,
+          -31.368718
+        ],
+        [
+          152.71555,
+          -31.369121
+        ],
+        [
+          152.716258,
+          -31.37006
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cpt 23/3 Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.69873,
+          -31.3613
+        ],
+        [
+          152.70067,
+          -31.36245
+        ],
+        [
+          152.70176,
+          -31.36368
+        ],
+        [
+          152.70238,
+          -31.36514
+        ],
+        [
+          152.70493,
+          -31.3641
+        ],
+        [
+          152.70716,
+          -31.36398
+        ],
+        [
+          152.70926,
+          -31.36416
+        ],
+        [
+          152.71063,
+          -31.36575
+        ],
+        [
+          152.71263,
+          -31.36624
+        ],
+        [
+          152.71364,
+          -31.36835
+        ],
+        [
+          152.71591,
+          -31.36914
+        ],
+        [
+          152.71626,
+          -31.37006
+        ],
+        [
+          152.718409,
+          -31.371676
+        ],
+        [
+          152.72064,
+          -31.373105
+        ],
+        [
+          152.723473,
+          -31.374241
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

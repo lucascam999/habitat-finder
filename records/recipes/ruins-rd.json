@@ -1,26 +1,94 @@
 {
-    "spotId": "ruins-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Ruins Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.160288,
-            -30.839271
-          ],
-          [
-            149.185766,
-            -30.842624
-          ]
+  "spotId": "ruins-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Ruins Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.160288,
+          -30.839271
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.185766,
+          -30.842624
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Government Gully Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.16029,
+          -30.83927
+        ],
+        [
+          149.17375,
+          -30.84115
+        ],
+        [
+          149.18573,
+          -30.84289
+        ],
+        [
+          149.185249,
+          -30.845339
+        ],
+        [
+          149.184734,
+          -30.847453
+        ],
+        [
+          149.18406,
+          -30.849926
+        ],
+        [
+          149.183379,
+          -30.851846
+        ],
+        [
+          149.182591,
+          -30.853596
+        ],
+        [
+          149.181716,
+          -30.855243
+        ],
+        [
+          149.180222,
+          -30.856903
+        ],
+        [
+          149.178023,
+          -30.858397
+        ],
+        [
+          149.176164,
+          -30.859664
+        ],
+        [
+          149.173586,
+          -30.861363
+        ],
+        [
+          149.172149,
+          -30.862316
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

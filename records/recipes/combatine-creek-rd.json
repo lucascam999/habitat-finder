@@ -1,86 +1,186 @@
 {
-    "spotId": "combatine-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Combatine Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.523213,
-            -31.130242
-          ],
-          [
-            152.524749,
-            -31.130683
-          ],
-          [
-            152.52594,
-            -31.131827
-          ],
-          [
-            152.52697,
-            -31.13303
-          ],
-          [
-            152.527917,
-            -31.133698
-          ],
-          [
-            152.529277,
-            -31.133478
-          ],
-          [
-            152.52955,
-            -31.132382
-          ],
-          [
-            152.528703,
-            -31.13126
-          ],
-          [
-            152.530006,
-            -31.131522
-          ],
-          [
-            152.53139,
-            -31.130977
-          ],
-          [
-            152.532753,
-            -31.1314
-          ],
-          [
-            152.534346,
-            -31.131579
-          ],
-          [
-            152.536213,
-            -31.132243
-          ],
-          [
-            152.537363,
-            -31.1325
-          ],
-          [
-            152.539209,
-            -31.132924
-          ],
-          [
-            152.539718,
-            -31.132057
-          ],
-          [
-            152.54081,
-            -31.131395
-          ]
+  "spotId": "combatine-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Combatine Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.523213,
+          -31.130242
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Yessabah State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.524749,
+          -31.130683
+        ],
+        [
+          152.52594,
+          -31.131827
+        ],
+        [
+          152.52697,
+          -31.13303
+        ],
+        [
+          152.527917,
+          -31.133698
+        ],
+        [
+          152.529277,
+          -31.133478
+        ],
+        [
+          152.52955,
+          -31.132382
+        ],
+        [
+          152.528703,
+          -31.13126
+        ],
+        [
+          152.530006,
+          -31.131522
+        ],
+        [
+          152.53139,
+          -31.130977
+        ],
+        [
+          152.532753,
+          -31.1314
+        ],
+        [
+          152.534346,
+          -31.131579
+        ],
+        [
+          152.536213,
+          -31.132243
+        ],
+        [
+          152.537363,
+          -31.1325
+        ],
+        [
+          152.539209,
+          -31.132924
+        ],
+        [
+          152.539718,
+          -31.132057
+        ],
+        [
+          152.54081,
+          -31.131395
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Yessabah State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Combatine Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.52321,
+          -31.13024
+        ],
+        [
+          152.52541,
+          -31.13123
+        ],
+        [
+          152.52697,
+          -31.13303
+        ],
+        [
+          152.5289,
+          -31.13358
+        ],
+        [
+          152.52916,
+          -31.13202
+        ],
+        [
+          152.52968,
+          -31.13136
+        ],
+        [
+          152.53178,
+          -31.13098
+        ],
+        [
+          152.53435,
+          -31.13158
+        ],
+        [
+          152.53645,
+          -31.13237
+        ],
+        [
+          152.53865,
+          -31.13286
+        ],
+        [
+          152.5396,
+          -31.13188
+        ],
+        [
+          152.54081,
+          -31.1314
+        ],
+        [
+          152.542342,
+          -31.130615
+        ],
+        [
+          152.544391,
+          -31.130087
+        ],
+        [
+          152.545819,
+          -31.128619
+        ],
+        [
+          152.546098,
+          -31.12721
+        ],
+        [
+          152.54626,
+          -31.125763
+        ],
+        [
+          152.548371,
+          -31.124721
+        ],
+        [
+          152.550648,
+          -31.123952
+        ],
+        [
+          152.552802,
+          -31.123407
+        ],
+        [
+          152.553915,
+          -31.121963
+        ],
+        [
+          152.554951,
+          -31.121359
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Yessabah State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

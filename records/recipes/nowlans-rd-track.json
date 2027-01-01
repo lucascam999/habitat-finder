@@ -1,74 +1,122 @@
 {
-    "spotId": "nowlans-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Nowlans Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.931204,
-            -33.966426
-          ],
-          [
-            147.929369,
-            -33.965813
-          ],
-          [
-            147.928231,
-            -33.965399
-          ],
-          [
-            147.926059,
-            -33.964598
-          ],
-          [
-            147.92482,
-            -33.964154
-          ],
-          [
-            147.923554,
-            -33.963686
-          ],
-          [
-            147.922695,
-            -33.96333
-          ],
-          [
-            147.922068,
-            -33.963121
-          ],
-          [
-            147.919919,
-            -33.962341
-          ],
-          [
-            147.917975,
-            -33.961635
-          ],
-          [
-            147.910631,
-            -33.958903
-          ],
-          [
-            147.909106,
-            -33.958607
-          ],
-          [
-            147.908936,
-            -33.958583
-          ],
-          [
-            147.906216,
-            -33.958214
-          ]
+  "spotId": "nowlans-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Nowlans Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.931204,
+          -33.966426
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bimbi State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.929369,
+          -33.965813
+        ],
+        [
+          147.928231,
+          -33.965399
+        ],
+        [
+          147.926059,
+          -33.964598
+        ],
+        [
+          147.92482,
+          -33.964154
+        ],
+        [
+          147.923554,
+          -33.963686
+        ],
+        [
+          147.922695,
+          -33.96333
+        ],
+        [
+          147.922068,
+          -33.963121
+        ],
+        [
+          147.919919,
+          -33.962341
+        ],
+        [
+          147.917975,
+          -33.961635
+        ],
+        [
+          147.910631,
+          -33.958903
+        ],
+        [
+          147.909106,
+          -33.958607
+        ],
+        [
+          147.908936,
+          -33.958583
+        ],
+        [
+          147.906216,
+          -33.958214
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bimbi State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.9312,
+          -33.96643
+        ],
+        [
+          147.92355,
+          -33.96369
+        ],
+        [
+          147.91798,
+          -33.96164
+        ],
+        [
+          147.91063,
+          -33.9589
+        ],
+        [
+          147.90622,
+          -33.95821
+        ],
+        [
+          147.903298,
+          -33.957827
+        ],
+        [
+          147.901114,
+          -33.957524
+        ],
+        [
+          147.898754,
+          -33.956928
+        ],
+        [
+          147.898158,
+          -33.956714
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bimbi State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

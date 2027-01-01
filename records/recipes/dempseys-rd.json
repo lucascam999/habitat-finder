@@ -1,50 +1,110 @@
 {
-    "spotId": "dempseys-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Dempseys Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.123986,
-            -31.022191
-          ],
-          [
-            149.125767,
-            -31.023065
-          ],
-          [
-            149.130156,
-            -31.024899
-          ],
-          [
-            149.135576,
-            -31.027028
-          ],
-          [
-            149.13944,
-            -31.028509
-          ],
-          [
-            149.143623,
-            -31.030142
-          ],
-          [
-            149.145415,
-            -31.030843
-          ],
-          [
-            149.146966,
-            -31.031064
-          ]
+  "spotId": "dempseys-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Dempseys Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.123986,
+          -31.022191
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.125767,
+          -31.023065
+        ],
+        [
+          149.130156,
+          -31.024899
+        ],
+        [
+          149.135576,
+          -31.027028
+        ],
+        [
+          149.13944,
+          -31.028509
+        ],
+        [
+          149.143623,
+          -31.030142
+        ],
+        [
+          149.145415,
+          -31.030843
+        ],
+        [
+          149.146966,
+          -31.031064
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Yearinan Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.12399,
+          -31.02219
+        ],
+        [
+          149.13016,
+          -31.0249
+        ],
+        [
+          149.14542,
+          -31.03084
+        ],
+        [
+          149.14697,
+          -31.03106
+        ],
+        [
+          149.149759,
+          -31.031986
+        ],
+        [
+          149.153073,
+          -31.033109
+        ],
+        [
+          149.158492,
+          -31.032182
+        ],
+        [
+          149.162722,
+          -31.031118
+        ],
+        [
+          149.164704,
+          -31.030383
+        ],
+        [
+          149.164422,
+          -31.027773
+        ],
+        [
+          149.162819,
+          -31.026189
+        ],
+        [
+          149.160776,
+          -31.02536
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

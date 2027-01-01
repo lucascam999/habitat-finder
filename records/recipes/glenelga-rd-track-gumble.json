@@ -1,37 +1,100 @@
 {
- "spotId": "glenelga-rd-track-gumble",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Glenelga Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, then back the same way.",
-   "waypoints": [
-    [
-     148.730322,
-     -33.050471
-    ],
-    [
-     148.725661,
-     -33.052087
-    ],
-    [
-     148.715551,
-     -33.055607
-    ],
-    [
-     148.713919,
-     -33.055605
-    ],
-    [
-     148.70777,
-     -33.05476
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "glenelga-rd-track-gumble",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Glenelga Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.730322,
+          -33.050471
+        ],
+        [
+          148.725661,
+          -33.052087
+        ],
+        [
+          148.715551,
+          -33.055607
+        ],
+        [
+          148.713919,
+          -33.055605
+        ],
+        [
+          148.70777,
+          -33.05476
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.73032,
+          -33.05047
+        ],
+        [
+          148.72566,
+          -33.05209
+        ],
+        [
+          148.71946,
+          -33.05467
+        ],
+        [
+          148.71555,
+          -33.05561
+        ],
+        [
+          148.71456,
+          -33.0556
+        ],
+        [
+          148.70975,
+          -33.05604
+        ],
+        [
+          148.70777,
+          -33.05476
+        ],
+        [
+          148.70498,
+          -33.053756
+        ],
+        [
+          148.703414,
+          -33.051927
+        ],
+        [
+          148.701192,
+          -33.051499
+        ],
+        [
+          148.698806,
+          -33.051278
+        ],
+        [
+          148.69865,
+          -33.049271
+        ],
+        [
+          148.696121,
+          -33.048541
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

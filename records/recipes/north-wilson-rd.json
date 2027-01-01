@@ -1,38 +1,122 @@
 {
-    "spotId": "north-wilson-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "North Wilson Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.521565,
-            -31.207487
-          ],
-          [
-            152.512109,
-            -31.204843
-          ],
-          [
-            152.513732,
-            -31.204424
-          ],
-          [
-            152.515145,
-            -31.204242
-          ],
-          [
-            152.526019,
-            -31.200693
-          ]
+  "spotId": "north-wilson-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "North Wilson Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.521565,
+          -31.207487
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kippara State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.512109,
+          -31.204843
+        ],
+        [
+          152.513732,
+          -31.204424
+        ],
+        [
+          152.515145,
+          -31.204242
+        ],
+        [
+          152.526019,
+          -31.200693
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kippara State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along North Wilson Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.52157,
+          -31.20749
+        ],
+        [
+          152.51799,
+          -31.20571
+        ],
+        [
+          152.51491,
+          -31.20597
+        ],
+        [
+          152.51194,
+          -31.2056
+        ],
+        [
+          152.51373,
+          -31.20442
+        ],
+        [
+          152.51622,
+          -31.20405
+        ],
+        [
+          152.52075,
+          -31.20371
+        ],
+        [
+          152.522,
+          -31.20201
+        ],
+        [
+          152.52602,
+          -31.20069
+        ],
+        [
+          152.523204,
+          -31.197294
+        ],
+        [
+          152.521195,
+          -31.196791
+        ],
+        [
+          152.517742,
+          -31.195804
+        ],
+        [
+          152.518931,
+          -31.1939
+        ],
+        [
+          152.51639,
+          -31.192077
+        ],
+        [
+          152.514673,
+          -31.190903
+        ],
+        [
+          152.511648,
+          -31.190187
+        ],
+        [
+          152.509067,
+          -31.188335
+        ],
+        [
+          152.508172,
+          -31.18736
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kippara State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

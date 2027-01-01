@@ -1,45 +1,100 @@
 {
- "spotId": "indigo-trail-yarriabini",
- "options": [
-  {
-   "id": "track",
-   "label": "Indigo Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.926409,
-     -30.799727
-    ],
-    [
-     152.926504,
-     -30.798345
-    ],
-    [
-     152.917408,
-     -30.793917
-    ],
-    [
-     152.913439,
-     -30.794221
-    ],
-    [
-     152.912253,
-     -30.793779
-    ],
-    [
-     152.90808,
-     -30.794917
-    ],
-    [
-     152.908487,
-     -30.795862
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "indigo-trail-yarriabini",
+  "options": [
+    {
+      "id": "track",
+      "label": "Indigo Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.926409,
+          -30.799727
+        ],
+        [
+          152.926504,
+          -30.798345
+        ],
+        [
+          152.917408,
+          -30.793917
+        ],
+        [
+          152.913439,
+          -30.794221
+        ],
+        [
+          152.912253,
+          -30.793779
+        ],
+        [
+          152.90808,
+          -30.794917
+        ],
+        [
+          152.908487,
+          -30.795862
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Indigo Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.92641,
+          -30.79973
+        ],
+        [
+          152.92166,
+          -30.79426
+        ],
+        [
+          152.91875,
+          -30.79417
+        ],
+        [
+          152.91741,
+          -30.79392
+        ],
+        [
+          152.91432,
+          -30.79465
+        ],
+        [
+          152.91225,
+          -30.79378
+        ],
+        [
+          152.90895,
+          -30.79429
+        ],
+        [
+          152.90811,
+          -30.79583
+        ],
+        [
+          152.912017,
+          -30.796359
+        ],
+        [
+          152.913347,
+          -30.798645
+        ],
+        [
+          152.913959,
+          -30.799838
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

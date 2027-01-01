@@ -1,86 +1,154 @@
 {
-    "spotId": "lansdowne-forest-bush-track-3",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bangalow Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.609946,
-            -31.789421
-          ],
-          [
-            152.611005,
-            -31.790541
-          ],
-          [
-            152.611563,
-            -31.791964
-          ],
-          [
-            152.611928,
-            -31.792839
-          ],
-          [
-            152.612657,
-            -31.794298
-          ],
-          [
-            152.613966,
-            -31.794973
-          ],
-          [
-            152.615533,
-            -31.795356
-          ],
-          [
-            152.617142,
-            -31.795958
-          ],
-          [
-            152.61888,
-            -31.796104
-          ],
-          [
-            152.620511,
-            -31.79645
-          ],
-          [
-            152.621712,
-            -31.797307
-          ],
-          [
-            152.623107,
-            -31.798037
-          ],
-          [
-            152.623214,
-            -31.799204
-          ],
-          [
-            152.623159,
-            -31.800702
-          ],
-          [
-            152.623798,
-            -31.801759
-          ],
-          [
-            152.622606,
-            -31.802588
-          ],
-          [
-            152.621026,
-            -31.803234
-          ]
+  "spotId": "lansdowne-forest-bush-track-3",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bangalow Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.609946,
+          -31.789421
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.611005,
+          -31.790541
+        ],
+        [
+          152.611563,
+          -31.791964
+        ],
+        [
+          152.611928,
+          -31.792839
+        ],
+        [
+          152.612657,
+          -31.794298
+        ],
+        [
+          152.613966,
+          -31.794973
+        ],
+        [
+          152.615533,
+          -31.795356
+        ],
+        [
+          152.617142,
+          -31.795958
+        ],
+        [
+          152.61888,
+          -31.796104
+        ],
+        [
+          152.620511,
+          -31.79645
+        ],
+        [
+          152.621712,
+          -31.797307
+        ],
+        [
+          152.623107,
+          -31.798037
+        ],
+        [
+          152.623214,
+          -31.799204
+        ],
+        [
+          152.623159,
+          -31.800702
+        ],
+        [
+          152.623798,
+          -31.801759
+        ],
+        [
+          152.622606,
+          -31.802588
+        ],
+        [
+          152.621026,
+          -31.803234
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bangalow Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.60999,
+          -31.78946
+        ],
+        [
+          152.61133,
+          -31.79127
+        ],
+        [
+          152.61249,
+          -31.79388
+        ],
+        [
+          152.61502,
+          -31.79514
+        ],
+        [
+          152.61798,
+          -31.7962
+        ],
+        [
+          152.62051,
+          -31.79645
+        ],
+        [
+          152.62261,
+          -31.79765
+        ],
+        [
+          152.62313,
+          -31.80008
+        ],
+        [
+          152.6238,
+          -31.80176
+        ],
+        [
+          152.62195,
+          -31.80287
+        ],
+        [
+          152.62103,
+          -31.80323
+        ],
+        [
+          152.619137,
+          -31.80411
+        ],
+        [
+          152.616992,
+          -31.805295
+        ],
+        [
+          152.616505,
+          -31.805864
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

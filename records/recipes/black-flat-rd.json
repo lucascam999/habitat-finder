@@ -1,86 +1,170 @@
 {
-    "spotId": "black-flat-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Black Flat Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.238166,
-            -31.544106
-          ],
-          [
-            152.239045,
-            -31.543554
-          ],
-          [
-            152.239495,
-            -31.541725
-          ],
-          [
-            152.239946,
-            -31.541414
-          ],
-          [
-            152.241619,
-            -31.541268
-          ],
-          [
-            152.243637,
-            -31.540792
-          ],
-          [
-            152.245074,
-            -31.54044
-          ],
-          [
-            152.246437,
-            -31.538913
-          ],
-          [
-            152.247499,
-            -31.538072
-          ],
-          [
-            152.248647,
-            -31.537669
-          ],
-          [
-            152.250052,
-            -31.536545
-          ],
-          [
-            152.251361,
-            -31.536508
-          ],
-          [
-            152.252831,
-            -31.535191
-          ],
-          [
-            152.253603,
-            -31.534826
-          ],
-          [
-            152.255191,
-            -31.534003
-          ],
-          [
-            152.256318,
-            -31.532631
-          ],
-          [
-            152.257434,
-            -31.53285
-          ]
+  "spotId": "black-flat-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Black Flat Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.238166,
+          -31.544106
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.239045,
+          -31.543554
+        ],
+        [
+          152.239495,
+          -31.541725
+        ],
+        [
+          152.239946,
+          -31.541414
+        ],
+        [
+          152.241619,
+          -31.541268
+        ],
+        [
+          152.243637,
+          -31.540792
+        ],
+        [
+          152.245074,
+          -31.54044
+        ],
+        [
+          152.246437,
+          -31.538913
+        ],
+        [
+          152.247499,
+          -31.538072
+        ],
+        [
+          152.248647,
+          -31.537669
+        ],
+        [
+          152.250052,
+          -31.536545
+        ],
+        [
+          152.251361,
+          -31.536508
+        ],
+        [
+          152.252831,
+          -31.535191
+        ],
+        [
+          152.253603,
+          -31.534826
+        ],
+        [
+          152.255191,
+          -31.534003
+        ],
+        [
+          152.256318,
+          -31.532631
+        ],
+        [
+          152.257434,
+          -31.53285
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Black Flat Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.23817,
+          -31.54411
+        ],
+        [
+          152.23898,
+          -31.54246
+        ],
+        [
+          152.24162,
+          -31.54127
+        ],
+        [
+          152.24452,
+          -31.54068
+        ],
+        [
+          152.24661,
+          -31.53858
+        ],
+        [
+          152.24865,
+          -31.53767
+        ],
+        [
+          152.2507,
+          -31.5364
+        ],
+        [
+          152.25283,
+          -31.53519
+        ],
+        [
+          152.25484,
+          -31.53446
+        ],
+        [
+          152.25632,
+          -31.53263
+        ],
+        [
+          152.25743,
+          -31.53285
+        ],
+        [
+          152.259719,
+          -31.53264
+        ],
+        [
+          152.260931,
+          -31.530701
+        ],
+        [
+          152.263388,
+          -31.530848
+        ],
+        [
+          152.265641,
+          -31.531031
+        ],
+        [
+          152.265513,
+          -31.53264
+        ],
+        [
+          152.26547,
+          -31.534515
+        ],
+        [
+          152.267057,
+          -31.536261
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

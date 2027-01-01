@@ -1,62 +1,134 @@
 {
-    "spotId": "one-way-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "One-Way Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.532833,
-            -31.278689
-          ],
-          [
-            152.535778,
-            -31.277283
-          ],
-          [
-            152.53921,
-            -31.275765
-          ],
-          [
-            152.539133,
-            -31.272086
-          ],
-          [
-            152.540342,
-            -31.271118
-          ],
-          [
-            152.540632,
-            -31.269754
-          ],
-          [
-            152.539399,
-            -31.269253
-          ],
-          [
-            152.537925,
-            -31.268947
-          ],
-          [
-            152.537621,
-            -31.267875
-          ],
-          [
-            152.538545,
-            -31.266701
-          ],
-          [
-            152.538555,
-            -31.265251
-          ]
+  "spotId": "one-way-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "One-Way Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.532833,
+          -31.278689
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bellangry State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.535778,
+          -31.277283
+        ],
+        [
+          152.53921,
+          -31.275765
+        ],
+        [
+          152.539133,
+          -31.272086
+        ],
+        [
+          152.540342,
+          -31.271118
+        ],
+        [
+          152.540632,
+          -31.269754
+        ],
+        [
+          152.539399,
+          -31.269253
+        ],
+        [
+          152.537925,
+          -31.268947
+        ],
+        [
+          152.537621,
+          -31.267875
+        ],
+        [
+          152.538545,
+          -31.266701
+        ],
+        [
+          152.538555,
+          -31.265251
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bellangry State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.53283,
+          -31.27869
+        ],
+        [
+          152.53501,
+          -31.27754
+        ],
+        [
+          152.5387,
+          -31.27776
+        ],
+        [
+          152.53951,
+          -31.27653
+        ],
+        [
+          152.53831,
+          -31.27408
+        ],
+        [
+          152.53949,
+          -31.2718
+        ],
+        [
+          152.54063,
+          -31.2698
+        ],
+        [
+          152.53847,
+          -31.26914
+        ],
+        [
+          152.53823,
+          -31.26715
+        ],
+        [
+          152.53856,
+          -31.26525
+        ],
+        [
+          152.537738,
+          -31.263708
+        ],
+        [
+          152.539914,
+          -31.263551
+        ],
+        [
+          152.541438,
+          -31.262436
+        ],
+        [
+          152.541249,
+          -31.260561
+        ],
+        [
+          152.540553,
+          -31.259385
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bellangry State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

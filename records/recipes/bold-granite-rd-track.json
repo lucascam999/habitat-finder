@@ -1,57 +1,128 @@
 {
-    "spotId": "bold-granite-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Bold Granite Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.494432,
-            -37.003632
-          ],
-          [
-            149.49611,
-            -37.005741
-          ],
-          [
-            149.497781,
-            -37.009481
-          ],
-          [
-            149.499065,
-            -37.010495
-          ],
-          [
-            149.503777,
-            -37.01138
-          ],
-          [
-            149.506846,
-            -37.011751
-          ],
-          [
-            149.509659,
-            -37.012908
-          ],
-          [
-            149.508231,
-            -37.013436
-          ],
-          [
-            149.505276,
-            -37.014721
-          ],
-          [
-            149.50539,
-            -37.015963
-          ]
+  "spotId": "bold-granite-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Bold Granite Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.494432,
+          -37.003632
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.49611,
+          -37.005741
+        ],
+        [
+          149.497781,
+          -37.009481
+        ],
+        [
+          149.499065,
+          -37.010495
+        ],
+        [
+          149.503777,
+          -37.01138
+        ],
+        [
+          149.506846,
+          -37.011751
+        ],
+        [
+          149.509659,
+          -37.012908
+        ],
+        [
+          149.508231,
+          -37.013436
+        ],
+        [
+          149.505276,
+          -37.014721
+        ],
+        [
+          149.50539,
+          -37.015963
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.49443,
+          -37.00363
+        ],
+        [
+          149.49595,
+          -37.0053
+        ],
+        [
+          149.49685,
+          -37.00738
+        ],
+        [
+          149.49754,
+          -37.00925
+        ],
+        [
+          149.50009,
+          -37.01098
+        ],
+        [
+          149.50233,
+          -37.01144
+        ],
+        [
+          149.50465,
+          -37.01135
+        ],
+        [
+          149.50875,
+          -37.01232
+        ],
+        [
+          149.5089,
+          -37.01338
+        ],
+        [
+          149.5061,
+          -37.01415
+        ],
+        [
+          149.50539,
+          -37.01596
+        ],
+        [
+          149.50736,
+          -37.017191
+        ],
+        [
+          149.506703,
+          -37.01889
+        ],
+        [
+          149.507988,
+          -37.020303
+        ],
+        [
+          149.510158,
+          -37.020703
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

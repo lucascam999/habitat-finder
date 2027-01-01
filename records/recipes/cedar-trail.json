@@ -1,54 +1,146 @@
 {
-    "spotId": "cedar-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cedar Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.585435,
-            -30.591341
-          ],
-          [
-            152.584715,
-            -30.589945
-          ],
-          [
-            152.584352,
-            -30.587488
-          ],
-          [
-            152.584519,
-            -30.586197
-          ],
-          [
-            152.586981,
-            -30.582497
-          ],
-          [
-            152.589599,
-            -30.581074
-          ],
-          [
-            152.590895,
-            -30.580088
-          ],
-          [
-            152.597016,
-            -30.575607
-          ],
-          [
-            152.598002,
-            -30.57459
-          ]
+  "spotId": "cedar-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cedar Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.585435,
+          -30.591341
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Oakes State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.584715,
+          -30.589945
+        ],
+        [
+          152.584352,
+          -30.587488
+        ],
+        [
+          152.584519,
+          -30.586197
+        ],
+        [
+          152.586981,
+          -30.582497
+        ],
+        [
+          152.589599,
+          -30.581074
+        ],
+        [
+          152.590895,
+          -30.580088
+        ],
+        [
+          152.597016,
+          -30.575607
+        ],
+        [
+          152.598002,
+          -30.57459
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Oakes State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cedar Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.58543,
+          -30.59134
+        ],
+        [
+          152.58418,
+          -30.58897
+        ],
+        [
+          152.58452,
+          -30.5862
+        ],
+        [
+          152.58497,
+          -30.5843
+        ],
+        [
+          152.58698,
+          -30.5825
+        ],
+        [
+          152.5896,
+          -30.58107
+        ],
+        [
+          152.59282,
+          -30.57855
+        ],
+        [
+          152.59505,
+          -30.5769
+        ],
+        [
+          152.59702,
+          -30.57561
+        ],
+        [
+          152.598,
+          -30.57459
+        ],
+        [
+          152.600852,
+          -30.573319
+        ],
+        [
+          152.602997,
+          -30.57292
+        ],
+        [
+          152.605071,
+          -30.572856
+        ],
+        [
+          152.607547,
+          -30.572418
+        ],
+        [
+          152.610327,
+          -30.572846
+        ],
+        [
+          152.613812,
+          -30.573083
+        ],
+        [
+          152.616044,
+          -30.572433
+        ],
+        [
+          152.619305,
+          -30.572078
+        ],
+        [
+          152.621605,
+          -30.57094
+        ],
+        [
+          152.624661,
+          -30.569373
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Oakes State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

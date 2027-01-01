@@ -1,86 +1,182 @@
 {
-    "spotId": "goobarragandra-bush-track-2",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Mannus Glenroy Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, wet forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.548882,
-            -35.348819
-          ],
-          [
-            148.550161,
-            -35.349548
-          ],
-          [
-            148.551461,
-            -35.349716
-          ],
-          [
-            148.553765,
-            -35.349773
-          ],
-          [
-            148.554915,
-            -35.350066
-          ],
-          [
-            148.555692,
-            -35.350415
-          ],
-          [
-            148.557937,
-            -35.352055
-          ],
-          [
-            148.558932,
-            -35.352713
-          ],
-          [
-            148.559877,
-            -35.353455
-          ],
-          [
-            148.559791,
-            -35.354953
-          ],
-          [
-            148.560271,
-            -35.356059
-          ],
-          [
-            148.561404,
-            -35.357011
-          ],
-          [
-            148.562331,
-            -35.358215
-          ],
-          [
-            148.56343,
-            -35.359377
-          ],
-          [
-            148.565473,
-            -35.359909
-          ],
-          [
-            148.566777,
-            -35.360007
-          ],
-          [
-            148.568151,
-            -35.359839
-          ]
+  "spotId": "goobarragandra-bush-track-2",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mannus Glenroy Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.548882,
+          -35.348819
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Micalong State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.550161,
+          -35.349548
+        ],
+        [
+          148.551461,
+          -35.349716
+        ],
+        [
+          148.553765,
+          -35.349773
+        ],
+        [
+          148.554915,
+          -35.350066
+        ],
+        [
+          148.555692,
+          -35.350415
+        ],
+        [
+          148.557937,
+          -35.352055
+        ],
+        [
+          148.558932,
+          -35.352713
+        ],
+        [
+          148.559877,
+          -35.353455
+        ],
+        [
+          148.559791,
+          -35.354953
+        ],
+        [
+          148.560271,
+          -35.356059
+        ],
+        [
+          148.561404,
+          -35.357011
+        ],
+        [
+          148.562331,
+          -35.358215
+        ],
+        [
+          148.56343,
+          -35.359377
+        ],
+        [
+          148.565473,
+          -35.359909
+        ],
+        [
+          148.566777,
+          -35.360007
+        ],
+        [
+          148.568151,
+          -35.359839
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Micalong State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Barnetts Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.54888,
+          -35.34882
+        ],
+        [
+          148.5508,
+          -35.34975
+        ],
+        [
+          148.55296,
+          -35.34963
+        ],
+        [
+          148.55569,
+          -35.35041
+        ],
+        [
+          148.55794,
+          -35.35206
+        ],
+        [
+          148.55988,
+          -35.35345
+        ],
+        [
+          148.55986,
+          -35.35537
+        ],
+        [
+          148.5614,
+          -35.35701
+        ],
+        [
+          148.56267,
+          -35.35856
+        ],
+        [
+          148.56547,
+          -35.35991
+        ],
+        [
+          148.56815,
+          -35.35984
+        ],
+        [
+          148.571422,
+          -35.358868
+        ],
+        [
+          148.5722,
+          -35.360794
+        ],
+        [
+          148.573008,
+          -35.362444
+        ],
+        [
+          148.57453,
+          -35.36409
+        ],
+        [
+          148.57541,
+          -35.36666
+        ],
+        [
+          148.57612,
+          -35.36844
+        ],
+        [
+          148.57391,
+          -35.37074
+        ],
+        [
+          148.573245,
+          -35.373319
+        ],
+        [
+          148.57258,
+          -35.37653
+        ],
+        [
+          148.57112,
+          -35.37872
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Micalong State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

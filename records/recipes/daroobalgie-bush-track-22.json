@@ -1,78 +1,118 @@
 {
-    "spotId": "daroobalgie-bush-track-22",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Back Yamma Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            148.205986,
-            -33.321442
-          ],
-          [
-            148.206241,
-            -33.320018
-          ],
-          [
-            148.206621,
-            -33.317753
-          ],
-          [
-            148.206802,
-            -33.316687
-          ],
-          [
-            148.207108,
-            -33.314851
-          ],
-          [
-            148.207274,
-            -33.313815
-          ],
-          [
-            148.207471,
-            -33.312623
-          ],
-          [
-            148.207873,
-            -33.310175
-          ],
-          [
-            148.208293,
-            -33.307763
-          ],
-          [
-            148.208241,
-            -33.307198
-          ],
-          [
-            148.204907,
-            -33.306759
-          ],
-          [
-            148.203537,
-            -33.306598
-          ],
-          [
-            148.201352,
-            -33.306335
-          ],
-          [
-            148.2004,
-            -33.306489
-          ],
-          [
-            148.198917,
-            -33.306215
-          ]
+  "spotId": "daroobalgie-bush-track-22",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Back Yamma Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          148.205986,
+          -33.321442
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Back Yamma State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.206241,
+          -33.320018
+        ],
+        [
+          148.206621,
+          -33.317753
+        ],
+        [
+          148.206802,
+          -33.316687
+        ],
+        [
+          148.207108,
+          -33.314851
+        ],
+        [
+          148.207274,
+          -33.313815
+        ],
+        [
+          148.207471,
+          -33.312623
+        ],
+        [
+          148.207873,
+          -33.310175
+        ],
+        [
+          148.208293,
+          -33.307763
+        ],
+        [
+          148.208241,
+          -33.307198
+        ],
+        [
+          148.204907,
+          -33.306759
+        ],
+        [
+          148.203537,
+          -33.306598
+        ],
+        [
+          148.201352,
+          -33.306335
+        ],
+        [
+          148.2004,
+          -33.306489
+        ],
+        [
+          148.198917,
+          -33.306215
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Back Yamma State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.20599,
+          -33.32144
+        ],
+        [
+          148.20829,
+          -33.30776
+        ],
+        [
+          148.20095,
+          -33.30629
+        ],
+        [
+          148.19892,
+          -33.30622
+        ],
+        [
+          148.196888,
+          -33.305799
+        ],
+        [
+          148.193821,
+          -33.305441
+        ],
+        [
+          148.18904,
+          -33.304858
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Back Yamma State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

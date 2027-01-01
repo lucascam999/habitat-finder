@@ -1,58 +1,138 @@
 {
-    "spotId": "tower-trail-tower-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Tower Trail; Tower Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.707173,
-            -31.355909
-          ],
-          [
-            152.706236,
-            -31.354901
-          ],
-          [
-            152.705089,
-            -31.35409
-          ],
-          [
-            152.702558,
-            -31.354063
-          ],
-          [
-            152.701072,
-            -31.354219
-          ],
-          [
-            152.699245,
-            -31.353955
-          ],
-          [
-            152.697868,
-            -31.353557
-          ],
-          [
-            152.69355,
-            -31.351503
-          ],
-          [
-            152.690284,
-            -31.35099
-          ],
-          [
-            152.684408,
-            -31.349086
-          ]
+  "spotId": "tower-trail-tower-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Tower Trail; Tower Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.707173,
+          -31.355909
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.706236,
+          -31.354901
+        ],
+        [
+          152.705089,
+          -31.35409
+        ],
+        [
+          152.702558,
+          -31.354063
+        ],
+        [
+          152.701072,
+          -31.354219
+        ],
+        [
+          152.699245,
+          -31.353955
+        ],
+        [
+          152.697868,
+          -31.353557
+        ],
+        [
+          152.69355,
+          -31.351503
+        ],
+        [
+          152.690284,
+          -31.35099
+        ],
+        [
+          152.684408,
+          -31.349086
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Tower Trail; Tower Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.70717,
+          -31.35591
+        ],
+        [
+          152.70563,
+          -31.35479
+        ],
+        [
+          152.70431,
+          -31.35346
+        ],
+        [
+          152.70197,
+          -31.35416
+        ],
+        [
+          152.69974,
+          -31.3541
+        ],
+        [
+          152.69746,
+          -31.35331
+        ],
+        [
+          152.69567,
+          -31.35223
+        ],
+        [
+          152.69355,
+          -31.3515
+        ],
+        [
+          152.69097,
+          -31.35113
+        ],
+        [
+          152.68708,
+          -31.34958
+        ],
+        [
+          152.6849,
+          -31.34939
+        ],
+        [
+          152.68441,
+          -31.34909
+        ],
+        [
+          152.682597,
+          -31.347809
+        ],
+        [
+          152.681142,
+          -31.346418
+        ],
+        [
+          152.681521,
+          -31.34452
+        ],
+        [
+          152.681767,
+          -31.342365
+        ],
+        [
+          152.682605,
+          -31.341165
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

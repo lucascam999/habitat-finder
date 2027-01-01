@@ -1,66 +1,170 @@
 {
-    "spotId": "blue-knob-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Blue Knob Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.55214,
-            -30.676062
-          ],
-          [
-            152.551783,
-            -30.677162
-          ],
-          [
-            152.552352,
-            -30.678657
-          ],
-          [
-            152.553275,
-            -30.681037
-          ],
-          [
-            152.550399,
-            -30.68393
-          ],
-          [
-            152.550142,
-            -30.685
-          ],
-          [
-            152.551172,
-            -30.687731
-          ],
-          [
-            152.551193,
-            -30.68917
-          ],
-          [
-            152.552089,
-            -30.690255
-          ],
-          [
-            152.553398,
-            -30.692561
-          ],
-          [
-            152.554911,
-            -30.693198
-          ],
-          [
-            152.556209,
-            -30.693438
-          ]
+  "spotId": "blue-knob-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Blue Knob Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.55214,
+          -30.676062
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Thumb Creek State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.551783,
+          -30.677162
+        ],
+        [
+          152.552352,
+          -30.678657
+        ],
+        [
+          152.553275,
+          -30.681037
+        ],
+        [
+          152.550399,
+          -30.68393
+        ],
+        [
+          152.550142,
+          -30.685
+        ],
+        [
+          152.551172,
+          -30.687731
+        ],
+        [
+          152.551193,
+          -30.68917
+        ],
+        [
+          152.552089,
+          -30.690255
+        ],
+        [
+          152.553398,
+          -30.692561
+        ],
+        [
+          152.554911,
+          -30.693198
+        ],
+        [
+          152.556209,
+          -30.693438
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Thumb Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Sheet O Bark Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.55214,
+          -30.67606
+        ],
+        [
+          152.55222,
+          -30.67804
+        ],
+        [
+          152.55304,
+          -30.67997
+        ],
+        [
+          152.55353,
+          -30.68203
+        ],
+        [
+          152.55078,
+          -30.68328
+        ],
+        [
+          152.55014,
+          -30.685
+        ],
+        [
+          152.5507,
+          -30.68683
+        ],
+        [
+          152.55119,
+          -30.68917
+        ],
+        [
+          152.55205,
+          -30.69073
+        ],
+        [
+          152.5534,
+          -30.69256
+        ],
+        [
+          152.55564,
+          -30.69364
+        ],
+        [
+          152.55621,
+          -30.69344
+        ],
+        [
+          152.558376,
+          -30.694535
+        ],
+        [
+          152.560726,
+          -30.695818
+        ],
+        [
+          152.560404,
+          -30.697644
+        ],
+        [
+          152.561305,
+          -30.699065
+        ],
+        [
+          152.563268,
+          -30.699932
+        ],
+        [
+          152.564223,
+          -30.701676
+        ],
+        [
+          152.56535,
+          -30.703299
+        ],
+        [
+          152.566294,
+          -30.705578
+        ],
+        [
+          152.568311,
+          -30.707552
+        ],
+        [
+          152.570221,
+          -30.708493
+        ],
+        [
+          152.572463,
+          -30.708908
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Thumb Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

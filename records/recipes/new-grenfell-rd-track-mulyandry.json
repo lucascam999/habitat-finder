@@ -1,90 +1,170 @@
 {
-    "spotId": "new-grenfell-rd-track-mulyandry",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off New Grenfell Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            148.157751,
-            -33.566276
-          ],
-          [
-            148.156756,
-            -33.567341
-          ],
-          [
-            148.155728,
-            -33.568376
-          ],
-          [
-            148.155067,
-            -33.569485
-          ],
-          [
-            148.153923,
-            -33.570729
-          ],
-          [
-            148.152853,
-            -33.571342
-          ],
-          [
-            148.151363,
-            -33.571956
-          ],
-          [
-            148.150249,
-            -33.572485
-          ],
-          [
-            148.148722,
-            -33.572674
-          ],
-          [
-            148.147794,
-            -33.57186
-          ],
-          [
-            148.146711,
-            -33.570879
-          ],
-          [
-            148.145488,
-            -33.569724
-          ],
-          [
-            148.144562,
-            -33.568841
-          ],
-          [
-            148.143725,
-            -33.568019
-          ],
-          [
-            148.142757,
-            -33.567089
-          ],
-          [
-            148.141751,
-            -33.566145
-          ],
-          [
-            148.140826,
-            -33.566016
-          ],
-          [
-            148.14055,
-            -33.567384
-          ]
+  "spotId": "new-grenfell-rd-track-mulyandry",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off New Grenfell Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          148.157751,
+          -33.566276
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Mulyandry State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.156756,
+          -33.567341
+        ],
+        [
+          148.155728,
+          -33.568376
+        ],
+        [
+          148.155067,
+          -33.569485
+        ],
+        [
+          148.153923,
+          -33.570729
+        ],
+        [
+          148.152853,
+          -33.571342
+        ],
+        [
+          148.151363,
+          -33.571956
+        ],
+        [
+          148.150249,
+          -33.572485
+        ],
+        [
+          148.148722,
+          -33.572674
+        ],
+        [
+          148.147794,
+          -33.57186
+        ],
+        [
+          148.146711,
+          -33.570879
+        ],
+        [
+          148.145488,
+          -33.569724
+        ],
+        [
+          148.144562,
+          -33.568841
+        ],
+        [
+          148.143725,
+          -33.568019
+        ],
+        [
+          148.142757,
+          -33.567089
+        ],
+        [
+          148.141751,
+          -33.566145
+        ],
+        [
+          148.140826,
+          -33.566016
+        ],
+        [
+          148.14055,
+          -33.567384
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mulyandry State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.15775,
+          -33.56628
+        ],
+        [
+          148.15536,
+          -33.56878
+        ],
+        [
+          148.15343,
+          -33.5711
+        ],
+        [
+          148.15066,
+          -33.57223
+        ],
+        [
+          148.14671,
+          -33.57088
+        ],
+        [
+          148.14104,
+          -33.56549
+        ],
+        [
+          148.14055,
+          -33.56738
+        ],
+        [
+          148.140111,
+          -33.569298
+        ],
+        [
+          148.139678,
+          -33.571231
+        ],
+        [
+          148.139327,
+          -33.57304
+        ],
+        [
+          148.138889,
+          -33.575316
+        ],
+        [
+          148.138523,
+          -33.57728
+        ],
+        [
+          148.138204,
+          -33.579066
+        ],
+        [
+          148.140276,
+          -33.579827
+        ],
+        [
+          148.142926,
+          -33.580148
+        ],
+        [
+          148.145355,
+          -33.580152
+        ],
+        [
+          148.147312,
+          -33.579655
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Mulyandry State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,37 +1,80 @@
 {
-    "spotId": "northern-boundary-firetrail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Northern Boundary Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.742749,
-            -31.828958
-          ],
-          [
-            148.7484,
-            -31.83542
-          ],
-          [
-            148.748572,
-            -31.836423
-          ],
-          [
-            148.75543,
-            -31.843523
-          ],
-          [
-            148.757281,
-            -31.845653
-          ]
+  "spotId": "northern-boundary-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Northern Boundary Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.742749,
+          -31.828958
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.7484,
+          -31.83542
+        ],
+        [
+          148.748572,
+          -31.836423
+        ],
+        [
+          148.75543,
+          -31.843523
+        ],
+        [
+          148.757281,
+          -31.845653
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Denmire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.74275,
+          -31.82896
+        ],
+        [
+          148.7484,
+          -31.83542
+        ],
+        [
+          148.74937,
+          -31.8367
+        ],
+        [
+          148.75728,
+          -31.84565
+        ],
+        [
+          148.75411,
+          -31.848444
+        ],
+        [
+          148.751289,
+          -31.851142
+        ],
+        [
+          148.746589,
+          -31.855489
+        ],
+        [
+          148.741356,
+          -31.860276
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

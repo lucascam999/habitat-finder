@@ -1,90 +1,186 @@
 {
-    "spotId": "pipeclay-link-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Pipeclay Link Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.828523,
-            -36.947198
-          ],
-          [
-            149.828232,
-            -36.948466
-          ],
-          [
-            149.827083,
-            -36.949365
-          ],
-          [
-            149.826665,
-            -36.950572
-          ],
-          [
-            149.826908,
-            -36.951903
-          ],
-          [
-            149.8274,
-            -36.953149
-          ],
-          [
-            149.828168,
-            -36.954184
-          ],
-          [
-            149.828985,
-            -36.955329
-          ],
-          [
-            149.829663,
-            -36.956564
-          ],
-          [
-            149.830577,
-            -36.957706
-          ],
-          [
-            149.831109,
-            -36.958981
-          ],
-          [
-            149.832087,
-            -36.960034
-          ],
-          [
-            149.831808,
-            -36.961151
-          ],
-          [
-            149.831883,
-            -36.962482
-          ],
-          [
-            149.831016,
-            -36.963503
-          ],
-          [
-            149.830156,
-            -36.964483
-          ],
-          [
-            149.829378,
-            -36.965626
-          ],
-          [
-            149.829225,
-            -36.966935
-          ]
+  "spotId": "pipeclay-link-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Pipeclay Link Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.828523,
+          -36.947198
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.828232,
+          -36.948466
+        ],
+        [
+          149.827083,
+          -36.949365
+        ],
+        [
+          149.826665,
+          -36.950572
+        ],
+        [
+          149.826908,
+          -36.951903
+        ],
+        [
+          149.8274,
+          -36.953149
+        ],
+        [
+          149.828168,
+          -36.954184
+        ],
+        [
+          149.828985,
+          -36.955329
+        ],
+        [
+          149.829663,
+          -36.956564
+        ],
+        [
+          149.830577,
+          -36.957706
+        ],
+        [
+          149.831109,
+          -36.958981
+        ],
+        [
+          149.832087,
+          -36.960034
+        ],
+        [
+          149.831808,
+          -36.961151
+        ],
+        [
+          149.831883,
+          -36.962482
+        ],
+        [
+          149.831016,
+          -36.963503
+        ],
+        [
+          149.830156,
+          -36.964483
+        ],
+        [
+          149.829378,
+          -36.965626
+        ],
+        [
+          149.829225,
+          -36.966935
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Pipeclay Link Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.82852,
+          -36.9472
+        ],
+        [
+          149.82763,
+          -36.94888
+        ],
+        [
+          149.82663,
+          -36.95046
+        ],
+        [
+          149.82696,
+          -36.95221
+        ],
+        [
+          149.82854,
+          -36.95453
+        ],
+        [
+          149.82964,
+          -36.95645
+        ],
+        [
+          149.83062,
+          -36.95807
+        ],
+        [
+          149.83179,
+          -36.95956
+        ],
+        [
+          149.83174,
+          -36.96126
+        ],
+        [
+          149.83127,
+          -36.96314
+        ],
+        [
+          149.83,
+          -36.96464
+        ],
+        [
+          149.82923,
+          -36.96693
+        ],
+        [
+          149.827326,
+          -36.96711
+        ],
+        [
+          149.825563,
+          -36.968634
+        ],
+        [
+          149.823536,
+          -36.968699
+        ],
+        [
+          149.82123,
+          -36.968713
+        ],
+        [
+          149.819388,
+          -36.969437
+        ],
+        [
+          149.81891,
+          -36.970926
+        ],
+        [
+          149.819028,
+          -36.972625
+        ],
+        [
+          149.819281,
+          -36.974413
+        ],
+        [
+          149.819879,
+          -36.975454
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
