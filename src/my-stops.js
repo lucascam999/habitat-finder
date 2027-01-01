@@ -4,6 +4,7 @@
 // own, so they never go near the edits that are sent to be shared
 // (src/spot-edits.js). No DOM or network, so Node tests can run it.
 import { kmBetween } from './data.js';
+import { spotsNow } from './saved.js';
 import { animalsUsing } from './stops.js';
 
 export const MY_STOPS_KEY = 'hf.myStops.v1';
@@ -42,7 +43,7 @@ export const looksAt = (stop, spot, o) => animalsUsing(spot, MY_KINDS[stop.type]
 /** @param {{ storage?: Storage, changed?: () => void }} o  changed() asks for the account to be saved soon */
 export function createMyStops({ storage = globalThis.localStorage, changed = () => {} } = {}) {
   /** All of them by id, read fresh: another account may have logged in. A removed one stays as `gone`, so another phone does not bring it back. */
-  const read = () => { try { const d = JSON.parse(storage.getItem(MY_STOPS_KEY)); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch { return {}; } };
+  const read = () => { try { const d = JSON.parse(spotsNow(storage.getItem(MY_STOPS_KEY) || '{}')); return d && typeof d === 'object' && !Array.isArray(d) ? d : {}; } catch { return {}; } };
   function write(all) {
     try { storage.setItem(MY_STOPS_KEY, JSON.stringify(all)); } catch { return false; }
     changed();

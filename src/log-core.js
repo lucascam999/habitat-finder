@@ -6,6 +6,7 @@
 // calibration export strips so the file drops straight into data/.
 
 import { cleanConditions } from './after-walk.js';
+import { spotsNow } from './saved.js';
 import { localTime } from './sydney-time.js';
 
 export const LOGS_KEY = 'hf.walkLogs.v1';
@@ -122,7 +123,7 @@ export function logsToCsv(logs, { spotName = (id) => id, speciesName = (id) => i
 export function readStore(storage, key, fallback) {
   try {
     const raw = storage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
+    return raw ? JSON.parse(spotsNow(raw)) : fallback;
   } catch {
     return fallback;
   }

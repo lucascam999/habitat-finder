@@ -58,11 +58,6 @@
       "habitat": "wetland-creek",
       "targets": [
         {
-          "speciesId": "perons-tree-frog",
-          "group": "frogs",
-          "likelihood": "likely"
-        },
-        {
           "speciesId": "common-eastern-froglet",
           "group": "frogs",
           "likelihood": "likely"
@@ -78,17 +73,7 @@
           "likelihood": "possible"
         },
         {
-          "speciesId": "robust-bleating-tree-frog",
-          "group": "frogs",
-          "likelihood": "occasional"
-        },
-        {
           "speciesId": "screaming-tree-frog",
-          "group": "frogs",
-          "likelihood": "occasional"
-        },
-        {
-          "speciesId": "verreauxs-tree-frog",
           "group": "frogs",
           "likelihood": "occasional"
         },
@@ -123,6 +108,57 @@
           "likelihood": "possible"
         }
       ]
+    },
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {
@@ -133,6 +169,7 @@
   },
   "howTo": [
     "Listen and look for frogs at creek crossings, gullies and wet ground beside the trail.",
+    "Look for eye shine from geckos on trunks and rock faces.",
     "Walk slowly and check logs, bark and leaf litter at the trail edge.",
     "Few people search here at night, so low record counts mean few observers, not few animals."
   ],
@@ -167,7 +204,20 @@
         "url": "https://www.inaturalist.org/observations?lat=-33.651&lng=150.954&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
         "title": "iNaturalist: research-grade herp records within 3000 m",
         "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer/258",
+        "title": "NSW Crown land map: past the council reserve the track follows a Crown road beside Blue Gum Creek",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://www.crownland.nsw.gov.au/sites/default/files/2023-04/Crown-roads-what-you-need-to-know.pdf",
+        "title": "NSW Crown Lands: Crown roads are public roads and public access must be kept",
+        "checked": "2027-01-01"
       }
     ]
-  }
+  },
+  "formerNames": [
+    "O'Keefe Rd Track, Annangrove"
+  ]
 }
