@@ -1,0 +1,29 @@
+{
+  "id": "witt-road-cruise-karuah",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "broad-palmed-rocket-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-backed-toadlet",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.564&lng=151.946&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

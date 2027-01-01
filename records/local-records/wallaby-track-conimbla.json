@@ -1,0 +1,37 @@
+{
+  "id": "wallaby-track-conimbla",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 7,
+  "species": [
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "nobbi-dragon",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.805&lng=148.453&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

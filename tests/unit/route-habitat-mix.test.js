@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // The finished map really has no habitat colour along these.
-const BLANK = new Set(['forbes-rd-track', 'upper-pappinbarra-bush-track-4', 'reids-rd-track', 'cpt-76-2-trail', 'pipers-creek-rd-track', 'bakers-trail', 'comboyne-forest-track', 
+const BLANK = new Set(['tailby-forest-track', 'victoria-park-boardwalk', 'walk-on-water-ukerebagh', 'warrie-forest-track', 'warrie-forest-track-2', 'warrie-forest-track-3', 'forbes-rd-track', 'upper-pappinbarra-bush-track-4', 'reids-rd-track', 'cpt-76-2-trail', 'pipers-creek-rd-track', 'bakers-trail', 'comboyne-forest-track', 
   // Native woodland near Kyeamba, seen on the aerial photo, that the map leaves out.
   'kyeamba-bush-track-3', 'tumbarumba-rd-track-kyeamba',
   // Woodland and restored wetland at Mookerawa, Mudgee and a town common, seen on the aerial photo, that the map leaves out.
