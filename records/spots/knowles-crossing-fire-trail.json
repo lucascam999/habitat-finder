@@ -1,0 +1,179 @@
+{
+  "id": "knowles-crossing-fire-trail",
+  "name": "Knowles Crossing Fire Trail",
+  "suburb": "Deua River Valley",
+  "subareaId": "moruya-deua",
+  "location": {
+    "lat": -35.822,
+    "lng": 149.957,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Araluen Road at the trail",
+    "lat": -35.82135,
+    "lng": 149.97614,
+    "note": "Under trees, so the space can’t be seen from the air: pull right off the road where there is room, clear of the trail.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 13,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-31"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "deua-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Knowles Crossing Fire Trail",
+    "source": {
+      "url": "https://www2.environment.nsw.gov.au/sites/default/files/far-south-coast-escarpment-parks-plan-of-management-190106.pdf",
+      "title": "NPWS plan for Deua and Monga, Map A10: 2WD roads and 4WD trails open to the public",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": "not-shown",
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.822&lng=149.957&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 5,
+    "last90Days": 0,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 9.5,
+    "ascentM": 537,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "The trail wades the Deua River about 150 m from the start: cross only when it is low, never at night after rain",
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www2.environment.nsw.gov.au/sites/default/files/far-south-coast-escarpment-parks-plan-of-management-190106.pdf",
+        "title": "NPWS plan for Deua and Monga, Map A10: 2WD roads and 4WD trails open to the public",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/deua-catchment-parks-plan-of-management-190541.pdf",
+        "title": "NPWS plan for Deua National Park",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/deua-national-park/visitor-info",
+        "title": "NPWS: Deua National Park visitor info",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.822&lng=149.957&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 270 m of the trail crosses lots with no owner shown on the public maps.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Cadastre/MapServer",
+        "title": "NSW Spatial Services: property lots",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
+}

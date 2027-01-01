@@ -1,0 +1,34 @@
+{
+    "spotId": "sunny-corner-bush-track-3",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Mount Schofield Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+        "waypoints": [
+          [
+            149.855032,
+            -33.358922
+          ],
+          [
+            149.853682,
+            -33.358073
+          ],
+          [
+            149.851326,
+            -33.356021
+          ],
+          [
+            149.85358,
+            -33.352119
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,50 @@
+{
+    "spotId": "mount-schofield-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Mount Schofield Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.83908,
+            -33.37561
+          ],
+          [
+            149.8384,
+            -33.37716
+          ],
+          [
+            149.83705,
+            -33.37792
+          ],
+          [
+            149.8361,
+            -33.37942
+          ],
+          [
+            149.83488,
+            -33.38075
+          ],
+          [
+            149.8346,
+            -33.3821
+          ],
+          [
+            149.83269,
+            -33.38222
+          ],
+          [
+            149.83178,
+            -33.38288
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

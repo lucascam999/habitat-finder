@@ -6,7 +6,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 // The finished map really has no habitat colour along these.
-const BLANK = new Set(['ration-point-turon-river-sofala', 'government-road-track-bargo', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
+const BLANK = new Set([
+  // Native forest at Hazelgrove, seen on the aerial photo, that the map leaves out.
+  'town-view-rd-track-hazelgrove',
+  'ration-point-turon-river-sofala', 'government-road-track-bargo', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
   'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee',
   // Paperbark forest on land beside the park that the map leaves out.
   'keatings-lagoon-walk',
