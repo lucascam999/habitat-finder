@@ -1,0 +1,42 @@
+{
+    "spotId": "waitui-rd-track-kerewong",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Waitui Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.525446,
+            -31.661081
+          ],
+          [
+            152.523047,
+            -31.658042
+          ],
+          [
+            152.522342,
+            -31.657196
+          ],
+          [
+            152.520769,
+            -31.656012
+          ],
+          [
+            152.520919,
+            -31.655135
+          ],
+          [
+            152.520326,
+            -31.653988
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Comboyne State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

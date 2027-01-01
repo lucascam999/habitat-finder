@@ -1,0 +1,28 @@
+{
+  "id": "kerewong-state-forest",
+  "name": "Kerewong State Forest",
+  "landManager": "Forestry Corporation of NSW",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road, clear of trails, gates and log trucks."
+  },
+  "notes": "The NSW Government says camping is allowed in all state forests but two, and that everyone can visit forests that are open for hunting unless one is closed. Parts can close for logging, burning or bad weather, and we could not read the closures list by computer: look at it the same day.",
+  "sources": [
+    {
+      "url": "https://www.service.nsw.gov.au/referral/visit-a-state-forest-in-nsw",
+      "title": "NSW Government: visit a state forest in NSW",
+      "checked": "2027-01-01"
+    },
+    {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+      "title": "NSW Government map: State Forest boundaries",
+      "checked": "2027-01-01"
+    }
+  ]
+}

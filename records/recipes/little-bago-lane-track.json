@@ -1,0 +1,34 @@
+{
+    "spotId": "little-bago-lane-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Little Bago Lane",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.72298,
+            -31.535626
+          ],
+          [
+            152.725841,
+            -31.535293
+          ],
+          [
+            152.729099,
+            -31.534624
+          ],
+          [
+            152.732165,
+            -31.533374
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Broken Bago State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

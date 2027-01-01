@@ -1,0 +1,38 @@
+{
+    "spotId": "lorne-forest-track-black-creek",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Blackbutt Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.61873,
+            -31.593051
+          ],
+          [
+            152.62051,
+            -31.594605
+          ],
+          [
+            152.622599,
+            -31.595882
+          ],
+          [
+            152.622671,
+            -31.596897
+          ],
+          [
+            152.621849,
+            -31.597822
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

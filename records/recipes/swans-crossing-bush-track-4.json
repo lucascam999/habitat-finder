@@ -1,0 +1,38 @@
+{
+    "spotId": "swans-crossing-bush-track-4",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bush track at Swans Crossing",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.601983,
+            -31.624065
+          ],
+          [
+            152.601262,
+            -31.625253
+          ],
+          [
+            152.605143,
+            -31.627811
+          ],
+          [
+            152.609453,
+            -31.627877
+          ],
+          [
+            152.610827,
+            -31.62853
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in North Branch State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

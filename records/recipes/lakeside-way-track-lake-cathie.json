@@ -1,0 +1,38 @@
+{
+    "spotId": "lakeside-way-track-lake-cathie",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Lakeside Way",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            152.84808,
+            -31.544
+          ],
+          [
+            152.84972,
+            -31.54501
+          ],
+          [
+            152.85087,
+            -31.54503
+          ],
+          [
+            152.84977,
+            -31.54362
+          ],
+          [
+            152.84973,
+            -31.54349
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }
