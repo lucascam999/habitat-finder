@@ -1,0 +1,38 @@
+{
+    "spotId": "yarrowitch-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Enfield Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.939112,
+            -31.305777
+          ],
+          [
+            151.939516,
+            -31.303909
+          ],
+          [
+            151.939718,
+            -31.302587
+          ],
+          [
+            151.939621,
+            -31.301977
+          ],
+          [
+            151.94013,
+            -31.301284
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Enfield State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

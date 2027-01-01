@@ -1,0 +1,32 @@
+{
+  "id": "munyang-bush-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 7,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.347&lng=148.41&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

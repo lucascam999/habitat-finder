@@ -25,6 +25,7 @@ BOXES = [
     (-290, -278, 1522, 1536),  # Border Ranges, for Explore
     (-376, -358, 1490, 1506),  # South coast to Eden
     (-316, -290, 1516, 1536),  # North coast, Port Macquarie to the Clarence
+    (-324, -290, 1500, 1516),  # New England and the Liverpool Range, Nundle to Walcha
     (-318, -298, 1484, 1506),  # Warrumbungles, Pilliga and Kaputar
     (-296, -290, 1508, 1516),  # New England tablelands, Torrington and Kwiambal
     (-290, -286, 1508, 1522),  # the same, up to the Queensland line

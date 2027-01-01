@@ -1,0 +1,30 @@
+{
+    "spotId": "junction-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Junction Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.202928,
+            -30.687324
+          ],
+          [
+            149.204175,
+            -30.679525
+          ],
+          [
+            149.206287,
+            -30.666529
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

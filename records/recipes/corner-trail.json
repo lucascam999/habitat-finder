@@ -1,0 +1,46 @@
+{
+    "spotId": "corner-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Corner Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.817763,
+            -31.155309
+          ],
+          [
+            152.817733,
+            -31.154692
+          ],
+          [
+            152.817819,
+            -31.154545
+          ],
+          [
+            152.818184,
+            -31.154003
+          ],
+          [
+            152.818559,
+            -31.153599
+          ],
+          [
+            152.818795,
+            -31.153599
+          ],
+          [
+            152.819278,
+            -31.153195
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Maria River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

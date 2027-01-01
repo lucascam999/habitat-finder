@@ -1,0 +1,34 @@
+{
+    "spotId": "cooperabung-bush-track-3",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Cooperabung Range Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.80568,
+            -31.275496
+          ],
+          [
+            152.80646,
+            -31.275061
+          ],
+          [
+            152.809132,
+            -31.273401
+          ],
+          [
+            152.81014,
+            -31.273777
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Ballengarra State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

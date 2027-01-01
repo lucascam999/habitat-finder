@@ -1,0 +1,39 @@
+{
+  "id": "perisher-valley-bush-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 14,
+  "species": [
+    {
+      "id": "eastern-three-lined-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "guthega-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.412&lng=148.393&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

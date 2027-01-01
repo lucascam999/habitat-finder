@@ -1,0 +1,38 @@
+{
+    "spotId": "north-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "North Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.111997,
+            -30.896897
+          ],
+          [
+            149.11142,
+            -30.895851
+          ],
+          [
+            149.108776,
+            -30.890736
+          ],
+          [
+            149.110444,
+            -30.881851
+          ],
+          [
+            149.110919,
+            -30.880785
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

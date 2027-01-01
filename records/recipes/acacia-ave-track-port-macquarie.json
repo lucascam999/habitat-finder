@@ -1,0 +1,30 @@
+{
+    "spotId": "acacia-ave-track-port-macquarie",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Acacia Avenue",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            152.88743,
+            -31.44452
+          ],
+          [
+            152.88692,
+            -31.44295
+          ],
+          [
+            152.8868,
+            -31.44262
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

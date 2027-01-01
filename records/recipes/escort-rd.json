@@ -1,0 +1,50 @@
+{
+    "spotId": "escort-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Escort Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.257635,
+            -30.684592
+          ],
+          [
+            149.26086,
+            -30.684915
+          ],
+          [
+            149.26873,
+            -30.685561
+          ],
+          [
+            149.269942,
+            -30.685778
+          ],
+          [
+            149.271372,
+            -30.686255
+          ],
+          [
+            149.274507,
+            -30.686624
+          ],
+          [
+            149.276149,
+            -30.686841
+          ],
+          [
+            149.282618,
+            -30.687575
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

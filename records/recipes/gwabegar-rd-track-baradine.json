@@ -1,0 +1,30 @@
+{
+    "spotId": "gwabegar-rd-track-baradine",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Gwabegar Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.029101,
+            -30.83691
+          ],
+          [
+            149.031869,
+            -30.832317
+          ],
+          [
+            149.033148,
+            -30.829827
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Merriwindi State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
