@@ -1,66 +1,170 @@
 {
-    "spotId": "conga-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Conga Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.472213,
-            -37.066251
-          ],
-          [
-            149.474265,
-            -37.064327
-          ],
-          [
-            149.473259,
-            -37.061928
-          ],
-          [
-            149.472148,
-            -37.059567
-          ],
-          [
-            149.472127,
-            -37.058255
-          ],
-          [
-            149.470984,
-            -37.057375
-          ],
-          [
-            149.47019,
-            -37.056149
-          ],
-          [
-            149.464512,
-            -37.055413
-          ],
-          [
-            149.463182,
-            -37.056157
-          ],
-          [
-            149.461532,
-            -37.056907
-          ],
-          [
-            149.4601,
-            -37.057247
-          ],
-          [
-            149.459483,
-            -37.056018
-          ]
+  "spotId": "conga-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Conga Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.472213,
+          -37.066251
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bondi State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.474265,
+          -37.064327
+        ],
+        [
+          149.473259,
+          -37.061928
+        ],
+        [
+          149.472148,
+          -37.059567
+        ],
+        [
+          149.472127,
+          -37.058255
+        ],
+        [
+          149.470984,
+          -37.057375
+        ],
+        [
+          149.47019,
+          -37.056149
+        ],
+        [
+          149.464512,
+          -37.055413
+        ],
+        [
+          149.463182,
+          -37.056157
+        ],
+        [
+          149.461532,
+          -37.056907
+        ],
+        [
+          149.4601,
+          -37.057247
+        ],
+        [
+          149.459483,
+          -37.056018
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bondi State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Conga Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.47221,
+          -37.06625
+        ],
+        [
+          149.47416,
+          -37.0647
+        ],
+        [
+          149.47329,
+          -37.06233
+        ],
+        [
+          149.47269,
+          -37.06013
+        ],
+        [
+          149.4722,
+          -37.05836
+        ],
+        [
+          149.47052,
+          -37.05639
+        ],
+        [
+          149.46806,
+          -37.05576
+        ],
+        [
+          149.46631,
+          -37.05481
+        ],
+        [
+          149.46411,
+          -37.05556
+        ],
+        [
+          149.46099,
+          -37.05714
+        ],
+        [
+          149.45948,
+          -37.05602
+        ],
+        [
+          149.457895,
+          -37.054621
+        ],
+        [
+          149.455926,
+          -37.054441
+        ],
+        [
+          149.455495,
+          -37.052673
+        ],
+        [
+          149.453813,
+          -37.05181
+        ],
+        [
+          149.453789,
+          -37.049858
+        ],
+        [
+          149.452147,
+          -37.048109
+        ],
+        [
+          149.452643,
+          -37.046837
+        ],
+        [
+          149.452198,
+          -37.045069
+        ],
+        [
+          149.45245,
+          -37.043155
+        ],
+        [
+          149.452273,
+          -37.041365
+        ],
+        [
+          149.451061,
+          -37.040123
+        ],
+        [
+          149.450372,
+          -37.040065
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bondi State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

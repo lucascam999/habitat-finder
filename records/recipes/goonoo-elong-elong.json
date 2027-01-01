@@ -1,61 +1,120 @@
 {
-    "spotId": "goonoo-elong-elong",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Garlings Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.031911,
-            -32.012999
-          ],
-          [
-            149.031982,
-            -32.01267
-          ],
-          [
-            149.032545,
-            -32.009645
-          ],
-          [
-            149.033237,
-            -32.005997
-          ],
-          [
-            149.033897,
-            -32.002453
-          ],
-          [
-            149.033999,
-            -32.001962
-          ],
-          [
-            149.034374,
-            -31.999942
-          ],
-          [
-            149.035034,
-            -31.996371
-          ],
-          [
-            149.035404,
-            -31.994392
-          ],
-          [
-            149.035656,
-            -31.993168
-          ],
-          [
-            149.035887,
-            -31.991981
-          ]
+  "spotId": "goonoo-elong-elong",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Garlings Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.031911,
+          -32.012999
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.031982,
+          -32.01267
+        ],
+        [
+          149.032545,
+          -32.009645
+        ],
+        [
+          149.033237,
+          -32.005997
+        ],
+        [
+          149.033897,
+          -32.002453
+        ],
+        [
+          149.033999,
+          -32.001962
+        ],
+        [
+          149.034374,
+          -31.999942
+        ],
+        [
+          149.035034,
+          -31.996371
+        ],
+        [
+          149.035404,
+          -31.994392
+        ],
+        [
+          149.035656,
+          -31.993168
+        ],
+        [
+          149.035887,
+          -31.991981
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.03191,
+          -32.013
+        ],
+        [
+          149.03589,
+          -31.99198
+        ],
+        [
+          149.03644,
+          -31.989205
+        ],
+        [
+          149.037089,
+          -31.985989
+        ],
+        [
+          149.037529,
+          -31.983777
+        ],
+        [
+          149.038065,
+          -31.981079
+        ],
+        [
+          149.038548,
+          -31.978713
+        ],
+        [
+          149.038972,
+          -31.976588
+        ],
+        [
+          149.039562,
+          -31.973662
+        ],
+        [
+          149.039986,
+          -31.971637
+        ],
+        [
+          149.040391,
+          -31.969666
+        ],
+        [
+          149.041187,
+          -31.965789
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,90 +1,186 @@
 {
-    "spotId": "lees-rd-track-maragle",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Lees Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through swampy ground and creeks and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.2884,
-            -35.880205
-          ],
-          [
-            148.286612,
-            -35.880042
-          ],
-          [
-            148.285156,
-            -35.880536
-          ],
-          [
-            148.284088,
-            -35.881251
-          ],
-          [
-            148.28245,
-            -35.881353
-          ],
-          [
-            148.280881,
-            -35.881723
-          ],
-          [
-            148.279448,
-            -35.881412
-          ],
-          [
-            148.27825,
-            -35.880622
-          ],
-          [
-            148.277713,
-            -35.879452
-          ],
-          [
-            148.277541,
-            -35.878157
-          ],
-          [
-            148.277858,
-            -35.87704
-          ],
-          [
-            148.276397,
-            -35.87624
-          ],
-          [
-            148.275097,
-            -35.875671
-          ],
-          [
-            148.273857,
-            -35.874736
-          ],
-          [
-            148.272885,
-            -35.874044
-          ],
-          [
-            148.272133,
-            -35.872894
-          ],
-          [
-            148.271392,
-            -35.871643
-          ],
-          [
-            148.271354,
-            -35.870333
-          ]
+  "spotId": "lees-rd-track-maragle",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Lees Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.2884,
+          -35.880205
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Maragle State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.286612,
+          -35.880042
+        ],
+        [
+          148.285156,
+          -35.880536
+        ],
+        [
+          148.284088,
+          -35.881251
+        ],
+        [
+          148.28245,
+          -35.881353
+        ],
+        [
+          148.280881,
+          -35.881723
+        ],
+        [
+          148.279448,
+          -35.881412
+        ],
+        [
+          148.27825,
+          -35.880622
+        ],
+        [
+          148.277713,
+          -35.879452
+        ],
+        [
+          148.277541,
+          -35.878157
+        ],
+        [
+          148.277858,
+          -35.87704
+        ],
+        [
+          148.276397,
+          -35.87624
+        ],
+        [
+          148.275097,
+          -35.875671
+        ],
+        [
+          148.273857,
+          -35.874736
+        ],
+        [
+          148.272885,
+          -35.874044
+        ],
+        [
+          148.272133,
+          -35.872894
+        ],
+        [
+          148.271392,
+          -35.871643
+        ],
+        [
+          148.271354,
+          -35.870333
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Maragle State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.28839,
+          -35.88021
+        ],
+        [
+          148.28516,
+          -35.88054
+        ],
+        [
+          148.28279,
+          -35.88127
+        ],
+        [
+          148.28064,
+          -35.88175
+        ],
+        [
+          148.27864,
+          -35.88086
+        ],
+        [
+          148.27764,
+          -35.87879
+        ],
+        [
+          148.27786,
+          -35.87704
+        ],
+        [
+          148.27613,
+          -35.87615
+        ],
+        [
+          148.27421,
+          -35.87528
+        ],
+        [
+          148.27213,
+          -35.87289
+        ],
+        [
+          148.27138,
+          -35.87057
+        ],
+        [
+          148.269947,
+          -35.868909
+        ],
+        [
+          148.268615,
+          -35.867357
+        ],
+        [
+          148.268068,
+          -35.865494
+        ],
+        [
+          148.267482,
+          -35.863539
+        ],
+        [
+          148.267633,
+          -35.861686
+        ],
+        [
+          148.267262,
+          -35.859538
+        ],
+        [
+          148.26629,
+          -35.85797
+        ],
+        [
+          148.265023,
+          -35.856348
+        ],
+        [
+          148.265044,
+          -35.854479
+        ],
+        [
+          148.264427,
+          -35.853128
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Maragle State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,41 +1,116 @@
 {
-    "spotId": "boundary-trail-adaminaby",
-    "options": [
-      {
-        "id": "track",
-        "label": "Boundary Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.663494,
-            -35.935241
-          ],
-          [
-            148.662764,
-            -35.93419
-          ],
-          [
-            148.662957,
-            -35.933191
-          ],
-          [
-            148.663977,
-            -35.930654
-          ],
-          [
-            148.664524,
-            -35.919942
-          ],
-          [
-            148.670896,
-            -35.920643
-          ]
+  "spotId": "boundary-trail-adaminaby",
+  "options": [
+    {
+      "id": "track",
+      "label": "Boundary Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.663494,
+          -35.935241
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.662764,
+          -35.93419
+        ],
+        [
+          148.662957,
+          -35.933191
+        ],
+        [
+          148.663977,
+          -35.930654
+        ],
+        [
+          148.664524,
+          -35.919942
+        ],
+        [
+          148.670896,
+          -35.920643
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Gravels Hut Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.66349,
+          -35.93524
+        ],
+        [
+          148.66296,
+          -35.93319
+        ],
+        [
+          148.66334,
+          -35.93117
+        ],
+        [
+          148.66507,
+          -35.9254
+        ],
+        [
+          148.66452,
+          -35.91994
+        ],
+        [
+          148.6709,
+          -35.92064
+        ],
+        [
+          148.671742,
+          -35.91917
+        ],
+        [
+          148.672364,
+          -35.91738
+        ],
+        [
+          148.671892,
+          -35.915434
+        ],
+        [
+          148.671591,
+          -35.913001
+        ],
+        [
+          148.670948,
+          -35.91095
+        ],
+        [
+          148.668909,
+          -35.908743
+        ],
+        [
+          148.667708,
+          -35.906153
+        ],
+        [
+          148.666892,
+          -35.903772
+        ],
+        [
+          148.666432,
+          -35.901744
+        ],
+        [
+          148.66524,
+          -35.901721
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

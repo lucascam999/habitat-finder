@@ -1,82 +1,174 @@
 {
-    "spotId": "double-gully-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Barraganyatti Hut Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.922564,
-            -30.865628
-          ],
-          [
-            152.922134,
-            -30.866893
-          ],
-          [
-            152.920195,
-            -30.869311
-          ],
-          [
-            152.919514,
-            -30.870416
-          ],
-          [
-            152.919153,
-            -30.871683
-          ],
-          [
-            152.917628,
-            -30.872587
-          ],
-          [
-            152.916719,
-            -30.873455
-          ],
-          [
-            152.916378,
-            -30.87487
-          ],
-          [
-            152.91685,
-            -30.876003
-          ],
-          [
-            152.915863,
-            -30.877338
-          ],
-          [
-            152.915617,
-            -30.878719
-          ],
-          [
-            152.915756,
-            -30.880174
-          ],
-          [
-            152.915783,
-            -30.881325
-          ],
-          [
-            152.91647,
-            -30.882628
-          ],
-          [
-            152.917215,
-            -30.883894
-          ],
-          [
-            152.918481,
-            -30.884612
-          ]
+  "spotId": "double-gully-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Barraganyatti Hut Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.922564,
+          -30.865628
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Tamban State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.922134,
+          -30.866893
+        ],
+        [
+          152.920195,
+          -30.869311
+        ],
+        [
+          152.919514,
+          -30.870416
+        ],
+        [
+          152.919153,
+          -30.871683
+        ],
+        [
+          152.917628,
+          -30.872587
+        ],
+        [
+          152.916719,
+          -30.873455
+        ],
+        [
+          152.916378,
+          -30.87487
+        ],
+        [
+          152.91685,
+          -30.876003
+        ],
+        [
+          152.915863,
+          -30.877338
+        ],
+        [
+          152.915617,
+          -30.878719
+        ],
+        [
+          152.915756,
+          -30.880174
+        ],
+        [
+          152.915783,
+          -30.881325
+        ],
+        [
+          152.91647,
+          -30.882628
+        ],
+        [
+          152.917215,
+          -30.883894
+        ],
+        [
+          152.918481,
+          -30.884612
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Tamban State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Barraganyatti Hut Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.92256,
+          -30.86563
+        ],
+        [
+          152.92187,
+          -30.86752
+        ],
+        [
+          152.9202,
+          -30.86931
+        ],
+        [
+          152.91949,
+          -30.87113
+        ],
+        [
+          152.91703,
+          -30.87296
+        ],
+        [
+          152.91638,
+          -30.87487
+        ],
+        [
+          152.91636,
+          -30.87661
+        ],
+        [
+          152.91561,
+          -30.87886
+        ],
+        [
+          152.91572,
+          -30.88067
+        ],
+        [
+          152.91635,
+          -30.88256
+        ],
+        [
+          152.91765,
+          -30.88436
+        ],
+        [
+          152.91848,
+          -30.88461
+        ],
+        [
+          152.920643,
+          -30.8851
+        ],
+        [
+          152.922354,
+          -30.886919
+        ],
+        [
+          152.923561,
+          -30.888397
+        ],
+        [
+          152.922456,
+          -30.889989
+        ],
+        [
+          152.920718,
+          -30.891011
+        ],
+        [
+          152.919924,
+          -30.892383
+        ],
+        [
+          152.917982,
+          -30.89323
+        ],
+        [
+          152.915643,
+          -30.892751
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Tamban State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

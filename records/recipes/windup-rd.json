@@ -1,58 +1,158 @@
 {
-    "spotId": "windup-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Windup Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.220036,
-            -30.739218
-          ],
-          [
-            149.219517,
-            -30.737995
-          ],
-          [
-            149.218824,
-            -30.736721
-          ],
-          [
-            149.213954,
-            -30.733031
-          ],
-          [
-            149.210554,
-            -30.729932
-          ],
-          [
-            149.207973,
-            -30.728599
-          ],
-          [
-            149.20653,
-            -30.728033
-          ],
-          [
-            149.204802,
-            -30.72758
-          ],
-          [
-            149.203262,
-            -30.727314
-          ],
-          [
-            149.200297,
-            -30.726444
-          ]
+  "spotId": "windup-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Windup Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.220036,
+          -30.739218
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Euligal State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.219517,
+          -30.737995
+        ],
+        [
+          149.218824,
+          -30.736721
+        ],
+        [
+          149.213954,
+          -30.733031
+        ],
+        [
+          149.210554,
+          -30.729932
+        ],
+        [
+          149.207973,
+          -30.728599
+        ],
+        [
+          149.20653,
+          -30.728033
+        ],
+        [
+          149.204802,
+          -30.72758
+        ],
+        [
+          149.203262,
+          -30.727314
+        ],
+        [
+          149.200297,
+          -30.726444
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Euligal State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Windup Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.22004,
+          -30.73922
+        ],
+        [
+          149.21882,
+          -30.73672
+        ],
+        [
+          149.21725,
+          -30.73477
+        ],
+        [
+          149.21475,
+          -30.73353
+        ],
+        [
+          149.21189,
+          -30.73129
+        ],
+        [
+          149.21024,
+          -30.72976
+        ],
+        [
+          149.20797,
+          -30.7286
+        ],
+        [
+          149.20574,
+          -30.72796
+        ],
+        [
+          149.20326,
+          -30.72731
+        ],
+        [
+          149.20107,
+          -30.72668
+        ],
+        [
+          149.2003,
+          -30.72644
+        ],
+        [
+          149.197939,
+          -30.725666
+        ],
+        [
+          149.195747,
+          -30.725465
+        ],
+        [
+          149.193263,
+          -30.725164
+        ],
+        [
+          149.189926,
+          -30.724559
+        ],
+        [
+          149.187608,
+          -30.724003
+        ],
+        [
+          149.185307,
+          -30.723728
+        ],
+        [
+          149.182474,
+          -30.723487
+        ],
+        [
+          149.179263,
+          -30.722822
+        ],
+        [
+          149.176579,
+          -30.722424
+        ],
+        [
+          149.174101,
+          -30.722183
+        ],
+        [
+          149.173374,
+          -30.72206
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Euligal State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

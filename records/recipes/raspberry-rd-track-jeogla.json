@@ -1,58 +1,146 @@
 {
-    "spotId": "raspberry-rd-track-jeogla",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Raspberry Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.154611,
-            -30.648041
-          ],
-          [
-            152.156291,
-            -30.65009
-          ],
-          [
-            152.159692,
-            -30.65303
-          ],
-          [
-            152.159327,
-            -30.654248
-          ],
-          [
-            152.158769,
-            -30.656777
-          ],
-          [
-            152.157546,
-            -30.656962
-          ],
-          [
-            152.156645,
-            -30.659721
-          ],
-          [
-            152.155787,
-            -30.663524
-          ],
-          [
-            152.154649,
-            -30.664188
-          ],
-          [
-            152.155358,
-            -30.666532
-          ]
+  "spotId": "raspberry-rd-track-jeogla",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Raspberry Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.154611,
+          -30.648041
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.156291,
+          -30.65009
+        ],
+        [
+          152.159692,
+          -30.65303
+        ],
+        [
+          152.159327,
+          -30.654248
+        ],
+        [
+          152.158769,
+          -30.656777
+        ],
+        [
+          152.157546,
+          -30.656962
+        ],
+        [
+          152.156645,
+          -30.659721
+        ],
+        [
+          152.155787,
+          -30.663524
+        ],
+        [
+          152.154649,
+          -30.664188
+        ],
+        [
+          152.155358,
+          -30.666532
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.15461,
+          -30.64804
+        ],
+        [
+          152.15629,
+          -30.65009
+        ],
+        [
+          152.1587,
+          -30.65211
+        ],
+        [
+          152.15935,
+          -30.65386
+        ],
+        [
+          152.15903,
+          -30.65646
+        ],
+        [
+          152.1572,
+          -30.65777
+        ],
+        [
+          152.15664,
+          -30.65972
+        ],
+        [
+          152.15645,
+          -30.66192
+        ],
+        [
+          152.15546,
+          -30.66378
+        ],
+        [
+          152.15461,
+          -30.66513
+        ],
+        [
+          152.15536,
+          -30.66653
+        ],
+        [
+          152.155079,
+          -30.668396
+        ],
+        [
+          152.156409,
+          -30.670113
+        ],
+        [
+          152.158319,
+          -30.671239
+        ],
+        [
+          152.158962,
+          -30.673139
+        ],
+        [
+          152.159907,
+          -30.674653
+        ],
+        [
+          152.161838,
+          -30.676185
+        ],
+        [
+          152.161065,
+          -30.677846
+        ],
+        [
+          152.160979,
+          -30.679894
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

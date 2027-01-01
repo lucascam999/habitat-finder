@@ -1,46 +1,134 @@
 {
-    "spotId": "pinchmans-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Pinchmans Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.064265,
-            -30.78097
-          ],
-          [
-            149.063227,
-            -30.787846
-          ],
-          [
-            149.067909,
-            -30.788808
-          ],
-          [
-            149.070924,
-            -30.789261
-          ],
-          [
-            149.072604,
-            -30.789379
-          ],
-          [
-            149.074155,
-            -30.7897
-          ],
-          [
-            149.073378,
-            -30.795263
-          ]
+  "spotId": "pinchmans-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Pinchmans Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.064265,
+          -30.78097
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Cumbil State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.063227,
+          -30.787846
+        ],
+        [
+          149.067909,
+          -30.788808
+        ],
+        [
+          149.070924,
+          -30.789261
+        ],
+        [
+          149.072604,
+          -30.789379
+        ],
+        [
+          149.074155,
+          -30.7897
+        ],
+        [
+          149.073378,
+          -30.795263
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Cumbil State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Pinchmans Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.06427,
+          -30.78097
+        ],
+        [
+          149.06341,
+          -30.78592
+        ],
+        [
+          149.06322,
+          -30.78822
+        ],
+        [
+          149.06593,
+          -30.7885
+        ],
+        [
+          149.06853,
+          -30.78884
+        ],
+        [
+          149.07155,
+          -30.78936
+        ],
+        [
+          149.074,
+          -30.78955
+        ],
+        [
+          149.07408,
+          -30.79154
+        ],
+        [
+          149.07351,
+          -30.7941
+        ],
+        [
+          149.07338,
+          -30.79526
+        ],
+        [
+          149.073061,
+          -30.79721
+        ],
+        [
+          149.072719,
+          -30.799003
+        ],
+        [
+          149.07233,
+          -30.801448
+        ],
+        [
+          149.072027,
+          -30.803271
+        ],
+        [
+          149.071442,
+          -30.806597
+        ],
+        [
+          149.071282,
+          -30.808625
+        ],
+        [
+          149.070973,
+          -30.810549
+        ],
+        [
+          149.07054,
+          -30.812453
+        ],
+        [
+          149.069513,
+          -30.817961
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Cumbil State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

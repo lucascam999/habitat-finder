@@ -1,49 +1,156 @@
 {
-    "spotId": "tantangara-rd-track-gooandra",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Tantangara Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, swampy ground and creeks and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.630181,
-            -35.867476
-          ],
-          [
-            148.631913,
-            -35.867885
-          ],
-          [
-            148.632715,
-            -35.868851
-          ],
-          [
-            148.636041,
-            -35.868243
-          ],
-          [
-            148.640228,
-            -35.869271
-          ],
-          [
-            148.64409,
-            -35.865472
-          ],
-          [
-            148.647717,
-            -35.865496
-          ],
-          [
-            148.652179,
-            -35.865404
-          ]
+  "spotId": "tantangara-rd-track-gooandra",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Tantangara Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, swampy ground and creeks and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.630181,
+          -35.867476
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.631913,
+          -35.867885
+        ],
+        [
+          148.632715,
+          -35.868851
+        ],
+        [
+          148.636041,
+          -35.868243
+        ],
+        [
+          148.640228,
+          -35.869271
+        ],
+        [
+          148.64409,
+          -35.865472
+        ],
+        [
+          148.647717,
+          -35.865496
+        ],
+        [
+          148.652179,
+          -35.865404
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.63018,
+          -35.86748
+        ],
+        [
+          148.63236,
+          -35.86809
+        ],
+        [
+          148.63359,
+          -35.86822
+        ],
+        [
+          148.63557,
+          -35.86741
+        ],
+        [
+          148.63651,
+          -35.86886
+        ],
+        [
+          148.63905,
+          -35.86939
+        ],
+        [
+          148.6412,
+          -35.86826
+        ],
+        [
+          148.64235,
+          -35.86662
+        ],
+        [
+          148.64409,
+          -35.86547
+        ],
+        [
+          148.64624,
+          -35.86545
+        ],
+        [
+          148.64872,
+          -35.8653
+        ],
+        [
+          148.65096,
+          -35.86535
+        ],
+        [
+          148.65218,
+          -35.8654
+        ],
+        [
+          148.654969,
+          -35.865137
+        ],
+        [
+          148.657122,
+          -35.864325
+        ],
+        [
+          148.659686,
+          -35.864626
+        ],
+        [
+          148.661868,
+          -35.864659
+        ],
+        [
+          148.663782,
+          -35.863672
+        ],
+        [
+          148.662517,
+          -35.86184
+        ],
+        [
+          148.663049,
+          -35.861004
+        ],
+        [
+          148.665368,
+          -35.861627
+        ],
+        [
+          148.668296,
+          -35.861338
+        ],
+        [
+          148.669415,
+          -35.859009
+        ],
+        [
+          148.669616,
+          -35.858405
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

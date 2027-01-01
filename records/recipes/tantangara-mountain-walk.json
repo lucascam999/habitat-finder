@@ -1,57 +1,156 @@
 {
-    "spotId": "tantangara-mountain-walk",
-    "options": [
-      {
-        "id": "track",
-        "label": "Tantangara Mountain Walk",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.518793,
-            -35.884529
-          ],
-          [
-            148.523142,
-            -35.883171
-          ],
-          [
-            148.524605,
-            -35.883863
-          ],
-          [
-            148.527085,
-            -35.882935
-          ],
-          [
-            148.529274,
-            -35.884807
-          ],
-          [
-            148.532638,
-            -35.88513
-          ],
-          [
-            148.536949,
-            -35.884492
-          ],
-          [
-            148.539273,
-            -35.882949
-          ],
-          [
-            148.540222,
-            -35.881857
-          ],
-          [
-            148.540777,
-            -35.880764
-          ]
+  "spotId": "tantangara-mountain-walk",
+  "options": [
+    {
+      "id": "track",
+      "label": "Tantangara Mountain Walk",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.518793,
+          -35.884529
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.523142,
+          -35.883171
+        ],
+        [
+          148.524605,
+          -35.883863
+        ],
+        [
+          148.527085,
+          -35.882935
+        ],
+        [
+          148.529274,
+          -35.884807
+        ],
+        [
+          148.532638,
+          -35.88513
+        ],
+        [
+          148.536949,
+          -35.884492
+        ],
+        [
+          148.539273,
+          -35.882949
+        ],
+        [
+          148.540222,
+          -35.881857
+        ],
+        [
+          148.540777,
+          -35.880764
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Tantangara Mountain Walk",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.51879,
+          -35.88453
+        ],
+        [
+          148.52314,
+          -35.88317
+        ],
+        [
+          148.52538,
+          -35.88354
+        ],
+        [
+          148.52708,
+          -35.88294
+        ],
+        [
+          148.5287,
+          -35.88481
+        ],
+        [
+          148.53093,
+          -35.88509
+        ],
+        [
+          148.53451,
+          -35.8846
+        ],
+        [
+          148.53695,
+          -35.88449
+        ],
+        [
+          148.53906,
+          -35.8838
+        ],
+        [
+          148.53991,
+          -35.88208
+        ],
+        [
+          148.54078,
+          -35.88076
+        ],
+        [
+          148.542167,
+          -35.879985
+        ],
+        [
+          148.54157,
+          -35.878436
+        ],
+        [
+          148.543027,
+          -35.876707
+        ],
+        [
+          148.545283,
+          -35.876087
+        ],
+        [
+          148.547459,
+          -35.874901
+        ],
+        [
+          148.550833,
+          -35.875571
+        ],
+        [
+          148.553306,
+          -35.875686
+        ],
+        [
+          148.555712,
+          -35.875856
+        ],
+        [
+          148.557738,
+          -35.875016
+        ],
+        [
+          148.559853,
+          -35.875126
+        ],
+        [
+          148.56074,
+          -35.874851
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

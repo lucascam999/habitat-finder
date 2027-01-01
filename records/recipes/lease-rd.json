@@ -1,50 +1,110 @@
 {
-    "spotId": "lease-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Lease Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.706637,
-            -30.948372
-          ],
-          [
-            149.712715,
-            -30.950003
-          ],
-          [
-            149.719186,
-            -30.951739
-          ],
-          [
-            149.72016,
-            -30.951982
-          ],
-          [
-            149.728089,
-            -30.954116
-          ],
-          [
-            149.728085,
-            -30.954127
-          ],
-          [
-            149.727399,
-            -30.955487
-          ],
-          [
-            149.727142,
-            -30.956771
-          ]
+  "spotId": "lease-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Lease Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.706637,
+          -30.948372
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kerringle State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.712715,
+          -30.950003
+        ],
+        [
+          149.719186,
+          -30.951739
+        ],
+        [
+          149.72016,
+          -30.951982
+        ],
+        [
+          149.728089,
+          -30.954116
+        ],
+        [
+          149.728085,
+          -30.954127
+        ],
+        [
+          149.727399,
+          -30.955487
+        ],
+        [
+          149.727142,
+          -30.956771
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kerringle State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.70664,
+          -30.94837
+        ],
+        [
+          149.72809,
+          -30.95412
+        ],
+        [
+          149.72729,
+          -30.95588
+        ],
+        [
+          149.72714,
+          -30.95677
+        ],
+        [
+          149.726354,
+          -30.958677
+        ],
+        [
+          149.725264,
+          -30.960519
+        ],
+        [
+          149.725121,
+          -30.962356
+        ],
+        [
+          149.724398,
+          -30.964415
+        ],
+        [
+          149.723818,
+          -30.966341
+        ],
+        [
+          149.723038,
+          -30.968205
+        ],
+        [
+          149.722499,
+          -30.97029
+        ],
+        [
+          149.722021,
+          -30.971178
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kerringle State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ring-tank-trail",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "bynoes-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "central-bearded-dragon",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "crucifix-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-beaked-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "western-netted-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.532&lng=145.847&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

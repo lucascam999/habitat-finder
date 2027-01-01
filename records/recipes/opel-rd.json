@@ -1,30 +1,78 @@
 {
-    "spotId": "opel-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Opel Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.154992,
-            -30.801828
-          ],
-          [
-            149.155861,
-            -30.800841
-          ],
-          [
-            149.16834,
-            -30.788512
-          ]
+  "spotId": "opel-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Opel Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.154992,
+          -30.801828
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Coomore Creek State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.155861,
+          -30.800841
+        ],
+        [
+          149.16834,
+          -30.788512
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Coomore Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bogans Well Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.15499,
+          -30.80183
+        ],
+        [
+          149.15605,
+          -30.79922
+        ],
+        [
+          149.15786,
+          -30.78925
+        ],
+        [
+          149.16404,
+          -30.78991
+        ],
+        [
+          149.16834,
+          -30.78851
+        ],
+        [
+          149.171196,
+          -30.78741
+        ],
+        [
+          149.172946,
+          -30.786395
+        ],
+        [
+          149.175629,
+          -30.784309
+        ],
+        [
+          149.183255,
+          -30.784348
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Coomore Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

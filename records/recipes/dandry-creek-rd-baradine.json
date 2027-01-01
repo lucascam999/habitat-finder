@@ -1,58 +1,150 @@
 {
-    "spotId": "dandry-creek-rd-baradine",
-    "options": [
-      {
-        "id": "track",
-        "label": "Dandry Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.146026,
-            -30.981664
-          ],
-          [
-            149.150992,
-            -30.981753
-          ],
-          [
-            149.155842,
-            -30.982858
-          ],
-          [
-            149.157222,
-            -30.982947
-          ],
-          [
-            149.158695,
-            -30.98268
-          ],
-          [
-            149.163488,
-            -30.981684
-          ],
-          [
-            149.164857,
-            -30.981545
-          ],
-          [
-            149.166702,
-            -30.981196
-          ],
-          [
-            149.167375,
-            -30.980172
-          ],
-          [
-            149.169719,
-            -30.97859
-          ]
+  "spotId": "dandry-creek-rd-baradine",
+  "options": [
+    {
+      "id": "track",
+      "label": "Dandry Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.146026,
+          -30.981664
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.150992,
+          -30.981753
+        ],
+        [
+          149.155842,
+          -30.982858
+        ],
+        [
+          149.157222,
+          -30.982947
+        ],
+        [
+          149.158695,
+          -30.98268
+        ],
+        [
+          149.163488,
+          -30.981684
+        ],
+        [
+          149.164857,
+          -30.981545
+        ],
+        [
+          149.166702,
+          -30.981196
+        ],
+        [
+          149.167375,
+          -30.980172
+        ],
+        [
+          149.169719,
+          -30.97859
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Dandry Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.14603,
+          -30.98166
+        ],
+        [
+          149.14999,
+          -30.9816
+        ],
+        [
+          149.15435,
+          -30.98266
+        ],
+        [
+          149.15722,
+          -30.98295
+        ],
+        [
+          149.15945,
+          -30.98255
+        ],
+        [
+          149.16248,
+          -30.98176
+        ],
+        [
+          149.16606,
+          -30.9814
+        ],
+        [
+          149.16762,
+          -30.97938
+        ],
+        [
+          149.16972,
+          -30.97859
+        ],
+        [
+          149.171958,
+          -30.978302
+        ],
+        [
+          149.174604,
+          -30.978421
+        ],
+        [
+          149.177215,
+          -30.978849
+        ],
+        [
+          149.179519,
+          -30.978722
+        ],
+        [
+          149.181972,
+          -30.979993
+        ],
+        [
+          149.184432,
+          -30.980619
+        ],
+        [
+          149.186521,
+          -30.981773
+        ],
+        [
+          149.189247,
+          -30.982838
+        ],
+        [
+          149.191939,
+          -30.98424
+        ],
+        [
+          149.193355,
+          -30.985653
+        ],
+        [
+          149.193738,
+          -30.987294
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

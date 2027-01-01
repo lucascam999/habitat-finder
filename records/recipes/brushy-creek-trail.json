@@ -1,62 +1,166 @@
 {
-    "spotId": "brushy-creek-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Brushy Creek Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.375542,
-            -32.229495
-          ],
-          [
-            152.373999,
-            -32.229678
-          ],
-          [
-            152.365957,
-            -32.231511
-          ],
-          [
-            152.36436,
-            -32.231748
-          ],
-          [
-            152.361175,
-            -32.231124
-          ],
-          [
-            152.359559,
-            -32.230729
-          ],
-          [
-            152.358327,
-            -32.231243
-          ],
-          [
-            152.357397,
-            -32.232291
-          ],
-          [
-            152.356207,
-            -32.233151
-          ],
-          [
-            152.355147,
-            -32.233818
-          ],
-          [
-            152.351734,
-            -32.232859
-          ]
+  "spotId": "brushy-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Brushy Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.375542,
+          -32.229495
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bachelor State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.373999,
+          -32.229678
+        ],
+        [
+          152.365957,
+          -32.231511
+        ],
+        [
+          152.36436,
+          -32.231748
+        ],
+        [
+          152.361175,
+          -32.231124
+        ],
+        [
+          152.359559,
+          -32.230729
+        ],
+        [
+          152.358327,
+          -32.231243
+        ],
+        [
+          152.357397,
+          -32.232291
+        ],
+        [
+          152.356207,
+          -32.233151
+        ],
+        [
+          152.355147,
+          -32.233818
+        ],
+        [
+          152.351734,
+          -32.232859
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bachelor State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Mitchell's Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.37554,
+          -32.2295
+        ],
+        [
+          152.37129,
+          -32.23022
+        ],
+        [
+          152.36895,
+          -32.23093
+        ],
+        [
+          152.36596,
+          -32.23151
+        ],
+        [
+          152.36383,
+          -32.23178
+        ],
+        [
+          152.36075,
+          -32.23101
+        ],
+        [
+          152.35862,
+          -32.23074
+        ],
+        [
+          152.35684,
+          -32.23259
+        ],
+        [
+          152.35515,
+          -32.23382
+        ],
+        [
+          152.35289,
+          -32.23305
+        ],
+        [
+          152.35173,
+          -32.23286
+        ],
+        [
+          152.349679,
+          -32.233395
+        ],
+        [
+          152.348531,
+          -32.234811
+        ],
+        [
+          152.349641,
+          -32.236331
+        ],
+        [
+          152.351323,
+          -32.237429
+        ],
+        [
+          152.352733,
+          -32.239411
+        ],
+        [
+          152.353527,
+          -32.241055
+        ],
+        [
+          152.354274,
+          -32.242959
+        ],
+        [
+          152.355908,
+          -32.244199
+        ],
+        [
+          152.357078,
+          -32.245239
+        ],
+        [
+          152.354655,
+          -32.245643
+        ],
+        [
+          152.353662,
+          -32.244404
+        ],
+        [
+          152.351023,
+          -32.244122
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bachelor State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

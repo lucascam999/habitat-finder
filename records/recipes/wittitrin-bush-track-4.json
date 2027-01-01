@@ -1,73 +1,181 @@
 {
-    "spotId": "wittitrin-bush-track-4",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Boonanghi Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.63843,
-            -31.0734
-          ],
-          [
-            152.64,
-            -31.07278
-          ],
-          [
-            152.64151,
-            -31.07207
-          ],
-          [
-            152.64284,
-            -31.07089
-          ],
-          [
-            152.6439,
-            -31.06976
-          ],
-          [
-            152.64602,
-            -31.07004
-          ],
-          [
-            152.64759,
-            -31.07048
-          ],
-          [
-            152.64915,
-            -31.0697
-          ],
-          [
-            152.64955,
-            -31.06837
-          ],
-          [
-            152.65158,
-            -31.06815
-          ],
-          [
-            152.65224,
-            -31.06736
-          ],
-          [
-            152.65066,
-            -31.0661
-          ],
-          [
-            152.64914,
-            -31.06494
-          ],
-          [
-            152.64807,
-            -31.06447
-          ]
+  "spotId": "wittitrin-bush-track-4",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Boonanghi Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.63843,
+          -31.0734
         ],
-        "return": "same-way",
-        "allowOffBushland": "The track is in Boonanghi State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.64,
+          -31.07278
+        ],
+        [
+          152.64151,
+          -31.07207
+        ],
+        [
+          152.64284,
+          -31.07089
+        ],
+        [
+          152.6439,
+          -31.06976
+        ],
+        [
+          152.64602,
+          -31.07004
+        ],
+        [
+          152.64759,
+          -31.07048
+        ],
+        [
+          152.64915,
+          -31.0697
+        ],
+        [
+          152.64955,
+          -31.06837
+        ],
+        [
+          152.65158,
+          -31.06815
+        ],
+        [
+          152.65224,
+          -31.06736
+        ],
+        [
+          152.65066,
+          -31.0661
+        ],
+        [
+          152.64914,
+          -31.06494
+        ],
+        [
+          152.64807,
+          -31.06447
+        ]
+      ],
+      "return": "same-way",
+      "allowOffBushland": "The track is in Boonanghi State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.63845,
+          -31.07339
+        ],
+        [
+          152.64025,
+          -31.07284
+        ],
+        [
+          152.64162,
+          -31.07155
+        ],
+        [
+          152.64275,
+          -31.0703
+        ],
+        [
+          152.6447,
+          -31.06986
+        ],
+        [
+          152.64679,
+          -31.07065
+        ],
+        [
+          152.64903,
+          -31.07012
+        ],
+        [
+          152.64995,
+          -31.06833
+        ],
+        [
+          152.65208,
+          -31.06813
+        ],
+        [
+          152.65152,
+          -31.0668
+        ],
+        [
+          152.64942,
+          -31.06507
+        ],
+        [
+          152.64807,
+          -31.06447
+        ],
+        [
+          152.646012,
+          -31.063474
+        ],
+        [
+          152.6437,
+          -31.063007
+        ],
+        [
+          152.641554,
+          -31.061643
+        ],
+        [
+          152.64069,
+          -31.060042
+        ],
+        [
+          152.639039,
+          -31.058765
+        ],
+        [
+          152.637086,
+          -31.058007
+        ],
+        [
+          152.635314,
+          -31.056817
+        ],
+        [
+          152.632646,
+          -31.055298
+        ],
+        [
+          152.630631,
+          -31.054887
+        ],
+        [
+          152.629114,
+          -31.053676
+        ],
+        [
+          152.627162,
+          -31.053032
+        ],
+        [
+          152.626495,
+          -31.052447
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Boonanghi State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

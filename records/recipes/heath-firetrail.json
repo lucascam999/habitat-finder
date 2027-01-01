@@ -1,0 +1,30 @@
+{
+ "spotId": "heath-firetrail",
+ "options": [
+  {
+   "id": "track",
+   "label": "Heath Firetrail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through heath, swampy ground and creeks and wet forest, then back the same way.",
+   "waypoints": [
+    [
+     153.221121,
+     -29.984418
+    ],
+    [
+     153.227812,
+     -29.989362
+    ],
+    [
+     153.229713,
+     -29.984701
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The public land map leaves out a short piece of this trail. The NSW land map shows no private lot here, only road or Crown land."
+  }
+ ],
+ "noBestHabitat": true
+}

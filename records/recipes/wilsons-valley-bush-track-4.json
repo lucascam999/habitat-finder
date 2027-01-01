@@ -1,49 +1,136 @@
 {
-    "spotId": "wilsons-valley-bush-track-4",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Guthega Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            148.453428,
-            -36.335306
-          ],
-          [
-            148.453062,
-            -36.33663
-          ],
-          [
-            148.451661,
-            -36.340133
-          ],
-          [
-            148.450749,
-            -36.339484
-          ],
-          [
-            148.44911,
-            -36.338781
-          ],
-          [
-            148.44759,
-            -36.338419
-          ],
-          [
-            148.441615,
-            -36.344584
-          ],
-          [
-            148.437293,
-            -36.347714
-          ]
+  "spotId": "wilsons-valley-bush-track-4",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Guthega Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          148.453428,
+          -36.335306
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.453062,
+          -36.33663
+        ],
+        [
+          148.451661,
+          -36.340133
+        ],
+        [
+          148.450749,
+          -36.339484
+        ],
+        [
+          148.44911,
+          -36.338781
+        ],
+        [
+          148.44759,
+          -36.338419
+        ],
+        [
+          148.441615,
+          -36.344584
+        ],
+        [
+          148.437293,
+          -36.347714
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.45343,
+          -36.33531
+        ],
+        [
+          148.45282,
+          -36.33719
+        ],
+        [
+          148.45194,
+          -36.33965
+        ],
+        [
+          148.45075,
+          -36.33948
+        ],
+        [
+          148.44759,
+          -36.33842
+        ],
+        [
+          148.4459,
+          -36.33977
+        ],
+        [
+          148.4439,
+          -36.34188
+        ],
+        [
+          148.44217,
+          -36.34378
+        ],
+        [
+          148.44049,
+          -36.34489
+        ],
+        [
+          148.43946,
+          -36.3466
+        ],
+        [
+          148.43729,
+          -36.34771
+        ],
+        [
+          148.4349,
+          -36.34831
+        ],
+        [
+          148.433525,
+          -36.349715
+        ],
+        [
+          148.430942,
+          -36.350165
+        ],
+        [
+          148.427326,
+          -36.350929
+        ],
+        [
+          148.424399,
+          -36.351194
+        ],
+        [
+          148.422462,
+          -36.350727
+        ],
+        [
+          148.420518,
+          -36.350152
+        ],
+        [
+          148.419684,
+          -36.349381
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,34 +1,106 @@
 {
-    "spotId": "gibber-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Gibber Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            149.098961,
-            -31.062109
-          ],
-          [
-            149.103106,
-            -31.077119
-          ],
-          [
-            149.107982,
-            -31.077255
-          ],
-          [
-            149.111244,
-            -31.07738
-          ]
+  "spotId": "gibber-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Gibber Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.098961,
+          -31.062109
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.103106,
+          -31.077119
+        ],
+        [
+          149.107982,
+          -31.077255
+        ],
+        [
+          149.111244,
+          -31.07738
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Allens Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.09896,
+          -31.06211
+        ],
+        [
+          149.10105,
+          -31.06986
+        ],
+        [
+          149.10277,
+          -31.07612
+        ],
+        [
+          149.10881,
+          -31.0773
+        ],
+        [
+          149.11124,
+          -31.07738
+        ],
+        [
+          149.115865,
+          -31.078329
+        ],
+        [
+          149.118277,
+          -31.078641
+        ],
+        [
+          149.121207,
+          -31.07903
+        ],
+        [
+          149.123393,
+          -31.079404
+        ],
+        [
+          149.126533,
+          -31.079952
+        ],
+        [
+          149.129763,
+          -31.080617
+        ],
+        [
+          149.132563,
+          -31.080964
+        ],
+        [
+          149.135315,
+          -31.081172
+        ],
+        [
+          149.137946,
+          -31.081498
+        ],
+        [
+          149.139046,
+          -31.081664
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wittenbra State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

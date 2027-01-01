@@ -1,0 +1,29 @@
+{
+  "id": "ginghet-nature-reserve",
+  "name": "Ginghet Nature Reserve",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Ginghet Nature Reserve",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road and keep trails and gates clear."
+  },
+  "notes": "National Parks gives no opening hours for Ginghet Nature Reserve. Check the park alerts the same day.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ginghet-nature-reserve/visitor-info",
+      "title": "NPWS: Ginghet Nature Reserve visitor info",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  ]
+}

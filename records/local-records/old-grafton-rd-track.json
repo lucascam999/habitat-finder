@@ -1,0 +1,29 @@
+{
+  "id": "old-grafton-rd-track",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 13,
+  "species": [
+    {
+      "id": "eastern-stony-creek-frog",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "glandular-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "granite-leaf-tailed-gecko",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "red-backed-toadlet",
+      "allTime": 2,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-29.677&lng=152.059&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

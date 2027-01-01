@@ -1,38 +1,134 @@
 {
-    "spotId": "styx-river-forest-track-jeogla",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Kempsey Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.193938,
-            -30.625158
-          ],
-          [
-            152.191358,
-            -30.630179
-          ],
-          [
-            152.188279,
-            -30.63912
-          ],
-          [
-            152.187249,
-            -30.640191
-          ],
-          [
-            152.184932,
-            -30.643883
-          ]
+  "spotId": "styx-river-forest-track-jeogla",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Kempsey Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.193938,
+          -30.625158
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.191358,
+          -30.630179
+        ],
+        [
+          152.188279,
+          -30.63912
+        ],
+        [
+          152.187249,
+          -30.640191
+        ],
+        [
+          152.184932,
+          -30.643883
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.19394,
+          -30.62516
+        ],
+        [
+          152.19304,
+          -30.62681
+        ],
+        [
+          152.19201,
+          -30.62872
+        ],
+        [
+          152.19108,
+          -30.6311
+        ],
+        [
+          152.19128,
+          -30.63316
+        ],
+        [
+          152.19231,
+          -30.63468
+        ],
+        [
+          152.19145,
+          -30.63725
+        ],
+        [
+          152.18933,
+          -30.63869
+        ],
+        [
+          152.18725,
+          -30.64019
+        ],
+        [
+          152.18575,
+          -30.64244
+        ],
+        [
+          152.18493,
+          -30.64388
+        ],
+        [
+          152.182657,
+          -30.644935
+        ],
+        [
+          152.181498,
+          -30.646597
+        ],
+        [
+          152.180619,
+          -30.648092
+        ],
+        [
+          152.181584,
+          -30.64979
+        ],
+        [
+          152.180962,
+          -30.651784
+        ],
+        [
+          152.179782,
+          -30.654036
+        ],
+        [
+          152.178494,
+          -30.655531
+        ],
+        [
+          152.176472,
+          -30.656085
+        ],
+        [
+          152.174326,
+          -30.656583
+        ],
+        [
+          152.172803,
+          -30.657303
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

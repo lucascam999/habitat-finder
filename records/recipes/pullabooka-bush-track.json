@@ -1,90 +1,178 @@
 {
-    "spotId": "pullabooka-bush-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Deaths Lane",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            147.824186,
-            -33.79023
-          ],
-          [
-            147.823255,
-            -33.790062
-          ],
-          [
-            147.82197,
-            -33.78991
-          ],
-          [
-            147.820004,
-            -33.78967
-          ],
-          [
-            147.817335,
-            -33.789324
-          ],
-          [
-            147.816187,
-            -33.789205
-          ],
-          [
-            147.815077,
-            -33.789052
-          ],
-          [
-            147.813476,
-            -33.788854
-          ],
-          [
-            147.811486,
-            -33.788599
-          ],
-          [
-            147.810912,
-            -33.788372
-          ],
-          [
-            147.810812,
-            -33.787035
-          ],
-          [
-            147.81082,
-            -33.785759
-          ],
-          [
-            147.810598,
-            -33.784467
-          ],
-          [
-            147.811075,
-            -33.783145
-          ],
-          [
-            147.811274,
-            -33.78179
-          ],
-          [
-            147.811303,
-            -33.780732
-          ],
-          [
-            147.811459,
-            -33.779326
-          ],
-          [
-            147.811641,
-            -33.778019
-          ]
+  "spotId": "pullabooka-bush-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Deaths Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          147.824186,
+          -33.79023
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pullabooka State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.823255,
+          -33.790062
+        ],
+        [
+          147.82197,
+          -33.78991
+        ],
+        [
+          147.820004,
+          -33.78967
+        ],
+        [
+          147.817335,
+          -33.789324
+        ],
+        [
+          147.816187,
+          -33.789205
+        ],
+        [
+          147.815077,
+          -33.789052
+        ],
+        [
+          147.813476,
+          -33.788854
+        ],
+        [
+          147.811486,
+          -33.788599
+        ],
+        [
+          147.810912,
+          -33.788372
+        ],
+        [
+          147.810812,
+          -33.787035
+        ],
+        [
+          147.81082,
+          -33.785759
+        ],
+        [
+          147.810598,
+          -33.784467
+        ],
+        [
+          147.811075,
+          -33.783145
+        ],
+        [
+          147.811274,
+          -33.78179
+        ],
+        [
+          147.811303,
+          -33.780732
+        ],
+        [
+          147.811459,
+          -33.779326
+        ],
+        [
+          147.811641,
+          -33.778019
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pullabooka State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.82419,
+          -33.79023
+        ],
+        [
+          147.81508,
+          -33.78905
+        ],
+        [
+          147.81149,
+          -33.7886
+        ],
+        [
+          147.81066,
+          -33.78748
+        ],
+        [
+          147.81073,
+          -33.78513
+        ],
+        [
+          147.81117,
+          -33.78297
+        ],
+        [
+          147.81143,
+          -33.7801
+        ],
+        [
+          147.81164,
+          -33.77802
+        ],
+        [
+          147.812046,
+          -33.776129
+        ],
+        [
+          147.81222,
+          -33.774091
+        ],
+        [
+          147.81206,
+          -33.772182
+        ],
+        [
+          147.811874,
+          -33.770225
+        ],
+        [
+          147.811716,
+          -33.768323
+        ],
+        [
+          147.811303,
+          -33.766153
+        ],
+        [
+          147.810625,
+          -33.763696
+        ],
+        [
+          147.808586,
+          -33.763172
+        ],
+        [
+          147.80651,
+          -33.76255
+        ],
+        [
+          147.803975,
+          -33.762414
+        ],
+        [
+          147.802226,
+          -33.76131
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pullabooka State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

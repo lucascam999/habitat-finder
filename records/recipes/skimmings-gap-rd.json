@@ -1,66 +1,166 @@
 {
- "spotId": "skimmings-gap-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Skimmings Gap Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.772103,
-     -32.275927
-    ],
-    [
-     151.77159,
-     -32.273504
-    ],
-    [
-     151.771667,
-     -32.270934
-    ],
-    [
-     151.77285,
-     -32.268528
-    ],
-    [
-     151.77232,
-     -32.266104
-    ],
-    [
-     151.772443,
-     -32.264709
-    ],
-    [
-     151.7739,
-     -32.262341
-    ],
-    [
-     151.773988,
-     -32.26131
-    ],
-    [
-     151.77439,
-     -32.259812
-    ],
-    [
-     151.773922,
-     -32.25776
-    ],
-    [
-     151.774828,
-     -32.256875
-    ],
-    [
-     151.774329,
-     -32.256158
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "skimmings-gap-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Skimmings Gap Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.772103,
+          -32.275927
+        ],
+        [
+          151.77159,
+          -32.273504
+        ],
+        [
+          151.771667,
+          -32.270934
+        ],
+        [
+          151.77285,
+          -32.268528
+        ],
+        [
+          151.77232,
+          -32.266104
+        ],
+        [
+          151.772443,
+          -32.264709
+        ],
+        [
+          151.7739,
+          -32.262341
+        ],
+        [
+          151.773988,
+          -32.26131
+        ],
+        [
+          151.77439,
+          -32.259812
+        ],
+        [
+          151.773922,
+          -32.25776
+        ],
+        [
+          151.774828,
+          -32.256875
+        ],
+        [
+          151.774329,
+          -32.256158
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Frying Pan Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.7721,
+          -32.27593
+        ],
+        [
+          151.77177,
+          -32.27266
+        ],
+        [
+          151.77172,
+          -32.27045
+        ],
+        [
+          151.77282,
+          -32.26886
+        ],
+        [
+          151.77218,
+          -32.26698
+        ],
+        [
+          151.77235,
+          -32.26479
+        ],
+        [
+          151.77336,
+          -32.26326
+        ],
+        [
+          151.77414,
+          -32.26097
+        ],
+        [
+          151.77496,
+          -32.25914
+        ],
+        [
+          151.77375,
+          -32.25745
+        ],
+        [
+          151.7745,
+          -32.25627
+        ],
+        [
+          151.774552,
+          -32.25417
+        ],
+        [
+          151.774298,
+          -32.252284
+        ],
+        [
+          151.775202,
+          -32.250763
+        ],
+        [
+          151.773975,
+          -32.248987
+        ],
+        [
+          151.773546,
+          -32.246955
+        ],
+        [
+          151.771526,
+          -32.246495
+        ],
+        [
+          151.769455,
+          -32.24616
+        ],
+        [
+          151.768287,
+          -32.244428
+        ],
+        [
+          151.767613,
+          -32.242585
+        ],
+        [
+          151.767433,
+          -32.240668
+        ],
+        [
+          151.767326,
+          -32.238939
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

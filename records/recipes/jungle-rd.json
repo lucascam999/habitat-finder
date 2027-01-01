@@ -1,29 +1,88 @@
 {
-    "spotId": "jungle-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Jungle Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.238359,
-            -30.760848
-          ],
-          [
-            149.24817,
-            -30.777987
-          ],
-          [
-            149.248194,
-            -30.779616
-          ]
+  "spotId": "jungle-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Jungle Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.238359,
+          -30.760848
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.24817,
+          -30.777987
+        ],
+        [
+          149.248194,
+          -30.779616
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Jungle Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.23836,
+          -30.76085
+        ],
+        [
+          149.24039,
+          -30.76168
+        ],
+        [
+          149.24261,
+          -30.76489
+        ],
+        [
+          149.24812,
+          -30.77648
+        ],
+        [
+          149.24803,
+          -30.77868
+        ],
+        [
+          149.24819,
+          -30.77962
+        ],
+        [
+          149.249966,
+          -30.783105
+        ],
+        [
+          149.25123,
+          -30.785593
+        ],
+        [
+          149.252274,
+          -30.787184
+        ],
+        [
+          149.254321,
+          -30.789759
+        ],
+        [
+          149.256699,
+          -30.792719
+        ],
+        [
+          149.259977,
+          -30.79683
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

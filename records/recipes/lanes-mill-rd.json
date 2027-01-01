@@ -1,78 +1,178 @@
 {
-    "spotId": "lanes-mill-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Lanes Mill Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.401649,
-            -30.610016
-          ],
-          [
-            149.401714,
-            -30.6087
-          ],
-          [
-            149.402872,
-            -30.607938
-          ],
-          [
-            149.403098,
-            -30.60671
-          ],
-          [
-            149.402947,
-            -30.605464
-          ],
-          [
-            149.403656,
-            -30.604226
-          ],
-          [
-            149.403961,
-            -30.602901
-          ],
-          [
-            149.403779,
-            -30.601534
-          ],
-          [
-            149.402448,
-            -30.599097
-          ],
-          [
-            149.402304,
-            -30.598159
-          ],
-          [
-            149.402674,
-            -30.59676
-          ],
-          [
-            149.402379,
-            -30.595449
-          ],
-          [
-            149.403114,
-            -30.594539
-          ],
-          [
-            149.401821,
-            -30.590628
-          ],
-          [
-            149.401204,
-            -30.589506
-          ]
+  "spotId": "lanes-mill-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Lanes Mill Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.401649,
+          -30.610016
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.401714,
+          -30.6087
+        ],
+        [
+          149.402872,
+          -30.607938
+        ],
+        [
+          149.403098,
+          -30.60671
+        ],
+        [
+          149.402947,
+          -30.605464
+        ],
+        [
+          149.403656,
+          -30.604226
+        ],
+        [
+          149.403961,
+          -30.602901
+        ],
+        [
+          149.403779,
+          -30.601534
+        ],
+        [
+          149.402448,
+          -30.599097
+        ],
+        [
+          149.402304,
+          -30.598159
+        ],
+        [
+          149.402674,
+          -30.59676
+        ],
+        [
+          149.402379,
+          -30.595449
+        ],
+        [
+          149.403114,
+          -30.594539
+        ],
+        [
+          149.401821,
+          -30.590628
+        ],
+        [
+          149.401204,
+          -30.589506
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Jack Scott Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.40165,
+          -30.61002
+        ],
+        [
+          149.40308,
+          -30.6078
+        ],
+        [
+          149.40289,
+          -30.60567
+        ],
+        [
+          149.40375,
+          -30.60399
+        ],
+        [
+          149.40394,
+          -30.60196
+        ],
+        [
+          149.40296,
+          -30.60033
+        ],
+        [
+          149.4023,
+          -30.59816
+        ],
+        [
+          149.40267,
+          -30.59627
+        ],
+        [
+          149.40326,
+          -30.59422
+        ],
+        [
+          149.40218,
+          -30.59108
+        ],
+        [
+          149.4012,
+          -30.58951
+        ],
+        [
+          149.399192,
+          -30.588383
+        ],
+        [
+          149.396998,
+          -30.587557
+        ],
+        [
+          149.395303,
+          -30.585964
+        ],
+        [
+          149.393662,
+          -30.584689
+        ],
+        [
+          149.392954,
+          -30.582943
+        ],
+        [
+          149.391376,
+          -30.581424
+        ],
+        [
+          149.3915,
+          -30.579452
+        ],
+        [
+          149.392202,
+          -30.577725
+        ],
+        [
+          149.394053,
+          -30.576713
+        ],
+        [
+          149.395561,
+          -30.575374
+        ],
+        [
+          149.397894,
+          -30.574423
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

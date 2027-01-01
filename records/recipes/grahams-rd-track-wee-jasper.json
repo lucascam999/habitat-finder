@@ -1,90 +1,190 @@
 {
-    "spotId": "grahams-rd-track-wee-jasper",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Grahams Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.565918,
-            -35.096509
-          ],
-          [
-            148.56642,
-            -35.097615
-          ],
-          [
-            148.567171,
-            -35.099134
-          ],
-          [
-            148.567504,
-            -35.100178
-          ],
-          [
-            148.567944,
-            -35.101249
-          ],
-          [
-            148.567986,
-            -35.102408
-          ],
-          [
-            148.5676,
-            -35.103584
-          ],
-          [
-            148.568319,
-            -35.105068
-          ],
-          [
-            148.568973,
-            -35.106296
-          ],
-          [
-            148.569692,
-            -35.107174
-          ],
-          [
-            148.570518,
-            -35.108289
-          ],
-          [
-            148.570046,
-            -35.109202
-          ],
-          [
-            148.569596,
-            -35.11036
-          ],
-          [
-            148.568373,
-            -35.111896
-          ],
-          [
-            148.56862,
-            -35.112905
-          ],
-          [
-            148.568255,
-            -35.114125
-          ],
-          [
-            148.567536,
-            -35.11538
-          ],
-          [
-            148.567171,
-            -35.116512
-          ]
+  "spotId": "grahams-rd-track-wee-jasper",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Grahams Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.565918,
+          -35.096509
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wee Jasper State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.56642,
+          -35.097615
+        ],
+        [
+          148.567171,
+          -35.099134
+        ],
+        [
+          148.567504,
+          -35.100178
+        ],
+        [
+          148.567944,
+          -35.101249
+        ],
+        [
+          148.567986,
+          -35.102408
+        ],
+        [
+          148.5676,
+          -35.103584
+        ],
+        [
+          148.568319,
+          -35.105068
+        ],
+        [
+          148.568973,
+          -35.106296
+        ],
+        [
+          148.569692,
+          -35.107174
+        ],
+        [
+          148.570518,
+          -35.108289
+        ],
+        [
+          148.570046,
+          -35.109202
+        ],
+        [
+          148.569596,
+          -35.11036
+        ],
+        [
+          148.568373,
+          -35.111896
+        ],
+        [
+          148.56862,
+          -35.112905
+        ],
+        [
+          148.568255,
+          -35.114125
+        ],
+        [
+          148.567536,
+          -35.11538
+        ],
+        [
+          148.567171,
+          -35.116512
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wee Jasper State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.56592,
+          -35.09651
+        ],
+        [
+          148.56676,
+          -35.09825
+        ],
+        [
+          148.5675,
+          -35.10018
+        ],
+        [
+          148.56821,
+          -35.10183
+        ],
+        [
+          148.5676,
+          -35.10358
+        ],
+        [
+          148.5687,
+          -35.10601
+        ],
+        [
+          148.5704,
+          -35.10752
+        ],
+        [
+          148.57005,
+          -35.1092
+        ],
+        [
+          148.56938,
+          -35.11105
+        ],
+        [
+          148.56862,
+          -35.1129
+        ],
+        [
+          148.56782,
+          -35.11505
+        ],
+        [
+          148.56717,
+          -35.11651
+        ],
+        [
+          148.566581,
+          -35.118153
+        ],
+        [
+          148.566254,
+          -35.119904
+        ],
+        [
+          148.56553,
+          -35.122708
+        ],
+        [
+          148.564317,
+          -35.124928
+        ],
+        [
+          148.564789,
+          -35.127438
+        ],
+        [
+          148.564312,
+          -35.129364
+        ],
+        [
+          148.562129,
+          -35.132439
+        ],
+        [
+          148.562086,
+          -35.134229
+        ],
+        [
+          148.563309,
+          -35.136195
+        ],
+        [
+          148.563952,
+          -35.139757
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wee Jasper State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

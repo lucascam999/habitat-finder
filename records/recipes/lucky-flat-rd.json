@@ -1,86 +1,170 @@
 {
-    "spotId": "lucky-flat-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Lucky Flat Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.524094,
-            -30.644548
-          ],
-          [
-            149.524843,
-            -30.64592
-          ],
-          [
-            149.525392,
-            -30.646997
-          ],
-          [
-            149.526178,
-            -30.648496
-          ],
-          [
-            149.526895,
-            -30.649496
-          ],
-          [
-            149.528443,
-            -30.650292
-          ],
-          [
-            149.529692,
-            -30.651166
-          ],
-          [
-            149.53063,
-            -30.651955
-          ],
-          [
-            149.532086,
-            -30.652112
-          ],
-          [
-            149.533719,
-            -30.652907
-          ],
-          [
-            149.53498,
-            -30.653502
-          ],
-          [
-            149.536521,
-            -30.654001
-          ],
-          [
-            149.538283,
-            -30.654329
-          ],
-          [
-            149.53948,
-            -30.655059
-          ],
-          [
-            149.540469,
-            -30.656074
-          ],
-          [
-            149.541445,
-            -30.657199
-          ],
-          [
-            149.542655,
-            -30.658342
-          ]
+  "spotId": "lucky-flat-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Lucky Flat Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.524094,
+          -30.644548
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.524843,
+          -30.64592
+        ],
+        [
+          149.525392,
+          -30.646997
+        ],
+        [
+          149.526178,
+          -30.648496
+        ],
+        [
+          149.526895,
+          -30.649496
+        ],
+        [
+          149.528443,
+          -30.650292
+        ],
+        [
+          149.529692,
+          -30.651166
+        ],
+        [
+          149.53063,
+          -30.651955
+        ],
+        [
+          149.532086,
+          -30.652112
+        ],
+        [
+          149.533719,
+          -30.652907
+        ],
+        [
+          149.53498,
+          -30.653502
+        ],
+        [
+          149.536521,
+          -30.654001
+        ],
+        [
+          149.538283,
+          -30.654329
+        ],
+        [
+          149.53948,
+          -30.655059
+        ],
+        [
+          149.540469,
+          -30.656074
+        ],
+        [
+          149.541445,
+          -30.657199
+        ],
+        [
+          149.542655,
+          -30.658342
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Lucky Flat Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.52416,
+          -30.64459
+        ],
+        [
+          149.52515,
+          -30.64657
+        ],
+        [
+          149.52618,
+          -30.6485
+        ],
+        [
+          149.52764,
+          -30.64984
+        ],
+        [
+          149.52979,
+          -30.65127
+        ],
+        [
+          149.53187,
+          -30.65206
+        ],
+        [
+          149.53448,
+          -30.65335
+        ],
+        [
+          149.53671,
+          -30.65409
+        ],
+        [
+          149.53914,
+          -30.65477
+        ],
+        [
+          149.54145,
+          -30.6572
+        ],
+        [
+          149.54265,
+          -30.65834
+        ],
+        [
+          149.543954,
+          -30.659925
+        ],
+        [
+          149.544987,
+          -30.661091
+        ],
+        [
+          149.546557,
+          -30.662452
+        ],
+        [
+          149.547814,
+          -30.663896
+        ],
+        [
+          149.54895,
+          -30.665743
+        ],
+        [
+          149.55001,
+          -30.667358
+        ],
+        [
+          149.550868,
+          -30.667799
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
