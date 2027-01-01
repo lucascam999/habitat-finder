@@ -1,0 +1,50 @@
+{
+    "spotId": "main-range-rd-track-rossi",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Main Range Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            149.514604,
+            -35.523345
+          ],
+          [
+            149.516033,
+            -35.522746
+          ],
+          [
+            149.516976,
+            -35.521608
+          ],
+          [
+            149.518257,
+            -35.520618
+          ],
+          [
+            149.519114,
+            -35.520844
+          ],
+          [
+            149.520317,
+            -35.520907
+          ],
+          [
+            149.521437,
+            -35.520062
+          ],
+          [
+            149.522165,
+            -35.519096
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Tallaganda State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,30 @@
+{
+    "spotId": "swans-crossing-bush-track-6",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Kerewong Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.586638,
+            -31.603692
+          ],
+          [
+            152.590589,
+            -31.608227
+          ],
+          [
+            152.590668,
+            -31.608387
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Kerewong State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
