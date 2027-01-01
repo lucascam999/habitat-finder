@@ -1,0 +1,46 @@
+{
+    "spotId": "farm-st-track-speers-point",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Farm Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.63173,
+            -32.96544
+          ],
+          [
+            151.63226,
+            -32.96627
+          ],
+          [
+            151.63291,
+            -32.96775
+          ],
+          [
+            151.63293,
+            -32.96823
+          ],
+          [
+            151.63331,
+            -32.96645
+          ],
+          [
+            151.63428,
+            -32.96479
+          ],
+          [
+            151.63464,
+            -32.96377
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

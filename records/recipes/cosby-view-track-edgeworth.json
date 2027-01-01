@@ -1,0 +1,38 @@
+{
+    "spotId": "cosby-view-track-edgeworth",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Cosby View",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.59446,
+            -32.92396
+          ],
+          [
+            151.5925,
+            -32.92415
+          ],
+          [
+            151.59134,
+            -32.92342
+          ],
+          [
+            151.59133,
+            -32.92387
+          ],
+          [
+            151.59176,
+            -32.9236
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

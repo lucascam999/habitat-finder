@@ -1,0 +1,38 @@
+{
+    "spotId": "murray-st-track-jewells",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Murray Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.68549,
+            -33.00521
+          ],
+          [
+            151.6869,
+            -33.00405
+          ],
+          [
+            151.68843,
+            -33.00337
+          ],
+          [
+            151.68795,
+            -33.00234
+          ],
+          [
+            151.68798,
+            -33.00171
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

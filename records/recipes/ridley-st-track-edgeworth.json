@@ -1,0 +1,38 @@
+{
+    "spotId": "ridley-st-track-edgeworth",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Ridley Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, dry forest and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.61253,
+            -32.93063
+          ],
+          [
+            151.6109,
+            -32.93135
+          ],
+          [
+            151.60926,
+            -32.93153
+          ],
+          [
+            151.60726,
+            -32.93079
+          ],
+          [
+            151.60576,
+            -32.92998
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,134 @@
+{
+    "spotId": "kanangra-st-track-warners-bay",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Kanangra Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.64546,
+            -32.9585
+          ],
+          [
+            151.64617,
+            -32.95694
+          ],
+          [
+            151.64481,
+            -32.95582
+          ],
+          [
+            151.64309,
+            -32.95531
+          ],
+          [
+            151.64119,
+            -32.95506
+          ],
+          [
+            151.6396,
+            -32.95563
+          ],
+          [
+            151.63752,
+            -32.95551
+          ],
+          [
+            151.63552,
+            -32.95521
+          ],
+          [
+            151.63374,
+            -32.95434
+          ],
+          [
+            151.63328,
+            -32.95348
+          ],
+          [
+            151.63521,
+            -32.95367
+          ],
+          [
+            151.63664,
+            -32.95317
+          ],
+          [
+            151.63667,
+            -32.95236
+          ],
+          [
+            151.63743,
+            -32.95312
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      },
+      {
+        "id": "further",
+        "label": "Further along the track",
+        "mode": "walk",
+        "pick": "long",
+        "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+        "waypoints": [
+          [
+            151.64546,
+            -32.9585
+          ],
+          [
+            151.64618,
+            -32.95682
+          ],
+          [
+            151.64415,
+            -32.95528
+          ],
+          [
+            151.64126,
+            -32.95502
+          ],
+          [
+            151.63875,
+            -32.95562
+          ],
+          [
+            151.63614,
+            -32.95516
+          ],
+          [
+            151.634563,
+            -32.95613
+          ],
+          [
+            151.632229,
+            -32.956227
+          ],
+          [
+            151.630459,
+            -32.955151
+          ],
+          [
+            151.631642,
+            -32.955106
+          ],
+          [
+            151.631599,
+            -32.954204
+          ],
+          [
+            151.630901,
+            -32.953797
+          ]
+        ],
+        "source": "osm",
+        "return": "same-way",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

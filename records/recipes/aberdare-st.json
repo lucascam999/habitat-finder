@@ -1,0 +1,30 @@
+{
+    "spotId": "aberdare-st",
+    "options": [
+      {
+        "id": "track",
+        "label": "Aberdare Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.47041,
+            -32.81893
+          ],
+          [
+            151.46848,
+            -32.8188
+          ],
+          [
+            151.46655,
+            -32.81881
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as public recreation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

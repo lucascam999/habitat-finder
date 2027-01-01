@@ -1,0 +1,46 @@
+{
+    "spotId": "defender-close-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Defender Close",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.61207,
+            -32.98589
+          ],
+          [
+            151.61165,
+            -32.98438
+          ],
+          [
+            151.61058,
+            -32.98306
+          ],
+          [
+            151.60883,
+            -32.98304
+          ],
+          [
+            151.60776,
+            -32.98192
+          ],
+          [
+            151.60946,
+            -32.98128
+          ],
+          [
+            151.60995,
+            -32.98085
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

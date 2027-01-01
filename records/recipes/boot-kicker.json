@@ -1,0 +1,30 @@
+{
+    "spotId": "boot-kicker",
+    "options": [
+      {
+        "id": "track",
+        "label": "Boot Kicker",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.63371,
+            -32.92477
+          ],
+          [
+            151.63498,
+            -32.92342
+          ],
+          [
+            151.63445,
+            -32.92255
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,38 @@
+{
+    "spotId": "fishermans-drive-track-teralba",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Fishermans Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.59306,
+            -32.971793
+          ],
+          [
+            151.59366,
+            -32.97068
+          ],
+          [
+            151.59528,
+            -32.96936
+          ],
+          [
+            151.59719,
+            -32.96896
+          ],
+          [
+            151.59829,
+            -32.96875
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }
