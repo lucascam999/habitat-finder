@@ -78,6 +78,8 @@ function network(seed, fail = null) {
   return { fetcher, calls };
 }
 
+// Every spot's scores take over a gigabyte, so the scorer itself is only handed
+// back when a test asks for it (keep): two at once is more than Node allows.
 async function load(seed, opts = {}) {
   const net = network(seed, opts.fail);
   const scorer = createScorer(data, { date: DATE, fetcher: net.fetcher, storage: opts.storage ?? memStorage(), now: () => opts.now ?? NOW });
@@ -93,7 +95,7 @@ async function load(seed, opts = {}) {
   });
   const values = scorer.values(data.spots, { origin: null, time: 'night' });
   const order2 = values ? [...values].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id]) => id) : null;
-  return { scorer, snap, order: order2, calls: net.calls };
+  return { ...(opts.keep && { scorer }), scored: scorer.rows.size, unscored: scorer.unscored.size, status: scorer.status(), snap, order: order2, calls: net.calls };
 }
 
 test('one forecast request for every spot, on a stable grid', () => {
@@ -113,7 +115,7 @@ test('every spot has stored records from the daily file', () => {
 
 test('ten loads with slow, out of order requests give identical scores, order and colours', async () => {
   const first = await load(1);
-  assert.equal(first.scorer.rows.size, data.spots.length, 'every spot scored');
+  assert.equal(first.scored, data.spots.length, 'every spot scored');
   const keys = new Set(data.spots.map((s) => gridKey(s.location.lat, s.location.lng)));
   assert.equal(first.calls.filter((u) => u.includes('open-meteo') && !u.includes('models=')).length, Math.ceil(keys.size / CHUNK), 'one forecast request per 100 places, never one per spot');
   assert.equal(first.calls.filter((u) => u.includes('models=')).length, Math.ceil(stormCells(keys).length / CHUNK), 'and one storm check per 100 cells');
@@ -129,8 +131,8 @@ test('a failed forecast scores nothing (never a perfect night); a kept snapshot 
   const storage = memStorage();
   const good = await load(3, { storage });
   const failed = await load(5, { fail: 'forecast' });
-  assert.equal(failed.scorer.rows.size, 0);
-  assert.equal(failed.scorer.unscored.size, data.spots.length);
+  assert.equal(failed.scored, 0);
+  assert.equal(failed.unscored, data.spots.length);
   assert.equal(failed.order, null, 'no ranking from nothing');
   // Next load 90 minutes later: refresh fails, the kept snapshot is used and labelled.
   const later = await load(9, { storage, fail: 'forecast', now: NOW + 90 * 60000 });
@@ -138,7 +140,7 @@ test('a failed forecast scores nothing (never a perfect night); a kept snapshot 
   const gated = new Set(data.spots.filter((s) => s.openHoursOnly).map((s) => s.id));
   const steady = (x) => x.snap.filter((line) => !gated.has(line.split(' ')[0]));
   assert.deepEqual(steady(later), steady(good));
-  assert.equal(later.scorer.status().forecastStale, true);
+  assert.equal(later.status.forecastStale, true);
   // Opened again a few minutes later: no new request at all.
   const soon = await load(11, { storage, now: NOW + 5 * 60000 });
   assert.equal(soon.calls.filter((u) => u.includes('open-meteo')).length, 0);
@@ -150,8 +152,8 @@ test('Open-Meteo down: MET Norway refreshes the hours ahead of the last good for
   const good = await load(3, { storage });
   // Three hours later Open-Meteo fails and MET Norway answers.
   const backup = await load(7, { storage, fail: 'forecast-metno-up', now: NOW + 3 * 3600000 });
-  assert.equal(backup.scorer.rows.size, data.spots.length, 'every spot scored');
-  const st = backup.scorer.status();
+  assert.equal(backup.scored, data.spots.length, 'every spot scored');
+  const st = backup.status;
   assert.equal(st.forecastSource, 'MET Norway');
   assert.match(st.forecastNote, /past rain and temperatures from Open-Meteo/);
   assert.match(st.forecastNote, /gusts estimated/);
@@ -161,7 +163,7 @@ test('Open-Meteo down: MET Norway refreshes the hours ahead of the last good for
   for (const u of cells) assert.match(u, /lat=-?\d+\.\d{1,4}&lon=\d+\.\d{1,4}$/, 'at most 4 decimals');
   // A phone with no earlier Open-Meteo forecast: MET Norway alone has no past rain, so nothing is scored.
   const fresh = await load(9, { fail: 'forecast-metno-up' });
-  assert.equal(fresh.scorer.rows.size, 0);
+  assert.equal(fresh.scored, 0);
 });
 
 test('a spot with no stored records is looked up once; a failed lookup is not scored as zero', async () => {
@@ -178,7 +180,7 @@ for (const [clock, now, dayFits] of [['midday', NOW - 7 * 3600000, true], ['7pm,
   const { DEFAULT_FILTER, candidates, pickSpots, useSpecies } = await import('../../src/spot-filter.js');
   useSpecies(data.species);
   const { kmBetween } = await import('../../src/data.js');
-  const { scorer } = await load(13, { now });
+  const { scorer } = await load(13, { now, keep: true });
   const taxon = new Map(data.species.map((s) => [s.id, s.taxon]));
   const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
   // Brute force: the value of one spot for a filter, worked out on its own.
