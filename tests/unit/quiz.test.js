@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { KNOWN, askAgain, askable, draw, fairPair, learnt, weightOf, photosUrl, usable, wrongNames, QUIZ_KEY, SEEN_KEY } from '../../src/quiz.js';
+import { KNOWN, askAgain, askable, draw, fairPair, learnt, weightOf, photosUrl, usable, wrongNames, readSetup, countKinds, ofKinds, LENGTHS, QUIZ_KEY, SEEN_KEY, SETUP_KEY } from '../../src/quiz.js';
 import { PROFILE_KEYS, looseKeys } from '../../src/account-data.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../../data/${f}.json`, import.meta.url)));
@@ -87,6 +87,37 @@ test('photos from iNaturalist: open licence, agreed name, alive, and no place as
 });
 
 test('photos already shown never hold up logging out', () => {
-  const store = new Map([[SEEN_KEY, '[1]'], [QUIZ_KEY, '{}']]);
+  const store = new Map([[SEEN_KEY, '[1]'], [QUIZ_KEY, '{}'], [SETUP_KEY, '{}']]);
   assert.deepEqual(looseKeys({ length: store.size, key: (i) => [...store.keys()][i], getItem: (k) => store.get(k) }), []);
+});
+
+test('the choices before a quiz are kept, and anything unreadable goes back to the usual', () => {
+  const kept = (v) => readSetup({ getItem: () => v });
+  const usual = { area: 'near', km: null, region: null, state: null, kinds: [], length: 10 };
+  assert.deepEqual(kept(null), usual);
+  assert.deepEqual(kept('{half'), usual);
+  assert.deepEqual(kept('{"area":"moon","km":5000,"kinds":["bird"],"length":7}'), usual);
+  const mine = { area: 'state', km: 45, region: 'sydney', state: 'QLD', kinds: ['snake', 'frog'], length: 20 };
+  assert.deepEqual(kept(JSON.stringify(mine)), mine);
+  assert.equal(LENGTHS.length, 3);
+});
+
+test('several kinds can be picked, and none picked means all', () => {
+  const n = countKinds(species);
+  assert.equal([...n.values()].reduce((a, b) => a + b), species.length);
+  assert.equal(ofKinds(species, []), species);
+  assert.equal(ofKinds(species, ['snake', 'frog']).length, n.get('snake') + n.get('frog'));
+  const frogs = ofKinds(species, ['frog']);
+  assert.equal(ofKinds(frogs, ['snake']), frogs, 'none of what was picked lives there');
+});
+
+test('a quiz on a handful of animals still has four fair names', () => {
+  const others = species.filter((s) => photos.get(s.id)?.length);
+  for (const taxon of ['turtle', 'snake', 'crocodile']) {
+    const sp = others.find((s) => s.taxon === taxon);
+    const names = wrongNames(sp, [sp], undefined, { ...ctx, others }, steady());
+    assert.equal(new Set([sp, ...names]).size, 4, taxon);
+    for (const o of names) assert.ok(fairPair(sp, o, ctx));
+    if (taxon !== 'crocodile') assert.ok(names.every((o) => o.taxon === taxon));
+  }
 });

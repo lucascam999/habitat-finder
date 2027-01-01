@@ -15,6 +15,8 @@ import { speciesTips, tipsLink, tipsPage } from './field-tips.js';
 import { allSources, longestFang, venomGuide, venomNote } from './venom.js';
 import { lifeGroups, lifeSources } from './species-life.js';
 import { speciesNear, speciesWithin } from './species-range.js';
+import { RADIUS_MAX } from './spot-filter.js';
+import { STATES } from './states.js';
 import { rangeBox, loadRangeMaps } from './range-map.js';
 import { mountSwipe } from './pull.js';
 import { FAMILY_WORDS, plainText } from './spot-search.js';
@@ -1205,11 +1207,35 @@ export function renderIntel(root, data, ctx = {}) {
   // Name that herp (Lucas, 31 Dec 2026; quiz.js). One node for as long as it is
   // open, so a redraw, or a look at an animal's page, does not lose the question.
   const quizLink = () => {
-    const b = el('button', { type: 'button', class: 'card ft-link' }, el('b', {}, 'Name that herp'), el('span', { class: 'meta' }, 'A photo quiz on the animals near you.'));
+    const b = el('button', { type: 'button', class: 'card ft-link' }, el('b', {}, 'Name that herp'), el('span', { class: 'meta' }, 'A photo quiz. Pick the place and the animals.'));
     b.addEventListener('click', openQuiz);
     return b;
   };
   let quizNode = null;
+  let quizAgain = () => {}; // the start point may have moved while the quiz was being set up
+  /** Where a quiz can be about. The same lists as the filters above the species list, so the numbers agree. */
+  function quizPlaces() {
+    const regions = (data['regional-profiles'] || []).map((r) => {
+      // A region is in the state its nearest walk is in.
+      let state = 'NSW';
+      let best = Infinity;
+      for (const s of data.spots) {
+        const off = Math.abs(s.location.lat - r.centre.lat) + Math.abs(s.location.lng - r.centre.lng);
+        if (off < best) { best = off; state = s.state ?? 'NSW'; }
+      }
+      return { id: r.id, label: r.label, state };
+    }).sort((a, b) => a.label.localeCompare(b.label));
+    return {
+      start: () => ctx.getStart?.() ?? null,
+      within: (start) => speciesWithin(data, start, RADIUS_MAX),
+      regions,
+      hereIn: () => { const start = ctx.getStart?.(); return { region: start ? regionFor(start, noFallback)?.id : null, state: ctx.getState?.() ?? null }; },
+      inRegion: (id) => { const r = data['regional-profiles'].find((x) => x.id === id); return speciesNear(data['species-ranges'], r.centre, r.radiusKm); },
+      states: ctx.rangeMaps ? [...Object.entries(STATES).map(([id, s]) => [id, s.name]), ...(STATES.NT ? [] : [['NT', 'the Northern Territory']])].map(([id, name]) => ({ id, label: STATE_SHORT[id] || id, name })) : [],
+      /** Null with no signal: a state's list comes with the range maps. */
+      inState: async (id) => { stateMaps ??= await loadRangeMaps(); return stateMaps ? stateIds(id) : null; }
+    };
+  }
   function quizView() {
     const back = el('button', { type: 'button', class: 'in-back' }, '\u2039 Intel');
     back.addEventListener('click', () => {
@@ -1223,13 +1249,9 @@ export function renderIntel(root, data, ctx = {}) {
       quizNode = el('div', {}, el('p', { class: 'meta', role: 'status' }, 'Getting the photos ready.'));
       const node = quizNode;
       import('./quiz.js').then(({ quizPage }) => {
-        const asks = (sp) => photosFor.get(sp.id)?.length && !notSought(sp.id);
-        const mine = near ? all.filter((sp) => near.has(sp.id) && asks(sp)) : [];
-        const some = mine.length >= 10;
-        node.replaceChildren(quizPage({
-          pool: some ? mine : all.filter(asks), where: some ? `near ${ctx.getStart().label}` : 'in Australia',
-          photosFor, profiles, pairs: data.lookalikes || [], venomOf: (id) => profiles.get(id)?.venom?.level, store, open
-        }));
+        const page = quizPage({ animals: all, places: quizPlaces(), rare: notSought, photosFor, profiles, pairs: data.lookalikes || [], venomOf: (id) => profiles.get(id)?.venom?.level, store, open });
+        quizAgain = page.startMoved;
+        node.replaceChildren(page.node);
       }, () => {
         if (quizNode === node) quizNode = null; // asked for again next time
         node.replaceChildren(el('p', { class: 'card empty muted' }, 'The quiz needs signal the first time.'));
@@ -1359,8 +1381,8 @@ export function renderIntel(root, data, ctx = {}) {
       root.replaceChildren(...tipsView());
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else if (state.quizView) {
-      findNear();
       root.replaceChildren(...quizView());
+      quizAgain();
       if (focus) root.querySelector('h2')?.focus({ preventScroll: true });
     } else if (state.lifeView) {
       root.replaceChildren(...lifeView());

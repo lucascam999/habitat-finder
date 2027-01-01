@@ -936,6 +936,7 @@ test('the species number by the place name follows the distance and is the one i
 test('Name that herp: ten photos, a miss shows both animals, back keeps the place', async ({ page }) => {
   await openIntel(page);
   await page.getByRole('button', { name: /^Name that herp/ }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page.locator('#tab-intel h2')).toHaveText('Name that herp');
   const names = page.locator('.qz-name');
   let missed = 0;
@@ -973,6 +974,7 @@ test('Name that herp: ten photos, a miss shows both animals, back keeps the plac
   await page.goto('/index.html#quiz');
   await page.reload();
   await page.getByRole('tab', { name: 'Intel' }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(names).toHaveCount(4);
 });
 
@@ -980,6 +982,7 @@ test('Name that herp says so when no photo will load', async ({ page }) => {
   await openIntel(page);
   await page.route(/inaturalist-open-data/, (r) => r.fulfill({ status: 200, contentType: 'image/png', body: 'not a picture' }));
   await page.getByRole('button', { name: /^Name that herp/ }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page.locator('.qz')).toContainText('The photos need signal');
   await page.unroute(/inaturalist-open-data/);
   await page.route(/inaturalist-open-data/, (r) => r.fulfill({ contentType: 'image/png', body: BLANK_PNG }));
@@ -998,6 +1001,7 @@ test('Name that herp: photos come from iNaturalist, a different one each time', 
     })) }) });
   });
   await page.getByRole('button', { name: /^Name that herp/ }).click();
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
   const img = page.locator('.qz-photo img');
   const seen = new Set();
   for (let i = 0; i < 6; i++) {
@@ -1008,6 +1012,64 @@ test('Name that herp: photos come from iNaturalist, a different one each time', 
     if (i < 5) await page.getByRole('button', { name: 'Another photo' }).click();
   }
   expect([...seen].filter((s) => /\/photos\/9\d+[1-5]\/large\.jpg$/.test(s)).length).toBeGreaterThan(1);
+});
+
+test('Name that herp: the place, the animals and how many questions are picked first, with a live count', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await openIntel(page);
+  const top = Number((await page.locator('.place-species').textContent()).match(/\d+/)[0]);
+  const openQuiz = () => page.getByRole('button', { name: /^Name that herp/ }).click();
+  await openQuiz();
+  const total = page.locator('.qz-total b');
+  const number = async () => Number(await total.textContent());
+  const chip = (k) => page.locator(`[data-kind="${k}"]`);
+  const many = async (k) => Number((await chip(k).textContent()).match(/\d+/)[0]);
+  const start = page.getByRole('button', { name: 'Start', exact: true });
+  // The same number as under the place name.
+  await expect(total).toHaveText(String(top));
+  await expect(start).toBeInViewport({ ratio: 1 });
+  // Further out, more animals.
+  await page.locator('.qz-where .km-slide').evaluate((s) => { s.value = '100'; s.dispatchEvent(new Event('input')); s.dispatchEvent(new Event('change')); });
+  await expect(page.locator('.qz-total')).toContainText('within 100 km');
+  expect(await number()).toBeGreaterThan(top);
+  // Several kinds at once, and All puts them back.
+  await chip('snake').click();
+  await chip('frog').click();
+  await expect(total).toHaveText(String((await many('snake')) + (await many('frog'))));
+  await expect(chip('all')).toHaveAttribute('aria-pressed', 'false');
+  await chip('all').click();
+  await expect(total).toHaveText(String(await many('all')));
+  await expect(chip('snake')).toHaveAttribute('aria-pressed', 'false');
+  // A region, a state, the country.
+  const where = page.getByRole('group', { name: 'Where' });
+  await where.getByRole('button', { name: 'Region' }).click();
+  await expect(page.locator('.qz-total')).toContainText('region');
+  await where.getByRole('button', { name: 'State' }).click();
+  await page.getByRole('group', { name: 'State', exact: true }).getByRole('button', { name: 'Tas' }).click();
+  await expect(page.locator('.qz-total')).toContainText('in Tasmania');
+  const tas = await number();
+  await where.getByRole('button', { name: 'Australia' }).click();
+  await expect(page.locator('.qz-total')).toContainText('in Australia');
+  expect(await number()).toBeGreaterThan(tas);
+  await where.getByRole('button', { name: 'State' }).click();
+  await chip('snake').click();
+  await page.getByRole('group', { name: 'Questions' }).getByRole('button', { name: '5', exact: true }).click();
+  const snakes = await number();
+  // Kept for next time.
+  await page.getByRole('button', { name: '\u2039 Intel' }).click();
+  await openQuiz();
+  await expect(page.locator('.qz-total')).toHaveText(`${snakes} species in Tasmania`);
+  await start.click();
+  const rounds = Math.min(5, snakes);
+  await expect(page.locator('.qz-count')).toHaveText(`1 of ${rounds}`);
+  for (let i = 0; i < rounds; i++) {
+    await expect(page.locator('.qz-name')).toHaveCount(4);
+    await page.locator('.qz-name').first().click();
+    await page.locator('.qz-next').click();
+  }
+  await expect(page.locator('.qz-score')).toContainText(`of ${rounds}`);
+  await page.getByRole('button', { name: 'Change the quiz' }).click();
+  await expect(start).toBeVisible();
 });
 
 test('the life list on Me sorts by family and genus and can be searched, with animals from overseas in their own families', async ({ page }) => {
