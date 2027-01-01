@@ -1,0 +1,31 @@
+{
+  "id": "guthega-bush-track-3",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 17,
+  "species": [
+    {
+      "id": "highlands-copperhead",
+      "allTime": 7,
+      "last90": 0,
+      "visits": 3
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 6,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 2,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.376&lng=148.372&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
