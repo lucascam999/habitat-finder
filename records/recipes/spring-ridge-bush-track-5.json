@@ -1,86 +1,138 @@
 {
-    "spotId": "spring-ridge-bush-track-5",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Rockdale Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.251043,
-            -31.405002
-          ],
-          [
-            150.252473,
-            -31.405155
-          ],
-          [
-            150.253607,
-            -31.405313
-          ],
-          [
-            150.256453,
-            -31.405682
-          ],
-          [
-            150.258194,
-            -31.405888
-          ],
-          [
-            150.259524,
-            -31.406048
-          ],
-          [
-            150.261136,
-            -31.406279
-          ],
-          [
-            150.262123,
-            -31.406428
-          ],
-          [
-            150.26382,
-            -31.406651
-          ],
-          [
-            150.263947,
-            -31.40777
-          ],
-          [
-            150.263499,
-            -31.40904
-          ],
-          [
-            150.263161,
-            -31.410107
-          ],
-          [
-            150.262692,
-            -31.411602
-          ],
-          [
-            150.262357,
-            -31.412611
-          ],
-          [
-            150.261874,
-            -31.414161
-          ],
-          [
-            150.261493,
-            -31.415363
-          ],
-          [
-            150.260914,
-            -31.417052
-          ]
+  "spotId": "spring-ridge-bush-track-5",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Rockdale Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.251043,
+          -31.405002
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Spring Ridge State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.252473,
+          -31.405155
+        ],
+        [
+          150.253607,
+          -31.405313
+        ],
+        [
+          150.256453,
+          -31.405682
+        ],
+        [
+          150.258194,
+          -31.405888
+        ],
+        [
+          150.259524,
+          -31.406048
+        ],
+        [
+          150.261136,
+          -31.406279
+        ],
+        [
+          150.262123,
+          -31.406428
+        ],
+        [
+          150.26382,
+          -31.406651
+        ],
+        [
+          150.263947,
+          -31.40777
+        ],
+        [
+          150.263499,
+          -31.40904
+        ],
+        [
+          150.263161,
+          -31.410107
+        ],
+        [
+          150.262692,
+          -31.411602
+        ],
+        [
+          150.262357,
+          -31.412611
+        ],
+        [
+          150.261874,
+          -31.414161
+        ],
+        [
+          150.261493,
+          -31.415363
+        ],
+        [
+          150.260914,
+          -31.417052
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Spring Ridge State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.25104,
+          -31.405
+        ],
+        [
+          150.2549,
+          -31.40551
+        ],
+        [
+          150.25952,
+          -31.40605
+        ],
+        [
+          150.26382,
+          -31.40665
+        ],
+        [
+          150.26366,
+          -31.4085
+        ],
+        [
+          150.26149,
+          -31.41536
+        ],
+        [
+          150.26091,
+          -31.41705
+        ],
+        [
+          150.260291,
+          -31.418965
+        ],
+        [
+          150.259076,
+          -31.420126
+        ],
+        [
+          150.257684,
+          -31.42152
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Spring Ridge State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,38 @@
+{
+ "spotId": "border-rd",
+ "options": [
+  {
+   "id": "track",
+   "label": "Border Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+   "waypoints": [
+    [
+     152.619051,
+     -28.345937
+    ],
+    [
+     152.617417,
+     -28.346113
+    ],
+    [
+     152.604292,
+     -28.341509
+    ],
+    [
+     152.599175,
+     -28.338806
+    ],
+    [
+     152.597976,
+     -28.337684
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The public land map leaves out a short piece of this trail. The NSW land map shows no private lot here, only road or Crown land."
+  }
+ ],
+ "noBestHabitat": true
+}

@@ -1,86 +1,182 @@
 {
-    "spotId": "scrubby-creek-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Scrubby Creek Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.885927,
-            -31.380187
-          ],
-          [
-            151.88452,
-            -31.380625
-          ],
-          [
-            151.882938,
-            -31.380606
-          ],
-          [
-            151.881709,
-            -31.381108
-          ],
-          [
-            151.880197,
-            -31.381853
-          ],
-          [
-            151.879088,
-            -31.382441
-          ],
-          [
-            151.877476,
-            -31.382638
-          ],
-          [
-            151.876148,
-            -31.382725
-          ],
-          [
-            151.874924,
-            -31.383643
-          ],
-          [
-            151.874858,
-            -31.384846
-          ],
-          [
-            151.874464,
-            -31.386277
-          ],
-          [
-            151.873824,
-            -31.387269
-          ],
-          [
-            151.872945,
-            -31.38855
-          ],
-          [
-            151.872049,
-            -31.389462
-          ],
-          [
-            151.87083,
-            -31.389441
-          ],
-          [
-            151.869435,
-            -31.390432
-          ],
-          [
-            151.867925,
-            -31.390491
-          ]
+  "spotId": "scrubby-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Scrubby Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.885927,
+          -31.380187
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Enfield State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.88452,
+          -31.380625
+        ],
+        [
+          151.882938,
+          -31.380606
+        ],
+        [
+          151.881709,
+          -31.381108
+        ],
+        [
+          151.880197,
+          -31.381853
+        ],
+        [
+          151.879088,
+          -31.382441
+        ],
+        [
+          151.877476,
+          -31.382638
+        ],
+        [
+          151.876148,
+          -31.382725
+        ],
+        [
+          151.874924,
+          -31.383643
+        ],
+        [
+          151.874858,
+          -31.384846
+        ],
+        [
+          151.874464,
+          -31.386277
+        ],
+        [
+          151.873824,
+          -31.387269
+        ],
+        [
+          151.872945,
+          -31.38855
+        ],
+        [
+          151.872049,
+          -31.389462
+        ],
+        [
+          151.87083,
+          -31.389441
+        ],
+        [
+          151.869435,
+          -31.390432
+        ],
+        [
+          151.867925,
+          -31.390491
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Enfield State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along Scrubby Creek Management Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.88591,
+          -31.38021
+        ],
+        [
+          151.8834,
+          -31.38053
+        ],
+        [
+          151.88094,
+          -31.38153
+        ],
+        [
+          151.87848,
+          -31.3828
+        ],
+        [
+          151.87542,
+          -31.38292
+        ],
+        [
+          151.87477,
+          -31.38545
+        ],
+        [
+          151.87382,
+          -31.38727
+        ],
+        [
+          151.87259,
+          -31.38902
+        ],
+        [
+          151.87083,
+          -31.38944
+        ],
+        [
+          151.86902,
+          -31.39042
+        ],
+        [
+          151.86793,
+          -31.39049
+        ],
+        [
+          151.864688,
+          -31.390298
+        ],
+        [
+          151.862155,
+          -31.389685
+        ],
+        [
+          151.860031,
+          -31.389359
+        ],
+        [
+          151.858683,
+          -31.387153
+        ],
+        [
+          151.85664,
+          -31.386049
+        ],
+        [
+          151.856967,
+          -31.384129
+        ],
+        [
+          151.858077,
+          -31.382531
+        ],
+        [
+          151.858921,
+          -31.380718
+        ],
+        [
+          151.858273,
+          -31.378967
+        ],
+        [
+          151.857718,
+          -31.378585
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Enfield State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,38 @@
+{
+ "spotId": "gillespies-lane-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Turpentine Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     153.1422,
+     -29.514488
+    ],
+    [
+     153.145491,
+     -29.514984
+    ],
+    [
+     153.149267,
+     -29.52604
+    ],
+    [
+     153.150618,
+     -29.52815
+    ],
+    [
+     153.150941,
+     -29.528139
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The public land map leaves out a short piece of this trail. The NSW land map shows no private lot here, only road or Crown land."
+  }
+ ],
+ "noBestHabitat": true
+}

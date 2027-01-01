@@ -1,78 +1,122 @@
 {
-    "spotId": "gunningbland-bush-track-6",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Henry Parkes Way",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.971451,
-            -33.098069
-          ],
-          [
-            147.971359,
-            -33.096687
-          ],
-          [
-            147.970806,
-            -33.095719
-          ],
-          [
-            147.969843,
-            -33.094036
-          ],
-          [
-            147.969076,
-            -33.092692
-          ],
-          [
-            147.968706,
-            -33.091791
-          ],
-          [
-            147.968996,
-            -33.090461
-          ],
-          [
-            147.969191,
-            -33.08956
-          ],
-          [
-            147.969476,
-            -33.088126
-          ],
-          [
-            147.969747,
-            -33.086816
-          ],
-          [
-            147.970178,
-            -33.084795
-          ],
-          [
-            147.969937,
-            -33.083508
-          ],
-          [
-            147.969516,
-            -33.08322
-          ],
-          [
-            147.966402,
-            -33.080932
-          ],
-          [
-            147.963859,
-            -33.079071
-          ]
+  "spotId": "gunningbland-bush-track-6",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Henry Parkes Way",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.971451,
+          -33.098069
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Gunningbland State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.971359,
+          -33.096687
+        ],
+        [
+          147.970806,
+          -33.095719
+        ],
+        [
+          147.969843,
+          -33.094036
+        ],
+        [
+          147.969076,
+          -33.092692
+        ],
+        [
+          147.968706,
+          -33.091791
+        ],
+        [
+          147.968996,
+          -33.090461
+        ],
+        [
+          147.969191,
+          -33.08956
+        ],
+        [
+          147.969476,
+          -33.088126
+        ],
+        [
+          147.969747,
+          -33.086816
+        ],
+        [
+          147.970178,
+          -33.084795
+        ],
+        [
+          147.969937,
+          -33.083508
+        ],
+        [
+          147.969516,
+          -33.08322
+        ],
+        [
+          147.966402,
+          -33.080932
+        ],
+        [
+          147.963859,
+          -33.079071
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Gunningbland State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.97145,
+          -33.09807
+        ],
+        [
+          147.96868,
+          -33.09195
+        ],
+        [
+          147.97018,
+          -33.08479
+        ],
+        [
+          147.96952,
+          -33.08322
+        ],
+        [
+          147.96386,
+          -33.07907
+        ],
+        [
+          147.961999,
+          -33.077755
+        ],
+        [
+          147.958162,
+          -33.075044
+        ],
+        [
+          147.956526,
+          -33.073904
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Gunningbland State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

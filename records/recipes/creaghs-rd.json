@@ -1,38 +1,122 @@
 {
-    "spotId": "creaghs-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Creagh's Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            149.566176,
-            -30.702649
-          ],
-          [
-            149.567477,
-            -30.703134
-          ],
-          [
-            149.567885,
-            -30.705661
-          ],
-          [
-            149.567541,
-            -30.715955
-          ],
-          [
-            149.568164,
-            -30.723832
-          ]
+  "spotId": "creaghs-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Creagh's Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.566176,
+          -30.702649
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.567477,
+          -30.703134
+        ],
+        [
+          149.567885,
+          -30.705661
+        ],
+        [
+          149.567541,
+          -30.715955
+        ],
+        [
+          149.568164,
+          -30.723832
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Creagh's Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.56618,
+          -30.70265
+        ],
+        [
+          149.56788,
+          -30.70371
+        ],
+        [
+          149.56788,
+          -30.70566
+        ],
+        [
+          149.56748,
+          -30.70872
+        ],
+        [
+          149.56718,
+          -30.71254
+        ],
+        [
+          149.56754,
+          -30.71596
+        ],
+        [
+          149.56733,
+          -30.71821
+        ],
+        [
+          149.56773,
+          -30.72023
+        ],
+        [
+          149.56855,
+          -30.72221
+        ],
+        [
+          149.56816,
+          -30.72383
+        ],
+        [
+          149.566447,
+          -30.726728
+        ],
+        [
+          149.56576,
+          -30.729181
+        ],
+        [
+          149.565245,
+          -30.731856
+        ],
+        [
+          149.564902,
+          -30.734032
+        ],
+        [
+          149.564966,
+          -30.737333
+        ],
+        [
+          149.565868,
+          -30.738993
+        ],
+        [
+          149.567284,
+          -30.743254
+        ],
+        [
+          149.567284,
+          -30.746241
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

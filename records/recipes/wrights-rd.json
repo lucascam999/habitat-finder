@@ -1,86 +1,166 @@
 {
-    "spotId": "wrights-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Wrights Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.720119,
-            -31.587874
-          ],
-          [
-            151.718954,
-            -31.587295
-          ],
-          [
-            151.720524,
-            -31.587407
-          ],
-          [
-            151.721872,
-            -31.587451
-          ],
-          [
-            151.723696,
-            -31.586849
-          ],
-          [
-            151.72439,
-            -31.586108
-          ],
-          [
-            151.724449,
-            -31.584737
-          ],
-          [
-            151.723542,
-            -31.583662
-          ],
-          [
-            151.72301,
-            -31.582107
-          ],
-          [
-            151.722678,
-            -31.581032
-          ],
-          [
-            151.72184,
-            -31.579424
-          ],
-          [
-            151.721273,
-            -31.57852
-          ],
-          [
-            151.72043,
-            -31.577235
-          ],
-          [
-            151.719411,
-            -31.575857
-          ],
-          [
-            151.718806,
-            -31.57514
-          ],
-          [
-            151.718809,
-            -31.57366
-          ],
-          [
-            151.718661,
-            -31.572385
-          ]
+  "spotId": "wrights-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wrights Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.720119,
+          -31.587874
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Giro State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.718954,
+          -31.587295
+        ],
+        [
+          151.720524,
+          -31.587407
+        ],
+        [
+          151.721872,
+          -31.587451
+        ],
+        [
+          151.723696,
+          -31.586849
+        ],
+        [
+          151.72439,
+          -31.586108
+        ],
+        [
+          151.724449,
+          -31.584737
+        ],
+        [
+          151.723542,
+          -31.583662
+        ],
+        [
+          151.72301,
+          -31.582107
+        ],
+        [
+          151.722678,
+          -31.581032
+        ],
+        [
+          151.72184,
+          -31.579424
+        ],
+        [
+          151.721273,
+          -31.57852
+        ],
+        [
+          151.72043,
+          -31.577235
+        ],
+        [
+          151.719411,
+          -31.575857
+        ],
+        [
+          151.718806,
+          -31.57514
+        ],
+        [
+          151.718809,
+          -31.57366
+        ],
+        [
+          151.718661,
+          -31.572385
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Giro State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along Wrights Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.72012,
+          -31.58787
+        ],
+        [
+          151.71944,
+          -31.58738
+        ],
+        [
+          151.7215,
+          -31.5874
+        ],
+        [
+          151.7237,
+          -31.58685
+        ],
+        [
+          151.72462,
+          -31.58516
+        ],
+        [
+          151.72354,
+          -31.58366
+        ],
+        [
+          151.72268,
+          -31.58103
+        ],
+        [
+          151.72158,
+          -31.57895
+        ],
+        [
+          151.72043,
+          -31.57724
+        ],
+        [
+          151.71929,
+          -31.57557
+        ],
+        [
+          151.71866,
+          -31.57239
+        ],
+        [
+          151.720176,
+          -31.568736
+        ],
+        [
+          151.722928,
+          -31.567764
+        ],
+        [
+          151.725939,
+          -31.567805
+        ],
+        [
+          151.729502,
+          -31.566742
+        ],
+        [
+          151.731995,
+          -31.567344
+        ],
+        [
+          151.732807,
+          -31.568005
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Giro State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

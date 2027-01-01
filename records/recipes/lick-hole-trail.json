@@ -1,37 +1,120 @@
 {
-    "spotId": "lick-hole-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Lick Hole Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.392559,
-            -35.659839
-          ],
-          [
-            148.391925,
-            -35.66077
-          ],
-          [
-            148.384179,
-            -35.667046
-          ],
-          [
-            148.374544,
-            -35.671718
-          ],
-          [
-            148.371521,
-            -35.672271
-          ]
+  "spotId": "lick-hole-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Lick Hole Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.392559,
+          -35.659839
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.391925,
+          -35.66077
+        ],
+        [
+          148.384179,
+          -35.667046
+        ],
+        [
+          148.374544,
+          -35.671718
+        ],
+        [
+          148.371521,
+          -35.672271
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Lick Hole Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.39256,
+          -35.65984
+        ],
+        [
+          148.39132,
+          -35.66171
+        ],
+        [
+          148.38901,
+          -35.66289
+        ],
+        [
+          148.38557,
+          -35.66563
+        ],
+        [
+          148.38208,
+          -35.66745
+        ],
+        [
+          148.37973,
+          -35.66886
+        ],
+        [
+          148.3762,
+          -35.67035
+        ],
+        [
+          148.37454,
+          -35.67172
+        ],
+        [
+          148.37152,
+          -35.67227
+        ],
+        [
+          148.368946,
+          -35.672515
+        ],
+        [
+          148.36635,
+          -35.673561
+        ],
+        [
+          148.362506,
+          -35.673618
+        ],
+        [
+          148.360295,
+          -35.674494
+        ],
+        [
+          148.359826,
+          -35.676664
+        ],
+        [
+          148.35826,
+          -35.678598
+        ],
+        [
+          148.357991,
+          -35.680551
+        ],
+        [
+          148.358912,
+          -35.682769
+        ],
+        [
+          148.359922,
+          -35.686407
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

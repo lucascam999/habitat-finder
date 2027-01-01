@@ -1,70 +1,162 @@
 {
-    "spotId": "no-8-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "No 8 Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.9401,
-            -36.51352
-          ],
-          [
-            149.93969,
-            -36.51197
-          ],
-          [
-            149.94067,
-            -36.51055
-          ],
-          [
-            149.94249,
-            -36.50972
-          ],
-          [
-            149.94341,
-            -36.50802
-          ],
-          [
-            149.94489,
-            -36.50661
-          ],
-          [
-            149.94634,
-            -36.50547
-          ],
-          [
-            149.9485,
-            -36.50516
-          ],
-          [
-            149.95073,
-            -36.50485
-          ],
-          [
-            149.95266,
-            -36.50492
-          ],
-          [
-            149.95447,
-            -36.50531
-          ],
-          [
-            149.95623,
-            -36.50537
-          ],
-          [
-            149.95959,
-            -36.50604
-          ]
+  "spotId": "no-8-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "No 8 Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.9401,
+          -36.51352
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.93969,
+          -36.51197
+        ],
+        [
+          149.94067,
+          -36.51055
+        ],
+        [
+          149.94249,
+          -36.50972
+        ],
+        [
+          149.94341,
+          -36.50802
+        ],
+        [
+          149.94489,
+          -36.50661
+        ],
+        [
+          149.94634,
+          -36.50547
+        ],
+        [
+          149.9485,
+          -36.50516
+        ],
+        [
+          149.95073,
+          -36.50485
+        ],
+        [
+          149.95266,
+          -36.50492
+        ],
+        [
+          149.95447,
+          -36.50531
+        ],
+        [
+          149.95623,
+          -36.50537
+        ],
+        [
+          149.95959,
+          -36.50604
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along No 8 Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.9401,
+          -36.51352
+        ],
+        [
+          149.94015,
+          -36.51105
+        ],
+        [
+          149.94223,
+          -36.51002
+        ],
+        [
+          149.94319,
+          -36.50824
+        ],
+        [
+          149.94489,
+          -36.50661
+        ],
+        [
+          149.95004,
+          -36.50493
+        ],
+        [
+          149.95233,
+          -36.50492
+        ],
+        [
+          149.95478,
+          -36.50556
+        ],
+        [
+          149.95681,
+          -36.50488
+        ],
+        [
+          149.95904,
+          -36.506
+        ],
+        [
+          149.95959,
+          -36.50604
+        ],
+        [
+          149.961307,
+          -36.504604
+        ],
+        [
+          149.963144,
+          -36.50331
+        ],
+        [
+          149.965957,
+          -36.502863
+        ],
+        [
+          149.967932,
+          -36.502173
+        ],
+        [
+          149.969854,
+          -36.501502
+        ],
+        [
+          149.971453,
+          -36.502882
+        ],
+        [
+          149.973357,
+          -36.503695
+        ],
+        [
+          149.975275,
+          -36.504471
+        ],
+        [
+          149.975955,
+          -36.503994
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

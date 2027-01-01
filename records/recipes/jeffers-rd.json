@@ -1,41 +1,132 @@
 {
-    "spotId": "jeffers-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Jeffers Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.862852,
-            -36.271614
-          ],
-          [
-            149.863789,
-            -36.272677
-          ],
-          [
-            149.867108,
-            -36.27926
-          ],
-          [
-            149.870427,
-            -36.281893
-          ],
-          [
-            149.87717,
-            -36.285418
-          ],
-          [
-            149.878434,
-            -36.284908
-          ]
+  "spotId": "jeffers-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Jeffers Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.862852,
+          -36.271614
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.863789,
+          -36.272677
+        ],
+        [
+          149.867108,
+          -36.27926
+        ],
+        [
+          149.870427,
+          -36.281893
+        ],
+        [
+          149.87717,
+          -36.285418
+        ],
+        [
+          149.878434,
+          -36.284908
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Jeffers Firetyrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.86285,
+          -36.27161
+        ],
+        [
+          149.86442,
+          -36.2734
+        ],
+        [
+          149.86421,
+          -36.27557
+        ],
+        [
+          149.86632,
+          -36.27731
+        ],
+        [
+          149.86711,
+          -36.27926
+        ],
+        [
+          149.86906,
+          -36.27998
+        ],
+        [
+          149.87043,
+          -36.28189
+        ],
+        [
+          149.8738,
+          -36.2841
+        ],
+        [
+          149.87564,
+          -36.28533
+        ],
+        [
+          149.87843,
+          -36.28491
+        ],
+        [
+          149.879804,
+          -36.285205
+        ],
+        [
+          149.881016,
+          -36.286734
+        ],
+        [
+          149.881542,
+          -36.288432
+        ],
+        [
+          149.883491,
+          -36.289749
+        ],
+        [
+          149.884018,
+          -36.291787
+        ],
+        [
+          149.883808,
+          -36.294929
+        ],
+        [
+          149.885072,
+          -36.297476
+        ],
+        [
+          149.886389,
+          -36.299557
+        ],
+        [
+          149.886758,
+          -36.301595
+        ],
+        [
+          149.887495,
+          -36.305331
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

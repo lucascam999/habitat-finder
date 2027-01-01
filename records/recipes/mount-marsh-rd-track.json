@@ -1,0 +1,38 @@
+{
+ "spotId": "mount-marsh-rd-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Mount Marsh Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+   "waypoints": [
+    [
+     152.850609,
+     -29.306071
+    ],
+    [
+     152.84738,
+     -29.305655
+    ],
+    [
+     152.846146,
+     -29.303017
+    ],
+    [
+     152.842784,
+     -29.300087
+    ],
+    [
+     152.838209,
+     -29.29685
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground C1, National Parks."
+  }
+ ],
+ "noBestHabitat": true
+}

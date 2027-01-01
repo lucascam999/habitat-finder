@@ -1,70 +1,138 @@
 {
-    "spotId": "warnes-river-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Warnes River Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.150051,
-            -31.224198
-          ],
-          [
-            152.149256,
-            -31.224886
-          ],
-          [
-            152.146395,
-            -31.225418
-          ],
-          [
-            152.14478,
-            -31.226475
-          ],
-          [
-            152.14404,
-            -31.227674
-          ],
-          [
-            152.14404,
-            -31.228993
-          ],
-          [
-            152.144138,
-            -31.230773
-          ],
-          [
-            152.143768,
-            -31.231605
-          ],
-          [
-            152.143242,
-            -31.235483
-          ],
-          [
-            152.142425,
-            -31.236681
-          ],
-          [
-            152.140907,
-            -31.237896
-          ],
-          [
-            152.138455,
-            -31.237596
-          ],
-          [
-            152.136547,
-            -31.238745
-          ]
+  "spotId": "warnes-river-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Warnes River Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.150051,
+          -31.224198
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Doyles River State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.149256,
+          -31.224886
+        ],
+        [
+          152.146395,
+          -31.225418
+        ],
+        [
+          152.14478,
+          -31.226475
+        ],
+        [
+          152.14404,
+          -31.227674
+        ],
+        [
+          152.14404,
+          -31.228993
+        ],
+        [
+          152.144138,
+          -31.230773
+        ],
+        [
+          152.143768,
+          -31.231605
+        ],
+        [
+          152.143242,
+          -31.235483
+        ],
+        [
+          152.142425,
+          -31.236681
+        ],
+        [
+          152.140907,
+          -31.237896
+        ],
+        [
+          152.138455,
+          -31.237596
+        ],
+        [
+          152.136547,
+          -31.238745
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Doyles River State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along Warnes River Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.15005,
+          -31.2242
+        ],
+        [
+          152.1464,
+          -31.22542
+        ],
+        [
+          152.14404,
+          -31.22767
+        ],
+        [
+          152.14414,
+          -31.23077
+        ],
+        [
+          152.14324,
+          -31.23548
+        ],
+        [
+          152.14091,
+          -31.2379
+        ],
+        [
+          152.13845,
+          -31.2376
+        ],
+        [
+          152.13655,
+          -31.23875
+        ],
+        [
+          152.134153,
+          -31.242156
+        ],
+        [
+          152.133764,
+          -31.244353
+        ],
+        [
+          152.132051,
+          -31.246183
+        ],
+        [
+          152.1339,
+          -31.248529
+        ],
+        [
+          152.136119,
+          -31.249028
+        ],
+        [
+          152.135671,
+          -31.251091
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Doyles River State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

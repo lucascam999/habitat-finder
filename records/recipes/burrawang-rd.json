@@ -1,58 +1,158 @@
 {
-    "spotId": "burrawang-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Burrawang Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.53158,
-            -31.730293
-          ],
-          [
-            152.53636,
-            -31.726578
-          ],
-          [
-            152.540523,
-            -31.72446
-          ],
-          [
-            152.542663,
-            -31.722325
-          ],
-          [
-            152.543671,
-            -31.721395
-          ],
-          [
-            152.542943,
-            -31.720291
-          ],
-          [
-            152.543709,
-            -31.718178
-          ],
-          [
-            152.544811,
-            -31.717097
-          ],
-          [
-            152.545708,
-            -31.715874
-          ],
-          [
-            152.5461,
-            -31.714682
-          ]
+  "spotId": "burrawang-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Burrawang Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.53158,
+          -31.730293
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Lansdowne State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.53636,
+          -31.726578
+        ],
+        [
+          152.540523,
+          -31.72446
+        ],
+        [
+          152.542663,
+          -31.722325
+        ],
+        [
+          152.543671,
+          -31.721395
+        ],
+        [
+          152.542943,
+          -31.720291
+        ],
+        [
+          152.543709,
+          -31.718178
+        ],
+        [
+          152.544811,
+          -31.717097
+        ],
+        [
+          152.545708,
+          -31.715874
+        ],
+        [
+          152.5461,
+          -31.714682
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Lansdowne State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Burrawang Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.53158,
+          -31.73029
+        ],
+        [
+          152.53366,
+          -31.72862
+        ],
+        [
+          152.5352,
+          -31.72709
+        ],
+        [
+          152.537,
+          -31.72588
+        ],
+        [
+          152.53932,
+          -31.72501
+        ],
+        [
+          152.54126,
+          -31.72369
+        ],
+        [
+          152.54317,
+          -31.72194
+        ],
+        [
+          152.54257,
+          -31.71999
+        ],
+        [
+          152.54384,
+          -31.71776
+        ],
+        [
+          152.54571,
+          -31.71587
+        ],
+        [
+          152.5461,
+          -31.71468
+        ],
+        [
+          152.546249,
+          -31.712902
+        ],
+        [
+          152.547034,
+          -31.711377
+        ],
+        [
+          152.547763,
+          -31.708786
+        ],
+        [
+          152.55006,
+          -31.707007
+        ],
+        [
+          152.550658,
+          -31.704925
+        ],
+        [
+          152.551443,
+          -31.703129
+        ],
+        [
+          152.553448,
+          -31.702862
+        ],
+        [
+          152.556038,
+          -31.702961
+        ],
+        [
+          152.55822,
+          -31.701818
+        ],
+        [
+          152.559822,
+          -31.700602
+        ],
+        [
+          152.55907,
+          -31.700015
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Lansdowne State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

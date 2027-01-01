@@ -1,0 +1,30 @@
+{
+  "id": "murray-scrub-rd-track-toonumbar",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "broad-palmed-rocket-frog",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "great-barred-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "three-clawed-worm-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.572&lng=152.795&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

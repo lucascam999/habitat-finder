@@ -1,50 +1,130 @@
 {
-    "spotId": "chews-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Chews Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.056733,
-            -30.894303
-          ],
-          [
-            149.053597,
-            -30.897487
-          ],
-          [
-            149.052553,
-            -30.898587
-          ],
-          [
-            149.054218,
-            -30.900659
-          ],
-          [
-            149.05617,
-            -30.902783
-          ],
-          [
-            149.056731,
-            -30.904067
-          ],
-          [
-            149.057898,
-            -30.904897
-          ],
-          [
-            149.066863,
-            -30.905462
-          ]
+  "spotId": "chews-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Chews Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.056733,
+          -30.894303
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.053597,
+          -30.897487
+        ],
+        [
+          149.052553,
+          -30.898587
+        ],
+        [
+          149.054218,
+          -30.900659
+        ],
+        [
+          149.05617,
+          -30.902783
+        ],
+        [
+          149.056731,
+          -30.904067
+        ],
+        [
+          149.057898,
+          -30.904897
+        ],
+        [
+          149.066863,
+          -30.905462
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Chews Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.05673,
+          -30.8943
+        ],
+        [
+          149.0536,
+          -30.89749
+        ],
+        [
+          149.05307,
+          -30.89942
+        ],
+        [
+          149.05595,
+          -30.90248
+        ],
+        [
+          149.06018,
+          -30.90654
+        ],
+        [
+          149.06647,
+          -30.9054
+        ],
+        [
+          149.069418,
+          -30.905829
+        ],
+        [
+          149.071716,
+          -30.906182
+        ],
+        [
+          149.074017,
+          -30.90643
+        ],
+        [
+          149.07697,
+          -30.90688
+        ],
+        [
+          149.079414,
+          -30.907042
+        ],
+        [
+          149.082379,
+          -30.907498
+        ],
+        [
+          149.085343,
+          -30.907933
+        ],
+        [
+          149.08771,
+          -30.908289
+        ],
+        [
+          149.090374,
+          -30.908753
+        ],
+        [
+          149.093459,
+          -30.90935
+        ],
+        [
+          149.094698,
+          -30.909411
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

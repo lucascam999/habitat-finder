@@ -1,66 +1,138 @@
 {
-    "spotId": "black-fellows-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Black Fellows Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.53078,
-            -30.615593
-          ],
-          [
-            149.523451,
-            -30.616801
-          ],
-          [
-            149.523309,
-            -30.615399
-          ],
-          [
-            149.524105,
-            -30.614453
-          ],
-          [
-            149.522816,
-            -30.611916
-          ],
-          [
-            149.522074,
-            -30.610794
-          ],
-          [
-            149.521528,
-            -30.60941
-          ],
-          [
-            149.520858,
-            -30.608075
-          ],
-          [
-            149.520569,
-            -30.606762
-          ],
-          [
-            149.520101,
-            -30.605498
-          ],
-          [
-            149.519621,
-            -30.603773
-          ],
-          [
-            149.519101,
-            -30.602766
-          ]
+  "spotId": "black-fellows-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Black Fellows Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.53078,
+          -30.615593
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.523451,
+          -30.616801
+        ],
+        [
+          149.523309,
+          -30.615399
+        ],
+        [
+          149.524105,
+          -30.614453
+        ],
+        [
+          149.522816,
+          -30.611916
+        ],
+        [
+          149.522074,
+          -30.610794
+        ],
+        [
+          149.521528,
+          -30.60941
+        ],
+        [
+          149.520858,
+          -30.608075
+        ],
+        [
+          149.520569,
+          -30.606762
+        ],
+        [
+          149.520101,
+          -30.605498
+        ],
+        [
+          149.519621,
+          -30.603773
+        ],
+        [
+          149.519101,
+          -30.602766
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Black Fellows Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.53078,
+          -30.61559
+        ],
+        [
+          149.52338,
+          -30.61723
+        ],
+        [
+          149.5233,
+          -30.61526
+        ],
+        [
+          149.52397,
+          -30.61367
+        ],
+        [
+          149.52265,
+          -30.61166
+        ],
+        [
+          149.52153,
+          -30.60941
+        ],
+        [
+          149.52059,
+          -30.60745
+        ],
+        [
+          149.5201,
+          -30.6055
+        ],
+        [
+          149.51937,
+          -30.60342
+        ],
+        [
+          149.5191,
+          -30.60277
+        ],
+        [
+          149.519389,
+          -30.600597
+        ],
+        [
+          149.519142,
+          -30.598534
+        ],
+        [
+          149.519193,
+          -30.596387
+        ],
+        [
+          149.518477,
+          -30.594258
+        ],
+        [
+          149.517122,
+          -30.592328
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

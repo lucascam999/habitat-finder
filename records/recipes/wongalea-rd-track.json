@@ -1,86 +1,138 @@
 {
-    "spotId": "wongalea-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Wongalea Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.948482,
-            -33.089227
-          ],
-          [
-            147.949209,
-            -33.088357
-          ],
-          [
-            147.949268,
-            -33.086865
-          ],
-          [
-            147.949539,
-            -33.085391
-          ],
-          [
-            147.949775,
-            -33.084256
-          ],
-          [
-            147.950035,
-            -33.083038
-          ],
-          [
-            147.950397,
-            -33.081276
-          ],
-          [
-            147.950671,
-            -33.080139
-          ],
-          [
-            147.950958,
-            -33.078811
-          ],
-          [
-            147.951188,
-            -33.077604
-          ],
-          [
-            147.951513,
-            -33.076145
-          ],
-          [
-            147.951907,
-            -33.074515
-          ],
-          [
-            147.952379,
-            -33.073255
-          ],
-          [
-            147.952465,
-            -33.072009
-          ],
-          [
-            147.953246,
-            -33.071477
-          ],
-          [
-            147.954402,
-            -33.072306
-          ],
-          [
-            147.955939,
-            -33.073502
-          ]
+  "spotId": "wongalea-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Wongalea Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.948482,
+          -33.089227
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Gunningbland State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.949209,
+          -33.088357
+        ],
+        [
+          147.949268,
+          -33.086865
+        ],
+        [
+          147.949539,
+          -33.085391
+        ],
+        [
+          147.949775,
+          -33.084256
+        ],
+        [
+          147.950035,
+          -33.083038
+        ],
+        [
+          147.950397,
+          -33.081276
+        ],
+        [
+          147.950671,
+          -33.080139
+        ],
+        [
+          147.950958,
+          -33.078811
+        ],
+        [
+          147.951188,
+          -33.077604
+        ],
+        [
+          147.951513,
+          -33.076145
+        ],
+        [
+          147.951907,
+          -33.074515
+        ],
+        [
+          147.952379,
+          -33.073255
+        ],
+        [
+          147.952465,
+          -33.072009
+        ],
+        [
+          147.953246,
+          -33.071477
+        ],
+        [
+          147.954402,
+          -33.072306
+        ],
+        [
+          147.955939,
+          -33.073502
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Gunningbland State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.94848,
+          -33.08923
+        ],
+        [
+          147.94931,
+          -33.08657
+        ],
+        [
+          147.9504,
+          -33.08128
+        ],
+        [
+          147.95177,
+          -33.07499
+        ],
+        [
+          147.95241,
+          -33.07315
+        ],
+        [
+          147.95292,
+          -33.07138
+        ],
+        [
+          147.95594,
+          -33.0735
+        ],
+        [
+          147.958162,
+          -33.075044
+        ],
+        [
+          147.960657,
+          -33.076803
+        ],
+        [
+          147.962271,
+          -33.077948
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Gunningbland State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,86 +1,158 @@
 {
-    "spotId": "ludlows-lane-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Ludlows Lane",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through mallee, then back the same way.",
-        "waypoints": [
-          [
-            147.249604,
-            -33.351363
-          ],
-          [
-            147.248203,
-            -33.351439
-          ],
-          [
-            147.246449,
-            -33.35141
-          ],
-          [
-            147.244885,
-            -33.351076
-          ],
-          [
-            147.243265,
-            -33.350892
-          ],
-          [
-            147.241621,
-            -33.350834
-          ],
-          [
-            147.240121,
-            -33.350545
-          ],
-          [
-            147.238405,
-            -33.350357
-          ],
-          [
-            147.236779,
-            -33.350254
-          ],
-          [
-            147.234998,
-            -33.349996
-          ],
-          [
-            147.233408,
-            -33.349931
-          ],
-          [
-            147.2319,
-            -33.349658
-          ],
-          [
-            147.23038,
-            -33.349488
-          ],
-          [
-            147.22855,
-            -33.349483
-          ],
-          [
-            147.227547,
-            -33.349201
-          ],
-          [
-            147.226085,
-            -33.349015
-          ],
-          [
-            147.223784,
-            -33.348762
-          ]
+  "spotId": "ludlows-lane-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Ludlows Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through mallee, then back the same way.",
+      "waypoints": [
+        [
+          147.249604,
+          -33.351363
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Weelah State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.248203,
+          -33.351439
+        ],
+        [
+          147.246449,
+          -33.35141
+        ],
+        [
+          147.244885,
+          -33.351076
+        ],
+        [
+          147.243265,
+          -33.350892
+        ],
+        [
+          147.241621,
+          -33.350834
+        ],
+        [
+          147.240121,
+          -33.350545
+        ],
+        [
+          147.238405,
+          -33.350357
+        ],
+        [
+          147.236779,
+          -33.350254
+        ],
+        [
+          147.234998,
+          -33.349996
+        ],
+        [
+          147.233408,
+          -33.349931
+        ],
+        [
+          147.2319,
+          -33.349658
+        ],
+        [
+          147.23038,
+          -33.349488
+        ],
+        [
+          147.22855,
+          -33.349483
+        ],
+        [
+          147.227547,
+          -33.349201
+        ],
+        [
+          147.226085,
+          -33.349015
+        ],
+        [
+          147.223784,
+          -33.348762
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Weelah State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.2496,
+          -33.35136
+        ],
+        [
+          147.24714,
+          -33.35149
+        ],
+        [
+          147.24507,
+          -33.35113
+        ],
+        [
+          147.24211,
+          -33.35077
+        ],
+        [
+          147.23976,
+          -33.35051
+        ],
+        [
+          147.23733,
+          -33.35025
+        ],
+        [
+          147.235,
+          -33.35
+        ],
+        [
+          147.23266,
+          -33.3498
+        ],
+        [
+          147.22898,
+          -33.34934
+        ],
+        [
+          147.22378,
+          -33.34876
+        ],
+        [
+          147.221512,
+          -33.348515
+        ],
+        [
+          147.218991,
+          -33.348414
+        ],
+        [
+          147.216733,
+          -33.348112
+        ],
+        [
+          147.214723,
+          -33.348228
+        ],
+        [
+          147.214187,
+          -33.348202
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Weelah State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

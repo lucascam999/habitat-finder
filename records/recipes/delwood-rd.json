@@ -1,45 +1,108 @@
 {
-    "spotId": "delwood-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Delwood Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.547953,
-            -30.779609
-          ],
-          [
-            149.54963,
-            -30.777254
-          ],
-          [
-            149.551569,
-            -30.775619
-          ],
-          [
-            149.552835,
-            -30.777499
-          ],
-          [
-            149.553324,
-            -30.784296
-          ],
-          [
-            149.553249,
-            -30.788306
-          ],
-          [
-            149.55283,
-            -30.789485
-          ]
+  "spotId": "delwood-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Delwood Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.547953,
+          -30.779609
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.54963,
+          -30.777254
+        ],
+        [
+          149.551569,
+          -30.775619
+        ],
+        [
+          149.552835,
+          -30.777499
+        ],
+        [
+          149.553324,
+          -30.784296
+        ],
+        [
+          149.553249,
+          -30.788306
+        ],
+        [
+          149.55283,
+          -30.789485
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.54795,
+          -30.77961
+        ],
+        [
+          149.54913,
+          -30.77775
+        ],
+        [
+          149.55157,
+          -30.77562
+        ],
+        [
+          149.55283,
+          -30.7775
+        ],
+        [
+          149.55264,
+          -30.77891
+        ],
+        [
+          149.55172,
+          -30.78148
+        ],
+        [
+          149.55299,
+          -30.78417
+        ],
+        [
+          149.55334,
+          -30.78585
+        ],
+        [
+          149.55325,
+          -30.78831
+        ],
+        [
+          149.55283,
+          -30.78948
+        ],
+        [
+          149.552873,
+          -30.791347
+        ],
+        [
+          149.552626,
+          -30.793458
+        ],
+        [
+          149.55238,
+          -30.794637
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,50 +1,118 @@
 {
-    "spotId": "neds-rd-the-pilliga",
-    "options": [
-      {
-        "id": "track",
-        "label": "Neds Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.250787,
-            -30.698525
-          ],
-          [
-            149.245203,
-            -30.696949
-          ],
-          [
-            149.246267,
-            -30.69591
-          ],
-          [
-            149.2438,
-            -30.692603
-          ],
-          [
-            149.242804,
-            -30.691771
-          ],
-          [
-            149.240847,
-            -30.689443
-          ],
-          [
-            149.238174,
-            -30.686298
-          ],
-          [
-            149.238495,
-            -30.683369
-          ]
+  "spotId": "neds-rd-the-pilliga",
+  "options": [
+    {
+      "id": "track",
+      "label": "Neds Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.250787,
+          -30.698525
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.245203,
+          -30.696949
+        ],
+        [
+          149.246267,
+          -30.69591
+        ],
+        [
+          149.2438,
+          -30.692603
+        ],
+        [
+          149.242804,
+          -30.691771
+        ],
+        [
+          149.240847,
+          -30.689443
+        ],
+        [
+          149.238174,
+          -30.686298
+        ],
+        [
+          149.238495,
+          -30.683369
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Neds Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.25079,
+          -30.69853
+        ],
+        [
+          149.24624,
+          -30.69769
+        ],
+        [
+          149.24627,
+          -30.69591
+        ],
+        [
+          149.2443,
+          -30.69339
+        ],
+        [
+          149.2428,
+          -30.69177
+        ],
+        [
+          149.24168,
+          -30.69
+        ],
+        [
+          149.23985,
+          -30.68852
+        ],
+        [
+          149.23832,
+          -30.68708
+        ],
+        [
+          149.23803,
+          -30.68433
+        ],
+        [
+          149.2385,
+          -30.68337
+        ],
+        [
+          149.238901,
+          -30.681006
+        ],
+        [
+          149.238912,
+          -30.678993
+        ],
+        [
+          149.237482,
+          -30.677462
+        ],
+        [
+          149.238054,
+          -30.675159
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

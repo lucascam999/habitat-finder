@@ -1,41 +1,112 @@
 {
-    "spotId": "snake-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Snake Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.776512,
-            -36.23108
-          ],
-          [
-            149.771111,
-            -36.2332
-          ],
-          [
-            149.771141,
-            -36.23229
-          ],
-          [
-            149.772031,
-            -36.23125
-          ],
-          [
-            149.767291,
-            -36.22219
-          ],
-          [
-            149.765371,
-            -36.22193
-          ]
+  "spotId": "snake-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Snake Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.776512,
+          -36.23108
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.771111,
+          -36.2332
+        ],
+        [
+          149.771141,
+          -36.23229
+        ],
+        [
+          149.772031,
+          -36.23125
+        ],
+        [
+          149.767291,
+          -36.22219
+        ],
+        [
+          149.765371,
+          -36.22193
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Snake Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.77651,
+          -36.23108
+        ],
+        [
+          149.77359,
+          -36.23275
+        ],
+        [
+          149.77111,
+          -36.2332
+        ],
+        [
+          149.77173,
+          -36.23207
+        ],
+        [
+          149.7726,
+          -36.23025
+        ],
+        [
+          149.77052,
+          -36.22811
+        ],
+        [
+          149.77087,
+          -36.22603
+        ],
+        [
+          149.76933,
+          -36.22335
+        ],
+        [
+          149.76729,
+          -36.22219
+        ],
+        [
+          149.76537,
+          -36.22193
+        ],
+        [
+          149.763461,
+          -36.22073
+        ],
+        [
+          149.762281,
+          -36.21887
+        ],
+        [
+          149.760841,
+          -36.2177
+        ],
+        [
+          149.763261,
+          -36.21761
+        ],
+        [
+          149.763861,
+          -36.21755
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

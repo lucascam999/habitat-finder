@@ -1,78 +1,178 @@
 {
-    "spotId": "cooks-hut-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cooks Hut Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.630606,
-            -31.615415
-          ],
-          [
-            152.631343,
-            -31.614171
-          ],
-          [
-            152.632864,
-            -31.613901
-          ],
-          [
-            152.634441,
-            -31.613497
-          ],
-          [
-            152.635312,
-            -31.612416
-          ],
-          [
-            152.63679,
-            -31.611649
-          ],
-          [
-            152.638367,
-            -31.611286
-          ],
-          [
-            152.638794,
-            -31.60899
-          ],
-          [
-            152.639907,
-            -31.608223
-          ],
-          [
-            152.641401,
-            -31.608807
-          ],
-          [
-            152.644432,
-            -31.608314
-          ],
-          [
-            152.645883,
-            -31.607487
-          ],
-          [
-            152.647353,
-            -31.606715
-          ],
-          [
-            152.648597,
-            -31.60571
-          ],
-          [
-            152.64934,
-            -31.604657
-          ]
+  "spotId": "cooks-hut-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cooks Hut Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.630606,
+          -31.615415
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.631343,
+          -31.614171
+        ],
+        [
+          152.632864,
+          -31.613901
+        ],
+        [
+          152.634441,
+          -31.613497
+        ],
+        [
+          152.635312,
+          -31.612416
+        ],
+        [
+          152.63679,
+          -31.611649
+        ],
+        [
+          152.638367,
+          -31.611286
+        ],
+        [
+          152.638794,
+          -31.60899
+        ],
+        [
+          152.639907,
+          -31.608223
+        ],
+        [
+          152.641401,
+          -31.608807
+        ],
+        [
+          152.644432,
+          -31.608314
+        ],
+        [
+          152.645883,
+          -31.607487
+        ],
+        [
+          152.647353,
+          -31.606715
+        ],
+        [
+          152.648597,
+          -31.60571
+        ],
+        [
+          152.64934,
+          -31.604657
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along The Ridge Way",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.63061,
+          -31.61541
+        ],
+        [
+          152.6332,
+          -31.61387
+        ],
+        [
+          152.63531,
+          -31.61242
+        ],
+        [
+          152.63737,
+          -31.61156
+        ],
+        [
+          152.63879,
+          -31.60899
+        ],
+        [
+          152.64092,
+          -31.60875
+        ],
+        [
+          152.64398,
+          -31.60854
+        ],
+        [
+          152.64646,
+          -31.60734
+        ],
+        [
+          152.64888,
+          -31.60549
+        ],
+        [
+          152.64934,
+          -31.60466
+        ],
+        [
+          152.64966,
+          -31.602818
+        ],
+        [
+          152.65187,
+          -31.601465
+        ],
+        [
+          152.653932,
+          -31.600659
+        ],
+        [
+          152.654112,
+          -31.599012
+        ],
+        [
+          152.652138,
+          -31.597497
+        ],
+        [
+          152.650695,
+          -31.595934
+        ],
+        [
+          152.649005,
+          -31.595519
+        ],
+        [
+          152.649136,
+          -31.597422
+        ],
+        [
+          152.648933,
+          -31.599267
+        ],
+        [
+          152.647157,
+          -31.600206
+        ],
+        [
+          152.646122,
+          -31.601627
+        ],
+        [
+          152.646492,
+          -31.602502
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

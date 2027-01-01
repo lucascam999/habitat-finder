@@ -1,90 +1,186 @@
 {
-    "spotId": "bungongo-rd-track-adjungbilly",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Bungongo Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            148.50459,
-            -35.05817
-          ],
-          [
-            148.503866,
-            -35.056921
-          ],
-          [
-            148.502822,
-            -35.055995
-          ],
-          [
-            148.50217,
-            -35.054899
-          ],
-          [
-            148.501655,
-            -35.05374
-          ],
-          [
-            148.501755,
-            -35.052383
-          ],
-          [
-            148.502052,
-            -35.0511
-          ],
-          [
-            148.501749,
-            -35.049737
-          ],
-          [
-            148.500816,
-            -35.048894
-          ],
-          [
-            148.49985,
-            -35.048033
-          ],
-          [
-            148.498979,
-            -35.04697
-          ],
-          [
-            148.49999,
-            -35.046021
-          ],
-          [
-            148.500894,
-            -35.044963
-          ],
-          [
-            148.501331,
-            -35.043659
-          ],
-          [
-            148.502313,
-            -35.0426
-          ],
-          [
-            148.503072,
-            -35.041658
-          ],
-          [
-            148.50386,
-            -35.040314
-          ],
-          [
-            148.504649,
-            -35.039245
-          ]
+  "spotId": "bungongo-rd-track-adjungbilly",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Bungongo Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          148.50459,
+          -35.05817
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bungongo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.503866,
+          -35.056921
+        ],
+        [
+          148.502822,
+          -35.055995
+        ],
+        [
+          148.50217,
+          -35.054899
+        ],
+        [
+          148.501655,
+          -35.05374
+        ],
+        [
+          148.501755,
+          -35.052383
+        ],
+        [
+          148.502052,
+          -35.0511
+        ],
+        [
+          148.501749,
+          -35.049737
+        ],
+        [
+          148.500816,
+          -35.048894
+        ],
+        [
+          148.49985,
+          -35.048033
+        ],
+        [
+          148.498979,
+          -35.04697
+        ],
+        [
+          148.49999,
+          -35.046021
+        ],
+        [
+          148.500894,
+          -35.044963
+        ],
+        [
+          148.501331,
+          -35.043659
+        ],
+        [
+          148.502313,
+          -35.0426
+        ],
+        [
+          148.503072,
+          -35.041658
+        ],
+        [
+          148.50386,
+          -35.040314
+        ],
+        [
+          148.504649,
+          -35.039245
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bungongo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.50459,
+          -35.05817
+        ],
+        [
+          148.50255,
+          -35.05572
+        ],
+        [
+          148.50176,
+          -35.05238
+        ],
+        [
+          148.5017,
+          -35.04954
+        ],
+        [
+          148.49946,
+          -35.04761
+        ],
+        [
+          148.50033,
+          -35.04569
+        ],
+        [
+          148.50135,
+          -35.04353
+        ],
+        [
+          148.50377,
+          -35.04045
+        ],
+        [
+          148.50465,
+          -35.03925
+        ],
+        [
+          148.505539,
+          -35.037479
+        ],
+        [
+          148.506888,
+          -35.036021
+        ],
+        [
+          148.508648,
+          -35.036181
+        ],
+        [
+          148.510378,
+          -35.037433
+        ],
+        [
+          148.511545,
+          -35.0391
+        ],
+        [
+          148.510678,
+          -35.040771
+        ],
+        [
+          148.508964,
+          -35.041957
+        ],
+        [
+          148.508195,
+          -35.04374
+        ],
+        [
+          148.506808,
+          -35.045407
+        ],
+        [
+          148.505247,
+          -35.046588
+        ],
+        [
+          148.503348,
+          -35.047629
+        ],
+        [
+          148.502152,
+          -35.048641
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bungongo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

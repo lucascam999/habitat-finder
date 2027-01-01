@@ -1,90 +1,162 @@
 {
-    "spotId": "two-mile-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Two Mile Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.213667,
-            -35.757821
-          ],
-          [
-            148.213847,
-            -35.758932
-          ],
-          [
-            148.213289,
-            -35.760072
-          ],
-          [
-            148.212162,
-            -35.760838
-          ],
-          [
-            148.210687,
-            -35.761813
-          ],
-          [
-            148.209794,
-            -35.763126
-          ],
-          [
-            148.210448,
-            -35.764031
-          ],
-          [
-            148.209912,
-            -35.765502
-          ],
-          [
-            148.208775,
-            -35.766312
-          ],
-          [
-            148.20738,
-            -35.766033
-          ],
-          [
-            148.206393,
-            -35.767357
-          ],
-          [
-            148.20551,
-            -35.768251
-          ],
-          [
-            148.204255,
-            -35.767011
-          ],
-          [
-            148.203255,
-            -35.766612
-          ],
-          [
-            148.201495,
-            -35.76656
-          ],
-          [
-            148.199972,
-            -35.766142
-          ],
-          [
-            148.198448,
-            -35.76609
-          ],
-          [
-            148.197182,
-            -35.765376
-          ]
+  "spotId": "two-mile-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Two Mile Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.213667,
+          -35.757821
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.213847,
+          -35.758932
+        ],
+        [
+          148.213289,
+          -35.760072
+        ],
+        [
+          148.212162,
+          -35.760838
+        ],
+        [
+          148.210687,
+          -35.761813
+        ],
+        [
+          148.209794,
+          -35.763126
+        ],
+        [
+          148.210448,
+          -35.764031
+        ],
+        [
+          148.209912,
+          -35.765502
+        ],
+        [
+          148.208775,
+          -35.766312
+        ],
+        [
+          148.20738,
+          -35.766033
+        ],
+        [
+          148.206393,
+          -35.767357
+        ],
+        [
+          148.20551,
+          -35.768251
+        ],
+        [
+          148.204255,
+          -35.767011
+        ],
+        [
+          148.203255,
+          -35.766612
+        ],
+        [
+          148.201495,
+          -35.76656
+        ],
+        [
+          148.199972,
+          -35.766142
+        ],
+        [
+          148.198448,
+          -35.76609
+        ],
+        [
+          148.197182,
+          -35.765376
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Two Mile Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.21367,
+          -35.75782
+        ],
+        [
+          148.21355,
+          -35.75974
+        ],
+        [
+          148.21069,
+          -35.76181
+        ],
+        [
+          148.21023,
+          -35.76373
+        ],
+        [
+          148.20991,
+          -35.7655
+        ],
+        [
+          148.2078,
+          -35.76597
+        ],
+        [
+          148.20639,
+          -35.76736
+        ],
+        [
+          148.20485,
+          -35.76779
+        ],
+        [
+          148.20326,
+          -35.76661
+        ],
+        [
+          148.20109,
+          -35.76647
+        ],
+        [
+          148.19845,
+          -35.76609
+        ],
+        [
+          148.19718,
+          -35.76538
+        ],
+        [
+          148.195723,
+          -35.766456
+        ],
+        [
+          148.193448,
+          -35.766769
+        ],
+        [
+          148.191946,
+          -35.765986
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

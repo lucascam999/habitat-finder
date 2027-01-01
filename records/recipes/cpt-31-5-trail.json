@@ -1,58 +1,122 @@
 {
-    "spotId": "cpt-31-5-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "CPT 31/5 Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.730656,
-            -31.135789
-          ],
-          [
-            152.735247,
-            -31.134207
-          ],
-          [
-            152.736609,
-            -31.131085
-          ],
-          [
-            152.738208,
-            -31.131269
-          ],
-          [
-            152.741663,
-            -31.131746
-          ],
-          [
-            152.743143,
-            -31.132068
-          ],
-          [
-            152.743669,
-            -31.132527
-          ],
-          [
-            152.741352,
-            -31.134061
-          ],
-          [
-            152.740837,
-            -31.135447
-          ],
-          [
-            152.740837,
-            -31.136595
-          ]
+  "spotId": "cpt-31-5-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "CPT 31/5 Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.730656,
+          -31.135789
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Maria River State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.735247,
+          -31.134207
+        ],
+        [
+          152.736609,
+          -31.131085
+        ],
+        [
+          152.738208,
+          -31.131269
+        ],
+        [
+          152.741663,
+          -31.131746
+        ],
+        [
+          152.743143,
+          -31.132068
+        ],
+        [
+          152.743669,
+          -31.132527
+        ],
+        [
+          152.741352,
+          -31.134061
+        ],
+        [
+          152.740837,
+          -31.135447
+        ],
+        [
+          152.740837,
+          -31.136595
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Maria River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along CPT 31/1 Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.73066,
+          -31.13579
+        ],
+        [
+          152.73287,
+          -31.13611
+        ],
+        [
+          152.73525,
+          -31.13421
+        ],
+        [
+          152.73566,
+          -31.13184
+        ],
+        [
+          152.73821,
+          -31.13127
+        ],
+        [
+          152.74107,
+          -31.13173
+        ],
+        [
+          152.7434,
+          -31.13207
+        ],
+        [
+          152.74304,
+          -31.13285
+        ],
+        [
+          152.74091,
+          -31.13499
+        ],
+        [
+          152.74084,
+          -31.13659
+        ],
+        [
+          152.740172,
+          -31.138808
+        ],
+        [
+          152.738026,
+          -31.139726
+        ],
+        [
+          152.737779,
+          -31.140544
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Maria River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,30 +1,82 @@
 {
-    "spotId": "crow-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Crow Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.528371,
-            -30.600481
-          ],
-          [
-            149.542817,
-            -30.60236
-          ],
-          [
-            149.554242,
-            -30.603514
-          ]
+  "spotId": "crow-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Crow Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.528371,
+          -30.600481
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.542817,
+          -30.60236
+        ],
+        [
+          149.554242,
+          -30.603514
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Staffords Well Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.52837,
+          -30.60048
+        ],
+        [
+          149.5326,
+          -30.6011
+        ],
+        [
+          149.54576,
+          -30.60272
+        ],
+        [
+          149.5502,
+          -30.60335
+        ],
+        [
+          149.55378,
+          -30.60353
+        ],
+        [
+          149.55424,
+          -30.60351
+        ],
+        [
+          149.556061,
+          -30.600338
+        ],
+        [
+          149.557539,
+          -30.59862
+        ],
+        [
+          149.558997,
+          -30.597185
+        ],
+        [
+          149.559595,
+          -30.596757
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Pilliga East State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

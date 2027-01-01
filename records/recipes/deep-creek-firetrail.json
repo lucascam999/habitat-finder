@@ -1,61 +1,116 @@
 {
-    "spotId": "deep-creek-firetrail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Deep Creek Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.746289,
-            -32.278376
-          ],
-          [
-            148.746576,
-            -32.277278
-          ],
-          [
-            148.746874,
-            -32.275178
-          ],
-          [
-            148.747139,
-            -32.273536
-          ],
-          [
-            148.74738,
-            -32.272183
-          ],
-          [
-            148.747853,
-            -32.269396
-          ],
-          [
-            148.748397,
-            -32.266206
-          ],
-          [
-            148.748421,
-            -32.266057
-          ],
-          [
-            148.748673,
-            -32.264634
-          ],
-          [
-            148.749407,
-            -32.260453
-          ],
-          [
-            148.750074,
-            -32.256555
-          ]
+  "spotId": "deep-creek-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Deep Creek Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.746289,
+          -32.278376
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.746576,
+          -32.277278
+        ],
+        [
+          148.746874,
+          -32.275178
+        ],
+        [
+          148.747139,
+          -32.273536
+        ],
+        [
+          148.74738,
+          -32.272183
+        ],
+        [
+          148.747853,
+          -32.269396
+        ],
+        [
+          148.748397,
+          -32.266206
+        ],
+        [
+          148.748421,
+          -32.266057
+        ],
+        [
+          148.748673,
+          -32.264634
+        ],
+        [
+          148.749407,
+          -32.260453
+        ],
+        [
+          148.750074,
+          -32.256555
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Jones Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.74629,
+          -32.27838
+        ],
+        [
+          148.74714,
+          -32.27354
+        ],
+        [
+          148.75007,
+          -32.25655
+        ],
+        [
+          148.751766,
+          -32.246812
+        ],
+        [
+          148.752174,
+          -32.24468
+        ],
+        [
+          148.752142,
+          -32.242838
+        ],
+        [
+          148.751844,
+          -32.24108
+        ],
+        [
+          148.752088,
+          -32.239235
+        ],
+        [
+          148.753303,
+          -32.23752
+        ],
+        [
+          148.75447,
+          -32.235866
+        ],
+        [
+          148.755746,
+          -32.23502
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}
