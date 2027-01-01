@@ -1,0 +1,34 @@
+{
+ "spotId": "x-line-rd-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Boundary Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     149.629332,
+     -30.640156
+    ],
+    [
+     149.631732,
+     -30.62902
+    ],
+    [
+     149.63376,
+     -30.619833
+    ],
+    [
+     149.63377,
+     -30.619787
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Bibblewindi State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

@@ -1,0 +1,29 @@
+{
+  "id": "binnaway-nature-reserve",
+  "name": "Binnaway Nature Reserve",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Binnaway Nature Reserve",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road and keep trails and gates clear."
+  },
+  "notes": "National Parks gives no opening hours for Binnaway Nature Reserve. Check the park alerts the same day.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/binnaway-nature-reserve/visitor-info",
+      "title": "NPWS: Binnaway Nature Reserve visitor info",
+      "checked": "2027-01-01"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2027-01-01"
+    }
+  ]
+}

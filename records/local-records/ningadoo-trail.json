@@ -1,0 +1,24 @@
+{
+  "id": "ningadoo-trail",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 4,
+  "species": [
+    {
+      "id": "bandy-bandy",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "cunninghams-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "kaputar-rock-skink",
+      "allTime": 2,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.33&lng=150.069&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

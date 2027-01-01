@@ -1,0 +1,30 @@
+{
+  "id": "yambulla-bush-track-79",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 4,
+  "species": [
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.263&lng=149.573&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
