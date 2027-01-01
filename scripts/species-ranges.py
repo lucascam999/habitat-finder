@@ -97,6 +97,52 @@ BOXES = [
     (-23.2, -21.0001, 116.4, 119.1999),  # Western Australia: Karijini and Millstream (28 Dec)
     (-29.2, -28.2001, 143.6, 145.1999),  # Currawinya and Hungerford (28 Dec)
     (-23.0, -22.2001, 142.4, 143.5999),  # Bladensburg, Winton (28 Dec)
+    (-37.6, -35.8001, 150.6, 151.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-37.6, -35.8001, 151.6, 153.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-36.8, -35.8001, 147.6, 147.7999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-36.6, -35.8001, 147.4, 147.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-36.4, -35.8001, 147.2, 147.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-36.2, -34.2001, 145.0, 145.1999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-36.2, -34.2001, 145.2, 145.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-35.8, -34.2001, 144.0, 144.9999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-35.8, -34.2001, 149.4, 149.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-35.8, -34.2001, 153.0, 153.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-35.6, -34.2001, 143.6, 143.9999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-35.4, -34.2001, 143.4, 143.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-35.2, -34.2001, 143.0, 143.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-34.2, -32.0001, 141.0, 142.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-34.2, -32.0001, 143.8, 145.1999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-34.2, -32.0001, 145.2, 145.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-34.2, -32.0001, 149.4, 149.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-34.2, -32.0001, 153.0, 153.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-33.2, -32.0001, 142.4, 143.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-33.2, -32.0001, 143.4, 143.7999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-33.2, -32.0001, 145.6, 146.9999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-33.2, -32.0001, 147.0, 147.7999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-32.0, -31.8001, 141.0, 143.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-32.0, -30.0001, 143.4, 145.1999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-32.0, -31.0001, 145.2, 146.9999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-32.0, -30.0001, 147.0, 147.7999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-31.8, -30.0001, 141.0, 141.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-31.8, -30.0001, 143.0, 143.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-31.2, -30.0001, 147.8, 148.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-31.2, -30.0001, 150.6, 151.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-31.0, -30.0001, 146.4, 146.9999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-30.8, -30.0001, 141.6, 142.9999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-30.0, -29.0001, 141.0, 143.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-30.0, -29.2001, 143.4, 145.1999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-30.0, -29.0001, 145.2, 146.9999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-30.0, -29.0001, 147.0, 148.3999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-30.0, -29.6001, 150.6, 151.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-29.8, -29.0001, 148.4, 149.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-29.8, -29.0001, 149.6, 150.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-29.6, -29.0001, 150.6, 150.7999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-29.2, -29.0001, 143.4, 143.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-29.0, -28.8001, 149.0, 149.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-29.0, -28.6001, 149.6, 150.7999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-28.6, -28.4001, 150.0, 151.5999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-28.6, -28.4001, 151.6, 152.1999),  # New South Wales, the rest of it (1 Jan 2027)
+    (-28.4, -28.2001, 152.0, 152.1999),  # New South Wales, the rest of it (1 Jan 2027)
 ]
 CELL = 0.2
 MIN_RECORDS = 2
@@ -161,7 +207,8 @@ def where(sp, boxes):
     parts = []
     for south, north, west, east in boxes:
         south = max(south, sp.get('nativeNorthOf', south))  # south of it they are strays
-        if south >= north:
+        east = min(east, sp.get('nativeWestOf', east))  # and past this line too
+        if south >= north or west >= east:
             continue
         if sp['id'] in (TROPICS if south < TROPICS_SOUTH else NAMES['tropics']['notHere']):
             continue
