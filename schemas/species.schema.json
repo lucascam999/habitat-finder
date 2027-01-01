@@ -44,6 +44,7 @@
           }
         },
         "nativeNorthOf": { "type": "number", "minimum": -45, "maximum": -10, "description": "Wild only north of this latitude. Records at spots south of it are escaped or moved animals and are not counted, shown or scored (isStray in src/scoring/local.js)." },
+        "nativeWestOf": { "type": "number", "minimum": 112, "maximum": 154, "description": "Wild only west of this longitude, an inland animal. Records east of it are pets, moved animals or wrong names and are not counted, shown or scored (isStray in src/scoring/local.js)." },
         "escapee": { "type": "boolean", "description": "Escaped, released or translocated pet with no wild population here. Hidden from Intel (Lucas, 19 Dec)." },
         "inatTaxonId": { "type": ["integer", "null"], "minimum": 1 },
         "noOpenPhotos": { "type": "boolean", "description": "No openly licensed photo of this species could be found, so it has none. Intel says so." },

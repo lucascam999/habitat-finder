@@ -130,7 +130,7 @@ export function findsOn({ dates, spots, feeds, speciesById, want = () => true })
     for (const r of feed.records) {
       if (r.observed < first) continue;
       const sp = r.speciesId ? speciesById.get(r.speciesId) ?? null : null;
-      if (sp?.escapee || isStray(sp, spot.location.lat) || !want(sp)) continue;
+      if (sp?.escapee || isStray(sp, spot.location.lat, spot.location.lng) || !want(sp)) continue;
       const of = finds.get(dateOf(r));
       if (!of) continue;
       // Several spots can have the same record: the one it is beside, then the one that looks least far.

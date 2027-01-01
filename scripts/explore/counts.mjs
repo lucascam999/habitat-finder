@@ -60,7 +60,7 @@ async function count(region) {
   const all = await month({});
   const counts = { total: species.length, frogs: inGroup(TAXON.frogs), snakes: inGroup(TAXON.snakes), turtles: inGroup(TAXON.turtles) };
   counts.lizards = counts.total - counts.frogs - counts.snakes - counts.turtles;
-  const ours = taxonMap(SPECIES.filter((s) => !isStray(s, lat)), lat, lng);
+  const ours = taxonMap(SPECIES.filter((s) => !isStray(s, lat, lng)), lat, lng);
   const speciesFound = found.results.filter((r) => !SEA.test(r.taxon.name)).map((r) => ours.get(r.taxon.id)).filter(Boolean);
   return { counts, speciesFound, monthly: { found: herps, all } };
 }

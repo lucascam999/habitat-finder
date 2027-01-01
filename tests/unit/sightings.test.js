@@ -128,6 +128,9 @@ test('an animal only wild further north is left out south of its line', async ()
   assert.equal(isStray(turtle, -33.8), true);
   assert.equal(isStray(turtle, -27.4), false);
   assert.equal(isStray({ id: 'local' }, -33.8), false);
+  const inland = { id: 'made-up-python', nativeWestOf: 149 };
+  assert.equal(isStray(inland, -29, 153.5), true);
+  assert.equal(isStray(inland, -29, 142), false);
   const resp = { results: [{ taxon: { id: 900 }, count: 4 }] };
   assert.deepEqual(parseLocal({ allTime: resp }, [turtle], -33.8, 151).local, {});
   assert.equal(parseLocal({ allTime: resp }, [turtle], -27.4, 152.8).local['made-up-turtle'].allTime, 4);

@@ -86,14 +86,15 @@ export function clock(time) {
  * @param {Map<string, object>} speciesById
  * @param {string} today  Local YYYY-MM-DD.
  * @param {number} [lat]  The spot's latitude, to leave out animals only wild further north.
+ * @param {number} [lng]  Its longitude, to leave out inland animals at the coast.
  * @returns {{night: object[], day: object[], last90Days: number, last7Days: number}}
  */
-export function feedBySpecies(feed, speciesById, today, lat) {
+export function feedBySpecies(feed, speciesById, today, lat, lng) {
   const rows = new Map();
   for (const r of feed?.records ?? []) {
     const key = r.speciesId || `t${r.taxonId}`;
     const sp = r.speciesId ? speciesById.get(r.speciesId) : null;
-    if (sp?.escapee || isStray(sp, lat)) continue;
+    if (sp?.escapee || isStray(sp, lat, lng)) continue;
     let row = rows.get(key);
     if (!row) {
       row = {

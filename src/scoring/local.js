@@ -39,8 +39,9 @@ export function since90(date) {
 // East Gippsland is on the coast side, though it lies west of 149.5: its pythons are Diamond Pythons.
 // North of 23 S the coast bends west: everything covered there so far is on the coast side.
 export const isInland = (lat, lng) => lat < -23 && lng < (lat < -37.2 ? 147 : lat < -32 ? 149.5 : lat < -29 ? 151.6 : 148);
-/** A species that is wild further north: south of its line a record is an escaped pet, a stowaway or a moved animal. */
-export const isStray = (s, lat) => s?.nativeNorthOf !== undefined && lat !== undefined && lat <= s.nativeNorthOf;
+/** A species that is wild further north (or further inland, `nativeWestOf`): past its line a record is an escaped pet, a stowaway or a moved animal. */
+export const isStray = (s, lat, lng) => (s?.nativeNorthOf !== undefined && lat !== undefined && lat <= s.nativeNorthOf)
+  || (s?.nativeWestOf !== undefined && lng !== undefined && lng >= s.nativeWestOf);
 const [NORTHERN_SKINK, SOUTHERN_SKINK, SKINK_LINE] = [1677839, 38592, 149.2];
 export const taxonMap = (species, lat = -33.7, lng = null) => {
   const here = ({ above = -90, below = 90, inland = false } = {}) => lat > above && lat <= below && inland === isInland(lat, lng ?? 153.5);
@@ -53,7 +54,7 @@ export const taxonMap = (species, lat = -33.7, lng = null) => {
 
 function countsBySpecies(resp, species, lat, lng) {
   const out = {};
-  const byTaxon = taxonMap(species.filter((s) => !isStray(s, lat)), lat, lng);
+  const byTaxon = taxonMap(species.filter((s) => !isStray(s, lat, lng)), lat, lng);
   for (const r of resp?.results ?? []) {
     const ours = new Set([r.taxon.id, ...(r.taxon.ancestor_ids ?? [])].map((id) => byTaxon.get(id)).filter(Boolean));
     for (const id of ours) out[id] = (out[id] ?? 0) + r.count;
@@ -112,7 +113,7 @@ export function nearWalk(lat, lng, spot, route, m = VISIT_M) {
  * @returns {Record<string, number>}
  */
 export function countVisits(observations, species, spot, route, counted = {}) {
-  const byTaxon = taxonMap(species.filter((s) => !isStray(s, spot.location?.lat)), spot.location?.lat, spot.location?.lng);
+  const byTaxon = taxonMap(species.filter((s) => !isStray(s, spot.location?.lat, spot.location?.lng)), spot.location?.lat, spot.location?.lng);
   const seen = {};
   for (const o of observations) {
     if (o.obscured || !o.location || !o.observed_on || (o.positional_accuracy ?? 0) > VISIT_M) continue;

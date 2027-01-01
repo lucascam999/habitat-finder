@@ -214,9 +214,9 @@ function el(tag, attrs = {}, ...children) {
  * option on 20 Dec 2026 while Lucas was away; mockups/sightings-feed). Night species first,
  * then day. Tap a species for its records. Returns null with no feed.
  */
-export function sightingsCard(feed, speciesById, today, checked, lat) {
+export function sightingsCard(feed, speciesById, today, checked, lat, lng) {
   if (!feed) return null;
-  const g = feedBySpecies(feed, speciesById, today, lat);
+  const g = feedBySpecies(feed, speciesById, today, lat, lng);
   const row = (r) => el('details', { class: `sf-row${r.night ? '' : ' day'}`, 'data-sighting': r.key },
     el('summary', {},
       el('i', { class: 'sf-dot' }),
@@ -671,7 +671,7 @@ export function renderSpotDetail(root, ctx) {
   }
   // What is on record here all year, apart from today's chances (Lucas, 27 Dec).
   parts.push(foundCard({ spot, record: ctx.localRecord, speciesById, park: ctx.parkSpecies, suited: ctx.suited, zones, photosOf: ctx.photosOf, count: ctx.speciesCount, onOpenSpecies: ctx.onOpenSpecies,
-    lately: sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked, spot.location.lat) }));
+    lately: sightingsCard(ctx.sightings, speciesById, ctx.today, ctx.sightingsChecked, spot.location.lat, spot.location.lng) }));
 
   // Water beside the chosen route: fresh or tidal, what drains into it, and
   // any published test.

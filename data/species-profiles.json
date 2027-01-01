@@ -127861,6 +127861,951 @@
           "checked": "2026-12-28"
         }
       ]
+    },
+    {
+      "id": "kates-leaf-tailed-gecko",
+      "summary": "Large, flat gecko with a leaf-shaped tail, found only on one belt of sandstone in north-east NSW. Endangered.",
+      "when": {
+        "text": "The NSW survey guide gives September to February (NSW Government BioNet)."
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sandstone cliffs, outcrops and boulder piles between the Clarence River and the south end of the Richmond Range, and the dry eucalypt forest around them (NSW determination).",
+        "microhabitat": "Open rock faces at night; cracks and crevices in the sandstone by day.",
+        "zones": [
+          "heath-rock",
+          "woodland-ridge"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "From the track, shine a light slowly over rock faces and boulders. Its eyes shine only dully, so look for the flat outline as well (NSW Government BioNet). Look and leave it: never touch or move one."
+      },
+      "identification": {
+        "features": "Greenish-grey to brown with darker blotches. A brown stripe down the back is broken by about six or seven weak pale bands, and there is a weak V between the eyes (NSW determination).",
+        "size": "About 20 cm in all",
+        "lookAlikes": [
+          {
+            "name": "Border Ranges Leaf-tailed Gecko",
+            "howToTell": "Lives in rainforest further north and east, often on fig trees, and has a deep V between the eyes."
+          }
+        ]
+      },
+      "diet": "It sits and waits for prey at night (NSW determination). What it eats is not given in the sources read.",
+      "conservation": "Endangered in NSW since 9 August 2024 (NSW determination).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same rocks, trees or burrows.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/kates-leaf-tailed-gecko-saltuarius-kateae-final-determination.pdf",
+          "title": "NSW Threatened Species Scientific Committee 2024: final determination for Kate's Leaf-tailed Gecko",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+          "title": "NSW Government BioNet: threatened species profiles",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saltuarius&species=kateae",
+          "title": "Reptile Database: Saltuarius kateae",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays two eggs at a time, as most geckos do. Captive relatives lay from September to January.",
+            "read": "full",
+            "source": {
+              "url": "https://www.environment.nsw.gov.au/sites/default/files/kates-leaf-tailed-gecko-saltuarius-kateae-final-determination.pdf",
+              "title": "NSW Threatened Species Scientific Committee 2024: final determination for Kate's Leaf-tailed Gecko",
+              "checked": "2027-01-01"
+            }
+          },
+          {
+            "topic": "shelter",
+            "text": "Shelters by day in cracks and crevices in sandstone.",
+            "read": "full",
+            "source": {
+              "url": "https://www.environment.nsw.gov.au/sites/default/files/kates-leaf-tailed-gecko-saltuarius-kateae-final-determination.pdf",
+              "title": "NSW Threatened Species Scientific Committee 2024: final determination for Kate's Leaf-tailed Gecko",
+              "checked": "2027-01-01"
+            }
+          },
+          {
+            "topic": "fire-and-clearing",
+            "text": "Surveys suggest the 2019 and 2020 fires cost up to half of some populations.",
+            "read": "full",
+            "source": {
+              "url": "https://www.environment.nsw.gov.au/sites/default/files/kates-leaf-tailed-gecko-saltuarius-kateae-final-determination.pdf",
+              "title": "NSW Threatened Species Scientific Committee 2024: final determination for Kate's Leaf-tailed Gecko",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "central-netted-dragon",
+      "summary": "Stocky orange-brown dragon of open sandy country, with a dark net pattern. Often sits on a log or termite mound.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Sun matters: it basks to warm up, then hides in a burrow or climbs off the ground in the hottest part of the day (via Wikipedia).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Open, sandy, dry country with little plant cover, across the inland and into western NSW (via Wikipedia).",
+        "microhabitat": "Logs, stones, termite mounds, dirt banks and fence posts; burrows at the foot of stumps and grass clumps.",
+        "zones": [
+          "saltbush-mulga",
+          "spinifex",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "On a sunny morning, drive or walk slowly and check every log, mound and post beside the track."
+      },
+      "identification": {
+        "features": "Pale reddish to bright orange-brown with a dark brown net pattern over the head and body, a narrow pale stripe down the back, a short blunt head and a low crest on the neck (via Wikipedia).",
+        "size": "About 10 cm snout to vent, 25 to 28 cm in all (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Painted Dragon",
+            "howToTell": "Has bars and blotches, not a net, and breeding males turn blue on the throat."
+          }
+        ]
+      },
+      "diet": "Ants make up about 10 to 30% of its food (Reptile Database). It also takes termites (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small lizards default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Central_netted_dragon",
+          "title": "Wikipedia: Central netted dragon (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Agamidae/Ctenophorus/nuchalis",
+          "title": "Australian Reptile Online Database: Central Netted Dragon",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenophorus&species=nuchalis",
+          "title": "Reptile Database: Ctenophorus nuchalis",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "shelter",
+            "text": "Keeps several short burrows, often six to eight, at the foot of stumps, grass clumps and mounds.",
+            "read": "full",
+            "source": {
+              "url": "https://en.wikipedia.org/wiki/Central_netted_dragon",
+              "title": "Wikipedia: Central netted dragon (used only for statements it cites to a named source)",
+              "checked": "2027-01-01"
+            }
+          },
+          {
+            "topic": "fire-and-clearing",
+            "text": "Becomes more common where plant cover is thin, such as after drought, grazing or fire.",
+            "read": "full",
+            "source": {
+              "url": "https://en.wikipedia.org/wiki/Central_netted_dragon",
+              "title": "Wikipedia: Central netted dragon (used only for statements it cites to a named source)",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ringed-brown-snake",
+      "summary": "The smallest brown snake, about 50 cm long, with a black head and a few thin dark rings. Endangered in NSW.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Out by day, and may hunt on warm nights (NSW Government BioNet).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Dry country in the north-west of NSW: woodland, mallee, shrubland and grassland, rocky outcrops and dry creek beds (NSW Government BioNet).",
+        "microhabitat": "Ground litter and old animal burrows at night; spinifex and fallen timber.",
+        "zones": [
+          "mallee-woodland",
+          "saltbush-mulga",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "road-cruise"
+        ],
+        "text": "Watch the track well ahead by day, and bare roads on warm evenings. Keep back and let it go."
+      },
+      "identification": {
+        "features": "Grey-brown to red-brown with a black head, a cream band, a black neck, and four to seven dark rings spaced along the body. The rings can fade with age (via Wikipedia).",
+        "size": "About 50 cm",
+        "lookAlikes": [
+          {
+            "name": "Eastern Brown Snake",
+            "howToTell": "Young ones also have a black head and neck band, and some are ringed. Treat any as dangerous."
+          }
+        ]
+      },
+      "diet": "Mostly small skinks, and now and then a small mammal (NSW Government BioNet).",
+      "conservation": "Endangered in NSW (NSW Government BioNet).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Treated as a small snake that moves about more than a skink.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+          "title": "NSW Government BioNet: threatened species profiles",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ringed_brown_snake",
+          "title": "Wikipedia: Ringed brown snake (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Pseudonaja/modesta",
+          "title": "Australian Reptile Online Database: Ringed Brown Snake",
+          "checked": "2027-01-01"
+        }
+      ],
+      "venom": {
+        "level": "dangerous",
+        "bite": "Only one written-up bite was found: a girl bitten in 1987 had mild symptoms and her blood still clotted. Its close relatives are among the most dangerous snakes, so treat any bite as an emergency.",
+        "basis": "species",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Ringed_brown_snake",
+            "title": "Wikipedia: Ringed brown snake (used only for statements it cites to a named source)",
+            "checked": "2027-01-01"
+          },
+          {
+            "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Pseudonaja/modesta",
+            "title": "Australian Reptile Online Database: Ringed Brown Snake",
+            "checked": "2027-01-01"
+          }
+        ]
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "shelter",
+            "text": "Shelters at night in ground litter or old animal burrows.",
+            "read": "full",
+            "source": {
+              "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+              "title": "NSW Government BioNet: threatened species profiles",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "woma",
+      "summary": "Thick-bodied desert python with bold bands and no black hood. In NSW it lives only in the far north-west. Threatened.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Feeds at night (NSW Government BioNet). No weather study was found, so the app borrows general snake evidence: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Sandy plains, dunes and deep cracking black soil in the far north-west of NSW, in spinifex, shrubland and dry woodland (NSW Government BioNet).",
+        "microhabitat": "Open ground at night; animal burrows, hollow logs and grass clumps by day.",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Drive sandy roads slowly on a warm night, and walk dune tracks with a headlamp."
+      },
+      "identification": {
+        "features": "Olive-brown to reddish-brown with darker bands from neck to tail, a narrow head with no dark hood, and a cream to yellow belly with pink or brown blotches (NSW Government BioNet).",
+        "size": "About 1.5 m on average, up to 2.7 m (NSW Government BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Black-headed Python",
+            "howToTell": "Has a glossy black head and neck. Lives further north."
+          }
+        ]
+      },
+      "diet": "Lizards, snakes, birds and small mammals. It lies in wait and can wriggle its tail as a lure, and it also hunts through burrows (NSW Government BioNet).",
+      "conservation": "Vulnerable in NSW (NSW Government BioNet).",
+      "movement": {
+        "fidelity": "low",
+        "basis": "group-default",
+        "summary": "Larger snakes default to low fidelity: they roam, so an old record says little about tonight.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+          "title": "NSW Government BioNet: threatened species profiles",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Woma_python",
+          "title": "Wikipedia: Woma python (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Pythonidae/Aspidites/ramsayi",
+          "title": "Australian Reptile Online Database: Woma",
+          "checked": "2027-01-01"
+        }
+      ],
+      "venom": {
+        "level": "none",
+        "bite": "Pythons have no venom. A bite can still cut and needs cleaning.",
+        "basis": "related-species",
+        "sources": [
+          {
+            "url": "https://reptile-database.reptarium.cz/species?genus=Aspidites&species=ramsayi",
+            "title": "Reptile Database: Aspidites ramsayi",
+            "checked": "2027-01-01"
+          }
+        ]
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "shelter",
+            "text": "Shelters in animal burrows, hollow logs or under grass clumps.",
+            "read": "full",
+            "source": {
+              "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+              "title": "NSW Government BioNet: threatened species profiles",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "centralian-blue-tongue",
+      "summary": "Big, heavy skink with many orange-brown bands and a black stripe through the eye. In NSW it lives only in the far north-west corner. Threatened.",
+      "when": {
+        "text": "Most active in the hottest months (NSW Government BioNet)."
+      },
+      "triggers": {
+        "text": "Out by day and at night, mostly in the hottest months (NSW Government BioNet).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Dunes, sandy plains and stony hills. In NSW probably only in spinifex on red sand in the far north-west (NSW Government BioNet).",
+        "microhabitat": "Open sandy or stony ground near spinifex clumps.",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan",
+          "road-cruise"
+        ],
+        "text": "Drive slowly through red sand country early and late on hot days, and watch the road edges."
+      },
+      "identification": {
+        "features": "Pale brown to grey with nine or more wide orange-brown bands and a black stripe from the eye to above the ear (via Wikipedia).",
+        "size": "Large and thickset; no length is given in the sources read",
+        "lookAlikes": [
+          {
+            "name": "Western Blue-tongue",
+            "howToTell": "Has fewer, wider dark bands."
+          }
+        ]
+      },
+      "diet": "Insects, carrion and plants (NSW Government BioNet).",
+      "conservation": "Vulnerable in NSW (NSW Government BioNet).",
+      "movement": {
+        "fidelity": "medium",
+        "basis": "species",
+        "summary": "Moves about 120 to 245 m in a day, mostly in short trips under 20 m (via Wikipedia).",
+        "unknown": "No home range figure was found, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+          "title": "NSW Government BioNet: threatened species profiles",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Centralian_blue-tongued_skink",
+          "title": "Wikipedia: Centralian blue-tongued skink (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Tiliqua/multifasciata",
+          "title": "Australian Reptile Online Database: Centralian Blue-tongue",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Gives birth to two to ten live young.",
+            "read": "full",
+            "source": {
+              "url": "https://en.wikipedia.org/wiki/Centralian_blue-tongued_skink",
+              "title": "Wikipedia: Centralian blue-tongued skink (used only for statements it cites to a named source)",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "interior-blind-snake",
+      "summary": "Worm-like burrowing snake of red sand in the far west. Endangered in NSW and hard to find anywhere.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Active at night (NSW Government BioNet). No weather study was found, so the app borrows general snake evidence: warm nights.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Red sandy soil in spinifex, Mitchell grassland or shrubland in the far west of NSW (NSW Government BioNet).",
+        "microhabitat": "Underground, in termite nests and under logs; now and then on open sand at night.",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "road-cruise",
+          "spotlight-walk"
+        ],
+        "text": "Look on bare sand and sandy roads on warm nights. It is seldom on the surface."
+      },
+      "identification": {
+        "features": "Grey-brown to reddish-brown with a paler snout, smooth shiny scales and tiny dark eye spots (NSW Government BioNet and via Wikipedia).",
+        "size": "About 25 cm, up to about 40 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Dark-spined Blind Snake",
+            "howToTell": "Usually has a darker back. Telling blind snakes apart for certain means counting scales."
+          }
+        ]
+      },
+      "diet": "Mostly ants and termites (NSW Government BioNet).",
+      "conservation": "Endangered in NSW (NSW Government BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Blind snakes default to high fidelity: they spend most of their time underground in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+          "title": "NSW Government BioNet: threatened species profiles",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Interior_blind_snake",
+          "title": "Wikipedia: Interior blind snake (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Typhlopidae/Anilios/endoterus",
+          "title": "Australian Reptile Online Database: Interior Blind Snake",
+          "checked": "2027-01-01"
+        }
+      ],
+      "venom": {
+        "level": "none",
+        "bite": "Blind snakes have no venom and a tiny mouth set under the snout. No bite on a person was found written up.",
+        "basis": "related-species",
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Interior_blind_snake",
+            "title": "Wikipedia: Interior blind snake (used only for statements it cites to a named source)",
+            "checked": "2027-01-01"
+          }
+        ]
+      },
+      "ecology": {
+        "facts": [
+          {
+            "topic": "shelter",
+            "text": "Shelters in the ground, in termite nests or under rocks and logs.",
+            "read": "full",
+            "source": {
+              "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+              "title": "NSW Government BioNet: threatened species profiles",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "northern-spiny-tailed-gecko",
+      "summary": "Shrub gecko of the dry inland with long spines above its eyes, like lashes, and more along its tail.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Dry shrubland and spinifex across the inland, reaching western NSW (via Wikipedia and the Reptile Database).",
+        "microhabitat": "Branches of shrubs and clumps of spinifex.",
+        "zones": [
+          "saltbush-mulga",
+          "spinifex",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk slowly beside shrubs after dark and check the twigs from knee to head height."
+      },
+      "identification": {
+        "features": "Very variable: plain grey to rich brown, mottled grey, white and orange. Spines along the tail, and long spines above the eyes (via Wikipedia).",
+        "size": "About 9 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Southern Spiny-tailed Gecko",
+            "howToTell": "Lacks the long spines above the eyes."
+          }
+        ]
+      },
+      "diet": "Little is known. Insects and other small animals, and it has been seen licking wattle sap (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same rocks, trees or burrows.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Northern_spiny-tailed_gecko",
+          "title": "Wikipedia: Northern spiny-tailed gecko (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Strophurus&species=ciliaris",
+          "title": "Reptile Database: Strophurus ciliaris",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays two eggs at a time.",
+            "read": "full",
+            "source": {
+              "url": "https://en.wikipedia.org/wiki/Northern_spiny-tailed_gecko",
+              "title": "Wikipedia: Northern spiny-tailed gecko (used only for statements it cites to a named source)",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "southern-sandslider",
+      "summary": "Tiny, snake-like skink that swims through loose sand. It has no front legs and very small back ones.",
+      "when": {
+        "text": "Breeds over summer, with eggs laid from November to February (via Wikipedia)."
+      },
+      "triggers": {
+        "text": "Likes a body temperature of 21 to 36 C, and feeds late at night to early morning (via Wikipedia).",
+        "basis": "species"
+      },
+      "where": {
+        "text": "Sand dunes, mostly the loose crests with little plant cover, in the far west of NSW and across the inland deserts (via Wikipedia).",
+        "microhabitat": "In and just under loose sand, and in sandy termite mounds.",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga",
+          "mallee-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk"
+        ],
+        "text": "Walk dune tracks late on a warm night and look for thin wavy lines in the sand, then a tiny lizard at the end of one."
+      },
+      "identification": {
+        "features": "Red to brown with a darker line along the side. No front legs, and small back legs (via Wikipedia).",
+        "size": "About 4 to 6 cm snout to vent (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Eastern Robust Slider",
+            "howToTell": "Much bigger and thicker."
+          }
+        ]
+      },
+      "diet": "Mostly termites, at least 78% of its food in one study, and other small insects (via Wikipedia).",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Lerista_labialis",
+          "title": "Wikipedia: Lerista labialis (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Lerista/labialis",
+          "title": "Australian Reptile Online Database: Southern Sandslider",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lerista&species=labialis",
+          "title": "Reptile Database: Lerista labialis",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays about two eggs between November and February.",
+            "read": "full",
+            "source": {
+              "url": "https://en.wikipedia.org/wiki/Lerista_labialis",
+              "title": "Wikipedia: Lerista labialis (used only for statements it cites to a named source)",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "southern-sandplain-gecko",
+      "summary": "Slim reddish-brown ground gecko with a pale stripe down its back and small pale spots on its sides. Threatened in NSW.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Group gecko evidence applies: mild to warm nights. No species-specific threshold was found.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Red sand country in the far west of NSW, and dry inland country in nearby states (NSW Government BioNet; Eastwood and others 2020).",
+        "microhabitat": "Open ground: firm sand, coarse sand, sandy clay or stony country. Not gibber, cracking clay or soft dune sand.",
+        "zones": [
+          "saltbush-mulga",
+          "spinifex"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Scan open firm ground with a headlamp, or drive quiet dirt roads slowly after dark."
+      },
+      "identification": {
+        "features": "Plain dark reddish-brown with a clear pale stripe down the back, thinly edged in black, that splits in two at the nape and runs to each eye, and small pale yellowish spots on the sides. Fairly short tail (Eastwood and others 2020).",
+        "size": "About 9 cm in all (NSW Government BioNet)",
+        "lookAlikes": [
+          {
+            "name": "Beaded Gecko",
+            "howToTell": "Has rows of bead-like scales and a wavy-edged stripe."
+          }
+        ]
+      },
+      "diet": "Small insects (NSW Government BioNet).",
+      "conservation": "Vulnerable in NSW (NSW Government BioNet).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Geckos default to high fidelity: most stay around the same rocks, trees or burrows.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://data.bionet.nsw.gov.au/biosvcapp/odata/ThreatenedBiodiversity_Species",
+          "title": "NSW Government BioNet: threatened species profiles",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://museum.wa.gov.au/sites/default/files/WAMRecords_2020_35_63to86_EASTWOODetal.pdf",
+          "title": "Eastwood and others 2020: revision of Lucasium stenodactylus, Records of the Western Australian Museum 35",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Lucasium&species=microplax",
+          "title": "Reptile Database: Lucasium microplax",
+          "checked": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "id": "unspotted-yellow-sided-ctenotus",
+      "summary": "Fast, long-legged striped skink of inland forest in southern Queensland and the north of NSW.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Out by day, as other ctenotus skinks are (judgement call). Sunny, warm days suit them.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Forest on the inland plains of southern Queensland and northern NSW (via Wikipedia).",
+        "microhabitat": "Open ground between grass clumps and fallen timber (judgement call, as for its relatives).",
+        "zones": [
+          "woodland-ridge",
+          "grassy-woodland"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Stand still beside a sunny patch and wait for a striped skink to come back out."
+      },
+      "identification": {
+        "features": "A striped skink with plain yellowish sides and no spots on them, as its name says (via Wikipedia).",
+        "size": "About 6.5 cm snout to vent, up to 8.4 cm (via Wikipedia)",
+        "lookAlikes": [
+          {
+            "name": "Robust Ctenotus",
+            "howToTell": "Has pale spots along its dark sides."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed in NSW or nationally; IUCN Least Concern (via Wikipedia).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Ctenotus_ingrami",
+          "title": "Wikipedia: Ctenotus ingrami (used only for statements it cites to a named source)",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Ctenotus/ingrami",
+          "title": "Australian Reptile Online Database: Ingram's Ctenotus",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=ingrami",
+          "title": "Reptile Database: Ctenotus ingrami",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "read": "full",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Ctenotus&species=ingrami",
+              "title": "Reptile Database: Ctenotus ingrami",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ghost-skink",
+      "summary": "Pale, shiny sand-swimming skink of the desert dunes, with faint thin bands on the tail.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Out at night, as other sand-swimmers are (judgement call). Warm nights suit them.",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Desert dunes around the Lake Eyre basin, reaching the north-west corner of NSW (Reptile Database).",
+        "microhabitat": "Loose dune sand (judgement call, from where it has been collected).",
+        "zones": [
+          "spinifex",
+          "saltbush-mulga"
+        ]
+      },
+      "how": {
+        "methods": [
+          "spotlight-walk",
+          "road-cruise"
+        ],
+        "text": "Walk sandy tracks on a warm night and look for a pale, glossy skink on the surface."
+      },
+      "identification": {
+        "features": "Slender and pale, often with no bands on the back, and 29 to 39 thin, very pale bands across the tail. Small head with a flat snout (Australian Reptile Online Database).",
+        "size": "About 8 cm snout to vent, up to 9.2 cm",
+        "lookAlikes": [
+          {
+            "name": "Broad-banded Sand-swimmer",
+            "howToTell": "Has bold, wide dark bands across the back."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed.",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Eremiascincus/phantasmus",
+          "title": "Australian Reptile Online Database: Eremiascincus phantasmus",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Eremiascincus&species=phantasmus",
+          "title": "Reptile Database: Eremiascincus phantasmus",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "breeding",
+            "text": "Lays eggs.",
+            "read": "full",
+            "source": {
+              "url": "https://reptile-database.reptarium.cz/species?genus=Eremiascincus&species=phantasmus",
+              "title": "Reptile Database: Eremiascincus phantasmus",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "coastal-shadeskink",
+      "summary": "Secretive little skink of the north coast lowlands, known from few places. Its tail is redder than its back.",
+      "when": {
+        "text": "No study of its months was found, so the app borrows its animal group."
+      },
+      "triggers": {
+        "text": "Not studied in the sources read. Out by day, as other shadeskinks are (judgement call).",
+        "basis": "group"
+      },
+      "where": {
+        "text": "Coastal lowlands from about Port Macquarie to Byron Bay, with one old record at Myall Lakes, and on North Stradbroke Island (NSW assessment).",
+        "microhabitat": "Low dense cover in coastal heath and swampy ground (judgement call, from its other name, Heath Shadeskink).",
+        "zones": [
+          "heath-rock",
+          "wetland-creek"
+        ]
+      },
+      "how": {
+        "methods": [
+          "dusk-scan"
+        ],
+        "text": "Watch the shaded edge of a coastal track and wait. It is easily taken for a garden skink, so get a sharp side-on photo."
+      },
+      "identification": {
+        "features": "Brown to rich russet above with a fine white stripe along the side, and a tail that is usually a brighter red or gold than the back (Cogger 2014, in the NSW assessment).",
+        "size": "About 4 cm snout to vent",
+        "lookAlikes": [
+          {
+            "name": "Pale-flecked Garden Sunskink",
+            "howToTell": "Lacks the fine white side stripe and the reddish tail."
+          }
+        ]
+      },
+      "diet": "Not given in the sources read.",
+      "conservation": "Not listed. NSW calls it data deficient: too little is known to judge (NSW assessment).",
+      "movement": {
+        "fidelity": "high",
+        "basis": "group-default",
+        "summary": "Not studied in the sources read. Small skinks default to high fidelity: most stay in one patch.",
+        "unknown": "No movement study was looked for beyond the sources listed, 1 Jan 2027."
+      },
+      "sources": [
+        {
+          "url": "https://www.environment.nsw.gov.au/sites/default/files/2024-09/data-deficient-conservation-assessment-saproscincus-oriarus.pdf",
+          "title": "NSW Threatened Species Scientific Committee: conservation assessment of Saproscincus oriarus",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://arod.com.au/arod/reptilia/Squamata/Scincidae/Saproscincus/oriarus",
+          "title": "Australian Reptile Online Database: Saproscincus oriarus",
+          "checked": "2027-01-01"
+        },
+        {
+          "url": "https://reptile-database.reptarium.cz/species?genus=Saproscincus&species=oriarus",
+          "title": "Reptile Database: Saproscincus oriarus",
+          "checked": "2027-01-01"
+        }
+      ],
+      "ecology": {
+        "facts": [
+          {
+            "topic": "detection",
+            "text": "Secretive and hard to find: most records are chance sightings.",
+            "read": "full",
+            "source": {
+              "url": "https://www.environment.nsw.gov.au/sites/default/files/2024-09/data-deficient-conservation-assessment-saproscincus-oriarus.pdf",
+              "title": "NSW Threatened Species Scientific Committee: conservation assessment of Saproscincus oriarus",
+              "checked": "2027-01-01"
+            }
+          }
+        ]
+      }
     }
   ]
 }

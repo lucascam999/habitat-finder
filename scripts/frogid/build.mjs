@@ -85,7 +85,7 @@ export function spotRecord(spot, route, near, speciesById, visitsSince) {
     if (r.acc > PLACE_M || kmBetween(r, spot.location) > radiusKm) continue;
     all.add(nightKey(r));
     const s = speciesById.get(r.id);
-    if (!s || listedAt(s, spot) || isStray(s, spot.location.lat)) continue;
+    if (!s || listedAt(s, spot) || isStray(s, spot.location.lat, spot.location.lng)) continue;
     (nights[r.id] ??= new Set()).add(nightKey(r));
     if (r.evening >= visitsSince && r.acc <= VISIT_M && nearWalk(r.lat, r.lng, spot, route)) {
       (visits[r.id] ??= new Set()).add(`${r.who}|${r.evening}`);
