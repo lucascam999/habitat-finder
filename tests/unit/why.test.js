@@ -25,12 +25,20 @@ async function scorerFor(weather) {
   return s;
 }
 const calm = { temperature_2m: 26, relative_humidity_2m: 85, precipitation: 0, wind_speed_10m: 4, wind_gusts_10m: 8, cloud_cover: 60, weather_code: 1 };
-const [warmDry, coldNight, wetCool, gusty] = await Promise.all([calm, { ...calm, temperature_2m: 5 }, { ...calm, temperature_2m: 18, precipitation: 0.4 }, { ...calm, wind_gusts_10m: 55 }].map(scorerFor));
-
 const whyAt = (scorer, id, time, filter = {}, km = 5) => {
+  if (scorer.kept) return scorer.kept.get(`${id} ${time}`);
   const spot = data.spots.find((s) => s.id === id);
   return whySpot({ spot, score: scorer.rows.get(id).score, site: scorer.site(id, km, time), speciesById, profiles: scorer.profilesAt(spot), route: data.routes.find((r) => r.id === id), check: data['spot-habitat'].find((c) => c.id === id), km, filter: { ...filter, parts: [time] } });
 };
+/** One scorer holds every spot and takes a lot of memory, so keep only the reasons from it and let it go. */
+async function reasonsFor(weather) {
+  const s = await scorerFor(weather);
+  return { kept: new Map([...s.rows.keys()].flatMap((id) => ['day', 'night'].map((time) => [`${id} ${time}`, whyAt(s, id, time)]))) };
+}
+const coldNight = await reasonsFor({ ...calm, temperature_2m: 5 });
+const wetCool = await reasonsFor({ ...calm, temperature_2m: 18, precipitation: 0.4 });
+const gusty = await reasonsFor({ ...calm, wind_gusts_10m: 55 });
+const warmDry = await scorerFor(calm);
 const textOf = (w) => w.reasons.map((r) => r.text).join(' | ');
 const ids = [...warmDry.rows.keys()];
 
