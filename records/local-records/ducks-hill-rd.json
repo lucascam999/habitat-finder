@@ -1,0 +1,35 @@
+{
+  "id": "ducks-hill-rd",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-backed-toadlet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.408&lng=152.013&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

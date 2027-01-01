@@ -1,0 +1,30 @@
+{
+  "spotId": "coorilla-st-track-hawks-nest",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Coorilla Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.17673,
+          -32.67696
+        ],
+        [
+          152.17515,
+          -32.67768
+        ],
+        [
+          152.17481,
+          -32.67793
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

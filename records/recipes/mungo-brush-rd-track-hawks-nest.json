@@ -1,0 +1,30 @@
+{
+  "spotId": "mungo-brush-rd-track-hawks-nest",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mungo Brush Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.17978,
+          -32.66114
+        ],
+        [
+          152.18178,
+          -32.66144
+        ],
+        [
+          152.18486,
+          -32.66189
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

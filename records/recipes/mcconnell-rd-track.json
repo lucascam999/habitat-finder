@@ -1,0 +1,42 @@
+{
+  "spotId": "mcconnell-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off McConnell Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.93794,
+          -32.62902
+        ],
+        [
+          151.93985,
+          -32.62934
+        ],
+        [
+          151.94096,
+          -32.6285
+        ],
+        [
+          151.94129,
+          -32.62689
+        ],
+        [
+          151.94166,
+          -32.62514
+        ],
+        [
+          151.94177,
+          -32.62427
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

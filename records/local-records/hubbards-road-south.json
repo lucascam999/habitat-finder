@@ -1,0 +1,44 @@
+{
+  "id": "hubbards-road-south",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "golden-crowned-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "marsh-snake",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "red-eyed-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "stephens-banded-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "yellow-faced-whipsnake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.359&lng=152.335&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

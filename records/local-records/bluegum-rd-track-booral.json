@@ -1,0 +1,30 @@
+{
+  "id": "bluegum-rd-track-booral",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-backed-toadlet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.407&lng=152.022&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
