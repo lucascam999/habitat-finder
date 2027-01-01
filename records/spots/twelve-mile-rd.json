@@ -1,0 +1,246 @@
+{
+  "id": "twelve-mile-rd",
+  "name": "Twelve Mile Rd",
+  "suburb": "Tianjara",
+  "subareaId": "morton-np",
+  "location": {
+    "lat": -35.112,
+    "lng": 150.344,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Braidwood Road at the trail (roadside)",
+    "lat": -35.10803,
+    "lng": 150.34675,
+    "note": "Roadside parking. Pull right off the road and leave trails and gates clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "morton-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Twelve Mile Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2027-01-01"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2027-01-01"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.112&lng=150.344&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
+    },
+    "radiusKm": 3,
+    "allTime": 31,
+    "last90Days": 1,
+    "checked": "2027-01-01"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-throated-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Wet forest beside the trail",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-heath-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 3.1,
+    "ascentM": 24,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Listen and look for frogs at creek crossings, gullies and wet ground beside the trail.",
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.112&lng=150.344&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-01"
+      }
+    ]
+  }
+}

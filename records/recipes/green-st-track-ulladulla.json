@@ -1,0 +1,42 @@
+{
+  "spotId": "green-st-track-ulladulla",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Green Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.45427,
+          -35.35424
+        ],
+        [
+          150.45227,
+          -35.35405
+        ],
+        [
+          150.45064,
+          -35.35468
+        ],
+        [
+          150.45037,
+          -35.35629
+        ],
+        [
+          150.44965,
+          -35.35965
+        ],
+        [
+          150.44924,
+          -35.36133
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

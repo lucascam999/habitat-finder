@@ -1,0 +1,50 @@
+{
+  "spotId": "governors-hill",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Gorman Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.75439,
+          -34.73777
+        ],
+        [
+          149.75629,
+          -34.7379
+        ],
+        [
+          149.75732,
+          -34.73912
+        ],
+        [
+          149.75914,
+          -34.73965
+        ],
+        [
+          149.76096,
+          -34.7397
+        ],
+        [
+          149.76277,
+          -34.73926
+        ],
+        [
+          149.76427,
+          -34.73917
+        ],
+        [
+          149.7639,
+          -34.74013
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

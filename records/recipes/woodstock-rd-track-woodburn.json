@@ -1,0 +1,38 @@
+{
+  "spotId": "woodstock-rd-track-woodburn",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Woodstock Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.37431,
+          -35.37846
+        ],
+        [
+          150.37425,
+          -35.37675
+        ],
+        [
+          150.37393,
+          -35.37516
+        ],
+        [
+          150.37498,
+          -35.37351
+        ],
+        [
+          150.37572,
+          -35.3721
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,30 @@
+{
+  "spotId": "quarry-rd-track-kandos",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Quarry Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.92866,
+          -32.86375
+        ],
+        [
+          149.92735,
+          -32.86511
+        ],
+        [
+          149.92689,
+          -32.86588
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

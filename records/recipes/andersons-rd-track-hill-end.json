@@ -1,0 +1,38 @@
+{
+  "spotId": "andersons-rd-track-hill-end",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Andersons Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.40457,
+          -33.01898
+        ],
+        [
+          149.40602,
+          -33.01829
+        ],
+        [
+          149.40688,
+          -33.01671
+        ],
+        [
+          149.40707,
+          -33.015
+        ],
+        [
+          149.40612,
+          -33.01432
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

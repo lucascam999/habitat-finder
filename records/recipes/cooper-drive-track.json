@@ -1,0 +1,38 @@
+{
+  "spotId": "cooper-drive-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Cooper Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.96225,
+          -32.89317
+        ],
+        [
+          149.96067,
+          -32.89209
+        ],
+        [
+          149.9587,
+          -32.88918
+        ],
+        [
+          149.9587,
+          -32.88751
+        ],
+        [
+          149.95901,
+          -32.88744
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

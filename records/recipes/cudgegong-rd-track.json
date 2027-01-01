@@ -1,0 +1,38 @@
+{
+  "spotId": "cudgegong-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Cudgegong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.96679,
+          -32.80685
+        ],
+        [
+          149.9649,
+          -32.80666
+        ],
+        [
+          149.96524,
+          -32.80795
+        ],
+        [
+          149.96592,
+          -32.80967
+        ],
+        [
+          149.96598,
+          -32.81011
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}
