@@ -5,6 +5,7 @@
 import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { MONTHS, REACHES, SEASONS, SORTS, bestMonths, dotsAt, noticesFor, placeOf, placesIn, reachOf, seasonOf, sortRegions, spotsByRegion } from './explore-core.js';
 import { buildRegionIndex, regionsNear, samePlace, searchRegions } from './explore-search.js';
+import { KIND_CHOICES, kindOf } from './animals.js';
 import { kmBetween } from './data.js';
 import { savedMark, speciesWords, targetMark } from './marks.js';
 import { creditLine, keepTrying } from './photo-credit.js';
@@ -14,10 +15,13 @@ import { goLevel } from './scoring/go.js';
 import { pct } from './scoring/view.js';
 import { matchesMode } from './spot-filter.js';
 import { loadTargets } from './targets.js';
-import { BASIS, datesLabel, nightLabel, openWalks, PICKS, tripsToShow, timeOfYear } from './trips-core.js';
+import { BASIS, datesLabel, nightLabel, openWalks, PICKS, splitFinds, tripsToShow, timeOfYear } from './trips-core.js';
 
 /** Walks, or cruises, listed on a region page before the fold. */
 const SHOWN = 8;
+/** Animals a trip page lists before the fold: those not found near the start point, and those that are. */
+const DIFFERENT = 8;
+const SAME = 4;
 /** A tap's click comes just after the finger lifts: wait this long before drawing over it. */
 const TAP_MS = 350;
 const PHOTOS = 'data/explore';
@@ -41,6 +45,7 @@ const button = (attrs, onClick, ...kids) => {
  * @param {HTMLElement} root
  * @param {object} data  checked app data
  * @param {{ kmTo: (at: {lat: number, lng: number}) => number, month: () => number, closures: () => Map,
+ *   near: () => { ids: Set<string>|null, words: string } (species within the search distance, and "30 km of home"),
  *   today: () => string, trips: () => Promise<object|null>,
  *   findPlace: (name: string) => Promise<{ places: object[], note: string|null }>,
  *   bring?: (spots: object[]) => Promise|null (loads what is not here yet, src/areas.js),
@@ -59,6 +64,7 @@ export function renderExplore(root, data, ctx) {
     reach: REACHES.some(([id]) => id === kept.reach) ? kept.reach : 'any', // how far, on Trips
     query: typeof kept.query === 'string' ? kept.query : '', // the search on Regions
     region: regions.some((r) => r.id === kept.region) ? kept.region : null,
+    kind: KIND_CHOICES.some(([id]) => id === kept.kind) ? kept.kind : 'all', // the animals listed on a trip
     time: typeof kept.time === 'string' ? kept.time : null, // the time picked on Trips
     trip: typeof kept.trip === 'string' ? kept.trip : null // the time of the trip open, with its region
   };
@@ -349,6 +355,33 @@ export function renderExplore(root, data, ctx) {
     return [...lines, moon].filter(Boolean).join(' ');
   }
 
+  /** What the trip could find: targets, then what the start point doesn't have, then what it does (Lucas, 1 Jan 2027). */
+  function tripFinds(trip) {
+    const all = trip.species.filter(([id, p]) => species.has(id) && pct(p) >= 1);
+    const near = ctx.near();
+    const ofKind = (id) => all.filter(([s]) => id === 'all' || species.get(s).taxon === kindOf(id).taxon);
+    const kinds = KIND_CHOICES.filter(([id]) => ofKind(id).length);
+    const speciesChance = ([id, p]) => { const row = speciesRow(id); row.append(el('b', { class: 'ex-chance' }, chance(p))); return row; };
+    const list = (rows) => el('div', { class: 'ex-species-list' }, ...rows.map(speciesChance));
+    const part = (id, title, rows, first) => (rows.length ? [el('section', { 'data-finds': id }, el('h4', {}, title), list(rows.slice(0, first)),
+      rows.length > first ? el('details', { class: 'ex-more' }, el('summary', {}, `${rows.length - first} more`), list(rows.slice(first))) : null)] : []);
+    const lists = el('div');
+    const chips = el('div', { class: 'ex-places', role: 'group', 'aria-label': 'Animals' }, ...kinds.map(([id, label]) => button({ class: 'chip', 'data-trip-kind': id }, () => { state.kind = id; fill(); }, label)));
+    // Only the lists are drawn again, so the map and the page stay where they are.
+    function fill() {
+      // A kind picked on another trip may have nothing here.
+      const kind = kinds.some(([id]) => id === state.kind) ? state.kind : 'all';
+      for (const b of chips.children) b.setAttribute('aria-pressed', String(b.dataset.tripKind === kind));
+      const { targets, different, same } = splitFinds(ofKind(kind), new Set(loadTargets()), near.ids);
+      lists.replaceChildren(
+        ...part('targets', 'Your targets', targets, targets.length),
+        ...part('different', `Not found within ${near.words}`, different, DIFFERENT),
+        ...part('same', near.ids ? `Also found within ${near.words}` : 'Everything else', same, near.ids ? SAME : DIFFERENT));
+    }
+    fill();
+    return el('div', {}, kinds.length > 2 ? chips : null, lists);
+  }
+
   function drawTrip(region, time, trip) {
     const spots = new Map(found.get(region.id).map((s) => [s.id, s]));
     const isOpen = (id) => spots.has(id) && ctx.closures().get(id)?.status !== 'closed';
@@ -357,10 +390,6 @@ export function renderExplore(root, data, ctx) {
     const v = verdict(region, time, trip);
     const { shut, notices } = noticesFor(found.get(region.id), ctx.closures());
     const roads = all.map((s) => [s, roadInNote(s)]).filter(([, note]) => note);
-    const targets = new Set(loadTargets());
-    const rows = trip.species.filter(([id, p]) => species.has(id) && pct(p) >= 1);
-    const first = [...rows.filter(([id]) => targets.has(id)), ...rows.filter(([id]) => !targets.has(id))];
-    const speciesChance = ([id, p]) => { const row = speciesRow(id); row.append(el('b', { class: 'ex-chance' }, chance(p))); return row; };
     const mapBox = el('div', { class: 'ex-map', role: 'application', 'aria-label': `Map of this trip's walks in ${region.name}` });
     root.replaceChildren(
       button({ class: 'link ex-back', 'data-explore-back': '' }, () => close(), '\u2039 All trips'),
@@ -377,8 +406,7 @@ export function renderExplore(root, data, ctx) {
       mapBox,
       el('h3', {}, 'Chance over the trip'),
       el('p', { class: 'meta' }, 'Estimates, for about 2 hours of looking on each walk.'),
-      el('div', { class: 'ex-species-list' }, ...first.slice(0, 8).map(speciesChance)),
-      ...(first.length > 8 ? [el('details', { class: 'ex-more' }, el('summary', {}, `${first.length - 8} more`), el('div', { class: 'ex-species-list' }, ...first.slice(8).map(speciesChance)))] : []),
+      tripFinds(trip),
       el('h3', {}, 'Before you go'),
       el('p', {}, region.stay),
       ...(shut ? [el('p', { class: 'meta' }, `${count(shut, 'spot in this region is', 'spots in this region are')} closed and left out.`)] : []),

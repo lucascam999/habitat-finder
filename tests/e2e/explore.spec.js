@@ -162,7 +162,7 @@ test('explore: a species opens in Intel, and a refresh keeps the region open', a
 });
 
 /** Made-up plans for real regions, dated from the phone's own today. */
-async function withTrips(page) {
+async function withTrips(page, animals = (r) => r.speciesFound.slice(0, 12)) {
   await page.route(/\/trips\/trips\.json/, async (route) => {
     const { timesFrom, addDays } = await import('../../src/trips-core.js');
     const { localDate } = await import('../../src/scoring/live.js');
@@ -176,7 +176,7 @@ async function withTrips(page) {
       trips: regions.slice(0, 30).map((r, i) => {
         const ids = found.get(r.id).map((s) => s.id);
         const value = 40 - ((i * 7 + k * 5) % 30);
-        return { region: r.id, nights: [0, 1, 2].map((n) => addDays(t.from, n + 1)), value, rank: value, pct: 80, suits: 0.8, walks: ids.slice(0, 3), days: ids.slice(3, 4), spare: ids.slice(4, 6), species: r.speciesFound.slice(0, 12).map((id, n) => [id, 0.5 - n * 0.03]), weather: k ? { from: 'usual', evening: 21, wet: 0.4, moon: 0.1 } : { from: 'forecast', evening: 22, rain72: 12, gust: 48, moon: 0.7 } };
+        return { region: r.id, nights: [0, 1, 2].map((n) => addDays(t.from, n + 1)), value, rank: value, pct: 80, suits: 0.8, walks: ids.slice(0, 3), days: ids.slice(3, 4), spare: ids.slice(4, 6), species: animals(r).map((id, n) => [id, 0.5 - n * 0.03]), weather: k ? { from: 'usual', evening: 21, wet: 0.4, moon: 0.1 } : { from: 'forecast', evening: 22, rain72: 12, gust: 48, moon: 0.7 } };
       })
     }));
     await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ schemaVersion: 1, date: today, times }) });
@@ -232,6 +232,33 @@ test('trips: pick a time, a range of places, each named once, and a plan behind 
   // The list is as it was left.
   await page.goBack();
   await expect(tab(page).locator('[data-time][aria-pressed="true"]')).toHaveText(picked);
+});
+
+test('trips: the animals go targets, then not near the start, then near it, and filter by kind @site', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hf-targets', JSON.stringify(['striped-marsh-frog'])));
+  await withTrips(page, () => ['perons-tree-frog', 'common-tree-snake', 'boyds-forest-dragon', 'striped-marsh-frog', 'australian-scrub-python']);
+  await open(page);
+  await page.click('[data-tab="explore"]');
+  await tab(page).locator('.ex-trip').first().click();
+  const ids = (part) => tab(page).locator(`[data-finds="${part}"] [data-species]`).evaluateAll((all) => all.map((n) => n.dataset.species));
+  const kind = (id) => tab(page).locator(`[data-trip-kind="${id}"]`);
+  await expect(kind('all')).toHaveAttribute('aria-pressed', 'true');
+  expect(await tab(page).locator('[data-finds]').evaluateAll((all) => all.map((n) => n.dataset.finds))).toEqual(['targets', 'different', 'same']);
+  expect(await ids('targets')).toEqual(['striped-marsh-frog']);
+  expect(await ids('different')).toEqual(['boyds-forest-dragon', 'australian-scrub-python']);
+  expect(await ids('same')).toEqual(['perons-tree-frog', 'common-tree-snake', 'cane-toad']);
+  await kind('snakes').click();
+  await expect(kind('snakes')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(page).locator('[data-finds="targets"]')).toHaveCount(0);
+  expect(await ids('different')).toEqual(['australian-scrub-python']);
+  expect(await ids('same')).toEqual(['common-tree-snake']);
+  // Still picked after an animal's page and back.
+  await tab(page).locator('[data-species="australian-scrub-python"]').click();
+  await expect(page.locator('body')).toHaveAttribute('data-view', 'intel');
+  await page.goBack();
+  await expect(kind('snakes')).toHaveAttribute('aria-pressed', 'true');
+  await expect(tab(page).locator('[data-finds="different"] [data-species]')).toHaveCount(1);
+  expect(await page.evaluate(() => document.getElementById('sheet').scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('trips: how far and which state narrow the trips, and can be cleared @site', async ({ page }) => {

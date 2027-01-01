@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addDays, datesLabel, daysBetween, openWalks, PICKS, readTrips, timeOfYear, timesFrom, tripsToShow, TRUST, trustAt } from '../../src/trips-core.js';
+import { addDays, datesLabel, daysBetween, openWalks, PICKS, readTrips, splitFinds, timeOfYear, timesFrom, tripsToShow, TRUST, trustAt } from '../../src/trips-core.js';
 import { darkestStart, moonOn, pickOutings, planTrip, plannedRegions, rankTrips, weatherPoint } from '../../scripts/trips/build.mjs';
 import { dropMonths, fillPast, missingMonths, unpackNight } from '../../scripts/trips/past-nights.mjs';
 import { readJson } from './helpers.js';
@@ -64,6 +64,14 @@ test('outings are picked for different animals, one a night', () => {
   const { picks, chances } = pickOutings([o('x', 1, { frog: 0.9 }), o('x', 2, { frog: 0.9 }), o('y', 2, { frog: 0.85 }), o('z', 2, { snake: 0.5 })], 2, () => 1);
   assert.deepEqual(picks.map((p) => p.id), ['x', 'z']);
   assert.ok(Math.abs(chances.frog - 0.9) < 1e-9 && chances.snake === 0.5);
+});
+
+test('a trip lists targets, then what is not near the start point, then what is', () => {
+  const rows = [['a', 0.5], ['b', 0.4], ['c', 0.3], ['d', 0.2]];
+  const ids = (parts) => Object.values(parts).map((list) => list.map(([id]) => id).join(''));
+  assert.deepEqual(ids(splitFinds(rows, new Set(['c']), new Set(['a', 'c']))), ['c', 'bd', 'a']);
+  // Where the range can't be worked out, nothing is called different.
+  assert.deepEqual(ids(splitFinds(rows, new Set(), null)), ['', '', 'abcd']);
 });
 
 test('a trip has its nights in order, and the chance over the trip is of at least one find', () => {
