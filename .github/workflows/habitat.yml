@@ -71,7 +71,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 15  # leaves runners free for tests and the 2-hourly jobs
       matrix:
         tiles: ${{ fromJson(needs.plan.outputs.shards) }}
     steps:
@@ -98,7 +98,8 @@ jobs:
         env:
           VIC_VEG: /tmp/vic-evc.parquet
           SA_MAPS: /tmp/sa-maps
-        run: python -I scripts/habitat/region.py build data/habitat-zones.json out ${{ matrix.tiles }}
+        # A square whose map server would not answer is listed in failed.txt: the joining step keeps its last good copy.
+        run: mkdir -p out && { python -I scripts/habitat/region.py build data/habitat-zones.json out ${{ matrix.tiles }} || [ -s out/failed.txt ]; }
       - name: Name the shard
         id: name
         run: echo "id=$(echo '${{ matrix.tiles }}' | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -143,9 +144,11 @@ jobs:
           # A tile built again may have lost a layer, such as the colours in a closed catchment: take its old files out first.
           for t in $BUILT; do for d in shards/checks shards/*/checks; do [ ! -f "$d/$t.json" ] || rm -f store/*/"$t.json"; done; done
           if [ -d shards/checks ]; then cp -r shards/. store/; else for d in shards/*/; do [ -d "$d" ] && cp -r "$d". store/; done; fi
-          rm -f store/*.json
+          cat shards/failed.txt shards/*/failed.txt 2>/dev/null | sort -u > failed.txt || true
+          [ ! -s failed.txt ] || echo "::warning::Not rebuilt, last good copy kept: $(tr '\n' ' ' < failed.txt)"
+          rm -f store/*.json store/failed.txt
           echo "$(ls store/checks | wc -l) tiles in the store"
-          for t in $BUILT; do [ -f "store/checks/$t.json" ] || { echo "$t was built but is not in the store"; exit 1; }; done
+          for t in $BUILT; do [ -f "store/checks/$t.json" ] || { echo "$t is not in the store: it was not built, and there is no older copy"; exit 1; }; done
       - name: Join tiles, check, write the overview
         env:
           AREAS: ${{ inputs.areas }}
