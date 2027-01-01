@@ -1,0 +1,38 @@
+{
+    "spotId": "alpine-sawmill-trail-side-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Alpine Sawmill Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through open grassy woodland and wet forest, then back the same way.",
+        "waypoints": [
+          [
+            148.582802,
+            -35.935308
+          ],
+          [
+            148.581169,
+            -35.944549
+          ],
+          [
+            148.581587,
+            -35.946211
+          ],
+          [
+            148.582484,
+            -35.944424
+          ],
+          [
+            148.583734,
+            -35.943746
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

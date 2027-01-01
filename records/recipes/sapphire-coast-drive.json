@@ -1,0 +1,39 @@
+{
+    "spotId": "sapphire-coast-drive",
+    "options": [
+      {
+        "id": "track",
+        "label": "Sapphire Coast Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.905251,
+            -36.866075
+          ],
+          [
+            149.90686,
+            -36.86519
+          ],
+          [
+            149.90873,
+            -36.86477
+          ],
+          [
+            149.91069,
+            -36.86517
+          ],
+          [
+            149.91134,
+            -36.86529
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "openRoadOk": true,
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

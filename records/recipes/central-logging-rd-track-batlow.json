@@ -1,0 +1,42 @@
+{
+    "spotId": "central-logging-rd-track-batlow",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Central Logging Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            148.102336,
+            -35.575185
+          ],
+          [
+            148.102135,
+            -35.575228
+          ],
+          [
+            148.100885,
+            -35.576416
+          ],
+          [
+            148.100542,
+            -35.576676
+          ],
+          [
+            148.100298,
+            -35.577243
+          ],
+          [
+            148.101283,
+            -35.578773
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

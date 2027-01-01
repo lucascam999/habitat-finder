@@ -1,0 +1,30 @@
+{
+    "spotId": "black-jack-rd-track-jagumba",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Black Jack Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and open grassy woodland, then back the same way.",
+        "waypoints": [
+          [
+            148.348391,
+            -35.907908
+          ],
+          [
+            148.352487,
+            -35.907154
+          ],
+          [
+            148.352799,
+            -35.906989
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Maragle State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
