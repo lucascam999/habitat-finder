@@ -1,0 +1,39 @@
+{
+    "spotId": "boothenba-rd-track-dubbo",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Boothenba Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through open grassy woodland, then back the same way.",
+        "waypoints": [
+          [
+            148.732497,
+            -32.196455
+          ],
+          [
+            148.73187,
+            -32.19746
+          ],
+          [
+            148.73131,
+            -32.19883
+          ],
+          [
+            148.72979,
+            -32.19869
+          ],
+          [
+            148.72892,
+            -32.19792
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "openRoadOk": true,
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

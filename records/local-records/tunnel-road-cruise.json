@@ -1,0 +1,51 @@
+{
+  "id": "tunnel-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 15,
+  "species": [
+    {
+      "id": "angle-headed-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "bar-sided-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "marsh-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-backed-toadlet",
+      "allTime": 5,
+      "last90": 1
+    },
+    {
+      "id": "small-eyed-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-faced-whipsnake",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.524&lng=152.745&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -3,22 +3,28 @@
   "name": "Dooragan National Park",
   "landManager": "NSW National Parks and Wildlife Service",
   "npwsPark": "Dooragan National Park",
-  "closure": "none",
+  "closure": "whole-park",
   "hours": {
-    "daylightSaving": null,
-    "standard": null
+    "daylightSaving": {
+      "open": "06:00",
+      "close": "20:00"
+    },
+    "standard": {
+      "open": "07:00",
+      "close": "17:00"
+    }
   },
-  "nightWalkInLegal": true,
-  "roadCruiseLegal": true,
+  "nightWalkInLegal": false,
+  "roadCruiseLegal": false,
   "parking": {
     "rule": "Pull right off the road and keep trails and gates clear."
   },
-  "notes": "National Parks gives no opening hours for Dooragan National Park. Check the park alerts the same day.",
+  "notes": "National Parks says the park is open sunrise to sunset, so the clock times here are approximate. It may close in poor weather or fire danger. Check the park alerts the same day.",
   "sources": [
     {
       "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/dooragan-national-park/visitor-info",
       "title": "NPWS: Dooragan National Park visitor info",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     {
       "url": "https://www.environment.nsw.gov.au/sites/default/files/dooragan-national-park-plan-of-management-040135.pdf",
