@@ -88,7 +88,8 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   // The only-show switches come first, two by two and all one size.
   await expect(page.locator('#filter-panel .label').first()).toHaveText('Only show');
   const tops = await page.locator('.only-chips .chip').evaluateAll((ns) => ns.map((n) => { const b = n.getBoundingClientRect(); return [b.top, b.height, b.width].map(Math.round).join(' '); }));
-  expect(tops).toHaveLength(4);
+  expect(tops).toHaveLength(5); // Late night has the last row to itself
+  tops.pop();
   expect(tops[0]).toBe(tops[1]);
   expect(tops[2]).toBe(tops[3]);
   expect(new Set(tops.map((t) => t.replace(/^\S+ /, ''))).size).toBe(1);
@@ -1006,7 +1007,29 @@ test('plan: day or night is one choice with Map and Today, and opening the app s
   const on = (at) => expect(plan.locator(`[data-when="${at}"]`)).toHaveAttribute('aria-pressed', 'true', { timeout: 20000 });
   await on('night');
   await plan.locator('.tool-fold > summary').click();
-  await expect(page.locator('body')).not.toContainText(/late night/i);
+  // Late night: one switch on Plan, Today and the map, and only spots where no gate locks.
+  const late = plan.locator('[data-late-filter]');
+  await expect(late).toHaveAttribute('aria-pressed', 'false');
+  await late.click();
+  await expect(late).toHaveAttribute('aria-pressed', 'true', { timeout: 20000 });
+  await expect(page.locator('#late-only')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tab-tonight [data-late-filter]')).toHaveAttribute('aria-pressed', 'true');
+  const { spots } = await (await page.request.get('/data/spots.json')).json();
+  const open = new Set(spots.filter((s) => s.parking.nightGate.status === 'none').map((s) => s.id));
+  const shutIn = (sel, key) => page.locator(sel).evaluateAll((els, k) => els.map((x) => x.dataset[k]), key).then((ids) => { expect(ids.length).toBeGreaterThan(0); return ids.filter((id) => !open.has(id)); });
+  expect(await shutIn('#tab-plan .plan-daycard [data-spot-id]', 'spotId')).toEqual([]);
+  expect(await shutIn('#tab-tonight details.q-item', 'scoreId')).toEqual([]);
+  expect(await shutIn('#tab-tonight .show-all [data-spot-id]', 'spotId')).toEqual([]);
+  await expect(page.locator('[data-late-note]')).toHaveText(/^Late night leaves out \d+ spots?: /);
+  // Day lets it go, and turning it on from Day goes to night.
+  await plan.locator('[data-when="day"]').click();
+  await on('day');
+  await expect(late).toHaveAttribute('aria-pressed', 'false');
+  await late.click();
+  await on('night');
+  await expect(late).toHaveAttribute('aria-pressed', 'true');
+  await late.click();
+  await expect(late).toHaveAttribute('aria-pressed', 'false');
   await plan.locator('[data-when="day"]').click();
   await on('day');
   await expect(plan.locator('[data-rate]')).toHaveAttribute('data-rate', 'day');

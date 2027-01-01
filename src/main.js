@@ -26,7 +26,7 @@ import { ROCK_COLOURS } from './rock.js';
 import { addDays, dayText, localIso } from './sydney-time.js';
 import { watchTheme } from './theme.js';
 import { mountSplit } from './split.js';
-import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, useSpecies, useSaved, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates } from './spot-filter.js';
+import { START, RADIUS_MIN, RADIUS_MAX, snapRadius, DEFAULT_FILTER, useSpecies, useSaved, useWalked, targetFits, matchesMode, matchesTime, hasTarget, candidates, staysOpen, lateOn } from './spot-filter.js';
 import { ACTIVE_KEY, LOGS_KEY, readStore } from './log-core.js';
 import { getInatUser, isOwner, repoWalksFor } from './inat-life.js';
 import { home, saveHome, savedHome, setUpPhone } from './home.js';
@@ -632,7 +632,7 @@ function sortValue(key, r) {
 /** Map filters that also shape the Today list, named so it is never a surprise. */
 function filterWords() {
   const f = currentFilter;
-  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
+  const bits = [f.speciesId ? speciesById.get(f.speciesId)?.commonName : f.group !== 'all' ? f.group : null, lateOn(f) ? 'late night' : null, f.effort !== 'any' ? f.effort : null, f.newOnly ? 'new spots' : null].filter(Boolean);
   return bits.length ? `: ${bits.join(', ')}` : '';
 }
 
@@ -898,7 +898,7 @@ function drawTonight() {
   const sortBar = el('label', { class: 'q-sortbar' }, el('span', {}, 'Sort by'), sort);
 // Everything else stays behind show-all (project rule: best 20 to 30 by default).
   const shown = new Set(spots.map((s) => s.id));
-  const rest = savedIds ? [] : spotsInReach().filter((s) => !shown.has(s.id) && !isClosed(s.id));
+  const rest = savedIds ? [] : spotsInReach().filter((s) => !shown.has(s.id) && !isClosed(s.id) && gateFits(s));
   const more = el('details', { class: 'show-all' }, el('summary', {}, `Show all ${spots.length + rest.length} spots within ${currentFilter.radiusKm} km`));
   const restList = el('ul', { class: 'spot-list' });
   const vetoed = [];
@@ -968,7 +968,7 @@ function drawTonight() {
     ...(scored ? [goLegend()] : [el('div', { class: 'meta' }, note)]),
     ...[lostLine()].filter(Boolean),
     // Filter sits at the end of the Day and Night row (Lucas, 31 Dec 2026).
-    el('div', { class: 'when-row' }, todayBubbles(), toolFold('tonight', 'Filter', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, scored && tonightSort !== 'site'].filter(Boolean).length,
+    el('div', { class: 'when-row' }, todayBubbles(), toolFold('tonight', 'Filter', [currentFilter.savedOnly, currentFilter.unseen, currentFilter.targetsOnly, lateOn(currentFilter), scored && tonightSort !== 'site'].filter(Boolean).length,
       el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, savedChip(), ...keepChips()), ...(scored ? [sortBar] : [])))),
     ...(scored ? [nightVerdict(data)] : []),
     // Near the top, under the verdict, not below the picks (Lucas, 30 Dec 2026).
@@ -1029,7 +1029,7 @@ function markWhen(node, f) {
 const pickTime = (value) => { if (currentFilter.time !== value || currentFilter.speciesId) setWhen(value); };
 /** Go to 'day' or 'night'. A target that is out at the other time is let go, and says so. */
 function setWhen(value) {
-  const patch = { time: value };
+  const patch = value === 'day' ? { time: value, late: false } : { time: value };
   const sp = currentFilter.speciesId && speciesById.get(currentFilter.speciesId);
   if (sp && targetTime(sp) !== patch.time) {
     timeBeforeTarget = null;
@@ -1037,6 +1037,24 @@ function setWhen(value) {
     drawTargetChip(null);
     mapNote(`${sp.commonName} is out ${patch.time === 'day' ? 'at night' : 'by day'}, so it is no longer your target.`, 5000);
   } else mapCtl?.setFilter(patch);
+}
+/**
+ * Late night (Lucas, 1 Jan 2027): only spots where no gate shuts the car in or
+ * out. One switch for Map, Today and Plan; turning it on by day goes to night.
+ */
+function setLate(on) {
+  if (on) setWhen('night');
+  mapCtl?.setFilter({ late: on });
+}
+const LATE_TITLE = 'Only spots you can drive to, park at and leave at any hour of the night';
+const gateFits = (s) => !lateOn(currentFilter) || staysOpen(s);
+/** What Late night leaves out of the search, so nothing goes missing without a word. */
+function lateNote(f) {
+  if (!lateOn(f) || !appData) return '';
+  const out = candidates(f.savedOnly ? appData.spots : spotsInReach(), { ...f, late: false }).filter((s) => !isLight(s) && !isClosed(s.id) && !staysOpen(s));
+  const unknown = out.filter((s) => s.parking.nightGate?.status === 'unknown').length;
+  const bits = [out.length - unknown ? `${out.length - unknown} behind a gate that locks` : null, unknown ? `${unknown} where nobody could find out` : null].filter(Boolean);
+  return bits.length ? `Late night leaves out ${out.length} spot${out.length === 1 ? '' : 's'}: ${bits.join(' and ')}.` : '';
 }
 /** Frogs have no day spots, so say where they are rather than show an empty list. */
 const noFrogsByDay = (f = currentFilter) => (f.group === 'frogs' && f.time === 'day' && !f.speciesId ? 'Frogs are out at night. Switch to Night to see their spots.' : null);
@@ -1177,7 +1195,7 @@ async function drawPlanner() {
   const byDay = when === 'day';
   // Colours compare the whole region, so all of it is scored, but only these are shown.
   const compared = data.spots.filter((s) => !isLight(s) && !isClosed(s.id) && fits(s));
-  const spots = compared.filter(inRadius);
+  const spots = compared.filter((s) => inRadius(s) && (when !== 'night' || !currentFilter.late || staysOpen(s)));
   const within = `within ${currentFilter.radiusKm} km of ${{ 'My location': 'you', Home: 'home' }[origin.name] || shortName(origin.name || 'your start point')}`;
   const kmById = new Map(spots.map((s) => [s.id, Math.round(kmBetween(origin, s.location) * 10) / 10]));
   // Each day's weather is read at the closest spot, the evening's unless only day is on.
@@ -1299,7 +1317,7 @@ async function drawPlanner() {
     when: planDay === scorer.date ? (fitDay ? 'today' : 'tonight') : `on ${dl.day} ${dl.num}`, only: chasing ? planMetric : null, part: fitDay ? 'day' : 'night', kind
   });
 
-  const fold = toolFold('plan', 'Filter', [pick.value, currentFilter.unseen, currentFilter.targetsOnly].filter(Boolean).length,
+  const fold = toolFold('plan', 'Filter', [pick.value, currentFilter.unseen, currentFilter.targetsOnly, lateOn(currentFilter)].filter(Boolean).length,
     el('div', { class: 'q-tools' }, el('span', { class: 'q-keep' }, ...keepChips()), pick));
   root.replaceChildren(...head, goLegend(), el('div', { class: 'when-row' }, chips, fold), strip, updatedLine(), ...(fit ? [fit] : []), dayCard);
 }
@@ -1616,7 +1634,7 @@ let cruiseScoring = false;
 // range, linked into one drive from the start point.
 function cruiseLoopCard(data) {
   const origin = currentFilter.origin || START;
-  const inRange = spotsInReach().filter((s) => !isClosed(s.id));
+  const inRange = spotsInReach().filter((s) => !isClosed(s.id) && gateFits(s));
   const accessById = new Map(data.access.map((a) => [a.id, a]));
   const missing = [];
   const roads = cruiseRoads(inRange, (s) => spotRoutes.get(s.id), (s) => accessById.get(s.accessId),
@@ -2038,7 +2056,12 @@ function keepChip(key, label, title) {
   b.addEventListener('click', () => setKeep(key, !currentFilter[key]));
   return b;
 }
-const keepChips = () => [keepChip('unseen', 'Unseen only', 'Score only species you have not seen yet'), keepChip('targetsOnly', 'Targets only', 'Score only your starred target species')];
+function lateChip() {
+  const b = el('button', { type: 'button', class: 'chip unseen-chip', 'data-late-filter': '', 'aria-pressed': String(lateOn(currentFilter)), title: LATE_TITLE }, 'Late night');
+  b.addEventListener('click', () => setLate(!lateOn(currentFilter)));
+  return b;
+}
+const keepChips = () => [lateChip(), keepChip('unseen', 'Unseen only', 'Score only species you have not seen yet'), keepChip('targetsOnly', 'Targets only', 'Score only your starred target species')];
 
 // Filter sheet: the summary pill names the current picks.
 const SUMMARY = { mode: { all: 'Walks and cruises', walk: 'Walk', cruise: 'Cruise' }, group: { ...Object.fromEntries(KIND_CHOICES), all: 'All animals' }, effort: { any: 'Any difficulty', easy: 'Easy', hard: 'Hard' } };
@@ -2046,6 +2069,7 @@ function drawSummary(f) {
   const btn = document.getElementById('filter-btn');
   if (!btn) return;
   const bits = ['mode', 'group', 'effort'].map((k) => SUMMARY[k][f[k]]);
+  if (lateOn(f)) bits.push('Late night');
   if (f.savedOnly) bits.push('Saved');
   else if (f.top !== DEFAULT_FILTER.top) bits.push(`Top ${f.top}`);
   if (f.newOnly) bits.push('New');
@@ -2057,6 +2081,9 @@ function drawSummary(f) {
   btn.classList.toggle('changed', bits.join() !== 'Walks and cruises,All animals,Any difficulty');
   const when = document.getElementById('day-night');
   if (when) markWhen(when, f);
+  document.getElementById('late-only')?.setAttribute('aria-pressed', String(lateOn(f)));
+  const lateOut = document.querySelector('[data-late-note]');
+  if (lateOut) lateOut.textContent = lateNote(f);
   // Saved shows them all, so there is no top 10 to choose.
   document.getElementById('filter-panel')?.toggleAttribute('data-saved', !!f.savedOnly);
   const done = document.querySelector('[data-filter-done]');
@@ -2270,7 +2297,7 @@ function showZone(info, data) {
     if (!picked.length) {
       box.replaceChildren(head, el('div', { class: 'spot-card empty' }, f.savedOnly ? noSavedText() : f.newOnly
         ? `No new spots match within ${f.radiusKm} km: you have walked them all. Turn off New spots, or try a bigger radius.`
-        : noFrogsByDay(f) ?? `No spots match within ${f.radiusKm} km${f.targetsOnly || f.unseen ? ' with Targets only or Unseen only switched on' : ''}. Try a bigger radius or another filter.`));
+        : noFrogsByDay(f) ?? `No spots match within ${f.radiusKm} km${f.targetsOnly || f.unseen ? ' with Targets only or Unseen only switched on' : lateOn(f) ? ' with Late night switched on' : ''}. Try a bigger radius or another filter.`));
       return;
     }
     const rough = isRanked() ? roughBox(picked.map((p) => ({ spot: p.spot, score: scorer?.rows.get(p.spot.id)?.score }))) : null;
@@ -2490,9 +2517,11 @@ const RENDERERS = {
     unseen.addEventListener('click', () => setUnseen(unseen.getAttribute('aria-pressed') !== 'true'));
     const targetsOnly = el('button', { type: 'button', id: 'targets-only', class: 'chip', 'aria-pressed': String(!!currentFilter.targetsOnly), title: 'Score only your starred target species' }, 'Target species');
     targetsOnly.addEventListener('click', () => setKeep('targetsOnly', targetsOnly.getAttribute('aria-pressed') !== 'true'));
+    const late = el('button', { type: 'button', id: 'late-only', class: 'chip', 'aria-pressed': String(lateOn(currentFilter)), title: LATE_TITLE }, 'Late night: no locked gates');
+    late.addEventListener('click', () => setLate(!lateOn(currentFilter)));
     // These sit first, above How (Lucas, 26 Dec).
     body.prepend(el('div', { class: 'label' }, 'Only show'),
-      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, savedOnly, fresh, unseen, targetsOnly), unseenNote);
+      el('div', { class: 'only-chips', role: 'group', 'aria-label': 'Only show' }, savedOnly, fresh, unseen, targetsOnly, late), el('div', { class: 'meta', 'data-late-note': '' }), unseenNote);
     const reset = el('button', { type: 'button', class: 'link', 'data-filter-reset': '' }, 'Reset');
     reset.addEventListener('click', () => {
       for (const [key] of TOGGLES) {
@@ -2503,7 +2532,7 @@ const RENDERERS = {
       if (currentFilter.savedOnly) setSaved(false);
       if (currentFilter.unseen) setKeep('unseen', false);
       if (currentFilter.targetsOnly) setKeep('targetsOnly', false);
-      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false });
+      mapCtl?.setFilter({ mode: DEFAULT_FILTER.mode, group: DEFAULT_FILTER.group, effort: DEFAULT_FILTER.effort, top: DEFAULT_FILTER.top, newOnly: false, late: false });
     });
     const done = el('button', { type: 'button', class: 'done', 'data-filter-done': '' }, 'Show spots');
     done.addEventListener('click', closeFilters);
