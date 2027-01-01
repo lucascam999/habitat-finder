@@ -1,0 +1,44 @@
+{
+  "id": "greens-highway-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 11,
+  "species": [
+    {
+      "id": "angle-headed-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 5,
+      "last90": 1
+    },
+    {
+      "id": "land-mullet",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "mountain-stream-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-eyed-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "robust-velvet-gecko",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.631&lng=152.568&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

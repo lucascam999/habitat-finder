@@ -1,0 +1,33 @@
+{
+    "spotId": "tinpot-rd-cruise-north",
+    "options": [
+      {
+        "id": "track",
+        "label": "Tinpot Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "Through dry forest and tall wet forest, and back.",
+        "waypoints": [
+          [
+            149.862971,
+            -36.274941
+          ],
+          [
+            149.861445,
+            -36.276372
+          ],
+          [
+            149.85719,
+            -36.276646
+          ],
+          [
+            149.851445,
+            -36.280002
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
+    ],
+    "noBestHabitat": true
+  }
