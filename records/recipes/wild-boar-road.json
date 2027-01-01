@@ -1,50 +1,114 @@
 {
-    "spotId": "wild-boar-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "Wild Boar Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.262216,
-            -33.076908
-          ],
-          [
-            151.261062,
-            -33.076044
-          ],
-          [
-            151.259731,
-            -33.076113
-          ],
-          [
-            151.255879,
-            -33.074962
-          ],
-          [
-            151.254937,
-            -33.073881
-          ],
-          [
-            151.254013,
-            -33.075787
-          ],
-          [
-            151.245312,
-            -33.077388
-          ],
-          [
-            151.243731,
-            -33.07965
-          ]
+  "spotId": "wild-boar-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wild Boar Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.262216,
+          -33.076908
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.261062,
+          -33.076044
+        ],
+        [
+          151.259731,
+          -33.076113
+        ],
+        [
+          151.255879,
+          -33.074962
+        ],
+        [
+          151.254937,
+          -33.073881
+        ],
+        [
+          151.254013,
+          -33.075787
+        ],
+        [
+          151.245312,
+          -33.077388
+        ],
+        [
+          151.243731,
+          -33.07965
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Wild Boar Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.26222,
+          -33.07691
+        ],
+        [
+          151.25987,
+          -33.07628
+        ],
+        [
+          151.25649,
+          -33.07507
+        ],
+        [
+          151.25494,
+          -33.07388
+        ],
+        [
+          151.25401,
+          -33.07579
+        ],
+        [
+          151.24961,
+          -33.0776
+        ],
+        [
+          151.24642,
+          -33.07727
+        ],
+        [
+          151.24456,
+          -33.07881
+        ],
+        [
+          151.24373,
+          -33.07965
+        ],
+        [
+          151.243607,
+          -33.081823
+        ],
+        [
+          151.246516,
+          -33.082516
+        ],
+        [
+          151.247954,
+          -33.084781
+        ],
+        [
+          151.247868,
+          -33.086327
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,49 +1,140 @@
 {
-    "spotId": "boyd-river-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Boyd River Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            150.058582,
-            -33.929331
-          ],
-          [
-            150.058283,
-            -33.933194
-          ],
-          [
-            150.058421,
-            -33.935864
-          ],
-          [
-            150.056743,
-            -33.939458
-          ],
-          [
-            150.051833,
-            -33.941774
-          ],
-          [
-            150.050912,
-            -33.942276
-          ],
-          [
-            150.049922,
-            -33.944923
-          ],
-          [
-            150.049179,
-            -33.946121
-          ]
+  "spotId": "boyd-river-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Boyd River Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.058582,
+          -33.929331
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.058283,
+          -33.933194
+        ],
+        [
+          150.058421,
+          -33.935864
+        ],
+        [
+          150.056743,
+          -33.939458
+        ],
+        [
+          150.051833,
+          -33.941774
+        ],
+        [
+          150.050912,
+          -33.942276
+        ],
+        [
+          150.049922,
+          -33.944923
+        ],
+        [
+          150.049179,
+          -33.946121
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Boyd River Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.05858,
+          -33.92933
+        ],
+        [
+          150.05835,
+          -33.93127
+        ],
+        [
+          150.05828,
+          -33.93319
+        ],
+        [
+          150.05842,
+          -33.93586
+        ],
+        [
+          150.05674,
+          -33.93946
+        ],
+        [
+          150.05259,
+          -33.9423
+        ],
+        [
+          150.05091,
+          -33.94228
+        ],
+        [
+          150.05007,
+          -33.94404
+        ],
+        [
+          150.04918,
+          -33.94612
+        ],
+        [
+          150.047144,
+          -33.946714
+        ],
+        [
+          150.045329,
+          -33.947729
+        ],
+        [
+          150.043747,
+          -33.950125
+        ],
+        [
+          150.042675,
+          -33.952224
+        ],
+        [
+          150.042111,
+          -33.950924
+        ],
+        [
+          150.040749,
+          -33.952372
+        ],
+        [
+          150.038948,
+          -33.954061
+        ],
+        [
+          150.037765,
+          -33.956376
+        ],
+        [
+          150.035028,
+          -33.956353
+        ],
+        [
+          150.032759,
+          -33.956696
+        ],
+        [
+          150.031026,
+          -33.958931
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

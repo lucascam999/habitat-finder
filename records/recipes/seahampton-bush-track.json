@@ -1,74 +1,138 @@
 {
-    "spotId": "seahampton-bush-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Seahampton Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.59016,
-            -32.87957
-          ],
-          [
-            151.59196,
-            -32.87855
-          ],
-          [
-            151.59404,
-            -32.87771
-          ],
-          [
-            151.59603,
-            -32.87715
-          ],
-          [
-            151.59765,
-            -32.87641
-          ],
-          [
-            151.5996,
-            -32.87605
-          ],
-          [
-            151.60142,
-            -32.87557
-          ],
-          [
-            151.60336,
-            -32.87511
-          ],
-          [
-            151.60514,
-            -32.8742
-          ],
-          [
-            151.60693,
-            -32.87481
-          ],
-          [
-            151.60832,
-            -32.87607
-          ],
-          [
-            151.61025,
-            -32.87687
-          ],
-          [
-            151.60976,
-            -32.87526
-          ],
-          [
-            151.60939,
-            -32.87405
-          ]
+  "spotId": "seahampton-bush-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Seahampton Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.59016,
+          -32.87957
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.59196,
+          -32.87855
+        ],
+        [
+          151.59404,
+          -32.87771
+        ],
+        [
+          151.59603,
+          -32.87715
+        ],
+        [
+          151.59765,
+          -32.87641
+        ],
+        [
+          151.5996,
+          -32.87605
+        ],
+        [
+          151.60142,
+          -32.87557
+        ],
+        [
+          151.60336,
+          -32.87511
+        ],
+        [
+          151.60514,
+          -32.8742
+        ],
+        [
+          151.60693,
+          -32.87481
+        ],
+        [
+          151.60832,
+          -32.87607
+        ],
+        [
+          151.61025,
+          -32.87687
+        ],
+        [
+          151.60976,
+          -32.87526
+        ],
+        [
+          151.60939,
+          -32.87405
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.59016,
+          -32.87957
+        ],
+        [
+          151.59196,
+          -32.87855
+        ],
+        [
+          151.59603,
+          -32.87715
+        ],
+        [
+          151.59928,
+          -32.87616
+        ],
+        [
+          151.60182,
+          -32.87555
+        ],
+        [
+          151.60436,
+          -32.87432
+        ],
+        [
+          151.60777,
+          -32.87575
+        ],
+        [
+          151.60987,
+          -32.87671
+        ],
+        [
+          151.60988,
+          -32.87546
+        ],
+        [
+          151.60939,
+          -32.87405
+        ],
+        [
+          151.607817,
+          -32.873195
+        ],
+        [
+          151.605239,
+          -32.873371
+        ],
+        [
+          151.603502,
+          -32.873461
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    }
+  ],
+  "noBestHabitat": true
+}

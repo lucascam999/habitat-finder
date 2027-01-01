@@ -1,46 +1,110 @@
 {
-    "spotId": "cut-rock-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cut Rock Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.379098,
-            -33.103139
-          ],
-          [
-            151.381176,
-            -33.101422
-          ],
-          [
-            151.382142,
-            -33.100294
-          ],
-          [
-            151.382319,
-            -33.099278
-          ],
-          [
-            151.383325,
-            -33.098304
-          ],
-          [
-            151.38883,
-            -33.089446
-          ],
-          [
-            151.39181,
-            -33.084808
-          ]
+  "spotId": "cut-rock-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cut Rock Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.379098,
+          -33.103139
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.381176,
+          -33.101422
+        ],
+        [
+          151.382142,
+          -33.100294
+        ],
+        [
+          151.382319,
+          -33.099278
+        ],
+        [
+          151.383325,
+          -33.098304
+        ],
+        [
+          151.38883,
+          -33.089446
+        ],
+        [
+          151.39181,
+          -33.084808
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cut Rock Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.3791,
+          -33.10314
+        ],
+        [
+          151.38057,
+          -33.10159
+        ],
+        [
+          151.38223,
+          -33.10051
+        ],
+        [
+          151.38279,
+          -33.09873
+        ],
+        [
+          151.38468,
+          -33.09687
+        ],
+        [
+          151.38582,
+          -33.09444
+        ],
+        [
+          151.38717,
+          -33.09237
+        ],
+        [
+          151.38844,
+          -33.08993
+        ],
+        [
+          151.39181,
+          -33.08481
+        ],
+        [
+          151.393332,
+          -33.08602
+        ],
+        [
+          151.395427,
+          -33.08561
+        ],
+        [
+          151.398526,
+          -33.085656
+        ],
+        [
+          151.3995,
+          -33.0853
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

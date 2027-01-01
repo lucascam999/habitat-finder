@@ -1,57 +1,136 @@
 {
-    "spotId": "mt-emperor-trail-kanangra",
-    "options": [
-      {
-        "id": "track",
-        "label": "Mount Emperor Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            150.051622,
-            -33.910746
-          ],
-          [
-            150.048609,
-            -33.910692
-          ],
-          [
-            150.046533,
-            -33.908756
-          ],
-          [
-            150.045542,
-            -33.90813
-          ],
-          [
-            150.044215,
-            -33.908898
-          ],
-          [
-            150.043197,
-            -33.909857
-          ],
-          [
-            150.039814,
-            -33.912596
-          ],
-          [
-            150.038504,
-            -33.913223
-          ],
-          [
-            150.036144,
-            -33.916293
-          ],
-          [
-            150.035607,
-            -33.919113
-          ]
+  "spotId": "mt-emperor-trail-kanangra",
+  "options": [
+    {
+      "id": "track",
+      "label": "Mount Emperor Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.051622,
+          -33.910746
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.048609,
+          -33.910692
+        ],
+        [
+          150.046533,
+          -33.908756
+        ],
+        [
+          150.045542,
+          -33.90813
+        ],
+        [
+          150.044215,
+          -33.908898
+        ],
+        [
+          150.043197,
+          -33.909857
+        ],
+        [
+          150.039814,
+          -33.912596
+        ],
+        [
+          150.038504,
+          -33.913223
+        ],
+        [
+          150.036144,
+          -33.916293
+        ],
+        [
+          150.035607,
+          -33.919113
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Box Creek Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.05162,
+          -33.91075
+        ],
+        [
+          150.04932,
+          -33.91071
+        ],
+        [
+          150.04677,
+          -33.90953
+        ],
+        [
+          150.04554,
+          -33.90813
+        ],
+        [
+          150.0438,
+          -33.90949
+        ],
+        [
+          150.04128,
+          -33.91141
+        ],
+        [
+          150.03922,
+          -33.91303
+        ],
+        [
+          150.03675,
+          -33.91492
+        ],
+        [
+          150.03623,
+          -33.917
+        ],
+        [
+          150.03561,
+          -33.91911
+        ],
+        [
+          150.034849,
+          -33.920996
+        ],
+        [
+          150.034231,
+          -33.923061
+        ],
+        [
+          150.032225,
+          -33.923597
+        ],
+        [
+          150.02941,
+          -33.924584
+        ],
+        [
+          150.026639,
+          -33.92548
+        ],
+        [
+          150.020905,
+          -33.927512
+        ],
+        [
+          150.014042,
+          -33.929931
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,78 +1,182 @@
 {
-    "spotId": "singletons-mill-bush-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off an unnamed road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.07927,
-            -33.460011
-          ],
-          [
-            151.080532,
-            -33.462367
-          ],
-          [
-            151.081154,
-            -33.463466
-          ],
-          [
-            151.081852,
-            -33.464838
-          ],
-          [
-            151.082521,
-            -33.467417
-          ],
-          [
-            151.08295,
-            -33.468563
-          ],
-          [
-            151.083186,
-            -33.469882
-          ],
-          [
-            151.083381,
-            -33.471179
-          ],
-          [
-            151.083857,
-            -33.472585
-          ],
-          [
-            151.083813,
-            -33.473637
-          ],
-          [
-            151.084753,
-            -33.474453
-          ],
-          [
-            151.086243,
-            -33.476337
-          ],
-          [
-            151.087514,
-            -33.47742
-          ],
-          [
-            151.088291,
-            -33.478141
-          ],
-          [
-            151.08918,
-            -33.479485
-          ]
+  "spotId": "singletons-mill-bush-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off an unnamed road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.07927,
+          -33.460011
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "Open bush with no fence or house on the line, seen on the aerial photo. No open map shows the owner, and the page says so."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.080532,
+          -33.462367
+        ],
+        [
+          151.081154,
+          -33.463466
+        ],
+        [
+          151.081852,
+          -33.464838
+        ],
+        [
+          151.082521,
+          -33.467417
+        ],
+        [
+          151.08295,
+          -33.468563
+        ],
+        [
+          151.083186,
+          -33.469882
+        ],
+        [
+          151.083381,
+          -33.471179
+        ],
+        [
+          151.083857,
+          -33.472585
+        ],
+        [
+          151.083813,
+          -33.473637
+        ],
+        [
+          151.084753,
+          -33.474453
+        ],
+        [
+          151.086243,
+          -33.476337
+        ],
+        [
+          151.087514,
+          -33.47742
+        ],
+        [
+          151.088291,
+          -33.478141
+        ],
+        [
+          151.08918,
+          -33.479485
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "Open bush with no fence or house on the line, seen on the aerial photo. No open map shows the owner, and the page says so."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.07927,
+          -33.46001
+        ],
+        [
+          151.08073,
+          -33.46278
+        ],
+        [
+          151.08178,
+          -33.46445
+        ],
+        [
+          151.08235,
+          -33.46694
+        ],
+        [
+          151.08311,
+          -33.46965
+        ],
+        [
+          151.08336,
+          -33.47145
+        ],
+        [
+          151.08405,
+          -33.4731
+        ],
+        [
+          151.08475,
+          -33.47445
+        ],
+        [
+          151.08577,
+          -33.47638
+        ],
+        [
+          151.08751,
+          -33.47742
+        ],
+        [
+          151.08903,
+          -33.47912
+        ],
+        [
+          151.08918,
+          -33.47948
+        ],
+        [
+          151.090314,
+          -33.480832
+        ],
+        [
+          151.092685,
+          -33.481804
+        ],
+        [
+          151.095148,
+          -33.48272
+        ],
+        [
+          151.096986,
+          -33.483765
+        ],
+        [
+          151.099013,
+          -33.48395
+        ],
+        [
+          151.101657,
+          -33.484145
+        ],
+        [
+          151.103873,
+          -33.484087
+        ],
+        [
+          151.105667,
+          -33.482789
+        ],
+        [
+          151.106563,
+          -33.481017
+        ],
+        [
+          151.107542,
+          -33.479268
+        ],
+        [
+          151.108934,
+          -33.477429
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "Open bush with no fence or house on the line, seen on the aerial photo. No open map shows the owner, and the page says so."
+    }
+  ],
+  "noBestHabitat": true
+}

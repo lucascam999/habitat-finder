@@ -1,78 +1,178 @@
 {
-    "spotId": "winburndale-trig-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Winburndale Trig Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, open grassy woodland and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            149.771647,
-            -33.390932
-          ],
-          [
-            149.77234,
-            -33.38963
-          ],
-          [
-            149.77406,
-            -33.38941
-          ],
-          [
-            149.77597,
-            -33.38886
-          ],
-          [
-            149.77724,
-            -33.38758
-          ],
-          [
-            149.77647,
-            -33.38599
-          ],
-          [
-            149.77596,
-            -33.38463
-          ],
-          [
-            149.7768,
-            -33.38302
-          ],
-          [
-            149.77674,
-            -33.38123
-          ],
-          [
-            149.77668,
-            -33.37961
-          ],
-          [
-            149.77582,
-            -33.37811
-          ],
-          [
-            149.77561,
-            -33.37642
-          ],
-          [
-            149.77502,
-            -33.37484
-          ],
-          [
-            149.77412,
-            -33.37337
-          ],
-          [
-            149.77427,
-            -33.37191
-          ]
+  "spotId": "winburndale-trig-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Winburndale Trig Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, open grassy woodland and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          149.771647,
+          -33.390932
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as national park and reserve land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.77234,
+          -33.38963
+        ],
+        [
+          149.77406,
+          -33.38941
+        ],
+        [
+          149.77597,
+          -33.38886
+        ],
+        [
+          149.77724,
+          -33.38758
+        ],
+        [
+          149.77647,
+          -33.38599
+        ],
+        [
+          149.77596,
+          -33.38463
+        ],
+        [
+          149.7768,
+          -33.38302
+        ],
+        [
+          149.77674,
+          -33.38123
+        ],
+        [
+          149.77668,
+          -33.37961
+        ],
+        [
+          149.77582,
+          -33.37811
+        ],
+        [
+          149.77561,
+          -33.37642
+        ],
+        [
+          149.77502,
+          -33.37484
+        ],
+        [
+          149.77412,
+          -33.37337
+        ],
+        [
+          149.77427,
+          -33.37191
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as national park and reserve land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Big Flat Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.77165,
+          -33.39093
+        ],
+        [
+          149.77292,
+          -33.38952
+        ],
+        [
+          149.77502,
+          -33.38912
+        ],
+        [
+          149.77711,
+          -33.38811
+        ],
+        [
+          149.77647,
+          -33.38599
+        ],
+        [
+          149.77671,
+          -33.38342
+        ],
+        [
+          149.77671,
+          -33.38151
+        ],
+        [
+          149.77658,
+          -33.37938
+        ],
+        [
+          149.77563,
+          -33.37762
+        ],
+        [
+          149.77505,
+          -33.3753
+        ],
+        [
+          149.774,
+          -33.37313
+        ],
+        [
+          149.77427,
+          -33.37191
+        ],
+        [
+          149.774267,
+          -33.368981
+        ],
+        [
+          149.773912,
+          -33.367169
+        ],
+        [
+          149.774638,
+          -33.364205
+        ],
+        [
+          149.775311,
+          -33.36248
+        ],
+        [
+          149.775036,
+          -33.360457
+        ],
+        [
+          149.775544,
+          -33.35852
+        ],
+        [
+          149.777312,
+          -33.357319
+        ],
+        [
+          149.779115,
+          -33.355656
+        ],
+        [
+          149.781283,
+          -33.354812
+        ],
+        [
+          149.78238,
+          -33.355329
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as national park and reserve land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

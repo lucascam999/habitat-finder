@@ -1,66 +1,138 @@
 {
-    "spotId": "little-mogo-creek-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Wollombi Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and heath, then back the same way.",
-        "waypoints": [
-          [
-            151.101054,
-            -33.137762
-          ],
-          [
-            151.101056,
-            -33.139001
-          ],
-          [
-            151.101142,
-            -33.140374
-          ],
-          [
-            151.101081,
-            -33.141793
-          ],
-          [
-            151.099671,
-            -33.144288
-          ],
-          [
-            151.099905,
-            -33.145308
-          ],
-          [
-            151.09996,
-            -33.146526
-          ],
-          [
-            151.100741,
-            -33.14788
-          ],
-          [
-            151.100553,
-            -33.152947
-          ],
-          [
-            151.10048,
-            -33.156114
-          ],
-          [
-            151.101274,
-            -33.156991
-          ],
-          [
-            151.101807,
-            -33.157949
-          ]
+  "spotId": "little-mogo-creek-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Wollombi Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          151.101054,
+          -33.137762
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.101056,
+          -33.139001
+        ],
+        [
+          151.101142,
+          -33.140374
+        ],
+        [
+          151.101081,
+          -33.141793
+        ],
+        [
+          151.099671,
+          -33.144288
+        ],
+        [
+          151.099905,
+          -33.145308
+        ],
+        [
+          151.09996,
+          -33.146526
+        ],
+        [
+          151.100741,
+          -33.14788
+        ],
+        [
+          151.100553,
+          -33.152947
+        ],
+        [
+          151.10048,
+          -33.156114
+        ],
+        [
+          151.101274,
+          -33.156991
+        ],
+        [
+          151.101807,
+          -33.157949
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.10105,
+          -33.13776
+        ],
+        [
+          151.10119,
+          -33.14072
+        ],
+        [
+          151.10006,
+          -33.14339
+        ],
+        [
+          151.09991,
+          -33.14531
+        ],
+        [
+          151.10046,
+          -33.14718
+        ],
+        [
+          151.10034,
+          -33.15264
+        ],
+        [
+          151.09968,
+          -33.15442
+        ],
+        [
+          151.10029,
+          -33.15603
+        ],
+        [
+          151.1011,
+          -33.15734
+        ],
+        [
+          151.10181,
+          -33.15795
+        ],
+        [
+          151.102993,
+          -33.15954
+        ],
+        [
+          151.104223,
+          -33.161055
+        ],
+        [
+          151.105617,
+          -33.162322
+        ],
+        [
+          151.107188,
+          -33.162145
+        ],
+        [
+          151.107647,
+          -33.161987
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

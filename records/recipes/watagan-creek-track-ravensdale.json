@@ -52,6 +52,78 @@
       "return": "same-way",
       "source": "osm",
       "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.31592,
+          -33.04871
+        ],
+        [
+          151.31743,
+          -33.04698
+        ],
+        [
+          151.32016,
+          -33.04466
+        ],
+        [
+          151.32149,
+          -33.04225
+        ],
+        [
+          151.32229,
+          -33.04067
+        ],
+        [
+          151.32399,
+          -33.03988
+        ],
+        [
+          151.32296,
+          -33.03766
+        ],
+        [
+          151.32258,
+          -33.0352
+        ],
+        [
+          151.32311,
+          -33.03392
+        ],
+        [
+          151.32508,
+          -33.03481
+        ],
+        [
+          151.32556,
+          -33.03509
+        ],
+        [
+          151.328039,
+          -33.03597
+        ],
+        [
+          151.329989,
+          -33.037306
+        ],
+        [
+          151.332078,
+          -33.037292
+        ],
+        [
+          151.332547,
+          -33.036815
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
     }
   ],
   "noBestHabitat": true

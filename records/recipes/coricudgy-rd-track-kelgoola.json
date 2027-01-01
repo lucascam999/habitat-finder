@@ -1,74 +1,138 @@
 {
-    "spotId": "coricudgy-rd-track-kelgoola",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Coricudgy Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.2622,
-            -32.87586
-          ],
-          [
-            150.26358,
-            -32.87646
-          ],
-          [
-            150.265,
-            -32.87738
-          ],
-          [
-            150.26615,
-            -32.87866
-          ],
-          [
-            150.2681,
-            -32.87939
-          ],
-          [
-            150.27001,
-            -32.8799
-          ],
-          [
-            150.27162,
-            -32.88101
-          ],
-          [
-            150.27214,
-            -32.88287
-          ],
-          [
-            150.2722,
-            -32.88454
-          ],
-          [
-            150.27405,
-            -32.88522
-          ],
-          [
-            150.27588,
-            -32.88599
-          ],
-          [
-            150.27751,
-            -32.88692
-          ],
-          [
-            150.27866,
-            -32.88825
-          ],
-          [
-            150.27955,
-            -32.88728
-          ]
+  "spotId": "coricudgy-rd-track-kelgoola",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Coricudgy Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.2622,
+          -32.87586
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.26358,
+          -32.87646
+        ],
+        [
+          150.265,
+          -32.87738
+        ],
+        [
+          150.26615,
+          -32.87866
+        ],
+        [
+          150.2681,
+          -32.87939
+        ],
+        [
+          150.27001,
+          -32.8799
+        ],
+        [
+          150.27162,
+          -32.88101
+        ],
+        [
+          150.27214,
+          -32.88287
+        ],
+        [
+          150.2722,
+          -32.88454
+        ],
+        [
+          150.27405,
+          -32.88522
+        ],
+        [
+          150.27588,
+          -32.88599
+        ],
+        [
+          150.27751,
+          -32.88692
+        ],
+        [
+          150.27866,
+          -32.88825
+        ],
+        [
+          150.27955,
+          -32.88728
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.2622,
+          -32.87586
+        ],
+        [
+          150.26455,
+          -32.87654
+        ],
+        [
+          150.26572,
+          -32.87844
+        ],
+        [
+          150.26884,
+          -32.87973
+        ],
+        [
+          150.27087,
+          -32.88028
+        ],
+        [
+          150.27223,
+          -32.88317
+        ],
+        [
+          150.2727,
+          -32.88477
+        ],
+        [
+          150.2748,
+          -32.88537
+        ],
+        [
+          150.27784,
+          -32.88711
+        ],
+        [
+          150.27939,
+          -32.88756
+        ],
+        [
+          150.280747,
+          -32.885138
+        ],
+        [
+          150.282007,
+          -32.882656
+        ],
+        [
+          150.282707,
+          -32.881341
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

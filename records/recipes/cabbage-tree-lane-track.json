@@ -1,62 +1,118 @@
 {
-    "spotId": "cabbage-tree-lane-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Firethorn Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.55654,
-            -34.90164
-          ],
-          [
-            150.55854,
-            -34.90106
-          ],
-          [
-            150.56221,
-            -34.89995
-          ],
-          [
-            150.56638,
-            -34.89902
-          ],
-          [
-            150.5682,
-            -34.89836
-          ],
-          [
-            150.57026,
-            -34.89761
-          ],
-          [
-            150.56973,
-            -34.89936
-          ],
-          [
-            150.56856,
-            -34.90264
-          ],
-          [
-            150.56766,
-            -34.90365
-          ],
-          [
-            150.56558,
-            -34.90335
-          ],
-          [
-            150.56343,
-            -34.90309
-          ]
+  "spotId": "cabbage-tree-lane-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Firethorn Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.55654,
+          -34.90164
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.55854,
+          -34.90106
+        ],
+        [
+          150.56221,
+          -34.89995
+        ],
+        [
+          150.56638,
+          -34.89902
+        ],
+        [
+          150.5682,
+          -34.89836
+        ],
+        [
+          150.57026,
+          -34.89761
+        ],
+        [
+          150.56973,
+          -34.89936
+        ],
+        [
+          150.56856,
+          -34.90264
+        ],
+        [
+          150.56766,
+          -34.90365
+        ],
+        [
+          150.56558,
+          -34.90335
+        ],
+        [
+          150.56343,
+          -34.90309
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.55654,
+          -34.90164
+        ],
+        [
+          150.56186,
+          -34.90001
+        ],
+        [
+          150.56555,
+          -34.89933
+        ],
+        [
+          150.57026,
+          -34.89761
+        ],
+        [
+          150.56856,
+          -34.90264
+        ],
+        [
+          150.56733,
+          -34.90356
+        ],
+        [
+          150.56467,
+          -34.9032
+        ],
+        [
+          150.56343,
+          -34.90309
+        ],
+        [
+          150.561169,
+          -34.902724
+        ],
+        [
+          150.559034,
+          -34.902432
+        ],
+        [
+          150.557623,
+          -34.9023
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

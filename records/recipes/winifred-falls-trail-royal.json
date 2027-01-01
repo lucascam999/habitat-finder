@@ -1,45 +1,128 @@
 {
-    "spotId": "winifred-falls-trail-royal",
-    "options": [
-      {
-        "id": "track",
-        "label": "Winifred Falls Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From Audley east along the Winifred Falls fire trail over the ridge, across Warumbul Road and down to the falls, then back the same way.",
-        "waypoints": [
-          [
-            151.05568,
-            -34.07575
-          ],
-          [
-            151.05651,
-            -34.07537
-          ],
-          [
-            151.05863,
-            -34.07553
-          ],
-          [
-            151.06117,
-            -34.07779
-          ],
-          [
-            151.06546,
-            -34.07876
-          ],
-          [
-            151.07254,
-            -34.08412
-          ],
-          [
-            151.07282,
-            -34.08947
-          ]
+  "spotId": "winifred-falls-trail-royal",
+  "options": [
+    {
+      "id": "track",
+      "label": "Winifred Falls Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Audley east along the Winifred Falls fire trail over the ridge, across Warumbul Road and down to the falls, then back the same way.",
+      "waypoints": [
+        [
+          151.05568,
+          -34.07575
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.05651,
+          -34.07537
+        ],
+        [
+          151.05863,
+          -34.07553
+        ],
+        [
+          151.06117,
+          -34.07779
+        ],
+        [
+          151.06546,
+          -34.07876
+        ],
+        [
+          151.07254,
+          -34.08412
+        ],
+        [
+          151.07282,
+          -34.08947
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Winifred falls Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.05581,
+          -34.07581
+        ],
+        [
+          151.0573,
+          -34.07486
+        ],
+        [
+          151.05873,
+          -34.0757
+        ],
+        [
+          151.06046,
+          -34.07662
+        ],
+        [
+          151.06143,
+          -34.07823
+        ],
+        [
+          151.06314,
+          -34.07851
+        ],
+        [
+          151.06515,
+          -34.07856
+        ],
+        [
+          151.06689,
+          -34.07982
+        ],
+        [
+          151.06867,
+          -34.08108
+        ],
+        [
+          151.07087,
+          -34.08241
+        ],
+        [
+          151.07258,
+          -34.08413
+        ],
+        [
+          151.07308,
+          -34.08666
+        ],
+        [
+          151.07253,
+          -34.0884
+        ],
+        [
+          151.07287,
+          -34.08951
+        ],
+        [
+          151.074139,
+          -34.091003
+        ],
+        [
+          151.076125,
+          -34.091372
+        ],
+        [
+          151.077868,
+          -34.091239
+        ],
+        [
+          151.078959,
+          -34.092204
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

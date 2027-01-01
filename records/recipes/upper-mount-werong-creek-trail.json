@@ -1,57 +1,128 @@
 {
-    "spotId": "upper-mount-werong-creek-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Upper Mount Werong Creek Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, wet forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            149.861445,
-            -34.060957
-          ],
-          [
-            149.864436,
-            -34.061225
-          ],
-          [
-            149.867279,
-            -34.06209
-          ],
-          [
-            149.87172,
-            -34.062826
-          ],
-          [
-            149.873248,
-            -34.063141
-          ],
-          [
-            149.874678,
-            -34.062267
-          ],
-          [
-            149.877476,
-            -34.058468
-          ],
-          [
-            149.878807,
-            -34.058445
-          ],
-          [
-            149.881466,
-            -34.056801
-          ],
-          [
-            149.881616,
-            -34.055616
-          ]
+  "spotId": "upper-mount-werong-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Upper Mount Werong Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, wet forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.861445,
+          -34.060957
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.864436,
+          -34.061225
+        ],
+        [
+          149.867279,
+          -34.06209
+        ],
+        [
+          149.87172,
+          -34.062826
+        ],
+        [
+          149.873248,
+          -34.063141
+        ],
+        [
+          149.874678,
+          -34.062267
+        ],
+        [
+          149.877476,
+          -34.058468
+        ],
+        [
+          149.878807,
+          -34.058445
+        ],
+        [
+          149.881466,
+          -34.056801
+        ],
+        [
+          149.881616,
+          -34.055616
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Upper Mount Werong Creek Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.86145,
+          -34.06096
+        ],
+        [
+          149.86356,
+          -34.06093
+        ],
+        [
+          149.86639,
+          -34.06154
+        ],
+        [
+          149.86903,
+          -34.06257
+        ],
+        [
+          149.87118,
+          -34.06288
+        ],
+        [
+          149.87325,
+          -34.06314
+        ],
+        [
+          149.87468,
+          -34.06178
+        ],
+        [
+          149.87648,
+          -34.05971
+        ],
+        [
+          149.87748,
+          -34.05847
+        ],
+        [
+          149.87963,
+          -34.05811
+        ],
+        [
+          149.88147,
+          -34.0568
+        ],
+        [
+          149.88162,
+          -34.05562
+        ],
+        [
+          149.880598,
+          -34.053147
+        ],
+        [
+          149.882219,
+          -34.051398
+        ],
+        [
+          149.882221,
+          -34.050911
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,73 +1,173 @@
 {
-    "spotId": "california-trail-bulga",
-    "options": [
-      {
-        "id": "track",
-        "label": "California Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.99574,
-            -32.64968
-          ],
-          [
-            150.99512,
-            -32.65131
-          ],
-          [
-            150.99486,
-            -32.65307
-          ],
-          [
-            150.99488,
-            -32.65494
-          ],
-          [
-            150.99526,
-            -32.6566
-          ],
-          [
-            150.99569,
-            -32.65808
-          ],
-          [
-            150.99615,
-            -32.65971
-          ],
-          [
-            150.99708,
-            -32.66128
-          ],
-          [
-            150.99811,
-            -32.6629
-          ],
-          [
-            150.99897,
-            -32.66461
-          ],
-          [
-            150.99708,
-            -32.66428
-          ],
-          [
-            150.9959,
-            -32.66338
-          ],
-          [
-            150.99436,
-            -32.66259
-          ],
-          [
-            150.99317,
-            -32.66177
-          ]
+  "spotId": "california-trail-bulga",
+  "options": [
+    {
+      "id": "track",
+      "label": "California Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.99574,
+          -32.64968
         ],
-        "return": "same-way",
-        "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.99512,
+          -32.65131
+        ],
+        [
+          150.99486,
+          -32.65307
+        ],
+        [
+          150.99488,
+          -32.65494
+        ],
+        [
+          150.99526,
+          -32.6566
+        ],
+        [
+          150.99569,
+          -32.65808
+        ],
+        [
+          150.99615,
+          -32.65971
+        ],
+        [
+          150.99708,
+          -32.66128
+        ],
+        [
+          150.99811,
+          -32.6629
+        ],
+        [
+          150.99897,
+          -32.66461
+        ],
+        [
+          150.99708,
+          -32.66428
+        ],
+        [
+          150.9959,
+          -32.66338
+        ],
+        [
+          150.99436,
+          -32.66259
+        ],
+        [
+          150.99317,
+          -32.66177
+        ]
+      ],
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along California Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.99578,
+          -32.64967
+        ],
+        [
+          150.99502,
+          -32.65157
+        ],
+        [
+          150.99474,
+          -32.65361
+        ],
+        [
+          150.99515,
+          -32.65593
+        ],
+        [
+          150.9956,
+          -32.65781
+        ],
+        [
+          150.99613,
+          -32.65968
+        ],
+        [
+          150.99727,
+          -32.66158
+        ],
+        [
+          150.99831,
+          -32.66348
+        ],
+        [
+          150.99825,
+          -32.66436
+        ],
+        [
+          150.99696,
+          -32.6636
+        ],
+        [
+          150.99518,
+          -32.66283
+        ],
+        [
+          150.99326,
+          -32.66185
+        ],
+        [
+          150.990963,
+          -32.660795
+        ],
+        [
+          150.98768,
+          -32.660795
+        ],
+        [
+          150.986049,
+          -32.659242
+        ],
+        [
+          150.984097,
+          -32.658085
+        ],
+        [
+          150.981479,
+          -32.659567
+        ],
+        [
+          150.980256,
+          -32.661247
+        ],
+        [
+          150.979998,
+          -32.663595
+        ],
+        [
+          150.978024,
+          -32.663125
+        ],
+        [
+          150.975771,
+          -32.662547
+        ],
+        [
+          150.973454,
+          -32.663685
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

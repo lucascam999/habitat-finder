@@ -1,62 +1,162 @@
 {
-    "spotId": "burnt-bridge-creek-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Prickly Ridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.380826,
-            -33.099057
-          ],
-          [
-            151.382422,
-            -33.098525
-          ],
-          [
-            151.386675,
-            -33.094987
-          ],
-          [
-            151.388252,
-            -33.095181
-          ],
-          [
-            151.389574,
-            -33.095299
-          ],
-          [
-            151.39125,
-            -33.095627
-          ],
-          [
-            151.392298,
-            -33.095072
-          ],
-          [
-            151.393754,
-            -33.094641
-          ],
-          [
-            151.39519,
-            -33.094659
-          ],
-          [
-            151.396733,
-            -33.094482
-          ],
-          [
-            151.399031,
-            -33.092865
-          ]
+  "spotId": "burnt-bridge-creek-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Prickly Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.380826,
+          -33.099057
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.382422,
+          -33.098525
+        ],
+        [
+          151.386675,
+          -33.094987
+        ],
+        [
+          151.388252,
+          -33.095181
+        ],
+        [
+          151.389574,
+          -33.095299
+        ],
+        [
+          151.39125,
+          -33.095627
+        ],
+        [
+          151.392298,
+          -33.095072
+        ],
+        [
+          151.393754,
+          -33.094641
+        ],
+        [
+          151.39519,
+          -33.094659
+        ],
+        [
+          151.396733,
+          -33.094482
+        ],
+        [
+          151.399031,
+          -33.092865
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Sauls Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.38083,
+          -33.09906
+        ],
+        [
+          151.38354,
+          -33.09818
+        ],
+        [
+          151.38526,
+          -33.09606
+        ],
+        [
+          151.38716,
+          -33.09497
+        ],
+        [
+          151.38957,
+          -33.0953
+        ],
+        [
+          151.39153,
+          -33.09532
+        ],
+        [
+          151.39375,
+          -33.09464
+        ],
+        [
+          151.39601,
+          -33.09452
+        ],
+        [
+          151.39881,
+          -33.09482
+        ],
+        [
+          151.40055,
+          -33.095
+        ],
+        [
+          151.3989,
+          -33.09347
+        ],
+        [
+          151.39903,
+          -33.09287
+        ],
+        [
+          151.397036,
+          -33.093335
+        ],
+        [
+          151.395105,
+          -33.093182
+        ],
+        [
+          151.396779,
+          -33.092373
+        ],
+        [
+          151.399064,
+          -33.091636
+        ],
+        [
+          151.401381,
+          -33.092184
+        ],
+        [
+          151.40354,
+          -33.092865
+        ],
+        [
+          151.406041,
+          -33.092768
+        ],
+        [
+          151.408175,
+          -33.092838
+        ],
+        [
+          151.407746,
+          -33.094888
+        ],
+        [
+          151.408862,
+          -33.096829
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

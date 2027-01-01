@@ -1,62 +1,126 @@
 {
-    "spotId": "flannerys-trail-clarence-town",
-    "options": [
-      {
-        "id": "track",
-        "label": "Flannerys Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.85226,
-            -32.63926
-          ],
-          [
-            151.85234,
-            -32.63751
-          ],
-          [
-            151.85293,
-            -32.63594
-          ],
-          [
-            151.85483,
-            -32.63594
-          ],
-          [
-            151.85706,
-            -32.63622
-          ],
-          [
-            151.8612,
-            -32.63682
-          ],
-          [
-            151.86311,
-            -32.63711
-          ],
-          [
-            151.86975,
-            -32.63795
-          ],
-          [
-            151.87049,
-            -32.63629
-          ],
-          [
-            151.87039,
-            -32.63508
-          ],
-          [
-            151.87023,
-            -32.63419
-          ]
+  "spotId": "flannerys-trail-clarence-town",
+  "options": [
+    {
+      "id": "track",
+      "label": "Flannerys Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.85226,
+          -32.63926
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wallaroo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.85234,
+          -32.63751
+        ],
+        [
+          151.85293,
+          -32.63594
+        ],
+        [
+          151.85483,
+          -32.63594
+        ],
+        [
+          151.85706,
+          -32.63622
+        ],
+        [
+          151.8612,
+          -32.63682
+        ],
+        [
+          151.86311,
+          -32.63711
+        ],
+        [
+          151.86975,
+          -32.63795
+        ],
+        [
+          151.87049,
+          -32.63629
+        ],
+        [
+          151.87039,
+          -32.63508
+        ],
+        [
+          151.87023,
+          -32.63419
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wallaroo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.85226,
+          -32.63926
+        ],
+        [
+          151.85259,
+          -32.6372
+        ],
+        [
+          151.85439,
+          -32.63582
+        ],
+        [
+          151.85666,
+          -32.63614
+        ],
+        [
+          151.8612,
+          -32.63682
+        ],
+        [
+          151.86601,
+          -32.63754
+        ],
+        [
+          151.86975,
+          -32.63795
+        ],
+        [
+          151.87063,
+          -32.6361
+        ],
+        [
+          151.87016,
+          -32.63447
+        ],
+        [
+          151.86849,
+          -32.633496
+        ],
+        [
+          151.867632,
+          -32.631762
+        ],
+        [
+          151.866319,
+          -32.630396
+        ],
+        [
+          151.86492,
+          -32.629696
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wallaroo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,90 +1,178 @@
 {
-    "spotId": "wodi-wodi-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Wodi Wodi Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.976299,
-            -34.220792
-          ],
-          [
-            150.976839,
-            -34.221641
-          ],
-          [
-            150.978266,
-            -34.221702
-          ],
-          [
-            150.978247,
-            -34.222731
-          ],
-          [
-            150.978144,
-            -34.223859
-          ],
-          [
-            150.97923,
-            -34.224846
-          ],
-          [
-            150.979575,
-            -34.226037
-          ],
-          [
-            150.978751,
-            -34.227168
-          ],
-          [
-            150.977567,
-            -34.227646
-          ],
-          [
-            150.975976,
-            -34.228136
-          ],
-          [
-            150.974918,
-            -34.22829
-          ],
-          [
-            150.973429,
-            -34.228415
-          ],
-          [
-            150.972163,
-            -34.228194
-          ],
-          [
-            150.971178,
-            -34.228976
-          ],
-          [
-            150.971883,
-            -34.230127
-          ],
-          [
-            150.972672,
-            -34.23131
-          ],
-          [
-            150.973381,
-            -34.232202
-          ],
-          [
-            150.974506,
-            -34.23304
-          ]
+  "spotId": "wodi-wodi-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wodi Wodi Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.976299,
+          -34.220792
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.976839,
+          -34.221641
+        ],
+        [
+          150.978266,
+          -34.221702
+        ],
+        [
+          150.978247,
+          -34.222731
+        ],
+        [
+          150.978144,
+          -34.223859
+        ],
+        [
+          150.97923,
+          -34.224846
+        ],
+        [
+          150.979575,
+          -34.226037
+        ],
+        [
+          150.978751,
+          -34.227168
+        ],
+        [
+          150.977567,
+          -34.227646
+        ],
+        [
+          150.975976,
+          -34.228136
+        ],
+        [
+          150.974918,
+          -34.22829
+        ],
+        [
+          150.973429,
+          -34.228415
+        ],
+        [
+          150.972163,
+          -34.228194
+        ],
+        [
+          150.971178,
+          -34.228976
+        ],
+        [
+          150.971883,
+          -34.230127
+        ],
+        [
+          150.972672,
+          -34.23131
+        ],
+        [
+          150.973381,
+          -34.232202
+        ],
+        [
+          150.974506,
+          -34.23304
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Wodi Wodi Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.9763,
+          -34.22079
+        ],
+        [
+          150.97808,
+          -34.22145
+        ],
+        [
+          150.97841,
+          -34.2231
+        ],
+        [
+          150.97946,
+          -34.22514
+        ],
+        [
+          150.97878,
+          -34.22691
+        ],
+        [
+          150.977,
+          -34.22812
+        ],
+        [
+          150.97492,
+          -34.22829
+        ],
+        [
+          150.97269,
+          -34.22813
+        ],
+        [
+          150.97163,
+          -34.22918
+        ],
+        [
+          150.97233,
+          -34.23084
+        ],
+        [
+          150.97376,
+          -34.23249
+        ],
+        [
+          150.97451,
+          -34.23304
+        ],
+        [
+          150.976294,
+          -34.233978
+        ],
+        [
+          150.978429,
+          -34.234342
+        ],
+        [
+          150.980592,
+          -34.234187
+        ],
+        [
+          150.982727,
+          -34.23394
+        ],
+        [
+          150.98364,
+          -34.235177
+        ],
+        [
+          150.983419,
+          -34.236921
+        ],
+        [
+          150.983725,
+          -34.237759
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

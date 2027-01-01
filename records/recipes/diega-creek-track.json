@@ -1,74 +1,178 @@
 {
-    "spotId": "diega-creek-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Archery Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.54115,
-            -32.96041
-          ],
-          [
-            151.53967,
-            -32.9602
-          ],
-          [
-            151.53864,
-            -32.96158
-          ],
-          [
-            151.53756,
-            -32.96318
-          ],
-          [
-            151.53668,
-            -32.96468
-          ],
-          [
-            151.53579,
-            -32.96618
-          ],
-          [
-            151.53458,
-            -32.96769
-          ],
-          [
-            151.53272,
-            -32.96754
-          ],
-          [
-            151.53142,
-            -32.96903
-          ],
-          [
-            151.53046,
-            -32.96963
-          ],
-          [
-            151.52853,
-            -32.9698
-          ],
-          [
-            151.52776,
-            -32.96889
-          ],
-          [
-            151.52588,
-            -32.96923
-          ],
-          [
-            151.52432,
-            -32.96889
-          ]
+  "spotId": "diega-creek-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Archery Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.54115,
+          -32.96041
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.53967,
+          -32.9602
+        ],
+        [
+          151.53864,
+          -32.96158
+        ],
+        [
+          151.53756,
+          -32.96318
+        ],
+        [
+          151.53668,
+          -32.96468
+        ],
+        [
+          151.53579,
+          -32.96618
+        ],
+        [
+          151.53458,
+          -32.96769
+        ],
+        [
+          151.53272,
+          -32.96754
+        ],
+        [
+          151.53142,
+          -32.96903
+        ],
+        [
+          151.53046,
+          -32.96963
+        ],
+        [
+          151.52853,
+          -32.9698
+        ],
+        [
+          151.52776,
+          -32.96889
+        ],
+        [
+          151.52588,
+          -32.96923
+        ],
+        [
+          151.52432,
+          -32.96889
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Aubs Ridge Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.54115,
+          -32.96041
+        ],
+        [
+          151.53956,
+          -32.96039
+        ],
+        [
+          151.53764,
+          -32.96171
+        ],
+        [
+          151.53715,
+          -32.96374
+        ],
+        [
+          151.53605,
+          -32.96579
+        ],
+        [
+          151.53471,
+          -32.96747
+        ],
+        [
+          151.53295,
+          -32.96748
+        ],
+        [
+          151.53142,
+          -32.96903
+        ],
+        [
+          151.53034,
+          -32.96966
+        ],
+        [
+          151.52818,
+          -32.96971
+        ],
+        [
+          151.52668,
+          -32.96912
+        ],
+        [
+          151.52459,
+          -32.96924
+        ],
+        [
+          151.52432,
+          -32.96889
+        ],
+        [
+          151.522484,
+          -32.968066
+        ],
+        [
+          151.520226,
+          -32.967467
+        ],
+        [
+          151.518853,
+          -32.967683
+        ],
+        [
+          151.519561,
+          -32.969195
+        ],
+        [
+          151.521041,
+          -32.970552
+        ],
+        [
+          151.523112,
+          -32.971133
+        ],
+        [
+          151.525569,
+          -32.971052
+        ],
+        [
+          151.527784,
+          -32.97084
+        ],
+        [
+          151.52967,
+          -32.97154
+        ],
+        [
+          151.53048,
+          -32.972133
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

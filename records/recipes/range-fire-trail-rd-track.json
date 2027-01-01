@@ -1,29 +1,116 @@
 {
-    "spotId": "range-fire-trail-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Range Fire Trail Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.966615,
-            -34.15792
-          ],
-          [
-            149.985769,
-            -34.147981
-          ],
-          [
-            149.98895,
-            -34.147595
-          ]
+  "spotId": "range-fire-trail-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Range Fire Trail Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.966615,
+          -34.15792
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.985769,
+          -34.147981
+        ],
+        [
+          149.98895,
+          -34.147595
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.96661,
+          -34.15792
+        ],
+        [
+          149.97256,
+          -34.15601
+        ],
+        [
+          149.97635,
+          -34.1527
+        ],
+        [
+          149.97874,
+          -34.15192
+        ],
+        [
+          149.98099,
+          -34.15028
+        ],
+        [
+          149.98308,
+          -34.14945
+        ],
+        [
+          149.98516,
+          -34.1482
+        ],
+        [
+          149.98796,
+          -34.14805
+        ],
+        [
+          149.98895,
+          -34.1476
+        ],
+        [
+          149.990943,
+          -34.146929
+        ],
+        [
+          149.993868,
+          -34.144972
+        ],
+        [
+          149.996489,
+          -34.144249
+        ],
+        [
+          149.998762,
+          -34.143082
+        ],
+        [
+          150.001232,
+          -34.142522
+        ],
+        [
+          150.002432,
+          -34.140825
+        ],
+        [
+          150.002956,
+          -34.138597
+        ],
+        [
+          150.002477,
+          -34.138042
+        ],
+        [
+          150.000009,
+          -34.137823
+        ],
+        [
+          149.999804,
+          -34.137334
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

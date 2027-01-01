@@ -1,53 +1,132 @@
 {
-    "spotId": "putty-rd-track-garland-valley",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Putty Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            150.748167,
-            -32.910268
-          ],
-          [
-            150.749387,
-            -32.909857
-          ],
-          [
-            150.752596,
-            -32.907784
-          ],
-          [
-            150.752988,
-            -32.906437
-          ],
-          [
-            150.754458,
-            -32.905921
-          ],
-          [
-            150.756176,
-            -32.905641
-          ],
-          [
-            150.758586,
-            -32.903827
-          ],
-          [
-            150.761261,
-            -32.901924
-          ],
-          [
-            150.767486,
-            -32.897535
-          ]
+  "spotId": "putty-rd-track-garland-valley",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Putty Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.748167,
+          -32.910268
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.749387,
+          -32.909857
+        ],
+        [
+          150.752596,
+          -32.907784
+        ],
+        [
+          150.752988,
+          -32.906437
+        ],
+        [
+          150.754458,
+          -32.905921
+        ],
+        [
+          150.756176,
+          -32.905641
+        ],
+        [
+          150.758586,
+          -32.903827
+        ],
+        [
+          150.761261,
+          -32.901924
+        ],
+        [
+          150.767486,
+          -32.897535
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.74817,
+          -32.91027
+        ],
+        [
+          150.74971,
+          -32.90968
+        ],
+        [
+          150.75264,
+          -32.90827
+        ],
+        [
+          150.75299,
+          -32.90644
+        ],
+        [
+          150.7555,
+          -32.90575
+        ],
+        [
+          150.7588,
+          -32.90363
+        ],
+        [
+          150.76126,
+          -32.90192
+        ],
+        [
+          150.76564,
+          -32.89875
+        ],
+        [
+          150.76749,
+          -32.89753
+        ],
+        [
+          150.769157,
+          -32.896289
+        ],
+        [
+          150.770896,
+          -32.89494
+        ],
+        [
+          150.772777,
+          -32.894761
+        ],
+        [
+          150.773956,
+          -32.893636
+        ],
+        [
+          150.775643,
+          -32.892522
+        ],
+        [
+          150.778206,
+          -32.891744
+        ],
+        [
+          150.779237,
+          -32.889982
+        ],
+        [
+          150.779931,
+          -32.888321
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

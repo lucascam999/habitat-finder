@@ -1,53 +1,148 @@
 {
-    "spotId": "box-creek-firetrail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Box Creek Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, open grassy woodland and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.013388,
-            -33.930571
-          ],
-          [
-            150.012612,
-            -33.93583
-          ],
-          [
-            150.018168,
-            -33.937769
-          ],
-          [
-            150.019282,
-            -33.937108
-          ],
-          [
-            150.020657,
-            -33.936708
-          ],
-          [
-            150.02228,
-            -33.938625
-          ],
-          [
-            150.021771,
-            -33.941135
-          ],
-          [
-            150.022816,
-            -33.941683
-          ],
-          [
-            150.022665,
-            -33.943018
-          ]
+  "spotId": "box-creek-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Box Creek Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, open grassy woodland and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.013388,
+          -33.930571
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.012612,
+          -33.93583
+        ],
+        [
+          150.018168,
+          -33.937769
+        ],
+        [
+          150.019282,
+          -33.937108
+        ],
+        [
+          150.020657,
+          -33.936708
+        ],
+        [
+          150.02228,
+          -33.938625
+        ],
+        [
+          150.021771,
+          -33.941135
+        ],
+        [
+          150.022816,
+          -33.941683
+        ],
+        [
+          150.022665,
+          -33.943018
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Boyd River Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.01339,
+          -33.93057
+        ],
+        [
+          150.01261,
+          -33.93583
+        ],
+        [
+          150.01429,
+          -33.93713
+        ],
+        [
+          150.01711,
+          -33.93762
+        ],
+        [
+          150.01928,
+          -33.93711
+        ],
+        [
+          150.02122,
+          -33.93765
+        ],
+        [
+          150.0217,
+          -33.93995
+        ],
+        [
+          150.02222,
+          -33.94145
+        ],
+        [
+          150.02266,
+          -33.94302
+        ],
+        [
+          150.022225,
+          -33.945801
+        ],
+        [
+          150.022844,
+          -33.947684
+        ],
+        [
+          150.022775,
+          -33.949589
+        ],
+        [
+          150.022005,
+          -33.951528
+        ],
+        [
+          150.021848,
+          -33.953421
+        ],
+        [
+          150.021533,
+          -33.955578
+        ],
+        [
+          150.020652,
+          -33.957131
+        ],
+        [
+          150.018573,
+          -33.957882
+        ],
+        [
+          150.016867,
+          -33.958966
+        ],
+        [
+          150.014088,
+          -33.960799
+        ],
+        [
+          150.013121,
+          -33.962559
+        ],
+        [
+          150.013135,
+          -33.963186
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}
