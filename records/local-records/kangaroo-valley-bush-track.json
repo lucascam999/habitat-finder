@@ -1,0 +1,24 @@
+{
+  "id": "kangaroo-valley-bush-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "common-scaly-foot",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-faced-whipsnake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.768&lng=150.416&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

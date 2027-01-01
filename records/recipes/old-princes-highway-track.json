@@ -1,0 +1,30 @@
+{
+    "spotId": "old-princes-highway-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Old Princes Highway",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.59097,
+            -34.97092
+          ],
+          [
+            150.59141,
+            -34.96958
+          ],
+          [
+            150.59213,
+            -34.96891
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as Crown land and public recreation land and road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

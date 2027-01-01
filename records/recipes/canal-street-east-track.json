@@ -1,0 +1,34 @@
+{
+    "spotId": "canal-street-east-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Canal Street East",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            150.75496,
+            -34.92947
+          ],
+          [
+            150.75338,
+            -34.92831
+          ],
+          [
+            150.75122,
+            -34.92784
+          ],
+          [
+            150.75025,
+            -34.92751
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,30 @@
+{
+    "spotId": "turpentine-rd-track-tomerong",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Turpentine Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.523558,
+            -35.044981
+          ],
+          [
+            150.524675,
+            -35.042847
+          ],
+          [
+            150.527643,
+            -35.039239
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

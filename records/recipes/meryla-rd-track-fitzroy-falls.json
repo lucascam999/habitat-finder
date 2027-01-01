@@ -1,0 +1,38 @@
+{
+    "spotId": "meryla-rd-track-fitzroy-falls",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Meryla Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.41436,
+            -34.61769
+          ],
+          [
+            150.41606,
+            -34.61873
+          ],
+          [
+            150.41634,
+            -34.61781
+          ],
+          [
+            150.41521,
+            -34.61633
+          ],
+          [
+            150.41501,
+            -34.61568
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

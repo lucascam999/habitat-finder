@@ -1,0 +1,30 @@
+{
+    "spotId": "osterley-ave-track-orient-point",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Osterley Avenue",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            150.74889,
+            -34.91356
+          ],
+          [
+            150.75089,
+            -34.91377
+          ],
+          [
+            150.7536,
+            -34.9122
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,38 @@
+{
+    "spotId": "myola-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Myola Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.6773,
+            -35.02105
+          ],
+          [
+            150.67704,
+            -35.02258
+          ],
+          [
+            150.6758,
+            -35.02383
+          ],
+          [
+            150.67376,
+            -35.0243
+          ],
+          [
+            150.67464,
+            -35.02331
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

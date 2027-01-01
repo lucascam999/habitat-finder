@@ -1,0 +1,30 @@
+{
+    "spotId": "bugong-rd-track-budgong",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Bugong Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.47326,
+            -34.83294
+          ],
+          [
+            150.47214,
+            -34.83378
+          ],
+          [
+            150.47208,
+            -34.83443
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

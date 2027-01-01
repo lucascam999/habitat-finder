@@ -1,0 +1,54 @@
+{
+    "spotId": "comberton-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.61137,
+            -34.94694
+          ],
+          [
+            150.61189,
+            -34.94537
+          ],
+          [
+            150.61229,
+            -34.9437
+          ],
+          [
+            150.61348,
+            -34.94249
+          ],
+          [
+            150.61491,
+            -34.94139
+          ],
+          [
+            150.61589,
+            -34.93971
+          ],
+          [
+            150.61718,
+            -34.93813
+          ],
+          [
+            150.61897,
+            -34.9371
+          ],
+          [
+            150.61935,
+            -34.93705
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

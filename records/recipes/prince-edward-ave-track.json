@@ -1,0 +1,30 @@
+{
+    "spotId": "prince-edward-ave-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Prince Edward Avenue",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through heath, then back the same way.",
+        "waypoints": [
+          [
+            150.76826,
+            -34.90218
+          ],
+          [
+            150.76859,
+            -34.9033
+          ],
+          [
+            150.76813,
+            -34.90388
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }
