@@ -1,0 +1,178 @@
+{
+  "id": "goat-ridge-road-cruise",
+  "name": "Goat Ridge Road cruise",
+  "suburb": "Cabramurra",
+  "subareaId": "kiandra-high-plains",
+  "location": {
+    "lat": -35.924,
+    "lng": 148.386,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Goat Ridge Road, start of the bush",
+    "lat": -35.93619,
+    "lng": 148.38646,
+    "note": "Sealed road. Start where you can pull fully off it.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kosciuszko-np",
+  "route": {
+    "kind": "public-road",
+    "name": "Goat Ridge Road",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Government road map",
+      "checked": "2027-01-01"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2027-01-01"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.924&lng=148.386&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
+    },
+    "radiusKm": 3,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2027-01-01"
+  },
+  "zones": [
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 5.8,
+    "ascentM": 123,
+    "surface": "Sealed public road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after a hot day or after rain.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Very remote: take water, a spare tyre and a full tank",
+    "High and cold: the road can ice over or shut for snow in winter",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: Goat Ridge Road, open to cars, no locked gate mapped on it",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.924&lng=148.386&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-01"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "No locked gate is mapped on this road.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: Goat Ridge Road, open to cars, no locked gate mapped on it",
+      "checked": "2027-01-01"
+    }
+  }
+}

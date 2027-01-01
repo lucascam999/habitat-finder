@@ -1,0 +1,61 @@
+{
+  "id": "hastings-forest-way-werrikimbe",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 20,
+  "species": [
+    {
+      "id": "blue-speckled-forest-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 2,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "dark-flecked-garden-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "davies-tree-frog",
+      "allTime": 2,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 9,
+      "last90": 1,
+      "visits": 9
+    },
+    {
+      "id": "southern-stuttering-frog",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.149&lng=152.363&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

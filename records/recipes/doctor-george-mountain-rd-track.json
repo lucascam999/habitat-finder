@@ -1,0 +1,42 @@
+{
+    "spotId": "doctor-george-mountain-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Doctor George Mountain Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.90665,
+            -36.6622
+          ],
+          [
+            149.90707,
+            -36.66059
+          ],
+          [
+            149.90575,
+            -36.65933
+          ],
+          [
+            149.90547,
+            -36.65775
+          ],
+          [
+            149.90505,
+            -36.65624
+          ],
+          [
+            149.90422,
+            -36.65523
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

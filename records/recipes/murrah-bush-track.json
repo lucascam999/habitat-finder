@@ -1,0 +1,50 @@
+{
+    "spotId": "murrah-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Murrah River Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.92988,
+            -36.49546
+          ],
+          [
+            149.93177,
+            -36.4948
+          ],
+          [
+            149.93764,
+            -36.49325
+          ],
+          [
+            149.93904,
+            -36.49202
+          ],
+          [
+            149.94063,
+            -36.49071
+          ],
+          [
+            149.94253,
+            -36.48991
+          ],
+          [
+            149.94453,
+            -36.49003
+          ],
+          [
+            149.94521,
+            -36.48987
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+      }
+    ],
+    "noBestHabitat": true
+  }

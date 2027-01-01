@@ -1,0 +1,25 @@
+{
+  "id": "brooks-hut-trail",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "verreauxs-tree-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.037&lng=148.519&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
