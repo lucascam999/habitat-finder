@@ -1,0 +1,88 @@
+{
+    "spotId": "deadmans-trail-side-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Deadmans Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.380012,
+            -32.771587
+          ],
+          [
+            151.389433,
+            -32.782257
+          ],
+          [
+            151.390891,
+            -32.78584
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      },
+      {
+        "id": "further",
+        "label": "Further along the track",
+        "mode": "walk",
+        "pick": "long",
+        "summary": "Along the main walk, then 1.1 km more of the same bush past where it turns, and back the same way.",
+        "waypoints": [
+          [
+            151.38001,
+            -32.77159
+          ],
+          [
+            151.38493,
+            -32.77239
+          ],
+          [
+            151.38703,
+            -32.7786
+          ],
+          [
+            151.3873,
+            -32.78119
+          ],
+          [
+            151.389067,
+            -32.78234
+          ],
+          [
+            151.39131,
+            -32.782412
+          ],
+          [
+            151.390569,
+            -32.784153
+          ],
+          [
+            151.39088,
+            -32.786516
+          ],
+          [
+            151.390601,
+            -32.789303
+          ],
+          [
+            151.391186,
+            -32.79118
+          ],
+          [
+            151.392103,
+            -32.793704
+          ],
+          [
+            151.393681,
+            -32.795274
+          ]
+        ],
+        "source": "osm",
+        "return": "same-way"
+      }
+    ],
+    "noBestHabitat": true
+  }

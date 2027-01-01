@@ -1,0 +1,30 @@
+{
+    "spotId": "black-hill-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Meredith Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.59045,
+            -32.84255
+          ],
+          [
+            151.58965,
+            -32.84381
+          ],
+          [
+            151.58952,
+            -32.8441
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }

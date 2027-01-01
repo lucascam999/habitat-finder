@@ -1,0 +1,30 @@
+{
+    "spotId": "yellow-trail-access",
+    "options": [
+      {
+        "id": "track",
+        "label": "Yellow Trail Access",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.6295,
+            -32.79735
+          ],
+          [
+            151.62773,
+            -32.79671
+          ],
+          [
+            151.62708,
+            -32.79687
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

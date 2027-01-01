@@ -1,0 +1,38 @@
+{
+    "spotId": "lenaghans-drive-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Lenaghans Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            151.62699,
+            -32.84951
+          ],
+          [
+            151.62649,
+            -32.85066
+          ],
+          [
+            151.62459,
+            -32.85098
+          ],
+          [
+            151.62266,
+            -32.85073
+          ],
+          [
+            151.62154,
+            -32.85089
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

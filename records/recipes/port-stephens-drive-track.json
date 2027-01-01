@@ -1,0 +1,46 @@
+{
+    "spotId": "port-stephens-drive-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Port Stephens Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            152.07445,
+            -32.73873
+          ],
+          [
+            152.07545,
+            -32.73724
+          ],
+          [
+            152.07635,
+            -32.73576
+          ],
+          [
+            152.07601,
+            -32.73422
+          ],
+          [
+            152.07611,
+            -32.73254
+          ],
+          [
+            152.0758,
+            -32.73078
+          ],
+          [
+            152.07574,
+            -32.73048
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,38 @@
+{
+    "spotId": "frost-rd-track-one-mile",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Frost Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            152.10837,
+            -32.76287
+          ],
+          [
+            152.10999,
+            -32.762
+          ],
+          [
+            152.11172,
+            -32.76101
+          ],
+          [
+            152.11348,
+            -32.76006
+          ],
+          [
+            152.11443,
+            -32.75953
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

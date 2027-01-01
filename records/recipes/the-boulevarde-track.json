@@ -1,0 +1,30 @@
+{
+    "spotId": "the-boulevarde-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off The Boulevarde",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.58834,
+            -32.76603
+          ],
+          [
+            151.58687,
+            -32.76724
+          ],
+          [
+            151.58622,
+            -32.76752
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }
