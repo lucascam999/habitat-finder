@@ -1,57 +1,132 @@
 {
- "spotId": "greenglade-track-nadgee",
- "options": [
-  {
-   "id": "track",
-   "label": "Greenglade Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "A quiet dirt road through coastal forest beside a big heath swamp in Nadgee Nature Reserve.",
-   "waypoints": [
-    [
-     149.92461,
-     -37.25541
-    ],
-    [
-     149.925028,
-     -37.25626
-    ],
-    [
-     149.925645,
-     -37.25721
-    ],
-    [
-     149.925983,
-     -37.258313
-    ],
-    [
-     149.925568,
-     -37.259147
-    ],
-    [
-     149.926147,
-     -37.259949
-    ],
-    [
-     149.927407,
-     -37.260406
-    ],
-    [
-     149.928429,
-     -37.26089
-    ],
-    [
-     149.929279,
-     -37.261548
-    ],
-    [
-     149.929948,
-     -37.262185
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "greenglade-track-nadgee",
+  "options": [
+    {
+      "id": "track",
+      "label": "Greenglade Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "A quiet dirt road through coastal forest beside a big heath swamp in Nadgee Nature Reserve.",
+      "waypoints": [
+        [
+          149.92461,
+          -37.25541
+        ],
+        [
+          149.925028,
+          -37.25626
+        ],
+        [
+          149.925645,
+          -37.25721
+        ],
+        [
+          149.925983,
+          -37.258313
+        ],
+        [
+          149.925568,
+          -37.259147
+        ],
+        [
+          149.926147,
+          -37.259949
+        ],
+        [
+          149.927407,
+          -37.260406
+        ],
+        [
+          149.928429,
+          -37.26089
+        ],
+        [
+          149.929279,
+          -37.261548
+        ],
+        [
+          149.929948,
+          -37.262185
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Greenglade Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then about 1.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.92461,
+          -37.25541
+        ],
+        [
+          149.925028,
+          -37.25626
+        ],
+        [
+          149.925645,
+          -37.25721
+        ],
+        [
+          149.925983,
+          -37.258313
+        ],
+        [
+          149.925568,
+          -37.259147
+        ],
+        [
+          149.926147,
+          -37.259949
+        ],
+        [
+          149.927407,
+          -37.260406
+        ],
+        [
+          149.928429,
+          -37.26089
+        ],
+        [
+          149.929279,
+          -37.261548
+        ],
+        [
+          149.929948,
+          -37.262185
+        ],
+        [
+          149.93209,
+          -37.26454
+        ],
+        [
+          149.93238,
+          -37.26621
+        ],
+        [
+          149.93272,
+          -37.26787
+        ],
+        [
+          149.93331,
+          -37.26952
+        ],
+        [
+          149.93349,
+          -37.27128
+        ],
+        [
+          149.93346,
+          -37.27153
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }
