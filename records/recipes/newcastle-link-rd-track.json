@@ -1,0 +1,46 @@
+{
+    "spotId": "newcastle-link-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Newcastle Link Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.62978,
+            -32.90342
+          ],
+          [
+            151.63156,
+            -32.90435
+          ],
+          [
+            151.63352,
+            -32.90507
+          ],
+          [
+            151.63525,
+            -32.90604
+          ],
+          [
+            151.63654,
+            -32.90736
+          ],
+          [
+            151.63818,
+            -32.9083
+          ],
+          [
+            151.63892,
+            -32.90891
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

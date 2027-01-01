@@ -1,0 +1,42 @@
+{
+    "spotId": "government-rd-track-holmesville",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Government Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.58832,
+            -32.92528
+          ],
+          [
+            151.58972,
+            -32.9246
+          ],
+          [
+            151.59056,
+            -32.92368
+          ],
+          [
+            151.59226,
+            -32.92296
+          ],
+          [
+            151.59308,
+            -32.9214
+          ],
+          [
+            151.59251,
+            -32.92123
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }

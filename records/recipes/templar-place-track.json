@@ -1,0 +1,37 @@
+{
+    "spotId": "templar-place-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Templar Place",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.69181,
+            -32.99796
+          ],
+          [
+            151.69213,
+            -32.99951
+          ],
+          [
+            151.6927,
+            -33.00118
+          ],
+          [
+            151.69327,
+            -33.00284
+          ],
+          [
+            151.69437,
+            -33.00257
+          ]
+        ],
+        "return": "same-way",
+        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+      }
+    ],
+    "noBestHabitat": true
+  }
