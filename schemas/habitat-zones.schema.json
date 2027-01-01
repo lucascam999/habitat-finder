@@ -30,6 +30,10 @@
           "description": "Sydney Metro vegetation map unit codes (MapUnitCod field) placed in this zone, overriding their formation.",
           "type": "array", "items": { "type": "string", "minLength": 1 }
         },
+        "communities": {
+          "description": "Vegetation community names (PCTName field) placed in this zone, overriding their formation, where surveys on the ground say so.",
+          "type": "array", "items": { "type": "string", "minLength": 1 }
+        },
         "potential": {
           "type": "object",
           "required": ["frogs", "snakes", "geckos", "dusk"],

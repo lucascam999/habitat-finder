@@ -18,6 +18,7 @@ export const LIMITS = {
   housesPct: 33, // share of the walk with houses close by, or squeezed between them
   bushStartM: 300, // from the start to the first unbroken stretch of real bush
   unprovenM: 50, // inside property lots no open map shows as public: someone looks them up and says what they found
+  stockReserveM: 30, // on a stock reserve, open to the public only from sunrise to sunset: the page says so
   driveUnprovenM: 80, // the same on the drive in, where a mapped road can wander off its reserve
   lengthRatio: 1.3 // stated distance against the mapped line
 };
@@ -39,6 +40,7 @@ export function problems(spot, route, check, limits = LIMITS) {
   if (check.driveUnprovenM > limits.driveUnprovenM) add('land', undefined, `${check.driveUnprovenM} m of the drive in is inside lots no open map shows as public${lots(check.driveLots)}`);
   for (const o of check.options) {
     if (o.unprovenM > limits.unprovenM) add('land', o.id, `${o.unprovenM} m is inside lots no open map shows as public${lots(o.unprovenLots)}`);
+    if (o.mode === 'walk' && o.stockReserveM > limits.stockReserveM) add('stock-reserve', o.id, `${o.stockReserveM} m is on a travelling stock reserve, open to the public only from sunrise to sunset`);
     if (o.noEntryM !== 0) add('no-entry', o.id, o.noEntryM === undefined ? 'never tested against no-entry water catchments' : `${o.noEntryM} m is inside a no-entry water catchment`);
     if (o.aboriginalPlace === undefined) add('aboriginal-untested', o.id, 'never tested against declared Aboriginal Places');
     else if (o.aboriginalPlace === 'inside') add('aboriginal-inside', o.id, 'goes into a declared Aboriginal Place: show the land manager invites visitors onto this track');

@@ -71,6 +71,8 @@ test('land no open map shows as public needs a written reason, on the walk, the 
   assert.deepEqual(check({ driveUnprovenM: 1179, driveLots: ['1//DP1'] }), ['land']);
   assert.deepEqual(check({ parkingUnproven: true }), ['land']);
   assert.deepEqual(check({}, { unprovenM: 900, unprovenLots: ['1//DP1'] }), ['land a']);
+  assert.deepEqual(check({}, { stockReserveM: 300 }), ['stock-reserve a'], 'open to the public by day only');
+  assert.deepEqual(unsettled([{ issue: 'stock-reserve' }], [], [{ kind: 'stock-reserve' }]), [], 'settled once the page says so');
 });
 
 test('a catchment stops a walk and a cruise; a declared Aboriginal Place needs the land manager page that invites visitors, and passing near one is fine', () => {

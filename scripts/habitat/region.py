@@ -83,10 +83,24 @@ CROWN_SKIP = re.compile(r'WATER SUPPLY|CEMETER|RUBBISH|SANITARY|SEWER|RIFLE|DEPO
 # which decides whether a walk is on public land (O'Keefe Rd Track, Annangrove, follows a Crown road beside
 # Blue Gum Creek and was striped as private, 1 Jan 2027).
 CROWN_LAND = BASE + '/ePlanning/Planning_Portal_Crown_Land/MapServer'
-CROWN_LET = (313, 314)  # leased, licensed. An enclosure permit doesn't let its holder keep the public off a Crown road (crownland.nsw.gov.au, Enclosure permits FAQs)
-# Crown reserves nobody may just walk in. Travelling stock reserves are for daylight only in the east and centre, and closed
-# to the public in the west (crownland.nsw.gov.au, Travelling stock reserves). The rest are places with their own gate or purpose.
-CROWN_SHUT = re.compile(r'STOCK|ABORIGIN|HOSPITAL|PRISON|GAOL|MILITARY|DEFENCE|AERODROME|LANDING GROUND|SCHOOL|SHOWGROUND|RACECOURSE|SLAUGHTER|POUND|NIGHT ?SOIL|EXPLOSIVE|POLICE', re.I)
+CROWN_LAND_ROAD = 3  # CLASSSUBTYPE: a Crown road
+# Who may walk on Crown land, as its managers put it (read 1 Jan 2027):
+# - unlet land and reserves: open. "Low impact recreational activities", bushwalking named, need no
+#   authorisation (crownland.nsw.gov.au/about/crown-lands-explained).
+# - leased: closed. The lease gives the holder the whole use of it. All the western grazing country is leased.
+# - licensed: to check. The holder does not get "exclusive use and possession", but may have stock or works there.
+# - enclosure permit on a Crown road: open. The holder may fence it in, but not "restrict public access".
+# - travelling stock reserves: to check, as the public may use them only from sunrise to sunset
+#   (nsw.gov.au/regional-and-primary-industries/travelling-stock-reserves/using). Closed in the Western Division.
+# `additional_purpose` lists every one-off licence too (a sewerage pipeline, a stockpile), so what a reserve is for comes from `purpose`.
+STOCK = re.compile(r'TRAVELLING STOCK|STOCK ROUTE', re.I)
+# Crown reserves with their own gate or purpose.
+CROWN_SHUT = re.compile(r'ABORIGIN|HOSPITAL|PRISON|GAOL|MILITARY|DEFENCE|AERODROME|LANDING GROUND|SCHOOL|SHOWGROUND|RACECOURSE|SLAUGHTER|POUND|NIGHT ?SOIL|EXPLOSIVE|POLICE', re.I)
+LAND_DISTRICTS = 'https://spatial.industry.nsw.gov.au/arcgis/rest/services/CrownLands/CrownView_CrownAdministrativeBoundaries/MapServer/2'
+WESTERN = ('WILLYAMA', 'WILCANNIA', 'BOURKE', 'COBAR', 'BALRANALD', 'HAY NORTH', 'WENTWORTH', 'BREWARRINA', 'HILLSTON NORTH', 'WALGETT NORTH')
+# Water catchments the public may not enter at all (WaterNSW Schedule 1), whoever runs the bush in them:
+# about 170,000 ha south and west of Sydney was drawn as open until 1 Jan 2027.
+CATCHMENTS = 'https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0'
 GREEN_SPACE = BASE + '/ePlanning/Planning_Portal_Public_Spaces/MapServer/252'
 BESIDE_M = 30   # how far either side of a walk thin public ground is mapped
 STRIP_M = 20    # public ground under twice this wide is a strip: shown only beside a walk
@@ -232,19 +246,24 @@ def walks_near(bounds):
     return [_walks.geometries[i] for i in _walks.query(box(*bounds))]
 
 
-def open_crown(fetch_box, m):
-    """Crown land and council green space anyone may walk on, in metres. Let, sold or no-entry Crown land and stock reserves are taken out."""
-    land = [m(f) for f in query(f'{CROWN_LAND}/258', fetch_box, 'DISPOSALSTATUS < 3', 'OBJECTID')]
-    reserves = query(f'{CROWN_LAND}/312', fetch_box, '1=1', 'OBJECTID,purpose,additional_purpose,management_type')
-    why = lambda p: f"{p.get('purpose') or ''} {p.get('additional_purpose') or ''}"
-    shut = [m(f) for f in reserves if CROWN_SKIP.search(why(f['properties'])) or CROWN_SHUT.search(why(f['properties'])) or 'LLS' in (f['properties'].get('management_type') or '')]
-    for n in CROWN_LET:
-        shut += [m(f) for f in query(f'{CROWN_LAND}/{n}', fetch_box, '1=1', 'OBJECTID')]
-    g = union(land + [m(f) for f in reserves]) if land or reserves else shapely.Polygon()
-    if shut:
-        g = g.difference(union(shut))
+def crown_ground(fetch_box, m):
+    """Crown land and council green space in metres, by who may walk there: {'open', 'check', 'shut'} (see CROWN_LAND)."""
+    join = lambda shapes: polys(union(shapes)) if shapes else shapely.Polygon()
+    land = [(f['properties'], m(f)) for f in query(f'{CROWN_LAND}/258', fetch_box, 'DISPOSALSTATUS < 3', 'OBJECTID,CLASSSUBTYPE')]
+    reserves = [(f['properties'], m(f)) for f in query(f'{CROWN_LAND}/312', fetch_box, '1=1', 'OBJECTID,purpose,additional_purpose,management_type')]
+    use = lambda p: p.get('purpose') or ''
+    stock = join([g for p, g in reserves if STOCK.search(f"{use(p)} {p.get('additional_purpose') or ''}") or 'LLS' in (p.get('management_type') or '')])
+    lease, licence, fenced = (join([m(f) for f in query(f'{CROWN_LAND}/{n}', fetch_box, '1=1', 'OBJECTID')]) for n in (313, 314, 315))
+    west = shapely.Polygon()
+    if not stock.is_empty:
+        names = ','.join(f"'{n}'" for n in WESTERN)
+        west = join([m(f) for f in query(LAND_DISTRICTS, fetch_box, f'districtname IN ({names})', 'objectid', order='objectid')])
+    shut = join([g for p, g in reserves if CROWN_SKIP.search(use(p)) or CROWN_SHUT.search(use(p))] + [lease, stock.intersection(west)])
+    roads = join([g for p, g in land if p.get('CLASSSUBTYPE') == CROWN_LAND_ROAD])
+    check = join([stock, licence, fenced.difference(roads)]).difference(shut)
+    crown = join([g for _, g in land + reserves])
     green = [m(f) for f in query(GREEN_SPACE, fetch_box, "LAND_STATUS='Public'", 'OBJECTID')]
-    return polys(union([g] + green))
+    return {'open': join([crown.difference(shut).difference(check)] + green), 'check': polys(crown.intersection(check)), 'shut': shut}
 
 
 def private_shade(bush, pub, tile, houses, private_zones):
@@ -268,13 +287,17 @@ def private_shade(bush, pub, tile, houses, private_zones):
     return union([p for p in shapely.get_parts(g) if p.area >= PRIVATE_MIN_M2])
 
 
-def write_private(key, out, g, to_deg):
-    if g is None or g.is_empty:
+def write_private(key, out, shade, to_deg):
+    """shade is {kind: shape}. 'private' has no mark, 'closed' is a no-entry catchment ({c: 1}), and 'check' ({m: 1})
+    lies over habitat colours where no map proves the public may walk there, or not at all hours."""
+    shade = {k: polys(g) for k, g in (shade or {}).items() if g is not None and not g.is_empty}
+    if not shade:
         return
     os.makedirs(os.path.join(out, 'private'), exist_ok=True)
     with open(os.path.join(out, 'private', f'{key}.json'), 'w') as f:
         json.dump({'type': 'FeatureCollection', 'features': [
-            {'type': 'Feature', 'properties': {}, 'geometry': mapping(rounded(shapely.transform(polys(g), to_deg), 1e-5))}]},
+            {'type': 'Feature', 'properties': {'private': {}, 'closed': {'c': 1}, 'check': {'m': 1}}[k],
+             'geometry': mapping(rounded(shapely.transform(g, to_deg), 1e-5))} for k, g in shade.items()]},
             f, separators=(',', ':'))
 
 
@@ -288,7 +311,7 @@ def empty_tile(key, out, private_bush=None, to_deg=None):
     return None
 
 
-def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
+def build_tile(key, by_form, by_unit, by_name, out, with_forests=False, reserves=()):
     x, y = map(int, key.split('_'))
     w, s, e, n = tile_bounds(x, y)
     to_m, to_deg = metre_grid((s + n) / 2)
@@ -307,18 +330,38 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     extra = [polys(shapely.transform(g, to_m)) for g in reserves if g.intersects(box(*fetch_box))]
     crown = [m(f) for f in query(CROWN, fetch_box, "status='CURRENT'", 'OBJECTID,purpose,additional_purpose')
              if CROWN_KEEP.search(f['properties'].get('purpose') or '')
-             and not CROWN_SKIP.search(f"{f['properties'].get('purpose') or ''} {f['properties'].get('additional_purpose') or ''}")]
+             and not STOCK.search(f"{f['properties'].get('purpose') or ''} {f['properties'].get('additional_purpose') or ''}")
+             and not CROWN_SKIP.search(f['properties'].get('purpose') or '')]
     # NPWS estate is public whatever the council zoning: parks reserved after the
     # plan was made are still zoned rural (all of Gardens of Stone SCA is RU3).
     crown += npws + forests
     private_zones = [(code(f), m(f)) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
     metre = lambda g: polys(shapely.transform(g, to_m))
-    unlet = open_crown(fetch_box, m)
-    if not unlet.is_empty:
-        crown.append(unlet)
+    estate = union(npws + forests) if npws or forests else shapely.Polygon()
+    held = crown_ground(fetch_box, m)
+    let = held['shut'].difference(estate)  # a park or state forest stays open whatever old lease is still mapped on it
+    crown = [g for g in (g.difference(let) for g in crown) if not g.is_empty]
+    if not held['open'].is_empty:
+        crown.append(held['open'])
+    # C2 (Environmental Conservation) zoning is on council bush and on private bush alike. Where nothing else
+    # shows it is public it keeps its habitat colour, marked to check.
+    sure = union(crown + [m(f) for f in zoning if code(f) in ('RE1', 'C1')]) if crown or zoning else shapely.Polygon()
+    public = [g for g in (g.difference(let) for g in public) if not g.is_empty]
+    unsure = polys(union([m(f) for f in zoning if code(f) == 'C2'] + [held['check']]).difference(union([sure, let])))
+    if not held['check'].is_empty:
+        crown.append(held['check'].difference(let))
+    no_entry = [m(f) for f in query(CATCHMENTS, fetch_box, 'schedule=1', 'objectid', order='objectid')]
     beyond = [states.adapter(s).ground(fetch_box) for s in states.beyond(fetch_box)]
-    crown += [metre(g) for b in beyond for g in b['public']]
+    theirs = [metre(g) for b in beyond for g in b['public']]
+    to_check = [metre(g) for b in beyond for g in b.get('check', [])]
+    if to_check:
+        to_check = union(to_check).difference(union(theirs)) if theirs else union(to_check)
+        unsure = polys(shapely.union(unsure, to_check))
+        theirs.append(to_check)
+    crown += theirs
     private_zones += [('OTHER STATE', metre(g)) for b in beyond for g in b['private']]
+    no_entry += [metre(g) for g in states.joined('no_entry', fetch_box)]
+    no_entry = polys(union(no_entry)) if no_entry else shapely.Polygon()
     private = [g for _, g in private_zones]
     # House lots are needed for the habitat keep-away and to keep the private
     # bush shade off backyards, so fetch them for every tile.
@@ -351,10 +394,10 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         # Simplifying below can move an edge SIMPLIFY_M: start that far inside the boundary.
         strip = open_ground.intersection(beside.buffer(1)).buffer(-SIMPLIFY_M, quad_segs=2).intersection(tile)
         pub = shapely.union(pub, polys(strip.difference(keep_away(homes)) if homes else strip))
-    pub = polys(pub)
+    pub = polys(polys(pub).difference(no_entry))
     # Never striped as private: public ground, but thin strips only where a walk uses them.
     broad = open_ground.buffer(-STRIP_M, quad_segs=2).buffer(STRIP_M, quad_segs=2).intersection(open_ground)
-    unstriped = polys(union([pub, broad, beside]).intersection(tile))
+    unstriped = polys(union([pub, broad, beside]).intersection(tile).difference(no_entry))
 
     # Vegetation: Sydney Metro first, statewide map for what it leaves out.
     veg = []
@@ -388,14 +431,21 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
             whole = m(f)
             g = polys(whole.intersection(gap)) if not gap.is_empty else shapely.Polygon()
             if not g.is_empty:
-                veg.append((g, by_form.get(form), (f['properties'].get('PCTName') or '').strip(), form))
+                name = (f['properties'].get('PCTName') or '').strip()
+                veg.append((g, by_name.get(name) or by_form.get(form), name, form))
             if by_form.get(form) and not private_gap.is_empty:
                 bush_off.append(whole.intersection(private_gap))
     for g, z, name, form in ((metre(g), *rest) for b in beyond for g, *rest in b['veg']):
         veg.append((g, z, name, form))
         if z:
             bush_off.append(g)
-    private_bush = private_shade(bush_off, unstriped, tile, houses, private_zones)
+    shaded = private_shade(bush_off + [v[0] for v in veg if v[1] and not no_entry.is_empty and v[0].intersects(no_entry)], unstriped, tile, houses, private_zones)
+    big_enough = lambda g: union([p for p in shapely.get_parts(polys(g)) if p.area >= PRIVATE_MIN_M2])
+    private_bush = {'private': shaded.difference(no_entry), 'closed': shaded.intersection(no_entry)}
+    if not pub.is_empty and not unsure.is_empty:
+        # Over the habitat colours, so only where there are some.
+        green_ground = [g.intersection(pub) for g, z, *_ in veg if z and g.intersects(pub)]
+        private_bush['check'] = big_enough(big_enough(union(green_ground).intersection(unsure)).simplify(PRIVATE_SIMPLIFY_M / 2)) if green_ground else None
     if pub.is_empty:
         return empty_tile(key, out, private_bush, to_deg)
     shapely.prepare(pub)
@@ -481,27 +531,34 @@ def main():
         return
     mapping_doc = json.load(open(sys.argv[2]))
     out = sys.argv[3]
-    by_form, by_unit = {}, {}
+    by_form, by_unit, by_name = {}, {}, {}
     for z in mapping_doc['zones']:
         for f in z['formations']:
             by_form[f] = z['id']
         for u in z['mapUnits']:
             by_unit[u] = z['id']
-    failed = []
+        for c in z.get('communities', []):
+            by_name[c] = z['id']
     keys = sys.argv[4:]
     with_forests, reserves = '--forests' in keys, []
     if '--reserves' in keys:
         i = keys.index('--reserves')
         reserves = [shapely.make_valid(shape(f['geometry'])) for f in json.load(open(keys[i + 1]))['features']]
         del keys[i:i + 2]
-    for key in (k for k in keys if k != '--forests'):
-        t = time.time()
-        try:
-            r = build_tile(key, by_form, by_unit, out, with_forests, reserves)
-            print(key, r and {k: r[k] for k in ('shapes', 'overlaps')}, f'{time.time() - t:.0f}s', flush=True)
-        except Exception as e:  # one bad tile must not sink the shard: report it
-            print('FAILED', key, e, flush=True)
-            failed.append(key)
+    todo = [k for k in keys if k != '--forests']
+    for again in range(3):  # a map server that times out once must not cost a run of thousands of tiles
+        failed = []
+        for key in todo:
+            t = time.time()
+            try:
+                r = build_tile(key, by_form, by_unit, by_name, out, with_forests, reserves)
+                print(key, r and {k: r[k] for k in ('shapes', 'overlaps')}, f'{time.time() - t:.0f}s', flush=True)
+            except Exception as e:  # one bad tile must not sink the shard: report it
+                print('FAILED', key, e, flush=True)
+                failed.append(key)
+        todo = failed
+        if not todo: break
+        if again < 2: time.sleep(60)
     if failed:
         print('failed tiles:', ' '.join(failed))
         sys.exit(1)

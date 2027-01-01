@@ -302,7 +302,7 @@ if __name__ == '__main__':
         with open(os.path.join(OUT, 'zones', f'{t}.json'), 'w') as out:
             json.dump(fc, out, separators=(',', ':'))
 
-    # Private bush shade tiles (faint "private, no access"), copied as built.
+    # Shade tiles (private or closed bush, and bush where access is not confirmed), copied as built.
     private_tiles = sorted({os.path.basename(p)[:-5] for p in glob.glob(os.path.join(SHARDS, '*', 'private', '*.json'))})
     for t in private_tiles:
         shutil.copyfile(find(os.path.join('private', f'{t}.json')), os.path.join(OUT, 'private', f'{t}.json'))
@@ -322,11 +322,13 @@ if __name__ == '__main__':
         'privateTiles': private_tiles,
         'communities': communities,
         'formations': [formation_of[n] for n in communities],
-        'method': 'Native vegetation clipped to NPWS estate and land zoned RE1, C1 or C2, minus residential and private zones and street-addressed lots under 4000 m2, each grown by 15 m. Built tile by tile by scripts/habitat/region.py.',
+        'method': 'Native vegetation clipped to land the public may use (NPWS estate, state forest, Crown land nobody leases, council green space, land zoned RE1, C1 or C2), minus no-entry water catchments, residential and private zones and street-addressed lots under 4000 m2, each grown by 15 m. Built tile by tile by scripts/habitat/region.py.',
         'sources': [
             {'title': 'NSW Sydney Metro vegetation v3.1 (OEH 2016), CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/Vegetation_SydneyMetroArea_v31_2016_E_4489/MapServer/2', 'checked': today},
             {'title': 'NSW State Vegetation Type Map, extant PCTs, CC BY', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/VIS/SVTM_NSW_Extant_PCT/MapServer/3', 'checked': today},
             {'title': 'NPWS managed land', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0', 'checked': today},
+            {'title': 'NSW Crown land: reserves, leases, licences and enclosures', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/ePlanning/Planning_Portal_Crown_Land/MapServer', 'checked': today},
+            {'title': 'WaterNSW special and controlled areas', 'url': 'https://portal.data.nsw.gov.au/arcgis/rest/services/Hosted/SpecialAndControlled/FeatureServer/0', 'checked': today},
             {'title': 'NSW LEP land zoning', 'url': 'https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Planning/EPI_Primary_Planning_Layers/MapServer/2', 'checked': today},
             {'title': 'NSW property boundaries (Spatial Services)', 'url': 'https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/FeatureServer/12', 'checked': today},
             *({**c, 'checked': today} for c in state_credits(tiles)),
