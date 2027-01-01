@@ -1,58 +1,154 @@
 {
- "spotId": "bulli-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Bulli Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.121697,
-     -32.34162
-    ],
-    [
-     152.120352,
-     -32.342312
-    ],
-    [
-     152.117168,
-     -32.343553
-    ],
-    [
-     152.115745,
-     -32.34345
-    ],
-    [
-     152.111263,
-     -32.339621
-    ],
-    [
-     152.110624,
-     -32.340743
-    ],
-    [
-     152.11007,
-     -32.341768
-    ],
-    [
-     152.10745,
-     -32.338195
-    ],
-    [
-     152.106253,
-     -32.337702
-    ],
-    [
-     152.103593,
-     -32.336266
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "bulli-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bulli Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.121697,
+          -32.34162
+        ],
+        [
+          152.120352,
+          -32.342312
+        ],
+        [
+          152.117168,
+          -32.343553
+        ],
+        [
+          152.115745,
+          -32.34345
+        ],
+        [
+          152.111263,
+          -32.339621
+        ],
+        [
+          152.110624,
+          -32.340743
+        ],
+        [
+          152.11007,
+          -32.341768
+        ],
+        [
+          152.10745,
+          -32.338195
+        ],
+        [
+          152.106253,
+          -32.337702
+        ],
+        [
+          152.103593,
+          -32.336266
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bulli Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.1217,
+          -32.34162
+        ],
+        [
+          152.11929,
+          -32.3428
+        ],
+        [
+          152.11717,
+          -32.34355
+        ],
+        [
+          152.11498,
+          -32.34277
+        ],
+        [
+          152.11276,
+          -32.34143
+        ],
+        [
+          152.11158,
+          -32.33976
+        ],
+        [
+          152.11083,
+          -32.34128
+        ],
+        [
+          152.10904,
+          -32.34113
+        ],
+        [
+          152.10727,
+          -32.33785
+        ],
+        [
+          152.10432,
+          -32.33679
+        ],
+        [
+          152.10359,
+          -32.33627
+        ],
+        [
+          152.101334,
+          -32.335817
+        ],
+        [
+          152.098851,
+          -32.334841
+        ],
+        [
+          152.096464,
+          -32.334397
+        ],
+        [
+          152.094512,
+          -32.332921
+        ],
+        [
+          152.092707,
+          -32.331771
+        ],
+        [
+          152.091198,
+          -32.329126
+        ],
+        [
+          152.089786,
+          -32.325229
+        ],
+        [
+          152.087906,
+          -32.32369
+        ],
+        [
+          152.085049,
+          -32.324049
+        ],
+        [
+          152.084449,
+          -32.323412
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

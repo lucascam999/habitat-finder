@@ -1,46 +1,134 @@
 {
- "spotId": "jerrawangala-forest-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Twelve Mile Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     150.37991,
-     -35.172363
-    ],
-    [
-     150.379628,
-     -35.173547
-    ],
-    [
-     150.379727,
-     -35.176237
-    ],
-    [
-     150.38367,
-     -35.183783
-    ],
-    [
-     150.386814,
-     -35.189877
-    ],
-    [
-     150.388198,
-     -35.190465
-    ],
-    [
-     150.387544,
-     -35.191567
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Jerrawangala State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "jerrawangala-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Twelve Mile Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.37991,
+          -35.172363
+        ],
+        [
+          150.379628,
+          -35.173547
+        ],
+        [
+          150.379727,
+          -35.176237
+        ],
+        [
+          150.38367,
+          -35.183783
+        ],
+        [
+          150.386814,
+          -35.189877
+        ],
+        [
+          150.388198,
+          -35.190465
+        ],
+        [
+          150.387544,
+          -35.191567
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Jerrawangala State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Conjola Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.37991,
+          -35.17236
+        ],
+        [
+          150.37963,
+          -35.17448
+        ],
+        [
+          150.37995,
+          -35.17697
+        ],
+        [
+          150.38275,
+          -35.17891
+        ],
+        [
+          150.38377,
+          -35.18027
+        ],
+        [
+          150.38415,
+          -35.18291
+        ],
+        [
+          150.38441,
+          -35.1846
+        ],
+        [
+          150.38555,
+          -35.18666
+        ],
+        [
+          150.38681,
+          -35.18988
+        ],
+        [
+          150.38754,
+          -35.19157
+        ],
+        [
+          150.386537,
+          -35.193387
+        ],
+        [
+          150.387586,
+          -35.194975
+        ],
+        [
+          150.38726,
+          -35.196064
+        ],
+        [
+          150.387431,
+          -35.197777
+        ],
+        [
+          150.38643,
+          -35.197108
+        ],
+        [
+          150.383477,
+          -35.1958
+        ],
+        [
+          150.381224,
+          -35.196203
+        ],
+        [
+          150.380387,
+          -35.197808
+        ],
+        [
+          150.380698,
+          -35.198772
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Jerrawangala State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

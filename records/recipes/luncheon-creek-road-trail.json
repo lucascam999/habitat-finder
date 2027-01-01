@@ -1,53 +1,141 @@
 {
- "spotId": "luncheon-creek-road-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Luncheon Creek Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     150.432757,
-     -35.178516
-    ],
-    [
-     150.431542,
-     -35.179359
-    ],
-    [
-     150.431972,
-     -35.180535
-    ],
-    [
-     150.43218,
-     -35.183888
-    ],
-    [
-     150.432266,
-     -35.18529
-    ],
-    [
-     150.433528,
-     -35.186171
-    ],
-    [
-     150.429912,
-     -35.188025
-    ],
-    [
-     150.42787,
-     -35.189938
-    ],
-    [
-     150.424764,
-     -35.192325
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "luncheon-creek-road-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Luncheon Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.432757,
+          -35.178516
+        ],
+        [
+          150.431542,
+          -35.179359
+        ],
+        [
+          150.431972,
+          -35.180535
+        ],
+        [
+          150.43218,
+          -35.183888
+        ],
+        [
+          150.432266,
+          -35.18529
+        ],
+        [
+          150.433528,
+          -35.186171
+        ],
+        [
+          150.429912,
+          -35.188025
+        ],
+        [
+          150.42787,
+          -35.189938
+        ],
+        [
+          150.424764,
+          -35.192325
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Deodar Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.432757,
+          -35.178516
+        ],
+        [
+          150.432025,
+          -35.179964
+        ],
+        [
+          150.43328,
+          -35.181227
+        ],
+        [
+          150.432904,
+          -35.182984
+        ],
+        [
+          150.431769,
+          -35.184688
+        ],
+        [
+          150.433528,
+          -35.186171
+        ],
+        [
+          150.431401,
+          -35.187701
+        ],
+        [
+          150.429429,
+          -35.188895
+        ],
+        [
+          150.425998,
+          -35.190587
+        ],
+        [
+          150.424764,
+          -35.192325
+        ],
+        [
+          150.426055,
+          -35.19404
+        ],
+        [
+          150.42768,
+          -35.195204
+        ],
+        [
+          150.429847,
+          -35.198728
+        ],
+        [
+          150.42959,
+          -35.200552
+        ],
+        [
+          150.428646,
+          -35.202726
+        ],
+        [
+          150.427337,
+          -35.204479
+        ],
+        [
+          150.422723,
+          -35.20639
+        ],
+        [
+          150.419933,
+          -35.206759
+        ],
+        [
+          150.41738,
+          -35.208328
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground C1, National Parks."
+    }
+  ],
+  "noBestHabitat": true
 }

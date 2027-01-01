@@ -1,69 +1,132 @@
 {
- "spotId": "fire-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Horace Street",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, swampy ground and creeks and heath, then back the same way.",
-   "waypoints": [
-    [
-     152.171498,
-     -32.731422
-    ],
-    [
-     152.171514,
-     -32.732298
-    ],
-    [
-     152.172898,
-     -32.734723
-    ],
-    [
-     152.172767,
-     -32.735981
-    ],
-    [
-     152.171509,
-     -32.73669
-    ],
-    [
-     152.170247,
-     -32.737365
-    ],
-    [
-     152.168981,
-     -32.738162
-    ],
-    [
-     152.167326,
-     -32.738179
-    ],
-    [
-     152.165964,
-     -32.73812
-    ],
-    [
-     152.164162,
-     -32.73812
-    ],
-    [
-     152.162381,
-     -32.738264
-    ],
-    [
-     152.159285,
-     -32.740946
-    ],
-    [
-     152.156916,
-     -32.742742
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Horace Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, swampy ground and creeks and heath, then back the same way.",
+      "waypoints": [
+        [
+          152.171498,
+          -32.731422
+        ],
+        [
+          152.171514,
+          -32.732298
+        ],
+        [
+          152.172898,
+          -32.734723
+        ],
+        [
+          152.172767,
+          -32.735981
+        ],
+        [
+          152.171509,
+          -32.73669
+        ],
+        [
+          152.170247,
+          -32.737365
+        ],
+        [
+          152.168981,
+          -32.738162
+        ],
+        [
+          152.167326,
+          -32.738179
+        ],
+        [
+          152.165964,
+          -32.73812
+        ],
+        [
+          152.164162,
+          -32.73812
+        ],
+        [
+          152.162381,
+          -32.738264
+        ],
+        [
+          152.159285,
+          -32.740946
+        ],
+        [
+          152.156916,
+          -32.742742
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.1715,
+          -32.73142
+        ],
+        [
+          152.1729,
+          -32.73416
+        ],
+        [
+          152.17266,
+          -32.73642
+        ],
+        [
+          152.17025,
+          -32.73736
+        ],
+        [
+          152.16831,
+          -32.73831
+        ],
+        [
+          152.16596,
+          -32.73812
+        ],
+        [
+          152.16335,
+          -32.73828
+        ],
+        [
+          152.16144,
+          -32.7413
+        ],
+        [
+          152.15929,
+          -32.74095
+        ],
+        [
+          152.15724,
+          -32.74266
+        ],
+        [
+          152.154498,
+          -32.742272
+        ],
+        [
+          152.152369,
+          -32.741994
+        ],
+        [
+          152.151634,
+          -32.741998
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

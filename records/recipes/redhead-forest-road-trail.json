@@ -1,45 +1,112 @@
 {
- "spotId": "redhead-forest-road-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Redhead Forest Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
-   "waypoints": [
-    [
-     150.450471,
-     -35.183678
-    ],
-    [
-     150.457613,
-     -35.181
-    ],
-    [
-     150.462753,
-     -35.178142
-    ],
-    [
-     150.46463,
-     -35.176036
-    ],
-    [
-     150.461948,
-     -35.17544
-    ],
-    [
-     150.459072,
-     -35.175054
-    ],
-    [
-     150.456353,
-     -35.173431
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "redhead-forest-road-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Redhead Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          150.450471,
+          -35.183678
+        ],
+        [
+          150.457613,
+          -35.181
+        ],
+        [
+          150.462753,
+          -35.178142
+        ],
+        [
+          150.46463,
+          -35.176036
+        ],
+        [
+          150.461948,
+          -35.17544
+        ],
+        [
+          150.459072,
+          -35.175054
+        ],
+        [
+          150.456353,
+          -35.173431
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Stringybark Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.45047,
+          -35.18368
+        ],
+        [
+          150.45384,
+          -35.18263
+        ],
+        [
+          150.45581,
+          -35.18184
+        ],
+        [
+          150.45909,
+          -35.18005
+        ],
+        [
+          150.46087,
+          -35.17872
+        ],
+        [
+          150.46287,
+          -35.17774
+        ],
+        [
+          150.46463,
+          -35.17604
+        ],
+        [
+          150.46289,
+          -35.17554
+        ],
+        [
+          150.45937,
+          -35.17518
+        ],
+        [
+          150.4571,
+          -35.1739
+        ],
+        [
+          150.45635,
+          -35.17343
+        ],
+        [
+          150.454009,
+          -35.172984
+        ],
+        [
+          150.451852,
+          -35.173291
+        ],
+        [
+          150.450769,
+          -35.173247
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

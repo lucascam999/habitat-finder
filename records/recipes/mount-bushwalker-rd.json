@@ -1,33 +1,124 @@
 {
- "spotId": "mount-bushwalker-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Mount Bushwalker Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.342775,
-     -35.257625
-    ],
-    [
-     150.346157,
-     -35.251473
-    ],
-    [
-     150.340041,
-     -35.243798
-    ],
-    [
-     150.335728,
-     -35.242746
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "mount-bushwalker-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Mount Bushwalker Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.342775,
+          -35.257625
+        ],
+        [
+          150.346157,
+          -35.251473
+        ],
+        [
+          150.340041,
+          -35.243798
+        ],
+        [
+          150.335728,
+          -35.242746
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Mount Bushwalker Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.34277,
+          -35.25762
+        ],
+        [
+          150.34382,
+          -35.25606
+        ],
+        [
+          150.34588,
+          -35.25531
+        ],
+        [
+          150.34671,
+          -35.25314
+        ],
+        [
+          150.34532,
+          -35.25102
+        ],
+        [
+          150.34399,
+          -35.2497
+        ],
+        [
+          150.34322,
+          -35.24735
+        ],
+        [
+          150.34182,
+          -35.24578
+        ],
+        [
+          150.33961,
+          -35.24338
+        ],
+        [
+          150.3368,
+          -35.24297
+        ],
+        [
+          150.33573,
+          -35.24275
+        ],
+        [
+          150.332874,
+          -35.242624
+        ],
+        [
+          150.330493,
+          -35.24194
+        ],
+        [
+          150.327789,
+          -35.241362
+        ],
+        [
+          150.325386,
+          -35.239872
+        ],
+        [
+          150.323047,
+          -35.238978
+        ],
+        [
+          150.321228,
+          -35.240058
+        ],
+        [
+          150.319331,
+          -35.241675
+        ],
+        [
+          150.317469,
+          -35.2425
+        ],
+        [
+          150.316333,
+          -35.243105
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

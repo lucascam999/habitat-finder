@@ -1,70 +1,158 @@
 {
- "spotId": "purgatory-rd-crawford-river",
- "options": [
-  {
-   "id": "track",
-   "label": "Purgatory Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.102751,
-     -32.371657
-    ],
-    [
-     152.101421,
-     -32.371707
-    ],
-    [
-     152.100531,
-     -32.37035
-    ],
-    [
-     152.099031,
-     -32.369858
-    ],
-    [
-     152.096105,
-     -32.371424
-    ],
-    [
-     152.095376,
-     -32.37228
-    ],
-    [
-     152.094507,
-     -32.374477
-    ],
-    [
-     152.093777,
-     -32.375637
-    ],
-    [
-     152.093284,
-     -32.376942
-    ],
-    [
-     152.092318,
-     -32.378011
-    ],
-    [
-     152.09073,
-     -32.378319
-    ],
-    [
-     152.090258,
-     -32.37937
-    ],
-    [
-     152.086868,
-     -32.381417
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "purgatory-rd-crawford-river",
+  "options": [
+    {
+      "id": "track",
+      "label": "Purgatory Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.102751,
+          -32.371657
+        ],
+        [
+          152.101421,
+          -32.371707
+        ],
+        [
+          152.100531,
+          -32.37035
+        ],
+        [
+          152.099031,
+          -32.369858
+        ],
+        [
+          152.096105,
+          -32.371424
+        ],
+        [
+          152.095376,
+          -32.37228
+        ],
+        [
+          152.094507,
+          -32.374477
+        ],
+        [
+          152.093777,
+          -32.375637
+        ],
+        [
+          152.093284,
+          -32.376942
+        ],
+        [
+          152.092318,
+          -32.378011
+        ],
+        [
+          152.09073,
+          -32.378319
+        ],
+        [
+          152.090258,
+          -32.37937
+        ],
+        [
+          152.086868,
+          -32.381417
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Purgatory Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.10275,
+          -32.37166
+        ],
+        [
+          152.10089,
+          -32.37113
+        ],
+        [
+          152.09952,
+          -32.36977
+        ],
+        [
+          152.0961,
+          -32.37142
+        ],
+        [
+          152.09447,
+          -32.37246
+        ],
+        [
+          152.09448,
+          -32.37416
+        ],
+        [
+          152.09378,
+          -32.37638
+        ],
+        [
+          152.09232,
+          -32.37801
+        ],
+        [
+          152.0903,
+          -32.3787
+        ],
+        [
+          152.08856,
+          -32.38046
+        ],
+        [
+          152.08758,
+          -32.38174
+        ],
+        [
+          152.08687,
+          -32.38142
+        ],
+        [
+          152.085044,
+          -32.380475
+        ],
+        [
+          152.082741,
+          -32.381296
+        ],
+        [
+          152.082008,
+          -32.383003
+        ],
+        [
+          152.081557,
+          -32.384915
+        ],
+        [
+          152.081139,
+          -32.386691
+        ],
+        [
+          152.083199,
+          -32.387887
+        ],
+        [
+          152.083499,
+          -32.38872
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

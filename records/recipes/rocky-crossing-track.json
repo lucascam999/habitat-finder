@@ -1,82 +1,166 @@
 {
- "spotId": "rocky-crossing-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Rocky Crossing Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.479448,
-     -32.114327
-    ],
-    [
-     151.48087,
-     -32.114753
-    ],
-    [
-     151.482349,
-     -32.115196
-    ],
-    [
-     151.484621,
-     -32.117052
-    ],
-    [
-     151.485482,
-     -32.117937
-    ],
-    [
-     151.486571,
-     -32.118427
-    ],
-    [
-     151.487552,
-     -32.119476
-    ],
-    [
-     151.487157,
-     -32.120907
-    ],
-    [
-     151.487714,
-     -32.121925
-    ],
-    [
-     151.488548,
-     -32.122835
-    ],
-    [
-     151.48958,
-     -32.123871
-    ],
-    [
-     151.490668,
-     -32.124698
-    ],
-    [
-     151.491942,
-     -32.125413
-    ],
-    [
-     151.493924,
-     -32.127471
-    ],
-    [
-     151.495164,
-     -32.127851
-    ],
-    [
-     151.496685,
-     -32.128617
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "rocky-crossing-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Rocky Crossing Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.479448,
+          -32.114327
+        ],
+        [
+          151.48087,
+          -32.114753
+        ],
+        [
+          151.482349,
+          -32.115196
+        ],
+        [
+          151.484621,
+          -32.117052
+        ],
+        [
+          151.485482,
+          -32.117937
+        ],
+        [
+          151.486571,
+          -32.118427
+        ],
+        [
+          151.487552,
+          -32.119476
+        ],
+        [
+          151.487157,
+          -32.120907
+        ],
+        [
+          151.487714,
+          -32.121925
+        ],
+        [
+          151.488548,
+          -32.122835
+        ],
+        [
+          151.48958,
+          -32.123871
+        ],
+        [
+          151.490668,
+          -32.124698
+        ],
+        [
+          151.491942,
+          -32.125413
+        ],
+        [
+          151.493924,
+          -32.127471
+        ],
+        [
+          151.495164,
+          -32.127851
+        ],
+        [
+          151.496685,
+          -32.128617
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Rocky Crossing Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.47945,
+          -32.11433
+        ],
+        [
+          151.48143,
+          -32.11496
+        ],
+        [
+          151.48381,
+          -32.11626
+        ],
+        [
+          151.48511,
+          -32.11769
+        ],
+        [
+          151.48695,
+          -32.11862
+        ],
+        [
+          151.4872,
+          -32.12049
+        ],
+        [
+          151.48829,
+          -32.12234
+        ],
+        [
+          151.48971,
+          -32.12406
+        ],
+        [
+          151.4914,
+          -32.12516
+        ],
+        [
+          151.49343,
+          -32.12686
+        ],
+        [
+          151.49491,
+          -32.12784
+        ],
+        [
+          151.49669,
+          -32.12862
+        ],
+        [
+          151.49829,
+          -32.1301
+        ],
+        [
+          151.500149,
+          -32.131224
+        ],
+        [
+          151.502394,
+          -32.132536
+        ],
+        [
+          151.504063,
+          -32.134116
+        ],
+        [
+          151.506685,
+          -32.135817
+        ],
+        [
+          151.508489,
+          -32.136487
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

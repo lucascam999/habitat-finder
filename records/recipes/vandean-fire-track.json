@@ -1,45 +1,140 @@
 {
- "spotId": "vandean-fire-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Vandean Fire Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.439912,
-     -35.165193
-    ],
-    [
-     150.441852,
-     -35.161409
-    ],
-    [
-     150.442753,
-     -35.159304
-    ],
-    [
-     150.443395,
-     -35.158042
-    ],
-    [
-     150.444217,
-     -35.156829
-    ],
-    [
-     150.443069,
-     -35.149399
-    ],
-    [
-     150.439927,
-     -35.14641
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "vandean-fire-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Vandean Fire Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.439912,
+          -35.165193
+        ],
+        [
+          150.441852,
+          -35.161409
+        ],
+        [
+          150.442753,
+          -35.159304
+        ],
+        [
+          150.443395,
+          -35.158042
+        ],
+        [
+          150.444217,
+          -35.156829
+        ],
+        [
+          150.443069,
+          -35.149399
+        ],
+        [
+          150.439927,
+          -35.14641
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.43991,
+          -35.16519
+        ],
+        [
+          150.44143,
+          -35.1619
+        ],
+        [
+          150.44207,
+          -35.1596
+        ],
+        [
+          150.4434,
+          -35.15804
+        ],
+        [
+          150.44452,
+          -35.15515
+        ],
+        [
+          150.44485,
+          -35.15331
+        ],
+        [
+          150.44359,
+          -35.15113
+        ],
+        [
+          150.44307,
+          -35.1494
+        ],
+        [
+          150.44042,
+          -35.14646
+        ],
+        [
+          150.43993,
+          -35.14641
+        ],
+        [
+          150.440125,
+          -35.1481
+        ],
+        [
+          150.43769,
+          -35.148012
+        ],
+        [
+          150.436156,
+          -35.146275
+        ],
+        [
+          150.435317,
+          -35.14434
+        ],
+        [
+          150.43269,
+          -35.143547
+        ],
+        [
+          150.429731,
+          -35.143068
+        ],
+        [
+          150.427308,
+          -35.142525
+        ],
+        [
+          150.424553,
+          -35.143714
+        ],
+        [
+          150.422181,
+          -35.143965
+        ],
+        [
+          150.419732,
+          -35.144236
+        ],
+        [
+          150.418304,
+          -35.145007
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

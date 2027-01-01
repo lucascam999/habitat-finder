@@ -1,25 +1,109 @@
 {
-    "spotId": "masons-bend-trail-myall-lakes",
-    "options": [
-      {
-        "id": "track",
-        "label": "Masons Bend Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From Jarrah Road north along Masons Bend Trail through tall wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.08713,
-            -32.4288
-          ],
-          [
-            152.09185,
-            -32.4135
-          ]
+  "spotId": "masons-bend-trail-myall-lakes",
+  "options": [
+    {
+      "id": "track",
+      "label": "Masons Bend Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Jarrah Road north along Masons Bend Trail through tall wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.08713,
+          -32.4288
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.09185,
+          -32.4135
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Masons Bend Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.087132,
+          -32.428803
+        ],
+        [
+          152.088016,
+          -32.427161
+        ],
+        [
+          152.089925,
+          -32.425667
+        ],
+        [
+          152.088584,
+          -32.424282
+        ],
+        [
+          152.086771,
+          -32.423566
+        ],
+        [
+          152.088831,
+          -32.422643
+        ],
+        [
+          152.088241,
+          -32.421112
+        ],
+        [
+          152.088896,
+          -32.419889
+        ],
+        [
+          152.088299,
+          -32.418078
+        ],
+        [
+          152.088475,
+          -32.416531
+        ],
+        [
+          152.090129,
+          -32.414301
+        ],
+        [
+          152.091846,
+          -32.413504
+        ],
+        [
+          152.093176,
+          -32.411004
+        ],
+        [
+          152.095537,
+          -32.409483
+        ],
+        [
+          152.097629,
+          -32.408468
+        ],
+        [
+          152.099431,
+          -32.407508
+        ],
+        [
+          152.101674,
+          -32.406974
+        ],
+        [
+          152.103272,
+          -32.408206
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground C1, National Parks."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,66 +1,162 @@
 {
- "spotId": "rocky-ridge-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Rocky Ridge Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.430212,
-     -35.218448
-    ],
-    [
-     150.428701,
-     -35.218825
-    ],
-    [
-     150.426969,
-     -35.218815
-    ],
-    [
-     150.425576,
-     -35.218685
-    ],
-    [
-     150.422305,
-     -35.219359
-    ],
-    [
-     150.420756,
-     -35.219074
-    ],
-    [
-     150.419822,
-     -35.220976
-    ],
-    [
-     150.4171,
-     -35.222299
-    ],
-    [
-     150.412956,
-     -35.224001
-    ],
-    [
-     150.409952,
-     -35.224481
-    ],
-    [
-     150.408076,
-     -35.224255
-    ],
-    [
-     150.406773,
-     -35.224842
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "rocky-ridge-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Rocky Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.430212,
+          -35.218448
+        ],
+        [
+          150.428701,
+          -35.218825
+        ],
+        [
+          150.426969,
+          -35.218815
+        ],
+        [
+          150.425576,
+          -35.218685
+        ],
+        [
+          150.422305,
+          -35.219359
+        ],
+        [
+          150.420756,
+          -35.219074
+        ],
+        [
+          150.419822,
+          -35.220976
+        ],
+        [
+          150.4171,
+          -35.222299
+        ],
+        [
+          150.412956,
+          -35.224001
+        ],
+        [
+          150.409952,
+          -35.224481
+        ],
+        [
+          150.408076,
+          -35.224255
+        ],
+        [
+          150.406773,
+          -35.224842
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Rocky Ridge Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.43021,
+          -35.21845
+        ],
+        [
+          150.42577,
+          -35.21869
+        ],
+        [
+          150.42273,
+          -35.2194
+        ],
+        [
+          150.42006,
+          -35.21926
+        ],
+        [
+          150.41982,
+          -35.22098
+        ],
+        [
+          150.41762,
+          -35.22157
+        ],
+        [
+          150.41597,
+          -35.22272
+        ],
+        [
+          150.41296,
+          -35.224
+        ],
+        [
+          150.41036,
+          -35.22444
+        ],
+        [
+          150.40808,
+          -35.22425
+        ],
+        [
+          150.40677,
+          -35.22484
+        ],
+        [
+          150.402942,
+          -35.225888
+        ],
+        [
+          150.399365,
+          -35.225429
+        ],
+        [
+          150.396954,
+          -35.225644
+        ],
+        [
+          150.394949,
+          -35.225056
+        ],
+        [
+          150.392782,
+          -35.225274
+        ],
+        [
+          150.390228,
+          -35.226573
+        ],
+        [
+          150.38789,
+          -35.227033
+        ],
+        [
+          150.385686,
+          -35.226746
+        ],
+        [
+          150.382339,
+          -35.226553
+        ],
+        [
+          150.381696,
+          -35.226557
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

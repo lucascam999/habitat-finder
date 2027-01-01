@@ -1,50 +1,134 @@
 {
- "spotId": "quake-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Quake Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.112076,
-     -32.323321
-    ],
-    [
-     152.112822,
-     -32.326153
-    ],
-    [
-     152.112319,
-     -32.32728
-    ],
-    [
-     152.110948,
-     -32.327839
-    ],
-    [
-     152.108339,
-     -32.328957
-    ],
-    [
-     152.106708,
-     -32.328576
-    ],
-    [
-     152.103779,
-     -32.329655
-    ],
-    [
-     152.093072,
-     -32.330788
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "quake-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Quake Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.112076,
+          -32.323321
+        ],
+        [
+          152.112822,
+          -32.326153
+        ],
+        [
+          152.112319,
+          -32.32728
+        ],
+        [
+          152.110948,
+          -32.327839
+        ],
+        [
+          152.108339,
+          -32.328957
+        ],
+        [
+          152.106708,
+          -32.328576
+        ],
+        [
+          152.103779,
+          -32.329655
+        ],
+        [
+          152.093072,
+          -32.330788
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bulli Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.11208,
+          -32.32332
+        ],
+        [
+          152.11279,
+          -32.3255
+        ],
+        [
+          152.11232,
+          -32.32728
+        ],
+        [
+          152.11041,
+          -32.32808
+        ],
+        [
+          152.10834,
+          -32.32896
+        ],
+        [
+          152.10614,
+          -32.32828
+        ],
+        [
+          152.10409,
+          -32.32932
+        ],
+        [
+          152.10251,
+          -32.33061
+        ],
+        [
+          152.09937,
+          -32.33077
+        ],
+        [
+          152.09658,
+          -32.33055
+        ],
+        [
+          152.09422,
+          -32.33065
+        ],
+        [
+          152.09307,
+          -32.33079
+        ],
+        [
+          152.091198,
+          -32.329126
+        ],
+        [
+          152.089786,
+          -32.325229
+        ],
+        [
+          152.087906,
+          -32.32369
+        ],
+        [
+          152.085049,
+          -32.324049
+        ],
+        [
+          152.085589,
+          -32.322164
+        ],
+        [
+          152.085694,
+          -32.32161
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

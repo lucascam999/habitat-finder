@@ -1,78 +1,170 @@
 {
- "spotId": "martins-ridge-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Martins Ridge Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.430212,
-     -35.218448
-    ],
-    [
-     150.428701,
-     -35.218825
-    ],
-    [
-     150.426969,
-     -35.218815
-    ],
-    [
-     150.425576,
-     -35.218685
-    ],
-    [
-     150.422501,
-     -35.21941
-    ],
-    [
-     150.420756,
-     -35.219074
-    ],
-    [
-     150.419473,
-     -35.219502
-    ],
-    [
-     150.417885,
-     -35.219361
-    ],
-    [
-     150.416404,
-     -35.219116
-    ],
-    [
-     150.414996,
-     -35.219375
-    ],
-    [
-     150.413295,
-     -35.219004
-    ],
-    [
-     150.411986,
-     -35.218818
-    ],
-    [
-     150.408682,
-     -35.218257
-    ],
-    [
-     150.407091,
-     -35.218182
-    ],
-    [
-     150.403913,
-     -35.218689
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "martins-ridge-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Martins Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.430212,
+          -35.218448
+        ],
+        [
+          150.428701,
+          -35.218825
+        ],
+        [
+          150.426969,
+          -35.218815
+        ],
+        [
+          150.425576,
+          -35.218685
+        ],
+        [
+          150.422501,
+          -35.21941
+        ],
+        [
+          150.420756,
+          -35.219074
+        ],
+        [
+          150.419473,
+          -35.219502
+        ],
+        [
+          150.417885,
+          -35.219361
+        ],
+        [
+          150.416404,
+          -35.219116
+        ],
+        [
+          150.414996,
+          -35.219375
+        ],
+        [
+          150.413295,
+          -35.219004
+        ],
+        [
+          150.411986,
+          -35.218818
+        ],
+        [
+          150.408682,
+          -35.218257
+        ],
+        [
+          150.407091,
+          -35.218182
+        ],
+        [
+          150.403913,
+          -35.218689
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Martins Ridge Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.43021,
+          -35.21845
+        ],
+        [
+          150.42577,
+          -35.21869
+        ],
+        [
+          150.42273,
+          -35.2194
+        ],
+        [
+          150.42006,
+          -35.21926
+        ],
+        [
+          150.41676,
+          -35.21908
+        ],
+        [
+          150.41456,
+          -35.21931
+        ],
+        [
+          150.41052,
+          -35.21865
+        ],
+        [
+          150.40805,
+          -35.21827
+        ],
+        [
+          150.40391,
+          -35.21869
+        ],
+        [
+          150.401472,
+          -35.219026
+        ],
+        [
+          150.39886,
+          -35.218496
+        ],
+        [
+          150.396325,
+          -35.218145
+        ],
+        [
+          150.394206,
+          -35.218581
+        ],
+        [
+          150.392173,
+          -35.218851
+        ],
+        [
+          150.390102,
+          -35.218095
+        ],
+        [
+          150.388319,
+          -35.219204
+        ],
+        [
+          150.386068,
+          -35.219002
+        ],
+        [
+          150.383652,
+          -35.219129
+        ],
+        [
+          150.381181,
+          -35.220363
+        ],
+        [
+          150.378467,
+          -35.222834
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

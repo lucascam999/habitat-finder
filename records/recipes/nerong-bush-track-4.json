@@ -1,86 +1,158 @@
 {
- "spotId": "nerong-bush-track-4",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Nerong Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     152.154479,
-     -32.525502
-    ],
-    [
-     152.153352,
-     -32.525005
-    ],
-    [
-     152.151377,
-     -32.524315
-    ],
-    [
-     152.150069,
-     -32.523896
-    ],
-    [
-     152.148436,
-     -32.523758
-    ],
-    [
-     152.147251,
-     -32.524753
-    ],
-    [
-     152.145405,
-     -32.525062
-    ],
-    [
-     152.144329,
-     -32.525695
-    ],
-    [
-     152.144054,
-     -32.527077
-    ],
-    [
-     152.14481,
-     -32.528241
-    ],
-    [
-     152.145747,
-     -32.529274
-    ],
-    [
-     152.144648,
-     -32.52994
-    ],
-    [
-     152.143089,
-     -32.530352
-    ],
-    [
-     152.142173,
-     -32.529455
-    ],
-    [
-     152.140743,
-     -32.528915
-    ],
-    [
-     152.139201,
-     -32.528749
-    ],
-    [
-     152.138698,
-     -32.530034
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Nerong State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "nerong-bush-track-4",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Nerong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          152.154479,
+          -32.525502
+        ],
+        [
+          152.153352,
+          -32.525005
+        ],
+        [
+          152.151377,
+          -32.524315
+        ],
+        [
+          152.150069,
+          -32.523896
+        ],
+        [
+          152.148436,
+          -32.523758
+        ],
+        [
+          152.147251,
+          -32.524753
+        ],
+        [
+          152.145405,
+          -32.525062
+        ],
+        [
+          152.144329,
+          -32.525695
+        ],
+        [
+          152.144054,
+          -32.527077
+        ],
+        [
+          152.14481,
+          -32.528241
+        ],
+        [
+          152.145747,
+          -32.529274
+        ],
+        [
+          152.144648,
+          -32.52994
+        ],
+        [
+          152.143089,
+          -32.530352
+        ],
+        [
+          152.142173,
+          -32.529455
+        ],
+        [
+          152.140743,
+          -32.528915
+        ],
+        [
+          152.139201,
+          -32.528749
+        ],
+        [
+          152.138698,
+          -32.530034
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nerong State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.15448,
+          -32.52549
+        ],
+        [
+          152.15173,
+          -32.52446
+        ],
+        [
+          152.14942,
+          -32.52383
+        ],
+        [
+          152.14728,
+          -32.52472
+        ],
+        [
+          152.14511,
+          -32.52512
+        ],
+        [
+          152.14389,
+          -32.52664
+        ],
+        [
+          152.14501,
+          -32.52861
+        ],
+        [
+          152.14465,
+          -32.52994
+        ],
+        [
+          152.14268,
+          -32.53014
+        ],
+        [
+          152.14099,
+          -32.52899
+        ],
+        [
+          152.13913,
+          -32.52964
+        ],
+        [
+          152.1387,
+          -32.53003
+        ],
+        [
+          152.136268,
+          -32.52972
+        ],
+        [
+          152.134158,
+          -32.529449
+        ],
+        [
+          152.132673,
+          -32.52907
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nerong State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

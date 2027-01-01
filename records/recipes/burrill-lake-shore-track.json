@@ -1,57 +1,132 @@
 {
- "spotId": "burrill-lake-shore-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Trails beside Burrill Lake",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     150.434264,
-     -35.390666
-    ],
-    [
-     150.433997,
-     -35.38804
-    ],
-    [
-     150.434102,
-     -35.384531
-    ],
-    [
-     150.431088,
-     -35.385005
-    ],
-    [
-     150.428797,
-     -35.38837
-    ],
-    [
-     150.428533,
-     -35.390647
-    ],
-    [
-     150.42699,
-     -35.390867
-    ],
-    [
-     150.425458,
-     -35.390904
-    ],
-    [
-     150.424382,
-     -35.390073
-    ],
-    [
-     150.42473,
-     -35.387623
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "burrill-lake-shore-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trails beside Burrill Lake",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.434264,
+          -35.390666
+        ],
+        [
+          150.433997,
+          -35.38804
+        ],
+        [
+          150.434102,
+          -35.384531
+        ],
+        [
+          150.431088,
+          -35.385005
+        ],
+        [
+          150.428797,
+          -35.38837
+        ],
+        [
+          150.428533,
+          -35.390647
+        ],
+        [
+          150.42699,
+          -35.390867
+        ],
+        [
+          150.425458,
+          -35.390904
+        ],
+        [
+          150.424382,
+          -35.390073
+        ],
+        [
+          150.42473,
+          -35.387623
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Lake Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.43426,
+          -35.39067
+        ],
+        [
+          150.43411,
+          -35.38759
+        ],
+        [
+          150.4345,
+          -35.38545
+        ],
+        [
+          150.43293,
+          -35.38492
+        ],
+        [
+          150.43081,
+          -35.38521
+        ],
+        [
+          150.43015,
+          -35.38708
+        ],
+        [
+          150.42867,
+          -35.38857
+        ],
+        [
+          150.42873,
+          -35.39029
+        ],
+        [
+          150.42699,
+          -35.39087
+        ],
+        [
+          150.42474,
+          -35.39066
+        ],
+        [
+          150.42498,
+          -35.38797
+        ],
+        [
+          150.42473,
+          -35.38762
+        ],
+        [
+          150.422303,
+          -35.386238
+        ],
+        [
+          150.420205,
+          -35.386635
+        ],
+        [
+          150.419205,
+          -35.389752
+        ],
+        [
+          150.418904,
+          -35.391296
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

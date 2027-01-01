@@ -1,42 +1,122 @@
 {
- "spotId": "winns-creek-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Winns Creek Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.063102,
-     -32.401592
-    ],
-    [
-     152.065773,
-     -32.398656
-    ],
-    [
-     152.067279,
-     -32.397837
-    ],
-    [
-     152.067754,
-     -32.395119
-    ],
-    [
-     152.068806,
-     -32.386356
-    ],
-    [
-     152.067506,
-     -32.382574
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "winns-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Winns Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.063102,
+          -32.401592
+        ],
+        [
+          152.065773,
+          -32.398656
+        ],
+        [
+          152.067279,
+          -32.397837
+        ],
+        [
+          152.067754,
+          -32.395119
+        ],
+        [
+          152.068806,
+          -32.386356
+        ],
+        [
+          152.067506,
+          -32.382574
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Winns Creek Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.0631,
+          -32.40159
+        ],
+        [
+          152.06447,
+          -32.40033
+        ],
+        [
+          152.06577,
+          -32.39866
+        ],
+        [
+          152.06732,
+          -32.39677
+        ],
+        [
+          152.06736,
+          -32.3943
+        ],
+        [
+          152.06808,
+          -32.39179
+        ],
+        [
+          152.06862,
+          -32.38953
+        ],
+        [
+          152.06779,
+          -32.38744
+        ],
+        [
+          152.06829,
+          -32.38411
+        ],
+        [
+          152.06751,
+          -32.38257
+        ],
+        [
+          152.068228,
+          -32.38017
+        ],
+        [
+          152.070663,
+          -32.379019
+        ],
+        [
+          152.072685,
+          -32.37712
+        ],
+        [
+          152.071447,
+          -32.375953
+        ],
+        [
+          152.069718,
+          -32.377724
+        ],
+        [
+          152.06815,
+          -32.376225
+        ],
+        [
+          152.067799,
+          -32.374639
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,69 +1,144 @@
 {
- "spotId": "bottlebrush-road-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Bottlebrush Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-   "waypoints": [
-    [
-     150.511918,
-     -35.202173
-    ],
-    [
-     150.515072,
-     -35.20242
-    ],
-    [
-     150.522223,
-     -35.200943
-    ],
-    [
-     150.523714,
-     -35.201381
-    ],
-    [
-     150.524906,
-     -35.202319
-    ],
-    [
-     150.526384,
-     -35.202928
-    ],
-    [
-     150.527804,
-     -35.203289
-    ],
-    [
-     150.52921,
-     -35.203693
-    ],
-    [
-     150.530695,
-     -35.204281
-    ],
-    [
-     150.532185,
-     -35.204865
-    ],
-    [
-     150.533571,
-     -35.205366
-    ],
-    [
-     150.535349,
-     -35.205129
-    ],
-    [
-     150.536733,
-     -35.204874
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "bottlebrush-road-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Bottlebrush Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          150.511918,
+          -35.202173
+        ],
+        [
+          150.515072,
+          -35.20242
+        ],
+        [
+          150.522223,
+          -35.200943
+        ],
+        [
+          150.523714,
+          -35.201381
+        ],
+        [
+          150.524906,
+          -35.202319
+        ],
+        [
+          150.526384,
+          -35.202928
+        ],
+        [
+          150.527804,
+          -35.203289
+        ],
+        [
+          150.52921,
+          -35.203693
+        ],
+        [
+          150.530695,
+          -35.204281
+        ],
+        [
+          150.532185,
+          -35.204865
+        ],
+        [
+          150.533571,
+          -35.205366
+        ],
+        [
+          150.535349,
+          -35.205129
+        ],
+        [
+          150.536733,
+          -35.204874
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Berara Creek Walking Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.51192,
+          -35.20217
+        ],
+        [
+          150.51402,
+          -35.20257
+        ],
+        [
+          150.51671,
+          -35.20177
+        ],
+        [
+          150.51959,
+          -35.20133
+        ],
+        [
+          150.52336,
+          -35.2011
+        ],
+        [
+          150.52653,
+          -35.20298
+        ],
+        [
+          150.52884,
+          -35.20364
+        ],
+        [
+          150.53157,
+          -35.20467
+        ],
+        [
+          150.53357,
+          -35.20537
+        ],
+        [
+          150.53586,
+          -35.20498
+        ],
+        [
+          150.53673,
+          -35.20487
+        ],
+        [
+          150.538545,
+          -35.205949
+        ],
+        [
+          150.540623,
+          -35.205511
+        ],
+        [
+          150.542839,
+          -35.204621
+        ],
+        [
+          150.545162,
+          -35.204844
+        ],
+        [
+          150.545723,
+          -35.204652
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

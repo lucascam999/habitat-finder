@@ -1,53 +1,108 @@
 {
-    "spotId": "the-mining-rd-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "The Mining Rd Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            152.475779,
-            -32.416019
-          ],
-          [
-            152.475194,
-            -32.416905
-          ],
-          [
-            152.474369,
-            -32.418986
-          ],
-          [
-            152.472862,
-            -32.423259
-          ],
-          [
-            152.472434,
-            -32.42464
-          ],
-          [
-            152.471108,
-            -32.426779
-          ],
-          [
-            152.469373,
-            -32.428268
-          ],
-          [
-            152.467345,
-            -32.4299
-          ],
-          [
-            152.461847,
-            -32.434268
-          ]
+  "spotId": "the-mining-rd-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "The Mining Rd Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          152.475779,
+          -32.416019
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.475194,
+          -32.416905
+        ],
+        [
+          152.474369,
+          -32.418986
+        ],
+        [
+          152.472862,
+          -32.423259
+        ],
+        [
+          152.472434,
+          -32.42464
+        ],
+        [
+          152.471108,
+          -32.426779
+        ],
+        [
+          152.469373,
+          -32.428268
+        ],
+        [
+          152.467345,
+          -32.4299
+        ],
+        [
+          152.461847,
+          -32.434268
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along The Mining Rd Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.47578,
+          -32.41602
+        ],
+        [
+          152.47437,
+          -32.41899
+        ],
+        [
+          152.47286,
+          -32.42326
+        ],
+        [
+          152.47165,
+          -32.42603
+        ],
+        [
+          152.46937,
+          -32.42827
+        ],
+        [
+          152.46185,
+          -32.43427
+        ],
+        [
+          152.455363,
+          -32.439437
+        ],
+        [
+          152.453562,
+          -32.440853
+        ],
+        [
+          152.447722,
+          -32.444325
+        ],
+        [
+          152.440944,
+          -32.448349
+        ],
+        [
+          152.437483,
+          -32.450399
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,41 +1,128 @@
 {
-    "spotId": "tunnel-trail-bylong",
-    "options": [
-      {
-        "id": "track",
-        "label": "Tunnel Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.180398,
-            -32.406671
-          ],
-          [
-            150.180929,
-            -32.40794
-          ],
-          [
-            150.183161,
-            -32.411314
-          ],
-          [
-            150.183461,
-            -32.41414
-          ],
-          [
-            150.187882,
-            -32.424863
-          ],
-          [
-            150.189641,
-            -32.424899
-          ]
+  "spotId": "tunnel-trail-bylong",
+  "options": [
+    {
+      "id": "track",
+      "label": "Tunnel Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.180398,
+          -32.406671
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.180929,
+          -32.40794
+        ],
+        [
+          150.183161,
+          -32.411314
+        ],
+        [
+          150.183461,
+          -32.41414
+        ],
+        [
+          150.187882,
+          -32.424863
+        ],
+        [
+          150.189641,
+          -32.424899
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Tunnel Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.1804,
+          -32.40667
+        ],
+        [
+          150.18147,
+          -32.40853
+        ],
+        [
+          150.18316,
+          -32.41131
+        ],
+        [
+          150.18346,
+          -32.41414
+        ],
+        [
+          150.18325,
+          -32.41711
+        ],
+        [
+          150.18342,
+          -32.41925
+        ],
+        [
+          150.18432,
+          -32.42099
+        ],
+        [
+          150.18522,
+          -32.42301
+        ],
+        [
+          150.18702,
+          -32.4241
+        ],
+        [
+          150.18964,
+          -32.4249
+        ],
+        [
+          150.192087,
+          -32.424501
+        ],
+        [
+          150.190221,
+          -32.426172
+        ],
+        [
+          150.191025,
+          -32.427829
+        ],
+        [
+          150.191261,
+          -32.43045
+        ],
+        [
+          150.190618,
+          -32.432243
+        ],
+        [
+          150.190703,
+          -32.434381
+        ],
+        [
+          150.191261,
+          -32.436355
+        ],
+        [
+          150.191819,
+          -32.438365
+        ],
+        [
+          150.191175,
+          -32.439125
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

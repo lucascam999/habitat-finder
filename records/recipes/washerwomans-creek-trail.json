@@ -68,6 +68,74 @@
       "return": "same-way",
       "source": "osm",
       "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Boundary Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.52131,
+          -35.24453
+        ],
+        [
+          150.52106,
+          -35.24286
+        ],
+        [
+          150.52086,
+          -35.24113
+        ],
+        [
+          150.51889,
+          -35.23924
+        ],
+        [
+          150.51641,
+          -35.23674
+        ],
+        [
+          150.51447,
+          -35.23433
+        ],
+        [
+          150.51221,
+          -35.23415
+        ],
+        [
+          150.50987,
+          -35.23542
+        ],
+        [
+          150.50714,
+          -35.23511
+        ],
+        [
+          150.50429,
+          -35.23497
+        ],
+        [
+          150.50348,
+          -35.23531
+        ],
+        [
+          150.502773,
+          -35.237325
+        ],
+        [
+          150.500587,
+          -35.237471
+        ],
+        [
+          150.497967,
+          -35.236454
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
     }
   ],
   "noBestHabitat": true
