@@ -1,0 +1,166 @@
+{
+  "id": "elliott-way-cruise-bago",
+  "name": "Elliott Way cruise, Bago",
+  "suburb": "Nurenmerenmong",
+  "subareaId": "yarrangobilly",
+  "location": {
+    "lat": -35.792,
+    "lng": 148.306,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Elliott Way, start of the bush",
+    "lat": -35.790896,
+    "lng": 148.322379,
+    "note": "Sealed road. Start where you can pull fully off it.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "bago-state-forest",
+  "route": {
+    "kind": "public-road",
+    "name": "Elliott Way",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Government road map",
+      "checked": "2027-01-01"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Government road map",
+      "checked": "2027-01-01"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.792&lng=148.306&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
+    },
+    "radiusKm": 3,
+    "allTime": 3,
+    "last90Days": 1,
+    "checked": "2027-01-01"
+  },
+  "zones": [
+    {
+      "name": "Wet forest beside the road",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mccoys-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "trunk-climbing-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 6.2,
+    "ascentM": 110,
+    "surface": "Sealed public road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after a hot day or after rain.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Main road: only drive slowly when nobody is behind you",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: Elliott Way, open to cars, no locked gate mapped on it",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://www.forestrycorporation.com.au/visit/activities/four-wheel-driving-and-trail-bike-riding",
+        "title": "Forestry Corporation: registered vehicles may use roads, formed vehicle trails and fire trails",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.792&lng=148.306&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-01"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "No locked gate is mapped on this road.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: Elliott Way, open to cars, no locked gate mapped on it",
+      "checked": "2027-01-01"
+    }
+  }
+}

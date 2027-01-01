@@ -1,0 +1,31 @@
+{
+  "id": "imlay-road-cruise-bondi",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 7,
+  "species": [
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.136&lng=149.375&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
