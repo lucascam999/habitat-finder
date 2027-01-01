@@ -396,7 +396,9 @@ def build_tile(key, by_form, by_unit, by_name, out, with_forests=False, reserves
         pub = shapely.union(pub, polys(strip.difference(keep_away(homes)) if homes else strip))
     pub = polys(polys(pub).difference(no_entry))
     # Never striped as private: public ground, but thin strips only where a walk uses them.
-    broad = open_ground.buffer(-STRIP_M, quad_segs=2).buffer(STRIP_M, quad_segs=2).intersection(open_ground)
+    # To the centimetre: edges that almost meet stopped tile 3784_2361 (1 Jan 2027).
+    ground = shapely.set_precision(polys(open_ground), 0.01)
+    broad = shapely.intersection(ground.buffer(-STRIP_M, quad_segs=2).buffer(STRIP_M, quad_segs=2), ground, grid_size=0.01)
     unstriped = polys(union([pub, broad, beside]).intersection(tile).difference(no_entry))
 
     # Vegetation: Sydney Metro first, statewide map for what it leaves out.
