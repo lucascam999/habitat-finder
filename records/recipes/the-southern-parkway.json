@@ -1,0 +1,39 @@
+{
+  "spotId": "the-southern-parkway",
+  "options": [
+    {
+      "id": "track",
+      "label": "The Southern Parkway",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          152.526472,
+          -32.201522
+        ],
+        [
+          152.527947,
+          -32.202988
+        ],
+        [
+          152.52752,
+          -32.20468
+        ],
+        [
+          152.52724,
+          -32.2064
+        ],
+        [
+          152.52671,
+          -32.20811
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "openRoadOk": true,
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

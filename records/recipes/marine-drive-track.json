@@ -1,0 +1,38 @@
+{
+    "spotId": "marine-drive-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Marine Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and heath, then back the same way.",
+        "waypoints": [
+          [
+            152.57194,
+            -31.9926
+          ],
+          [
+            152.57161,
+            -31.9909
+          ],
+          [
+            152.57251,
+            -31.9899
+          ],
+          [
+            152.57333,
+            -31.98833
+          ],
+          [
+            152.57349,
+            -31.98802
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

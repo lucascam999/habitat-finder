@@ -1,0 +1,26 @@
+{
+  "spotId": "sandbar-rd-track-smiths-lake",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Sandbar Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.51233,
+          -32.37006
+        ],
+        [
+          152.51131,
+          -32.37075
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land, and the planning map zones the rest for conservation."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,54 @@
+{
+  "id": "butchers-swamp-rd",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 18,
+  "species": [
+    {
+      "id": "brown-toadlet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "verreauxs-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "whites-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 10,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.924&lng=151.399&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

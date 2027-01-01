@@ -1,0 +1,39 @@
+{
+  "id": "barrington-tops-bush-track-2",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 13,
+  "species": [
+    {
+      "id": "davies-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "moritzs-leaf-tailed-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-stream-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 5,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.915&lng=151.504&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

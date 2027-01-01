@@ -1,0 +1,46 @@
+{
+  "id": "devils-hole-access",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "alpine-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "davies-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "moritzs-leaf-tailed-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-stream-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 5,
+      "last90": 1,
+      "visits": 5
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.916&lng=151.481&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

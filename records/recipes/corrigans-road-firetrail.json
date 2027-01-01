@@ -1,0 +1,42 @@
+{
+    "spotId": "corrigans-road-firetrail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Corrigans Road Firetrail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            152.49418,
+            -32.07958
+          ],
+          [
+            152.49233,
+            -32.08027
+          ],
+          [
+            152.48971,
+            -32.08286
+          ],
+          [
+            152.48852,
+            -32.08439
+          ],
+          [
+            152.48567,
+            -32.08652
+          ],
+          [
+            152.48494,
+            -32.08645
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

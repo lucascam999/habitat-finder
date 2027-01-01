@@ -1,0 +1,46 @@
+{
+  "spotId": "colera-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Colera Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.04784,
+          -34.04897
+        ],
+        [
+          149.04912,
+          -34.05009
+        ],
+        [
+          149.05071,
+          -34.05085
+        ],
+        [
+          149.05263,
+          -34.05103
+        ],
+        [
+          149.05369,
+          -34.05212
+        ],
+        [
+          149.05397,
+          -34.05377
+        ],
+        [
+          149.05468,
+          -34.05542
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}
