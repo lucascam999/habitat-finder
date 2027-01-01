@@ -195,7 +195,7 @@ test('map: mode toggles pick the best spots and the radius ring moves', async ({
   await expect(page.locator('#start-panel')).toBeHidden();
 
   await page.locator('#layers-btn').click();
-  await expect(page.locator('#layers-panel .zone-key')).toHaveCount(10);
+  await expect(page.locator('#layers-panel .zone-key')).toHaveCount(11);
   // Only the habitats on the part of the map in view (Lucas, 31 Dec 2026).
   await expect(page.locator('#layers-panel .legend').first()).toHaveAttribute('data-fits', 'view');
   await expect(page.locator('#layers-panel [data-key="woodland-ridge"]')).toBeVisible();
