@@ -1,0 +1,41 @@
+{
+  "id": "griffins-fire-trail-meryla",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "broad-headed-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lesueurs-stony-creek-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.687&lng=150.382&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,62 +1,126 @@
 {
-    "spotId": "pourmalong-creek-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Saddlers Way",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.506591,
-            -33.143664
-          ],
-          [
-            151.50383,
-            -33.141325
-          ],
-          [
-            151.502826,
-            -33.140567
-          ],
-          [
-            151.497407,
-            -33.137771
-          ],
-          [
-            151.494513,
-            -33.136464
-          ],
-          [
-            151.49288,
-            -33.135957
-          ],
-          [
-            151.491496,
-            -33.135568
-          ],
-          [
-            151.489944,
-            -33.134992
-          ],
-          [
-            151.488458,
-            -33.134408
-          ],
-          [
-            151.488814,
-            -33.135536
-          ],
-          [
-            151.489424,
-            -33.1368
-          ]
+  "spotId": "pourmalong-creek-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Saddlers Way",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.506591,
+          -33.143664
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.50383,
+          -33.141325
+        ],
+        [
+          151.502826,
+          -33.140567
+        ],
+        [
+          151.497407,
+          -33.137771
+        ],
+        [
+          151.494513,
+          -33.136464
+        ],
+        [
+          151.49288,
+          -33.135957
+        ],
+        [
+          151.491496,
+          -33.135568
+        ],
+        [
+          151.489944,
+          -33.134992
+        ],
+        [
+          151.488458,
+          -33.134408
+        ],
+        [
+          151.488814,
+          -33.135536
+        ],
+        [
+          151.489424,
+          -33.1368
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.50659,
+          -33.14366
+        ],
+        [
+          151.50478,
+          -33.14086
+        ],
+        [
+          151.50304,
+          -33.14073
+        ],
+        [
+          151.50131,
+          -33.13932
+        ],
+        [
+          151.49925,
+          -33.13847
+        ],
+        [
+          151.49673,
+          -33.13735
+        ],
+        [
+          151.49387,
+          -33.13622
+        ],
+        [
+          151.490015,
+          -33.134549
+        ],
+        [
+          151.485366,
+          -33.132708
+        ],
+        [
+          151.483089,
+          -33.132401
+        ],
+        [
+          151.481155,
+          -33.132742
+        ],
+        [
+          151.47992,
+          -33.1342
+        ],
+        [
+          151.478948,
+          -33.135278
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

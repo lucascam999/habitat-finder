@@ -1,45 +1,116 @@
 {
- "spotId": "stony-creek-track-mellong",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Putty Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.694671,
-     -33.099915
-    ],
-    [
-     150.698444,
-     -33.100233
-    ],
-    [
-     150.703787,
-     -33.100701
-    ],
-    [
-     150.708668,
-     -33.102363
-    ],
-    [
-     150.709591,
-     -33.101374
-    ],
-    [
-     150.709934,
-     -33.100197
-    ],
-    [
-     150.714805,
-     -33.097582
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "stony-creek-track-mellong",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Putty Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.694671,
+          -33.099915
+        ],
+        [
+          150.698444,
+          -33.100233
+        ],
+        [
+          150.703787,
+          -33.100701
+        ],
+        [
+          150.708668,
+          -33.102363
+        ],
+        [
+          150.709591,
+          -33.101374
+        ],
+        [
+          150.709934,
+          -33.100197
+        ],
+        [
+          150.714805,
+          -33.097582
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.69467,
+          -33.09992
+        ],
+        [
+          150.69791,
+          -33.09933
+        ],
+        [
+          150.69905,
+          -33.10112
+        ],
+        [
+          150.70144,
+          -33.1016
+        ],
+        [
+          150.70379,
+          -33.1007
+        ],
+        [
+          150.707177,
+          -33.100494
+        ],
+        [
+          150.708668,
+          -33.102363
+        ],
+        [
+          150.709934,
+          -33.100197
+        ],
+        [
+          150.712466,
+          -33.099892
+        ],
+        [
+          150.714805,
+          -33.097582
+        ],
+        [
+          150.716879,
+          -33.098361
+        ],
+        [
+          150.716426,
+          -33.100102
+        ],
+        [
+          150.716096,
+          -33.101882
+        ],
+        [
+          150.715852,
+          -33.103881
+        ],
+        [
+          150.715066,
+          -33.105618
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

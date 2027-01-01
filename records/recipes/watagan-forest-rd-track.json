@@ -1,50 +1,126 @@
 {
-    "spotId": "watagan-forest-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Watagan Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.336985,
-            -33.108788
-          ],
-          [
-            151.331141,
-            -33.108917
-          ],
-          [
-            151.330064,
-            -33.109589
-          ],
-          [
-            151.328966,
-            -33.107281
-          ],
-          [
-            151.327309,
-            -33.105238
-          ],
-          [
-            151.321122,
-            -33.105008
-          ],
-          [
-            151.320978,
-            -33.103669
-          ],
-          [
-            151.318857,
-            -33.100322
-          ]
+  "spotId": "watagan-forest-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Watagan Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.336985,
+          -33.108788
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.331141,
+          -33.108917
+        ],
+        [
+          151.330064,
+          -33.109589
+        ],
+        [
+          151.328966,
+          -33.107281
+        ],
+        [
+          151.327309,
+          -33.105238
+        ],
+        [
+          151.321122,
+          -33.105008
+        ],
+        [
+          151.320978,
+          -33.103669
+        ],
+        [
+          151.318857,
+          -33.100322
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Null Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.33698,
+          -33.10879
+        ],
+        [
+          151.33467,
+          -33.10954
+        ],
+        [
+          151.33202,
+          -33.10866
+        ],
+        [
+          151.33006,
+          -33.10959
+        ],
+        [
+          151.32886,
+          -33.10781
+        ],
+        [
+          151.3288,
+          -33.10665
+        ],
+        [
+          151.327309,
+          -33.105238
+        ],
+        [
+          151.324722,
+          -33.10454
+        ],
+        [
+          151.322336,
+          -33.105185
+        ],
+        [
+          151.319095,
+          -33.105786
+        ],
+        [
+          151.318578,
+          -33.108059
+        ],
+        [
+          151.317596,
+          -33.110199
+        ],
+        [
+          151.318694,
+          -33.11233
+        ],
+        [
+          151.320425,
+          -33.113692
+        ],
+        [
+          151.321281,
+          -33.115823
+        ],
+        [
+          151.320299,
+          -33.117034
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

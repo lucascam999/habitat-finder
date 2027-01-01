@@ -1,45 +1,112 @@
 {
- "spotId": "whitemans-ridge-road-jilliby",
- "options": [
-  {
-   "id": "track",
-   "label": "Whitemans Ridge Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.320225,
-     -33.187325
-    ],
-    [
-     151.321439,
-     -33.188231
-    ],
-    [
-     151.327404,
-     -33.189701
-    ],
-    [
-     151.331285,
-     -33.190612
-    ],
-    [
-     151.335149,
-     -33.194949
-    ],
-    [
-     151.335805,
-     -33.195933
-    ],
-    [
-     151.340671,
-     -33.199304
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "whitemans-ridge-road-jilliby",
+  "options": [
+    {
+      "id": "track",
+      "label": "Whitemans Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.320225,
+          -33.187325
+        ],
+        [
+          151.321439,
+          -33.188231
+        ],
+        [
+          151.327404,
+          -33.189701
+        ],
+        [
+          151.331285,
+          -33.190612
+        ],
+        [
+          151.335149,
+          -33.194949
+        ],
+        [
+          151.335805,
+          -33.195933
+        ],
+        [
+          151.340671,
+          -33.199304
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Whitemans Ridge Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.32022,
+          -33.18733
+        ],
+        [
+          151.32263,
+          -33.18834
+        ],
+        [
+          151.3274,
+          -33.1897
+        ],
+        [
+          151.3307,
+          -33.18966
+        ],
+        [
+          151.332907,
+          -33.191742
+        ],
+        [
+          151.334019,
+          -33.193218
+        ],
+        [
+          151.335149,
+          -33.194949
+        ],
+        [
+          151.336989,
+          -33.197081
+        ],
+        [
+          151.339596,
+          -33.198849
+        ],
+        [
+          151.341637,
+          -33.19956
+        ],
+        [
+          151.344953,
+          -33.199997
+        ],
+        [
+          151.347112,
+          -33.202146
+        ],
+        [
+          151.348361,
+          -33.203988
+        ],
+        [
+          151.348635,
+          -33.204626
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

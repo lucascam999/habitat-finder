@@ -1,0 +1,46 @@
+{
+  "spotId": "wallaby-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wallaby Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.45987,
+          -34.49206
+        ],
+        [
+          150.46121,
+          -34.49098
+        ],
+        [
+          150.46261,
+          -34.4899
+        ],
+        [
+          150.46419,
+          -34.48932
+        ],
+        [
+          150.46588,
+          -34.48921
+        ],
+        [
+          150.46664,
+          -34.4878
+        ],
+        [
+          150.46746,
+          -34.48755
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as public recreation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

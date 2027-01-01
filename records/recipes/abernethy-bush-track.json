@@ -1,0 +1,34 @@
+{
+    "spotId": "abernethy-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bush track at Abernethy",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.40181,
+            -32.8906
+          ],
+          [
+            151.4021,
+            -32.89233
+          ],
+          [
+            151.40307,
+            -32.89365
+          ],
+          [
+            151.40445,
+            -32.89401
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

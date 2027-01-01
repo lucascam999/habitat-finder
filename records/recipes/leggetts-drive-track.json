@@ -1,0 +1,134 @@
+{
+  "spotId": "leggetts-drive-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Leggetts Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.479384,
+          -32.965272
+        ],
+        [
+          151.478352,
+          -32.965201
+        ],
+        [
+          151.477814,
+          -32.966207
+        ],
+        [
+          151.473411,
+          -32.967363
+        ],
+        [
+          151.470215,
+          -32.967619
+        ],
+        [
+          151.468975,
+          -32.967534
+        ],
+        [
+          151.464231,
+          -32.967663
+        ],
+        [
+          151.462831,
+          -32.966911
+        ],
+        [
+          151.459999,
+          -32.96792
+        ],
+        [
+          151.45869,
+          -32.96801
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Heaton State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Taylors Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.47934,
+          -32.96529
+        ],
+        [
+          151.47818,
+          -32.96563
+        ],
+        [
+          151.47559,
+          -32.96675
+        ],
+        [
+          151.47341,
+          -32.96736
+        ],
+        [
+          151.47021,
+          -32.96762
+        ],
+        [
+          151.466619,
+          -32.967706
+        ],
+        [
+          151.464231,
+          -32.967663
+        ],
+        [
+          151.462295,
+          -32.967109
+        ],
+        [
+          151.459999,
+          -32.96792
+        ],
+        [
+          151.457596,
+          -32.967343
+        ],
+        [
+          151.455407,
+          -32.966857
+        ],
+        [
+          151.453133,
+          -32.966155
+        ],
+        [
+          151.450665,
+          -32.965021
+        ],
+        [
+          151.448154,
+          -32.964499
+        ],
+        [
+          151.445558,
+          -32.964067
+        ],
+        [
+          151.444785,
+          -32.962465
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Heaton State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

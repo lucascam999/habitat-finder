@@ -1,37 +1,128 @@
 {
- "spotId": "marley-track-bundeena-dusk",
- "options": [
-  {
-   "id": "track",
-   "label": "Marley Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Bundeena Drive through the heath towards Deer Pool and back.",
-   "waypoints": [
-    [
-     151.11578,
-     -34.10306
-    ],
-    [
-     151.1171,
-     -34.10792
-    ],
-    [
-     151.12068,
-     -34.11095
-    ],
-    [
-     151.1245,
-     -34.11414
-    ],
-    [
-     151.12885,
-     -34.11938
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "marley-track-bundeena-dusk",
+  "options": [
+    {
+      "id": "track",
+      "label": "Marley Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Bundeena Drive through the heath towards Deer Pool and back.",
+      "waypoints": [
+        [
+          151.11578,
+          -34.10306
+        ],
+        [
+          151.1171,
+          -34.10792
+        ],
+        [
+          151.12068,
+          -34.11095
+        ],
+        [
+          151.1245,
+          -34.11414
+        ],
+        [
+          151.12885,
+          -34.11938
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Little Marley Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.11578,
+          -34.10306
+        ],
+        [
+          151.11568,
+          -34.10489
+        ],
+        [
+          151.11608,
+          -34.10665
+        ],
+        [
+          151.11746,
+          -34.10813
+        ],
+        [
+          151.11875,
+          -34.10957
+        ],
+        [
+          151.12035,
+          -34.11083
+        ],
+        [
+          151.12294,
+          -34.11203
+        ],
+        [
+          151.12344,
+          -34.11302
+        ],
+        [
+          151.124646,
+          -34.114274
+        ],
+        [
+          151.126204,
+          -34.11508
+        ],
+        [
+          151.127199,
+          -34.11658
+        ],
+        [
+          151.12826,
+          -34.117974
+        ],
+        [
+          151.12867,
+          -34.119473
+        ],
+        [
+          151.12724,
+          -34.120846
+        ],
+        [
+          151.125386,
+          -34.121947
+        ],
+        [
+          151.123455,
+          -34.122978
+        ],
+        [
+          151.121369,
+          -34.123091
+        ],
+        [
+          151.119043,
+          -34.123148
+        ],
+        [
+          151.116901,
+          -34.122666
+        ],
+        [
+          151.114769,
+          -34.122772
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

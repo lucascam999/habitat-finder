@@ -1,54 +1,118 @@
 {
-    "spotId": "moffits-point-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "Moffits Point Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.335573,
-            -33.071105
-          ],
-          [
-            151.333706,
-            -33.074821
-          ],
-          [
-            151.333337,
-            -33.075883
-          ],
-          [
-            151.33313,
-            -33.077341
-          ],
-          [
-            151.332999,
-            -33.08142
-          ],
-          [
-            151.333125,
-            -33.082685
-          ],
-          [
-            151.333368,
-            -33.083826
-          ],
-          [
-            151.333294,
-            -33.085224
-          ],
-          [
-            151.335363,
-            -33.091566
-          ]
+  "spotId": "moffits-point-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Moffits Point Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.335573,
+          -33.071105
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.333706,
+          -33.074821
+        ],
+        [
+          151.333337,
+          -33.075883
+        ],
+        [
+          151.33313,
+          -33.077341
+        ],
+        [
+          151.332999,
+          -33.08142
+        ],
+        [
+          151.333125,
+          -33.082685
+        ],
+        [
+          151.333368,
+          -33.083826
+        ],
+        [
+          151.333294,
+          -33.085224
+        ],
+        [
+          151.335363,
+          -33.091566
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Moffits Point Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.33557,
+          -33.07111
+        ],
+        [
+          151.33371,
+          -33.07482
+        ],
+        [
+          151.33307,
+          -33.0781
+        ],
+        [
+          151.3329,
+          -33.08087
+        ],
+        [
+          151.33312,
+          -33.08268
+        ],
+        [
+          151.333242,
+          -33.084711
+        ],
+        [
+          151.330359,
+          -33.085896
+        ],
+        [
+          151.329346,
+          -33.087842
+        ],
+        [
+          151.328037,
+          -33.089452
+        ],
+        [
+          151.326781,
+          -33.090946
+        ],
+        [
+          151.32449,
+          -33.091353
+        ],
+        [
+          151.32249,
+          -33.092384
+        ],
+        [
+          151.320814,
+          -33.093805
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

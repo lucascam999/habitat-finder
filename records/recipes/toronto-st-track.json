@@ -1,0 +1,42 @@
+{
+    "spotId": "toronto-st-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Toronto Street",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            151.56533,
+            -33.00338
+          ],
+          [
+            151.56465,
+            -33.00172
+          ],
+          [
+            151.56474,
+            -33.00015
+          ],
+          [
+            151.56635,
+            -32.99939
+          ],
+          [
+            151.56803,
+            -32.99859
+          ],
+          [
+            151.56877,
+            -32.99818
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,58 +1,142 @@
 {
-    "spotId": "murrays-forest-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "Murrays Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.224178,
-            -33.080838
-          ],
-          [
-            151.222649,
-            -33.080875
-          ],
-          [
-            151.220113,
-            -33.079875
-          ],
-          [
-            151.218514,
-            -33.079838
-          ],
-          [
-            151.212359,
-            -33.083587
-          ],
-          [
-            151.211608,
-            -33.084519
-          ],
-          [
-            151.211179,
-            -33.085518
-          ],
-          [
-            151.211223,
-            -33.089329
-          ],
-          [
-            151.210781,
-            -33.091669
-          ],
-          [
-            151.211127,
-            -33.092879
-          ]
+  "spotId": "murrays-forest-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Murrays Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.224178,
+          -33.080838
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.222649,
+          -33.080875
+        ],
+        [
+          151.220113,
+          -33.079875
+        ],
+        [
+          151.218514,
+          -33.079838
+        ],
+        [
+          151.212359,
+          -33.083587
+        ],
+        [
+          151.211608,
+          -33.084519
+        ],
+        [
+          151.211179,
+          -33.085518
+        ],
+        [
+          151.211223,
+          -33.089329
+        ],
+        [
+          151.210781,
+          -33.091669
+        ],
+        [
+          151.211127,
+          -33.092879
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Murrays Forest Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.22418,
+          -33.08084
+        ],
+        [
+          151.22224,
+          -33.08051
+        ],
+        [
+          151.22011,
+          -33.07988
+        ],
+        [
+          151.2176,
+          -33.07995
+        ],
+        [
+          151.21602,
+          -33.08178
+        ],
+        [
+          151.21421,
+          -33.08307
+        ],
+        [
+          151.21236,
+          -33.08359
+        ],
+        [
+          151.21101,
+          -33.085112
+        ],
+        [
+          151.208998,
+          -33.084099
+        ],
+        [
+          151.20717,
+          -33.082876
+        ],
+        [
+          151.204487,
+          -33.083198
+        ],
+        [
+          151.202571,
+          -33.084309
+        ],
+        [
+          151.200647,
+          -33.086224
+        ],
+        [
+          151.198347,
+          -33.085822
+        ],
+        [
+          151.196556,
+          -33.087718
+        ],
+        [
+          151.194352,
+          -33.087305
+        ],
+        [
+          151.191728,
+          -33.088435
+        ],
+        [
+          151.191522,
+          -33.08954
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

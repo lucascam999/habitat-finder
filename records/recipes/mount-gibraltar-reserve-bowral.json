@@ -1,0 +1,34 @@
+{
+  "spotId": "mount-gibraltar-reserve-bowral",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Queen Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          150.430326,
+          -34.474218
+        ],
+        [
+          150.43099,
+          -34.47287
+        ],
+        [
+          150.43245,
+          -34.47211
+        ],
+        [
+          150.4328,
+          -34.47048
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

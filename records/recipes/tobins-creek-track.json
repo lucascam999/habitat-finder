@@ -1,54 +1,138 @@
 {
-    "spotId": "tobins-creek-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Tobins Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.421326,
-            -33.12973
-          ],
-          [
-            151.421298,
-            -33.12838
-          ],
-          [
-            151.419833,
-            -33.126387
-          ],
-          [
-            151.417087,
-            -33.125421
-          ],
-          [
-            151.418313,
-            -33.122921
-          ],
-          [
-            151.414377,
-            -33.123355
-          ],
-          [
-            151.412135,
-            -33.124685
-          ],
-          [
-            151.413374,
-            -33.121059
-          ],
-          [
-            151.41403,
-            -33.120563
-          ]
+  "spotId": "tobins-creek-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Tobins Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.421326,
+          -33.12973
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.421298,
+          -33.12838
+        ],
+        [
+          151.419833,
+          -33.126387
+        ],
+        [
+          151.417087,
+          -33.125421
+        ],
+        [
+          151.418313,
+          -33.122921
+        ],
+        [
+          151.414377,
+          -33.123355
+        ],
+        [
+          151.412135,
+          -33.124685
+        ],
+        [
+          151.413374,
+          -33.121059
+        ],
+        [
+          151.41403,
+          -33.120563
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Sauls Gully Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.42133,
+          -33.12973
+        ],
+        [
+          151.42117,
+          -33.12777
+        ],
+        [
+          151.41983,
+          -33.12639
+        ],
+        [
+          151.41747,
+          -33.12588
+        ],
+        [
+          151.41806,
+          -33.1237
+        ],
+        [
+          151.41696,
+          -33.12255
+        ],
+        [
+          151.414377,
+          -33.123355
+        ],
+        [
+          151.412518,
+          -33.124831
+        ],
+        [
+          151.41188,
+          -33.122863
+        ],
+        [
+          151.413374,
+          -33.121059
+        ],
+        [
+          151.414789,
+          -33.119928
+        ],
+        [
+          151.413299,
+          -33.11882
+        ],
+        [
+          151.410768,
+          -33.119177
+        ],
+        [
+          151.408892,
+          -33.118162
+        ],
+        [
+          151.406601,
+          -33.118162
+        ],
+        [
+          151.404303,
+          -33.118133
+        ],
+        [
+          151.402989,
+          -33.116669
+        ],
+        [
+          151.402872,
+          -33.116144
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

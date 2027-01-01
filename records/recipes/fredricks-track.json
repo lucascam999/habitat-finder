@@ -1,82 +1,154 @@
 {
-    "spotId": "fredricks-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Fredricks Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, wet forest and heath, then back the same way.",
-        "waypoints": [
-          [
-            151.262322,
-            -33.643254
-          ],
-          [
-            151.263826,
-            -33.643134
-          ],
-          [
-            151.265209,
-            -33.642794
-          ],
-          [
-            151.267108,
-            -33.640595
-          ],
-          [
-            151.267678,
-            -33.639442
-          ],
-          [
-            151.268811,
-            -33.638622
-          ],
-          [
-            151.270268,
-            -33.638104
-          ],
-          [
-            151.271313,
-            -33.637403
-          ],
-          [
-            151.272662,
-            -33.63693
-          ],
-          [
-            151.274136,
-            -33.636929
-          ],
-          [
-            151.275565,
-            -33.637322
-          ],
-          [
-            151.277043,
-            -33.637282
-          ],
-          [
-            151.276781,
-            -33.636508
-          ],
-          [
-            151.275251,
-            -33.635893
-          ],
-          [
-            151.273794,
-            -33.635957
-          ],
-          [
-            151.272924,
-            -33.635024
-          ]
+  "spotId": "fredricks-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Fredricks Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, wet forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          151.262322,
+          -33.643254
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as conservation land and national park and reserve land and road reserve, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.263826,
+          -33.643134
+        ],
+        [
+          151.265209,
+          -33.642794
+        ],
+        [
+          151.267108,
+          -33.640595
+        ],
+        [
+          151.267678,
+          -33.639442
+        ],
+        [
+          151.268811,
+          -33.638622
+        ],
+        [
+          151.270268,
+          -33.638104
+        ],
+        [
+          151.271313,
+          -33.637403
+        ],
+        [
+          151.272662,
+          -33.63693
+        ],
+        [
+          151.274136,
+          -33.636929
+        ],
+        [
+          151.275565,
+          -33.637322
+        ],
+        [
+          151.277043,
+          -33.637282
+        ],
+        [
+          151.276781,
+          -33.636508
+        ],
+        [
+          151.275251,
+          -33.635893
+        ],
+        [
+          151.273794,
+          -33.635957
+        ],
+        [
+          151.272924,
+          -33.635024
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land and national park and reserve land and road reserve, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Sturdee Lane",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.26232,
+          -33.64325
+        ],
+        [
+          151.26472,
+          -33.64307
+        ],
+        [
+          151.26639,
+          -33.64152
+        ],
+        [
+          151.26761,
+          -33.63998
+        ],
+        [
+          151.26881,
+          -33.63862
+        ],
+        [
+          151.27071,
+          -33.63786
+        ],
+        [
+          151.272955,
+          -33.636722
+        ],
+        [
+          151.274845,
+          -33.637424
+        ],
+        [
+          151.277043,
+          -33.637282
+        ],
+        [
+          151.276041,
+          -33.636089
+        ],
+        [
+          151.273794,
+          -33.635957
+        ],
+        [
+          151.273308,
+          -33.63474
+        ],
+        [
+          151.272458,
+          -33.633161
+        ],
+        [
+          151.27047,
+          -33.632104
+        ],
+        [
+          151.270406,
+          -33.631305
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as conservation land and national park and reserve land and road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,38 +1,118 @@
 {
-    "spotId": "beavens-ridge-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "Beavens Ridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.28535,
-            -33.139794
-          ],
-          [
-            151.287746,
-            -33.149198
-          ],
-          [
-            151.286228,
-            -33.151071
-          ],
-          [
-            151.285708,
-            -33.153667
-          ],
-          [
-            151.288532,
-            -33.158529
-          ]
+  "spotId": "beavens-ridge-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Beavens Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.28535,
+          -33.139794
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.287746,
+          -33.149198
+        ],
+        [
+          151.286228,
+          -33.151071
+        ],
+        [
+          151.285708,
+          -33.153667
+        ],
+        [
+          151.288532,
+          -33.158529
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Beavens Ridge Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.28535,
+          -33.13979
+        ],
+        [
+          151.28727,
+          -33.14168
+        ],
+        [
+          151.28685,
+          -33.14359
+        ],
+        [
+          151.28733,
+          -33.14574
+        ],
+        [
+          151.28863,
+          -33.14726
+        ],
+        [
+          151.28775,
+          -33.1492
+        ],
+        [
+          151.28762,
+          -33.15003
+        ],
+        [
+          151.286116,
+          -33.151394
+        ],
+        [
+          151.285708,
+          -33.153667
+        ],
+        [
+          151.286617,
+          -33.155439
+        ],
+        [
+          151.287893,
+          -33.15748
+        ],
+        [
+          151.290056,
+          -33.160878
+        ],
+        [
+          151.290745,
+          -33.163647
+        ],
+        [
+          151.292203,
+          -33.1664
+        ],
+        [
+          151.294572,
+          -33.166601
+        ],
+        [
+          151.296558,
+          -33.167776
+        ],
+        [
+          151.295632,
+          -33.168414
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

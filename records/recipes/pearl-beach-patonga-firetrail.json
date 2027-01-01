@@ -1,53 +1,124 @@
 {
-    "spotId": "pearl-beach-patonga-firetrail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Pearl Beach Patonga Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.277884,
-            -33.550852
-          ],
-          [
-            151.279325,
-            -33.55149
-          ],
-          [
-            151.280915,
-            -33.551684
-          ],
-          [
-            151.282161,
-            -33.551688
-          ],
-          [
-            151.286542,
-            -33.550749
-          ],
-          [
-            151.28792,
-            -33.551388
-          ],
-          [
-            151.29038,
-            -33.552664
-          ],
-          [
-            151.296201,
-            -33.551097
-          ],
-          [
-            151.299039,
-            -33.550571
-          ]
+  "spotId": "pearl-beach-patonga-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Pearl Beach Patonga Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.277884,
+          -33.550852
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.279325,
+          -33.55149
+        ],
+        [
+          151.280915,
+          -33.551684
+        ],
+        [
+          151.282161,
+          -33.551688
+        ],
+        [
+          151.286542,
+          -33.550749
+        ],
+        [
+          151.28792,
+          -33.551388
+        ],
+        [
+          151.29038,
+          -33.552664
+        ],
+        [
+          151.296201,
+          -33.551097
+        ],
+        [
+          151.299039,
+          -33.550571
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Pearl Beach Patonga Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.27788,
+          -33.55085
+        ],
+        [
+          151.27943,
+          -33.55255
+        ],
+        [
+          151.2812,
+          -33.55179
+        ],
+        [
+          151.28319,
+          -33.55153
+        ],
+        [
+          151.28534,
+          -33.55054
+        ],
+        [
+          151.28762,
+          -33.55114
+        ],
+        [
+          151.28797,
+          -33.55183
+        ],
+        [
+          151.290146,
+          -33.552581
+        ],
+        [
+          151.292838,
+          -33.552347
+        ],
+        [
+          151.295163,
+          -33.551836
+        ],
+        [
+          151.297046,
+          -33.550963
+        ],
+        [
+          151.29966,
+          -33.550872
+        ],
+        [
+          151.301737,
+          -33.551395
+        ],
+        [
+          151.302317,
+          -33.549638
+        ],
+        [
+          151.301759,
+          -33.548746
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

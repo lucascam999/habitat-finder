@@ -1,82 +1,170 @@
 {
-    "spotId": "abbotts-falls-walking-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Abbotts Falls Walking Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.346628,
-            -33.07555
-          ],
-          [
-            151.346473,
-            -33.074352
-          ],
-          [
-            151.347229,
-            -33.073152
-          ],
-          [
-            151.347324,
-            -33.071758
-          ],
-          [
-            151.346059,
-            -33.069445
-          ],
-          [
-            151.346698,
-            -33.068245
-          ],
-          [
-            151.346818,
-            -33.066989
-          ],
-          [
-            151.348073,
-            -33.066888
-          ],
-          [
-            151.348795,
-            -33.067458
-          ],
-          [
-            151.349821,
-            -33.068393
-          ],
-          [
-            151.35102,
-            -33.068928
-          ],
-          [
-            151.352667,
-            -33.068619
-          ],
-          [
-            151.354077,
-            -33.06822
-          ],
-          [
-            151.355464,
-            -33.068434
-          ],
-          [
-            151.356937,
-            -33.068998
-          ],
-          [
-            151.357095,
-            -33.06779
-          ]
+  "spotId": "abbotts-falls-walking-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Abbotts Falls Walking Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.346628,
+          -33.07555
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.346473,
+          -33.074352
+        ],
+        [
+          151.347229,
+          -33.073152
+        ],
+        [
+          151.347324,
+          -33.071758
+        ],
+        [
+          151.346059,
+          -33.069445
+        ],
+        [
+          151.346698,
+          -33.068245
+        ],
+        [
+          151.346818,
+          -33.066989
+        ],
+        [
+          151.348073,
+          -33.066888
+        ],
+        [
+          151.348795,
+          -33.067458
+        ],
+        [
+          151.349821,
+          -33.068393
+        ],
+        [
+          151.35102,
+          -33.068928
+        ],
+        [
+          151.352667,
+          -33.068619
+        ],
+        [
+          151.354077,
+          -33.06822
+        ],
+        [
+          151.355464,
+          -33.068434
+        ],
+        [
+          151.356937,
+          -33.068998
+        ],
+        [
+          151.357095,
+          -33.06779
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along German Point Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.34663,
+          -33.07555
+        ],
+        [
+          151.34706,
+          -33.07344
+        ],
+        [
+          151.34674,
+          -33.07104
+        ],
+        [
+          151.3465,
+          -33.0688
+        ],
+        [
+          151.34682,
+          -33.06699
+        ],
+        [
+          151.34854,
+          -33.06689
+        ],
+        [
+          151.34937,
+          -33.06812
+        ],
+        [
+          151.351372,
+          -33.068826
+        ],
+        [
+          151.353217,
+          -33.068313
+        ],
+        [
+          151.355333,
+          -33.068368
+        ],
+        [
+          151.357123,
+          -33.068645
+        ],
+        [
+          151.356746,
+          -33.066981
+        ],
+        [
+          151.354848,
+          -33.066445
+        ],
+        [
+          151.352601,
+          -33.065038
+        ],
+        [
+          151.349758,
+          -33.063821
+        ],
+        [
+          151.347698,
+          -33.061703
+        ],
+        [
+          151.34558,
+          -33.06064
+        ],
+        [
+          151.343454,
+          -33.059974
+        ],
+        [
+          151.343021,
+          -33.059687
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

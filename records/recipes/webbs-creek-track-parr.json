@@ -1,61 +1,140 @@
 {
-    "spotId": "webbs-creek-track-parr",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Webbs Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            150.925188,
-            -33.347787
-          ],
-          [
-            150.923798,
-            -33.34867
-          ],
-          [
-            150.922597,
-            -33.349476
-          ],
-          [
-            150.920923,
-            -33.350372
-          ],
-          [
-            150.920108,
-            -33.34996
-          ],
-          [
-            150.914507,
-            -33.351735
-          ],
-          [
-            150.913112,
-            -33.352559
-          ],
-          [
-            150.91146,
-            -33.352469
-          ],
-          [
-            150.909937,
-            -33.352685
-          ],
-          [
-            150.908284,
-            -33.352685
-          ],
-          [
-            150.905473,
-            -33.35229
-          ]
+  "spotId": "webbs-creek-track-parr",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Webbs Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          150.925188,
+          -33.347787
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.923798,
+          -33.34867
+        ],
+        [
+          150.922597,
+          -33.349476
+        ],
+        [
+          150.920923,
+          -33.350372
+        ],
+        [
+          150.920108,
+          -33.34996
+        ],
+        [
+          150.914507,
+          -33.351735
+        ],
+        [
+          150.913112,
+          -33.352559
+        ],
+        [
+          150.91146,
+          -33.352469
+        ],
+        [
+          150.909937,
+          -33.352685
+        ],
+        [
+          150.908284,
+          -33.352685
+        ],
+        [
+          150.905473,
+          -33.35229
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.92519,
+          -33.34779
+        ],
+        [
+          150.9226,
+          -33.34948
+        ],
+        [
+          150.92062,
+          -33.35053
+        ],
+        [
+          150.9182,
+          -33.34962
+        ],
+        [
+          150.91616,
+          -33.35041
+        ],
+        [
+          150.91521,
+          -33.35111
+        ],
+        [
+          150.913456,
+          -33.352559
+        ],
+        [
+          150.909937,
+          -33.352685
+        ],
+        [
+          150.907426,
+          -33.352989
+        ],
+        [
+          150.905902,
+          -33.353348
+        ],
+        [
+          150.904701,
+          -33.352398
+        ],
+        [
+          150.902126,
+          -33.352702
+        ],
+        [
+          150.8988,
+          -33.351412
+        ],
+        [
+          150.896461,
+          -33.351089
+        ],
+        [
+          150.89453,
+          -33.352165
+        ],
+        [
+          150.891225,
+          -33.352523
+        ],
+        [
+          150.890753,
+          -33.352631
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}
