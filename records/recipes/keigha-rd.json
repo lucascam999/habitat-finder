@@ -1,0 +1,30 @@
+{
+    "spotId": "keigha-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Keigha Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.716141,
+            -30.968823
+          ],
+          [
+            149.718313,
+            -30.956944
+          ],
+          [
+            149.718375,
+            -30.956381
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Kerringle State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

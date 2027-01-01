@@ -1,0 +1,38 @@
+{
+    "spotId": "pinched-rd-biddon",
+    "options": [
+      {
+        "id": "track",
+        "label": "Pinched Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            148.78122,
+            -31.629752
+          ],
+          [
+            148.779871,
+            -31.636821
+          ],
+          [
+            148.781126,
+            -31.636941
+          ],
+          [
+            148.783164,
+            -31.63722
+          ],
+          [
+            148.784161,
+            -31.637288
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Yalcogrin State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

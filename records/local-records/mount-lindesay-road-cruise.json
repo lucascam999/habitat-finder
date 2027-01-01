@@ -1,0 +1,39 @@
+{
+  "id": "mount-lindesay-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "great-barred-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "stephens-banded-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "verreauxs-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.352&lng=152.718&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

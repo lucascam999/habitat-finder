@@ -1,0 +1,41 @@
+{
+    "spotId": "boundary-lane-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Eastern Boundary Firetrail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            147.433849,
+            -34.457639
+          ],
+          [
+            147.432495,
+            -34.461101
+          ],
+          [
+            147.432187,
+            -34.464015
+          ],
+          [
+            147.431843,
+            -34.465385
+          ],
+          [
+            147.43145,
+            -34.467112
+          ],
+          [
+            147.431075,
+            -34.468097
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      }
+    ],
+    "noBestHabitat": true
+  }

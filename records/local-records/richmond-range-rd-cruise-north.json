@@ -1,0 +1,36 @@
+{
+  "id": "richmond-range-rd-cruise-north",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "great-barred-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "three-toed-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.831&lng=152.741&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
