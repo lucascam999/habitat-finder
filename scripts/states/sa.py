@@ -26,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('national_maps', HERE / 'national.py')
 national = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(national)
-feature, made, shapes = national.feature, national.made, national.shapes
+feature, made, shapes, shapes_singly = national.feature, national.made, national.shapes, national.shapes_singly
 
 MAPS = Path(os.environ.get('SA_MAPS') or '/tmp/sa-maps')
 DOWNLOADS = 'https://data.sa.gov.au/data/dataset/roads'
@@ -144,7 +144,12 @@ def formation(p):
 def vegetation(box):
     coast = sea()
     out = []
-    for f in shapes(VEG, box, '1=1', 'broad_desc,detsp_dom,domsp_genstr,mvs_name', 'objectid'):
+    fields = 'broad_desc,detsp_dom,domsp_genstr,mvs_name'
+    try:
+        found = shapes(VEG, box, '1=1', fields, 'objectid', tries=1)
+    except (OSError, ValueError):
+        found = shapes_singly(VEG, box, '1=1', fields)
+    for f in found:
         p = f['properties']
         name = (p['domsp_genstr'] or p['broad_desc'] or '').strip()
         if not name:

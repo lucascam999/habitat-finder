@@ -561,6 +561,11 @@ def main():
         if again < 2: time.sleep(60)
     if failed:
         print('failed tiles:', ' '.join(failed))
+        for key in failed:  # nothing half made may reach the map
+            for d in os.listdir(out):
+                part = os.path.join(out, d, f'{key}.json')
+                if os.path.exists(part): os.remove(part)
+        with open(os.path.join(out, 'failed.txt'), 'w') as f: f.write('\n'.join(failed) + '\n')
         sys.exit(1)
 
 

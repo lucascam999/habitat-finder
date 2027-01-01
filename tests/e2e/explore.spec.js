@@ -396,7 +396,7 @@ test('a spot this copy of the app does not have says so', async ({ page }) => {
   await expect(page.locator('#map-note')).toContainText('not in the copy of the app');
 });
 
-test('explore: the list does not jump when the row at the top of the screen turns out to be gone', async ({ page }) => {
+test('explore: the list does not jump when the row at the top of the screen turns out to be gone', async ({ page }, testInfo) => {
   // The first row listed, read from the page itself.
   await open(page);
   await list(page);
@@ -406,7 +406,10 @@ test('explore: the list does not jump when the row at the top of the screen turn
   await page.unrouteAll({ behavior: 'ignoreErrors' });
   await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, (route) => route.fulfill({ contentType: 'application/json', body: '{}' }));
   const { release } = await slowRegion(page, 'cairns-daintree', () => first);
+  const earlier = testInfo.errors_.length;
   await page.goto('/index.html');
+  // Photos still on their way when the page is left are dropped by the browser. Any other fault counts.
+  testInfo.errors_.push(...testInfo.errors_.splice(earlier).filter((e) => !e.endsWith('(net::ERR_ABORTED)')));
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await list(page);
   await tab(page).locator('[data-region="cairns-daintree"]').click();

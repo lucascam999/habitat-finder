@@ -41,9 +41,9 @@ def sound(g):
     return shapely.MultiPolygon(parts)
 
 
-def ask(url, q):
+def ask(url, q, tries=5):
     body = urllib.parse.urlencode(q)
-    for attempt in range(5):
+    for attempt in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(f'{url}?{body}', headers=AGENT), timeout=90) as r:
                 d = json.load(r)
@@ -51,12 +51,29 @@ def ask(url, q):
                 raise OSError(d['error'])
             return d
         except (OSError, ValueError):
-            if attempt == 4:
+            if attempt == tries - 1:
                 raise
             time.sleep(2 ** attempt)
 
 
-def shapes(url, box, where, fields, order='OBJECTID', offset_deg=None):
+def shapes_singly(url, box, where, fields):
+    """Every shape in a box, asked for one by one and cut to just past the box: for a layer with shapes so big
+    (50 MB in the desert) that the server gives up on the whole box."""
+    d = ask(f'{url}/query', {'where': where, 'returnIdsOnly': 'true', 'f': 'json', 'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326,
+                             'spatialRel': 'esriSpatialRelIntersects'})
+    if 'objectIds' not in d: raise OSError(f'{url}: no list of shapes came back')
+    near = (box[0] - 0.01, box[1] - 0.01, box[2] + 0.01, box[3] + 0.01)
+    out = []
+    for n in sorted(d['objectIds'] or []):
+        got = ask(f'{url}/query', {'objectIds': n, 'outFields': fields, 'returnGeometry': 'true', 'outSR': 4326, 'geometryPrecision': 6, 'f': 'geojson'})['features']
+        if len(got) != 1: raise OSError(f'{url}: shape {n} did not come back')
+        if not got[0].get('geometry'): continue
+        g = shapely.make_valid(shapely.clip_by_rect(shape(got[0]['geometry']), *near))
+        if not g.is_empty: out.append({**got[0], 'geometry': mapping(g)})
+    return out
+
+
+def shapes(url, box, where, fields, order='OBJECTID', offset_deg=None, tries=5):
     """Every shape a map layer holds in a box, page after page."""
     out, seen = [], 0
     while True:
@@ -64,7 +81,7 @@ def shapes(url, box, where, fields, order='OBJECTID', offset_deg=None):
              'geometry': ','.join(map(str, box)), 'geometryType': 'esriGeometryEnvelope', 'inSR': 4326, 'spatialRel': 'esriSpatialRelIntersects'}
         if offset_deg:
             q['maxAllowableOffset'] = offset_deg
-        d = ask(f'{url}/query', q)
+        d = ask(f'{url}/query', q, tries)
         got = d['features']
         seen += len(got)
         out += [f for f in got if f.get('geometry')]
