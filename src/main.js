@@ -558,7 +558,7 @@ function gateLine(spot) {
 const agoWords = (d) => (d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`);
 
 /** The full working behind a score: every part and why it has its colour. Folded away in an opened spot. */
-function siteWorking(site, km, species, view, night) {
+function siteWorking(site, km, species, view, night, bush) {
   const pc = (x) => `${Math.round(x * 100)}%`;
   const mins = Math.round(site.drive * 30);
   const nameOf = (id) => species.get(id)?.commonName || id;
@@ -567,7 +567,8 @@ function siteWorking(site, km, species, view, night) {
   const lines = [
     `Score: ${hundred(site.ten)} out of 100 ${PART_WORD[site.part]}, where 100 is about the best nights of the year at the best spots around here. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
     [`${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}`, ...(top.length ? [', most from ', ...speciesLinks(top)] : []), '.'],
-    `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat.`,
+    `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat and the natural land around it.`,
+    ...(bush.share === null ? [] : [`Natural habitat around it: ${pc(bush.natural)} of the land within 3 km, and ${pc(bush.joined)} is joined up with this walk. Cut-off pieces count half, which multiplies the score by ${bush.factor.toFixed(2)}. Any natural country counts, open and dry too; towns, farmland and plantations do not. Studies find fewer kinds of animal, above all snakes, in small, cut-off patches. How hard this counts is a judgement call.`]),
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`,
     `Colour: ${go.word.toLowerCase()}. ${go.why}. The lower of the two sets the colour, so the same score is always the same colour, and green needs a good day or night and a good spot.`,
     ...groupsShown(view).map((g) => { const x = goFor(g.chance, { group: g.group, table: g.table, spotBest: g.best }, night); return `${g.label} ${g.pct}%: ${x.word.toLowerCase()}. ${x.why}.`; }),
@@ -579,7 +580,7 @@ function siteWorking(site, km, species, view, night) {
 }
 
 function whyFor(spot, score, site, km, species) {
-  return whySpot({ spot, score: scoreShown(spot, score), site, speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData?.['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { speciesId: currentFilter.speciesId, group: currentFilter.group, parts: partsNow() } });
+  return whySpot({ spot, bush: scorer.bushAt(spot.id), score: scoreShown(spot, score), site, speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData?.['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { speciesId: currentFilter.speciesId, group: currentFilter.group, parts: partsNow() } });
 }
 
 function overview(spot, view, site, km, species, score) {
@@ -594,7 +595,7 @@ function overview(spot, view, site, km, species, score) {
   const why = whyFor(spot, score, site, km, species);
   const note = closureNote(closures.get(spot.id), alertStates[spot.state]?.checked ?? alertsChecked);
   const parts = [...(note ? [note] : []), ...(why?.reasons.length ? [whyList(why)] : []), line, meta, tiles, el('div', { class: 'label' }, `Most likely ${whenWord()}`), view.allSpecies.length ? speciesChanceList(view.allSpecies, 6, night) : el('div', { class: 'meta' }, 'No potential species listed')];
-  parts.push(siteWorking(site, km, species, view, night));
+  parts.push(siteWorking(site, km, species, view, night, scorer.bushAt(spot.id)));
   parts.push(el('button', { type: 'button', class: 'q-open', 'data-spot-id': spot.id }, 'Open spot, routes and access'));
   return el('div', { class: 'q-body' }, ...parts);
 }
@@ -1402,7 +1403,7 @@ function scoresFor(spot, full, site, species) {
     speciesOf: (part) => spotView(score, species, { time: part, part }).allSpecies,
     // Life list as it is now: everything found, seen or heard.
     notableOf: (items) => pickNotable(items, { speciesById: species, profiles: scorer.profilesAt(spot), life: new Set((intelApi?.getLife?.() ?? new Map()).keys()), targets: new Set(starred) }),
-    whyOf: ({ part, kind }) => whySpot({ spot, score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { group: kind, parts: [part] } })
+    whyOf: ({ part, kind }) => whySpot({ spot, bush: scorer.bushAt(spot.id), score, site: sites[part], speciesById: species, profiles: scorer.profilesAt(spot), route: spotRoutes.get(spot.id) || null, check: (appData['spot-habitat'] || []).find((c) => c.id === spot.id), km, filter: { group: kind, parts: [part] } })
   };
 }
 

@@ -283,11 +283,39 @@ test('bush around the walk: species whose records follow bush are marked down wh
   assert.equal(at('old')('bush-snake'), 1, 'never measured: unknown, unchanged');
 });
 
+test('big bush first: the score out of 100 falls with the natural land around the walk, chances do not (1 Jan 2027)', async () => {
+  const { bigBush, bushAround, BIG_BUSH } = await import('../../src/spot-habitat.js');
+  const { siteScore, bestTen } = await import('../../src/scoring/site.js');
+  const opt = (natural3000, joined3000) => ({ id: 'a', bushCover: { m500: 5, m1000: 5, m2000: 5, natural3000, joined3000 } });
+  assert.equal(bushAround(opt(100, 100)).share, 1, 'open arid country is natural habitat, whatever the tree cover');
+  assert.equal(bushAround(opt(30, 0)).share, 0.15, 'cut-off pieces count half');
+  assert.equal(bushAround({ id: 'a', bushCover: { m1000: 90 } }), null);
+  const at = bigBush([{ id: 'town', options: [opt(30, 0)] }, { id: 'old', options: [{ id: 'a' }] }]);
+  assert.ok(Math.abs(at('town').factor - 0.15 ** BIG_BUSH.power) < 1e-9);
+  assert.deepEqual([at('old').factor, at('old').share], [1, null], 'never measured: unknown, unchanged');
+
+  const sp = { speciesId: 'x', today: 0.4, bestDay: 0.6, likelihood: 'likely' };
+  const score = { groups: { frogs: { id: 'frogs', species: [sp] } }, vetoes: [] };
+  const o = { spot: { id: 's', difficulty: { level: 'easy', distanceKm: 2 } }, speciesById: new Map([['x', { id: 'x', group: 'frogs' }]]), profiles: new Map([['x', { p2: 0.5 }]]), km: 5, ref: 0.6 };
+  const big = siteScore(score, o);
+  const small = siteScore(score, { ...o, bush: 0.5 });
+  assert.ok(big.ten > 0 && Math.abs(small.ten - big.ten / 2) <= 0.1, `${big.ten} to ${small.ten}`);
+  assert.equal(small.value, big.value, 'the value the scale is fitted from is before the bush');
+  assert.ok(bestTen(small) >= small.ten && bestTen(small) < bestTen(big));
+});
+
 test('every walk has its bush measured', () => {
   const routes = new Map(readJson('data/routes.json').routes.map((r) => [r.id, r]));
   const missing = readJson('data/spot-habitat.json').checks
-    .filter((c) => routes.has(c.id) && c.options.some((o) => !o.bushCover || !o.bushBeside)).map((c) => c.id);
+    .filter((c) => routes.has(c.id) && c.options.some((o) => o.bushCover?.joined3000 === undefined || !o.bushBeside)).map((c) => c.id);
   assert.deepEqual(missing, [], 'run python3 -I scripts/spot-habitat/cover.py <cacheDir> <spotId>');
+});
+
+test('natural land: arid country counts, a strip ringed by houses does not (1 Jan 2027)', async () => {
+  const { bigBush } = await import('../../src/spot-habitat.js');
+  const at = bigBush(readJson('data/spot-habitat.json').checks, readJson('data/routes.json').routes);
+  assert.ok(at('millstream-road-cruise').share > 0.95, 'spinifex');
+  assert.ok(at('smalls-creek-shared-path').share < 0.25, 'suburbs');
 });
 
 test('water after visits: two or more finds near a walk show water the map missed; one does not (27 Dec)', async () => {

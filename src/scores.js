@@ -28,7 +28,7 @@ import { regionFor, regionalContext } from './scoring/regions.js';
 import { excludeSpecies, configureGo, nightOf, setCurrentNight, setScale, setSpotTables, summarise } from './scoring/go.js';
 import { kmBetween } from './data.js';
 import { visitLift } from './scoring/fidelity.js';
-import { runoffSpots, waterShare, waterNeed, habitatShare, landShare, fireShare, coverShare, waterAfterVisits } from './spot-habitat.js';
+import { runoffSpots, waterShare, waterNeed, habitatShare, landShare, fireShare, coverShare, bigBush, waterAfterVisits } from './spot-habitat.js';
 import { searchedShare } from './feasibility.js';
 import { timeLeft } from './gate-hours.js';
 import { onLocalClock } from './scoring/local-clock.js';
@@ -85,7 +85,7 @@ export function createScorer(data, opts = {}) {
   const loaded = () => everySpot.filter((s) => !isLight(s));
   let allSpots = loaded();
   // Read from the lists again each time areas join.
-  let fileRecords, habitatFor, runoff, fresh, besideHouses, waterAt, ownAt, fireAt, landAt, coverAt, accessById, routesById, region, scale;
+  let fileRecords, habitatFor, runoff, fresh, besideHouses, waterAt, ownAt, fireAt, landAt, coverAt, bushAt, accessById, routesById, region, scale;
   const regions = data['regional-profiles'] || [];
   const speciesGroup = new Map((data.species || []).map((s) => [s.id, s.group]));
   const lift = visitLift(data.species || [], data['species-profiles'] || []);
@@ -107,6 +107,7 @@ export function createScorer(data, opts = {}) {
     fireAt = fireShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], year, data.everySpot?.usualFire[year]);
     landAt = landShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || [], waterOf, data.everySpot?.usualLand);
     coverAt = coverShare(data['spot-habitat'] || [], data.routes || [], data['species-profiles'] || []);
+    bushAt = bigBush(data['spot-habitat'] || [], data.routes || []);
     accessById = new Map((data.access || []).map((a) => [a.id, a]));
     routesById = new Map((data.routes || []).map((r) => [r.id, r]));
     region = regionsOf(spots, regions);
@@ -353,7 +354,7 @@ export function createScorer(data, opts = {}) {
     // A road that is only open by day has no night out.
     const score = time === 'all' && spot.openHoursOnly ? onlyParts(full, 'day') : full;
     const one = (part) => {
-      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, ref: scale.site(region.get(spot.id), part), ...bestsFor(spot, part), set: set && { ids: set.ids, refOf: (id) => scale.chance(region.get(spot.id), { speciesId: id }) } });
+      const of = (sc) => siteScore(sc, { spot, speciesById, profiles: profilesAt(spot), km, gateWalkKm: gateWalk(spot), part, bush: bushAt(spot.id).factor, ref: scale.site(region.get(spot.id), part), ...bestsFor(spot, part), set: set && { ids: set.ids, refOf: (id) => scale.chance(region.get(spot.id), { speciesId: id }) } });
       const s = of(score);
       // Over a safety limit the score is still the weather's real effect (Lucas, 29 Dec 2026), so nothing to ease to.
       return { ...s, night: score.night, date: full.date, outings, ifCalm: null };
@@ -676,5 +677,5 @@ export function createScorer(data, opts = {}) {
 
   /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
   const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
-  return { bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, wholeNight, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, suitedAt, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
+  return { bushAt: (id) => bushAt(id), bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, wholeNight, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, suitedAt, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
 }

@@ -629,6 +629,41 @@ Gusty nights around Sydney are mostly warm northwesterly nights, so the warmth l
 
 Each species' wind and rain are already drawn in Intel's Best conditions to find it (the wind strip, with gusts dashed and the safety limit marked), so nothing new is needed on screen.
 
+## Big bush first (Lucas, 1 Jan 2027)
+
+Lucas saw suburban strips (Smalls Creek, Lane Cove Valley) in Sydney's top 10 and asked for a bias to big bush, then said "real bush" means any potential habitat, open arid country too, and not towns or backyards. The score out of 100, and each kind's, is multiplied by the natural land around the walk to the power 0.4 (`bigBush()` in `src/spot-habitat.js`): 95% keeps 98% of its score, 50% keeps 76%, 15% keeps 47%.
+
+- **The measure.** `natural3000` is the share of the dry land within 3 km that is natural habitat; `joined3000` is the part of it joined up with the walk. The score uses the middle of the two, so habitat cut off by houses, farmland or wide water counts half. A road does not cut habitat (40 m pixels).
+- **What counts as natural.** Away from buildings (under 10% built-up pixels within about 100 m), trees, shrubs, wetland and mangrove count, except plantations and orchards. Grass, bare ground, dunes, rock and salt lakes count where the national land use map ([ABARES, December 2023](https://doi.org/10.25814/2w2p-ph98), 50 m) says conservation, minimal use, grazing on native vegetation, native forest or wetland. Sown pasture, crops, parkland and town do not. The older measure read desert as cleared: Millstream was 7% bush within 1 km and is 100% natural.
+- **Farmland and plantation: a judgement call, leaning on studies.** Only seven kinds of reptile were caught in open farmland beside mallee (Schutz and Driscoll 2008), and pine plantations in southern NSW held few of the frogs of the native forest beside them ([Lemckert et al. 2005](https://consensus.app/papers/details/w:161bfe68-35e6-4bfc-9563-b6459743a56c/), which also reports Parris and Lindenmayer 2004). All read as abstracts only. Some common frogs and lizards do use both, so counting them as nothing is a little hard on farm country. In the tropical north pine held as many kinds of lizard as native forest but not the snakes ([Mott et al. 2009](https://consensus.app/papers/details/w:3b496407-1403-46de-a90f-5f60aa218075/), abstract only).
+- **What rests on evidence: the direction.** In five Sydney reserves cut off for decades, 0 to 40% of the original snake species were left against 56% on a bigger farmland site, no goannas, and about half the skinks ([White and Burgin 2004](https://doi.org/10.7882/fs.2004.087)). Only large Sydney reserves keep most of their reptile species ([Shea 2010](https://doi.org/10.7882/fs.2010.015)). A 338 ha reserve in Perth lost three or four of 29 kinds, two of them snakes ([How et al. 2022](https://doi.org/10.1002/ece3.9081)). Across 207 sets of patches the middle species-area slope was 0.22, and 0.27 for patches inside towns ([Matthews et al. 2015](https://ora.ox.ac.uk/objects/uuid:a4ad149a-39ab-4f76-adaf-7d2185db1060)). All four read in full.
+- **What is a judgement call: the size.** Lucas picked 0.4 from three sizes. See the check below.
+- **What it does not touch.** The chance shown for a species. Those that follow bush already have their own fitted cut (`coverShare`), and common ones that do well in small patches keep their chance. The value the national scale is fitted from is also before it, so no refit is needed.
+
+### Checked against our own records (1 Jan 2027)
+
+`scripts/fit-bush-cover/around.py`, `around_sydney.py` and `around_country.py`.
+
+- **1 km was too small.** iNaturalist records beside 182 Sydney walks, fitted on finds before 2022 and tested on later ones, with effort held level. Gain in log likelihood over effort alone, 39 species:
+
+| Measure | 500 m | 1 km | 2 km | 3 km | 5 km | 10 km |
+|---|---|---|---|---|---|---|
+| Older bush measure | | 103 | 100 | | | |
+| Natural habitat | 134 | 150 | 170 | 173 | 163 | 154 |
+| Joined up with the walk | | 155 | 175 | 177 | 173 | 162 |
+| Middle of the two (used) | | | 173 | **178** | 171 | |
+
+- **2, 3 and 5 km are close.** 3 km is the best of a flat top, not a sharp answer. Snakes did best at 2 to 3 km and day reptiles at 3 to 5 km; joined-up habitat helped frogs most; geckos barely follow any of them.
+- **The rest of the country leans the same way, less firmly.** Kinds recorded near about 2,100 to 2,500 walks, tested on places left out of the fit: 3 km beat 1 km in five of six ways of splitting the country, and wider was often better still. But the size of the gain changes a lot with the split, those records are gathered up to about 2 km from a walk, and very wide circles partly just say which part of the country it is. So Sydney's test decided.
+- **The size of the joined-up patch alone is a worse measure** (52 to 56; patch over 1,000 ha 69).
+- **Fewer kinds in cut-off bush, at the same effort.** In 20 observer-days, walks in patches under 300 ha (12 walks) gave 7.7 kinds against 10.3 in patches over 5,000 ha (55 walks). Small against all others: 0.75 of the number (95% range 0.65 to 0.84). Snakes 0.41 (0.17 to 0.71), frogs 0.60 (0.32 to 0.91), geckos 0.69 (0.31 to 1.17, unsure), day reptiles 0.90 (0.77 to 1.04, unsure).
+- **Is 0.4 about right?** Near Sydney kinds found rose with the measure to the power 0.16 (0.08 to 0.24) for all, 0.74 (0.28 to 1.21) for snakes, 0.18 for frogs, 0.25 for geckos and 0.06 for day reptiles (the last three could be 0). Frogs, lizards and snakes average about 0.4, which is how the night score is made up. It is harsher than the records support for day lizards.
+- **How many animals, not kinds.** No study found measured reptiles or frogs per hectare against patch size in Sydney. Elsewhere it goes both ways, so no chance is cut for it.
+
+### Terrys Creek and polluted water (1 Jan 2027)
+
+The council's 2024 to 2025 tests (read in full for Terrys Creek) found low oxygen and nitrogen and phosphorus over the guideline at both sites on both visits, water insects in the poor range but among the best of the five Ryde creeks, and bacteria under the limit ([City of Ryde](https://www.ryde.nsw.gov.au/files/assets/public/v/1/publications/environment/water-quality/water-quality-monitoring-report-spring-2024-autumn-2025.pdf)). All four Terrys Creek walks now carry that test, not one. Common frogs still get no pollution cut: in the upper Blue Mountains, town streams polluted by sewage and stormwater held more frogs of more kinds than clean ones in the park ([Lane and Burgin 2008](https://consensus.app/papers/details/w:709036db-5e97-4802-b498-ef28241ac4f1/), abstract only). Frogs of clean headwaters (Red-crowned Toadlet, Giant Burrowing Frog) keep theirs.
+
 ## New for you (Lucas, 30 Dec 2026)
 
 The box at the top of Intel ranks the animals someone has not seen yet by the chance of finding each this month on its best walk inside the search distance (`src/next-new.js`). It uses the scores' own parts and never changes one.
