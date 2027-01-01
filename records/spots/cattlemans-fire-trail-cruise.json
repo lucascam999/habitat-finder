@@ -1,0 +1,171 @@
+{
+  "id": "cattlemans-fire-trail-cruise",
+  "name": "Cattlemans Fire Trail cruise",
+  "suburb": "Yadboro",
+  "subareaId": "currowan-clyde",
+  "location": {
+    "lat": -35.446,
+    "lng": 150.12,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Cattlemans Fire Trail, start of the drive",
+    "lat": -35.43082,
+    "lng": 150.11419,
+    "note": "Road edge at the start. Pull right off the road, clear of side roads.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "4wd-advised",
+      "wet": "dry-only",
+      "dirtKm": 27,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2026-12-31"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "yadboro-state-forest",
+  "route": {
+    "kind": "public-road",
+    "name": "Cattlemans Fire Trail",
+    "source": {
+      "url": "https://www.forestrycorporation.com.au/visit/activities/four-wheel-driving-and-trail-bike-riding",
+      "title": "Forestry Corporation: registered vehicles may use roads, formed vehicle trails and fire trails",
+      "checked": "2026-12-31"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+      "title": "NSW Government map: State Forest boundaries",
+      "checked": "2026-12-31"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.448&lng=150.13&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
+    },
+    "radiusKm": 3,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2026-12-31"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the road",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 13.7,
+    "ascentM": 607,
+    "surface": "Rough 4WD trail"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after rain.",
+    "Stop only where you can pull fully off the road.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Parts can close for logging or burning: check the state forest closures the same day",
+    "Hunters with permits may use some state forests",
+    "Rough 4WD trail with steep parts: go with a second car or tell someone your plan",
+    "Dirt road: ruts, and slippery after rain",
+    "Little or no phone signal",
+    "Oncoming cars, trail bikes and wildlife on the road"
+  ],
+  "verified": {
+    "date": "2026-12-31",
+    "sources": [
+      {
+        "url": "https://www.forestrycorporation.com.au/visit/activities/four-wheel-driving-and-trail-bike-riding",
+        "title": "Forestry Corporation: registered vehicles may use roads, formed vehicle trails and fire trails",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+        "title": "NSW Government map: State Forest boundaries",
+        "checked": "2026-12-31"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.448&lng=150.13&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2026-12-31"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "No gate is mapped on it. It can close for logging, burning or bad weather.",
+    "source": {
+      "url": "https://www.forestrycorporation.com.au/visit/activities/four-wheel-driving-and-trail-bike-riding",
+      "title": "Forestry Corporation: registered vehicles may use roads, formed vehicle trails and fire trails",
+      "checked": "2026-12-31"
+    }
+  }
+}
