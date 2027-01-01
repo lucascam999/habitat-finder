@@ -1,0 +1,38 @@
+{
+    "spotId": "east-prong-road-cruise",
+    "options": [
+      {
+        "id": "track",
+        "label": "East Prong Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "Through dry forest in Baradine State Forest, and back.",
+        "waypoints": [
+          [
+            149.137112,
+            -30.910863
+          ],
+          [
+            149.137602,
+            -30.908213
+          ],
+          [
+            149.137746,
+            -30.906405
+          ],
+          [
+            149.137821,
+            -30.905727
+          ],
+          [
+            149.138113,
+            -30.903586
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "trackIsRoad": true
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,21 @@
+{
+  "id": "yearinan-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 2,
+  "species": [
+    {
+      "id": "ornate-burrowing-frog",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "scarlet-sided-banjo-frog",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.022&lng=149.156&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

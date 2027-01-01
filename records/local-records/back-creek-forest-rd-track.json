@@ -1,0 +1,39 @@
+{
+  "id": "back-creek-forest-rd-track",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 51,
+  "species": [
+    {
+      "id": "dark-flecked-garden-skink",
+      "allTime": 13,
+      "last90": 0
+    },
+    {
+      "id": "red-throated-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "three-toed-skink",
+      "allTime": 13,
+      "last90": 0
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 8,
+      "last90": 0
+    },
+    {
+      "id": "weasel-skink",
+      "allTime": 10,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 6,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.367&lng=151.616&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
