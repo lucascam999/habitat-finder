@@ -83,7 +83,10 @@ CROWN_SKIP = re.compile(r'WATER SUPPLY|CEMETER|RUBBISH|SANITARY|SEWER|RIFLE|DEPO
 # which decides whether a walk is on public land (O'Keefe Rd Track, Annangrove, follows a Crown road beside
 # Blue Gum Creek and was striped as private, 1 Jan 2027).
 CROWN_LAND = BASE + '/ePlanning/Planning_Portal_Crown_Land/MapServer'
-CROWN_LET = (313, 314, 315)  # leased, licensed, enclosed
+CROWN_LET = (313, 314)  # leased, licensed. An enclosure permit doesn't let its holder keep the public off a Crown road (crownland.nsw.gov.au, Enclosure permits FAQs)
+# Crown reserves nobody may just walk in. Travelling stock reserves are for daylight only in the east and centre, and closed
+# to the public in the west (crownland.nsw.gov.au, Travelling stock reserves). The rest are places with their own gate or purpose.
+CROWN_SHUT = re.compile(r'STOCK|ABORIGIN|HOSPITAL|PRISON|GAOL|MILITARY|DEFENCE|AERODROME|LANDING GROUND|SCHOOL|SHOWGROUND|RACECOURSE|SLAUGHTER|POUND|NIGHT ?SOIL|EXPLOSIVE|POLICE', re.I)
 GREEN_SPACE = BASE + '/ePlanning/Planning_Portal_Public_Spaces/MapServer/252'
 BESIDE_M = 30   # how far either side of a walk thin public ground is mapped
 STRIP_M = 20    # public ground under twice this wide is a strip: shown only beside a walk
@@ -230,10 +233,11 @@ def walks_near(bounds):
 
 
 def open_crown(fetch_box, m):
-    """Crown land and council green space anyone may walk on, in metres. Let, sold or no-entry Crown land is taken out."""
+    """Crown land and council green space anyone may walk on, in metres. Let, sold or no-entry Crown land and stock reserves are taken out."""
     land = [m(f) for f in query(f'{CROWN_LAND}/258', fetch_box, 'DISPOSALSTATUS < 3', 'OBJECTID')]
-    reserves = query(f'{CROWN_LAND}/312', fetch_box, '1=1', 'OBJECTID,purpose,additional_purpose')
-    shut = [m(f) for f in reserves if CROWN_SKIP.search(f"{f['properties'].get('purpose') or ''} {f['properties'].get('additional_purpose') or ''}")]
+    reserves = query(f'{CROWN_LAND}/312', fetch_box, '1=1', 'OBJECTID,purpose,additional_purpose,management_type')
+    why = lambda p: f"{p.get('purpose') or ''} {p.get('additional_purpose') or ''}"
+    shut = [m(f) for f in reserves if CROWN_SKIP.search(why(f['properties'])) or CROWN_SHUT.search(why(f['properties'])) or 'LLS' in (f['properties'].get('management_type') or '')]
     for n in CROWN_LET:
         shut += [m(f) for f in query(f'{CROWN_LAND}/{n}', fetch_box, '1=1', 'OBJECTID')]
     g = union(land + [m(f) for f in reserves]) if land or reserves else shapely.Polygon()
