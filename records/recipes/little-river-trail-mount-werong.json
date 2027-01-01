@@ -1,54 +1,113 @@
 {
- "spotId": "little-river-trail-mount-werong",
- "options": [
-  {
-   "id": "track",
-   "label": "Little River Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "The northern end of the Little River Trail, south from Mount Werong Road and back.",
-   "waypoints": [
-    [
-     149.912976,
-     -34.111444
-    ],
-    [
-     149.91187,
-     -34.112631
-    ],
-    [
-     149.910389,
-     -34.113972
-    ],
-    [
-     149.910185,
-     -34.115375
-    ],
-    [
-     149.909703,
-     -34.117116
-    ],
-    [
-     149.909005,
-     -34.118191
-    ],
-    [
-     149.908018,
-     -34.119497
-    ],
-    [
-     149.908276,
-     -34.120838
-    ],
-    [
-     149.908319,
-     -34.121291
-    ]
-   ],
-   "return": "same-way",
-   "cutAtM": 1257,
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "little-river-trail-mount-werong",
+  "options": [
+    {
+      "id": "track",
+      "label": "Little River Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "The northern end of the Little River Trail, south from Mount Werong Road and back.",
+      "waypoints": [
+        [
+          149.912976,
+          -34.111444
+        ],
+        [
+          149.91187,
+          -34.112631
+        ],
+        [
+          149.910389,
+          -34.113972
+        ],
+        [
+          149.910185,
+          -34.115375
+        ],
+        [
+          149.909703,
+          -34.117116
+        ],
+        [
+          149.909005,
+          -34.118191
+        ],
+        [
+          149.908018,
+          -34.119497
+        ],
+        [
+          149.908276,
+          -34.120838
+        ],
+        [
+          149.908319,
+          -34.121291
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 1257,
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.7 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.912976,
+          -34.111444
+        ],
+        [
+          149.910893,
+          -34.113279
+        ],
+        [
+          149.910196,
+          -34.114434
+        ],
+        [
+          149.909703,
+          -34.117116
+        ],
+        [
+          149.909005,
+          -34.118191
+        ],
+        [
+          149.908147,
+          -34.120483
+        ],
+        [
+          149.908598,
+          -34.121726
+        ],
+        [
+          149.908994,
+          -34.122925
+        ],
+        [
+          149.910046,
+          -34.124009
+        ],
+        [
+          149.913007,
+          -34.126886
+        ],
+        [
+          149.914123,
+          -34.127925
+        ],
+        [
+          149.91423,
+          -34.129195
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

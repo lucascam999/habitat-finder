@@ -1,43 +1,68 @@
 {
   "id": "maitland-bay-track-bouddi",
-  "asOf": "2026-12-30",
-  "radiusKm": 1,
-  "herpTotal": 43,
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 151,
   "species": [
     {
+      "id": "blackish-blind-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "broad-tailed-gecko",
-      "allTime": 1,
-      "last90": 0,
-      "visits": 1
-    },
-    {
-      "id": "common-scaly-foot",
-      "allTime": 2,
-      "last90": 0,
-      "visits": 1
-    },
-    {
-      "id": "copper-tailed-skink",
-      "allTime": 1,
-      "last90": 0,
-      "visits": 1
-    },
-    {
-      "id": "cunninghams-skink",
-      "allTime": 4,
-      "last90": 0,
-      "visits": 4
-    },
-    {
-      "id": "dark-flecked-garden-skink",
       "allTime": 3,
       "last90": 0,
       "visits": 1
     },
     {
-      "id": "diamond-python",
-      "allTime": 5,
+      "id": "brown-tree-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "common-scaly-foot",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 6,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "cunninghams-skink",
+      "allTime": 7,
       "last90": 1,
+      "visits": 4
+    },
+    {
+      "id": "dainty-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "dark-flecked-garden-skink",
+      "allTime": 4,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 31,
+      "last90": 4,
       "visits": 3
     },
     {
@@ -46,38 +71,74 @@
       "last90": 0
     },
     {
-      "id": "eastern-water-skink",
+      "id": "eastern-blue-tongue",
       "allTime": 2,
-      "last90": 0,
+      "last90": 0
+    },
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 11,
+      "last90": 1,
       "visits": 1
     },
     {
+      "id": "green-and-golden-bell-frog",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "heath-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "lace-monitor",
-      "allTime": 4,
-      "last90": 0,
+      "allTime": 11,
+      "last90": 1,
       "visits": 3
     },
     {
       "id": "land-mullet",
-      "allTime": 12,
+      "allTime": 14,
       "last90": 0,
       "visits": 9
     },
     {
       "id": "marsh-snake",
-      "allTime": 1,
+      "allTime": 3,
       "last90": 0,
       "visits": 1
     },
     {
       "id": "perons-tree-frog",
-      "allTime": 1,
+      "allTime": 2,
       "last90": 0,
       "visits": 1
     },
     {
+      "id": "red-bellied-black-snake",
+      "allTime": 7,
+      "last90": 1,
+      "visits": 1
+    },
+    {
       "id": "red-crowned-toadlet",
-      "allTime": 3,
+      "allTime": 6,
+      "last90": 0
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "screaming-tree-frog",
+      "allTime": 1,
       "last90": 0
     },
     {
@@ -87,15 +148,26 @@
       "visits": 1
     },
     {
-      "id": "yellow-bellied-sea-snake",
+      "id": "striped-marsh-frog",
       "allTime": 1,
       "last90": 0
     },
     {
+      "id": "water-dragon",
+      "allTime": 16,
+      "last90": 3
+    },
+    {
+      "id": "yellow-bellied-sea-snake",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
       "id": "yellow-faced-whipsnake",
-      "allTime": 1,
-      "last90": 0
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.521&lng=151.387&radius=1&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.523&lng=151.39&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

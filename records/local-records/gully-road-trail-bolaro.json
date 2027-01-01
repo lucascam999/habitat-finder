@@ -1,11 +1,16 @@
 {
   "id": "gully-road-trail-bolaro",
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "radiusKm": 3,
-  "herpTotal": 2,
+  "herpTotal": 3,
   "species": [
     {
       "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lesueurs-stony-creek-frog",
       "allTime": 1,
       "last90": 0
     },
@@ -15,5 +20,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.699&lng=150.063&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.703&lng=150.068&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

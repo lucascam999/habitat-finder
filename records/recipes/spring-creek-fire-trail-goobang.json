@@ -1,30 +1,94 @@
 {
- "spotId": "spring-creek-fire-trail-goobang",
- "options": [
-  {
-   "id": "track",
-   "label": "Spring Creek Firetrail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the roadside rest area north along the Spring Creek fire trail through dry forest, then back.",
-   "waypoints": [
-    [
-     148.42194,
-     -32.97198
-    ],
-    [
-     148.42017,
-     -32.96849
-    ],
-    [
-     148.42023,
-     -32.96352
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": true
-  }
- ],
- "noBestHabitat": true
+  "spotId": "spring-creek-fire-trail-goobang",
+  "options": [
+    {
+      "id": "track",
+      "label": "Spring Creek Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the roadside rest area north along the Spring Creek fire trail through dry forest, then back.",
+      "waypoints": [
+        [
+          148.42194,
+          -32.97198
+        ],
+        [
+          148.42017,
+          -32.96849
+        ],
+        [
+          148.42023,
+          -32.96352
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": true
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.42194,
+          -32.97198
+        ],
+        [
+          148.42093,
+          -32.97062
+        ],
+        [
+          148.42041,
+          -32.96927
+        ],
+        [
+          148.41997,
+          -32.96761
+        ],
+        [
+          148.41986,
+          -32.96578
+        ],
+        [
+          148.42026,
+          -32.9641
+        ],
+        [
+          148.4201,
+          -32.96225
+        ],
+        [
+          148.42063,
+          -32.96046
+        ],
+        [
+          148.42108,
+          -32.95708
+        ],
+        [
+          148.42138,
+          -32.95541
+        ],
+        [
+          148.42015,
+          -32.9544
+        ],
+        [
+          148.41822,
+          -32.95384
+        ],
+        [
+          148.41662,
+          -32.95362
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
 }

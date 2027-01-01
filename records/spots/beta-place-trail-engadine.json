@@ -2,12 +2,14 @@
   "id": "beta-place-trail-engadine",
   "name": "Beta Place trail",
   "formerNames": [
-    "Beta Place trail, Engadine"
+    "Beta Place trail, Engadine",
+    "Beta Place Track, Engadine",
+    "Beta Place Track, Heathcote"
   ],
   "suburb": "Engadine",
   "subareaId": "woronora-engadine",
   "location": {
-    "lat": -34.065,
+    "lat": -34.064,
     "lng": 150.999,
     "precision": "area"
   },
@@ -45,13 +47,13 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-34.065&lng=150.999&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "url": "https://www.inaturalist.org/observations?lat=-34.064&lng=150.999&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-31"
     },
-    "radiusKm": 2,
-    "allTime": 162,
-    "last90Days": 16,
+    "radiusKm": 3,
+    "allTime": 333,
+    "last90Days": 38,
     "checked": "2026-12-31"
   },
   "zones": [
@@ -128,6 +130,21 @@
           "speciesId": "pale-flecked-garden-skink",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "likely"
         }
       ]
     },
@@ -214,6 +231,91 @@
           "speciesId": "red-throated-skink",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-headed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "heath-monitor",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "giant-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -233,7 +335,11 @@
   "hazards": [
     "The first track is narrow and rough",
     "Steep fire trail down to the pipeline road",
-    "Bikes use these trails"
+    "Bikes use these trails",
+    "Cars and trail bikes may use the trail: step aside with your light on",
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",

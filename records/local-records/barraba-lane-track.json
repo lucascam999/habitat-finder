@@ -2,7 +2,7 @@
   "id": "barraba-lane-track",
   "asOf": "2027-01-01",
   "radiusKm": 3,
-  "herpTotal": 12,
+  "herpTotal": 13,
   "species": [
     {
       "id": "broad-palmed-rocket-frog",
@@ -36,6 +36,11 @@
       "visits": 1
     },
     {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "striped-marsh-frog",
       "allTime": 1,
       "last90": 0
@@ -46,5 +51,5 @@
       "last90": 1
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.967&lng=151.334&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.971&lng=151.331&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

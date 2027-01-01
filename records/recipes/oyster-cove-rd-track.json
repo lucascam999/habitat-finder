@@ -1,25 +1,52 @@
 {
-    "spotId": "oyster-cove-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Oyster Cove Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through heath and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            151.964297,
-            -32.753106
-          ],
-          [
-            151.949192,
-            -32.755639
-          ]
+  "spotId": "oyster-cove-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Oyster Cove Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.964297,
+          -32.753106
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.949192,
+          -32.755639
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through heath, then back the same way.",
+      "waypoints": [
+        [
+          151.964297,
+          -32.753106
+        ],
+        [
+          151.945464,
+          -32.754005
+        ],
+        [
+          151.942181,
+          -32.750694
+        ],
+        [
+          151.94232,
+          -32.749344
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
+}

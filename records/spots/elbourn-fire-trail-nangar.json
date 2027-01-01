@@ -2,7 +2,8 @@
   "id": "elbourn-fire-trail-nangar",
   "name": "Elbourn fire trail",
   "formerNames": [
-    "Elbourn fire trail, Nangar National Park"
+    "Elbourn fire trail, Nangar National Park",
+    "Elbourn Firetrail"
   ],
   "suburb": "Canowindra",
   "subareaId": "nangar",
@@ -126,7 +127,8 @@
   "hazards": [
     "Uphill on the way out",
     "Rocky underfoot in places",
-    "Little or no phone signal"
+    "Little or no phone signal",
+    "Side trails look alike: follow the map line"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -157,5 +159,16 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "On the longer walk: about 690 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2027-01-01"
+      }
+    }
+  ]
 }

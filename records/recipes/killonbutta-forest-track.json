@@ -1,49 +1,84 @@
 {
- "spotId": "killonbutta-forest-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Killonbutta forest track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Norah Creek Road north, then east along the forest track through dry woodland, and back.",
-   "waypoints": [
-    [
-     148.70953,
-     -33.06459
-    ],
-    [
-     148.70951,
-     -33.06393
-    ],
-    [
-     148.70932,
-     -33.06304
-    ],
-    [
-     148.70934,
-     -33.06202
-    ],
-    [
-     148.71091,
-     -33.06167
-    ],
-    [
-     148.71526,
-     -33.06276
-    ],
-    [
-     148.71981,
-     -33.06206
-    ],
-    [
-     148.72251,
-     -33.06277
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "killonbutta-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Killonbutta forest track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Norah Creek Road north, then east along the forest track through dry woodland, and back.",
+      "waypoints": [
+        [
+          148.70953,
+          -33.06459
+        ],
+        [
+          148.70951,
+          -33.06393
+        ],
+        [
+          148.70932,
+          -33.06304
+        ],
+        [
+          148.70934,
+          -33.06202
+        ],
+        [
+          148.71091,
+          -33.06167
+        ],
+        [
+          148.71526,
+          -33.06276
+        ],
+        [
+          148.71981,
+          -33.06206
+        ],
+        [
+          148.72251,
+          -33.06277
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.8 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.709525,
+          -33.064595
+        ],
+        [
+          148.709218,
+          -33.06328
+        ],
+        [
+          148.709339,
+          -33.062025
+        ],
+        [
+          148.710912,
+          -33.061669
+        ],
+        [
+          148.717135,
+          -33.062324
+        ],
+        [
+          148.729494,
+          -33.067252
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

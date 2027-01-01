@@ -1,33 +1,116 @@
 {
- "spotId": "blood-filly-fire-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Blood Filly Fire Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the gate on Kanangra Walls Road through tall forest, and back the same way.",
-   "waypoints": [
-    [
-     150.03985,
-     -33.85545
-    ],
-    [
-     150.0417,
-     -33.85562
-    ],
-    [
-     150.04583,
-     -33.85451
-    ],
-    [
-     150.05136,
-     -33.8508
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "blood-filly-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Blood Filly Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the gate on Kanangra Walls Road through tall forest, and back the same way.",
+      "waypoints": [
+        [
+          150.03985,
+          -33.85545
+        ],
+        [
+          150.0417,
+          -33.85562
+        ],
+        [
+          150.04583,
+          -33.85451
+        ],
+        [
+          150.05136,
+          -33.8508
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.039845,
+          -33.855452
+        ],
+        [
+          150.04142,
+          -33.855598
+        ],
+        [
+          150.042798,
+          -33.855527
+        ],
+        [
+          150.044211,
+          -33.855129
+        ],
+        [
+          150.045658,
+          -33.854662
+        ],
+        [
+          150.046656,
+          -33.853639
+        ],
+        [
+          150.047864,
+          -33.852928
+        ],
+        [
+          150.04917,
+          -33.85227
+        ],
+        [
+          150.050504,
+          -33.851498
+        ],
+        [
+          150.051615,
+          -33.850518
+        ],
+        [
+          150.051969,
+          -33.849337
+        ],
+        [
+          150.053401,
+          -33.848973
+        ],
+        [
+          150.054656,
+          -33.849817
+        ],
+        [
+          150.055221,
+          -33.851041
+        ],
+        [
+          150.055992,
+          -33.851841
+        ],
+        [
+          150.057312,
+          -33.851148
+        ],
+        [
+          150.058728,
+          -33.851438
+        ],
+        [
+          150.060346,
+          -33.851416
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

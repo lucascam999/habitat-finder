@@ -1,69 +1,116 @@
 {
- "spotId": "luthers-trail-kanangra-boyd",
- "options": [
-  {
-   "id": "track",
-   "label": "Moorara Boss and Luthers Trails",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the gate on Kanangra Walls Road along Moorara Boss Trail, then right onto Luthers Trail, and back the same way.",
-   "waypoints": [
-    [
-     150.0477,
-     -33.87365
-    ],
-    [
-     150.04831,
-     -33.87381
-    ],
-    [
-     150.04944,
-     -33.87391
-    ],
-    [
-     150.05056,
-     -33.87361
-    ],
-    [
-     150.05144,
-     -33.87354
-    ],
-    [
-     150.05367,
-     -33.87364
-    ],
-    [
-     150.05465,
-     -33.87381
-    ],
-    [
-     150.05606,
-     -33.87351
-    ],
-    [
-     150.05661,
-     -33.87375
-    ],
-    [
-     150.05901,
-     -33.8743
-    ],
-    [
-     150.05961,
-     -33.87459
-    ],
-    [
-     150.0602,
-     -33.87479
-    ],
-    [
-     150.0605,
-     -33.87627
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "luthers-trail-kanangra-boyd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Moorara Boss and Luthers Trails",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the gate on Kanangra Walls Road along Moorara Boss Trail, then right onto Luthers Trail, and back the same way.",
+      "waypoints": [
+        [
+          150.0477,
+          -33.87365
+        ],
+        [
+          150.04831,
+          -33.87381
+        ],
+        [
+          150.04944,
+          -33.87391
+        ],
+        [
+          150.05056,
+          -33.87361
+        ],
+        [
+          150.05144,
+          -33.87354
+        ],
+        [
+          150.05367,
+          -33.87364
+        ],
+        [
+          150.05465,
+          -33.87381
+        ],
+        [
+          150.05606,
+          -33.87351
+        ],
+        [
+          150.05661,
+          -33.87375
+        ],
+        [
+          150.05901,
+          -33.8743
+        ],
+        [
+          150.05961,
+          -33.87459
+        ],
+        [
+          150.0602,
+          -33.87479
+        ],
+        [
+          150.0605,
+          -33.87627
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.7 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.047701,
+          -33.873649
+        ],
+        [
+          150.049039,
+          -33.873903
+        ],
+        [
+          150.05067,
+          -33.873529
+        ],
+        [
+          150.053674,
+          -33.873636
+        ],
+        [
+          150.056609,
+          -33.873752
+        ],
+        [
+          150.060192,
+          -33.875551
+        ],
+        [
+          150.06326,
+          -33.880059
+        ],
+        [
+          150.062627,
+          -33.881297
+        ],
+        [
+          150.060857,
+          -33.883434
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

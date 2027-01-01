@@ -1,8 +1,14 @@
 {
   "id": "abercrombie-fire-trail-arkstone",
   "asOf": "2027-01-01",
-  "radiusKm": 2,
-  "herpTotal": 0,
-  "species": [],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.094&lng=149.628&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "radiusKm": 3,
+  "herpTotal": 1,
+  "species": [
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.098&lng=149.631&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

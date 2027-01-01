@@ -2,7 +2,8 @@
   "id": "waterloo-trail-mount-arthur",
   "name": "Waterloo Trail",
   "formerNames": [
-    "Waterloo Trail, Mount Arthur Reserve, Wellington"
+    "Waterloo Trail, Mount Arthur Reserve, Wellington",
+    "Mount Arthur Reserve"
   ],
   "suburb": "Mount Arthur",
   "subareaId": "mount-arthur",
@@ -116,6 +117,37 @@
           "likelihood": "occasional"
         }
       ]
+    },
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "two-clawed-worm-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {
@@ -132,7 +164,9 @@
   "hazards": [
     "Rocky underfoot",
     "Shared with mountain bikes",
-    "Little or no phone signal"
+    "Little or no phone signal",
+    "Side trails look alike: follow the map line",
+    "Steep in places"
   ],
   "verified": {
     "date": "2026-12-26",

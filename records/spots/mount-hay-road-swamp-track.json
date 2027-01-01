@@ -2,13 +2,14 @@
   "id": "mount-hay-road-swamp-track",
   "name": "Mount Hay Road Swamp Track",
   "formerNames": [
-    "Mount Hay Road Swamp Track, Leura"
+    "Mount Hay Road Swamp Track, Leura",
+    "Bruces Walk"
   ],
   "suburb": "Leura",
   "subareaId": "mount-hay-road-swamps",
   "location": {
-    "lat": -33.6835,
-    "lng": 150.344,
+    "lat": -33.68,
+    "lng": 150.339,
     "precision": "area"
   },
   "parking": {
@@ -46,14 +47,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-33.6835&lng=150.344&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-33.68&lng=150.339&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
-      "checked": "2026-12-29"
+      "checked": "2026-12-31"
     },
     "radiusKm": 3,
-    "allTime": 139,
-    "last90Days": 9,
-    "checked": "2026-12-29"
+    "allTime": 208,
+    "last90Days": 17,
+    "checked": "2026-12-31"
   },
   "zones": [
     {
@@ -149,6 +150,11 @@
           "speciesId": "black-rock-skink",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-crowned-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -240,6 +246,67 @@
           "speciesId": "tussock-skink",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pink-tongued-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -260,7 +327,9 @@
     "Mount Hay Road is unsealed and can close past the gate in wet weather: you do not need to drive past it",
     "Exposed ridge: leave if a storm is near",
     "Cold and foggy nights, even in summer",
-    "Little or no phone signal"
+    "Little or no phone signal",
+    "Little or no phone signal. Tell someone your plan and carry a second light",
+    "Boggy after rain"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -296,5 +365,16 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "steep",
+      "where": "On the longer walk: parts of the track climb very steeply.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Elevation_and_Depth_Theme/MapServer",
+        "title": "NSW Spatial Services: height lines, steepness of the track measured",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
 }

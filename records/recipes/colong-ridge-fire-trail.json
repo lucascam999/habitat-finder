@@ -1,42 +1,77 @@
 {
- "spotId": "colong-ridge-fire-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Ridge fire trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "A remote fire trail along a forested ridge off the Colong Stock Route, and back.",
-   "waypoints": [
-    [
-     150.016532,
-     -34.111796
-    ],
-    [
-     150.01527,
-     -34.113126
-    ],
-    [
-     150.014286,
-     -34.114354
-    ],
-    [
-     150.012984,
-     -34.115282
-    ],
-    [
-     150.013618,
-     -34.118392
-    ],
-    [
-     150.014026,
-     -34.123034
-    ]
-   ],
-   "return": "same-way",
-   "cutAtM": 1421,
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "colong-ridge-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Ridge fire trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "A remote fire trail along a forested ridge off the Colong Stock Route, and back.",
+      "waypoints": [
+        [
+          150.016532,
+          -34.111796
+        ],
+        [
+          150.01527,
+          -34.113126
+        ],
+        [
+          150.014286,
+          -34.114354
+        ],
+        [
+          150.012984,
+          -34.115282
+        ],
+        [
+          150.013618,
+          -34.118392
+        ],
+        [
+          150.014026,
+          -34.123034
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 1421,
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.016532,
+          -34.111796
+        ],
+        [
+          150.012774,
+          -34.115752
+        ],
+        [
+          150.013783,
+          -34.123494
+        ],
+        [
+          150.017763,
+          -34.127508
+        ],
+        [
+          150.017507,
+          -34.128927
+        ],
+        [
+          150.017141,
+          -34.130114
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,8 +1,8 @@
 {
   "id": "sheehys-creek-firetrail-nattai",
-  "asOf": "2026-12-30",
-  "radiusKm": 2,
-  "herpTotal": 13,
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 17,
   "species": [
     {
       "id": "bar-sided-skink",
@@ -11,13 +11,13 @@
     },
     {
       "id": "blue-mountains-tree-frog",
-      "allTime": 1,
+      "allTime": 2,
       "last90": 0
     },
     {
       "id": "broad-tailed-gecko",
-      "allTime": 2,
-      "last90": 0
+      "allTime": 4,
+      "last90": 2
     },
     {
       "id": "common-scaly-foot",
@@ -27,12 +27,14 @@
     {
       "id": "cunninghams-skink",
       "allTime": 1,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "eastern-banjo-frog",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "jacky-dragon",
@@ -40,9 +42,15 @@
       "last90": 0
     },
     {
-      "id": "mountain-dragon",
+      "id": "lace-monitor",
       "allTime": 1,
       "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "robust-bleating-tree-frog",
@@ -60,5 +68,5 @@
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.146&lng=150.504&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.145&lng=150.499&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

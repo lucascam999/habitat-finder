@@ -2,7 +2,8 @@
   "id": "sunset-mountain-trail-nadgigomar",
   "name": "Sunset Mountain Trail",
   "formerNames": [
-    "Sunset Mountain Trail, Nadgigomar"
+    "Sunset Mountain Trail, Nadgigomar",
+    "Sandy Point Rd Track, Lower Boro"
   ],
   "suburb": "Lower Boro",
   "subareaId": "nadgigomar",
@@ -16,7 +17,7 @@
     "roadIn": {
       "level": "unsealed",
       "normalCar": "not-confirmed",
-      "dirtKm": 17,
+      "dirtKm": 11,
       "source": {
         "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
         "title": "NSW Government road map: road surface",
@@ -83,6 +84,67 @@
           "speciesId": "jacky-dragon",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    },
+    {
+      "name": "Creeks and swampy ground",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "possible"
         }
       ]
     }
@@ -103,7 +165,10 @@
   "hazards": [
     "Remote: little or no phone signal, and few cars pass",
     "Cold evenings, even in summer",
-    "Kangaroos and wombats on the drive in"
+    "Kangaroos and wombats on the drive in",
+    "Side trails look alike: follow the map line",
+    "Boggy after rain",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",

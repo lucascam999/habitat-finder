@@ -1,8 +1,8 @@
 {
   "id": "mangrove-track-narrawallee",
-  "asOf": "2026-12-30",
-  "radiusKm": 2,
-  "herpTotal": 10,
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 64,
   "species": [
     {
       "id": "common-eastern-froglet",
@@ -10,19 +10,39 @@
       "last90": 0
     },
     {
-      "id": "diamond-python",
+      "id": "dark-flecked-garden-skink",
       "allTime": 1,
       "last90": 0
     },
     {
+      "id": "diamond-python",
+      "allTime": 11,
+      "last90": 1
+    },
+    {
       "id": "eastern-blue-tongue",
+      "allTime": 7,
+      "last90": 1
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "green-tree-frog",
       "allTime": 1,
       "last90": 0
     },
     {
       "id": "jacky-dragon",
-      "allTime": 4,
-      "last90": 0
+      "allTime": 19,
+      "last90": 2
     },
     {
       "id": "lace-monitor",
@@ -30,10 +50,35 @@
       "last90": 1
     },
     {
+      "id": "mustard-bellied-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "perons-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 8,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "weasel-skink",
       "allTime": 1,
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.286&lng=150.464&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.288&lng=150.462&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

@@ -1,83 +1,254 @@
 {
- "spotId": "darri-track",
- "options": [
-  {
-   "id": "creek",
-   "label": "Down to Cowan Creek",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Darri Track down through the gully to the Cowan Creek pools and back the same way.",
-   "waypoints": [
-    [
-     151.1501,
-     -33.7193
-    ],
-    [
-     151.1553,
-     -33.708
-    ]
-   ]
-  },
-  {
-   "id": "top",
-   "label": "Halfway down",
-   "mode": "walk",
-   "pick": "short",
-   "summary": "Darri Track about halfway down the gully, then back the same way.",
-   "waypoints": [
-    [
-     151.1501,
-     -33.7193
-    ],
-    [
-     151.15483,
-     -33.712
-    ]
-   ]
-  },
-  {
-   "id": "upstream",
-   "label": "Creek and upstream",
-   "mode": "walk",
-   "pick": "long",
-   "summary": "Down to Cowan Creek, then along the creek track toward the Warrimoo Track junction, back the same way.",
-   "waypoints": [
-    [
-     151.1501,
-     -33.7193
-    ],
-    [
-     151.1553,
-     -33.708
-    ],
-    [
-     151.1611,
-     -33.6998
-    ]
-   ]
-  },
-  {
-   "id": "warrimoo-fire-trail",
-   "label": "Warrimoo fire trail",
-   "mode": "walk",
-   "pick": "flat",
-   "nearbySpotId": "warrimoo-track-st-ives-chase",
-   "summary": "A gentler ridge fire trail 2 km away by road, through woodland and rock outcrops.",
-   "waypoints": [
-    [
-     151.1655,
-     -33.7006
-    ],
-    [
-     151.1681,
-     -33.6902
-    ]
-   ],
-   "parking": {
-    "name": "Timbarra Rd, St Ives Chase",
-    "lat": -33.7007,
-    "lng": 151.1658
-   }
-  }
- ]
+  "spotId": "darri-track",
+  "options": [
+    {
+      "id": "creek",
+      "label": "Down to Cowan Creek",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Darri Track down through the gully to the Cowan Creek pools and back the same way.",
+      "waypoints": [
+        [
+          151.1501,
+          -33.7193
+        ],
+        [
+          151.1553,
+          -33.708
+        ]
+      ]
+    },
+    {
+      "id": "top",
+      "label": "Halfway down",
+      "mode": "walk",
+      "pick": "short",
+      "summary": "Darri Track about halfway down the gully, then back the same way.",
+      "waypoints": [
+        [
+          151.1501,
+          -33.7193
+        ],
+        [
+          151.15483,
+          -33.712
+        ]
+      ]
+    },
+    {
+      "id": "upstream",
+      "label": "Creek and upstream",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Down to Cowan Creek, then along the creek track toward the Warrimoo Track junction, back the same way.",
+      "waypoints": [
+        [
+          151.1501,
+          -33.7193
+        ],
+        [
+          151.1553,
+          -33.708
+        ],
+        [
+          151.1611,
+          -33.6998
+        ]
+      ]
+    },
+    {
+      "id": "warrimoo-fire-trail",
+      "label": "Warrimoo fire trail",
+      "mode": "walk",
+      "pick": "flat",
+      "nearbySpotId": "warrimoo-track-st-ives-chase",
+      "summary": "A gentler ridge fire trail 2 km away by road, through woodland and rock outcrops.",
+      "waypoints": [
+        [
+          151.1655,
+          -33.7006
+        ],
+        [
+          151.1681,
+          -33.6902
+        ]
+      ],
+      "parking": {
+        "name": "Timbarra Rd, St Ives Chase",
+        "lat": -33.7007,
+        "lng": 151.1658
+      }
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 6.6 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.150052,
+          -33.719323
+        ],
+        [
+          151.150987,
+          -33.718208
+        ],
+        [
+          151.152311,
+          -33.717677
+        ],
+        [
+          151.152912,
+          -33.7167
+        ],
+        [
+          151.153516,
+          -33.715435
+        ],
+        [
+          151.15443,
+          -33.714513
+        ],
+        [
+          151.154691,
+          -33.713476
+        ],
+        [
+          151.154981,
+          -33.711824
+        ],
+        [
+          151.155197,
+          -33.710943
+        ],
+        [
+          151.155276,
+          -33.709373
+        ],
+        [
+          151.155205,
+          -33.708131
+        ],
+        [
+          151.155688,
+          -33.707044
+        ],
+        [
+          151.156943,
+          -33.706192
+        ],
+        [
+          151.156924,
+          -33.705318
+        ],
+        [
+          151.15778,
+          -33.7043
+        ],
+        [
+          151.158478,
+          -33.703445
+        ],
+        [
+          151.160138,
+          -33.702653
+        ],
+        [
+          151.160638,
+          -33.701378
+        ],
+        [
+          151.16221,
+          -33.699634
+        ],
+        [
+          151.163516,
+          -33.699623
+        ],
+        [
+          151.164371,
+          -33.700479
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer-2",
+      "label": "Longer walk, about 4.4 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.150052,
+          -33.719323
+        ],
+        [
+          151.150987,
+          -33.718208
+        ],
+        [
+          151.152036,
+          -33.717838
+        ],
+        [
+          151.152912,
+          -33.7167
+        ],
+        [
+          151.153516,
+          -33.715435
+        ],
+        [
+          151.15443,
+          -33.714513
+        ],
+        [
+          151.154691,
+          -33.713476
+        ],
+        [
+          151.154981,
+          -33.711824
+        ],
+        [
+          151.155197,
+          -33.710943
+        ],
+        [
+          151.15498,
+          -33.709607
+        ],
+        [
+          151.15522,
+          -33.708499
+        ],
+        [
+          151.154468,
+          -33.707826
+        ],
+        [
+          151.152868,
+          -33.707773
+        ],
+        [
+          151.151313,
+          -33.707241
+        ],
+        [
+          151.14974,
+          -33.706875
+        ],
+        [
+          151.148706,
+          -33.7061
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ]
 }

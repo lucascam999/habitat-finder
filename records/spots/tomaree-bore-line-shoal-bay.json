@@ -4,8 +4,8 @@
   "suburb": "Nelson Bay",
   "subareaId": "port-stephens-tomaree",
   "location": {
-    "lat": -32.7235,
-    "lng": 152.163,
+    "lat": -32.724,
+    "lng": 152.166,
     "precision": "area"
   },
   "parking": {
@@ -42,14 +42,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-32.7235&lng=152.163&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-32.724&lng=152.166&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
-      "checked": "2026-12-29"
+      "checked": "2027-01-01"
     },
     "radiusKm": 3,
-    "allTime": 174,
-    "last90Days": 15,
-    "checked": "2026-12-29"
+    "allTime": 178,
+    "last90Days": 14,
+    "checked": "2027-01-01"
   },
   "zones": [
     {
@@ -150,6 +150,16 @@
           "speciesId": "robust-ctenotus",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -169,7 +179,9 @@
   "hazards": [
     "Ticks",
     "Water supply works beside the trail: stay on the trail and away from pumps and bores",
-    "Koalas and other wildlife cross the streets nearby: drive slowly"
+    "Koalas and other wildlife cross the streets nearby: drive slowly",
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -200,5 +212,19 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "houses",
+      "where": "On the longer walk: houses stand close to part of the track.",
+      "source": {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2027-01-01"
+      }
+    }
+  ],
+  "formerNames": [
+    "Shoal Bay Bore Line"
+  ]
 }

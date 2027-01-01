@@ -2,13 +2,14 @@
   "id": "parklands-trail-royal-dusk",
   "name": "Parklands Trail",
   "formerNames": [
-    "Parklands Trail dusk walk, Royal National Park"
+    "Parklands Trail dusk walk, Royal National Park",
+    "Parklands Trail, Goarra"
   ],
   "suburb": "Heathcote",
   "subareaId": "royal-np-west",
   "location": {
-    "lat": -34.086,
-    "lng": 151.025,
+    "lat": -34.089,
+    "lng": 151.032,
     "precision": "area"
   },
   "parking": {
@@ -45,14 +46,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-34.086&lng=151.025&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
-      "checked": "2026-12-29"
+      "url": "https://www.inaturalist.org/observations?lat=-34.089&lng=151.032&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
     },
-    "radiusKm": 2,
-    "allTime": 235,
-    "last90Days": 36,
-    "checked": "2026-12-29"
+    "radiusKm": 3,
+    "allTime": 754,
+    "last90Days": 59,
+    "checked": "2026-12-31"
   },
   "zones": [
     {
@@ -148,6 +149,71 @@
           "speciesId": "mountain-dragon",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bandy-bandy",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-tree-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-headed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "burtons-legless-lizard",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sheoak-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -224,6 +290,26 @@
           "speciesId": "bar-sided-skink",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
         }
       ]
     }
@@ -244,7 +330,10 @@
   "hazards": [
     "Park open 7am to 8:30pm (NPWS)",
     "Bikes may use the trail",
-    "Ticks in the undergrowth"
+    "Ticks in the undergrowth",
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",
