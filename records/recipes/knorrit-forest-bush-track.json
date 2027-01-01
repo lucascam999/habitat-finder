@@ -1,0 +1,37 @@
+{
+    "spotId": "knorrit-forest-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Knodingbul Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.129317,
+            -31.780839
+          ],
+          [
+            152.129157,
+            -31.779223
+          ],
+          [
+            152.130467,
+            -31.777836
+          ],
+          [
+            152.130919,
+            -31.776308
+          ],
+          [
+            152.130372,
+            -31.775732
+          ]
+        ],
+        "return": "same-way",
+        "allowOffBushland": "The track is in Knorrit State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

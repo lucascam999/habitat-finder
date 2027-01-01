@@ -1,0 +1,46 @@
+{
+    "spotId": "main-range-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Main Range Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.512237,
+            -35.513404
+          ],
+          [
+            149.513305,
+            -35.513508
+          ],
+          [
+            149.513851,
+            -35.513394
+          ],
+          [
+            149.514557,
+            -35.512707
+          ],
+          [
+            149.514995,
+            -35.512529
+          ],
+          [
+            149.51573,
+            -35.513022
+          ],
+          [
+            149.516472,
+            -35.512923
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Tallaganda State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
