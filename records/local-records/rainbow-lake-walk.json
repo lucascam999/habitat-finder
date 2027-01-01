@@ -1,0 +1,47 @@
+{
+  "id": "rainbow-lake-walk",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 20,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 9,
+      "last90": 0,
+      "visits": 6
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.372&lng=148.481&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

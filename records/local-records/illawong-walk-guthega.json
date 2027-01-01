@@ -1,0 +1,48 @@
+{
+  "id": "illawong-walk-guthega",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 20,
+  "species": [
+    {
+      "id": "alpine-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "guthega-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 7,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "southern-water-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tussock-skink",
+      "allTime": 6,
+      "last90": 0,
+      "visits": 5
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.388&lng=148.363&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

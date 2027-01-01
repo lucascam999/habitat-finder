@@ -1,0 +1,54 @@
+{
+  "spotId": "corramy-highway-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Princes Highway",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.539486,
+          -35.08519
+        ],
+        [
+          150.54348,
+          -35.083688
+        ],
+        [
+          150.549197,
+          -35.088334
+        ],
+        [
+          150.548897,
+          -35.089132
+        ],
+        [
+          150.547813,
+          -35.089813
+        ],
+        [
+          150.548844,
+          -35.091056
+        ],
+        [
+          150.550556,
+          -35.09089
+        ],
+        [
+          150.553538,
+          -35.090264
+        ],
+        [
+          150.554069,
+          -35.091199
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

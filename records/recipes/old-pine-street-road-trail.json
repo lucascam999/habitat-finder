@@ -1,0 +1,30 @@
+{
+  "spotId": "old-pine-street-road-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Track off Old Pine Street Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.605441,
+          -35.048813
+        ],
+        [
+          150.607265,
+          -35.046946
+        ],
+        [
+          150.627934,
+          -35.049919
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}
