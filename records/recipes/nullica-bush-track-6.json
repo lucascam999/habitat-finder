@@ -1,0 +1,38 @@
+{
+    "spotId": "nullica-bush-track-6",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Myrrial River Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.786044,
+            -37.098047
+          ],
+          [
+            149.784817,
+            -37.097463
+          ],
+          [
+            149.783665,
+            -37.096909
+          ],
+          [
+            149.783126,
+            -37.095922
+          ],
+          [
+            149.78338,
+            -37.092301
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

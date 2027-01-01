@@ -1,0 +1,38 @@
+{
+    "spotId": "yowaka-river-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Yowaka River Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.869326,
+            -36.994983
+          ],
+          [
+            149.868836,
+            -36.993828
+          ],
+          [
+            149.868614,
+            -36.992375
+          ],
+          [
+            149.868488,
+            -36.991295
+          ],
+          [
+            149.869681,
+            -36.989072
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

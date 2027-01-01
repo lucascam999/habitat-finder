@@ -1,0 +1,42 @@
+{
+    "spotId": "nadgee-forest-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Mountain Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.867565,
+            -37.277481
+          ],
+          [
+            149.86871,
+            -37.277029
+          ],
+          [
+            149.869664,
+            -37.276361
+          ],
+          [
+            149.870032,
+            -37.275973
+          ],
+          [
+            149.870499,
+            -37.275354
+          ],
+          [
+            149.870837,
+            -37.274956
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nadgee State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

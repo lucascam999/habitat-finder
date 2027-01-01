@@ -1,0 +1,39 @@
+{
+  "id": "boyd-rd-track-edrom",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 7,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "blue-mountains-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.126&lng=149.902&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
