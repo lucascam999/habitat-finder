@@ -281,13 +281,13 @@
         "cautions": {
           "type": "array",
           "minItems": 1,
-          "description": "What the page says up front about things that never keep a walk out (Lucas, 29 Dec 2026): src/cautions.js holds the titles and advice. cliffs, steep and traffic are red. open: nobody official says it is open. stock-reserve: part of it is a travelling stock reserve, open to the public only from sunrise to sunset. land: no map or page shows who owns part of it. private-land: it crosses private land and the source shows the public may walk it. houses: beside houses. parking: a longer walk from the nearest legal stop. A caution settles the matching limit in src/feasibility.js.",
+          "description": "What the page says up front about things that never keep a walk out (Lucas, 29 Dec 2026): src/cautions.js holds the titles and advice. unexploded, cliffs, steep and traffic are red. unexploded: inside ground the land manager maps as holding old army shells (scripts/feasibility/unexploded.json). open: nobody official says it is open. stock-reserve: part of it is a travelling stock reserve, open to the public only from sunrise to sunset. land: no map or page shows who owns part of it. private-land: it crosses private land and the source shows the public may walk it. houses: beside houses. parking: a longer walk from the nearest legal stop. A caution settles the matching limit in src/feasibility.js.",
           "items": {
             "type": "object",
             "required": ["kind", "where"],
             "additionalProperties": false,
             "properties": {
-              "kind": { "enum": ["cliffs", "steep", "traffic", "open", "stock-reserve", "land", "private-land", "houses", "parking"] },
+              "kind": { "enum": ["unexploded", "cliffs", "steep", "traffic", "open", "stock-reserve", "land", "private-land", "houses", "parking"] },
               "where": { "type": "string", "minLength": 1, "description": "In 160 characters or fewer: where on this walk, or what was found, as a full sentence in plain words." },
               "source": { "$ref": "#/$defs/source" }
             }

@@ -11,7 +11,7 @@ const source = { url: 'https://example.org', title: 'Made up', checked: '2026-01
 
 test('every kind the schema allows has words, dangers first and red', () => {
   const { dangers, notes } = cautionsFor({ cautions: [...kinds].reverse().map((kind) => ({ kind, where: 'Here.', source })) });
-  assert.deepEqual(dangers.map((c) => c.kind), ['cliffs', 'steep', 'traffic']);
+  assert.deepEqual(dangers.map((c) => c.kind), ['unexploded', 'cliffs', 'steep', 'traffic']);
   assert.equal(dangers.length + notes.length, kinds.length);
   for (const c of dangers) assert.match(c.title, /^Danger: /);
   assert.deepEqual(cautionsFor({}), { dangers: [], notes: [] });

@@ -3,6 +3,7 @@
 // The facts are in each spot's `cautions`; the words are the same everywhere.
 
 const KINDS = {
+  unexploded: { danger: true, title: 'Danger: unexploded shells', text: 'Old army shells can be buried here and can kill. Stay on the trail the whole way: no stepping off it, digging, camping or fires. Never touch anything that looks like a shell: leave, and call 000.' },
   cliffs: { danger: true, title: 'Danger: cliffs', text: 'Drops here can be unfenced and hard to see at night. Stay on the track, well back from any edge, and turn back if the track is not clear.' },
   steep: { danger: true, title: 'Danger: steep ground', text: 'Take a strong light and proper shoes, and leave it for another night when it is wet.' },
   traffic: { danger: true, title: 'Danger: cars on part of this walk', text: 'Stay off the road, wear something bright and keep a light on.' },
