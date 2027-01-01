@@ -9,6 +9,8 @@ import { readFileSync } from 'node:fs';
 const BLANK = new Set([
   // Native forest in and beside Carrai and Capoompeta National Parks, seen on the aerial photo, that the map leaves out.
   'cochrane-fire-trail', 'warrick-road-carrai', 'coxs-road-trail',
+  // Forest of Chambigne Nature Reserve, seen on the aerial photo.
+  'rockview-road-trail',
   // Forest at the edge of Cooperabung and Bago country, seen on the aerial photo.
   'forest-range-road-trail',
   // Forest at Falls Creek and Penrose, seen on the aerial photo.

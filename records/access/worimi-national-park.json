@@ -1,0 +1,29 @@
+{
+  "id": "worimi-national-park",
+  "name": "Worimi National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Worimi National Park",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road and keep trails and gates clear."
+  },
+  "notes": "National Parks says the Worimi Conservation Lands are always open, but may have to close at times due to poor weather or fire danger. Vehicles on the beach need a permit: walkers do not drive on.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/worimi-national-park/visitor-info",
+      "title": "NPWS: Worimi National Park visitor info",
+      "checked": "2026-12-31"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  ]
+}
