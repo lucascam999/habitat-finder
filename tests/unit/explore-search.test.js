@@ -22,6 +22,8 @@ const ids = (q) => searchRegions(index, q).hits.sort((a, b) => a.rank - b.rank).
 
 test('a region is found by name, town, state, suburb, park, walk and words about it', () => {
   for (const q of ['made-up', 'fernvale', 'Queensland', 'qld', 'testville', 'pretend national', 'Mt Test', 'gullies', 'pythons', 'genus python']) assert.equal(ids(q)[0], 'ranges', q);
+  // A plural never matches the start of a longer name: a search for "testvs" is not Testville, as "cairns" is not Cairncross.
+  assert.deepEqual(ids('testvs'), []);
   assert.deepEqual(ids('zzz'), []);
   assert.deepEqual(ids('  '), []);
 });

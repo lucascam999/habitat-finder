@@ -51,10 +51,10 @@ export function buildRegionIndex(regions, found, data) {
   });
 }
 
-/** A typed word against a word of ours: its start, plural or not; the whole word where the text is loose. */
+/** A typed word against a word of ours: its start, or the whole word without a plural s ("cairns" is not Cairncross); the whole word where the text is loose. */
 function wordFits(typed, own, loose) {
   if (loose) return own === typed || own === `${typed}s` || `${own}s` === typed;
-  return own.startsWith(typed) || (typed.length > 3 && typed.endsWith('s') && own.startsWith(typed.slice(0, -1)));
+  return own.startsWith(typed) || (typed.length > 3 && typed.endsWith('s') && own === typed.slice(0, -1));
 }
 
 /** The surest entries holding all of these words, or null. */

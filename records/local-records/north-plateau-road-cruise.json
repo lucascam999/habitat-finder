@@ -1,0 +1,37 @@
+{
+  "id": "north-plateau-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "blue-speckled-forest-skink",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "davies-tree-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-eyed-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sphagnum-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.182&lng=152.336&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
