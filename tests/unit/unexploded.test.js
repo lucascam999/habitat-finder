@@ -15,10 +15,11 @@ test('every walk and drive inside an old army range carries the red warning with
   const bad = [];
   let found = 0;
   for (const r of readJson('data/routes.json').routes) for (const area of areas) {
-    const hit = (ring) => r.options.some((o) => (o.path ?? []).some((p) => inside(p, ring)));
-    if (!hit(area.slight) && !hit(area.high)) continue;
+    const hit = (ring) => ring && r.options.some((o) => (o.path ?? []).some((p) => inside(p, ring)));
+    const spot = spots.get(r.id);
+    if (!hit(area.slight) && !hit(area.high) && !(area.accessId && spot?.accessId === area.accessId)) continue;
     found += 1;
-    const c = spots.get(r.id)?.cautions?.find((x) => x.kind === 'unexploded');
+    const c = spot?.cautions?.find((x) => x.kind === 'unexploded');
     if (!c || c.source.url !== area.source.url) bad.push(`${r.id}: needs an unexploded caution`);
     else if (hit(area.high) && !/highly contaminated/.test(c.where)) bad.push(`${r.id}: enters the highly contaminated area and must say so`);
   }
