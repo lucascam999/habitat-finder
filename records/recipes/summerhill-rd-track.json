@@ -1,90 +1,162 @@
 {
-    "spotId": "summerhill-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Summerhill Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.849341,
-            -36.965076
-          ],
-          [
-            149.848242,
-            -36.964179
-          ],
-          [
-            149.848217,
-            -36.962984
-          ],
-          [
-            149.847207,
-            -36.961841
-          ],
-          [
-            149.846022,
-            -36.960938
-          ],
-          [
-            149.844769,
-            -36.960385
-          ],
-          [
-            149.845904,
-            -36.959557
-          ],
-          [
-            149.847399,
-            -36.9588
-          ],
-          [
-            149.847324,
-            -36.957508
-          ],
-          [
-            149.846371,
-            -36.956423
-          ],
-          [
-            149.845078,
-            -36.95582
-          ],
-          [
-            149.843698,
-            -36.955449
-          ],
-          [
-            149.842117,
-            -36.955271
-          ],
-          [
-            149.840482,
-            -36.955096
-          ],
-          [
-            149.838862,
-            -36.954814
-          ],
-          [
-            149.837523,
-            -36.95455
-          ],
-          [
-            149.836267,
-            -36.954999
-          ],
-          [
-            149.835696,
-            -36.956216
-          ]
+  "spotId": "summerhill-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Summerhill Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.849341,
+          -36.965076
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.848242,
+          -36.964179
+        ],
+        [
+          149.848217,
+          -36.962984
+        ],
+        [
+          149.847207,
+          -36.961841
+        ],
+        [
+          149.846022,
+          -36.960938
+        ],
+        [
+          149.844769,
+          -36.960385
+        ],
+        [
+          149.845904,
+          -36.959557
+        ],
+        [
+          149.847399,
+          -36.9588
+        ],
+        [
+          149.847324,
+          -36.957508
+        ],
+        [
+          149.846371,
+          -36.956423
+        ],
+        [
+          149.845078,
+          -36.95582
+        ],
+        [
+          149.843698,
+          -36.955449
+        ],
+        [
+          149.842117,
+          -36.955271
+        ],
+        [
+          149.840482,
+          -36.955096
+        ],
+        [
+          149.838862,
+          -36.954814
+        ],
+        [
+          149.837523,
+          -36.95455
+        ],
+        [
+          149.836267,
+          -36.954999
+        ],
+        [
+          149.835696,
+          -36.956216
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.84933,
+          -36.96505
+        ],
+        [
+          149.84841,
+          -36.96357
+        ],
+        [
+          149.84726,
+          -36.96197
+        ],
+        [
+          149.84501,
+          -36.96071
+        ],
+        [
+          149.84671,
+          -36.95906
+        ],
+        [
+          149.84729,
+          -36.95738
+        ],
+        [
+          149.84551,
+          -36.95627
+        ],
+        [
+          149.8437,
+          -36.95545
+        ],
+        [
+          149.84145,
+          -36.95522
+        ],
+        [
+          149.83904,
+          -36.9548
+        ],
+        [
+          149.83694,
+          -36.95446
+        ],
+        [
+          149.83586,
+          -36.95596
+        ],
+        [
+          149.83374,
+          -36.95682
+        ],
+        [
+          149.83329,
+          -36.958504
+        ],
+        [
+          149.832334,
+          -36.959443
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,86 +1,166 @@
 {
-    "spotId": "cpt-17-1-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "CPT 17/1 Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.724618,
-            -30.938226
-          ],
-          [
-            152.723591,
-            -30.937154
-          ],
-          [
-            152.723146,
-            -30.935875
-          ],
-          [
-            152.7221,
-            -30.934711
-          ],
-          [
-            152.721456,
-            -30.933454
-          ],
-          [
-            152.720072,
-            -30.933243
-          ],
-          [
-            152.718782,
-            -30.933811
-          ],
-          [
-            152.717226,
-            -30.934501
-          ],
-          [
-            152.716347,
-            -30.935256
-          ],
-          [
-            152.714984,
-            -30.936213
-          ],
-          [
-            152.713997,
-            -30.935633
-          ],
-          [
-            152.713375,
-            -30.934096
-          ],
-          [
-            152.712463,
-            -30.933811
-          ],
-          [
-            152.710714,
-            -30.933811
-          ],
-          [
-            152.709845,
-            -30.932431
-          ],
-          [
-            152.70889,
-            -30.931437
-          ],
-          [
-            152.708461,
-            -30.930305
-          ]
+  "spotId": "cpt-17-1-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "CPT 17/1 Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.724618,
+          -30.938226
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Collombatti State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.723591,
+          -30.937154
+        ],
+        [
+          152.723146,
+          -30.935875
+        ],
+        [
+          152.7221,
+          -30.934711
+        ],
+        [
+          152.721456,
+          -30.933454
+        ],
+        [
+          152.720072,
+          -30.933243
+        ],
+        [
+          152.718782,
+          -30.933811
+        ],
+        [
+          152.717226,
+          -30.934501
+        ],
+        [
+          152.716347,
+          -30.935256
+        ],
+        [
+          152.714984,
+          -30.936213
+        ],
+        [
+          152.713997,
+          -30.935633
+        ],
+        [
+          152.713375,
+          -30.934096
+        ],
+        [
+          152.712463,
+          -30.933811
+        ],
+        [
+          152.710714,
+          -30.933811
+        ],
+        [
+          152.709845,
+          -30.932431
+        ],
+        [
+          152.70889,
+          -30.931437
+        ],
+        [
+          152.708461,
+          -30.930305
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Collombatti State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along CPT 17/1 Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.72462,
+          -30.93823
+        ],
+        [
+          152.7235,
+          -30.93662
+        ],
+        [
+          152.72217,
+          -30.93488
+        ],
+        [
+          152.72054,
+          -30.93342
+        ],
+        [
+          152.71794,
+          -30.93414
+        ],
+        [
+          152.71576,
+          -30.93586
+        ],
+        [
+          152.714,
+          -30.93563
+        ],
+        [
+          152.71329,
+          -30.93391
+        ],
+        [
+          152.71114,
+          -30.93409
+        ],
+        [
+          152.70985,
+          -30.93243
+        ],
+        [
+          152.70845,
+          -30.93082
+        ],
+        [
+          152.70846,
+          -30.93031
+        ],
+        [
+          152.710006,
+          -30.928648
+        ],
+        [
+          152.712044,
+          -30.926982
+        ],
+        [
+          152.713107,
+          -30.925252
+        ],
+        [
+          152.71419,
+          -30.923641
+        ],
+        [
+          152.715306,
+          -30.923016
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Collombatti State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

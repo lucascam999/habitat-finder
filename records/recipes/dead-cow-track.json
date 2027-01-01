@@ -1,74 +1,182 @@
 {
-    "spotId": "dead-cow-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Dead Cow Track",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.561221,
-            -31.692439
-          ],
-          [
-            152.562158,
-            -31.691828
-          ],
-          [
-            152.562507,
-            -31.69034
-          ],
-          [
-            152.560841,
-            -31.688631
-          ],
-          [
-            152.561458,
-            -31.687974
-          ],
-          [
-            152.563555,
-            -31.686371
-          ],
-          [
-            152.561663,
-            -31.684237
-          ],
-          [
-            152.562754,
-            -31.683791
-          ],
-          [
-            152.563869,
-            -31.684745
-          ],
-          [
-            152.56496,
-            -31.684683
-          ],
-          [
-            152.564325,
-            -31.683623
-          ],
-          [
-            152.563937,
-            -31.682354
-          ],
-          [
-            152.562817,
-            -31.681577
-          ],
-          [
-            152.561154,
-            -31.680974
-          ]
+  "spotId": "dead-cow-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Dead Cow Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.561221,
+          -31.692439
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Comboyne State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.562158,
+          -31.691828
+        ],
+        [
+          152.562507,
+          -31.69034
+        ],
+        [
+          152.560841,
+          -31.688631
+        ],
+        [
+          152.561458,
+          -31.687974
+        ],
+        [
+          152.563555,
+          -31.686371
+        ],
+        [
+          152.561663,
+          -31.684237
+        ],
+        [
+          152.562754,
+          -31.683791
+        ],
+        [
+          152.563869,
+          -31.684745
+        ],
+        [
+          152.56496,
+          -31.684683
+        ],
+        [
+          152.564325,
+          -31.683623
+        ],
+        [
+          152.563937,
+          -31.682354
+        ],
+        [
+          152.562817,
+          -31.681577
+        ],
+        [
+          152.561154,
+          -31.680974
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Comboyne State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Isaacs Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.56122,
+          -31.69244
+        ],
+        [
+          152.56244,
+          -31.69077
+        ],
+        [
+          152.56187,
+          -31.68867
+        ],
+        [
+          152.56123,
+          -31.68793
+        ],
+        [
+          152.56322,
+          -31.6873
+        ],
+        [
+          152.56347,
+          -31.68569
+        ],
+        [
+          152.56166,
+          -31.68424
+        ],
+        [
+          152.56359,
+          -31.68418
+        ],
+        [
+          152.56496,
+          -31.68468
+        ],
+        [
+          152.56395,
+          -31.68302
+        ],
+        [
+          152.56282,
+          -31.68158
+        ],
+        [
+          152.56115,
+          -31.68097
+        ],
+        [
+          152.559577,
+          -31.679495
+        ],
+        [
+          152.557494,
+          -31.67819
+        ],
+        [
+          152.555607,
+          -31.677167
+        ],
+        [
+          152.553461,
+          -31.677231
+        ],
+        [
+          152.551562,
+          -31.675916
+        ],
+        [
+          152.549878,
+          -31.674592
+        ],
+        [
+          152.549279,
+          -31.673146
+        ],
+        [
+          152.547142,
+          -31.673217
+        ],
+        [
+          152.544911,
+          -31.673911
+        ],
+        [
+          152.543057,
+          -31.67479
+        ],
+        [
+          152.540962,
+          -31.675737
+        ],
+        [
+          152.54049,
+          -31.675482
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Comboyne State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,66 +1,150 @@
 {
-    "spotId": "burnt-bridge-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Burnt Bridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.836269,
-            -30.789363
-          ],
-          [
-            152.835059,
-            -30.79023
-          ],
-          [
-            152.833723,
-            -30.790981
-          ],
-          [
-            152.830848,
-            -30.794027
-          ],
-          [
-            152.832193,
-            -30.795971
-          ],
-          [
-            152.833749,
-            -30.796642
-          ],
-          [
-            152.835678,
-            -30.798936
-          ],
-          [
-            152.836654,
-            -30.799794
-          ],
-          [
-            152.835943,
-            -30.801
-          ],
-          [
-            152.837377,
-            -30.803486
-          ],
-          [
-            152.83772,
-            -30.804519
-          ],
-          [
-            152.837678,
-            -30.805818
-          ]
+  "spotId": "burnt-bridge-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Burnt Bridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.836269,
+          -30.789363
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.835059,
+          -30.79023
+        ],
+        [
+          152.833723,
+          -30.790981
+        ],
+        [
+          152.830848,
+          -30.794027
+        ],
+        [
+          152.832193,
+          -30.795971
+        ],
+        [
+          152.833749,
+          -30.796642
+        ],
+        [
+          152.835678,
+          -30.798936
+        ],
+        [
+          152.836654,
+          -30.799794
+        ],
+        [
+          152.835943,
+          -30.801
+        ],
+        [
+          152.837377,
+          -30.803486
+        ],
+        [
+          152.83772,
+          -30.804519
+        ],
+        [
+          152.837678,
+          -30.805818
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Burnt Bridge Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.83624,
+          -30.78936
+        ],
+        [
+          152.83465,
+          -30.79078
+        ],
+        [
+          152.83256,
+          -30.79235
+        ],
+        [
+          152.83098,
+          -30.79381
+        ],
+        [
+          152.83219,
+          -30.79597
+        ],
+        [
+          152.8341,
+          -30.79685
+        ],
+        [
+          152.8364,
+          -30.79953
+        ],
+        [
+          152.83596,
+          -30.80122
+        ],
+        [
+          152.83684,
+          -30.80298
+        ],
+        [
+          152.83785,
+          -30.80437
+        ],
+        [
+          152.83768,
+          -30.80582
+        ],
+        [
+          152.838678,
+          -30.807499
+        ],
+        [
+          152.840399,
+          -30.808478
+        ],
+        [
+          152.842773,
+          -30.808286
+        ],
+        [
+          152.844776,
+          -30.808965
+        ],
+        [
+          152.847013,
+          -30.80836
+        ],
+        [
+          152.849318,
+          -30.808748
+        ],
+        [
+          152.849963,
+          -30.808647
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

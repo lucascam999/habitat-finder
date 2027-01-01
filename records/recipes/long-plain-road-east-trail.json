@@ -1,61 +1,160 @@
 {
- "spotId": "long-plain-road-east-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Long Plain Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through swampy ground and creeks, open grassy woodland and wet forest, then back the same way.",
-   "waypoints": [
-    [
-     148.622816,
-     -35.550134
-    ],
-    [
-     148.623312,
-     -35.551348
-    ],
-    [
-     148.624145,
-     -35.552341
-    ],
-    [
-     148.628861,
-     -35.55314
-    ],
-    [
-     148.632852,
-     -35.556266
-    ],
-    [
-     148.633211,
-     -35.557677
-    ],
-    [
-     148.63437,
-     -35.55836
-    ],
-    [
-     148.635922,
-     -35.558735
-    ],
-    [
-     148.637324,
-     -35.559512
-    ],
-    [
-     148.639899,
-     -35.56218
-    ],
-    [
-     148.639655,
-     -35.563597
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "long-plain-road-east-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Long Plain Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks, open grassy woodland and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.622816,
+          -35.550134
+        ],
+        [
+          148.623312,
+          -35.551348
+        ],
+        [
+          148.624145,
+          -35.552341
+        ],
+        [
+          148.628861,
+          -35.55314
+        ],
+        [
+          148.632852,
+          -35.556266
+        ],
+        [
+          148.633211,
+          -35.557677
+        ],
+        [
+          148.63437,
+          -35.55836
+        ],
+        [
+          148.635922,
+          -35.558735
+        ],
+        [
+          148.637324,
+          -35.559512
+        ],
+        [
+          148.639899,
+          -35.56218
+        ],
+        [
+          148.639655,
+          -35.563597
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along McLeods Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.62282,
+          -35.55013
+        ],
+        [
+          148.62399,
+          -35.55213
+        ],
+        [
+          148.626,
+          -35.55294
+        ],
+        [
+          148.62822,
+          -35.55302
+        ],
+        [
+          148.63286,
+          -35.55549
+        ],
+        [
+          148.63287,
+          -35.55732
+        ],
+        [
+          148.63474,
+          -35.55858
+        ],
+        [
+          148.63732,
+          -35.55951
+        ],
+        [
+          148.63861,
+          -35.56081
+        ],
+        [
+          148.6399,
+          -35.56218
+        ],
+        [
+          148.63966,
+          -35.5636
+        ],
+        [
+          148.64179,
+          -35.564418
+        ],
+        [
+          148.643091,
+          -35.566342
+        ],
+        [
+          148.644798,
+          -35.567554
+        ],
+        [
+          148.647122,
+          -35.568354
+        ],
+        [
+          148.649345,
+          -35.568943
+        ],
+        [
+          148.649203,
+          -35.570845
+        ],
+        [
+          148.648652,
+          -35.573273
+        ],
+        [
+          148.646556,
+          -35.574996
+        ],
+        [
+          148.644173,
+          -35.575979
+        ],
+        [
+          148.641725,
+          -35.575772
+        ],
+        [
+          148.640749,
+          -35.575942
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,86 +1,158 @@
 {
-    "spotId": "new-maragle-rd-nurenmerenmong",
-    "options": [
-      {
-        "id": "track",
-        "label": "New Maragle Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.24088,
-            -35.736797
-          ],
-          [
-            148.239655,
-            -35.73543
-          ],
-          [
-            148.238829,
-            -35.734742
-          ],
-          [
-            148.237241,
-            -35.734603
-          ],
-          [
-            148.235374,
-            -35.734367
-          ],
-          [
-            148.234248,
-            -35.734202
-          ],
-          [
-            148.232437,
-            -35.734644
-          ],
-          [
-            148.231289,
-            -35.736002
-          ],
-          [
-            148.230303,
-            -35.736225
-          ],
-          [
-            148.23011,
-            -35.735084
-          ],
-          [
-            148.230346,
-            -35.733368
-          ],
-          [
-            148.230411,
-            -35.732454
-          ],
-          [
-            148.23084,
-            -35.731156
-          ],
-          [
-            148.230518,
-            -35.729388
-          ],
-          [
-            148.230368,
-            -35.728857
-          ],
-          [
-            148.22952,
-            -35.727925
-          ],
-          [
-            148.227793,
-            -35.726845
-          ]
+  "spotId": "new-maragle-rd-nurenmerenmong",
+  "options": [
+    {
+      "id": "track",
+      "label": "New Maragle Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.24088,
+          -35.736797
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.239655,
+          -35.73543
+        ],
+        [
+          148.238829,
+          -35.734742
+        ],
+        [
+          148.237241,
+          -35.734603
+        ],
+        [
+          148.235374,
+          -35.734367
+        ],
+        [
+          148.234248,
+          -35.734202
+        ],
+        [
+          148.232437,
+          -35.734644
+        ],
+        [
+          148.231289,
+          -35.736002
+        ],
+        [
+          148.230303,
+          -35.736225
+        ],
+        [
+          148.23011,
+          -35.735084
+        ],
+        [
+          148.230346,
+          -35.733368
+        ],
+        [
+          148.230411,
+          -35.732454
+        ],
+        [
+          148.23084,
+          -35.731156
+        ],
+        [
+          148.230518,
+          -35.729388
+        ],
+        [
+          148.230368,
+          -35.728857
+        ],
+        [
+          148.22952,
+          -35.727925
+        ],
+        [
+          148.227793,
+          -35.726845
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along New Maragle Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.24088,
+          -35.7368
+        ],
+        [
+          148.23904,
+          -35.73483
+        ],
+        [
+          148.23644,
+          -35.73445
+        ],
+        [
+          148.23456,
+          -35.73418
+        ],
+        [
+          148.23244,
+          -35.73464
+        ],
+        [
+          148.23099,
+          -35.73617
+        ],
+        [
+          148.2303,
+          -35.73417
+        ],
+        [
+          148.23041,
+          -35.73245
+        ],
+        [
+          148.23104,
+          -35.73094
+        ],
+        [
+          148.23037,
+          -35.72886
+        ],
+        [
+          148.22787,
+          -35.72708
+        ],
+        [
+          148.227353,
+          -35.72519
+        ],
+        [
+          148.228726,
+          -35.723448
+        ],
+        [
+          148.230164,
+          -35.722254
+        ],
+        [
+          148.230679,
+          -35.722202
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

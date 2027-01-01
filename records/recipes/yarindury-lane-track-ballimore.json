@@ -1,86 +1,162 @@
 {
-    "spotId": "yarindury-lane-track-ballimore",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Yarindury Lane",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.961582,
-            -32.211419
-          ],
-          [
-            148.960319,
-            -32.211283
-          ],
-          [
-            148.958763,
-            -32.211072
-          ],
-          [
-            148.956928,
-            -32.210977
-          ],
-          [
-            148.95572,
-            -32.21151
-          ],
-          [
-            148.955318,
-            -32.210614
-          ],
-          [
-            148.953593,
-            -32.210377
-          ],
-          [
-            148.951562,
-            -32.210103
-          ],
-          [
-            148.949654,
-            -32.209844
-          ],
-          [
-            148.948074,
-            -32.209639
-          ],
-          [
-            148.94645,
-            -32.20943
-          ],
-          [
-            148.94506,
-            -32.209243
-          ],
-          [
-            148.943485,
-            -32.209016
-          ],
-          [
-            148.942097,
-            -32.208824
-          ],
-          [
-            148.939509,
-            -32.208501
-          ],
-          [
-            148.93914,
-            -32.209973
-          ],
-          [
-            148.939684,
-            -32.210407
-          ]
+  "spotId": "yarindury-lane-track-ballimore",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Yarindury Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.961582,
+          -32.211419
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Yarindury State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.960319,
+          -32.211283
+        ],
+        [
+          148.958763,
+          -32.211072
+        ],
+        [
+          148.956928,
+          -32.210977
+        ],
+        [
+          148.95572,
+          -32.21151
+        ],
+        [
+          148.955318,
+          -32.210614
+        ],
+        [
+          148.953593,
+          -32.210377
+        ],
+        [
+          148.951562,
+          -32.210103
+        ],
+        [
+          148.949654,
+          -32.209844
+        ],
+        [
+          148.948074,
+          -32.209639
+        ],
+        [
+          148.94645,
+          -32.20943
+        ],
+        [
+          148.94506,
+          -32.209243
+        ],
+        [
+          148.943485,
+          -32.209016
+        ],
+        [
+          148.942097,
+          -32.208824
+        ],
+        [
+          148.939509,
+          -32.208501
+        ],
+        [
+          148.93914,
+          -32.209973
+        ],
+        [
+          148.939684,
+          -32.210407
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Yarindury State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Dam Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.96158,
+          -32.21142
+        ],
+        [
+          148.95718,
+          -32.21088
+        ],
+        [
+          148.95551,
+          -32.21075
+        ],
+        [
+          148.93951,
+          -32.2085
+        ],
+        [
+          148.93942,
+          -32.21029
+        ],
+        [
+          148.94135,
+          -32.21197
+        ],
+        [
+          148.942444,
+          -32.213822
+        ],
+        [
+          148.94386,
+          -32.21606
+        ],
+        [
+          148.944397,
+          -32.218111
+        ],
+        [
+          148.944579,
+          -32.220231
+        ],
+        [
+          148.944923,
+          -32.22215
+        ],
+        [
+          148.94471,
+          -32.223994
+        ],
+        [
+          148.942997,
+          -32.22535
+        ],
+        [
+          148.941125,
+          -32.226171
+        ],
+        [
+          148.939349,
+          -32.226611
+        ],
+        [
+          148.940728,
+          -32.227142
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Yarindury State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

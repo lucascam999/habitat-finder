@@ -1,70 +1,166 @@
 {
-    "spotId": "anteater-rd-track-narrabarba",
-    "options": [
-      {
-        "id": "track",
-        "label": "Anteater Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.721916,
-            -37.217836
-          ],
-          [
-            149.723659,
-            -37.21786
-          ],
-          [
-            149.724963,
-            -37.217411
-          ],
-          [
-            149.726325,
-            -37.216958
-          ],
-          [
-            149.727795,
-            -37.214493
-          ],
-          [
-            149.726918,
-            -37.213457
-          ],
-          [
-            149.729995,
-            -37.213697
-          ],
-          [
-            149.731585,
-            -37.21363
-          ],
-          [
-            149.734038,
-            -37.213139
-          ],
-          [
-            149.733471,
-            -37.214252
-          ],
-          [
-            149.734919,
-            -37.215074
-          ],
-          [
-            149.7363,
-            -37.215128
-          ],
-          [
-            149.739632,
-            -37.214431
-          ]
+  "spotId": "anteater-rd-track-narrabarba",
+  "options": [
+    {
+      "id": "track",
+      "label": "Anteater Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.721916,
+          -37.217836
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.723659,
+          -37.21786
+        ],
+        [
+          149.724963,
+          -37.217411
+        ],
+        [
+          149.726325,
+          -37.216958
+        ],
+        [
+          149.727795,
+          -37.214493
+        ],
+        [
+          149.726918,
+          -37.213457
+        ],
+        [
+          149.729995,
+          -37.213697
+        ],
+        [
+          149.731585,
+          -37.21363
+        ],
+        [
+          149.734038,
+          -37.213139
+        ],
+        [
+          149.733471,
+          -37.214252
+        ],
+        [
+          149.734919,
+          -37.215074
+        ],
+        [
+          149.7363,
+          -37.215128
+        ],
+        [
+          149.739632,
+          -37.214431
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Anteater Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.72192,
+          -37.21784
+        ],
+        [
+          149.72434,
+          -37.21745
+        ],
+        [
+          149.72754,
+          -37.21564
+        ],
+        [
+          149.72692,
+          -37.21346
+        ],
+        [
+          149.72912,
+          -37.21372
+        ],
+        [
+          149.73135,
+          -37.21362
+        ],
+        [
+          149.73372,
+          -37.21271
+        ],
+        [
+          149.73339,
+          -37.21409
+        ],
+        [
+          149.73539,
+          -37.21518
+        ],
+        [
+          149.73963,
+          -37.21443
+        ],
+        [
+          149.74344,
+          -37.212904
+        ],
+        [
+          149.746198,
+          -37.212338
+        ],
+        [
+          149.748604,
+          -37.211909
+        ],
+        [
+          149.751364,
+          -37.212152
+        ],
+        [
+          149.753619,
+          -37.211029
+        ],
+        [
+          149.755443,
+          -37.210108
+        ],
+        [
+          149.755904,
+          -37.208765
+        ],
+        [
+          149.757904,
+          -37.208105
+        ],
+        [
+          149.758002,
+          -37.206523
+        ],
+        [
+          149.757114,
+          -37.205376
+        ],
+        [
+          149.755435,
+          -37.205316
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

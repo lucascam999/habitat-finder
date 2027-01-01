@@ -1,82 +1,174 @@
 {
-    "spotId": "snow-gum-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Snow Gum Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.653899,
-            -35.258909
-          ],
-          [
-            148.653368,
-            -35.260275
-          ],
-          [
-            148.652748,
-            -35.261317
-          ],
-          [
-            148.652615,
-            -35.262109
-          ],
-          [
-            148.653329,
-            -35.263128
-          ],
-          [
-            148.654305,
-            -35.264453
-          ],
-          [
-            148.656406,
-            -35.264763
-          ],
-          [
-            148.658356,
-            -35.264731
-          ],
-          [
-            148.659946,
-            -35.265695
-          ],
-          [
-            148.661234,
-            -35.267321
-          ],
-          [
-            148.663028,
-            -35.268307
-          ],
-          [
-            148.664472,
-            -35.269455
-          ],
-          [
-            148.665296,
-            -35.271189
-          ],
-          [
-            148.666184,
-            -35.272318
-          ],
-          [
-            148.667198,
-            -35.273117
-          ],
-          [
-            148.668097,
-            -35.274222
-          ]
+  "spotId": "snow-gum-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Snow Gum Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.653899,
+          -35.258909
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.653368,
+          -35.260275
+        ],
+        [
+          148.652748,
+          -35.261317
+        ],
+        [
+          148.652615,
+          -35.262109
+        ],
+        [
+          148.653329,
+          -35.263128
+        ],
+        [
+          148.654305,
+          -35.264453
+        ],
+        [
+          148.656406,
+          -35.264763
+        ],
+        [
+          148.658356,
+          -35.264731
+        ],
+        [
+          148.659946,
+          -35.265695
+        ],
+        [
+          148.661234,
+          -35.267321
+        ],
+        [
+          148.663028,
+          -35.268307
+        ],
+        [
+          148.664472,
+          -35.269455
+        ],
+        [
+          148.665296,
+          -35.271189
+        ],
+        [
+          148.666184,
+          -35.272318
+        ],
+        [
+          148.667198,
+          -35.273117
+        ],
+        [
+          148.668097,
+          -35.274222
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Black Range Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.6539,
+          -35.25891
+        ],
+        [
+          148.65304,
+          -35.26071
+        ],
+        [
+          148.6543,
+          -35.26445
+        ],
+        [
+          148.65836,
+          -35.26473
+        ],
+        [
+          148.66123,
+          -35.26732
+        ],
+        [
+          148.66303,
+          -35.26831
+        ],
+        [
+          148.6653,
+          -35.27119
+        ],
+        [
+          148.66649,
+          -35.27269
+        ],
+        [
+          148.66834,
+          -35.27371
+        ],
+        [
+          148.6681,
+          -35.27422
+        ],
+        [
+          148.665791,
+          -35.274573
+        ],
+        [
+          148.663119,
+          -35.274433
+        ],
+        [
+          148.660576,
+          -35.275046
+        ],
+        [
+          148.65769,
+          -35.27572
+        ],
+        [
+          148.655641,
+          -35.276727
+        ],
+        [
+          148.654,
+          -35.275667
+        ],
+        [
+          148.652412,
+          -35.273872
+        ],
+        [
+          148.652701,
+          -35.272216
+        ],
+        [
+          148.651307,
+          -35.270412
+        ],
+        [
+          148.648946,
+          -35.267959
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

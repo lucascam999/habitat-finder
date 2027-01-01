@@ -1,0 +1,42 @@
+{
+ "spotId": "park-rd-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Park Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     153.212775,
+     -29.773961
+    ],
+    [
+     153.212982,
+     -29.772734
+    ],
+    [
+     153.213216,
+     -29.771609
+    ],
+    [
+     153.213525,
+     -29.770389
+    ],
+    [
+     153.213176,
+     -29.770065
+    ],
+    [
+     153.212534,
+     -29.770678
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Candole State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

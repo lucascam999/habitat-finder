@@ -1,86 +1,170 @@
 {
-    "spotId": "blow-clear-west-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Blow Clear Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.85292,
-            -33.014148
-          ],
-          [
-            147.852386,
-            -33.012885
-          ],
-          [
-            147.852285,
-            -33.011871
-          ],
-          [
-            147.852075,
-            -33.010101
-          ],
-          [
-            147.851952,
-            -33.008877
-          ],
-          [
-            147.852491,
-            -33.008366
-          ],
-          [
-            147.853686,
-            -33.007523
-          ],
-          [
-            147.854056,
-            -33.006121
-          ],
-          [
-            147.854964,
-            -33.005111
-          ],
-          [
-            147.856289,
-            -33.004428
-          ],
-          [
-            147.856314,
-            -33.002959
-          ],
-          [
-            147.857024,
-            -33.001891
-          ],
-          [
-            147.858037,
-            -33.000999
-          ],
-          [
-            147.859427,
-            -33.000246
-          ],
-          [
-            147.858537,
-            -32.999594
-          ],
-          [
-            147.85766,
-            -32.998964
-          ],
-          [
-            147.85582,
-            -32.997635
-          ]
+  "spotId": "blow-clear-west-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Blow Clear Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.85292,
+          -33.014148
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Blow Clear West State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.852386,
+          -33.012885
+        ],
+        [
+          147.852285,
+          -33.011871
+        ],
+        [
+          147.852075,
+          -33.010101
+        ],
+        [
+          147.851952,
+          -33.008877
+        ],
+        [
+          147.852491,
+          -33.008366
+        ],
+        [
+          147.853686,
+          -33.007523
+        ],
+        [
+          147.854056,
+          -33.006121
+        ],
+        [
+          147.854964,
+          -33.005111
+        ],
+        [
+          147.856289,
+          -33.004428
+        ],
+        [
+          147.856314,
+          -33.002959
+        ],
+        [
+          147.857024,
+          -33.001891
+        ],
+        [
+          147.858037,
+          -33.000999
+        ],
+        [
+          147.859427,
+          -33.000246
+        ],
+        [
+          147.858537,
+          -32.999594
+        ],
+        [
+          147.85766,
+          -32.998964
+        ],
+        [
+          147.85582,
+          -32.997635
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Blow Clear West State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.85292,
+          -33.01415
+        ],
+        [
+          147.85189,
+          -33.00821
+        ],
+        [
+          147.85369,
+          -33.00752
+        ],
+        [
+          147.85496,
+          -33.00511
+        ],
+        [
+          147.85636,
+          -33.00377
+        ],
+        [
+          147.85696,
+          -33.00204
+        ],
+        [
+          147.85819,
+          -33.00072
+        ],
+        [
+          147.85582,
+          -32.99764
+        ],
+        [
+          147.853586,
+          -32.996042
+        ],
+        [
+          147.851955,
+          -32.994852
+        ],
+        [
+          147.849581,
+          -32.993174
+        ],
+        [
+          147.847347,
+          -32.991545
+        ],
+        [
+          147.845724,
+          -32.990357
+        ],
+        [
+          147.843739,
+          -32.988951
+        ],
+        [
+          147.84133,
+          -32.987206
+        ],
+        [
+          147.840314,
+          -32.988922
+        ],
+        [
+          147.839675,
+          -32.992051
+        ],
+        [
+          147.839386,
+          -32.9937
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Blow Clear West State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

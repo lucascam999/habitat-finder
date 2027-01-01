@@ -1,70 +1,174 @@
 {
-    "spotId": "hell-hole-forest-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Hell Hole Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            151.599009,
-            -31.364933
-          ],
-          [
-            151.600986,
-            -31.364171
-          ],
-          [
-            151.602812,
-            -31.363738
-          ],
-          [
-            151.602024,
-            -31.360795
-          ],
-          [
-            151.601404,
-            -31.359285
-          ],
-          [
-            151.603727,
-            -31.359496
-          ],
-          [
-            151.605599,
-            -31.359478
-          ],
-          [
-            151.606361,
-            -31.357609
-          ],
-          [
-            151.60635,
-            -31.355831
-          ],
-          [
-            151.606704,
-            -31.353861
-          ],
-          [
-            151.607401,
-            -31.352024
-          ],
-          [
-            151.607401,
-            -31.350284
-          ],
-          [
-            151.607678,
-            -31.349567
-          ]
+  "spotId": "hell-hole-forest-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Hell Hole Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          151.599009,
+          -31.364933
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Riamukka State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.600986,
+          -31.364171
+        ],
+        [
+          151.602812,
+          -31.363738
+        ],
+        [
+          151.602024,
+          -31.360795
+        ],
+        [
+          151.601404,
+          -31.359285
+        ],
+        [
+          151.603727,
+          -31.359496
+        ],
+        [
+          151.605599,
+          -31.359478
+        ],
+        [
+          151.606361,
+          -31.357609
+        ],
+        [
+          151.60635,
+          -31.355831
+        ],
+        [
+          151.606704,
+          -31.353861
+        ],
+        [
+          151.607401,
+          -31.352024
+        ],
+        [
+          151.607401,
+          -31.350284
+        ],
+        [
+          151.607678,
+          -31.349567
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Riamukka State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along Hell Hole Forest Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.59901,
+          -31.36493
+        ],
+        [
+          151.60099,
+          -31.36417
+        ],
+        [
+          151.60295,
+          -31.36284
+        ],
+        [
+          151.60202,
+          -31.36079
+        ],
+        [
+          151.6016,
+          -31.35922
+        ],
+        [
+          151.60443,
+          -31.35961
+        ],
+        [
+          151.60636,
+          -31.35761
+        ],
+        [
+          151.60641,
+          -31.35543
+        ],
+        [
+          151.60686,
+          -31.35302
+        ],
+        [
+          151.60738,
+          -31.35048
+        ],
+        [
+          151.60768,
+          -31.34957
+        ],
+        [
+          151.60834,
+          -31.347823
+        ],
+        [
+          151.607814,
+          -31.346032
+        ],
+        [
+          151.608595,
+          -31.344321
+        ],
+        [
+          151.610701,
+          -31.343726
+        ],
+        [
+          151.612828,
+          -31.342674
+        ],
+        [
+          151.614928,
+          -31.342371
+        ],
+        [
+          151.616937,
+          -31.343437
+        ],
+        [
+          151.618873,
+          -31.344962
+        ],
+        [
+          151.622022,
+          -31.344442
+        ],
+        [
+          151.624192,
+          -31.343881
+        ],
+        [
+          151.626053,
+          -31.344818
+        ],
+        [
+          151.626641,
+          -31.344786
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Riamukka State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

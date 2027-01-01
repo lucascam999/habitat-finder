@@ -1,78 +1,174 @@
 {
-    "spotId": "rochester-rd-track-kiwarrak",
-    "options": [
-      {
-        "id": "track",
-        "label": "Coates Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.456087,
-            -32.01806
-          ],
-          [
-            152.454758,
-            -32.018442
-          ],
-          [
-            152.45425,
-            -32.020009
-          ],
-          [
-            152.454072,
-            -32.021184
-          ],
-          [
-            152.453399,
-            -32.022716
-          ],
-          [
-            152.452616,
-            -32.023907
-          ],
-          [
-            152.454241,
-            -32.02606
-          ],
-          [
-            152.455142,
-            -32.027388
-          ],
-          [
-            152.454414,
-            -32.028724
-          ],
-          [
-            152.454952,
-            -32.029731
-          ],
-          [
-            152.453136,
-            -32.030052
-          ],
-          [
-            152.452516,
-            -32.031213
-          ],
-          [
-            152.451378,
-            -32.031568
-          ],
-          [
-            152.448256,
-            -32.03009
-          ],
-          [
-            152.446824,
-            -32.029686
-          ]
+  "spotId": "rochester-rd-track-kiwarrak",
+  "options": [
+    {
+      "id": "track",
+      "label": "Coates Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.456087,
+          -32.01806
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.454758,
+          -32.018442
+        ],
+        [
+          152.45425,
+          -32.020009
+        ],
+        [
+          152.454072,
+          -32.021184
+        ],
+        [
+          152.453399,
+          -32.022716
+        ],
+        [
+          152.452616,
+          -32.023907
+        ],
+        [
+          152.454241,
+          -32.02606
+        ],
+        [
+          152.455142,
+          -32.027388
+        ],
+        [
+          152.454414,
+          -32.028724
+        ],
+        [
+          152.454952,
+          -32.029731
+        ],
+        [
+          152.453136,
+          -32.030052
+        ],
+        [
+          152.452516,
+          -32.031213
+        ],
+        [
+          152.451378,
+          -32.031568
+        ],
+        [
+          152.448256,
+          -32.03009
+        ],
+        [
+          152.446824,
+          -32.029686
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Coates Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.45609,
+          -32.01806
+        ],
+        [
+          152.4544,
+          -32.01979
+        ],
+        [
+          152.45325,
+          -32.0231
+        ],
+        [
+          152.45424,
+          -32.02606
+        ],
+        [
+          152.45501,
+          -32.02775
+        ],
+        [
+          152.45495,
+          -32.02973
+        ],
+        [
+          152.45258,
+          -32.0309
+        ],
+        [
+          152.45089,
+          -32.03138
+        ],
+        [
+          152.44826,
+          -32.03009
+        ],
+        [
+          152.44682,
+          -32.02969
+        ],
+        [
+          152.444873,
+          -32.028501
+        ],
+        [
+          152.442796,
+          -32.027371
+        ],
+        [
+          152.440588,
+          -32.025947
+        ],
+        [
+          152.438255,
+          -32.025871
+        ],
+        [
+          152.436116,
+          -32.026116
+        ],
+        [
+          152.431587,
+          -32.024741
+        ],
+        [
+          152.42942,
+          -32.024841
+        ],
+        [
+          152.427156,
+          -32.025264
+        ],
+        [
+          152.425091,
+          -32.025802
+        ],
+        [
+          152.422554,
+          -32.025292
+        ],
+        [
+          152.422078,
+          -32.026019
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,78 +1,174 @@
 {
-    "spotId": "fiery-rang-trail-goobarragandra",
-    "options": [
-      {
-        "id": "track",
-        "label": "Fiery Rang Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.625484,
-            -35.354683
-          ],
-          [
-            148.627727,
-            -35.357395
-          ],
-          [
-            148.629184,
-            -35.358116
-          ],
-          [
-            148.631008,
-            -35.357819
-          ],
-          [
-            148.632512,
-            -35.358148
-          ],
-          [
-            148.633606,
-            -35.359145
-          ],
-          [
-            148.632531,
-            -35.359936
-          ],
-          [
-            148.632855,
-            -35.361315
-          ],
-          [
-            148.633658,
-            -35.362648
-          ],
-          [
-            148.633706,
-            -35.36432
-          ],
-          [
-            148.634076,
-            -35.365687
-          ],
-          [
-            148.635042,
-            -35.366258
-          ],
-          [
-            148.636439,
-            -35.366288
-          ],
-          [
-            148.638271,
-            -35.366325
-          ],
-          [
-            148.639864,
-            -35.36612
-          ]
+  "spotId": "fiery-rang-trail-goobarragandra",
+  "options": [
+    {
+      "id": "track",
+      "label": "Fiery Rang Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.625484,
+          -35.354683
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.627727,
+          -35.357395
+        ],
+        [
+          148.629184,
+          -35.358116
+        ],
+        [
+          148.631008,
+          -35.357819
+        ],
+        [
+          148.632512,
+          -35.358148
+        ],
+        [
+          148.633606,
+          -35.359145
+        ],
+        [
+          148.632531,
+          -35.359936
+        ],
+        [
+          148.632855,
+          -35.361315
+        ],
+        [
+          148.633658,
+          -35.362648
+        ],
+        [
+          148.633706,
+          -35.36432
+        ],
+        [
+          148.634076,
+          -35.365687
+        ],
+        [
+          148.635042,
+          -35.366258
+        ],
+        [
+          148.636439,
+          -35.366288
+        ],
+        [
+          148.638271,
+          -35.366325
+        ],
+        [
+          148.639864,
+          -35.36612
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Fiery Rang Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.62548,
+          -35.35468
+        ],
+        [
+          148.62773,
+          -35.35739
+        ],
+        [
+          148.63101,
+          -35.35782
+        ],
+        [
+          148.63356,
+          -35.35878
+        ],
+        [
+          148.63286,
+          -35.36131
+        ],
+        [
+          148.63373,
+          -35.36367
+        ],
+        [
+          148.63408,
+          -35.36569
+        ],
+        [
+          148.63748,
+          -35.36627
+        ],
+        [
+          148.63961,
+          -35.36612
+        ],
+        [
+          148.642316,
+          -35.366538
+        ],
+        [
+          148.643812,
+          -35.368211
+        ],
+        [
+          148.644003,
+          -35.370136
+        ],
+        [
+          148.644191,
+          -35.371911
+        ],
+        [
+          148.642257,
+          -35.372996
+        ],
+        [
+          148.642259,
+          -35.374683
+        ],
+        [
+          148.64462,
+          -35.374846
+        ],
+        [
+          148.646277,
+          -35.376165
+        ],
+        [
+          148.647699,
+          -35.376478
+        ],
+        [
+          148.648826,
+          -35.377727
+        ],
+        [
+          148.647549,
+          -35.379389
+        ],
+        [
+          148.646219,
+          -35.380745
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

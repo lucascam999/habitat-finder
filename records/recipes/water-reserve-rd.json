@@ -1,70 +1,142 @@
 {
-    "spotId": "water-reserve-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Water Reserve Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.156982,
-            -30.869867
-          ],
-          [
-            149.158378,
-            -30.869276
-          ],
-          [
-            149.162675,
-            -30.865146
-          ],
-          [
-            149.164268,
-            -30.864837
-          ],
-          [
-            149.166618,
-            -30.866693
-          ],
-          [
-            149.167691,
-            -30.867849
-          ],
-          [
-            149.169048,
-            -30.868318
-          ],
-          [
-            149.17069,
-            -30.867973
-          ],
-          [
-            149.172293,
-            -30.868493
-          ],
-          [
-            149.173962,
-            -30.868866
-          ],
-          [
-            149.175458,
-            -30.86894
-          ],
-          [
-            149.176843,
-            -30.869087
-          ],
-          [
-            149.178243,
-            -30.869852
-          ]
+  "spotId": "water-reserve-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Water Reserve Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.156982,
+          -30.869867
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.158378,
+          -30.869276
+        ],
+        [
+          149.162675,
+          -30.865146
+        ],
+        [
+          149.164268,
+          -30.864837
+        ],
+        [
+          149.166618,
+          -30.866693
+        ],
+        [
+          149.167691,
+          -30.867849
+        ],
+        [
+          149.169048,
+          -30.868318
+        ],
+        [
+          149.17069,
+          -30.867973
+        ],
+        [
+          149.172293,
+          -30.868493
+        ],
+        [
+          149.173962,
+          -30.868866
+        ],
+        [
+          149.175458,
+          -30.86894
+        ],
+        [
+          149.176843,
+          -30.869087
+        ],
+        [
+          149.178243,
+          -30.869852
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Water Reserve Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.15698,
+          -30.86987
+        ],
+        [
+          149.16018,
+          -30.8674
+        ],
+        [
+          149.16268,
+          -30.86515
+        ],
+        [
+          149.16618,
+          -30.8664
+        ],
+        [
+          149.16769,
+          -30.86785
+        ],
+        [
+          149.17032,
+          -30.86794
+        ],
+        [
+          149.17347,
+          -30.86881
+        ],
+        [
+          149.17684,
+          -30.86909
+        ],
+        [
+          149.17824,
+          -30.86985
+        ],
+        [
+          149.177948,
+          -30.872011
+        ],
+        [
+          149.178173,
+          -30.873848
+        ],
+        [
+          149.180378,
+          -30.873862
+        ],
+        [
+          149.182454,
+          -30.874415
+        ],
+        [
+          149.184608,
+          -30.874866
+        ],
+        [
+          149.200226,
+          -30.876984
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Baradine State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

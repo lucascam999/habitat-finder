@@ -1,82 +1,158 @@
 {
-    "spotId": "currajong-lane-track-rannock",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Currajong Lane",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.333907,
-            -34.585563
-          ],
-          [
-            147.333794,
-            -34.585771
-          ],
-          [
-            147.33279,
-            -34.591059
-          ],
-          [
-            147.332615,
-            -34.592153
-          ],
-          [
-            147.332438,
-            -34.593136
-          ],
-          [
-            147.332098,
-            -34.594746
-          ],
-          [
-            147.330764,
-            -34.59465
-          ],
-          [
-            147.329101,
-            -34.594324
-          ],
-          [
-            147.32769,
-            -34.594262
-          ],
-          [
-            147.326293,
-            -34.593643
-          ],
-          [
-            147.324648,
-            -34.593263
-          ],
-          [
-            147.323415,
-            -34.593514
-          ],
-          [
-            147.321964,
-            -34.593185
-          ],
-          [
-            147.320558,
-            -34.593323
-          ],
-          [
-            147.31911,
-            -34.59329
-          ],
-          [
-            147.317417,
-            -34.593103
-          ]
+  "spotId": "currajong-lane-track-rannock",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Currajong Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.333907,
+          -34.585563
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Currajong State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.333794,
+          -34.585771
+        ],
+        [
+          147.33279,
+          -34.591059
+        ],
+        [
+          147.332615,
+          -34.592153
+        ],
+        [
+          147.332438,
+          -34.593136
+        ],
+        [
+          147.332098,
+          -34.594746
+        ],
+        [
+          147.330764,
+          -34.59465
+        ],
+        [
+          147.329101,
+          -34.594324
+        ],
+        [
+          147.32769,
+          -34.594262
+        ],
+        [
+          147.326293,
+          -34.593643
+        ],
+        [
+          147.324648,
+          -34.593263
+        ],
+        [
+          147.323415,
+          -34.593514
+        ],
+        [
+          147.321964,
+          -34.593185
+        ],
+        [
+          147.320558,
+          -34.593323
+        ],
+        [
+          147.31911,
+          -34.59329
+        ],
+        [
+          147.317417,
+          -34.593103
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Currajong State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.33391,
+          -34.58556
+        ],
+        [
+          147.33244,
+          -34.59314
+        ],
+        [
+          147.33196,
+          -34.59488
+        ],
+        [
+          147.32985,
+          -34.59435
+        ],
+        [
+          147.32769,
+          -34.59426
+        ],
+        [
+          147.32542,
+          -34.59333
+        ],
+        [
+          147.32196,
+          -34.59318
+        ],
+        [
+          147.31996,
+          -34.59338
+        ],
+        [
+          147.31742,
+          -34.5931
+        ],
+        [
+          147.315092,
+          -34.592791
+        ],
+        [
+          147.311495,
+          -34.592321
+        ],
+        [
+          147.308582,
+          -34.591935
+        ],
+        [
+          147.308657,
+          -34.589821
+        ],
+        [
+          147.309009,
+          -34.588048
+        ],
+        [
+          147.309462,
+          -34.585613
+        ],
+        [
+          147.309824,
+          -34.58359
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Currajong State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,62 +1,134 @@
 {
-    "spotId": "maras-creek-rd-track-allgomera",
-    "options": [
-      {
-        "id": "track",
-        "label": "Ingalba Range Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.840397,
-            -30.791191
-          ],
-          [
-            152.839292,
-            -30.791885
-          ],
-          [
-            152.836567,
-            -30.79206
-          ],
-          [
-            152.832801,
-            -30.791456
-          ],
-          [
-            152.832211,
-            -30.792714
-          ],
-          [
-            152.830982,
-            -30.793806
-          ],
-          [
-            152.830194,
-            -30.794981
-          ],
-          [
-            152.828456,
-            -30.795161
-          ],
-          [
-            152.823869,
-            -30.795433
-          ],
-          [
-            152.821219,
-            -30.794014
-          ],
-          [
-            152.819958,
-            -30.793004
-          ]
+  "spotId": "maras-creek-rd-track-allgomera",
+  "options": [
+    {
+      "id": "track",
+      "label": "Ingalba Range Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.840397,
+          -30.791191
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.839292,
+          -30.791885
+        ],
+        [
+          152.836567,
+          -30.79206
+        ],
+        [
+          152.832801,
+          -30.791456
+        ],
+        [
+          152.832211,
+          -30.792714
+        ],
+        [
+          152.830982,
+          -30.793806
+        ],
+        [
+          152.830194,
+          -30.794981
+        ],
+        [
+          152.828456,
+          -30.795161
+        ],
+        [
+          152.823869,
+          -30.795433
+        ],
+        [
+          152.821219,
+          -30.794014
+        ],
+        [
+          152.819958,
+          -30.793004
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Ingalba Range Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.8404,
+          -30.79119
+        ],
+        [
+          152.83892,
+          -30.79233
+        ],
+        [
+          152.8368,
+          -30.79249
+        ],
+        [
+          152.83523,
+          -30.79091
+        ],
+        [
+          152.83307,
+          -30.79114
+        ],
+        [
+          152.83098,
+          -30.79381
+        ],
+        [
+          152.82912,
+          -30.79498
+        ],
+        [
+          152.82631,
+          -30.79492
+        ],
+        [
+          152.82369,
+          -30.79541
+        ],
+        [
+          152.82174,
+          -30.79444
+        ],
+        [
+          152.81996,
+          -30.793
+        ],
+        [
+          152.818032,
+          -30.793811
+        ],
+        [
+          152.8163,
+          -30.794977
+        ],
+        [
+          152.814272,
+          -30.795327
+        ],
+        [
+          152.813392,
+          -30.795166
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

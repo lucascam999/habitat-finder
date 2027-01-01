@@ -1,86 +1,162 @@
 {
-    "spotId": "loop-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Loop Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.613802,
-            -31.807429
-          ],
-          [
-            152.6152,
-            -31.807143
-          ],
-          [
-            152.616563,
-            -31.806345
-          ],
-          [
-            152.617832,
-            -31.806984
-          ],
-          [
-            152.619336,
-            -31.807623
-          ],
-          [
-            152.620097,
-            -31.806503
-          ],
-          [
-            152.62176,
-            -31.806763
-          ],
-          [
-            152.623179,
-            -31.807252
-          ],
-          [
-            152.624582,
-            -31.807984
-          ],
-          [
-            152.625806,
-            -31.808555
-          ],
-          [
-            152.627654,
-            -31.809162
-          ],
-          [
-            152.628994,
-            -31.809289
-          ],
-          [
-            152.630641,
-            -31.809116
-          ],
-          [
-            152.631842,
-            -31.808049
-          ],
-          [
-            152.632057,
-            -31.806699
-          ],
-          [
-            152.632014,
-            -31.805477
-          ],
-          [
-            152.632636,
-            -31.804055
-          ]
+  "spotId": "loop-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Loop Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.613802,
+          -31.807429
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.6152,
+          -31.807143
+        ],
+        [
+          152.616563,
+          -31.806345
+        ],
+        [
+          152.617832,
+          -31.806984
+        ],
+        [
+          152.619336,
+          -31.807623
+        ],
+        [
+          152.620097,
+          -31.806503
+        ],
+        [
+          152.62176,
+          -31.806763
+        ],
+        [
+          152.623179,
+          -31.807252
+        ],
+        [
+          152.624582,
+          -31.807984
+        ],
+        [
+          152.625806,
+          -31.808555
+        ],
+        [
+          152.627654,
+          -31.809162
+        ],
+        [
+          152.628994,
+          -31.809289
+        ],
+        [
+          152.630641,
+          -31.809116
+        ],
+        [
+          152.631842,
+          -31.808049
+        ],
+        [
+          152.632057,
+          -31.806699
+        ],
+        [
+          152.632014,
+          -31.805477
+        ],
+        [
+          152.632636,
+          -31.804055
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Loop Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.6138,
+          -31.80743
+        ],
+        [
+          152.61604,
+          -31.80629
+        ],
+        [
+          152.6182,
+          -31.80714
+        ],
+        [
+          152.61988,
+          -31.80714
+        ],
+        [
+          152.62207,
+          -31.80689
+        ],
+        [
+          152.62477,
+          -31.8081
+        ],
+        [
+          152.62717,
+          -31.80905
+        ],
+        [
+          152.62947,
+          -31.80932
+        ],
+        [
+          152.63161,
+          -31.80841
+        ],
+        [
+          152.63197,
+          -31.80619
+        ],
+        [
+          152.63264,
+          -31.80406
+        ],
+        [
+          152.633902,
+          -31.802487
+        ],
+        [
+          152.633022,
+          -31.800681
+        ],
+        [
+          152.630705,
+          -31.800225
+        ],
+        [
+          152.628044,
+          -31.799715
+        ],
+        [
+          152.626607,
+          -31.799569
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Coopernook State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,53 +1,153 @@
 {
- "spotId": "camerons-road-werrikimbe",
- "options": [
-  {
-   "id": "track",
-   "label": "Camerons Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.384391,
-     -31.196653
-    ],
-    [
-     152.384366,
-     -31.199319
-    ],
-    [
-     152.383293,
-     -31.200393
-    ],
-    [
-     152.380729,
-     -31.206711
-    ],
-    [
-     152.377575,
-     -31.206784
-    ],
-    [
-     152.377682,
-     -31.207904
-    ],
-    [
-     152.375987,
-     -31.210473
-    ],
-    [
-     152.375429,
-     -31.212804
-    ],
-    [
-     152.374077,
-     -31.213446
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "camerons-road-werrikimbe",
+  "options": [
+    {
+      "id": "track",
+      "label": "Camerons Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.384391,
+          -31.196653
+        ],
+        [
+          152.384366,
+          -31.199319
+        ],
+        [
+          152.383293,
+          -31.200393
+        ],
+        [
+          152.380729,
+          -31.206711
+        ],
+        [
+          152.377575,
+          -31.206784
+        ],
+        [
+          152.377682,
+          -31.207904
+        ],
+        [
+          152.375987,
+          -31.210473
+        ],
+        [
+          152.375429,
+          -31.212804
+        ],
+        [
+          152.374077,
+          -31.213446
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Camerons Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.384391,
+          -31.196653
+        ],
+        [
+          152.384216,
+          -31.198521
+        ],
+        [
+          152.383508,
+          -31.200163
+        ],
+        [
+          152.382746,
+          -31.201976
+        ],
+        [
+          152.381738,
+          -31.204435
+        ],
+        [
+          152.380987,
+          -31.206454
+        ],
+        [
+          152.377875,
+          -31.206582
+        ],
+        [
+          152.377532,
+          -31.208326
+        ],
+        [
+          152.376502,
+          -31.210014
+        ],
+        [
+          152.375879,
+          -31.21196
+        ],
+        [
+          152.374249,
+          -31.213153
+        ],
+        [
+          152.374056,
+          -31.21563
+        ],
+        [
+          152.372554,
+          -31.216768
+        ],
+        [
+          152.370451,
+          -31.217777
+        ],
+        [
+          152.369292,
+          -31.219759
+        ],
+        [
+          152.367554,
+          -31.221521
+        ],
+        [
+          152.365494,
+          -31.221869
+        ],
+        [
+          152.364013,
+          -31.223154
+        ],
+        [
+          152.363842,
+          -31.225521
+        ],
+        [
+          152.363295,
+          -31.227241
+        ],
+        [
+          152.363617,
+          -31.229158
+        ],
+        [
+          152.36396,
+          -31.231117
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground C1, National Parks."
+    }
+  ],
+  "noBestHabitat": true
 }

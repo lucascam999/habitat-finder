@@ -1,82 +1,158 @@
 {
-    "spotId": "reedy-creek-rd-track-narooma",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Reedy Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.971032,
-            -36.239136
-          ],
-          [
-            149.97037,
-            -36.238395
-          ],
-          [
-            149.969082,
-            -36.237575
-          ],
-          [
-            149.967819,
-            -36.238242
-          ],
-          [
-            149.966229,
-            -36.238396
-          ],
-          [
-            149.96626,
-            -36.239588
-          ],
-          [
-            149.964831,
-            -36.240254
-          ],
-          [
-            149.963222,
-            -36.240672
-          ],
-          [
-            149.960449,
-            -36.241611
-          ],
-          [
-            149.958921,
-            -36.241169
-          ],
-          [
-            149.957331,
-            -36.241084
-          ],
-          [
-            149.955852,
-            -36.241228
-          ],
-          [
-            149.954441,
-            -36.240538
-          ],
-          [
-            149.951878,
-            -36.239032
-          ],
-          [
-            149.95075,
-            -36.237968
-          ],
-          [
-            149.949518,
-            -36.237118
-          ]
+  "spotId": "reedy-creek-rd-track-narooma",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Reedy Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.971032,
+          -36.239136
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.97037,
+          -36.238395
+        ],
+        [
+          149.969082,
+          -36.237575
+        ],
+        [
+          149.967819,
+          -36.238242
+        ],
+        [
+          149.966229,
+          -36.238396
+        ],
+        [
+          149.96626,
+          -36.239588
+        ],
+        [
+          149.964831,
+          -36.240254
+        ],
+        [
+          149.963222,
+          -36.240672
+        ],
+        [
+          149.960449,
+          -36.241611
+        ],
+        [
+          149.958921,
+          -36.241169
+        ],
+        [
+          149.957331,
+          -36.241084
+        ],
+        [
+          149.955852,
+          -36.241228
+        ],
+        [
+          149.954441,
+          -36.240538
+        ],
+        [
+          149.951878,
+          -36.239032
+        ],
+        [
+          149.95075,
+          -36.237968
+        ],
+        [
+          149.949518,
+          -36.237118
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.97103,
+          -36.23914
+        ],
+        [
+          149.96979,
+          -36.23752
+        ],
+        [
+          149.96649,
+          -36.23824
+        ],
+        [
+          149.9656,
+          -36.24
+        ],
+        [
+          149.96286,
+          -36.2408
+        ],
+        [
+          149.96094,
+          -36.24162
+        ],
+        [
+          149.95863,
+          -36.24101
+        ],
+        [
+          149.95606,
+          -36.24127
+        ],
+        [
+          149.95344,
+          -36.24003
+        ],
+        [
+          149.95133,
+          -36.23864
+        ],
+        [
+          149.94952,
+          -36.23712
+        ],
+        [
+          149.948415,
+          -36.236253
+        ],
+        [
+          149.94639,
+          -36.237035
+        ],
+        [
+          149.944154,
+          -36.236653
+        ],
+        [
+          149.942221,
+          -36.237812
+        ],
+        [
+          149.941315,
+          -36.238109
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

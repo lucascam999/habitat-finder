@@ -1,86 +1,154 @@
 {
-    "spotId": "doona-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Walhallow Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.397352,
-            -31.376107
-          ],
-          [
-            150.397779,
-            -31.377563
-          ],
-          [
-            150.397824,
-            -31.378408
-          ],
-          [
-            150.396703,
-            -31.379574
-          ],
-          [
-            150.396371,
-            -31.381199
-          ],
-          [
-            150.395357,
-            -31.381605
-          ],
-          [
-            150.393868,
-            -31.381403
-          ],
-          [
-            150.392135,
-            -31.381167
-          ],
-          [
-            150.39047,
-            -31.380948
-          ],
-          [
-            150.388726,
-            -31.3807
-          ],
-          [
-            150.386825,
-            -31.380421
-          ],
-          [
-            150.385423,
-            -31.380223
-          ],
-          [
-            150.383721,
-            -31.379981
-          ],
-          [
-            150.382686,
-            -31.379823
-          ],
-          [
-            150.380621,
-            -31.379513
-          ],
-          [
-            150.379489,
-            -31.379773
-          ],
-          [
-            150.37918,
-            -31.381316
-          ]
+  "spotId": "doona-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Walhallow Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.397352,
+          -31.376107
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Doona State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.397779,
+          -31.377563
+        ],
+        [
+          150.397824,
+          -31.378408
+        ],
+        [
+          150.396703,
+          -31.379574
+        ],
+        [
+          150.396371,
+          -31.381199
+        ],
+        [
+          150.395357,
+          -31.381605
+        ],
+        [
+          150.393868,
+          -31.381403
+        ],
+        [
+          150.392135,
+          -31.381167
+        ],
+        [
+          150.39047,
+          -31.380948
+        ],
+        [
+          150.388726,
+          -31.3807
+        ],
+        [
+          150.386825,
+          -31.380421
+        ],
+        [
+          150.385423,
+          -31.380223
+        ],
+        [
+          150.383721,
+          -31.379981
+        ],
+        [
+          150.382686,
+          -31.379823
+        ],
+        [
+          150.380621,
+          -31.379513
+        ],
+        [
+          150.379489,
+          -31.379773
+        ],
+        [
+          150.37918,
+          -31.381316
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Doona State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.39735,
+          -31.37611
+        ],
+        [
+          150.39797,
+          -31.37785
+        ],
+        [
+          150.3967,
+          -31.37957
+        ],
+        [
+          150.39629,
+          -31.38135
+        ],
+        [
+          150.39047,
+          -31.38095
+        ],
+        [
+          150.37994,
+          -31.37944
+        ],
+        [
+          150.37918,
+          -31.38132
+        ],
+        [
+          150.378807,
+          -31.383187
+        ],
+        [
+          150.380302,
+          -31.384549
+        ],
+        [
+          150.381873,
+          -31.38541
+        ],
+        [
+          150.383987,
+          -31.385807
+        ],
+        [
+          150.383834,
+          -31.387931
+        ],
+        [
+          150.383483,
+          -31.389868
+        ],
+        [
+          150.38315,
+          -31.391538
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Doona State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

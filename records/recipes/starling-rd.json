@@ -1,74 +1,154 @@
 {
-    "spotId": "starling-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Starling Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.659108,
-            -30.889137
-          ],
-          [
-            152.658834,
-            -30.887844
-          ],
-          [
-            152.658265,
-            -30.88673
-          ],
-          [
-            152.660411,
-            -30.884985
-          ],
-          [
-            152.66099,
-            -30.884193
-          ],
-          [
-            152.661012,
-            -30.882867
-          ],
-          [
-            152.661715,
-            -30.881786
-          ],
-          [
-            152.662305,
-            -30.880648
-          ],
-          [
-            152.662562,
-            -30.879553
-          ],
-          [
-            152.662951,
-            -30.878399
-          ],
-          [
-            152.663243,
-            -30.877154
-          ],
-          [
-            152.66378,
-            -30.875773
-          ],
-          [
-            152.664539,
-            -30.872036
-          ],
-          [
-            152.663852,
-            -30.871042
-          ]
+  "spotId": "starling-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Starling Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.659108,
+          -30.889137
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Collombatti State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.658834,
+          -30.887844
+        ],
+        [
+          152.658265,
+          -30.88673
+        ],
+        [
+          152.660411,
+          -30.884985
+        ],
+        [
+          152.66099,
+          -30.884193
+        ],
+        [
+          152.661012,
+          -30.882867
+        ],
+        [
+          152.661715,
+          -30.881786
+        ],
+        [
+          152.662305,
+          -30.880648
+        ],
+        [
+          152.662562,
+          -30.879553
+        ],
+        [
+          152.662951,
+          -30.878399
+        ],
+        [
+          152.663243,
+          -30.877154
+        ],
+        [
+          152.66378,
+          -30.875773
+        ],
+        [
+          152.664539,
+          -30.872036
+        ],
+        [
+          152.663852,
+          -30.871042
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Collombatti State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Duck Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.65911,
+          -30.88914
+        ],
+        [
+          152.65867,
+          -30.8874
+        ],
+        [
+          152.66018,
+          -30.88701
+        ],
+        [
+          152.66051,
+          -30.88522
+        ],
+        [
+          152.66119,
+          -30.88389
+        ],
+        [
+          152.66139,
+          -30.88217
+        ],
+        [
+          152.66266,
+          -30.87991
+        ],
+        [
+          152.66314,
+          -30.87759
+        ],
+        [
+          152.66378,
+          -30.87577
+        ],
+        [
+          152.66458,
+          -30.87363
+        ],
+        [
+          152.6645,
+          -30.87165
+        ],
+        [
+          152.66385,
+          -30.87104
+        ],
+        [
+          152.664893,
+          -30.870185
+        ],
+        [
+          152.667071,
+          -30.86966
+        ],
+        [
+          152.66868,
+          -30.868224
+        ],
+        [
+          152.670107,
+          -30.866824
+        ],
+        [
+          152.669764,
+          -30.86501
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Collombatti State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

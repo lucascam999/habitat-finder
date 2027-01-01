@@ -1,65 +1,100 @@
 {
-    "spotId": "camp-rd-biddon",
-    "options": [
-      {
-        "id": "track",
-        "label": "Camp Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.835565,
-            -31.616004
-          ],
-          [
-            148.835823,
-            -31.614098
-          ],
-          [
-            148.835848,
-            -31.613931
-          ],
-          [
-            148.836057,
-            -31.612636
-          ],
-          [
-            148.836409,
-            -31.610463
-          ],
-          [
-            148.836671,
-            -31.608842
-          ],
-          [
-            148.83695,
-            -31.607073
-          ],
-          [
-            148.837251,
-            -31.605088
-          ],
-          [
-            148.83765,
-            -31.602507
-          ],
-          [
-            148.837825,
-            -31.601353
-          ],
-          [
-            148.83529,
-            -31.600968
-          ],
-          [
-            148.830049,
-            -31.600145
-          ]
+  "spotId": "camp-rd-biddon",
+  "options": [
+    {
+      "id": "track",
+      "label": "Camp Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.835565,
+          -31.616004
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.835823,
+          -31.614098
+        ],
+        [
+          148.835848,
+          -31.613931
+        ],
+        [
+          148.836057,
+          -31.612636
+        ],
+        [
+          148.836409,
+          -31.610463
+        ],
+        [
+          148.836671,
+          -31.608842
+        ],
+        [
+          148.83695,
+          -31.607073
+        ],
+        [
+          148.837251,
+          -31.605088
+        ],
+        [
+          148.83765,
+          -31.602507
+        ],
+        [
+          148.837825,
+          -31.601353
+        ],
+        [
+          148.83529,
+          -31.600968
+        ],
+        [
+          148.830049,
+          -31.600145
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Midd Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.83557,
+          -31.616
+        ],
+        [
+          148.83585,
+          -31.61394
+        ],
+        [
+          148.83783,
+          -31.60135
+        ],
+        [
+          148.83005,
+          -31.60015
+        ],
+        [
+          148.824804,
+          -31.599327
+        ],
+        [
+          148.823762,
+          -31.599176
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

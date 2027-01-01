@@ -1,0 +1,38 @@
+{
+ "spotId": "calamia-bush-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off Coast Range Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     153.165231,
+     -29.823509
+    ],
+    [
+     153.164785,
+     -29.823161
+    ],
+    [
+     153.164064,
+     -29.821915
+    ],
+    [
+     153.163328,
+     -29.820884
+    ],
+    [
+     153.16297,
+     -29.820386
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Newfoundland State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

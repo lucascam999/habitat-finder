@@ -1,70 +1,134 @@
 {
-    "spotId": "weeks-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Weeks Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.374953,
-            -31.987689
-          ],
-          [
-            152.376141,
-            -31.98693
-          ],
-          [
-            152.376739,
-            -31.985647
-          ],
-          [
-            152.376788,
-            -31.984337
-          ],
-          [
-            152.376922,
-            -31.97884
-          ],
-          [
-            152.378196,
-            -31.978164
-          ],
-          [
-            152.379357,
-            -31.977423
-          ],
-          [
-            152.380535,
-            -31.976749
-          ],
-          [
-            152.381304,
-            -31.977791
-          ],
-          [
-            152.382721,
-            -31.97879
-          ],
-          [
-            152.384083,
-            -31.979059
-          ],
-          [
-            152.385204,
-            -31.979468
-          ],
-          [
-            152.386411,
-            -31.976838
-          ]
+  "spotId": "weeks-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Weeks Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.374953,
+          -31.987689
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.376141,
+          -31.98693
+        ],
+        [
+          152.376739,
+          -31.985647
+        ],
+        [
+          152.376788,
+          -31.984337
+        ],
+        [
+          152.376922,
+          -31.97884
+        ],
+        [
+          152.378196,
+          -31.978164
+        ],
+        [
+          152.379357,
+          -31.977423
+        ],
+        [
+          152.380535,
+          -31.976749
+        ],
+        [
+          152.381304,
+          -31.977791
+        ],
+        [
+          152.382721,
+          -31.97879
+        ],
+        [
+          152.384083,
+          -31.979059
+        ],
+        [
+          152.385204,
+          -31.979468
+        ],
+        [
+          152.386411,
+          -31.976838
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Wynters Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.37495,
+          -31.98769
+        ],
+        [
+          152.37695,
+          -31.98522
+        ],
+        [
+          152.37625,
+          -31.98264
+        ],
+        [
+          152.37692,
+          -31.97884
+        ],
+        [
+          152.37873,
+          -31.97799
+        ],
+        [
+          152.38039,
+          -31.97666
+        ],
+        [
+          152.38201,
+          -31.97857
+        ],
+        [
+          152.38408,
+          -31.97906
+        ],
+        [
+          152.38576,
+          -31.97835
+        ],
+        [
+          152.38641,
+          -31.97684
+        ],
+        [
+          152.388117,
+          -31.975746
+        ],
+        [
+          152.390209,
+          -31.975361
+        ],
+        [
+          152.391003,
+          -31.974968
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

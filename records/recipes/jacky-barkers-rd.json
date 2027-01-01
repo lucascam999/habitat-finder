@@ -1,86 +1,158 @@
 {
-    "spotId": "jacky-barkers-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Jacky Barkers Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.721359,
-            -31.556864
-          ],
-          [
-            151.720223,
-            -31.557517
-          ],
-          [
-            151.718696,
-            -31.557363
-          ],
-          [
-            151.717075,
-            -31.556358
-          ],
-          [
-            151.716207,
-            -31.555938
-          ],
-          [
-            151.714263,
-            -31.556043
-          ],
-          [
-            151.712553,
-            -31.555734
-          ],
-          [
-            151.712035,
-            -31.557191
-          ],
-          [
-            151.711257,
-            -31.557235
-          ],
-          [
-            151.70851,
-            -31.556617
-          ],
-          [
-            151.708096,
-            -31.556043
-          ],
-          [
-            151.705971,
-            -31.555955
-          ],
-          [
-            151.705194,
-            -31.555425
-          ],
-          [
-            151.704209,
-            -31.555734
-          ],
-          [
-            151.702353,
-            -31.556125
-          ],
-          [
-            151.70085,
-            -31.555149
-          ],
-          [
-            151.700456,
-            -31.554173
-          ]
+  "spotId": "jacky-barkers-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Jacky Barkers Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.721359,
+          -31.556864
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Giro State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.720223,
+          -31.557517
+        ],
+        [
+          151.718696,
+          -31.557363
+        ],
+        [
+          151.717075,
+          -31.556358
+        ],
+        [
+          151.716207,
+          -31.555938
+        ],
+        [
+          151.714263,
+          -31.556043
+        ],
+        [
+          151.712553,
+          -31.555734
+        ],
+        [
+          151.712035,
+          -31.557191
+        ],
+        [
+          151.711257,
+          -31.557235
+        ],
+        [
+          151.70851,
+          -31.556617
+        ],
+        [
+          151.708096,
+          -31.556043
+        ],
+        [
+          151.705971,
+          -31.555955
+        ],
+        [
+          151.705194,
+          -31.555425
+        ],
+        [
+          151.704209,
+          -31.555734
+        ],
+        [
+          151.702353,
+          -31.556125
+        ],
+        [
+          151.70085,
+          -31.555149
+        ],
+        [
+          151.700456,
+          -31.554173
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Giro State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along Jacky Barkers Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.72136,
+          -31.55686
+        ],
+        [
+          151.71908,
+          -31.55754
+        ],
+        [
+          151.71707,
+          -31.55636
+        ],
+        [
+          151.71426,
+          -31.55604
+        ],
+        [
+          151.71203,
+          -31.55631
+        ],
+        [
+          151.71043,
+          -31.55719
+        ],
+        [
+          151.7081,
+          -31.55604
+        ],
+        [
+          151.70519,
+          -31.55542
+        ],
+        [
+          151.70302,
+          -31.55609
+        ],
+        [
+          151.70085,
+          -31.55515
+        ],
+        [
+          151.70046,
+          -31.55417
+        ],
+        [
+          151.698926,
+          -31.552908
+        ],
+        [
+          151.696544,
+          -31.55283
+        ],
+        [
+          151.694831,
+          -31.551807
+        ],
+        [
+          151.693219,
+          -31.551019
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Giro State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

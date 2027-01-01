@@ -1,62 +1,138 @@
 {
-    "spotId": "government-gully-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Government Gully Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.19219,
-            -30.806532
-          ],
-          [
-            149.191941,
-            -30.807984
-          ],
-          [
-            149.190817,
-            -30.813066
-          ],
-          [
-            149.190822,
-            -30.814395
-          ],
-          [
-            149.188955,
-            -30.819318
-          ],
-          [
-            149.187941,
-            -30.820408
-          ],
-          [
-            149.188389,
-            -30.82167
-          ],
-          [
-            149.188921,
-            -30.822748
-          ],
-          [
-            149.189103,
-            -30.82416
-          ],
-          [
-            149.188947,
-            -30.825705
-          ],
-          [
-            149.188743,
-            -30.826746
-          ]
+  "spotId": "government-gully-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Government Gully Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.19219,
+          -30.806532
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Orr State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.191941,
+          -30.807984
+        ],
+        [
+          149.190817,
+          -30.813066
+        ],
+        [
+          149.190822,
+          -30.814395
+        ],
+        [
+          149.188955,
+          -30.819318
+        ],
+        [
+          149.187941,
+          -30.820408
+        ],
+        [
+          149.188389,
+          -30.82167
+        ],
+        [
+          149.188921,
+          -30.822748
+        ],
+        [
+          149.189103,
+          -30.82416
+        ],
+        [
+          149.188947,
+          -30.825705
+        ],
+        [
+          149.188743,
+          -30.826746
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Orr State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Government Gully Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.19219,
+          -30.80653
+        ],
+        [
+          149.1914,
+          -30.8102
+        ],
+        [
+          149.19097,
+          -30.8121
+        ],
+        [
+          149.19086,
+          -30.81463
+        ],
+        [
+          149.1903,
+          -30.81656
+        ],
+        [
+          149.1895,
+          -30.81865
+        ],
+        [
+          149.18794,
+          -30.82041
+        ],
+        [
+          149.18887,
+          -30.82253
+        ],
+        [
+          149.18913,
+          -30.82441
+        ],
+        [
+          149.18874,
+          -30.82675
+        ],
+        [
+          149.188357,
+          -30.828812
+        ],
+        [
+          149.187762,
+          -30.831855
+        ],
+        [
+          149.187097,
+          -30.835538
+        ],
+        [
+          149.186574,
+          -30.838315
+        ],
+        [
+          149.186174,
+          -30.840461
+        ],
+        [
+          149.185892,
+          -30.841938
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Orr State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

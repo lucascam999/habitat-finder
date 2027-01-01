@@ -1,90 +1,162 @@
 {
-    "spotId": "daroobalgie-bush-track-9",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Back Yamma Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            148.19912,
-            -33.324478
-          ],
-          [
-            148.198166,
-            -33.323455
-          ],
-          [
-            148.197147,
-            -33.322541
-          ],
-          [
-            148.19738,
-            -33.321353
-          ],
-          [
-            148.197632,
-            -33.319934
-          ],
-          [
-            148.198005,
-            -33.319481
-          ],
-          [
-            148.200789,
-            -33.319856
-          ],
-          [
-            148.201374,
-            -33.319946
-          ],
-          [
-            148.203104,
-            -33.319968
-          ],
-          [
-            148.204587,
-            -33.319836
-          ],
-          [
-            148.205933,
-            -33.320484
-          ],
-          [
-            148.206241,
-            -33.320018
-          ],
-          [
-            148.206621,
-            -33.317753
-          ],
-          [
-            148.206802,
-            -33.316687
-          ],
-          [
-            148.207108,
-            -33.314851
-          ],
-          [
-            148.206264,
-            -33.314663
-          ],
-          [
-            148.204789,
-            -33.315026
-          ],
-          [
-            148.203686,
-            -33.314716
-          ]
+  "spotId": "daroobalgie-bush-track-9",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Back Yamma Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          148.19912,
+          -33.324478
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Back Yamma State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.198166,
+          -33.323455
+        ],
+        [
+          148.197147,
+          -33.322541
+        ],
+        [
+          148.19738,
+          -33.321353
+        ],
+        [
+          148.197632,
+          -33.319934
+        ],
+        [
+          148.198005,
+          -33.319481
+        ],
+        [
+          148.200789,
+          -33.319856
+        ],
+        [
+          148.201374,
+          -33.319946
+        ],
+        [
+          148.203104,
+          -33.319968
+        ],
+        [
+          148.204587,
+          -33.319836
+        ],
+        [
+          148.205933,
+          -33.320484
+        ],
+        [
+          148.206241,
+          -33.320018
+        ],
+        [
+          148.206621,
+          -33.317753
+        ],
+        [
+          148.206802,
+          -33.316687
+        ],
+        [
+          148.207108,
+          -33.314851
+        ],
+        [
+          148.206264,
+          -33.314663
+        ],
+        [
+          148.204789,
+          -33.315026
+        ],
+        [
+          148.203686,
+          -33.314716
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Back Yamma State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.19912,
+          -33.32448
+        ],
+        [
+          148.19715,
+          -33.32254
+        ],
+        [
+          148.19751,
+          -33.3203
+        ],
+        [
+          148.20229,
+          -33.32007
+        ],
+        [
+          148.20498,
+          -33.31997
+        ],
+        [
+          148.20711,
+          -33.31485
+        ],
+        [
+          148.20436,
+          -33.31513
+        ],
+        [
+          148.20369,
+          -33.31472
+        ],
+        [
+          148.202082,
+          -33.313428
+        ],
+        [
+          148.200465,
+          -33.312291
+        ],
+        [
+          148.200607,
+          -33.31044
+        ],
+        [
+          148.199148,
+          -33.309108
+        ],
+        [
+          148.196983,
+          -33.307935
+        ],
+        [
+          148.196795,
+          -33.3062
+        ],
+        [
+          148.197498,
+          -33.305871
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Back Yamma State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

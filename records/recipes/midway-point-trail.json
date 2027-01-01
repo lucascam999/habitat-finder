@@ -1,50 +1,154 @@
 {
-    "spotId": "midway-point-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Midway Point trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.946117,
-            -37.130804
-          ],
-          [
-            149.954131,
-            -37.130402
-          ],
-          [
-            149.95632,
-            -37.128426
-          ],
-          [
-            149.962349,
-            -37.125808
-          ],
-          [
-            149.965075,
-            -37.124731
-          ],
-          [
-            149.966555,
-            -37.124688
-          ],
-          [
-            149.967263,
-            -37.125937
-          ],
-          [
-            149.968756,
-            -37.127624
-          ]
+  "spotId": "midway-point-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Midway Point trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.946117,
+          -37.130804
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.954131,
+          -37.130402
+        ],
+        [
+          149.95632,
+          -37.128426
+        ],
+        [
+          149.962349,
+          -37.125808
+        ],
+        [
+          149.965075,
+          -37.124731
+        ],
+        [
+          149.966555,
+          -37.124688
+        ],
+        [
+          149.967263,
+          -37.125937
+        ],
+        [
+          149.968756,
+          -37.127624
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Light to Light Walk",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.94612,
+          -37.1308
+        ],
+        [
+          149.94857,
+          -37.1308
+        ],
+        [
+          149.95086,
+          -37.13087
+        ],
+        [
+          149.95413,
+          -37.1304
+        ],
+        [
+          149.95632,
+          -37.12843
+        ],
+        [
+          149.95842,
+          -37.12754
+        ],
+        [
+          149.96071,
+          -37.12613
+        ],
+        [
+          149.9634,
+          -37.12565
+        ],
+        [
+          149.96563,
+          -37.12479
+        ],
+        [
+          149.9674,
+          -37.12653
+        ],
+        [
+          149.9687,
+          -37.12764
+        ],
+        [
+          149.969812,
+          -37.128603
+        ],
+        [
+          149.971747,
+          -37.128788
+        ],
+        [
+          149.973558,
+          -37.127728
+        ],
+        [
+          149.975394,
+          -37.127617
+        ],
+        [
+          149.976076,
+          -37.129322
+        ],
+        [
+          149.976284,
+          -37.130846
+        ],
+        [
+          149.97756,
+          -37.132048
+        ],
+        [
+          149.97907,
+          -37.133182
+        ],
+        [
+          149.980842,
+          -37.133971
+        ],
+        [
+          149.982495,
+          -37.134973
+        ],
+        [
+          149.982993,
+          -37.136871
+        ],
+        [
+          149.9841,
+          -37.137829
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

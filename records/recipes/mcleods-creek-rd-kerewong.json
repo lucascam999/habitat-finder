@@ -1,86 +1,182 @@
 {
-    "spotId": "mcleods-creek-rd-kerewong",
-    "options": [
-      {
-        "id": "track",
-        "label": "McLeods Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.548304,
-            -31.622416
-          ],
-          [
-            152.548771,
-            -31.623394
-          ],
-          [
-            152.548114,
-            -31.62436
-          ],
-          [
-            152.548787,
-            -31.625655
-          ],
-          [
-            152.548964,
-            -31.626988
-          ],
-          [
-            152.549246,
-            -31.628327
-          ],
-          [
-            152.549055,
-            -31.629542
-          ],
-          [
-            152.547451,
-            -31.62903
-          ],
-          [
-            152.546217,
-            -31.630117
-          ],
-          [
-            152.546346,
-            -31.631312
-          ],
-          [
-            152.547091,
-            -31.632302
-          ],
-          [
-            152.548197,
-            -31.633258
-          ],
-          [
-            152.549362,
-            -31.634158
-          ],
-          [
-            152.550835,
-            -31.634881
-          ],
-          [
-            152.551649,
-            -31.636011
-          ],
-          [
-            152.552084,
-            -31.637422
-          ],
-          [
-            152.552676,
-            -31.638552
-          ]
+  "spotId": "mcleods-creek-rd-kerewong",
+  "options": [
+    {
+      "id": "track",
+      "label": "McLeods Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.548304,
+          -31.622416
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Kerewong State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.548771,
+          -31.623394
+        ],
+        [
+          152.548114,
+          -31.62436
+        ],
+        [
+          152.548787,
+          -31.625655
+        ],
+        [
+          152.548964,
+          -31.626988
+        ],
+        [
+          152.549246,
+          -31.628327
+        ],
+        [
+          152.549055,
+          -31.629542
+        ],
+        [
+          152.547451,
+          -31.62903
+        ],
+        [
+          152.546217,
+          -31.630117
+        ],
+        [
+          152.546346,
+          -31.631312
+        ],
+        [
+          152.547091,
+          -31.632302
+        ],
+        [
+          152.548197,
+          -31.633258
+        ],
+        [
+          152.549362,
+          -31.634158
+        ],
+        [
+          152.550835,
+          -31.634881
+        ],
+        [
+          152.551649,
+          -31.636011
+        ],
+        [
+          152.552084,
+          -31.637422
+        ],
+        [
+          152.552676,
+          -31.638552
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Kerewong State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.5483,
+          -31.62242
+        ],
+        [
+          152.54886,
+          -31.62389
+        ],
+        [
+          152.54868,
+          -31.6254
+        ],
+        [
+          152.54924,
+          -31.6274
+        ],
+        [
+          152.54937,
+          -31.62935
+        ],
+        [
+          152.54715,
+          -31.62901
+        ],
+        [
+          152.54615,
+          -31.63065
+        ],
+        [
+          152.54703,
+          -31.63216
+        ],
+        [
+          152.54868,
+          -31.6336
+        ],
+        [
+          152.55064,
+          -31.63467
+        ],
+        [
+          152.55187,
+          -31.63706
+        ],
+        [
+          152.55268,
+          -31.63855
+        ],
+        [
+          152.553449,
+          -31.6403
+        ],
+        [
+          152.554329,
+          -31.641978
+        ],
+        [
+          152.555323,
+          -31.643608
+        ],
+        [
+          152.557482,
+          -31.644692
+        ],
+        [
+          152.560008,
+          -31.644773
+        ],
+        [
+          152.559757,
+          -31.643704
+        ],
+        [
+          152.557562,
+          -31.642747
+        ],
+        [
+          152.556858,
+          -31.641066
+        ],
+        [
+          152.558884,
+          -31.641097
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Kerewong State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

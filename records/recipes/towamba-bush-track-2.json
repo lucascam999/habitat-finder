@@ -1,70 +1,158 @@
 {
-    "spotId": "towamba-bush-track-2",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Black Range Fire Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.686026,
-            -37.150032
-          ],
-          [
-            149.686588,
-            -37.151116
-          ],
-          [
-            149.686888,
-            -37.152454
-          ],
-          [
-            149.68686,
-            -37.153662
-          ],
-          [
-            149.686027,
-            -37.154647
-          ],
-          [
-            149.686033,
-            -37.156201
-          ],
-          [
-            149.685011,
-            -37.161175
-          ],
-          [
-            149.684403,
-            -37.162258
-          ],
-          [
-            149.684226,
-            -37.164793
-          ],
-          [
-            149.685293,
-            -37.167264
-          ],
-          [
-            149.68536,
-            -37.16851
-          ],
-          [
-            149.685891,
-            -37.169809
-          ],
-          [
-            149.685528,
-            -37.171026
-          ]
+  "spotId": "towamba-bush-track-2",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Black Range Fire Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.686026,
+          -37.150032
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Yambulla State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.686588,
+          -37.151116
+        ],
+        [
+          149.686888,
+          -37.152454
+        ],
+        [
+          149.68686,
+          -37.153662
+        ],
+        [
+          149.686027,
+          -37.154647
+        ],
+        [
+          149.686033,
+          -37.156201
+        ],
+        [
+          149.685011,
+          -37.161175
+        ],
+        [
+          149.684403,
+          -37.162258
+        ],
+        [
+          149.684226,
+          -37.164793
+        ],
+        [
+          149.685293,
+          -37.167264
+        ],
+        [
+          149.68536,
+          -37.16851
+        ],
+        [
+          149.685891,
+          -37.169809
+        ],
+        [
+          149.685528,
+          -37.171026
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Yambulla State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.68604,
+          -37.15008
+        ],
+        [
+          149.68674,
+          -37.15206
+        ],
+        [
+          149.68673,
+          -37.15387
+        ],
+        [
+          149.68606,
+          -37.15555
+        ],
+        [
+          149.68567,
+          -37.15769
+        ],
+        [
+          149.68477,
+          -37.15954
+        ],
+        [
+          149.68498,
+          -37.1616
+        ],
+        [
+          149.68423,
+          -37.16479
+        ],
+        [
+          149.68517,
+          -37.16673
+        ],
+        [
+          149.68536,
+          -37.16851
+        ],
+        [
+          149.6859,
+          -37.17044
+        ],
+        [
+          149.68554,
+          -37.17101
+        ],
+        [
+          149.686384,
+          -37.172674
+        ],
+        [
+          149.684076,
+          -37.173085
+        ],
+        [
+          149.682507,
+          -37.171453
+        ],
+        [
+          149.680809,
+          -37.170506
+        ],
+        [
+          149.678494,
+          -37.170726
+        ],
+        [
+          149.676718,
+          -37.172345
+        ],
+        [
+          149.675279,
+          -37.173214
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Yambulla State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
