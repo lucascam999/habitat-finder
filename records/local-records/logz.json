@@ -1,0 +1,49 @@
+{
+  "id": "logz",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "asian-house-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "bandy-bandy",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 4,
+      "last90": 1
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "robust-ctenotus",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tusked-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-31.958&lng=152.436&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,34 @@
+{
+    "spotId": "purgatory-trail-possum-brush",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Stewarts Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.387615,
+            -32.009796
+          ],
+          [
+            152.393428,
+            -32.016341
+          ],
+          [
+            152.391921,
+            -32.016564
+          ],
+          [
+            152.390915,
+            -32.017367
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
