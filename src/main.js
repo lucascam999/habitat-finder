@@ -77,7 +77,7 @@ import { shareCard, takeJoinLink } from './sharing-ui.js';
 import { mountSearch } from './search-page.js';
 import { trackLoading } from './loading.js';
 import { stateOf, warningsUrl } from './states.js';
-import { loadSaved, toggleSaved } from './saved.js';
+import { loadSaved, spotNow, toggleSaved } from './saved.js';
 import { renderExplore } from './explore.js';
 import { readTrips, TRIPS_URL } from './trips-core.js';
 import { speciesWithin } from './species-range.js';
@@ -1407,7 +1407,8 @@ function scoresFor(spot, full, site, species) {
   };
 }
 
-function openSpot(id, optionId, fit = true) {
+function openSpot(asked, optionId, fit = true) {
+  const id = spotNow(asked);
   const spot = appData?.spots.find((s) => s.id === id);
   // A tap always does something, even with an old copy of the app that lacks the spot.
   if (!spot) { if (appData) mapNote('That spot is not in the copy of the app on this phone. Close the app and open it again with signal.', 6000); return; }
@@ -2747,7 +2748,7 @@ async function start() {
   let data = { species: [], access: [], subareas: [], spots: [], roadmap: [] };
   try {
     const asked = askNew(); // side by side with the data
-    const first = location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1];
+    const first = spotNow(location.hash.match(/^#spot=([a-z0-9-]+)$/)?.[1]);
     const result = await loadAll(dataDir(), {
       need: (all) => {
         areas = all;
@@ -2949,7 +2950,7 @@ async function start() {
   onReturn((long) => { if (long) checkFrogid(); });
   appOpenedLink((hash) => {
     const [, kind, id] = hash.match(/^#(species|spot)=([a-z0-9-]+)$/) || [];
-    if (kind === 'species') { if (data.species.some((s) => s.id === id)) openSpecies(id); } else if (kind === 'spot') { if (data.spots.some((s) => s.id === id)) openSpot(id); } else if (REGION_HASH.test(hash)) { history.pushState(null, '', hash); openRegionLink(); } else location.hash = hash;
+    if (kind === 'species') { if (data.species.some((s) => s.id === id)) openSpecies(id); } else if (kind === 'spot') { if (data.spots.some((s) => s.id === spotNow(id))) openSpot(id); } else if (REGION_HASH.test(hash)) { history.pushState(null, '', hash); openRegionLink(); } else location.hash = hash;
   });
   onNoticeTapped(() => showTab('tonight')); // a great-night alert
   onOpenedFile((file) => { showTab('me'); meApi?.openFile(file); });

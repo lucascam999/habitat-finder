@@ -15,7 +15,10 @@ Same method as build.py (docs/map.md), per tile:
    private zones and street-addressed lots under 4000 m2, each grown by 15 m;
    plus NPWS estate, State Forests and council-managed Crown reserves for recreation or nature,
    whatever their zoning, minus homes, business land and street-addressed lots
-   (grown 15 m).
+   (grown 15 m). Crown land nobody has a lease, licence or permit on counts too,
+   and so does council bush on the state's public green space map (1 Jan 2027).
+   Beside a walk in the app, public ground too thin to keep 15 m clear, such as a
+   Crown road between two farms, is mapped right up to 4 m inside its own boundary.
 2. Vegetation: the Sydney Metro map where it exists; the statewide SVTM map fills
    tiles it leaves out, and public land it leaves blank (no Sydney Metro polygon
    within about 50 m, pieces of 2 ha or more).
@@ -33,7 +36,7 @@ Writes per tile, under <out-dir>:
   checks/x_y.json       {"tile", "shapes", "overlaps", "unmapped": {formation: m2}}
 combine.py then numbers the communities, links zone shapes across tiles and writes the overview.
 """
-import importlib.util, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import glob, importlib.util, json, math, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import numpy as np
 import shapely
 from shapely.geometry import shape, mapping, box
@@ -76,6 +79,15 @@ CROWN = 'https://spatial.industry.nsw.gov.au/arcgis/rest/services/Crown_Lands_Re
 CROWN_KEEP = re.compile(r'RECREATION|FLORA|FAUNA|ENVIRONMENT|PARK|TREES|BIRDS|CAMPING|COASTAL', re.I)
 # Not bush to walk in, or no entry (water supply catchments).
 CROWN_SKIP = re.compile(r'WATER SUPPLY|CEMETER|RUBBISH|SANITARY|SEWER|RIFLE|DEPOT|GRAVEL|QUARRY|BURIAL|WASTE|DRAINAGE', re.I)
+# Crown land, Crown roads included, and who has the use of it. Same layers as scripts/feasibility/lots.py,
+# which decides whether a walk is on public land (O'Keefe Rd Track, Annangrove, follows a Crown road beside
+# Blue Gum Creek and was striped as private, 1 Jan 2027).
+CROWN_LAND = BASE + '/ePlanning/Planning_Portal_Crown_Land/MapServer'
+CROWN_LET = (313, 314, 315)  # leased, licensed, enclosed
+GREEN_SPACE = BASE + '/ePlanning/Planning_Portal_Public_Spaces/MapServer/252'
+BESIDE_M = 30   # how far either side of a walk thin public ground is mapped
+STRIP_M = 20    # public ground under twice this wide is a strip: shown only beside a walk
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 # Inside a Crown reserve, only homes and business land are cut out (each grown 15 m):
 # rural and C3 zoning there says nothing about who owns it.
 CROWN_PRIVATE = ('R1', 'R2', 'R3', 'R4', 'R5', 'E', 'B', 'MU', 'IN', 'SP1', 'SP3')
@@ -200,6 +212,37 @@ def rounded(g, grid):
         return polys(shapely.set_precision(g, grid, mode='pointwise'))
 
 
+_walks = None
+
+
+def walks_near(bounds):
+    """Lines (in degrees) of the walks in records/routes that touch these bounds."""
+    global _walks
+    if _walks is None:
+        lines = []
+        for f in glob.glob(os.path.join(ROOT, 'records', 'routes', '[!_]*.json')):
+            with open(f) as fh:
+                for o in json.load(fh)['options']:
+                    if o['mode'] == 'walk' and len(o['path']) > 1:
+                        lines.append(shapely.LineString([(lng, lat) for lat, lng in o['path']]))
+        _walks = STRtree(lines)
+    return [_walks.geometries[i] for i in _walks.query(box(*bounds))]
+
+
+def open_crown(fetch_box, m):
+    """Crown land and council green space anyone may walk on, in metres. Let, sold or no-entry Crown land is taken out."""
+    land = [m(f) for f in query(f'{CROWN_LAND}/258', fetch_box, 'DISPOSALSTATUS < 3', 'OBJECTID')]
+    reserves = query(f'{CROWN_LAND}/312', fetch_box, '1=1', 'OBJECTID,purpose,additional_purpose')
+    shut = [m(f) for f in reserves if CROWN_SKIP.search(f"{f['properties'].get('purpose') or ''} {f['properties'].get('additional_purpose') or ''}")]
+    for n in CROWN_LET:
+        shut += [m(f) for f in query(f'{CROWN_LAND}/{n}', fetch_box, '1=1', 'OBJECTID')]
+    g = union(land + [m(f) for f in reserves]) if land or reserves else shapely.Polygon()
+    if shut:
+        g = g.difference(union(shut))
+    green = [m(f) for f in query(GREEN_SPACE, fetch_box, "LAND_STATUS='Public'", 'OBJECTID')]
+    return polys(union([g] + green))
+
+
 def private_shade(bush, pub, tile, houses, private_zones):
     """Native bush in the tile that is not public land, minus homes and house lots
     (grown 15 m) so the shade never sits on a backyard. Coarse, whole hectares only."""
@@ -266,6 +309,9 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     crown += npws + forests
     private_zones = [(code(f), m(f)) for f in zoning if code(f).startswith(PRIVATE_PREFIXES) and code(f) not in PUBLIC_ZONES]
     metre = lambda g: polys(shapely.transform(g, to_m))
+    unlet = open_crown(fetch_box, m)
+    if not unlet.is_empty:
+        crown.append(unlet)
     beyond = [states.adapter(s).ground(fetch_box) for s in states.beyond(fetch_box)]
     crown += [metre(g) for b in beyond for g in b['public']]
     private_zones += [('OTHER STATE', metre(g)) for b in beyond for g in b['private']]
@@ -292,7 +338,19 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         pub = shapely.union(pub, polys(reserve))
     if extra:
         pub = shapely.union(pub, polys(union(extra).intersection(tile)))
+    # Everything the state shows as public, with no gap left along its edges.
+    open_ground = union(public + crown) if public or crown else shapely.Polygon()
+    homes = houses + [g for c, g in private_zones if c.startswith(CROWN_PRIVATE)]
+    walks = [metre_line.buffer(BESIDE_M) for metre_line in (shapely.transform(g, to_m) for g in walks_near(fetch_box))]
+    beside = polys(union(walks).intersection(open_ground)) if walks and not open_ground.is_empty else shapely.Polygon()
+    if not beside.is_empty:
+        # Simplifying below can move an edge SIMPLIFY_M: start that far inside the boundary.
+        strip = open_ground.intersection(beside.buffer(1)).buffer(-SIMPLIFY_M, quad_segs=2).intersection(tile)
+        pub = shapely.union(pub, polys(strip.difference(keep_away(homes)) if homes else strip))
     pub = polys(pub)
+    # Never striped as private: public ground, but thin strips only where a walk uses them.
+    broad = open_ground.buffer(-STRIP_M, quad_segs=2).buffer(STRIP_M, quad_segs=2).intersection(open_ground)
+    unstriped = polys(union([pub, broad, beside]).intersection(tile))
 
     # Vegetation: Sydney Metro first, statewide map for what it leaves out.
     veg = []
@@ -333,7 +391,7 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
         veg.append((g, z, name, form))
         if z:
             bush_off.append(g)
-    private_bush = private_shade(bush_off, pub, tile, houses, private_zones)
+    private_bush = private_shade(bush_off, unstriped, tile, houses, private_zones)
     if pub.is_empty:
         return empty_tile(key, out, private_bush, to_deg)
     shapely.prepare(pub)
@@ -351,6 +409,11 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
     # added at any edge, well inside the 15 m keep-away), plus outline-only
     # swamp and soak shapes. Lookup shapes: one per community, coarse, only used
     # to name the community under a tap.
+    if not open_ground.is_empty:
+        # Rural or C3 zoning on public land says nothing about who owns it: check against
+        # it only off that land. Homes and business land count everywhere.
+        private = homes + [polys(g.difference(open_ground)) for c, g in private_zones if not c.startswith(CROWN_PRIVATE)]
+    fenced = STRtree(private) if private else None
     by_zone, swamps, lookup = {}, [], []
     for (z, name, form), group in parts.items():
         g = union(group)
@@ -363,6 +426,10 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
                            'geometry': mapping(rounded(shapely.transform(coarse, to_deg), 1e-4))})
     feats, shapes = [], []
     def add(props, g):
+        # Simplifying can push an edge back over private land where the 15 m gap is not kept: cut again.
+        over = [private[i] for i in fenced.query(g, predicate='intersects')] if fenced else []
+        if over:
+            g = polys(g.difference(union(over).buffer(0.5, quad_segs=2)))
         for piece in shapely.get_parts(g):
             if piece.area >= MIN_AREA_M2:
                 shapes.append(piece)
@@ -376,14 +443,9 @@ def build_tile(key, by_form, by_unit, out, with_forests=False, reserves=()):
 
     # Check: no drawn shape may overlap private land by more than 1 m2.
     overlaps = 0
-    if crown:
-        # Rural or C3 zoning inside a Crown reserve is public land: check against
-        # it only outside the reserves. Homes and business land count everywhere.
-        private = cut
     if private and shapes:
-        tree = STRtree(private)
         for g in shapes:
-            for i in tree.query(g, predicate='intersects'):
+            for i in fenced.query(g, predicate='intersects'):
                 if g.intersection(private[i]).area > 1:
                     overlaps += 1
     for d in ('zones', 'communities', 'public', 'checks'):

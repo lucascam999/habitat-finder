@@ -3,11 +3,17 @@
 
 const KEY = 'hf.savedSpots.v1';
 
+/** Spots that turned out to be the same walk as another: old id -> the one kept. Stars, logged walks, own stops and links follow. */
+export const SAME_WALK = { 'okeefe-rd-track-annangrove': 'okeefe-rd-track' };
+export const spotNow = (id) => (Object.hasOwn(SAME_WALK, id) ? SAME_WALK[id] : id);
+/** The same for anything kept as JSON text. Only a whole id in quotes changes, so a walk keeps its own id, which has the spot's in it. */
+export const spotsNow = (text) => Object.entries(SAME_WALK).reduce((t, [old, now]) => t.replaceAll(`"${old}"`, `"${now}"`), text);
+
 /** Saved spot ids, newest first. */
 export function loadSaved(store = globalThis.localStorage) {
   try {
-    const v = JSON.parse(store?.getItem(KEY) || '[]');
-    return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+    const v = JSON.parse(spotsNow(store?.getItem(KEY) || '[]'));
+    return Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string'))] : [];
   } catch { return []; }
 }
 
