@@ -1,0 +1,183 @@
+{
+  "id": "rappville-rd-track",
+  "name": "Rappville Rd Track",
+  "suburb": "Rappville",
+  "subareaId": "braemar-state-forest",
+  "location": {
+    "lat": -29.072,
+    "lng": 152.993,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Rappville Road at the trail (roadside)",
+    "lat": -29.06287,
+    "lng": 152.99666,
+    "note": "Roadside parking. Pull right off the road and leave trails and gates clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "braemar-state-forest",
+  "route": {
+    "kind": "walking-track",
+    "name": "Trail off Rappville Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2027-01-01"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+      "title": "NSW Government map: State Forest boundaries",
+      "checked": "2027-01-01"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-29.072&lng=152.993&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
+    },
+    "radiusKm": 3,
+    "allTime": 2,
+    "last90Days": 0,
+    "checked": "2027-01-01"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "striped-rocket-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "ornate-burrowing-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-palmed-rocket-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dainty-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dusky-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "wrinkled-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "coastal-carpet-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.2,
+    "ascentM": 7,
+    "surface": "Bush track"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Parts can close for logging or burning: check the state forest closures the same day",
+    "Hunters with permits may use some state forests",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+        "title": "NSW Government map: State Forest boundaries",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-29.072&lng=152.993&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-01"
+      }
+    ]
+  }
+}

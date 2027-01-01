@@ -46,6 +46,8 @@ const BLANK = new Set(['forbes-rd-track', 'upper-pappinbarra-bush-track-4', 'rei
   'river-rd-swamp-track-leets-vale',
   // Bush at Hill Top and beside Wirrimbirra Road the state map leaves out.
   'wilson-drive-track', 'wirrimbirra-road',
+  // Rainforest by Centre Ridge Road and open shrubland in Tarawi the state map leaves out.
+  'centre-ridge-rd-track', 'tarawi-rd-track',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 

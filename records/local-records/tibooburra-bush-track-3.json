@@ -1,0 +1,42 @@
+{
+  "id": "tibooburra-bush-track-3",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 9,
+  "species": [
+    {
+      "id": "central-bearded-dragon",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "painted-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-backed-sand-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 1,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "western-brown-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "woma",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-29.003&lng=141.157&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
