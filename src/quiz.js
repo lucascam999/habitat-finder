@@ -1,16 +1,18 @@
-// Name that herp (Lucas, 31 Dec 2026): a photo quiz in Intel on the animals in
-// someone's range, asking more often about the ones they get wrong. One photo,
-// four names (layout A). A wrong pick shows both animals side by side with the
+// Name that herp (Lucas, 31 Dec 2026): a photo quiz in Intel. First the place, the
+// animals and how many questions, then one photo and four names at a time
+// (layout A), asking more often about the ones someone gets wrong. A wrong pick shows both animals side by side with the
 // thing that tells them apart. Loaded when it is opened, not with the app.
 //
 // The first half has no DOM. It never offers two animals a photo can't settle.
 import { lookalikesFor, side, snakeWarning } from './lookalikes.js';
 import { sciName } from './species-link.js';
 import { openViewer, photoUrl } from './species-photos.js';
+import { RADIUS_MAX, RADIUS_MIN } from './spot-filter.js';
 
 /** What someone knows: { speciesId: [right in a row, times asked, last mixed up with or null] }. Flat, so two phones' copies join. */
 export const QUIZ_KEY = 'hf.herpQuiz.v1';
-export const ROUND = 10;
+/** An animal nobody goes looking for, such as a sea turtle, comes up this much less often. Judgement call. */
+const RARE = 0.3;
 /** Right this many times in a row counts as known (said as "twice" on the last page). Judgement call. */
 export const KNOWN = 2;
 /** A missed animal comes back this many questions later in the same round. Judgement call. */
@@ -68,7 +70,9 @@ export function wrongNames(sp, pool, rec, ctx, rand = Math.random) {
   const near = same.map((o) => [close(o), o]).sort((a, b) => b[0] - a[0]).slice(0, Math.min(3, 1 + (rec?.[0] ?? 0))).map(([, o]) => o);
   const rest = (list) => draw(list.filter((o) => !near.includes(o)), () => 1, 3 - near.length, rand);
   near.push(...rest(same));
-  if (near.length < 3) near.push(...rest(fair));
+  // A small quiz, such as the turtles of one place, borrows names from elsewhere.
+  const further = (ctx.others ?? []).filter((o) => o.id !== sp.id && !pool.includes(o) && fairPair(sp, o, ctx));
+  for (const list of [further.filter((o) => o.taxon === sp.taxon), fair, further]) if (near.length < 3) near.push(...rest(list));
   return near;
 }
 
@@ -157,23 +161,188 @@ function telling(photos) {
   return { photoId: p.photoId, focus: p.focus, says: p.shows ? `Look for ${p.shows}.` : '' };
 }
 
+// ---- What the quiz is about (Lucas, 2 Jan 2027): the place, the animals and how many questions ----
+
+export const SETUP_KEY = 'hf.quizSetup.v1';
+export const LENGTHS = [5, 10, 20];
+const KINDS = [['snake', 'Snakes'], ['lizard', 'Lizards'], ['frog', 'Frogs'], ['turtle', 'Turtles'], ['crocodile', 'Crocodiles']];
+
+/** The choices kept from last time, with anything unreadable put back to what a new phone gets. */
+export function readSetup(store) {
+  let kept = {};
+  try { kept = JSON.parse(store.getItem(SETUP_KEY)) ?? {}; } catch { /* unreadable */ }
+  return {
+    area: ['near', 'region', 'state', 'all'].includes(kept.area) ? kept.area : 'near',
+    km: kept.km >= RADIUS_MIN && kept.km <= RADIUS_MAX ? kept.km : null, // null: the distance the app is set to
+    region: typeof kept.region === 'string' ? kept.region : null,
+    state: typeof kept.state === 'string' ? kept.state : null,
+    kinds: Array.isArray(kept.kinds) ? kept.kinds.filter((k) => KINDS.some(([id]) => id === k)) : [], // none picked means all
+    length: LENGTHS.includes(kept.length) ? kept.length : 10
+  };
+}
+/** How many of each kind are in a place. */
+export function countKinds(list) {
+  const out = new Map();
+  for (const s of list) out.set(s.taxon, (out.get(s.taxon) ?? 0) + 1);
+  return out;
+}
+/** The animals of the kinds picked: all of them when none is, or when what was picked doesn't live there. */
+export function ofKinds(list, kinds) {
+  const some = list.filter((s) => kinds.includes(s.taxon));
+  return some.length ? some : list;
+}
+
 /**
  * The quiz, as one node that stays the same however often Intel is drawn again.
- * @param {{pool: object[], where: string, photosFor: Map, profiles: Map, pairs: object[], venomOf: (id: string) => string, store: Storage, open: (id: string) => void}} o
- *   pool: the animals to ask about; where: "near Home", for the last page
+ * @param {{animals: object[], places: object, rare: (id: string) => boolean, photosFor: Map, profiles: Map, pairs: object[], venomOf: (id: string) => string, store: Storage, open: (id: string) => void}} o
+ *   places: quizPlaces() in intel.js; rare: animals nobody goes looking for, asked less often
+ * @returns {{node: HTMLElement, startMoved: () => void}}
  */
-export function quizPage({ pool, where, photosFor, profiles, pairs, venomOf, store, open }) {
+export function quizPage({ animals, places, rare, photosFor, profiles, pairs, venomOf, store, open }) {
   const ctx = { pairs, profiles };
-  const byId = new Map(pool.map((s) => [s.id, s]));
+  const byId = new Map(animals.map((s) => [s.id, s]));
+  const withPhotos = animals.filter((s) => photosFor.get(s.id)?.length);
   const box = el('div', { class: 'qz' });
   const failed = new Set(); // photos that would not load
+  let setup = readSetup(store);
+  let pool = [];
+  let where = '';
   let round = [];
   let asked = [];
   let at = 0;
+  let redo = null; // while it is being set up: works the numbers out again
+
+  function choose() {
+    const here = places.hereIn();
+    if (!places.regions.some((r) => r.id === setup.region)) setup.region = here.region ?? places.regions[0]?.id ?? null;
+    if (!places.states.some((s) => s.id === setup.state)) setup.state = here.state ?? places.states[0]?.id ?? null;
+    const save = () => { try { store.setItem(SETUP_KEY, JSON.stringify(setup)); } catch { /* a full phone still plays */ } };
+    /** A row of choices, one on at a time. */
+    const row = (cls, label, options, now, pick) => {
+      const box_ = el('div', { class: cls, role: 'group', 'aria-label': label });
+      const mark = () => { for (const b of box_.children) b.setAttribute('aria-pressed', String(b.dataset.pick === String(now()))); };
+      for (const [id, words] of options) {
+        const b = button(cls === 'seg qz-seg' ? '' : 'chip', () => { pick(id); mark(); save(); }, words);
+        b.dataset.pick = id;
+        box_.append(b);
+      }
+      mark();
+      return box_;
+    };
+    const detail = el('div', { class: 'qz-where' });
+    const kinds = el('div', { class: 'qz-chips', role: 'group', 'aria-label': 'Animals, pick any' });
+    const total = el('p', { class: 'qz-total', role: 'status' });
+    const note = el('p', { class: 'meta' });
+    const go = button('btn pri qz-next', () => { redo = null; begin(); }, 'Start');
+    let here_ = []; // every animal in the place picked
+    let within = null; // { key, of } for the start point
+
+    function drawWhere() {
+      if (setup.area === 'near') {
+        const start = places.start();
+        const km = setup.km ?? Math.min(RADIUS_MAX, Math.max(RADIUS_MIN, start?.radiusKm ?? 30));
+        const says = el('b', {}, `${km} km`);
+        const slide = el('input', { type: 'range', class: 'km-slide', min: RADIUS_MIN, max: RADIUS_MAX, step: 1, value: km, 'aria-label': 'Distance in km' });
+        const fill = () => slide.style.setProperty('--fill', `${((slide.value - RADIUS_MIN) / (RADIUS_MAX - RADIUS_MIN)) * 100}%`);
+        fill();
+        slide.addEventListener('input', () => { setup.km = Number(slide.value); says.textContent = `${setup.km} km`; fill(); look(); });
+        slide.addEventListener('change', save);
+        detail.replaceChildren(el('div', { class: 'km-head' }, el('span', {}, `Around ${start?.label ?? 'your start point'}`), says), slide);
+      } else if (setup.area === 'region') {
+        const pick = el('select', { class: 'q-sort', 'aria-label': 'Region' }, ...[...new Set(places.regions.map((r) => r.state))].sort().map((state) => el('optgroup', { label: places.states.find((s) => s.id === state)?.name.replace(/^the /, '') ?? state },
+          ...places.regions.filter((r) => r.state === state).map((r) => el('option', { value: r.id, selected: r.id === setup.region }, r.label)))));
+        pick.addEventListener('change', () => { setup.region = pick.value; save(); look(); });
+        detail.replaceChildren(pick);
+      } else if (setup.area === 'state') {
+        detail.replaceChildren(row('qz-chips', 'State', places.states.map((s) => [s.id, s.label]), () => setup.state, (id) => { setup.state = id; look(); }));
+      } else detail.replaceChildren();
+    }
+    /** The ids living in the place picked and how to say it, or null when that can't be worked out. */
+    async function livingThere() {
+      if (setup.area === 'near') {
+        const start = places.start();
+        if (!start) return null;
+        const key = `${start?.lat},${start?.lng}`;
+        if (within?.key !== key) within = { key, of: places.within(start) };
+        return within.of && { ids: within.of(setup.km ?? start.radiusKm), words: `within ${setup.km ?? start.radiusKm} km of ${start.label}` };
+      }
+      if (setup.area === 'region') { const ids = places.inRegion(setup.region); return ids && { ids, words: `in the ${places.regions.find((r) => r.id === setup.region).label} region` }; }
+      if (setup.area === 'state') { const ids = await places.inState(setup.state); return ids && { ids, words: `in ${places.states.find((s) => s.id === setup.state).name}` }; }
+      return { ids: new Set(byId.keys()), words: 'in Australia' };
+    }
+    let turn = 0;
+    async function look() {
+      const mine = ++turn;
+      const got = await livingThere();
+      if (mine !== turn || !redo) return; // something else was picked meanwhile
+      go.disabled = !got;
+      if (!got) {
+        here_ = [];
+        kinds.replaceChildren();
+        total.textContent = setup.area === 'state' ? 'The state lists need a connection.' : 'We can\u2019t say what lives there. Pick another place.';
+        note.hidden = true;
+        return;
+      }
+      here_ = animals.filter((s) => got.ids.has(s.id));
+      where = got.words;
+      drawKinds();
+      count();
+    }
+    function drawKinds() {
+      const n = countKinds(here_);
+      const on = (id) => setup.kinds.includes(id);
+      const kept = ofKinds(here_, setup.kinds) !== here_;
+      const chip = (id, label, many, pressed) => {
+        let b = kinds.querySelector(`[data-kind="${id}"]`);
+        if (!b) {
+          b = button('chip', () => {
+            if (id === 'all') setup.kinds = [];
+            else setup.kinds = on(id) ? setup.kinds.filter((k) => k !== id) : [...setup.kinds, id];
+            save();
+            drawKinds();
+            count();
+          });
+          b.dataset.kind = id;
+        }
+        b.replaceChildren(`${label} `, el('span', {}, String(many)));
+        b.setAttribute('aria-pressed', String(pressed));
+        return b;
+      };
+      // The same buttons are kept, so a finger or the keyboard stays on the one just used.
+      const chips = [chip('all', 'All', here_.length, !kept), ...KINDS.filter(([id]) => n.get(id)).map(([id, label]) => chip(id, label, n.get(id), kept && on(id)))];
+      if (chips.length !== kinds.children.length || chips.some((c, i) => kinds.children[i] !== c)) kinds.replaceChildren(...chips);
+    }
+    function count() {
+      const picked = ofKinds(here_, setup.kinds);
+      pool = picked.filter((s) => photosFor.get(s.id)?.length);
+      const known = readKnown(store);
+      const knows = pool.filter((s) => known[s.id]?.[0] >= KNOWN).length;
+      const without = picked.length - pool.length;
+      total.replaceChildren(el('b', {}, String(picked.length)), ` species ${where}`);
+      note.textContent = [
+        knows ? `You know ${knows} of them.` : null,
+        without ? `${without} ${without === 1 ? 'has' : 'have'} no photo we can use, so ${without === 1 ? 'it is' : 'they are'} left out.` : null,
+        pool.length < setup.length ? `That makes ${pool.length} ${pool.length === 1 ? 'question' : 'questions'}, one each.` : null
+      ].filter(Boolean).join(' ');
+      note.hidden = !note.textContent;
+      go.disabled = !pool.length;
+    }
+    redo = () => { drawWhere(); look(); };
+    box.replaceChildren(el('div', { class: 'qz-setup' },
+      el('h3', {}, 'Where'),
+      row('seg qz-seg', 'Where', [['near', 'Nearby'], ['region', 'Region'], ...(places.states.length ? [['state', 'State']] : []), ['all', 'Australia']], () => setup.area, (id) => { setup.area = id; redo(); }),
+      detail,
+      el('h3', {}, 'Animals'), kinds,
+      el('h3', {}, 'Questions'),
+      row('seg qz-seg', 'Questions', LENGTHS.map((n) => [n, String(n)]), () => setup.length, (n) => { setup.length = n; count(); }),
+      el('div', { class: 'qz-sum' }, total, note), go));
+    redo();
+    toTop();
+  }
 
   function begin() {
     const known = readKnown(store);
-    round = draw(pool, (s) => weightOf(known[s.id]), ROUND, Math.random).map((s) => s.id);
+    round = draw(pool, (s) => weightOf(known[s.id]) * (rare(s.id) ? RARE : 1), setup.length).map((s) => s.id);
     asked = [];
     at = 0;
     ask();
@@ -183,7 +352,7 @@ export function quizPage({ pool, where, photosFor, profiles, pairs, venomOf, sto
     if (asked[i]?.id === round[i]) return asked[i];
     const sp = byId.get(round[i]);
     const rec = readKnown(store)[sp.id];
-    const q = { id: sp.id, sp, names: draw([sp, ...wrongNames(sp, pool, rec, ctx)], () => 1, 4), choice: [...askable(photosFor.get(sp.id), rec?.[0])] };
+    const q = { id: sp.id, sp, names: draw([sp, ...wrongNames(sp, pool, rec, { ...ctx, others: withPhotos })], () => 1, 4), choice: [...askable(photosFor.get(sp.id), rec?.[0])] };
     asked[i] = q;
     q.ready = morePhotos(sp).then((more) => { q.choice.push(...more); q.img = nextPhoto(q); });
     return q;
@@ -307,12 +476,13 @@ export function quizPage({ pool, where, photosFor, profiles, pairs, venomOf, sto
     });
     box.replaceChildren(...[
       el('div', { class: 'card qz-end' }, el('b', { class: 'qz-score', role: 'status' }, `${right} of ${asked.length}`),
-        el('p', {}, `You know ${count} of the ${pool.length} animals in this quiz.`), el('p', { class: 'meta' }, `They are the ones that live ${where}. One counts as known once you name it right twice in a row.`)),
+        el('p', {}, `You know ${count} of the ${pool.length} animals in this quiz.`), el('p', { class: 'meta' }, `They live ${where}. One counts as known once you name it right twice in a row.`)),
       missed.length ? el('h3', { class: 'label' }, 'Worth another look') : null,
       missed.length ? el('ul', { class: 'in-list' }, ...rows) : null,
-      button('btn pri qz-next', begin, 'Another 10')].filter(Boolean));
+      button('btn ghost qz-change', choose, 'Change the quiz'),
+      button('btn pri qz-next', begin, `Another ${Math.min(setup.length, pool.length)}`)].filter(Boolean));
     toTop();
   }
-  begin();
-  return box;
+  choose();
+  return { node: box, startMoved: () => redo?.() };
 }

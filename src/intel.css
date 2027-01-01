@@ -410,3 +410,19 @@ h3 + .in-life-group { border-top: 0; padding-top: 2px; }
 .qz-end { padding: 18px 16px; text-align: center; }
 .qz-end p { margin: 4px 0 0; }
 .qz-score { font-size: 2rem; }
+/* Before the first question: the place, the animals and how many questions. */
+.qz-setup h3 { margin: 16px 4px 8px; font-size: 1rem; }
+.qz-setup h3:first-child { margin-top: 4px; }
+.qz-seg { display: flex; }
+.qz-seg button { flex: 1; min-height: 42px; padding: 6px 4px; font-size: 0.88rem; cursor: pointer; }
+.qz-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qz-chips .chip { min-height: 42px; padding: 8px 14px; font: inherit; font-size: 0.88rem; cursor: pointer; }
+.qz-chips .chip span { opacity: 0.75; font-variant-numeric: tabular-nums; }
+.qz-where:not(:empty) { margin-top: 12px; }
+.qz-where .km-head { padding: 0 4px; }
+.qz-where select { width: 100%; min-height: 46px; padding: 8px 14px; border-radius: 14px; font-size: 1rem; }
+.qz-sum { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.qz-total { margin: 0; line-height: 1.35; }
+.qz-total b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.qz-next:disabled { opacity: 0.5; }
+.qz-change { display: block; width: 100%; min-height: 46px; margin-top: 14px; font: inherit; font-weight: 600; }
