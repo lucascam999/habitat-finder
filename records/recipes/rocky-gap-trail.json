@@ -1,0 +1,38 @@
+{
+    "spotId": "rocky-gap-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Rocky Gap Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.440785,
+            -32.321791
+          ],
+          [
+            152.439863,
+            -32.323129
+          ],
+          [
+            152.432014,
+            -32.32117
+          ],
+          [
+            152.426323,
+            -32.319108
+          ],
+          [
+            152.418294,
+            -32.319234
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Wallingat State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

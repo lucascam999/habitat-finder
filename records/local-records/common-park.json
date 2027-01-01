@@ -1,0 +1,65 @@
+{
+  "id": "common-park",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 19,
+  "species": [
+    {
+      "id": "boulengers-skink",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "dwyers-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-tree-dtella",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "southern-rainbow-skink",
+      "allTime": 2,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "spotted-marsh-frog",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "tree-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.424&lng=148.803&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

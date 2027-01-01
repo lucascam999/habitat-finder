@@ -1,0 +1,39 @@
+{
+  "id": "ferny-creek-rd-track-wootton",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "bandy-bandy",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-scaly-foot",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "moritzs-leaf-tailed-gecko",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "stephens-banded-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-32.308&lng=152.361&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,34 @@
+{
+ "spotId": "mullion-creek-fire-trail",
+ "options": [
+  {
+   "id": "track",
+   "label": "Mullion Creek Fire Trail",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     149.169518,
+     -33.093468
+    ],
+    [
+     149.169245,
+     -33.092254
+    ],
+    [
+     149.167465,
+     -33.092322
+    ],
+    [
+     149.169383,
+     -33.085888
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Mullions Range State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

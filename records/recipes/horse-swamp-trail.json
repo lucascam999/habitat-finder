@@ -1,0 +1,50 @@
+{
+    "spotId": "horse-swamp-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Horse Swamp Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through open grassy woodland, then back the same way.",
+        "waypoints": [
+          [
+            151.381414,
+            -31.943562
+          ],
+          [
+            151.381683,
+            -31.942418
+          ],
+          [
+            151.382003,
+            -31.941169
+          ],
+          [
+            151.381789,
+            -31.939901
+          ],
+          [
+            151.382835,
+            -31.938868
+          ],
+          [
+            151.385759,
+            -31.931352
+          ],
+          [
+            151.387274,
+            -31.93079
+          ],
+          [
+            151.387124,
+            -31.928433
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Stewarts Brook State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

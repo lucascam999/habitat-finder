@@ -1,0 +1,38 @@
+{
+    "spotId": "taree-recreation-centre",
+    "options": [
+      {
+        "id": "track",
+        "label": "Bush track at Taree",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            152.48787,
+            -31.89619
+          ],
+          [
+            152.48922,
+            -31.89563
+          ],
+          [
+            152.48976,
+            -31.89537
+          ],
+          [
+            152.48787,
+            -31.89492
+          ],
+          [
+            152.48626,
+            -31.89474
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,34 @@
+{
+  "spotId": "common-park",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Reservoir Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.80411,
+          -33.42193
+        ],
+        [
+          148.8028,
+          -33.4233
+        ],
+        [
+          148.80196,
+          -33.42495
+        ],
+        [
+          148.8012,
+          -33.42493
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

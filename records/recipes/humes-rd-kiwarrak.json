@@ -1,0 +1,34 @@
+{
+    "spotId": "humes-rd-kiwarrak",
+    "options": [
+      {
+        "id": "track",
+        "label": "Humes Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.382596,
+            -31.995248
+          ],
+          [
+            152.390152,
+            -31.988992
+          ],
+          [
+            152.392319,
+            -31.986718
+          ],
+          [
+            152.396331,
+            -31.986153
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Kiwarrak State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
