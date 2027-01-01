@@ -567,8 +567,8 @@ function siteWorking(site, km, species, view, night, bush) {
   const lines = [
     `Score: ${hundred(site.ten)} out of 100 ${PART_WORD[site.part]}, where 100 is about the best nights of the year at the best spots around here. Each species counts by its chance against how findable it is, so a good chance at a hard-to-find animal counts as much as a sure common one, and more species count more.`,
     [`${site.part === 'day' ? 'Today' : 'Tonight'} ${pc(site.parts.tonight)}`, ...(top.length ? [', most from ', ...speciesLinks(top)] : []), '.'],
-    `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat and the bush around it.`,
-    ...(bush.share === null ? [] : [`Bush around it: ${pc(bush.share)} of the land within 1 km is bush, which multiplies the score by ${bush.factor.toFixed(2)}. Studies find fewer kinds of animal, above all snakes, in small, cut-off patches of bush. How hard this counts is a judgement call.`]),
+    `Place ${pc(site.parts.place)} on a perfect ${site.part}, from its habitat and the natural land around it.`,
+    ...(bush.share === null ? [] : [`Natural habitat around it: ${pc(bush.natural)} of the land within 3 km, and ${pc(bush.joined)} is joined up with this walk. Cut-off pieces count half, which multiplies the score by ${bush.factor.toFixed(2)}. Any natural country counts, open and dry too; towns, farmland and plantations do not. Studies find fewer kinds of animal, above all snakes, in small, cut-off patches. How hard this counts is a judgement call.`]),
     km != null ? `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching after about ${mins} min driving each way.` : `Trip ${pc(site.parts.trip)}: ${site.hours} h of searching.`,
     `Colour: ${go.word.toLowerCase()}. ${go.why}. The lower of the two sets the colour, so the same score is always the same colour, and green needs a good day or night and a good spot.`,
     ...groupsShown(view).map((g) => { const x = goFor(g.chance, { group: g.group, table: g.table, spotBest: g.best }, night); return `${g.label} ${g.pct}%: ${x.word.toLowerCase()}. ${x.why}.`; }),

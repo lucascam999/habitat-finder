@@ -31,7 +31,7 @@ every score out of 100. Built from WorldCover and the national land use map
 - open water is left out of the area. Wide water, houses and farmland cut habitat
   up; a road does not (40 m pixels).
 
-src/spot-habitat.js coverShare() turns it into a factor for each species from
+src/spot-habitat.js coverShare() turns `bushCover` into a factor for each species from
 how its records follow bush cover across Sydney walks (scripts/fit-bush-cover.py).
 Beside the trail (Lucas, 27 Dec: "how much actual bush there is either side of
 the trail"; mown parkland with trees is not bush), `bushBeside` stores the share

@@ -1,14 +1,12 @@
-"""Is the size of the joined-up patch a better guide than bush within 1 km? (1 Jan 2027)
+"""Step 2 of 3: which measure of the land around a walk tells later finds apart, near Sydney. (1 Jan 2027)
 
-Usage: python3 scripts/fit-bush-cover/patch_test.py <records cache.json>
+Usage: python3 scripts/fit-bush-cover/around_sydney.py <records cache.json>   (after around.py)
 
-Lucas asked whether bush cut off by the city holds less. This joins WorldCover
-bush (cover.py's rule, at 20 m) into patches over Sydney, gives every walk the
-size of the patch it is in, and compares it with bush within 1 km the way fit.py
-does: fitted on records before 2022, tested on 2022 on, effort held level. Then
-it counts the kinds of animal found in 20 observer-days at each walk, small
-patches against large. Results: docs/research/scoring-model.md, "Big bush first".
-Nothing it prints is loaded by the app.
+Joins bush into patches (cover.py's rule at 20 m), then compares patch size and
+natural land within 500 m to 10 km (nat), its joined-up part (con) and the mean of
+the two (half) the way fit.py does: fitted on records before 2022, tested on 2022
+on, effort held level. Then it counts the kinds of animal in 20 observer-days at
+each walk, small patches against large. Nothing it prints is loaded by the app.
 """
 import importlib.util,json,math,sys,numpy as np,rasterio
 from pathlib import Path
@@ -84,10 +82,13 @@ for rid,rows in raw.items():
         for p in('pre' if o['d']<S else 'post','all'): eff[p][rid].add((o['u'],o['d']));has[p][rid].add(ids[0])
         cnt[rid][ids[0]].add((o['u'],o['d']))
 ws=[w for w in hab if w in patch]
-X={'m1000':{w:hab[w]['m1000']/100 for w in ws},'m2000':{w:hab[w]['m2000']/100 for w in ws},'dry1000':{w:hab[w]['dry1000']/100 for w in ws}}
+NT=json.load(open('/tmp/nat3.json'));ws=[w for w in ws if w in NT]
+X={**{'nat'+r:{w:math.log(max(2,NT[w][r][0])/100) for w in ws} for r in('500','1000','2000','3000','5000','10000')},**{'con'+r:{w:math.log(max(2,NT[w][r][3])/100) for w in ws} for r in('1000','2000','3000','5000','10000')},'m1000':{w:hab[w]['m1000']/100 for w in ws},'m2000':{w:hab[w]['m2000']/100 for w in ws}}
 for v in('plain','core','gap40'): X['patch-'+v]={w:math.log10(max(1,min(1e5,patch[w][v])))/5 for w in ws}
 X['patch>1000ha']={w:float(patch[w]['plain']>1000) for w in ws};X['patch>300ha']={w:float(patch[w]['plain']>300) for w in ws}
-models={**{k:[k] for k in X},'m1000+patch':['m1000','patch-plain'],'m1000+core':['m1000','patch-core']}
+for nm,rs in(('avg1,3',('1000','3000')),('avg1,5',('1000','5000')),('avg1,3,10',('1000','3000','10000'))): X[nm]={w:sum(X['nat'+r][w] for r in rs)/len(rs) for w in ws}
+for r in('2000','3000','5000'): X['half'+r]={w:math.log(max(2,(NT[w][r][0]+NT[w][r][3])/2)/100) for w in ws}
+models={**{k:[k] for k in X},'nat1+5':['nat1000','nat5000'],'nat1+10':['nat1000','nat10000'],'nat1+3':['nat1000','nat3000']}
 W={p:[w for w in ws if len(eff[p][w])>=5] for p in eff}
 print({p:len(W[p]) for p in W}, 'corr',round(np.corrcoef([X['m1000'][w] for w in W['all']],[X['patch-plain'][w] for w in W['all']])[0,1],2))
 def D(p,cols): return sm.add_constant(np.column_stack([[math.log(len(eff[p][w])) for w in W[p]]]+[[X[c][w] for w in W[p]] for c in cols]),has_constant='add')
@@ -123,10 +124,12 @@ for lo,hi in((0,30),(30,300),(300,5000),(5000,1e9)):
         for g in r:R1[g].append(np.mean(r[g]))
         ROW[w]={g:float(np.mean(v)) for g,v in r.items()}
     print(lo,hi,'walks',n,{g:round(float(np.mean(v)),1) for g,v in R1.items()})
+
+import sys
 from numpy.random import default_rng
 rng=default_rng(2);wsx=list(ROW);small=[w for w in wsx if patch[w]['plain']<300];big=[w for w in wsx if patch[w]['plain']>=300]
 for g in('all','frogs','snakes','geckos','dusk'):
     a=np.array([ROW[w][g] for w in small]);b=np.array([ROW[w][g] for w in big]);bs=[rng.choice(a,len(a)).mean()/rng.choice(b,len(b)).mean() for _ in range(4000)]
-    lx=np.log([max(.02,hab[w]['dry1000']/100) for w in wsx]);y=np.array([ROW[w][g] for w in wsx]);m=sm.GLM(y,sm.add_constant(lx),family=sm.families.Poisson()).fit(scale='X2');la=np.log([max(1,patch[w]['plain']) for w in wsx]);m2=sm.GLM(y,sm.add_constant(la),family=sm.families.Poisson()).fit(scale='X2')
-    print(g,'small/big',round(a.mean()/b.mean(),2),np.round(np.percentile(bs,[2.5,97.5]),2),'power on bush 1km',round(m.params[1],2),np.round(m.conf_int()[1],2),'power on patch area',round(m2.params[1],3),np.round(m2.conf_int()[1],3),'dev',round(m.deviance,2),round(m2.deviance,2))
-print(sorted((round(patch[w]['plain']),w,round(ROW[w]['all'],1),round(ROW[w]['snakes'],1),hab[w]['dry1000']) for w in small))
+    lx=np.array([X['half3000'][w] for w in wsx]);y=np.array([ROW[w][g] for w in wsx]);m=sm.GLM(y,sm.add_constant(lx),family=sm.families.Poisson()).fit(scale='X2');la=np.log([max(1,patch[w]['plain']) for w in wsx]);m2=sm.GLM(y,sm.add_constant(la),family=sm.families.Poisson()).fit(scale='X2')
+    print(g,'small/big',round(a.mean()/b.mean(),2),np.round(np.percentile(bs,[2.5,97.5]),2),'power on half3000',round(m.params[1],2),np.round(m.conf_int()[1],2),'power on patch area',round(m2.params[1],3),np.round(m2.conf_int()[1],3),'dev',round(m.deviance,2),round(m2.deviance,2))
+print(sorted((round(patch[w]['plain']),w,round(ROW[w]['all'],1),round(ROW[w]['snakes'],1),NT[w]['1000'][1]) for w in small))

@@ -58,10 +58,10 @@
               },
               "bushCover": {
                 "type": "object",
-                "description": "Share of land within 500 m, 1 km and 2 km of the walk line that is bush: ESA WorldCover 2021 tree, shrub, wetland or mangrove with under 10% built-up pixels within about 100 m (scripts/spot-habitat/cover.py). Habitat amount around a site, Fahrig 2013. dry1000 and grass1000: shares of the dry land within 1 km (open water left out) that are bush, and grass away from buildings, for the big bush part of the score.",
+                "description": "Share of land within 500 m, 1 km and 2 km of the walk line that is bush: ESA WorldCover 2021 tree, shrub, wetland or mangrove with under 10% built-up pixels within about 100 m (scripts/spot-habitat/cover.py). Habitat amount around a site, Fahrig 2013. natural3000: share of the dry land within 3 km that is natural habitat of any kind (bush, and open country such as spinifex, native grassland, dunes and rock by the ABARES land use map; not farmland, plantation, parkland or town). joined3000: the part of it joined up with the walk. Both are for the big bush part of the score.",
                 "additionalProperties": false,
                 "required": ["m500", "m1000", "m2000"],
-                "properties": { "m500": { "$ref": "#/$defs/pct" }, "m1000": { "$ref": "#/$defs/pct" }, "m2000": { "$ref": "#/$defs/pct" }, "dry1000": { "$ref": "#/$defs/pct" }, "grass1000": { "$ref": "#/$defs/pct" } }
+                "properties": { "m500": { "$ref": "#/$defs/pct" }, "m1000": { "$ref": "#/$defs/pct" }, "m2000": { "$ref": "#/$defs/pct" }, "natural3000": { "$ref": "#/$defs/pct" }, "joined3000": { "$ref": "#/$defs/pct" } }
               },
               "fire": {
                 "type": "object",
