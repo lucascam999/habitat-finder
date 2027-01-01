@@ -1,0 +1,34 @@
+{
+    "spotId": "cpt-37-1-trail-side-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Sams Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.809882,
+            -30.826444
+          ],
+          [
+            152.809678,
+            -30.82614
+          ],
+          [
+            152.809174,
+            -30.825587
+          ],
+          [
+            152.80897,
+            -30.825136
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Ingalba State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,30 @@
+{
+    "spotId": "golf-circuit-track-tura-beach",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Golf Circuit",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.92508,
+            -36.85719
+          ],
+          [
+            149.92305,
+            -36.8568
+          ],
+          [
+            149.92146,
+            -36.85643
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground RE1, public recreation land."
+      }
+    ],
+    "noBestHabitat": true
+  }

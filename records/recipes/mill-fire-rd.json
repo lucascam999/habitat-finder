@@ -1,0 +1,38 @@
+{
+    "spotId": "mill-fire-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Mill Fire Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.168895,
+            -30.626937
+          ],
+          [
+            152.170531,
+            -30.627435
+          ],
+          [
+            152.178213,
+            -30.629044
+          ],
+          [
+            152.185259,
+            -30.623227
+          ],
+          [
+            152.185644,
+            -30.620213
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

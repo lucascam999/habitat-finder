@@ -1,0 +1,34 @@
+{
+    "spotId": "sirius-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Sirius Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.601038,
+            -30.491332
+          ],
+          [
+            152.599759,
+            -30.49039
+          ],
+          [
+            152.598106,
+            -30.488311
+          ],
+          [
+            152.589102,
+            -30.478996
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Oakes State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

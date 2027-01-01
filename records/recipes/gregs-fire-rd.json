@@ -1,0 +1,30 @@
+{
+    "spotId": "gregs-fire-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Gregs Fire Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.167871,
+            -30.627786
+          ],
+          [
+            152.170236,
+            -30.629685
+          ],
+          [
+            152.174592,
+            -30.63347
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

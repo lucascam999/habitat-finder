@@ -1,0 +1,70 @@
+{
+  "id": "point-lookout-rd-track-ebor",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 20,
+  "species": [
+    {
+      "id": "brown-toadlet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "glandular-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 5,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "spotted-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "three-toed-skink",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "verreauxs-tree-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "whites-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.505&lng=152.355&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

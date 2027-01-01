@@ -1,0 +1,30 @@
+{
+    "spotId": "watts-creek-rd-track-jeogla",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Watts Creek Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            152.152288,
+            -30.567516
+          ],
+          [
+            152.150536,
+            -30.564391
+          ],
+          [
+            152.148584,
+            -30.563449
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Styx River State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

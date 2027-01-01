@@ -408,9 +408,9 @@ test('explore: the list does not jump when the row at the top of the screen turn
   const { release } = await slowRegion(page, 'cairns-daintree', () => first);
   const earlier = testInfo.errors_.length;
   await page.goto('/index.html');
-  // Photos still on their way when the page is left are dropped by the browser. Any other fault counts.
-  testInfo.errors_.push(...testInfo.errors_.splice(earlier).filter((e) => !e.endsWith('(net::ERR_ABORTED)')));
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
+  // Photos still on their way when the page is left are dropped by the browser, which can say so a little late. Any other fault counts.
+  testInfo.errors_.push(...testInfo.errors_.splice(earlier).filter((e) => !e.endsWith('(net::ERR_ABORTED)')));
   await list(page);
   await tab(page).locator('[data-region="cairns-daintree"]').click();
   await tab(page).locator(`[data-explore-spot="${first}"]`).evaluate((n) => { const s = document.getElementById('sheet'); s.scrollTop += n.getBoundingClientRect().top - s.getBoundingClientRect().top - 20; });

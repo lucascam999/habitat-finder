@@ -1,0 +1,42 @@
+{
+    "spotId": "kiah-house-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Kiah House Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest and heath, then back the same way.",
+        "waypoints": [
+          [
+            149.91895,
+            -37.11302
+          ],
+          [
+            149.91752,
+            -37.11411
+          ],
+          [
+            149.91577,
+            -37.11482
+          ],
+          [
+            149.91493,
+            -37.11607
+          ],
+          [
+            149.9129,
+            -37.1159
+          ],
+          [
+            149.9128,
+            -37.11466
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+      }
+    ],
+    "noBestHabitat": true
+  }
