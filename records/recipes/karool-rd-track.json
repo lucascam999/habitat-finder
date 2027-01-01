@@ -1,53 +1,149 @@
 {
-    "spotId": "karool-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Karool Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.253997,
-            -33.429874
-          ],
-          [
-            151.25437,
-            -33.428587
-          ],
-          [
-            151.251472,
-            -33.428952
-          ],
-          [
-            151.249958,
-            -33.428379
-          ],
-          [
-            151.249717,
-            -33.427214
-          ],
-          [
-            151.24789,
-            -33.424885
-          ],
-          [
-            151.244818,
-            -33.42113
-          ],
-          [
-            151.245119,
-            -33.419122
-          ],
-          [
-            151.243061,
-            -33.414865
-          ]
+  "spotId": "karool-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Karool Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.253997,
+          -33.429874
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.25437,
+          -33.428587
+        ],
+        [
+          151.251472,
+          -33.428952
+        ],
+        [
+          151.249958,
+          -33.428379
+        ],
+        [
+          151.249717,
+          -33.427214
+        ],
+        [
+          151.24789,
+          -33.424885
+        ],
+        [
+          151.244818,
+          -33.42113
+        ],
+        [
+          151.245119,
+          -33.419122
+        ],
+        [
+          151.243061,
+          -33.414865
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.253997,
+          -33.429874
+        ],
+        [
+          151.253827,
+          -33.428436
+        ],
+        [
+          151.251472,
+          -33.428952
+        ],
+        [
+          151.249657,
+          -33.427636
+        ],
+        [
+          151.24828,
+          -33.425048
+        ],
+        [
+          151.247629,
+          -33.423499
+        ],
+        [
+          151.244818,
+          -33.42113
+        ],
+        [
+          151.244557,
+          -33.419925
+        ],
+        [
+          151.245681,
+          -33.417857
+        ],
+        [
+          151.244065,
+          -33.416311
+        ],
+        [
+          151.243061,
+          -33.414865
+        ],
+        [
+          151.244024,
+          -33.412937
+        ],
+        [
+          151.243121,
+          -33.411512
+        ],
+        [
+          151.241615,
+          -33.409604
+        ],
+        [
+          151.239798,
+          -33.407194
+        ],
+        [
+          151.240902,
+          -33.404544
+        ],
+        [
+          151.241565,
+          -33.403118
+        ],
+        [
+          151.240822,
+          -33.40109
+        ],
+        [
+          151.241685,
+          -33.399202
+        ],
+        [
+          151.240872,
+          -33.397295
+        ],
+        [
+          151.242338,
+          -33.395909
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground C1, National Parks."
+    }
+  ],
+  "noBestHabitat": true
+}

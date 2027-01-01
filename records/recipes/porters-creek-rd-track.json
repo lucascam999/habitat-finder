@@ -1,38 +1,94 @@
 {
- "spotId": "porters-creek-rd-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Porters Creek Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.372306,
-     -35.258528
-    ],
-    [
-     150.369226,
-     -35.255961
-    ],
-    [
-     150.367977,
-     -35.256321
-    ],
-    [
-     150.366794,
-     -35.257089
-    ],
-    [
-     150.374903,
-     -35.249448
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "porters-creek-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Porters Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.372306,
+          -35.258528
+        ],
+        [
+          150.369226,
+          -35.255961
+        ],
+        [
+          150.367977,
+          -35.256321
+        ],
+        [
+          150.366794,
+          -35.257089
+        ],
+        [
+          150.374903,
+          -35.249448
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.37231,
+          -35.25853
+        ],
+        [
+          150.36846,
+          -35.25822
+        ],
+        [
+          150.37026,
+          -35.25643
+        ],
+        [
+          150.36798,
+          -35.25632
+        ],
+        [
+          150.36678,
+          -35.25621
+        ],
+        [
+          150.36731,
+          -35.25435
+        ],
+        [
+          150.36985,
+          -35.25157
+        ],
+        [
+          150.37162,
+          -35.25051
+        ],
+        [
+          150.3749,
+          -35.24945
+        ],
+        [
+          150.377302,
+          -35.247941
+        ],
+        [
+          150.378664,
+          -35.246063
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Mcdonald State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,61 +1,133 @@
 {
- "spotId": "south-gan-gan-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "South Gan Gan Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through heath and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     152.131956,
-     -32.752466
-    ],
-    [
-     152.132433,
-     -32.751345
-    ],
-    [
-     152.132736,
-     -32.749786
-    ],
-    [
-     152.133455,
-     -32.748804
-    ],
-    [
-     152.139391,
-     -32.747602
-    ],
-    [
-     152.140693,
-     -32.746663
-    ],
-    [
-     152.142645,
-     -32.743316
-    ],
-    [
-     152.142311,
-     -32.742081
-    ],
-    [
-     152.142804,
-     -32.739698
-    ],
-    [
-     152.14128,
-     -32.739464
-    ],
-    [
-     152.139499,
-     -32.737262
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "south-gan-gan-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "South Gan Gan Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          152.131956,
+          -32.752466
+        ],
+        [
+          152.132433,
+          -32.751345
+        ],
+        [
+          152.132736,
+          -32.749786
+        ],
+        [
+          152.133455,
+          -32.748804
+        ],
+        [
+          152.139391,
+          -32.747602
+        ],
+        [
+          152.140693,
+          -32.746663
+        ],
+        [
+          152.142645,
+          -32.743316
+        ],
+        [
+          152.142311,
+          -32.742081
+        ],
+        [
+          152.142804,
+          -32.739698
+        ],
+        [
+          152.14128,
+          -32.739464
+        ],
+        [
+          152.139499,
+          -32.737262
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along South Gan Gan Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.131956,
+          -32.752466
+        ],
+        [
+          152.132562,
+          -32.750123
+        ],
+        [
+          152.133811,
+          -32.748729
+        ],
+        [
+          152.136553,
+          -32.748081
+        ],
+        [
+          152.139081,
+          -32.74761
+        ],
+        [
+          152.140783,
+          -32.746487
+        ],
+        [
+          152.142139,
+          -32.744301
+        ],
+        [
+          152.142268,
+          -32.742442
+        ],
+        [
+          152.142783,
+          -32.740276
+        ],
+        [
+          152.14128,
+          -32.739464
+        ],
+        [
+          152.139671,
+          -32.737947
+        ],
+        [
+          152.139499,
+          -32.737262
+        ],
+        [
+          152.139027,
+          -32.735601
+        ],
+        [
+          152.1366,
+          -32.734169
+        ],
+        [
+          152.135526,
+          -32.733817
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground C1, National Parks."
+    }
+  ],
+  "noBestHabitat": true
 }

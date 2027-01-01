@@ -1,78 +1,182 @@
 {
- "spotId": "wangat-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Wangat Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.7278,
-     -32.248469
-    ],
-    [
-     151.728518,
-     -32.247225
-    ],
-    [
-     151.729592,
-     -32.246105
-    ],
-    [
-     151.733641,
-     -32.244897
-    ],
-    [
-     151.734453,
-     -32.244053
-    ],
-    [
-     151.734313,
-     -32.242037
-    ],
-    [
-     151.734558,
-     -32.240813
-    ],
-    [
-     151.733733,
-     -32.239803
-    ],
-    [
-     151.732648,
-     -32.238769
-    ],
-    [
-     151.731726,
-     -32.23771
-    ],
-    [
-     151.730563,
-     -32.237069
-    ],
-    [
-     151.729201,
-     -32.236108
-    ],
-    [
-     151.729131,
-     -32.234881
-    ],
-    [
-     151.730015,
-     -32.233867
-    ],
-    [
-     151.730426,
-     -32.232635
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "wangat-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wangat Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.7278,
+          -32.248469
+        ],
+        [
+          151.728518,
+          -32.247225
+        ],
+        [
+          151.729592,
+          -32.246105
+        ],
+        [
+          151.733641,
+          -32.244897
+        ],
+        [
+          151.734453,
+          -32.244053
+        ],
+        [
+          151.734313,
+          -32.242037
+        ],
+        [
+          151.734558,
+          -32.240813
+        ],
+        [
+          151.733733,
+          -32.239803
+        ],
+        [
+          151.732648,
+          -32.238769
+        ],
+        [
+          151.731726,
+          -32.23771
+        ],
+        [
+          151.730563,
+          -32.237069
+        ],
+        [
+          151.729201,
+          -32.236108
+        ],
+        [
+          151.729131,
+          -32.234881
+        ],
+        [
+          151.730015,
+          -32.233867
+        ],
+        [
+          151.730426,
+          -32.232635
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Wangat Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.7278,
+          -32.24847
+        ],
+        [
+          151.72889,
+          -32.24698
+        ],
+        [
+          151.73118,
+          -32.24549
+        ],
+        [
+          151.73364,
+          -32.2449
+        ],
+        [
+          151.73377,
+          -32.24376
+        ],
+        [
+          151.73431,
+          -32.24204
+        ],
+        [
+          151.73425,
+          -32.24027
+        ],
+        [
+          151.73252,
+          -32.2385
+        ],
+        [
+          151.73098,
+          -32.23721
+        ],
+        [
+          151.72905,
+          -32.236
+        ],
+        [
+          151.72984,
+          -32.23417
+        ],
+        [
+          151.73043,
+          -32.23264
+        ],
+        [
+          151.729074,
+          -32.229749
+        ],
+        [
+          151.728592,
+          -32.227871
+        ],
+        [
+          151.727958,
+          -32.225924
+        ],
+        [
+          151.726736,
+          -32.22446
+        ],
+        [
+          151.724866,
+          -32.223414
+        ],
+        [
+          151.72311,
+          -32.221614
+        ],
+        [
+          151.723579,
+          -32.219727
+        ],
+        [
+          151.723529,
+          -32.217537
+        ],
+        [
+          151.72283,
+          -32.21584
+        ],
+        [
+          151.722027,
+          -32.214153
+        ],
+        [
+          151.720486,
+          -32.213199
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Chichester State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

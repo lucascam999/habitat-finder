@@ -1,54 +1,158 @@
 {
- "spotId": "goochs-trail-knob-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Knob Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.124803,
-     -32.378417
-    ],
-    [
-     152.124325,
-     -32.379666
-    ],
-    [
-     152.123433,
-     -32.380823
-    ],
-    [
-     152.120906,
-     -32.383955
-    ],
-    [
-     152.122998,
-     -32.385863
-    ],
-    [
-     152.124893,
-     -32.387871
-    ],
-    [
-     152.123014,
-     -32.389958
-    ],
-    [
-     152.122517,
-     -32.390907
-    ],
-    [
-     152.115981,
-     -32.394603
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "goochs-trail-knob-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Knob Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.124803,
+          -32.378417
+        ],
+        [
+          152.124325,
+          -32.379666
+        ],
+        [
+          152.123433,
+          -32.380823
+        ],
+        [
+          152.120906,
+          -32.383955
+        ],
+        [
+          152.122998,
+          -32.385863
+        ],
+        [
+          152.124893,
+          -32.387871
+        ],
+        [
+          152.123014,
+          -32.389958
+        ],
+        [
+          152.122517,
+          -32.390907
+        ],
+        [
+          152.115981,
+          -32.394603
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Lees Creek Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.1248,
+          -32.37842
+        ],
+        [
+          152.1238,
+          -32.38022
+        ],
+        [
+          152.12189,
+          -32.3817
+        ],
+        [
+          152.12091,
+          -32.38396
+        ],
+        [
+          152.123,
+          -32.38586
+        ],
+        [
+          152.12489,
+          -32.38787
+        ],
+        [
+          152.12301,
+          -32.38996
+        ],
+        [
+          152.12173,
+          -32.39186
+        ],
+        [
+          152.11939,
+          -32.3928
+        ],
+        [
+          152.11652,
+          -32.3942
+        ],
+        [
+          152.11598,
+          -32.3946
+        ],
+        [
+          152.114974,
+          -32.396119
+        ],
+        [
+          152.114172,
+          -32.398151
+        ],
+        [
+          152.112509,
+          -32.399358
+        ],
+        [
+          152.11032,
+          -32.398065
+        ],
+        [
+          152.108657,
+          -32.39687
+        ],
+        [
+          152.106697,
+          -32.396616
+        ],
+        [
+          152.10485,
+          -32.397618
+        ],
+        [
+          152.1026,
+          -32.397914
+        ],
+        [
+          152.100508,
+          -32.398524
+        ],
+        [
+          152.098407,
+          -32.399087
+        ],
+        [
+          152.09632,
+          -32.400142
+        ],
+        [
+          152.094992,
+          -32.401648
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

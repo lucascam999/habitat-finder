@@ -1,29 +1,80 @@
 {
- "spotId": "luncheon-creek-rd-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Luncheon Creek Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.436497,
-     -35.188341
-    ],
-    [
-     150.439387,
-     -35.182115
-    ],
-    [
-     150.445988,
-     -35.167645
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "luncheon-creek-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Luncheon Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.436497,
+          -35.188341
+        ],
+        [
+          150.439387,
+          -35.182115
+        ],
+        [
+          150.445988,
+          -35.167645
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.4365,
+          -35.18834
+        ],
+        [
+          150.43852,
+          -35.18299
+        ],
+        [
+          150.44093,
+          -35.18091
+        ],
+        [
+          150.44098,
+          -35.17835
+        ],
+        [
+          150.44327,
+          -35.17503
+        ],
+        [
+          150.44599,
+          -35.16765
+        ],
+        [
+          150.447926,
+          -35.162584
+        ],
+        [
+          150.452719,
+          -35.153416
+        ],
+        [
+          150.457873,
+          -35.150952
+        ],
+        [
+          150.460556,
+          -35.149128
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

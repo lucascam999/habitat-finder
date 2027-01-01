@@ -1,58 +1,134 @@
 {
- "spotId": "jamiesons-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Jamiesons Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.119296,
-     -32.28391
-    ],
-    [
-     152.118107,
-     -32.284477
-    ],
-    [
-     152.115028,
-     -32.285511
-    ],
-    [
-     152.111605,
-     -32.285747
-    ],
-    [
-     152.10682,
-     -32.284604
-    ],
-    [
-     152.104213,
-     -32.285937
-    ],
-    [
-     152.103215,
-     -32.286754
-    ],
-    [
-     152.101692,
-     -32.287443
-    ],
-    [
-     152.097555,
-     -32.289142
-    ],
-    [
-     152.096041,
-     -32.288753
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "jamiesons-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Jamiesons Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.119296,
+          -32.28391
+        ],
+        [
+          152.118107,
+          -32.284477
+        ],
+        [
+          152.115028,
+          -32.285511
+        ],
+        [
+          152.111605,
+          -32.285747
+        ],
+        [
+          152.10682,
+          -32.284604
+        ],
+        [
+          152.104213,
+          -32.285937
+        ],
+        [
+          152.103215,
+          -32.286754
+        ],
+        [
+          152.101692,
+          -32.287443
+        ],
+        [
+          152.097555,
+          -32.289142
+        ],
+        [
+          152.096041,
+          -32.288753
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Jamiesons Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.1193,
+          -32.28391
+        ],
+        [
+          152.11733,
+          -32.28468
+        ],
+        [
+          152.11503,
+          -32.28551
+        ],
+        [
+          152.11212,
+          -32.28579
+        ],
+        [
+          152.10833,
+          -32.28451
+        ],
+        [
+          152.10579,
+          -32.28465
+        ],
+        [
+          152.10421,
+          -32.28594
+        ],
+        [
+          152.10233,
+          -32.28723
+        ],
+        [
+          152.10058,
+          -32.28835
+        ],
+        [
+          152.09844,
+          -32.28942
+        ],
+        [
+          152.09638,
+          -32.28877
+        ],
+        [
+          152.093904,
+          -32.28886
+        ],
+        [
+          152.091874,
+          -32.289649
+        ],
+        [
+          152.089974,
+          -32.288835
+        ],
+        [
+          152.088171,
+          -32.287341
+        ],
+        [
+          152.086825,
+          -32.286634
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

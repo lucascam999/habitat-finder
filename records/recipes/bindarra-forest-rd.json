@@ -1,58 +1,166 @@
 {
- "spotId": "bindarra-forest-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Bindarra Forest Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.43543,
-     -32.173207
-    ],
-    [
-     151.433445,
-     -32.164684
-    ],
-    [
-     151.432457,
-     -32.163765
-    ],
-    [
-     151.431087,
-     -32.163268
-    ],
-    [
-     151.432707,
-     -32.161881
-    ],
-    [
-     151.431195,
-     -32.161721
-    ],
-    [
-     151.430893,
-     -32.160421
-    ],
-    [
-     151.430603,
-     -32.159164
-    ],
-    [
-     151.430025,
-     -32.156617
-    ],
-    [
-     151.430893,
-     -32.155861
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Masseys Creek State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "bindarra-forest-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bindarra Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.43543,
+          -32.173207
+        ],
+        [
+          151.433445,
+          -32.164684
+        ],
+        [
+          151.432457,
+          -32.163765
+        ],
+        [
+          151.431087,
+          -32.163268
+        ],
+        [
+          151.432707,
+          -32.161881
+        ],
+        [
+          151.431195,
+          -32.161721
+        ],
+        [
+          151.430893,
+          -32.160421
+        ],
+        [
+          151.430603,
+          -32.159164
+        ],
+        [
+          151.430025,
+          -32.156617
+        ],
+        [
+          151.430893,
+          -32.155861
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Masseys Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bungari Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.43543,
+          -32.17321
+        ],
+        [
+          151.43593,
+          -32.17099
+        ],
+        [
+          151.43603,
+          -32.16886
+        ],
+        [
+          151.43556,
+          -32.16709
+        ],
+        [
+          151.43411,
+          -32.16557
+        ],
+        [
+          151.43204,
+          -32.16339
+        ],
+        [
+          151.43177,
+          -32.16291
+        ],
+        [
+          151.432,
+          -32.16184
+        ],
+        [
+          151.43089,
+          -32.16042
+        ],
+        [
+          151.43006,
+          -32.15769
+        ],
+        [
+          151.4305,
+          -32.15631
+        ],
+        [
+          151.43089,
+          -32.15586
+        ],
+        [
+          151.429056,
+          -32.155168
+        ],
+        [
+          151.429665,
+          -32.153409
+        ],
+        [
+          151.429006,
+          -32.151706
+        ],
+        [
+          151.430857,
+          -32.150802
+        ],
+        [
+          151.430199,
+          -32.149084
+        ],
+        [
+          151.429059,
+          -32.147607
+        ],
+        [
+          151.42687,
+          -32.146567
+        ],
+        [
+          151.424859,
+          -32.145935
+        ],
+        [
+          151.423311,
+          -32.144834
+        ],
+        [
+          151.425286,
+          -32.144005
+        ],
+        [
+          151.426603,
+          -32.142468
+        ],
+        [
+          151.426959,
+          -32.1417
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Masseys Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

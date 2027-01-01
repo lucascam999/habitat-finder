@@ -1,66 +1,126 @@
 {
- "spotId": "johnsons-creek-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Johnsons Creek Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.085473,
-     -32.290829
-    ],
-    [
-     152.085414,
-     -32.292094
-    ],
-    [
-     152.085269,
-     -32.294747
-    ],
-    [
-     152.085822,
-     -32.295962
-    ],
-    [
-     152.086063,
-     -32.298379
-    ],
-    [
-     152.085865,
-     -32.299685
-    ],
-    [
-     152.085156,
-     -32.302243
-    ],
-    [
-     152.085284,
-     -32.304794
-    ],
-    [
-     152.085521,
-     -32.306287
-    ],
-    [
-     152.086379,
-     -32.308826
-    ],
-    [
-     152.08685,
-     -32.310018
-    ],
-    [
-     152.087388,
-     -32.311166
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "johnsons-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Johnsons Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.085473,
+          -32.290829
+        ],
+        [
+          152.085414,
+          -32.292094
+        ],
+        [
+          152.085269,
+          -32.294747
+        ],
+        [
+          152.085822,
+          -32.295962
+        ],
+        [
+          152.086063,
+          -32.298379
+        ],
+        [
+          152.085865,
+          -32.299685
+        ],
+        [
+          152.085156,
+          -32.302243
+        ],
+        [
+          152.085284,
+          -32.304794
+        ],
+        [
+          152.085521,
+          -32.306287
+        ],
+        [
+          152.086379,
+          -32.308826
+        ],
+        [
+          152.08685,
+          -32.310018
+        ],
+        [
+          152.087388,
+          -32.311166
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Johnsons Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.08547,
+          -32.29083
+        ],
+        [
+          152.08531,
+          -32.29269
+        ],
+        [
+          152.08527,
+          -32.29475
+        ],
+        [
+          152.08553,
+          -32.29659
+        ],
+        [
+          152.08604,
+          -32.29897
+        ],
+        [
+          152.08516,
+          -32.30224
+        ],
+        [
+          152.08528,
+          -32.30479
+        ],
+        [
+          152.08565,
+          -32.30698
+        ],
+        [
+          152.08638,
+          -32.30926
+        ],
+        [
+          152.08739,
+          -32.31117
+        ],
+        [
+          152.085671,
+          -32.312906
+        ],
+        [
+          152.084413,
+          -32.314828
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,37 +1,137 @@
 {
- "spotId": "lemon-tree-yambo-link-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Lemon Tree Yambo Link Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     151.371137,
-     -33.15607
-    ],
-    [
-     151.372177,
-     -33.15517
-    ],
-    [
-     151.3731,
-     -33.15406
-    ],
-    [
-     151.373851,
-     -33.152938
-    ],
-    [
-     151.373942,
-     -33.143822
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "lemon-tree-yambo-link-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Lemon Tree Yambo Link Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.371137,
+          -33.15607
+        ],
+        [
+          151.372177,
+          -33.15517
+        ],
+        [
+          151.3731,
+          -33.15406
+        ],
+        [
+          151.373851,
+          -33.152938
+        ],
+        [
+          151.373942,
+          -33.143822
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Lemon Tree Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.371137,
+          -33.15607
+        ],
+        [
+          151.372944,
+          -33.154752
+        ],
+        [
+          151.373851,
+          -33.152938
+        ],
+        [
+          151.376431,
+          -33.151711
+        ],
+        [
+          151.379215,
+          -33.151307
+        ],
+        [
+          151.380492,
+          -33.150548
+        ],
+        [
+          151.379217,
+          -33.149289
+        ],
+        [
+          151.377176,
+          -33.148378
+        ],
+        [
+          151.375317,
+          -33.147448
+        ],
+        [
+          151.374789,
+          -33.145225
+        ],
+        [
+          151.373942,
+          -33.143822
+        ],
+        [
+          151.373276,
+          -33.142236
+        ],
+        [
+          151.371654,
+          -33.140022
+        ],
+        [
+          151.371372,
+          -33.13799
+        ],
+        [
+          151.369932,
+          -33.13641
+        ],
+        [
+          151.367776,
+          -33.135197
+        ],
+        [
+          151.365845,
+          -33.133301
+        ],
+        [
+          151.36652,
+          -33.131639
+        ],
+        [
+          151.369803,
+          -33.131855
+        ],
+        [
+          151.370651,
+          -33.130336
+        ],
+        [
+          151.371896,
+          -33.129546
+        ],
+        [
+          151.372276,
+          -33.129343
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The public land map leaves out a short piece of this trail. The state planning map zones this ground C1, National Parks."
+    }
+  ],
+  "noBestHabitat": true
 }

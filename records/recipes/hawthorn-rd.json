@@ -1,62 +1,162 @@
 {
- "spotId": "hawthorn-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Hawthorn Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.431215,
-     -35.11247
-    ],
-    [
-     150.429636,
-     -35.112426
-    ],
-    [
-     150.428535,
-     -35.113171
-    ],
-    [
-     150.42827,
-     -35.114582
-    ],
-    [
-     150.427408,
-     -35.115651
-    ],
-    [
-     150.42593,
-     -35.116433
-    ],
-    [
-     150.424289,
-     -35.116342
-    ],
-    [
-     150.422509,
-     -35.115455
-    ],
-    [
-     150.423327,
-     -35.119232
-    ],
-    [
-     150.423173,
-     -35.120427
-    ],
-    [
-     150.423793,
-     -35.122863
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "hawthorn-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Hawthorn Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.431215,
+          -35.11247
+        ],
+        [
+          150.429636,
+          -35.112426
+        ],
+        [
+          150.428535,
+          -35.113171
+        ],
+        [
+          150.42827,
+          -35.114582
+        ],
+        [
+          150.427408,
+          -35.115651
+        ],
+        [
+          150.42593,
+          -35.116433
+        ],
+        [
+          150.424289,
+          -35.116342
+        ],
+        [
+          150.422509,
+          -35.115455
+        ],
+        [
+          150.423327,
+          -35.119232
+        ],
+        [
+          150.423173,
+          -35.120427
+        ],
+        [
+          150.423793,
+          -35.122863
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Hawthorn Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.43117,
+          -35.11252
+        ],
+        [
+          150.42854,
+          -35.11317
+        ],
+        [
+          150.42741,
+          -35.11565
+        ],
+        [
+          150.42496,
+          -35.1165
+        ],
+        [
+          150.42378,
+          -35.11492
+        ],
+        [
+          150.42378,
+          -35.11307
+        ],
+        [
+          150.4225,
+          -35.11494
+        ],
+        [
+          150.42194,
+          -35.11715
+        ],
+        [
+          150.42333,
+          -35.11923
+        ],
+        [
+          150.42389,
+          -35.12199
+        ],
+        [
+          150.42379,
+          -35.12286
+        ],
+        [
+          150.421366,
+          -35.122711
+        ],
+        [
+          150.420391,
+          -35.121943
+        ],
+        [
+          150.419612,
+          -35.120782
+        ],
+        [
+          150.418163,
+          -35.120137
+        ],
+        [
+          150.416023,
+          -35.122489
+        ],
+        [
+          150.414824,
+          -35.124016
+        ],
+        [
+          150.412626,
+          -35.124049
+        ],
+        [
+          150.41066,
+          -35.123222
+        ],
+        [
+          150.408829,
+          -35.124761
+        ],
+        [
+          150.408774,
+          -35.127285
+        ],
+        [
+          150.408805,
+          -35.128055
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,50 +1,134 @@
 {
- "spotId": "mallee-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Mallee Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
-   "waypoints": [
-    [
-     150.423764,
-     -35.061989
-    ],
-    [
-     150.433163,
-     -35.062671
-    ],
-    [
-     150.43621,
-     -35.063452
-    ],
-    [
-     150.441928,
-     -35.065604
-    ],
-    [
-     150.443516,
-     -35.065077
-    ],
-    [
-     150.444997,
-     -35.064541
-    ],
-    [
-     150.447924,
-     -35.064576
-    ],
-    [
-     150.449424,
-     -35.064767
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "mallee-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Mallee Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          150.423764,
+          -35.061989
+        ],
+        [
+          150.433163,
+          -35.062671
+        ],
+        [
+          150.43621,
+          -35.063452
+        ],
+        [
+          150.441928,
+          -35.065604
+        ],
+        [
+          150.443516,
+          -35.065077
+        ],
+        [
+          150.444997,
+          -35.064541
+        ],
+        [
+          150.447924,
+          -35.064576
+        ],
+        [
+          150.449424,
+          -35.064767
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.42376,
+          -35.06199
+        ],
+        [
+          150.4277,
+          -35.06321
+        ],
+        [
+          150.43089,
+          -35.06303
+        ],
+        [
+          150.43316,
+          -35.06267
+        ],
+        [
+          150.43621,
+          -35.06345
+        ],
+        [
+          150.44025,
+          -35.0651
+        ],
+        [
+          150.445,
+          -35.06454
+        ],
+        [
+          150.44728,
+          -35.06477
+        ],
+        [
+          150.44942,
+          -35.06477
+        ],
+        [
+          150.452729,
+          -35.066311
+        ],
+        [
+          150.454673,
+          -35.067658
+        ],
+        [
+          150.456377,
+          -35.068815
+        ],
+        [
+          150.458004,
+          -35.070086
+        ],
+        [
+          150.459936,
+          -35.072094
+        ],
+        [
+          150.462033,
+          -35.073111
+        ],
+        [
+          150.465001,
+          -35.074432
+        ],
+        [
+          150.467349,
+          -35.076403
+        ],
+        [
+          150.47032,
+          -35.07752
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Yerriyong State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

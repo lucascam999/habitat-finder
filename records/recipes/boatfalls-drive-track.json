@@ -1,61 +1,128 @@
 {
- "spotId": "boatfalls-drive-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Boatfalls Drive",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.817396,
-     -32.603712
-    ],
-    [
-     151.816522,
-     -32.603644
-    ],
-    [
-     151.815325,
-     -32.603655
-    ],
-    [
-     151.814937,
-     -32.602422
-    ],
-    [
-     151.813218,
-     -32.602352
-    ],
-    [
-     151.811575,
-     -32.602033
-    ],
-    [
-     151.808871,
-     -32.604515
-    ],
-    [
-     151.808422,
-     -32.605721
-    ],
-    [
-     151.805529,
-     -32.609133
-    ],
-    [
-     151.805554,
-     -32.61033
-    ],
-    [
-     151.801338,
-     -32.609289
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "boatfalls-drive-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Boatfalls Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.817396,
+          -32.603712
+        ],
+        [
+          151.816522,
+          -32.603644
+        ],
+        [
+          151.815325,
+          -32.603655
+        ],
+        [
+          151.814937,
+          -32.602422
+        ],
+        [
+          151.813218,
+          -32.602352
+        ],
+        [
+          151.811575,
+          -32.602033
+        ],
+        [
+          151.808871,
+          -32.604515
+        ],
+        [
+          151.808422,
+          -32.605721
+        ],
+        [
+          151.805529,
+          -32.609133
+        ],
+        [
+          151.805554,
+          -32.61033
+        ],
+        [
+          151.801338,
+          -32.609289
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.8174,
+          -32.60371
+        ],
+        [
+          151.81585,
+          -32.60362
+        ],
+        [
+          151.81494,
+          -32.60242
+        ],
+        [
+          151.81276,
+          -32.60216
+        ],
+        [
+          151.81041,
+          -32.60263
+        ],
+        [
+          151.80887,
+          -32.60451
+        ],
+        [
+          151.80758,
+          -32.60632
+        ],
+        [
+          151.80636,
+          -32.60856
+        ],
+        [
+          151.80555,
+          -32.61033
+        ],
+        [
+          151.80295,
+          -32.6099
+        ],
+        [
+          151.80134,
+          -32.60929
+        ],
+        [
+          151.799658,
+          -32.608209
+        ],
+        [
+          151.797455,
+          -32.60725
+        ],
+        [
+          151.79704,
+          -32.606719
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

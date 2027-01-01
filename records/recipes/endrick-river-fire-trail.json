@@ -1,41 +1,128 @@
 {
- "spotId": "endrick-river-fire-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Endrick River Fire Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, swampy ground and creeks and heath, then back the same way.",
-   "waypoints": [
-    [
-     150.256695,
-     -35.133999
-    ],
-    [
-     150.254241,
-     -35.13751
-    ],
-    [
-     150.251084,
-     -35.142125
-    ],
-    [
-     150.252736,
-     -35.144161
-    ],
-    [
-     150.253595,
-     -35.145283
-    ],
-    [
-     150.260728,
-     -35.150124
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "endrick-river-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Endrick River Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, swampy ground and creeks and heath, then back the same way.",
+      "waypoints": [
+        [
+          150.256695,
+          -35.133999
+        ],
+        [
+          150.254241,
+          -35.13751
+        ],
+        [
+          150.251084,
+          -35.142125
+        ],
+        [
+          150.252736,
+          -35.144161
+        ],
+        [
+          150.253595,
+          -35.145283
+        ],
+        [
+          150.260728,
+          -35.150124
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Endrick River Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.2567,
+          -35.134
+        ],
+        [
+          150.25424,
+          -35.13751
+        ],
+        [
+          150.25196,
+          -35.14034
+        ],
+        [
+          150.25108,
+          -35.14213
+        ],
+        [
+          150.25274,
+          -35.14416
+        ],
+        [
+          150.25465,
+          -35.14644
+        ],
+        [
+          150.25677,
+          -35.14744
+        ],
+        [
+          150.25902,
+          -35.1479
+        ],
+        [
+          150.26052,
+          -35.14928
+        ],
+        [
+          150.26073,
+          -35.15012
+        ],
+        [
+          150.259414,
+          -35.152292
+        ],
+        [
+          150.258177,
+          -35.154452
+        ],
+        [
+          150.258594,
+          -35.156968
+        ],
+        [
+          150.260737,
+          -35.15986
+        ],
+        [
+          150.260268,
+          -35.161968
+        ],
+        [
+          150.259683,
+          -35.163877
+        ],
+        [
+          150.259377,
+          -35.167059
+        ],
+        [
+          150.257546,
+          -35.168884
+        ],
+        [
+          150.255153,
+          -35.170746
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

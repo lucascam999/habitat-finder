@@ -1,34 +1,130 @@
 {
- "spotId": "burnt-ridge-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Burnt Ridge Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-   "waypoints": [
-    [
-     150.388085,
-     -35.169436
-    ],
-    [
-     150.398185,
-     -35.17697
-    ],
-    [
-     150.399429,
-     -35.177905
-    ],
-    [
-     150.404723,
-     -35.184237
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Jerrawangala State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "burnt-ridge-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Burnt Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.388085,
+          -35.169436
+        ],
+        [
+          150.398185,
+          -35.17697
+        ],
+        [
+          150.399429,
+          -35.177905
+        ],
+        [
+          150.404723,
+          -35.184237
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Jerrawangala State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Whalebone Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          150.38808,
+          -35.16944
+        ],
+        [
+          150.39107,
+          -35.17138
+        ],
+        [
+          150.39351,
+          -35.17256
+        ],
+        [
+          150.39504,
+          -35.17527
+        ],
+        [
+          150.39819,
+          -35.17697
+        ],
+        [
+          150.40061,
+          -35.1792
+        ],
+        [
+          150.4021,
+          -35.18171
+        ],
+        [
+          150.4037,
+          -35.18364
+        ],
+        [
+          150.40472,
+          -35.18424
+        ],
+        [
+          150.406137,
+          -35.185699
+        ],
+        [
+          150.407692,
+          -35.186892
+        ],
+        [
+          150.407896,
+          -35.188707
+        ],
+        [
+          150.408459,
+          -35.190259
+        ],
+        [
+          150.409355,
+          -35.191833
+        ],
+        [
+          150.407338,
+          -35.191394
+        ],
+        [
+          150.405305,
+          -35.192034
+        ],
+        [
+          150.404355,
+          -35.193617
+        ],
+        [
+          150.403359,
+          -35.195845
+        ],
+        [
+          150.405075,
+          -35.19645
+        ],
+        [
+          150.40707,
+          -35.19786
+        ],
+        [
+          150.40854,
+          -35.199675
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Jerrawangala State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

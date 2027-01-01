@@ -1,46 +1,126 @@
 {
- "spotId": "purgatory-rd",
- "options": [
-  {
-   "id": "track",
-   "label": "Purgatory Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.071118,
-     -32.405715
-    ],
-    [
-     152.074851,
-     -32.403486
-    ],
-    [
-     152.07659,
-     -32.403631
-    ],
-    [
-     152.079551,
-     -32.396892
-    ],
-    [
-     152.078564,
-     -32.394645
-    ],
-    [
-     152.079036,
-     -32.393195
-    ],
-    [
-     152.083413,
-     -32.389807
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "purgatory-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Purgatory Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.071118,
+          -32.405715
+        ],
+        [
+          152.074851,
+          -32.403486
+        ],
+        [
+          152.07659,
+          -32.403631
+        ],
+        [
+          152.079551,
+          -32.396892
+        ],
+        [
+          152.078564,
+          -32.394645
+        ],
+        [
+          152.079036,
+          -32.393195
+        ],
+        [
+          152.083413,
+          -32.389807
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Purgatory Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.07112,
+          -32.40572
+        ],
+        [
+          152.07337,
+          -32.40443
+        ],
+        [
+          152.07575,
+          -32.40361
+        ],
+        [
+          152.07771,
+          -32.40238
+        ],
+        [
+          152.07897,
+          -32.40061
+        ],
+        [
+          152.08032,
+          -32.39847
+        ],
+        [
+          152.07955,
+          -32.39689
+        ],
+        [
+          152.07856,
+          -32.39464
+        ],
+        [
+          152.07987,
+          -32.39274
+        ],
+        [
+          152.08341,
+          -32.38981
+        ],
+        [
+          152.083199,
+          -32.387887
+        ],
+        [
+          152.081222,
+          -32.38685
+        ],
+        [
+          152.081557,
+          -32.384915
+        ],
+        [
+          152.082008,
+          -32.383003
+        ],
+        [
+          152.082741,
+          -32.381296
+        ],
+        [
+          152.085044,
+          -32.380475
+        ],
+        [
+          152.085902,
+          -32.381291
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

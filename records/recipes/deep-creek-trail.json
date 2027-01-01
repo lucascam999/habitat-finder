@@ -1,54 +1,150 @@
 {
- "spotId": "deep-creek-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Deep Creek Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     152.11663,
-     -32.314917
-    ],
-    [
-     152.119901,
-     -32.315781
-    ],
-    [
-     152.120025,
-     -32.314627
-    ],
-    [
-     152.124864,
-     -32.311723
-    ],
-    [
-     152.125549,
-     -32.313065
-    ],
-    [
-     152.132229,
-     -32.316417
-    ],
-    [
-     152.134024,
-     -32.316306
-    ],
-    [
-     152.135771,
-     -32.316755
-    ],
-    [
-     152.137175,
-     -32.316587
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "deep-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Deep Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.11663,
+          -32.314917
+        ],
+        [
+          152.119901,
+          -32.315781
+        ],
+        [
+          152.120025,
+          -32.314627
+        ],
+        [
+          152.124864,
+          -32.311723
+        ],
+        [
+          152.125549,
+          -32.313065
+        ],
+        [
+          152.132229,
+          -32.316417
+        ],
+        [
+          152.134024,
+          -32.316306
+        ],
+        [
+          152.135771,
+          -32.316755
+        ],
+        [
+          152.137175,
+          -32.316587
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cedars Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.11663,
+          -32.31492
+        ],
+        [
+          152.11878,
+          -32.31522
+        ],
+        [
+          152.12002,
+          -32.31497
+        ],
+        [
+          152.1226,
+          -32.31226
+        ],
+        [
+          152.12486,
+          -32.31172
+        ],
+        [
+          152.12619,
+          -32.31344
+        ],
+        [
+          152.12836,
+          -32.31402
+        ],
+        [
+          152.13037,
+          -32.31531
+        ],
+        [
+          152.13223,
+          -32.31642
+        ],
+        [
+          152.13465,
+          -32.31654
+        ],
+        [
+          152.13718,
+          -32.31659
+        ],
+        [
+          152.139494,
+          -32.316065
+        ],
+        [
+          152.14019,
+          -32.317475
+        ],
+        [
+          152.141791,
+          -32.318688
+        ],
+        [
+          152.144976,
+          -32.319485
+        ],
+        [
+          152.147069,
+          -32.321352
+        ],
+        [
+          152.144809,
+          -32.32214
+        ],
+        [
+          152.145194,
+          -32.323767
+        ],
+        [
+          152.14359,
+          -32.325364
+        ],
+        [
+          152.141215,
+          -32.325918
+        ],
+        [
+          152.13864,
+          -32.326867
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Myall River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,46 +1,146 @@
 {
- "spotId": "boonabilla-forest-rd-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Boonabilla Forest Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.413485,
-     -32.177022
-    ],
-    [
-     151.411755,
-     -32.175232
-    ],
-    [
-     151.414631,
-     -32.171436
-    ],
-    [
-     151.413,
-     -32.167803
-    ],
-    [
-     151.413131,
-     -32.160392
-    ],
-    [
-     151.413039,
-     -32.159179
-    ],
-    [
-     151.413099,
-     -32.157857
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm",
-   "allowOffBushland": "The track is in Masseys Creek State Forest, which the NSW planning map zones RU3 Forestry."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "boonabilla-forest-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Boonabilla Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.413485,
+          -32.177022
+        ],
+        [
+          151.411755,
+          -32.175232
+        ],
+        [
+          151.414631,
+          -32.171436
+        ],
+        [
+          151.413,
+          -32.167803
+        ],
+        [
+          151.413131,
+          -32.160392
+        ],
+        [
+          151.413039,
+          -32.159179
+        ],
+        [
+          151.413099,
+          -32.157857
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Masseys Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.41349,
+          -32.17702
+        ],
+        [
+          151.41195,
+          -32.17596
+        ],
+        [
+          151.4127,
+          -32.17365
+        ],
+        [
+          151.41351,
+          -32.17215
+        ],
+        [
+          151.41399,
+          -32.17126
+        ],
+        [
+          151.41294,
+          -32.16846
+        ],
+        [
+          151.41208,
+          -32.16671
+        ],
+        [
+          151.41182,
+          -32.1637
+        ],
+        [
+          151.41281,
+          -32.16119
+        ],
+        [
+          151.41302,
+          -32.15848
+        ],
+        [
+          151.4131,
+          -32.15786
+        ],
+        [
+          151.414309,
+          -32.156487
+        ],
+        [
+          151.412828,
+          -32.155379
+        ],
+        [
+          151.413772,
+          -32.153744
+        ],
+        [
+          151.413944,
+          -32.152672
+        ],
+        [
+          151.411498,
+          -32.151654
+        ],
+        [
+          151.410682,
+          -32.148748
+        ],
+        [
+          151.409996,
+          -32.146658
+        ],
+        [
+          151.410639,
+          -32.144951
+        ],
+        [
+          151.409674,
+          -32.143225
+        ],
+        [
+          151.407507,
+          -32.142098
+        ],
+        [
+          151.407421,
+          -32.141499
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Masseys Creek State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }
