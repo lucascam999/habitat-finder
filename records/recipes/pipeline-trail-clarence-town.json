@@ -1,0 +1,116 @@
+{
+    "spotId": "pipeline-trail-clarence-town",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Clarence Town Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.731582,
+            -32.600141
+          ],
+          [
+            151.730976,
+            -32.59918
+          ],
+          [
+            151.72677,
+            -32.596812
+          ],
+          [
+            151.725934,
+            -32.595944
+          ],
+          [
+            151.725504,
+            -32.593269
+          ],
+          [
+            151.724882,
+            -32.589382
+          ],
+          [
+            151.724474,
+            -32.58846
+          ],
+          [
+            151.721907,
+            -32.592581
+          ],
+          [
+            151.721524,
+            -32.591497
+          ],
+          [
+            151.721835,
+            -32.590367
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm"
+      },
+      {
+        "id": "further",
+        "label": "Further along Pipeline Trail",
+        "mode": "walk",
+        "pick": "long",
+        "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+        "waypoints": [
+          [
+            151.73158,
+            -32.60014
+          ],
+          [
+            151.72911,
+            -32.59802
+          ],
+          [
+            151.72628,
+            -32.59656
+          ],
+          [
+            151.72572,
+            -32.59443
+          ],
+          [
+            151.72533,
+            -32.59106
+          ],
+          [
+            151.7249,
+            -32.59014
+          ],
+          [
+            151.724067,
+            -32.588297
+          ],
+          [
+            151.722887,
+            -32.589888
+          ],
+          [
+            151.722028,
+            -32.592274
+          ],
+          [
+            151.721063,
+            -32.594751
+          ],
+          [
+            151.719689,
+            -32.598439
+          ],
+          [
+            151.719089,
+            -32.600324
+          ]
+        ],
+        "source": "osm",
+        "return": "same-way"
+      }
+    ],
+    "noBestHabitat": true
+  }

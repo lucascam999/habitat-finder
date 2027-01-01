@@ -1,0 +1,30 @@
+{
+  "spotId": "minmi-rd-track-cameron-park",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Minmi Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.62262,
+          -32.90439
+        ],
+        [
+          151.62309,
+          -32.90358
+        ],
+        [
+          151.62446,
+          -32.90365
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

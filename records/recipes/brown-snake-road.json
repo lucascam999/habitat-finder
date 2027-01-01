@@ -1,0 +1,54 @@
+{
+  "spotId": "brown-snake-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Brown Snake Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          152.389778,
+          -29.954862
+        ],
+        [
+          152.391223,
+          -29.954693
+        ],
+        [
+          152.39419,
+          -29.953703
+        ],
+        [
+          152.395654,
+          -29.953322
+        ],
+        [
+          152.396888,
+          -29.953145
+        ],
+        [
+          152.397349,
+          -29.949747
+        ],
+        [
+          152.397516,
+          -29.948646
+        ],
+        [
+          152.397669,
+          -29.947096
+        ],
+        [
+          152.398422,
+          -29.945982
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}
