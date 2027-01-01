@@ -1,0 +1,29 @@
+{
+  "id": "toorale-national-park",
+  "name": "Toorale National Park",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Toorale National Park",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road and keep trails and gates clear."
+  },
+  "notes": "National Parks: Toorale National Park and State Conservation Area is always open, but may have to close at times due to poor weather or fire danger. The dirt roads close after rain: check the park alerts the same day.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/toorale-national-park/visitor-info",
+      "title": "NPWS: Toorale National Park visitor info",
+      "checked": "2027-01-01"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2026-12-31"
+    }
+  ]
+}

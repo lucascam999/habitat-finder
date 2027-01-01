@@ -1,0 +1,19 @@
+{
+  "id": "lanes-mill-road-cruise",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 2,
+  "species": [
+    {
+      "id": "de-vis-banded-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-shovel-nosed-snake",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.57&lng=149.377&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
