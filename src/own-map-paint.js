@@ -109,10 +109,10 @@ export function painter(store) {
     const [a, b] = key.split('_').map(Number);
     const at = ([x, y]) => [x * 2 ** level - a, y * 2 ** level - b];
     const t = shapes.get(name) ?? detailTile(habitat.dir, kind, key, habitat.index).then((fc) => {
-      const by = new Map(); // zone, 'swamp' or 'private' -> one path
-      for (const { geometry, properties: { s, z } } of fc.features) {
+      const by = new Map(); // zone, 'swamp', 'private' or 'check' -> one path
+      for (const { geometry, properties: { s, z, m } } of fc.features) {
         if (!geometry) continue;
-        const what = kind === 'private' ? 'private' : s ? 'swamp' : z;
+        const what = kind === 'private' ? (m ? 'check' : 'private') : s ? 'swamp' : z;
         if (!by.has(what)) by.set(what, new Path2D());
         const path = by.get(what);
         for (const poly of geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates) {
@@ -216,11 +216,11 @@ export function painter(store) {
     });
     each((what, path, dot) => {
       if (what === 'swamp') return;
-      if (what === 'private') { // a faint hatch, the same size at every zoom
+      if (what === 'private' || what === 'check') { // a faint hatch or dots, the same size at every zoom
         g.save();
         g.clip(path, 'evenodd');
         g.setTransform(ratio, 0, 0, ratio, 0, 0);
-        g.fillStyle = hatch(colours.private);
+        g.fillStyle = what === 'check' ? dots(colours.check) : hatch(colours.private);
         g.fillRect(0, 0, SQUARE, SQUARE);
         g.restore();
         return;
@@ -239,6 +239,13 @@ export function painter(store) {
       g.setLineDash([]);
     });
     return { pictures: { bush: take(g) }, late };
+  }
+  function dots(colour) {
+    const c = makeCanvas(8, 8);
+    const g = c.getContext('2d');
+    g.fillStyle = colour;
+    for (const [x, y] of [[2, 2], [6, 6]]) { g.beginPath(); g.arc(x, y, 1, 0, 7); g.fill(); }
+    return g.createPattern(c, 'repeat');
   }
   function hatch(colour) {
     const c = makeCanvas(8, 8);
@@ -418,7 +425,7 @@ export function painter(store) {
   /** @param {object} job { sort: 'square', 'bush' (the habitat colours), 'names' or 'ahead', and what that one takes } */
   return {
     paint: (job) => sorts[job.sort](job),
-    /** @param {object | null} from { dir, index: data/habitat/index.json with its lists of tiles as Sets, colours by zone, 'swamp' and 'private' } */
+    /** @param {object | null} from { dir, index: data/habitat/index.json with its lists of tiles as Sets, colours by zone, 'swamp', 'private' and 'check' } */
     setHabitat(from) { if (from?.index.built !== habitat?.index.built || from?.dir !== habitat?.dir) shapes.clear(); habitat = from; }
   };
 }

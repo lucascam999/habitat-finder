@@ -228,7 +228,8 @@ def zoning(box):
 # Land the public may walk on, by who looks after it (mmgt_ongrd in Public Land Management).
 PARKS = ('NATIONAL PARK', 'STATE PARK', 'NATIONAL PARKS ACT', 'WILDERNESS PARK', 'COASTAL PARK', 'REGIONAL PARK', 'NATURE CONSERVATION', 'WILDLIFE RESERVE', 'GIPPSLAND LAKES', 'MURRAY', 'METROPOLITAN PARK', 'CONSERVATION PARK',
          'NPA SCHEDULE', 'FOREST PARK', 'RESERVOIR PARK', 'CAVE RESERVE')  # NPA SCHEDULE: Castlemaine Diggings, Cape Conran and others under the National Parks Act
-BUSH = ('BUSHLAND', 'SCENIC', 'STREAMSIDE', 'NATURAL FEATURES', 'HISTORIC', 'COASTAL RESERVE', 'RECREATION', 'WATER FRONTAGE', 'PUBLIC LAND WATER FRONTAGE', 'NATURAL AND SCENIC', 'LAKE RESERVE')
+BUSH = ('BUSHLAND', 'SCENIC', 'STREAMSIDE', 'NATURAL FEATURES', 'HISTORIC', 'COASTAL RESERVE', 'RECREATION', 'WATER FRONTAGE', 'PUBLIC LAND WATER FRONTAGE', 'NATURAL AND SCENIC', 'LAKE RESERVE', 'ALPINE RESORT', 'PARKLANDS AND GARDENS')
+TO_CHECK = ('UNCATEGORISED PUBLIC LAND', 'OTHER RESERVES AND PUBLIC LAND', 'PV MANAGED LAND', 'PHILLIP ISLAND NATURE PARK')  # the state's, with no word on who may walk there
 NO_ENTRY = ('WATER PRODUCTION', 'REFERENCE AREA', 'PLANTATION')
 
 
@@ -434,12 +435,13 @@ def ground(box):
     geom = lambda f: sound(shape(f['geometry']))
     zone = {f: z['id'] for z in json.loads(ZONE_FILE.read_text())['zones'] for f in z['formations']}
     shut = no_entry(box)
-    public = [geom(f) for f in land(box, PARKS + BUSH + ('STATE FOREST',))]
+    public, held = ([geom(f) for f in land(box, kinds)] for kinds in (PARKS + BUSH + ('STATE FOREST',), TO_CHECK))
     if shut:
         shut = shapely.union_all(shut)
         public = [g.difference(shut) for g in public]
+        held = [g.difference(shut) for g in held]
     veg = [(geom(f), zone.get(f['properties']['formation']), f['properties']['name'], f['properties']['formation'] or 'Not classified') for f in vegetation(box)]
-    return {'public': [g for g in public if not g.is_empty], 'private': [geom(f) for f in zoning(box) if f['properties']['SYM_CODE'] in BUILT],
+    return {'public': [g for g in public if not g.is_empty], 'check': [g for g in held if not g.is_empty], 'private': [geom(f) for f in zoning(box) if f['properties']['SYM_CODE'] in BUILT],
             'lots': [geom(f) for f in lots(box)], 'veg': veg}
 
 

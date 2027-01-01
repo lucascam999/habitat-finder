@@ -20,7 +20,7 @@ It may also have:
 - dem(box, path): write a ground model, metres, EPSG:28356 (national.py's grid() in the far west), about 5 m cells, and return
   True, or return False when there is none.
 - ground(box): {'public': [shape], 'private': [shape], 'lots': [shape], 'veg': [(shape, zone id or None, community, formation)]}
-  for the habitat map. public is land anyone may walk on, private is housing and
+  for the habitat map, and 'check': [shape] for government land where nobody says whether the public may walk. public is land anyone may walk on, private is housing and
   business land, lots are house lots; the last two are cut out of it with a
   margin.
 - public(box): features anyone may walk on, forests(box): state forests, each with

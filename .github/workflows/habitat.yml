@@ -16,7 +16,7 @@ on:
         default: '-33.8688 151.2093 120 -33.505 150.381 100'
       release: { description: 'Release tag to publish to', default: 'habitat-data' }
       rebuild: { description: 'Rebuild every tile, ignoring the tile store', type: boolean, default: false }
-      rebuild_tiles: { description: 'Rebuild just these tiles ("x_y x_y ..."), e.g. after a change to the method there', default: '' }
+      rebuild_tiles: { description: 'Rebuild just these tiles ("x_y x_y ..."), or "all" for every one built so far, e.g. after a change to the method', default: '' }
 
 permissions:
   contents: write
@@ -48,7 +48,7 @@ jobs:
             tar -xzf /tmp/store/habitat-tiles.tar.gz -C store
           fi
           ls store/checks 2>/dev/null | sed 's/\.json$//' | sort > all-built.txt || true
-          echo "${{ inputs.rebuild_tiles }}" | tr ' ' '\n' | sed '/^$/d' | sort > redo.txt
+          if [ "${{ inputs.rebuild_tiles }}" = all ]; then cp all-built.txt redo.txt; else echo "${{ inputs.rebuild_tiles }}" | tr ' ' '\n' | sed '/^$/d' | sort > redo.txt; fi
           comm -23 all-built.txt redo.txt > built.txt
           echo "$(wc -l < built.txt) tiles already built"
       - id: plan
@@ -57,7 +57,7 @@ jobs:
         run: |
           # Through a variable: a line break at the end of the input once cut this command in two,
           # so nothing was wanted, nothing was built and the run still passed (27 Dec 2026).
-          python -I scripts/habitat/region.py tiles $AREAS > wanted.txt
+          python -I scripts/habitat/region.py tiles $AREAS | sort -u - redo.txt > wanted.txt
           [ -s wanted.txt ] || { echo "No tiles wanted: check the areas input"; exit 1; }
           comm -23 wanted.txt built.txt > tiles.txt
           echo "$(wc -l < wanted.txt) tiles wanted, $(wc -l < tiles.txt) to build"
@@ -140,6 +140,8 @@ jobs:
         run: |
           # A run with one batch unpacks straight into shards/, not into a folder of its own: its 34 new
           # tiles once ended up loose in the store, so none reached the map and the run still passed (28 Dec 2026).
+          # A tile built again may have lost a layer, such as the colours in a closed catchment: take its old files out first.
+          for t in $BUILT; do for d in shards/checks shards/*/checks; do [ ! -f "$d/$t.json" ] || rm -f store/*/"$t.json"; done; done
           if [ -d shards/checks ]; then cp -r shards/. store/; else for d in shards/*/; do [ -d "$d" ] && cp -r "$d". store/; done; fi
           rm -f store/*.json
           echo "$(ls store/checks | wc -l) tiles in the store"
