@@ -1,0 +1,34 @@
+{
+ "spotId": "east-bank-forest-rd-track",
+ "options": [
+  {
+   "id": "track",
+   "label": "Trail off East Bank Forest Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through wet forest, then back the same way.",
+   "waypoints": [
+    [
+     153.056744,
+     -30.206454
+    ],
+    [
+     153.056041,
+     -30.206502
+    ],
+    [
+     153.054699,
+     -30.206707
+    ],
+    [
+     153.053057,
+     -30.206026
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Lower Bucca State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

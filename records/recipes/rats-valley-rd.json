@@ -1,82 +1,182 @@
 {
-    "spotId": "rats-valley-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Rats Valley Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.761247,
-            -36.886713
-          ],
-          [
-            149.760922,
-            -36.885753
-          ],
-          [
-            149.762671,
-            -36.88576
-          ],
-          [
-            149.764828,
-            -36.884034
-          ],
-          [
-            149.76599,
-            -36.883008
-          ],
-          [
-            149.766701,
-            -36.881682
-          ],
-          [
-            149.76778,
-            -36.881803
-          ],
-          [
-            149.767864,
-            -36.883021
-          ],
-          [
-            149.769031,
-            -36.88329
-          ],
-          [
-            149.770535,
-            -36.883417
-          ],
-          [
-            149.771319,
-            -36.884425
-          ],
-          [
-            149.771973,
-            -36.883521
-          ],
-          [
-            149.772664,
-            -36.882468
-          ],
-          [
-            149.773739,
-            -36.883334
-          ],
-          [
-            149.774271,
-            -36.884425
-          ],
-          [
-            149.775672,
-            -36.886749
-          ]
+  "spotId": "rats-valley-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Rats Valley Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.761247,
+          -36.886713
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Yurammie State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.760922,
+          -36.885753
+        ],
+        [
+          149.762671,
+          -36.88576
+        ],
+        [
+          149.764828,
+          -36.884034
+        ],
+        [
+          149.76599,
+          -36.883008
+        ],
+        [
+          149.766701,
+          -36.881682
+        ],
+        [
+          149.76778,
+          -36.881803
+        ],
+        [
+          149.767864,
+          -36.883021
+        ],
+        [
+          149.769031,
+          -36.88329
+        ],
+        [
+          149.770535,
+          -36.883417
+        ],
+        [
+          149.771319,
+          -36.884425
+        ],
+        [
+          149.771973,
+          -36.883521
+        ],
+        [
+          149.772664,
+          -36.882468
+        ],
+        [
+          149.773739,
+          -36.883334
+        ],
+        [
+          149.774271,
+          -36.884425
+        ],
+        [
+          149.775672,
+          -36.886749
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Yurammie State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Rats Valley Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.76125,
+          -36.88671
+        ],
+        [
+          149.76219,
+          -36.88581
+        ],
+        [
+          149.76599,
+          -36.88301
+        ],
+        [
+          149.767,
+          -36.88141
+        ],
+        [
+          149.7678,
+          -36.88337
+        ],
+        [
+          149.76982,
+          -36.88353
+        ],
+        [
+          149.77132,
+          -36.88443
+        ],
+        [
+          149.77237,
+          -36.8826
+        ],
+        [
+          149.77376,
+          -36.88369
+        ],
+        [
+          149.77503,
+          -36.88629
+        ],
+        [
+          149.77567,
+          -36.88675
+        ],
+        [
+          149.777288,
+          -36.8863
+        ],
+        [
+          149.778866,
+          -36.887219
+        ],
+        [
+          149.780949,
+          -36.88586
+        ],
+        [
+          149.782948,
+          -36.884343
+        ],
+        [
+          149.784778,
+          -36.884612
+        ],
+        [
+          149.784431,
+          -36.88624
+        ],
+        [
+          149.785689,
+          -36.887495
+        ],
+        [
+          149.787921,
+          -36.887581
+        ],
+        [
+          149.789789,
+          -36.886719
+        ],
+        [
+          149.791204,
+          -36.886106
+        ],
+        [
+          149.792587,
+          -36.886905
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Yurammie State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

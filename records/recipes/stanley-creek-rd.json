@@ -1,74 +1,146 @@
 {
-    "spotId": "stanley-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Stanley Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.825434,
-            -37.168994
-          ],
-          [
-            149.824182,
-            -37.169575
-          ],
-          [
-            149.823397,
-            -37.170557
-          ],
-          [
-            149.824462,
-            -37.171668
-          ],
-          [
-            149.824867,
-            -37.17278
-          ],
-          [
-            149.826141,
-            -37.173532
-          ],
-          [
-            149.826726,
-            -37.174671
-          ],
-          [
-            149.82723,
-            -37.177133
-          ],
-          [
-            149.828745,
-            -37.179531
-          ],
-          [
-            149.829405,
-            -37.180668
-          ],
-          [
-            149.83201,
-            -37.182328
-          ],
-          [
-            149.83382,
-            -37.182907
-          ],
-          [
-            149.834721,
-            -37.183689
-          ],
-          [
-            149.836305,
-            -37.18392
-          ]
+  "spotId": "stanley-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Stanley Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.825434,
+          -37.168994
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.824182,
+          -37.169575
+        ],
+        [
+          149.823397,
+          -37.170557
+        ],
+        [
+          149.824462,
+          -37.171668
+        ],
+        [
+          149.824867,
+          -37.17278
+        ],
+        [
+          149.826141,
+          -37.173532
+        ],
+        [
+          149.826726,
+          -37.174671
+        ],
+        [
+          149.82723,
+          -37.177133
+        ],
+        [
+          149.828745,
+          -37.179531
+        ],
+        [
+          149.829405,
+          -37.180668
+        ],
+        [
+          149.83201,
+          -37.182328
+        ],
+        [
+          149.83382,
+          -37.182907
+        ],
+        [
+          149.834721,
+          -37.183689
+        ],
+        [
+          149.836305,
+          -37.18392
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Stanley Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.82544,
+          -37.16902
+        ],
+        [
+          149.8233,
+          -37.17011
+        ],
+        [
+          149.82443,
+          -37.17205
+        ],
+        [
+          149.82593,
+          -37.1735
+        ],
+        [
+          149.82673,
+          -37.17503
+        ],
+        [
+          149.82732,
+          -37.17774
+        ],
+        [
+          149.82874,
+          -37.17953
+        ],
+        [
+          149.83002,
+          -37.1813
+        ],
+        [
+          149.83201,
+          -37.18233
+        ],
+        [
+          149.83413,
+          -37.18297
+        ],
+        [
+          149.83587,
+          -37.18407
+        ],
+        [
+          149.83631,
+          -37.18392
+        ],
+        [
+          149.838527,
+          -37.183958
+        ],
+        [
+          149.840598,
+          -37.18349
+        ],
+        [
+          149.842057,
+          -37.183967
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

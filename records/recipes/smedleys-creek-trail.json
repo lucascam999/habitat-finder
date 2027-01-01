@@ -1,62 +1,138 @@
 {
-    "spotId": "smedleys-creek-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Smedley's Creek Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.220342,
-            -32.254796
-          ],
-          [
-            152.219147,
-            -32.255754
-          ],
-          [
-            152.21805,
-            -32.258136
-          ],
-          [
-            152.216668,
-            -32.25857
-          ],
-          [
-            152.215407,
-            -32.259261
-          ],
-          [
-            152.214449,
-            -32.260517
-          ],
-          [
-            152.21352,
-            -32.261421
-          ],
-          [
-            152.207981,
-            -32.26428
-          ],
-          [
-            152.207613,
-            -32.265844
-          ],
-          [
-            152.208876,
-            -32.266734
-          ],
-          [
-            152.212867,
-            -32.266733
-          ]
+  "spotId": "smedleys-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Smedley's Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.220342,
+          -32.254796
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wang Wauk State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.219147,
+          -32.255754
+        ],
+        [
+          152.21805,
+          -32.258136
+        ],
+        [
+          152.216668,
+          -32.25857
+        ],
+        [
+          152.215407,
+          -32.259261
+        ],
+        [
+          152.214449,
+          -32.260517
+        ],
+        [
+          152.21352,
+          -32.261421
+        ],
+        [
+          152.207981,
+          -32.26428
+        ],
+        [
+          152.207613,
+          -32.265844
+        ],
+        [
+          152.208876,
+          -32.266734
+        ],
+        [
+          152.212867,
+          -32.266733
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wang Wauk State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cpt 133 Middle Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.22034,
+          -32.2548
+        ],
+        [
+          152.21849,
+          -32.25755
+        ],
+        [
+          152.21667,
+          -32.25857
+        ],
+        [
+          152.21463,
+          -32.26037
+        ],
+        [
+          152.21211,
+          -32.26241
+        ],
+        [
+          152.20935,
+          -32.26378
+        ],
+        [
+          152.20726,
+          -32.26441
+        ],
+        [
+          152.20888,
+          -32.26673
+        ],
+        [
+          152.21063,
+          -32.26759
+        ],
+        [
+          152.21287,
+          -32.26673
+        ],
+        [
+          152.214641,
+          -32.265493
+        ],
+        [
+          152.216901,
+          -32.264593
+        ],
+        [
+          152.219386,
+          -32.264088
+        ],
+        [
+          152.22188,
+          -32.26205
+        ],
+        [
+          152.223561,
+          -32.260652
+        ],
+        [
+          152.224027,
+          -32.26032
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wang Wauk State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,90 +1,166 @@
 {
-    "spotId": "buddong-bush-track-bullongra-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Bullongra Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.189913,
-            -35.696846
-          ],
-          [
-            148.191297,
-            -35.696855
-          ],
-          [
-            148.193239,
-            -35.696977
-          ],
-          [
-            148.194112,
-            -35.696505
-          ],
-          [
-            148.196136,
-            -35.694764
-          ],
-          [
-            148.196676,
-            -35.694335
-          ],
-          [
-            148.197932,
-            -35.693638
-          ],
-          [
-            148.199101,
-            -35.692871
-          ],
-          [
-            148.200367,
-            -35.69234
-          ],
-          [
-            148.200742,
-            -35.691085
-          ],
-          [
-            148.201011,
-            -35.689996
-          ],
-          [
-            148.201493,
-            -35.688619
-          ],
-          [
-            148.202155,
-            -35.688342
-          ],
-          [
-            148.204065,
-            -35.686991
-          ],
-          [
-            148.204852,
-            -35.686406
-          ],
-          [
-            148.206525,
-            -35.686197
-          ],
-          [
-            148.207877,
-            -35.685987
-          ],
-          [
-            148.209519,
-            -35.685926
-          ]
+  "spotId": "buddong-bush-track-bullongra-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Bullongra Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.189913,
+          -35.696846
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.191297,
+          -35.696855
+        ],
+        [
+          148.193239,
+          -35.696977
+        ],
+        [
+          148.194112,
+          -35.696505
+        ],
+        [
+          148.196136,
+          -35.694764
+        ],
+        [
+          148.196676,
+          -35.694335
+        ],
+        [
+          148.197932,
+          -35.693638
+        ],
+        [
+          148.199101,
+          -35.692871
+        ],
+        [
+          148.200367,
+          -35.69234
+        ],
+        [
+          148.200742,
+          -35.691085
+        ],
+        [
+          148.201011,
+          -35.689996
+        ],
+        [
+          148.201493,
+          -35.688619
+        ],
+        [
+          148.202155,
+          -35.688342
+        ],
+        [
+          148.204065,
+          -35.686991
+        ],
+        [
+          148.204852,
+          -35.686406
+        ],
+        [
+          148.206525,
+          -35.686197
+        ],
+        [
+          148.207877,
+          -35.685987
+        ],
+        [
+          148.209519,
+          -35.685926
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.18991,
+          -35.69685
+        ],
+        [
+          148.19215,
+          -35.69718
+        ],
+        [
+          148.19614,
+          -35.69476
+        ],
+        [
+          148.19793,
+          -35.69364
+        ],
+        [
+          148.19981,
+          -35.6928
+        ],
+        [
+          148.20074,
+          -35.69109
+        ],
+        [
+          148.20149,
+          -35.68862
+        ],
+        [
+          148.20352,
+          -35.68717
+        ],
+        [
+          148.20553,
+          -35.68578
+        ],
+        [
+          148.2075,
+          -35.68602
+        ],
+        [
+          148.20952,
+          -35.68593
+        ],
+        [
+          148.211611,
+          -35.685578
+        ],
+        [
+          148.213317,
+          -35.686798
+        ],
+        [
+          148.21189,
+          -35.688811
+        ],
+        [
+          148.210416,
+          -35.691845
+        ],
+        [
+          148.210041,
+          -35.693204
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bago State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

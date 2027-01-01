@@ -1,74 +1,146 @@
 {
-    "spotId": "cpt-117-south-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cpt 117 South Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.234781,
-            -32.254289
-          ],
-          [
-            152.231982,
-            -32.254388
-          ],
-          [
-            152.230855,
-            -32.255341
-          ],
-          [
-            152.229514,
-            -32.255958
-          ],
-          [
-            152.226016,
-            -32.256167
-          ],
-          [
-            152.224514,
-            -32.256031
-          ],
-          [
-            152.223224,
-            -32.255438
-          ],
-          [
-            152.222873,
-            -32.252773
-          ],
-          [
-            152.221671,
-            -32.251866
-          ],
-          [
-            152.221489,
-            -32.250868
-          ],
-          [
-            152.220899,
-            -32.249743
-          ],
-          [
-            152.219493,
-            -32.24899
-          ],
-          [
-            152.21842,
-            -32.248164
-          ],
-          [
-            152.218217,
-            -32.246803
-          ]
+  "spotId": "cpt-117-south-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 117 South Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.234781,
+          -32.254289
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wang Wauk State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.231982,
+          -32.254388
+        ],
+        [
+          152.230855,
+          -32.255341
+        ],
+        [
+          152.229514,
+          -32.255958
+        ],
+        [
+          152.226016,
+          -32.256167
+        ],
+        [
+          152.224514,
+          -32.256031
+        ],
+        [
+          152.223224,
+          -32.255438
+        ],
+        [
+          152.222873,
+          -32.252773
+        ],
+        [
+          152.221671,
+          -32.251866
+        ],
+        [
+          152.221489,
+          -32.250868
+        ],
+        [
+          152.220899,
+          -32.249743
+        ],
+        [
+          152.219493,
+          -32.24899
+        ],
+        [
+          152.21842,
+          -32.248164
+        ],
+        [
+          152.218217,
+          -32.246803
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wang Wauk State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cpt 117 South Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.23478,
+          -32.25429
+        ],
+        [
+          152.23235,
+          -32.25416
+        ],
+        [
+          152.23012,
+          -32.25574
+        ],
+        [
+          152.2274,
+          -32.25628
+        ],
+        [
+          152.22506,
+          -32.25619
+        ],
+        [
+          152.22311,
+          -32.25522
+        ],
+        [
+          152.223,
+          -32.25323
+        ],
+        [
+          152.22167,
+          -32.25187
+        ],
+        [
+          152.22169,
+          -32.25012
+        ],
+        [
+          152.21991,
+          -32.24914
+        ],
+        [
+          152.21838,
+          -32.24787
+        ],
+        [
+          152.21822,
+          -32.2468
+        ],
+        [
+          152.219365,
+          -32.24448
+        ],
+        [
+          152.220083,
+          -32.24252
+        ],
+        [
+          152.221167,
+          -32.241785
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wang Wauk State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

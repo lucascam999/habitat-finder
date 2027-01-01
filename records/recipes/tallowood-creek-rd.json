@@ -1,42 +1,134 @@
 {
-    "spotId": "tallowood-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Tallowood Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.749872,
-            -31.554878
-          ],
-          [
-            152.751294,
-            -31.55453
-          ],
-          [
-            152.752694,
-            -31.554087
-          ],
-          [
-            152.759178,
-            -31.554316
-          ],
-          [
-            152.771295,
-            -31.559211
-          ],
-          [
-            152.772623,
-            -31.560073
-          ]
+  "spotId": "tallowood-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Tallowood Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.749872,
+          -31.554878
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.751294,
+          -31.55453
+        ],
+        [
+          152.752694,
+          -31.554087
+        ],
+        [
+          152.759178,
+          -31.554316
+        ],
+        [
+          152.771295,
+          -31.559211
+        ],
+        [
+          152.772623,
+          -31.560073
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Spring Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.74987,
+          -31.55488
+        ],
+        [
+          152.75194,
+          -31.55423
+        ],
+        [
+          152.75551,
+          -31.55368
+        ],
+        [
+          152.75857,
+          -31.55416
+        ],
+        [
+          152.76108,
+          -31.55491
+        ],
+        [
+          152.76293,
+          -31.55569
+        ],
+        [
+          152.76574,
+          -31.5558
+        ],
+        [
+          152.76914,
+          -31.55706
+        ],
+        [
+          152.77062,
+          -31.55821
+        ],
+        [
+          152.77262,
+          -31.56007
+        ],
+        [
+          152.774761,
+          -31.561128
+        ],
+        [
+          152.77644,
+          -31.562719
+        ],
+        [
+          152.778026,
+          -31.564339
+        ],
+        [
+          152.779231,
+          -31.565966
+        ],
+        [
+          152.781383,
+          -31.566723
+        ],
+        [
+          152.783011,
+          -31.564202
+        ],
+        [
+          152.784762,
+          -31.562297
+        ],
+        [
+          152.787562,
+          -31.56088
+        ],
+        [
+          152.789536,
+          -31.560189
+        ],
+        [
+          152.792215,
+          -31.559475
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

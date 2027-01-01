@@ -1,90 +1,162 @@
 {
-    "spotId": "yowaka-river-firetrail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Yowaka River Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.870057,
-            -36.9953
-          ],
-          [
-            149.870894,
-            -36.996398
-          ],
-          [
-            149.871499,
-            -36.997543
-          ],
-          [
-            149.87259,
-            -36.998506
-          ],
-          [
-            149.87417,
-            -36.999117
-          ],
-          [
-            149.875453,
-            -36.999783
-          ],
-          [
-            149.876638,
-            -37.00065
-          ],
-          [
-            149.877725,
-            -37.000445
-          ],
-          [
-            149.877438,
-            -37.001972
-          ],
-          [
-            149.87837,
-            -37.002769
-          ],
-          [
-            149.878283,
-            -37.004081
-          ],
-          [
-            149.878834,
-            -37.005029
-          ],
-          [
-            149.879556,
-            -37.00634
-          ],
-          [
-            149.880658,
-            -37.007174
-          ],
-          [
-            149.881797,
-            -37.008195
-          ],
-          [
-            149.882169,
-            -37.0093
-          ],
-          [
-            149.881002,
-            -37.010159
-          ],
-          [
-            149.879526,
-            -37.010802
-          ]
+  "spotId": "yowaka-river-firetrail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Yowaka River Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.870057,
+          -36.9953
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.870894,
+          -36.996398
+        ],
+        [
+          149.871499,
+          -36.997543
+        ],
+        [
+          149.87259,
+          -36.998506
+        ],
+        [
+          149.87417,
+          -36.999117
+        ],
+        [
+          149.875453,
+          -36.999783
+        ],
+        [
+          149.876638,
+          -37.00065
+        ],
+        [
+          149.877725,
+          -37.000445
+        ],
+        [
+          149.877438,
+          -37.001972
+        ],
+        [
+          149.87837,
+          -37.002769
+        ],
+        [
+          149.878283,
+          -37.004081
+        ],
+        [
+          149.878834,
+          -37.005029
+        ],
+        [
+          149.879556,
+          -37.00634
+        ],
+        [
+          149.880658,
+          -37.007174
+        ],
+        [
+          149.881797,
+          -37.008195
+        ],
+        [
+          149.882169,
+          -37.0093
+        ],
+        [
+          149.881002,
+          -37.010159
+        ],
+        [
+          149.879526,
+          -37.010802
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bimmil Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.87006,
+          -36.9953
+        ],
+        [
+          149.87124,
+          -36.99677
+        ],
+        [
+          149.87255,
+          -36.99845
+        ],
+        [
+          149.87447,
+          -36.99921
+        ],
+        [
+          149.87617,
+          -37.00048
+        ],
+        [
+          149.87743,
+          -37.00168
+        ],
+        [
+          149.8783,
+          -37.00317
+        ],
+        [
+          149.87881,
+          -37.00498
+        ],
+        [
+          149.88003,
+          -37.00676
+        ],
+        [
+          149.88167,
+          -37.00807
+        ],
+        [
+          149.88164,
+          -37.00968
+        ],
+        [
+          149.87968,
+          -37.01065
+        ],
+        [
+          149.877736,
+          -37.011956
+        ],
+        [
+          149.876062,
+          -37.013181
+        ],
+        [
+          149.873887,
+          -37.01332
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,86 +1,178 @@
 {
-    "spotId": "powerline-rd-bramina-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Powerline Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.616086,
-            -35.349677
-          ],
-          [
-            148.619294,
-            -35.349313
-          ],
-          [
-            148.621306,
-            -35.349057
-          ],
-          [
-            148.622505,
-            -35.348795
-          ],
-          [
-            148.623883,
-            -35.348771
-          ],
-          [
-            148.625841,
-            -35.349145
-          ],
-          [
-            148.627194,
-            -35.349449
-          ],
-          [
-            148.628475,
-            -35.348718
-          ],
-          [
-            148.629959,
-            -35.348462
-          ],
-          [
-            148.630734,
-            -35.347808
-          ],
-          [
-            148.632917,
-            -35.34758
-          ],
-          [
-            148.63403,
-            -35.34727
-          ],
-          [
-            148.635535,
-            -35.34715
-          ],
-          [
-            148.637024,
-            -35.346741
-          ],
-          [
-            148.637882,
-            -35.346548
-          ],
-          [
-            148.640342,
-            -35.346231
-          ],
-          [
-            148.642053,
-            -35.346045
-          ]
+  "spotId": "powerline-rd-bramina-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Powerline Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.616086,
+          -35.349677
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.619294,
+          -35.349313
+        ],
+        [
+          148.621306,
+          -35.349057
+        ],
+        [
+          148.622505,
+          -35.348795
+        ],
+        [
+          148.623883,
+          -35.348771
+        ],
+        [
+          148.625841,
+          -35.349145
+        ],
+        [
+          148.627194,
+          -35.349449
+        ],
+        [
+          148.628475,
+          -35.348718
+        ],
+        [
+          148.629959,
+          -35.348462
+        ],
+        [
+          148.630734,
+          -35.347808
+        ],
+        [
+          148.632917,
+          -35.34758
+        ],
+        [
+          148.63403,
+          -35.34727
+        ],
+        [
+          148.635535,
+          -35.34715
+        ],
+        [
+          148.637024,
+          -35.346741
+        ],
+        [
+          148.637882,
+          -35.346548
+        ],
+        [
+          148.640342,
+          -35.346231
+        ],
+        [
+          148.642053,
+          -35.346045
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Powerline Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.61609,
+          -35.34968
+        ],
+        [
+          148.62131,
+          -35.34906
+        ],
+        [
+          148.62344,
+          -35.34869
+        ],
+        [
+          148.62584,
+          -35.34915
+        ],
+        [
+          148.62866,
+          -35.3486
+        ],
+        [
+          148.63048,
+          -35.34792
+        ],
+        [
+          148.63292,
+          -35.34758
+        ],
+        [
+          148.63554,
+          -35.34715
+        ],
+        [
+          148.63788,
+          -35.34655
+        ],
+        [
+          148.64205,
+          -35.34604
+        ],
+        [
+          148.644719,
+          -35.346309
+        ],
+        [
+          148.647106,
+          -35.346213
+        ],
+        [
+          148.651502,
+          -35.345067
+        ],
+        [
+          148.654016,
+          -35.344949
+        ],
+        [
+          148.657315,
+          -35.34457
+        ],
+        [
+          148.659688,
+          -35.344181
+        ],
+        [
+          148.662886,
+          -35.343656
+        ],
+        [
+          148.665039,
+          -35.343362
+        ],
+        [
+          148.667163,
+          -35.343432
+        ],
+        [
+          148.66858,
+          -35.344115
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

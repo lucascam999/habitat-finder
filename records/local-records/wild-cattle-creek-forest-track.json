@@ -1,0 +1,39 @@
+{
+  "id": "wild-cattle-creek-forest-track",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "diamond-python",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "giant-barred-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "golden-crowned-snake",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "mountain-stream-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 2,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.229&lng=152.827&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

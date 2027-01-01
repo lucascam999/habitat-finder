@@ -1,86 +1,178 @@
 {
-    "spotId": "frenchs-creek-rd-bulga-forest",
-    "options": [
-      {
-        "id": "track",
-        "label": "Frenchs Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.222243,
-            -31.565742
-          ],
-          [
-            152.220527,
-            -31.565624
-          ],
-          [
-            152.218971,
-            -31.565715
-          ],
-          [
-            152.217512,
-            -31.56492
-          ],
-          [
-            152.216514,
-            -31.564563
-          ],
-          [
-            152.214475,
-            -31.564097
-          ],
-          [
-            152.212727,
-            -31.564353
-          ],
-          [
-            152.211504,
-            -31.564024
-          ],
-          [
-            152.210452,
-            -31.56502
-          ],
-          [
-            152.209133,
-            -31.565112
-          ],
-          [
-            152.209411,
-            -31.563868
-          ],
-          [
-            152.20821,
-            -31.563466
-          ],
-          [
-            152.207201,
-            -31.562022
-          ],
-          [
-            152.207405,
-            -31.560925
-          ],
-          [
-            152.208221,
-            -31.560212
-          ],
-          [
-            152.207834,
-            -31.558703
-          ],
-          [
-            152.20615,
-            -31.558008
-          ]
+  "spotId": "frenchs-creek-rd-bulga-forest",
+  "options": [
+    {
+      "id": "track",
+      "label": "Frenchs Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.222243,
+          -31.565742
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.220527,
+          -31.565624
+        ],
+        [
+          152.218971,
+          -31.565715
+        ],
+        [
+          152.217512,
+          -31.56492
+        ],
+        [
+          152.216514,
+          -31.564563
+        ],
+        [
+          152.214475,
+          -31.564097
+        ],
+        [
+          152.212727,
+          -31.564353
+        ],
+        [
+          152.211504,
+          -31.564024
+        ],
+        [
+          152.210452,
+          -31.56502
+        ],
+        [
+          152.209133,
+          -31.565112
+        ],
+        [
+          152.209411,
+          -31.563868
+        ],
+        [
+          152.20821,
+          -31.563466
+        ],
+        [
+          152.207201,
+          -31.562022
+        ],
+        [
+          152.207405,
+          -31.560925
+        ],
+        [
+          152.208221,
+          -31.560212
+        ],
+        [
+          152.207834,
+          -31.558703
+        ],
+        [
+          152.20615,
+          -31.558008
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Frenchs Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.22224,
+          -31.56574
+        ],
+        [
+          152.21953,
+          -31.56574
+        ],
+        [
+          152.21751,
+          -31.56492
+        ],
+        [
+          152.21447,
+          -31.5641
+        ],
+        [
+          152.21213,
+          -31.56412
+        ],
+        [
+          152.21045,
+          -31.56502
+        ],
+        [
+          152.20945,
+          -31.56433
+        ],
+        [
+          152.20743,
+          -31.56254
+        ],
+        [
+          152.20812,
+          -31.56045
+        ],
+        [
+          152.20783,
+          -31.5587
+        ],
+        [
+          152.20615,
+          -31.55801
+        ],
+        [
+          152.205463,
+          -31.556207
+        ],
+        [
+          152.204617,
+          -31.554797
+        ],
+        [
+          152.204723,
+          -31.557012
+        ],
+        [
+          152.204294,
+          -31.558731
+        ],
+        [
+          152.203328,
+          -31.559755
+        ],
+        [
+          152.20174,
+          -31.559023
+        ],
+        [
+          152.199798,
+          -31.559106
+        ],
+        [
+          152.198468,
+          -31.559352
+        ],
+        [
+          152.196988,
+          -31.559718
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

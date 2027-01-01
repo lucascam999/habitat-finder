@@ -1,74 +1,182 @@
 {
-    "spotId": "thunderbolts-trail-side-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Thunderbolts Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.591522,
-            -31.857316
-          ],
-          [
-            151.589897,
-            -31.857207
-          ],
-          [
-            151.588943,
-            -31.856095
-          ],
-          [
-            151.587741,
-            -31.855256
-          ],
-          [
-            151.586443,
-            -31.853051
-          ],
-          [
-            151.585863,
-            -31.851693
-          ],
-          [
-            151.584919,
-            -31.850609
-          ],
-          [
-            151.583396,
-            -31.850691
-          ],
-          [
-            151.582452,
-            -31.849661
-          ],
-          [
-            151.58361,
-            -31.848695
-          ],
-          [
-            151.584447,
-            -31.847738
-          ],
-          [
-            151.584479,
-            -31.846471
-          ],
-          [
-            151.587247,
-            -31.847601
-          ],
-          [
-            151.588953,
-            -31.846189
-          ]
+  "spotId": "thunderbolts-trail-side-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Thunderbolts Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.591522,
+          -31.857316
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.589897,
+          -31.857207
+        ],
+        [
+          151.588943,
+          -31.856095
+        ],
+        [
+          151.587741,
+          -31.855256
+        ],
+        [
+          151.586443,
+          -31.853051
+        ],
+        [
+          151.585863,
+          -31.851693
+        ],
+        [
+          151.584919,
+          -31.850609
+        ],
+        [
+          151.583396,
+          -31.850691
+        ],
+        [
+          151.582452,
+          -31.849661
+        ],
+        [
+          151.58361,
+          -31.848695
+        ],
+        [
+          151.584447,
+          -31.847738
+        ],
+        [
+          151.584479,
+          -31.846471
+        ],
+        [
+          151.587247,
+          -31.847601
+        ],
+        [
+          151.588953,
+          -31.846189
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.59152,
+          -31.85732
+        ],
+        [
+          151.58955,
+          -31.85689
+        ],
+        [
+          151.58783,
+          -31.85544
+        ],
+        [
+          151.58639,
+          -31.85324
+        ],
+        [
+          151.58553,
+          -31.85117
+        ],
+        [
+          151.5834,
+          -31.85069
+        ],
+        [
+          151.58268,
+          -31.84921
+        ],
+        [
+          151.58445,
+          -31.84774
+        ],
+        [
+          151.58515,
+          -31.84681
+        ],
+        [
+          151.58725,
+          -31.8476
+        ],
+        [
+          151.58841,
+          -31.84671
+        ],
+        [
+          151.58895,
+          -31.84619
+        ],
+        [
+          151.588299,
+          -31.844712
+        ],
+        [
+          151.587988,
+          -31.842871
+        ],
+        [
+          151.589854,
+          -31.842178
+        ],
+        [
+          151.589372,
+          -31.840392
+        ],
+        [
+          151.58905,
+          -31.838834
+        ],
+        [
+          151.588771,
+          -31.836883
+        ],
+        [
+          151.588116,
+          -31.834723
+        ],
+        [
+          151.588782,
+          -31.832435
+        ],
+        [
+          151.586732,
+          -31.832508
+        ],
+        [
+          151.588256,
+          -31.831277
+        ],
+        [
+          151.591035,
+          -31.831578
+        ],
+        [
+          151.591475,
+          -31.831669
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,24 @@
+{
+  "id": "mcmillans-rd-lindesay-creek",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "mount-ballow-mountain-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "tusked-frog",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.374&lng=152.643&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,37 +1,112 @@
 {
-    "spotId": "southern-boundary-trail-wallingat",
-    "options": [
-      {
-        "id": "track",
-        "label": "Thomas Road and Southern Boundary Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From Gur-um-bee picnic area east along Thomas Road, then onto the Southern Boundary Trail through tall forest and cabbage tree palms, and back the same way.",
-        "waypoints": [
-          [
-            152.44692,
-            -32.343
-          ],
-          [
-            152.44879,
-            -32.34075
-          ],
-          [
-            152.45363,
-            -32.33772
-          ],
-          [
-            152.46416,
-            -32.341
-          ],
-          [
-            152.47097,
-            -32.35074
-          ]
+  "spotId": "southern-boundary-trail-wallingat",
+  "options": [
+    {
+      "id": "track",
+      "label": "Thomas Road and Southern Boundary Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Gur-um-bee picnic area east along Thomas Road, then onto the Southern Boundary Trail through tall forest and cabbage tree palms, and back the same way.",
+      "waypoints": [
+        [
+          152.44692,
+          -32.343
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.44879,
+          -32.34075
+        ],
+        [
+          152.45363,
+          -32.33772
+        ],
+        [
+          152.46416,
+          -32.341
+        ],
+        [
+          152.47097,
+          -32.35074
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Southern Boundary Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.44726,
+          -32.34288
+        ],
+        [
+          152.44861,
+          -32.34097
+        ],
+        [
+          152.4506,
+          -32.33992
+        ],
+        [
+          152.45314,
+          -32.33886
+        ],
+        [
+          152.45497,
+          -32.33823
+        ],
+        [
+          152.45793,
+          -32.33918
+        ],
+        [
+          152.46094,
+          -32.33989
+        ],
+        [
+          152.46416,
+          -32.341
+        ],
+        [
+          152.46895,
+          -32.34613
+        ],
+        [
+          152.47097,
+          -32.35074
+        ],
+        [
+          152.467854,
+          -32.351357
+        ],
+        [
+          152.467355,
+          -32.353215
+        ],
+        [
+          152.462071,
+          -32.352508
+        ],
+        [
+          152.460059,
+          -32.351534
+        ],
+        [
+          152.456514,
+          -32.351321
+        ],
+        [
+          152.454679,
+          -32.351615
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

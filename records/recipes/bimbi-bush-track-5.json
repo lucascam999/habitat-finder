@@ -1,82 +1,166 @@
 {
-    "spotId": "bimbi-bush-track-5",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Mary Gilmore Way",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.996563,
-            -34.024423
-          ],
-          [
-            147.997451,
-            -34.023426
-          ],
-          [
-            147.99916,
-            -34.02265
-          ],
-          [
-            147.999857,
-            -34.022335
-          ],
-          [
-            148.00119,
-            -34.02172
-          ],
-          [
-            148.002555,
-            -34.0211
-          ],
-          [
-            148.004585,
-            -34.02015
-          ],
-          [
-            148.005289,
-            -34.019821
-          ],
-          [
-            148.005365,
-            -34.017504
-          ],
-          [
-            148.005411,
-            -34.015844
-          ],
-          [
-            148.00548,
-            -34.013469
-          ],
-          [
-            148.005533,
-            -34.011884
-          ],
-          [
-            148.005547,
-            -34.011015
-          ],
-          [
-            148.005571,
-            -34.009967
-          ],
-          [
-            148.005728,
-            -34.008654
-          ],
-          [
-            148.00564,
-            -34.007358
-          ]
+  "spotId": "bimbi-bush-track-5",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mary Gilmore Way",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.996563,
+          -34.024423
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Weddin State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.997451,
+          -34.023426
+        ],
+        [
+          147.99916,
+          -34.02265
+        ],
+        [
+          147.999857,
+          -34.022335
+        ],
+        [
+          148.00119,
+          -34.02172
+        ],
+        [
+          148.002555,
+          -34.0211
+        ],
+        [
+          148.004585,
+          -34.02015
+        ],
+        [
+          148.005289,
+          -34.019821
+        ],
+        [
+          148.005365,
+          -34.017504
+        ],
+        [
+          148.005411,
+          -34.015844
+        ],
+        [
+          148.00548,
+          -34.013469
+        ],
+        [
+          148.005533,
+          -34.011884
+        ],
+        [
+          148.005547,
+          -34.011015
+        ],
+        [
+          148.005571,
+          -34.009967
+        ],
+        [
+          148.005728,
+          -34.008654
+        ],
+        [
+          148.00564,
+          -34.007358
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Weddin State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.99656,
+          -34.02442
+        ],
+        [
+          147.9982,
+          -34.02309
+        ],
+        [
+          148.00529,
+          -34.01982
+        ],
+        [
+          148.00547,
+          -34.01471
+        ],
+        [
+          148.00559,
+          -34.00905
+        ],
+        [
+          148.00564,
+          -34.00736
+        ],
+        [
+          148.005717,
+          -34.004893
+        ],
+        [
+          148.006035,
+          -34.003018
+        ],
+        [
+          148.006752,
+          -34.000819
+        ],
+        [
+          148.00788,
+          -33.999252
+        ],
+        [
+          148.00964,
+          -33.998162
+        ],
+        [
+          148.011595,
+          -33.997754
+        ],
+        [
+          148.013353,
+          -33.999087
+        ],
+        [
+          148.014938,
+          -34.000334
+        ],
+        [
+          148.016535,
+          -34.001587
+        ],
+        [
+          148.018262,
+          -34.00292
+        ],
+        [
+          148.019054,
+          -34.005112
+        ],
+        [
+          148.020116,
+          -34.006524
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Weddin State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

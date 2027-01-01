@@ -1,82 +1,182 @@
 {
-    "spotId": "dilgry-basin-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Dilgry Basin Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.614491,
-            -31.893718
-          ],
-          [
-            151.614266,
-            -31.892428
-          ],
-          [
-            151.612741,
-            -31.892339
-          ],
-          [
-            151.610784,
-            -31.892285
-          ],
-          [
-            151.609149,
-            -31.892356
-          ],
-          [
-            151.607622,
-            -31.892428
-          ],
-          [
-            151.60462,
-            -31.892485
-          ],
-          [
-            151.602925,
-            -31.892691
-          ],
-          [
-            151.601285,
-            -31.89296
-          ],
-          [
-            151.60047,
-            -31.892045
-          ],
-          [
-            151.599364,
-            -31.890941
-          ],
-          [
-            151.598581,
-            -31.889789
-          ],
-          [
-            151.597363,
-            -31.88926
-          ],
-          [
-            151.596443,
-            -31.888279
-          ],
-          [
-            151.595229,
-            -31.889234
-          ],
-          [
-            151.594098,
-            -31.890082
-          ]
+  "spotId": "dilgry-basin-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Dilgry Basin Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.614491,
+          -31.893718
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.614266,
+          -31.892428
+        ],
+        [
+          151.612741,
+          -31.892339
+        ],
+        [
+          151.610784,
+          -31.892285
+        ],
+        [
+          151.609149,
+          -31.892356
+        ],
+        [
+          151.607622,
+          -31.892428
+        ],
+        [
+          151.60462,
+          -31.892485
+        ],
+        [
+          151.602925,
+          -31.892691
+        ],
+        [
+          151.601285,
+          -31.89296
+        ],
+        [
+          151.60047,
+          -31.892045
+        ],
+        [
+          151.599364,
+          -31.890941
+        ],
+        [
+          151.598581,
+          -31.889789
+        ],
+        [
+          151.597363,
+          -31.88926
+        ],
+        [
+          151.596443,
+          -31.888279
+        ],
+        [
+          151.595229,
+          -31.889234
+        ],
+        [
+          151.594098,
+          -31.890082
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Dilgry Basin Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.61455,
+          -31.8937
+        ],
+        [
+          151.61274,
+          -31.89234
+        ],
+        [
+          151.60869,
+          -31.89235
+        ],
+        [
+          151.60462,
+          -31.89249
+        ],
+        [
+          151.60224,
+          -31.89288
+        ],
+        [
+          151.60043,
+          -31.89182
+        ],
+        [
+          151.59865,
+          -31.89041
+        ],
+        [
+          151.59736,
+          -31.88926
+        ],
+        [
+          151.5955,
+          -31.8886
+        ],
+        [
+          151.5941,
+          -31.89008
+        ],
+        [
+          151.592426,
+          -31.890015
+        ],
+        [
+          151.591485,
+          -31.891197
+        ],
+        [
+          151.590751,
+          -31.892652
+        ],
+        [
+          151.589331,
+          -31.891724
+        ],
+        [
+          151.587259,
+          -31.891072
+        ],
+        [
+          151.585073,
+          -31.890546
+        ],
+        [
+          151.583719,
+          -31.891654
+        ],
+        [
+          151.582201,
+          -31.89146
+        ],
+        [
+          151.580586,
+          -31.891682
+        ],
+        [
+          151.579037,
+          -31.891435
+        ],
+        [
+          151.577907,
+          -31.890726
+        ],
+        [
+          151.576445,
+          -31.889643
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Barrington Tops State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

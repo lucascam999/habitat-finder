@@ -1,90 +1,182 @@
 {
-    "spotId": "coolamatong-rd-track-lidster",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Coolamatong Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.950712,
-            -33.398387
-          ],
-          [
-            148.949523,
-            -33.399194
-          ],
-          [
-            148.94824,
-            -33.39998
-          ],
-          [
-            148.94683,
-            -33.400417
-          ],
-          [
-            148.945624,
-            -33.399868
-          ],
-          [
-            148.944899,
-            -33.399148
-          ],
-          [
-            148.943494,
-            -33.399345
-          ],
-          [
-            148.942356,
-            -33.400343
-          ],
-          [
-            148.941251,
-            -33.401407
-          ],
-          [
-            148.940363,
-            -33.402088
-          ],
-          [
-            148.9407,
-            -33.403237
-          ],
-          [
-            148.940924,
-            -33.404622
-          ],
-          [
-            148.940739,
-            -33.405932
-          ],
-          [
-            148.940123,
-            -33.406285
-          ],
-          [
-            148.938981,
-            -33.40715
-          ],
-          [
-            148.93862,
-            -33.408346
-          ],
-          [
-            148.938228,
-            -33.409552
-          ],
-          [
-            148.93723,
-            -33.410631
-          ]
+  "spotId": "coolamatong-rd-track-lidster",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Coolamatong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.950712,
+          -33.398387
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Canobolas State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.949523,
+          -33.399194
+        ],
+        [
+          148.94824,
+          -33.39998
+        ],
+        [
+          148.94683,
+          -33.400417
+        ],
+        [
+          148.945624,
+          -33.399868
+        ],
+        [
+          148.944899,
+          -33.399148
+        ],
+        [
+          148.943494,
+          -33.399345
+        ],
+        [
+          148.942356,
+          -33.400343
+        ],
+        [
+          148.941251,
+          -33.401407
+        ],
+        [
+          148.940363,
+          -33.402088
+        ],
+        [
+          148.9407,
+          -33.403237
+        ],
+        [
+          148.940924,
+          -33.404622
+        ],
+        [
+          148.940739,
+          -33.405932
+        ],
+        [
+          148.940123,
+          -33.406285
+        ],
+        [
+          148.938981,
+          -33.40715
+        ],
+        [
+          148.93862,
+          -33.408346
+        ],
+        [
+          148.938228,
+          -33.409552
+        ],
+        [
+          148.93723,
+          -33.410631
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Canobolas State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.95068,
+          -33.39839
+        ],
+        [
+          148.9488,
+          -33.39979
+        ],
+        [
+          148.9466,
+          -33.40047
+        ],
+        [
+          148.94473,
+          -33.3991
+        ],
+        [
+          148.94284,
+          -33.39985
+        ],
+        [
+          148.94125,
+          -33.40141
+        ],
+        [
+          148.94057,
+          -33.40284
+        ],
+        [
+          148.94098,
+          -33.40502
+        ],
+        [
+          148.93991,
+          -33.40628
+        ],
+        [
+          148.93867,
+          -33.40799
+        ],
+        [
+          148.93788,
+          -33.41001
+        ],
+        [
+          148.93723,
+          -33.41063
+        ],
+        [
+          148.936081,
+          -33.412146
+        ],
+        [
+          148.934883,
+          -33.41359
+        ],
+        [
+          148.933623,
+          -33.415251
+        ],
+        [
+          148.931642,
+          -33.415642
+        ],
+        [
+          148.930438,
+          -33.417077
+        ],
+        [
+          148.928731,
+          -33.418441
+        ],
+        [
+          148.927095,
+          -33.419841
+        ],
+        [
+          148.926079,
+          -33.422737
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Canobolas State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

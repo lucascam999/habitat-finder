@@ -1,86 +1,178 @@
 {
-    "spotId": "burragate-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Burragate Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.784565,
-            -37.061159
-          ],
-          [
-            149.784336,
-            -37.059886
-          ],
-          [
-            149.783167,
-            -37.059086
-          ],
-          [
-            149.782539,
-            -37.058041
-          ],
-          [
-            149.781863,
-            -37.05695
-          ],
-          [
-            149.781021,
-            -37.055973
-          ],
-          [
-            149.780318,
-            -37.054813
-          ],
-          [
-            149.77968,
-            -37.053807
-          ],
-          [
-            149.778264,
-            -37.053696
-          ],
-          [
-            149.776939,
-            -37.054556
-          ],
-          [
-            149.775919,
-            -37.053983
-          ],
-          [
-            149.7732,
-            -37.055622
-          ],
-          [
-            149.771853,
-            -37.056307
-          ],
-          [
-            149.770426,
-            -37.056889
-          ],
-          [
-            149.768876,
-            -37.056937
-          ],
-          [
-            149.767588,
-            -37.057253
-          ],
-          [
-            149.766424,
-            -37.056046
-          ]
+  "spotId": "burragate-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Burragate Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.784565,
+          -37.061159
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.784336,
+          -37.059886
+        ],
+        [
+          149.783167,
+          -37.059086
+        ],
+        [
+          149.782539,
+          -37.058041
+        ],
+        [
+          149.781863,
+          -37.05695
+        ],
+        [
+          149.781021,
+          -37.055973
+        ],
+        [
+          149.780318,
+          -37.054813
+        ],
+        [
+          149.77968,
+          -37.053807
+        ],
+        [
+          149.778264,
+          -37.053696
+        ],
+        [
+          149.776939,
+          -37.054556
+        ],
+        [
+          149.775919,
+          -37.053983
+        ],
+        [
+          149.7732,
+          -37.055622
+        ],
+        [
+          149.771853,
+          -37.056307
+        ],
+        [
+          149.770426,
+          -37.056889
+        ],
+        [
+          149.768876,
+          -37.056937
+        ],
+        [
+          149.767588,
+          -37.057253
+        ],
+        [
+          149.766424,
+          -37.056046
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Burragate Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.78456,
+          -37.06116
+        ],
+        [
+          149.78397,
+          -37.05939
+        ],
+        [
+          149.78254,
+          -37.05804
+        ],
+        [
+          149.78178,
+          -37.05621
+        ],
+        [
+          149.78032,
+          -37.05481
+        ],
+        [
+          149.77905,
+          -37.05335
+        ],
+        [
+          149.77728,
+          -37.05449
+        ],
+        [
+          149.77468,
+          -37.05465
+        ],
+        [
+          149.77274,
+          -37.05579
+        ],
+        [
+          149.77043,
+          -37.05689
+        ],
+        [
+          149.76813,
+          -37.05725
+        ],
+        [
+          149.76642,
+          -37.05605
+        ],
+        [
+          149.76644,
+          -37.054043
+        ],
+        [
+          149.765131,
+          -37.054218
+        ],
+        [
+          149.763031,
+          -37.055132
+        ],
+        [
+          149.761113,
+          -37.055926
+        ],
+        [
+          149.759011,
+          -37.056521
+        ],
+        [
+          149.755915,
+          -37.057373
+        ],
+        [
+          149.753791,
+          -37.056714
+        ],
+        [
+          149.753011,
+          -37.056
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nullica State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

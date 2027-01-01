@@ -1,53 +1,148 @@
 {
- "spotId": "byamee-road-khappinghat",
- "options": [
-  {
-   "id": "track",
-   "label": "Byamee Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-   "waypoints": [
-    [
-     152.531802,
-     -32.00449
-    ],
-    [
-     152.530404,
-     -32.003671
-    ],
-    [
-     152.529791,
-     -32.002589
-    ],
-    [
-     152.529396,
-     -32.001323
-    ],
-    [
-     152.527194,
-     -31.999413
-    ],
-    [
-     152.523995,
-     -31.997182
-    ],
-    [
-     152.516915,
-     -31.995142
-    ],
-    [
-     152.516486,
-     -31.996525
-    ],
-    [
-     152.516379,
-     -31.997799
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "byamee-road-khappinghat",
+  "options": [
+    {
+      "id": "track",
+      "label": "Byamee Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          152.531802,
+          -32.00449
+        ],
+        [
+          152.530404,
+          -32.003671
+        ],
+        [
+          152.529791,
+          -32.002589
+        ],
+        [
+          152.529396,
+          -32.001323
+        ],
+        [
+          152.527194,
+          -31.999413
+        ],
+        [
+          152.523995,
+          -31.997182
+        ],
+        [
+          152.516915,
+          -31.995142
+        ],
+        [
+          152.516486,
+          -31.996525
+        ],
+        [
+          152.516379,
+          -31.997799
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Yellow Crossing Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.5318,
+          -32.00449
+        ],
+        [
+          152.53012,
+          -32.0033
+        ],
+        [
+          152.5294,
+          -32.00132
+        ],
+        [
+          152.52719,
+          -31.99941
+        ],
+        [
+          152.52495,
+          -31.99782
+        ],
+        [
+          152.51739,
+          -31.99301
+        ],
+        [
+          152.51709,
+          -31.99474
+        ],
+        [
+          152.51655,
+          -31.99729
+        ],
+        [
+          152.51638,
+          -31.9978
+        ],
+        [
+          152.516357,
+          -31.999819
+        ],
+        [
+          152.514834,
+          -32.001275
+        ],
+        [
+          152.513632,
+          -32.00162
+        ],
+        [
+          152.511701,
+          -32.003094
+        ],
+        [
+          152.509834,
+          -32.004568
+        ],
+        [
+          152.507967,
+          -32.004332
+        ],
+        [
+          152.506401,
+          -32.00324
+        ],
+        [
+          152.504169,
+          -32.002676
+        ],
+        [
+          152.502109,
+          -32.003258
+        ],
+        [
+          152.49977,
+          -32.003749
+        ],
+        [
+          152.498869,
+          -32.005387
+        ],
+        [
+          152.498354,
+          -32.005969
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

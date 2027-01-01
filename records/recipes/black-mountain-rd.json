@@ -1,82 +1,150 @@
 {
-    "spotId": "black-mountain-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Black Mountain Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.140842,
-            -33.064534
-          ],
-          [
-            149.141412,
-            -33.063532
-          ],
-          [
-            149.144766,
-            -33.059829
-          ],
-          [
-            149.145036,
-            -33.059233
-          ],
-          [
-            149.146633,
-            -33.059057
-          ],
-          [
-            149.148089,
-            -33.059182
-          ],
-          [
-            149.149335,
-            -33.059291
-          ],
-          [
-            149.149923,
-            -33.060589
-          ],
-          [
-            149.150927,
-            -33.061702
-          ],
-          [
-            149.150717,
-            -33.062769
-          ],
-          [
-            149.151026,
-            -33.064043
-          ],
-          [
-            149.15245,
-            -33.064486
-          ],
-          [
-            149.154026,
-            -33.064746
-          ],
-          [
-            149.155265,
-            -33.065276
-          ],
-          [
-            149.156821,
-            -33.065185
-          ],
-          [
-            149.157718,
-            -33.066241
-          ]
+  "spotId": "black-mountain-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Black Mountain Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.140842,
+          -33.064534
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Mullions Range State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.141412,
+          -33.063532
+        ],
+        [
+          149.144766,
+          -33.059829
+        ],
+        [
+          149.145036,
+          -33.059233
+        ],
+        [
+          149.146633,
+          -33.059057
+        ],
+        [
+          149.148089,
+          -33.059182
+        ],
+        [
+          149.149335,
+          -33.059291
+        ],
+        [
+          149.149923,
+          -33.060589
+        ],
+        [
+          149.150927,
+          -33.061702
+        ],
+        [
+          149.150717,
+          -33.062769
+        ],
+        [
+          149.151026,
+          -33.064043
+        ],
+        [
+          149.15245,
+          -33.064486
+        ],
+        [
+          149.154026,
+          -33.064746
+        ],
+        [
+          149.155265,
+          -33.065276
+        ],
+        [
+          149.156821,
+          -33.065185
+        ],
+        [
+          149.157718,
+          -33.066241
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mullions Range State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Lookout Rock Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.14084,
+          -33.06453
+        ],
+        [
+          149.14477,
+          -33.05983
+        ],
+        [
+          149.14663,
+          -33.05906
+        ],
+        [
+          149.14881,
+          -33.05893
+        ],
+        [
+          149.15006,
+          -33.06081
+        ],
+        [
+          149.15089,
+          -33.06236
+        ],
+        [
+          149.15122,
+          -33.06426
+        ],
+        [
+          149.15388,
+          -33.0647
+        ],
+        [
+          149.1559,
+          -33.06531
+        ],
+        [
+          149.15755,
+          -33.06602
+        ],
+        [
+          149.158857,
+          -33.067813
+        ],
+        [
+          149.159864,
+          -33.069232
+        ],
+        [
+          149.16165,
+          -33.070307
+        ],
+        [
+          149.16221,
+          -33.070396
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Mullions Range State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

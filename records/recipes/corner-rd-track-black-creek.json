@@ -1,86 +1,166 @@
 {
-    "spotId": "corner-rd-track-black-creek",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Corner Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.624348,
-            -31.549813
-          ],
-          [
-            152.623293,
-            -31.550678
-          ],
-          [
-            152.621903,
-            -31.550805
-          ],
-          [
-            152.620912,
-            -31.551531
-          ],
-          [
-            152.620523,
-            -31.552889
-          ],
-          [
-            152.621893,
-            -31.554195
-          ],
-          [
-            152.621963,
-            -31.555179
-          ],
-          [
-            152.6224,
-            -31.556497
-          ],
-          [
-            152.621979,
-            -31.557799
-          ],
-          [
-            152.621739,
-            -31.558861
-          ],
-          [
-            152.622042,
-            -31.56027
-          ],
-          [
-            152.62325,
-            -31.55989
-          ],
-          [
-            152.625119,
-            -31.560171
-          ],
-          [
-            152.62649,
-            -31.560065
-          ],
-          [
-            152.627671,
-            -31.559504
-          ],
-          [
-            152.629318,
-            -31.559088
-          ],
-          [
-            152.630739,
-            -31.559764
-          ]
+  "spotId": "corner-rd-track-black-creek",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Corner Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.624348,
+          -31.549813
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.623293,
+          -31.550678
+        ],
+        [
+          152.621903,
+          -31.550805
+        ],
+        [
+          152.620912,
+          -31.551531
+        ],
+        [
+          152.620523,
+          -31.552889
+        ],
+        [
+          152.621893,
+          -31.554195
+        ],
+        [
+          152.621963,
+          -31.555179
+        ],
+        [
+          152.6224,
+          -31.556497
+        ],
+        [
+          152.621979,
+          -31.557799
+        ],
+        [
+          152.621739,
+          -31.558861
+        ],
+        [
+          152.622042,
+          -31.56027
+        ],
+        [
+          152.62325,
+          -31.55989
+        ],
+        [
+          152.625119,
+          -31.560171
+        ],
+        [
+          152.62649,
+          -31.560065
+        ],
+        [
+          152.627671,
+          -31.559504
+        ],
+        [
+          152.629318,
+          -31.559088
+        ],
+        [
+          152.630739,
+          -31.559764
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Causeway Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.62435,
+          -31.54981
+        ],
+        [
+          152.62274,
+          -31.55047
+        ],
+        [
+          152.62091,
+          -31.55153
+        ],
+        [
+          152.62113,
+          -31.55334
+        ],
+        [
+          152.62196,
+          -31.55518
+        ],
+        [
+          152.62265,
+          -31.55694
+        ],
+        [
+          152.62174,
+          -31.55886
+        ],
+        [
+          152.62247,
+          -31.56043
+        ],
+        [
+          152.62512,
+          -31.56017
+        ],
+        [
+          152.62742,
+          -31.55989
+        ],
+        [
+          152.62932,
+          -31.55909
+        ],
+        [
+          152.63074,
+          -31.55976
+        ],
+        [
+          152.633518,
+          -31.560066
+        ],
+        [
+          152.635256,
+          -31.559783
+        ],
+        [
+          152.63576,
+          -31.558164
+        ],
+        [
+          152.63784,
+          -31.557489
+        ],
+        [
+          152.641104,
+          -31.558095
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,90 +1,174 @@
 {
-    "spotId": "ridge-rd-track-brindabella",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Ridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.622266,
-            -35.295449
-          ],
-          [
-            148.623272,
-            -35.294602
-          ],
-          [
-            148.624399,
-            -35.293665
-          ],
-          [
-            148.625236,
-            -35.292675
-          ],
-          [
-            148.626244,
-            -35.291782
-          ],
-          [
-            148.627317,
-            -35.290924
-          ],
-          [
-            148.62854,
-            -35.289733
-          ],
-          [
-            148.629484,
-            -35.28912
-          ],
-          [
-            148.63075,
-            -35.288472
-          ],
-          [
-            148.631759,
-            -35.287841
-          ],
-          [
-            148.63281,
-            -35.286388
-          ],
-          [
-            148.633754,
-            -35.285687
-          ],
-          [
-            148.63502,
-            -35.285074
-          ],
-          [
-            148.636179,
-            -35.285179
-          ],
-          [
-            148.637681,
-            -35.285004
-          ],
-          [
-            148.638797,
-            -35.285547
-          ],
-          [
-            148.639934,
-            -35.284548
-          ],
-          [
-            148.639848,
-            -35.283287
-          ]
+  "spotId": "ridge-rd-track-brindabella",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.622266,
+          -35.295449
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.623272,
+          -35.294602
+        ],
+        [
+          148.624399,
+          -35.293665
+        ],
+        [
+          148.625236,
+          -35.292675
+        ],
+        [
+          148.626244,
+          -35.291782
+        ],
+        [
+          148.627317,
+          -35.290924
+        ],
+        [
+          148.62854,
+          -35.289733
+        ],
+        [
+          148.629484,
+          -35.28912
+        ],
+        [
+          148.63075,
+          -35.288472
+        ],
+        [
+          148.631759,
+          -35.287841
+        ],
+        [
+          148.63281,
+          -35.286388
+        ],
+        [
+          148.633754,
+          -35.285687
+        ],
+        [
+          148.63502,
+          -35.285074
+        ],
+        [
+          148.636179,
+          -35.285179
+        ],
+        [
+          148.637681,
+          -35.285004
+        ],
+        [
+          148.638797,
+          -35.285547
+        ],
+        [
+          148.639934,
+          -35.284548
+        ],
+        [
+          148.639848,
+          -35.283287
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Limestone Creek Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.62227,
+          -35.29545
+        ],
+        [
+          148.62392,
+          -35.29402
+        ],
+        [
+          148.62541,
+          -35.29198
+        ],
+        [
+          148.62732,
+          -35.29092
+        ],
+        [
+          148.62876,
+          -35.2895
+        ],
+        [
+          148.63075,
+          -35.28847
+        ],
+        [
+          148.63197,
+          -35.28697
+        ],
+        [
+          148.63375,
+          -35.28569
+        ],
+        [
+          148.63556,
+          -35.28495
+        ],
+        [
+          148.63768,
+          -35.285
+        ],
+        [
+          148.63953,
+          -35.28486
+        ],
+        [
+          148.63985,
+          -35.28329
+        ],
+        [
+          148.640985,
+          -35.281921
+        ],
+        [
+          148.640739,
+          -35.279731
+        ],
+        [
+          148.639172,
+          -35.2784
+        ],
+        [
+          148.636973,
+          -35.276622
+        ],
+        [
+          148.636211,
+          -35.2748
+        ],
+        [
+          148.635825,
+          -35.273031
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bondo State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

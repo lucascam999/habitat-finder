@@ -1,54 +1,118 @@
 {
-    "spotId": "banksia-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Banksia Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.777073,
-            -37.257002
-          ],
-          [
-            149.7756,
-            -37.256567
-          ],
-          [
-            149.773767,
-            -37.256813
-          ],
-          [
-            149.770837,
-            -37.256101
-          ],
-          [
-            149.770509,
-            -37.254856
-          ],
-          [
-            149.768532,
-            -37.253274
-          ],
-          [
-            149.764765,
-            -37.251065
-          ],
-          [
-            149.762319,
-            -37.245633
-          ],
-          [
-            149.761437,
-            -37.244391
-          ]
+  "spotId": "banksia-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Banksia Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.777073,
+          -37.257002
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.7756,
+          -37.256567
+        ],
+        [
+          149.773767,
+          -37.256813
+        ],
+        [
+          149.770837,
+          -37.256101
+        ],
+        [
+          149.770509,
+          -37.254856
+        ],
+        [
+          149.768532,
+          -37.253274
+        ],
+        [
+          149.764765,
+          -37.251065
+        ],
+        [
+          149.762319,
+          -37.245633
+        ],
+        [
+          149.761437,
+          -37.244391
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Banksia Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.77707,
+          -37.257
+        ],
+        [
+          149.77437,
+          -37.25677
+        ],
+        [
+          149.77186,
+          -37.25662
+        ],
+        [
+          149.77038,
+          -37.25534
+        ],
+        [
+          149.76983,
+          -37.25363
+        ],
+        [
+          149.76785,
+          -37.25331
+        ],
+        [
+          149.76567,
+          -37.25189
+        ],
+        [
+          149.76457,
+          -37.24952
+        ],
+        [
+          149.76159,
+          -37.24758
+        ],
+        [
+          149.76232,
+          -37.24563
+        ],
+        [
+          149.76144,
+          -37.24439
+        ],
+        [
+          149.760174,
+          -37.241568
+        ],
+        [
+          149.76045,
+          -37.239403
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

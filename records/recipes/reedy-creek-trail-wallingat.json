@@ -1,69 +1,136 @@
 {
- "spotId": "reedy-creek-trail-wallingat",
- "options": [
-  {
-   "id": "track",
-   "label": "Reedy Creek Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-   "waypoints": [
-    [
-     152.416951,
-     -32.257808
-    ],
-    [
-     152.417182,
-     -32.258884
-    ],
-    [
-     152.418158,
-     -32.260191
-    ],
-    [
-     152.41834,
-     -32.261298
-    ],
-    [
-     152.420776,
-     -32.26597
-    ],
-    [
-     152.420626,
-     -32.266959
-    ],
-    [
-     152.420712,
-     -32.26822
-    ],
-    [
-     152.420741,
-     -32.269499
-    ],
-    [
-     152.421363,
-     -32.270848
-    ],
-    [
-     152.419909,
-     -32.27147
-    ],
-    [
-     152.416973,
-     -32.27159
-    ],
-    [
-     152.416101,
-     -32.272461
-    ],
-    [
-     152.416227,
-     -32.275157
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "reedy-creek-trail-wallingat",
+  "options": [
+    {
+      "id": "track",
+      "label": "Reedy Creek Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          152.416951,
+          -32.257808
+        ],
+        [
+          152.417182,
+          -32.258884
+        ],
+        [
+          152.418158,
+          -32.260191
+        ],
+        [
+          152.41834,
+          -32.261298
+        ],
+        [
+          152.420776,
+          -32.26597
+        ],
+        [
+          152.420626,
+          -32.266959
+        ],
+        [
+          152.420712,
+          -32.26822
+        ],
+        [
+          152.420741,
+          -32.269499
+        ],
+        [
+          152.421363,
+          -32.270848
+        ],
+        [
+          152.419909,
+          -32.27147
+        ],
+        [
+          152.416973,
+          -32.27159
+        ],
+        [
+          152.416101,
+          -32.272461
+        ],
+        [
+          152.416227,
+          -32.275157
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Reedy Creek Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.41695,
+          -32.25781
+        ],
+        [
+          152.41816,
+          -32.26019
+        ],
+        [
+          152.41896,
+          -32.2623
+        ],
+        [
+          152.4198,
+          -32.26542
+        ],
+        [
+          152.42063,
+          -32.26696
+        ],
+        [
+          152.42087,
+          -32.2687
+        ],
+        [
+          152.42129,
+          -32.27042
+        ],
+        [
+          152.41948,
+          -32.2715
+        ],
+        [
+          152.41697,
+          -32.27159
+        ],
+        [
+          152.41597,
+          -32.27349
+        ],
+        [
+          152.41623,
+          -32.27516
+        ],
+        [
+          152.417788,
+          -32.276788
+        ],
+        [
+          152.419421,
+          -32.277912
+        ],
+        [
+          152.420368,
+          -32.279706
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

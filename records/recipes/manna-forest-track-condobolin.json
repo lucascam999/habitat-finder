@@ -1,82 +1,162 @@
 {
-    "spotId": "manna-forest-track-condobolin",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Manna Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.320076,
-            -33.373953
-          ],
-          [
-            147.321773,
-            -33.374159
-          ],
-          [
-            147.323747,
-            -33.374403
-          ],
-          [
-            147.324756,
-            -33.374513
-          ],
-          [
-            147.326105,
-            -33.374661
-          ],
-          [
-            147.328181,
-            -33.374905
-          ],
-          [
-            147.330319,
-            -33.375133
-          ],
-          [
-            147.333046,
-            -33.375445
-          ],
-          [
-            147.335702,
-            -33.375752
-          ],
-          [
-            147.337292,
-            -33.375913
-          ],
-          [
-            147.338872,
-            -33.376218
-          ],
-          [
-            147.34031,
-            -33.37654
-          ],
-          [
-            147.341925,
-            -33.376932
-          ],
-          [
-            147.343124,
-            -33.377416
-          ],
-          [
-            147.344703,
-            -33.377974
-          ],
-          [
-            147.3462,
-            -33.378381
-          ]
+  "spotId": "manna-forest-track-condobolin",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Manna Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.320076,
+          -33.373953
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Manna State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.321773,
+          -33.374159
+        ],
+        [
+          147.323747,
+          -33.374403
+        ],
+        [
+          147.324756,
+          -33.374513
+        ],
+        [
+          147.326105,
+          -33.374661
+        ],
+        [
+          147.328181,
+          -33.374905
+        ],
+        [
+          147.330319,
+          -33.375133
+        ],
+        [
+          147.333046,
+          -33.375445
+        ],
+        [
+          147.335702,
+          -33.375752
+        ],
+        [
+          147.337292,
+          -33.375913
+        ],
+        [
+          147.338872,
+          -33.376218
+        ],
+        [
+          147.34031,
+          -33.37654
+        ],
+        [
+          147.341925,
+          -33.376932
+        ],
+        [
+          147.343124,
+          -33.377416
+        ],
+        [
+          147.344703,
+          -33.377974
+        ],
+        [
+          147.3462,
+          -33.378381
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Manna State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.32008,
+          -33.37395
+        ],
+        [
+          147.32375,
+          -33.3744
+        ],
+        [
+          147.33729,
+          -33.37591
+        ],
+        [
+          147.33961,
+          -33.37637
+        ],
+        [
+          147.34193,
+          -33.37693
+        ],
+        [
+          147.34386,
+          -33.37775
+        ],
+        [
+          147.3462,
+          -33.37838
+        ],
+        [
+          147.346522,
+          -33.380256
+        ],
+        [
+          147.346125,
+          -33.382417
+        ],
+        [
+          147.345736,
+          -33.384587
+        ],
+        [
+          147.345393,
+          -33.386522
+        ],
+        [
+          147.345055,
+          -33.388359
+        ],
+        [
+          147.34465,
+          -33.390545
+        ],
+        [
+          147.344317,
+          -33.392444
+        ],
+        [
+          147.343799,
+          -33.395086
+        ],
+        [
+          147.347099,
+          -33.396291
+        ],
+        [
+          147.34947,
+          -33.396602
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Manna State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

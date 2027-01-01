@@ -1,86 +1,166 @@
 {
-    "spotId": "bulga-forest-bush-track-7",
-    "options": [
-      {
-        "id": "track",
-        "label": "CPT 2X Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.166001,
-            -31.501123
-          ],
-          [
-            152.167284,
-            -31.499919
-          ],
-          [
-            152.167713,
-            -31.499535
-          ],
-          [
-            152.16988,
-            -31.498967
-          ],
-          [
-            152.171328,
-            -31.498128
-          ],
-          [
-            152.172632,
-            -31.497598
-          ],
-          [
-            152.174118,
-            -31.49626
-          ],
-          [
-            152.174998,
-            -31.49626
-          ],
-          [
-            152.1768,
-            -31.49754
-          ],
-          [
-            152.177659,
-            -31.49765
-          ],
-          [
-            152.178388,
-            -31.496644
-          ],
-          [
-            152.17901,
-            -31.494796
-          ],
-          [
-            152.179697,
-            -31.495308
-          ],
-          [
-            152.181349,
-            -31.495199
-          ],
-          [
-            152.182594,
-            -31.494467
-          ],
-          [
-            152.182535,
-            -31.493225
-          ],
-          [
-            152.183286,
-            -31.493298
-          ]
+  "spotId": "bulga-forest-bush-track-7",
+  "options": [
+    {
+      "id": "track",
+      "label": "CPT 2X Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.166001,
+          -31.501123
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Doyles River State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.167284,
+          -31.499919
+        ],
+        [
+          152.167713,
+          -31.499535
+        ],
+        [
+          152.16988,
+          -31.498967
+        ],
+        [
+          152.171328,
+          -31.498128
+        ],
+        [
+          152.172632,
+          -31.497598
+        ],
+        [
+          152.174118,
+          -31.49626
+        ],
+        [
+          152.174998,
+          -31.49626
+        ],
+        [
+          152.1768,
+          -31.49754
+        ],
+        [
+          152.177659,
+          -31.49765
+        ],
+        [
+          152.178388,
+          -31.496644
+        ],
+        [
+          152.17901,
+          -31.494796
+        ],
+        [
+          152.179697,
+          -31.495308
+        ],
+        [
+          152.181349,
+          -31.495199
+        ],
+        [
+          152.182594,
+          -31.494467
+        ],
+        [
+          152.182535,
+          -31.493225
+        ],
+        [
+          152.183286,
+          -31.493298
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Doyles River State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Causeway Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.166,
+          -31.50112
+        ],
+        [
+          152.16771,
+          -31.49954
+        ],
+        [
+          152.16988,
+          -31.49897
+        ],
+        [
+          152.17252,
+          -31.49768
+        ],
+        [
+          152.17412,
+          -31.49626
+        ],
+        [
+          152.1768,
+          -31.49754
+        ],
+        [
+          152.17839,
+          -31.49664
+        ],
+        [
+          152.17901,
+          -31.4948
+        ],
+        [
+          152.1807,
+          -31.49551
+        ],
+        [
+          152.18259,
+          -31.49447
+        ],
+        [
+          152.18297,
+          -31.49272
+        ],
+        [
+          152.18329,
+          -31.4933
+        ],
+        [
+          152.182878,
+          -31.495304
+        ],
+        [
+          152.182717,
+          -31.496886
+        ],
+        [
+          152.18217,
+          -31.498432
+        ],
+        [
+          152.181398,
+          -31.500774
+        ],
+        [
+          152.181988,
+          -31.501735
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Doyles River State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

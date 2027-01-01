@@ -1,62 +1,142 @@
 {
-    "spotId": "lorne-forest-track-blackbutt-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Blackbutt Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.654599,
-            -31.567846
-          ],
-          [
-            152.653687,
-            -31.566828
-          ],
-          [
-            152.653186,
-            -31.565766
-          ],
-          [
-            152.651473,
-            -31.565227
-          ],
-          [
-            152.651693,
-            -31.564196
-          ],
-          [
-            152.648284,
-            -31.562207
-          ],
-          [
-            152.65026,
-            -31.560799
-          ],
-          [
-            152.649111,
-            -31.558173
-          ],
-          [
-            152.647744,
-            -31.558083
-          ],
-          [
-            152.6462,
-            -31.557887
-          ],
-          [
-            152.641765,
-            -31.55816
-          ]
+  "spotId": "lorne-forest-track-blackbutt-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Blackbutt Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.654599,
+          -31.567846
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.653687,
+          -31.566828
+        ],
+        [
+          152.653186,
+          -31.565766
+        ],
+        [
+          152.651473,
+          -31.565227
+        ],
+        [
+          152.651693,
+          -31.564196
+        ],
+        [
+          152.648284,
+          -31.562207
+        ],
+        [
+          152.65026,
+          -31.560799
+        ],
+        [
+          152.649111,
+          -31.558173
+        ],
+        [
+          152.647744,
+          -31.558083
+        ],
+        [
+          152.6462,
+          -31.557887
+        ],
+        [
+          152.641765,
+          -31.55816
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Causeway Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.6546,
+          -31.56785
+        ],
+        [
+          152.65346,
+          -31.56602
+        ],
+        [
+          152.65147,
+          -31.56523
+        ],
+        [
+          152.65127,
+          -31.56302
+        ],
+        [
+          152.64946,
+          -31.5623
+        ],
+        [
+          152.64826,
+          -31.5615
+        ],
+        [
+          152.65026,
+          -31.5608
+        ],
+        [
+          152.64937,
+          -31.55897
+        ],
+        [
+          152.6474,
+          -31.55811
+        ],
+        [
+          152.64494,
+          -31.55734
+        ],
+        [
+          152.64231,
+          -31.55802
+        ],
+        [
+          152.64176,
+          -31.55816
+        ],
+        [
+          152.638699,
+          -31.557671
+        ],
+        [
+          152.636474,
+          -31.557615
+        ],
+        [
+          152.63583,
+          -31.559175
+        ],
+        [
+          152.634301,
+          -31.560427
+        ],
+        [
+          152.632021,
+          -31.559714
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Lorne State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

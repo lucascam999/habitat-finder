@@ -1,46 +1,118 @@
 {
-    "spotId": "matts-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Matt's Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.450172,
-            -32.354976
-          ],
-          [
-            152.448994,
-            -32.355857
-          ],
-          [
-            152.449696,
-            -32.36092
-          ],
-          [
-            152.450684,
-            -32.363301
-          ],
-          [
-            152.450996,
-            -32.364601
-          ],
-          [
-            152.450481,
-            -32.36953
-          ],
-          [
-            152.447241,
-            -32.37475
-          ]
+  "spotId": "matts-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Matt's Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.450172,
+          -32.354976
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wallingat State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.448994,
+          -32.355857
+        ],
+        [
+          152.449696,
+          -32.36092
+        ],
+        [
+          152.450684,
+          -32.363301
+        ],
+        [
+          152.450996,
+          -32.364601
+        ],
+        [
+          152.450481,
+          -32.36953
+        ],
+        [
+          152.447241,
+          -32.37475
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wallingat State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Matt's Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.45017,
+          -32.35498
+        ],
+        [
+          152.44972,
+          -32.35751
+        ],
+        [
+          152.44941,
+          -32.36052
+        ],
+        [
+          152.45041,
+          -32.36241
+        ],
+        [
+          152.451,
+          -32.3646
+        ],
+        [
+          152.45098,
+          -32.36797
+        ],
+        [
+          152.45048,
+          -32.36953
+        ],
+        [
+          152.45027,
+          -32.37143
+        ],
+        [
+          152.44989,
+          -32.37329
+        ],
+        [
+          152.44752,
+          -32.37395
+        ],
+        [
+          152.44724,
+          -32.37475
+        ],
+        [
+          152.444711,
+          -32.3748
+        ],
+        [
+          152.445739,
+          -32.37774
+        ],
+        [
+          152.444838,
+          -32.380041
+        ],
+        [
+          152.444767,
+          -32.382529
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wallingat State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

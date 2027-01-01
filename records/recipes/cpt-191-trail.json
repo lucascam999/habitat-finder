@@ -1,46 +1,142 @@
 {
-    "spotId": "cpt-191-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Cpt 191 Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            149.83842,
-            -37.194859
-          ],
-          [
-            149.828465,
-            -37.203677
-          ],
-          [
-            149.828488,
-            -37.204944
-          ],
-          [
-            149.828784,
-            -37.206164
-          ],
-          [
-            149.828914,
-            -37.207399
-          ],
-          [
-            149.829046,
-            -37.208704
-          ],
-          [
-            149.826094,
-            -37.210285
-          ]
+  "spotId": "cpt-191-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 191 Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          149.83842,
+          -37.194859
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.828465,
+          -37.203677
+        ],
+        [
+          149.828488,
+          -37.204944
+        ],
+        [
+          149.828784,
+          -37.206164
+        ],
+        [
+          149.828914,
+          -37.207399
+        ],
+        [
+          149.829046,
+          -37.208704
+        ],
+        [
+          149.826094,
+          -37.210285
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cpt 191 Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.83842,
+          -37.19486
+        ],
+        [
+          149.83735,
+          -37.19691
+        ],
+        [
+          149.83607,
+          -37.19866
+        ],
+        [
+          149.83336,
+          -37.19952
+        ],
+        [
+          149.83195,
+          -37.20091
+        ],
+        [
+          149.82835,
+          -37.20265
+        ],
+        [
+          149.82828,
+          -37.20469
+        ],
+        [
+          149.82872,
+          -37.20677
+        ],
+        [
+          149.82905,
+          -37.2087
+        ],
+        [
+          149.82724,
+          -37.20973
+        ],
+        [
+          149.82609,
+          -37.21028
+        ],
+        [
+          149.82389,
+          -37.210978
+        ],
+        [
+          149.821622,
+          -37.212022
+        ],
+        [
+          149.820351,
+          -37.213899
+        ],
+        [
+          149.819022,
+          -37.215579
+        ],
+        [
+          149.818318,
+          -37.217344
+        ],
+        [
+          149.816537,
+          -37.218418
+        ],
+        [
+          149.814745,
+          -37.219643
+        ],
+        [
+          149.812431,
+          -37.219686
+        ],
+        [
+          149.810239,
+          -37.220228
+        ],
+        [
+          149.807613,
+          -37.219581
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

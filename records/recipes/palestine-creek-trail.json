@@ -1,86 +1,194 @@
 {
-    "spotId": "palestine-creek-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bimmil Fire Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.908218,
-            -37.015266
-          ],
-          [
-            149.906486,
-            -37.0156
-          ],
-          [
-            149.905111,
-            -37.015609
-          ],
-          [
-            149.904091,
-            -37.014627
-          ],
-          [
-            149.902656,
-            -37.014119
-          ],
-          [
-            149.9013,
-            -37.013242
-          ],
-          [
-            149.9001,
-            -37.012638
-          ],
-          [
-            149.898311,
-            -37.011876
-          ],
-          [
-            149.896937,
-            -37.011494
-          ],
-          [
-            149.895268,
-            -37.011214
-          ],
-          [
-            149.893714,
-            -37.011008
-          ],
-          [
-            149.890377,
-            -37.010673
-          ],
-          [
-            149.889523,
-            -37.011213
-          ],
-          [
-            149.889286,
-            -37.012579
-          ],
-          [
-            149.889332,
-            -37.01365
-          ],
-          [
-            149.888701,
-            -37.014688
-          ],
-          [
-            149.889645,
-            -37.015832
-          ]
+  "spotId": "palestine-creek-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bimmil Fire Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.908218,
+          -37.015266
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Broadwater State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.906486,
+          -37.0156
+        ],
+        [
+          149.905111,
+          -37.015609
+        ],
+        [
+          149.904091,
+          -37.014627
+        ],
+        [
+          149.902656,
+          -37.014119
+        ],
+        [
+          149.9013,
+          -37.013242
+        ],
+        [
+          149.9001,
+          -37.012638
+        ],
+        [
+          149.898311,
+          -37.011876
+        ],
+        [
+          149.896937,
+          -37.011494
+        ],
+        [
+          149.895268,
+          -37.011214
+        ],
+        [
+          149.893714,
+          -37.011008
+        ],
+        [
+          149.890377,
+          -37.010673
+        ],
+        [
+          149.889523,
+          -37.011213
+        ],
+        [
+          149.889286,
+          -37.012579
+        ],
+        [
+          149.889332,
+          -37.01365
+        ],
+        [
+          149.888701,
+          -37.014688
+        ],
+        [
+          149.889645,
+          -37.015832
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Broadwater State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Palestine Creek Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.90822,
+          -37.01527
+        ],
+        [
+          149.90592,
+          -37.01579
+        ],
+        [
+          149.90435,
+          -37.01472
+        ],
+        [
+          149.90213,
+          -37.01389
+        ],
+        [
+          149.9001,
+          -37.01264
+        ],
+        [
+          149.89799,
+          -37.01183
+        ],
+        [
+          149.89569,
+          -37.01143
+        ],
+        [
+          149.89344,
+          -37.01103
+        ],
+        [
+          149.8902,
+          -37.01067
+        ],
+        [
+          149.88936,
+          -37.01219
+        ],
+        [
+          149.88876,
+          -37.01407
+        ],
+        [
+          149.88965,
+          -37.01583
+        ],
+        [
+          149.890771,
+          -37.017314
+        ],
+        [
+          149.890173,
+          -37.019079
+        ],
+        [
+          149.891767,
+          -37.020355
+        ],
+        [
+          149.892083,
+          -37.021597
+        ],
+        [
+          149.889876,
+          -37.022679
+        ],
+        [
+          149.888838,
+          -37.024221
+        ],
+        [
+          149.888527,
+          -37.026124
+        ],
+        [
+          149.887631,
+          -37.027775
+        ],
+        [
+          149.886557,
+          -37.029401
+        ],
+        [
+          149.885081,
+          -37.028872
+        ],
+        [
+          149.883881,
+          -37.030362
+        ],
+        [
+          149.884028,
+          -37.030955
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Broadwater State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

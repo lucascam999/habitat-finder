@@ -1,86 +1,154 @@
 {
-    "spotId": "throughcut-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Throughcut Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.193063,
-            -31.611491
-          ],
-          [
-            152.193329,
-            -31.609588
-          ],
-          [
-            152.194219,
-            -31.608628
-          ],
-          [
-            152.195046,
-            -31.608181
-          ],
-          [
-            152.194992,
-            -31.606856
-          ],
-          [
-            152.195239,
-            -31.605567
-          ],
-          [
-            152.197009,
-            -31.604818
-          ],
-          [
-            152.198157,
-            -31.602918
-          ],
-          [
-            152.198447,
-            -31.602525
-          ],
-          [
-            152.198747,
-            -31.601373
-          ],
-          [
-            152.199155,
-            -31.599875
-          ],
-          [
-            152.200689,
-            -31.599125
-          ],
-          [
-            152.201676,
-            -31.598568
-          ],
-          [
-            152.202985,
-            -31.599601
-          ],
-          [
-            152.203661,
-            -31.599208
-          ],
-          [
-            152.205131,
-            -31.597608
-          ],
-          [
-            152.206053,
-            -31.596676
-          ]
+  "spotId": "throughcut-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Throughcut Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.193063,
+          -31.611491
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.193329,
+          -31.609588
+        ],
+        [
+          152.194219,
+          -31.608628
+        ],
+        [
+          152.195046,
+          -31.608181
+        ],
+        [
+          152.194992,
+          -31.606856
+        ],
+        [
+          152.195239,
+          -31.605567
+        ],
+        [
+          152.197009,
+          -31.604818
+        ],
+        [
+          152.198157,
+          -31.602918
+        ],
+        [
+          152.198447,
+          -31.602525
+        ],
+        [
+          152.198747,
+          -31.601373
+        ],
+        [
+          152.199155,
+          -31.599875
+        ],
+        [
+          152.200689,
+          -31.599125
+        ],
+        [
+          152.201676,
+          -31.598568
+        ],
+        [
+          152.202985,
+          -31.599601
+        ],
+        [
+          152.203661,
+          -31.599208
+        ],
+        [
+          152.205131,
+          -31.597608
+        ],
+        [
+          152.206053,
+          -31.596676
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Throughcut Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.19306,
+          -31.61149
+        ],
+        [
+          152.19333,
+          -31.60959
+        ],
+        [
+          152.19492,
+          -31.60837
+        ],
+        [
+          152.19508,
+          -31.60573
+        ],
+        [
+          152.19744,
+          -31.60459
+        ],
+        [
+          152.19845,
+          -31.60252
+        ],
+        [
+          152.19904,
+          -31.6008
+        ],
+        [
+          152.20069,
+          -31.59913
+        ],
+        [
+          152.20277,
+          -31.59955
+        ],
+        [
+          152.20477,
+          -31.59834
+        ],
+        [
+          152.20605,
+          -31.59668
+        ],
+        [
+          152.20763,
+          -31.595726
+        ],
+        [
+          152.209422,
+          -31.59462
+        ],
+        [
+          152.20983,
+          -31.593542
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bulga State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,70 +1,158 @@
 {
-    "spotId": "tunnel-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Tunnel Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.728751,
-            -31.520898
-          ],
-          [
-            152.729918,
-            -31.520221
-          ],
-          [
-            152.731192,
-            -31.519528
-          ],
-          [
-            152.734338,
-            -31.519215
-          ],
-          [
-            152.737544,
-            -31.520022
-          ],
-          [
-            152.73881,
-            -31.519455
-          ],
-          [
-            152.74205,
-            -31.519327
-          ],
-          [
-            152.742951,
-            -31.520131
-          ],
-          [
-            152.743653,
-            -31.522738
-          ],
-          [
-            152.744018,
-            -31.524347
-          ],
-          [
-            152.745079,
-            -31.524297
-          ],
-          [
-            152.746171,
-            -31.52318
-          ],
-          [
-            152.747431,
-            -31.522389
-          ]
+  "spotId": "tunnel-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Tunnel Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.728751,
+          -31.520898
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.729918,
+          -31.520221
+        ],
+        [
+          152.731192,
+          -31.519528
+        ],
+        [
+          152.734338,
+          -31.519215
+        ],
+        [
+          152.737544,
+          -31.520022
+        ],
+        [
+          152.73881,
+          -31.519455
+        ],
+        [
+          152.74205,
+          -31.519327
+        ],
+        [
+          152.742951,
+          -31.520131
+        ],
+        [
+          152.743653,
+          -31.522738
+        ],
+        [
+          152.744018,
+          -31.524347
+        ],
+        [
+          152.745079,
+          -31.524297
+        ],
+        [
+          152.746171,
+          -31.52318
+        ],
+        [
+          152.747431,
+          -31.522389
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Jimmys Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.72875,
+          -31.5209
+        ],
+        [
+          152.73119,
+          -31.51953
+        ],
+        [
+          152.73527,
+          -31.51927
+        ],
+        [
+          152.73754,
+          -31.52002
+        ],
+        [
+          152.73937,
+          -31.51907
+        ],
+        [
+          152.74174,
+          -31.519
+        ],
+        [
+          152.74326,
+          -31.5205
+        ],
+        [
+          152.74377,
+          -31.52306
+        ],
+        [
+          152.74508,
+          -31.5243
+        ],
+        [
+          152.74663,
+          -31.52293
+        ],
+        [
+          152.74743,
+          -31.52239
+        ],
+        [
+          152.749245,
+          -31.523102
+        ],
+        [
+          152.751101,
+          -31.522016
+        ],
+        [
+          152.75217,
+          -31.523498
+        ],
+        [
+          152.750961,
+          -31.525096
+        ],
+        [
+          152.749935,
+          -31.526692
+        ],
+        [
+          152.747683,
+          -31.527857
+        ],
+        [
+          152.745342,
+          -31.528428
+        ],
+        [
+          152.744894,
+          -31.528589
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Burrawan State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

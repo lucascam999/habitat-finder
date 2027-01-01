@@ -1,46 +1,122 @@
 {
-    "spotId": "mustering-ground-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Mustering Ground Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.814957,
-            -37.166571
-          ],
-          [
-            149.814504,
-            -37.172741
-          ],
-          [
-            149.815365,
-            -37.17381
-          ],
-          [
-            149.817332,
-            -37.175889
-          ],
-          [
-            149.818536,
-            -37.176609
-          ],
-          [
-            149.818464,
-            -37.18094
-          ],
-          [
-            149.818777,
-            -37.18348
-          ]
+  "spotId": "mustering-ground-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Mustering Ground Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.814957,
+          -37.166571
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.814504,
+          -37.172741
+        ],
+        [
+          149.815365,
+          -37.17381
+        ],
+        [
+          149.817332,
+          -37.175889
+        ],
+        [
+          149.818536,
+          -37.176609
+        ],
+        [
+          149.818464,
+          -37.18094
+        ],
+        [
+          149.818777,
+          -37.18348
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Mustering Ground Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.1 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.81496,
+          -37.16657
+        ],
+        [
+          149.81514,
+          -37.16878
+        ],
+        [
+          149.81544,
+          -37.17116
+        ],
+        [
+          149.81366,
+          -37.17294
+        ],
+        [
+          149.81537,
+          -37.17381
+        ],
+        [
+          149.81733,
+          -37.17589
+        ],
+        [
+          149.81941,
+          -37.17614
+        ],
+        [
+          149.81922,
+          -37.17832
+        ],
+        [
+          149.81769,
+          -37.18
+        ],
+        [
+          149.81864,
+          -37.18163
+        ],
+        [
+          149.81878,
+          -37.18348
+        ],
+        [
+          149.819404,
+          -37.185541
+        ],
+        [
+          149.821892,
+          -37.188222
+        ],
+        [
+          149.822214,
+          -37.190124
+        ],
+        [
+          149.821881,
+          -37.191785
+        ],
+        [
+          149.821322,
+          -37.192281
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Boyd State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
