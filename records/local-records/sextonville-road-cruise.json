@@ -1,0 +1,24 @@
+{
+  "id": "sextonville-road-cruise",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 3,
+  "species": [
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "robust-blind-snake",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-28.666&lng=152.757&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

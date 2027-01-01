@@ -1,0 +1,38 @@
+{
+    "spotId": "gum-road-cruise",
+    "options": [
+      {
+        "id": "track",
+        "label": "Gum Road",
+        "mode": "cruise",
+        "pick": "main",
+        "summary": "Through dry forest in Pilliga East State Forest, and back.",
+        "waypoints": [
+          [
+            149.238515,
+            -30.625595
+          ],
+          [
+            149.239572,
+            -30.627144
+          ],
+          [
+            149.242214,
+            -30.632263
+          ],
+          [
+            149.257076,
+            -30.638487
+          ],
+          [
+            149.258158,
+            -30.638644
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "trackIsRoad": true
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,38 @@
+{
+    "spotId": "robbers-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "Robbers Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            148.777359,
+            -31.629295
+          ],
+          [
+            148.776135,
+            -31.636379
+          ],
+          [
+            148.77523,
+            -31.641409
+          ],
+          [
+            148.7753,
+            -31.641914
+          ],
+          [
+            148.776182,
+            -31.643158
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Yalcogrin State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }

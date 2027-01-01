@@ -19,6 +19,8 @@ const BLANK = new Set(['reids-rd-track', 'cpt-76-2-trail', 'pipers-creek-rd-trac
   'sinclair-rd-track-falls-creek', 'victoria-st-track-penrose',
   // Native forest at Hazelgrove, seen on the aerial photo, that the map leaves out.
   'town-view-rd-track-hazelgrove',
+  // A road along the edge of Pilliga forest, seen on the aerial photo: the map's forest starts just past its edge.
+  'keigha-rd',
   'ration-point-turon-river-sofala', 'government-road-track-bargo', 'castlereagh-reserve-church-street', 'ferntree-gully-rylstone',
   'long-point-road-night-cruise', 'ophir-reserve-track', 'putta-bucca-wetlands-mudgee',
   // Paperbark forest on land beside the park that the map leaves out.
