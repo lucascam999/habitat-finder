@@ -1,0 +1,30 @@
+{
+  "id": "town-trail",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 10,
+  "species": [
+    {
+      "id": "lesueurs-stony-creek-frog",
+      "allTime": 7,
+      "last90": 0
+    },
+    {
+      "id": "narrow-fringed-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.21&lng=149.552&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
