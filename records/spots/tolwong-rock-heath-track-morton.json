@@ -5,7 +5,7 @@
   "subareaId": "tolwong-touga",
   "location": {
     "lat": -35.003,
-    "lng": 150.158,
+    "lng": 150.161,
     "precision": "area"
   },
   "parking": {
@@ -52,14 +52,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-35.003&lng=150.158&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
-      "checked": "2026-12-29"
+      "url": "https://www.inaturalist.org/observations?lat=-35.003&lng=150.161&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
     },
-    "radiusKm": 2,
-    "allTime": 2,
+    "radiusKm": 3,
+    "allTime": 4,
     "last90Days": 1,
-    "checked": "2026-12-29"
+    "checked": "2027-01-01"
   },
   "zones": [
     {
@@ -75,6 +75,16 @@
           "speciesId": "lesueurs-velvet-gecko",
           "group": "geckos",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -89,6 +99,41 @@
         },
         {
           "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
           "group": "dusk",
           "likelihood": "possible"
         }
@@ -111,7 +156,9 @@
   "hazards": [
     "Cliffs and a deep gorge past the end of the line: turn back there",
     "Very remote: no phone signal, long dirt road drive",
-    "No signs on this track: keep to the map line"
+    "No signs on this track: keep to the map line",
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -132,5 +179,8 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "formerNames": [
+    "Tolwong Rd Track, Bulee"
+  ]
 }

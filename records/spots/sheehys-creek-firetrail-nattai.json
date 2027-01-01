@@ -4,8 +4,8 @@
   "suburb": "Lakesland",
   "subareaId": "nattai-lakesland",
   "location": {
-    "lat": -34.146,
-    "lng": 150.504,
+    "lat": -34.145,
+    "lng": 150.499,
     "precision": "area"
   },
   "parking": {
@@ -42,14 +42,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-34.146&lng=150.504&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
-      "checked": "2026-12-29"
+      "url": "https://www.inaturalist.org/observations?lat=-34.145&lng=150.499&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
     },
-    "radiusKm": 2,
-    "allTime": 13,
-    "last90Days": 0,
-    "checked": "2026-12-29"
+    "radiusKm": 3,
+    "allTime": 17,
+    "last90Days": 2,
+    "checked": "2026-12-31"
   },
   "zones": [
     {
@@ -150,6 +150,36 @@
           "speciesId": "mountain-dragon",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-naped-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
         }
       ]
     }
@@ -169,7 +199,8 @@
   "hazards": [
     "Rough, steep sections and washed out ruts",
     "Little or no phone signal",
-    "Ticks in the undergrowth"
+    "Ticks in the undergrowth",
+    "Side trails look alike: follow the map line"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -195,5 +226,8 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "formerNames": [
+    "Sheehys Creek and Rockbarton"
+  ]
 }

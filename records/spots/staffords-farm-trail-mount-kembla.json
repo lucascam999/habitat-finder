@@ -2,13 +2,14 @@
   "id": "staffords-farm-trail-mount-kembla",
   "name": "Stafford's Farm Trail",
   "formerNames": [
-    "Stafford's Farm Trail, Mount Kembla"
+    "Stafford's Farm Trail, Mount Kembla",
+    "Staffords Farm, Kembla Heights"
   ],
   "suburb": "Kembla Heights",
   "subareaId": "mount-kembla-obriens",
   "location": {
     "lat": -34.41,
-    "lng": 150.823,
+    "lng": 150.831,
     "precision": "area"
   },
   "parking": {
@@ -45,14 +46,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-34.41&lng=150.823&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
-      "checked": "2026-12-29"
+      "url": "https://www.inaturalist.org/observations?lat=-34.41&lng=150.831&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
     },
-    "radiusKm": 2,
-    "allTime": 29,
-    "last90Days": 0,
-    "checked": "2026-12-29"
+    "radiusKm": 3,
+    "allTime": 369,
+    "last90Days": 10,
+    "checked": "2026-12-31"
   },
   "zones": [
     {
@@ -88,6 +89,86 @@
           "speciesId": "red-bellied-black-snake",
           "group": "dusk",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blue-mountains-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "golden-crowned-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "blackish-blind-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "three-toed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mccoys-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "gully-shadeskink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -109,7 +190,10 @@
     "Cross Harry Graham Drive with care, cars come round a blind bend",
     "Steep and slippery after rain",
     "Old mine sites nearby: stay on the trail",
-    "Leeches and ticks"
+    "Leeches and ticks",
+    "Side trails look alike: follow the map line",
+    "Steep in places",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -135,5 +219,16 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "On the longer walk: about 240 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2026-12-31"
+      }
+    }
+  ]
 }

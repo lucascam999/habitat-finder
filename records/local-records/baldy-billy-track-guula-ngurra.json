@@ -1,8 +1,8 @@
 {
   "id": "baldy-billy-track-guula-ngurra",
   "asOf": "2027-01-01",
-  "radiusKm": 2,
-  "herpTotal": 10,
+  "radiusKm": 3,
+  "herpTotal": 13,
   "species": [
     {
       "id": "common-eastern-froglet",
@@ -20,8 +20,13 @@
       "last90": 0
     },
     {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "perons-tree-frog",
-      "allTime": 2,
+      "allTime": 3,
       "last90": 0
     },
     {
@@ -43,7 +48,12 @@
       "id": "verreauxs-tree-frog",
       "allTime": 2,
       "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.424&lng=150.128&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.421&lng=150.126&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

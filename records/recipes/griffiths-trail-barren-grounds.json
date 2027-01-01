@@ -1,57 +1,104 @@
 {
-    "spotId": "griffiths-trail-barren-grounds",
-    "options": [
-      {
-        "id": "track",
-        "label": "Griffiths Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            150.71283,
-            -34.6743
-          ],
-          [
-            150.71411,
-            -34.67367
-          ],
-          [
-            150.71531,
-            -34.67267
-          ],
-          [
-            150.71656,
-            -34.67206
-          ],
-          [
-            150.71807,
-            -34.67273
-          ],
-          [
-            150.71967,
-            -34.67306
-          ],
-          [
-            150.72042,
-            -34.674
-          ],
-          [
-            150.72159,
-            -34.67507
-          ],
-          [
-            150.72265,
-            -34.67607
-          ],
-          [
-            150.72408,
-            -34.6767
-          ]
+  "spotId": "griffiths-trail-barren-grounds",
+  "options": [
+    {
+      "id": "track",
+      "label": "Griffiths Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through swampy ground and creeks and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.71283,
+          -34.6743
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.71411,
+          -34.67367
+        ],
+        [
+          150.71531,
+          -34.67267
+        ],
+        [
+          150.71656,
+          -34.67206
+        ],
+        [
+          150.71807,
+          -34.67273
+        ],
+        [
+          150.71967,
+          -34.67306
+        ],
+        [
+          150.72042,
+          -34.674
+        ],
+        [
+          150.72159,
+          -34.67507
+        ],
+        [
+          150.72265,
+          -34.67607
+        ],
+        [
+          150.72408,
+          -34.6767
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 3 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through swampy ground and creeks, dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.712835,
+          -34.6743
+        ],
+        [
+          150.714108,
+          -34.673674
+        ],
+        [
+          150.715306,
+          -34.672666
+        ],
+        [
+          150.716556,
+          -34.67206
+        ],
+        [
+          150.718071,
+          -34.672734
+        ],
+        [
+          150.719666,
+          -34.673056
+        ],
+        [
+          150.720423,
+          -34.674
+        ],
+        [
+          150.724085,
+          -34.676702
+        ],
+        [
+          150.725555,
+          -34.677137
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
+}

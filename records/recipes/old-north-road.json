@@ -1,37 +1,76 @@
 {
-    "spotId": "old-north-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "Old North Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through heath and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.096183,
-            -33.145221
-          ],
-          [
-            151.099684,
-            -33.154423
-          ],
-          [
-            151.099448,
-            -33.155738
-          ],
-          [
-            151.098932,
-            -33.160039
-          ],
-          [
-            151.09871,
-            -33.161305
-          ]
+  "spotId": "old-north-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Old North Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.096183,
+          -33.145221
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.099684,
+          -33.154423
+        ],
+        [
+          151.099448,
+          -33.155738
+        ],
+        [
+          151.098932,
+          -33.160039
+        ],
+        [
+          151.09871,
+          -33.161305
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through heath and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.096183,
+          -33.145221
+        ],
+        [
+          151.100693,
+          -33.148449
+        ],
+        [
+          151.098932,
+          -33.160039
+        ],
+        [
+          151.100327,
+          -33.160215
+        ],
+        [
+          151.101482,
+          -33.160748
+        ],
+        [
+          151.101017,
+          -33.161912
+        ],
+        [
+          151.100859,
+          -33.163157
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -4,8 +4,8 @@
   "suburb": "Nelligen",
   "subareaId": "mogo-forests",
   "location": {
-    "lat": -35.699,
-    "lng": 150.063,
+    "lat": -35.703,
+    "lng": 150.068,
     "precision": "area"
   },
   "parking": {
@@ -53,12 +53,12 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-35.699&lng=150.063&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-35.703&lng=150.068&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-31"
     },
     "radiusKm": 3,
-    "allTime": 2,
+    "allTime": 3,
     "last90Days": 0,
     "checked": "2026-12-31"
   },
@@ -66,12 +66,99 @@
     {
       "name": "Wet forest beside the trail",
       "habitat": "wet-forest-gully",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "leaf-green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "southern-death-adder",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "southern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
     },
     {
       "name": "Dry forest beside the trail",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
     }
   ],
   "difficulty": {
@@ -119,5 +206,8 @@
         "checked": "2026-12-31"
       }
     ]
-  }
+  },
+  "formerNames": [
+    "Gully Road south, Bolaro"
+  ]
 }

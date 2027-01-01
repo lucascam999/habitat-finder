@@ -1,29 +1,64 @@
 {
- "spotId": "mount-emperor-fire-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Mount Emperor Fire Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From Kanangra Walls Road south-west along the first part of the Mount Emperor loop, and back the same way.",
-   "waypoints": [
-    [
-     150.04994,
-     -33.92026
-    ],
-    [
-     150.04846,
-     -33.9256
-    ],
-    [
-     150.04479,
-     -33.92898
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "mount-emperor-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Mount Emperor Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Kanangra Walls Road south-west along the first part of the Mount Emperor loop, and back the same way.",
+      "waypoints": [
+        [
+          150.04994,
+          -33.92026
+        ],
+        [
+          150.04846,
+          -33.9256
+        ],
+        [
+          150.04479,
+          -33.92898
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.3 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          150.049937,
+          -33.92026
+        ],
+        [
+          150.047782,
+          -33.926215
+        ],
+        [
+          150.044452,
+          -33.92901
+        ],
+        [
+          150.04243,
+          -33.927306
+        ],
+        [
+          150.040004,
+          -33.924292
+        ],
+        [
+          150.037023,
+          -33.924993
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

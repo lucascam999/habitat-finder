@@ -2,13 +2,14 @@
   "id": "mangrove-track-narrawallee",
   "name": "Mangrove Track",
   "formerNames": [
-    "Mangrove Track, Narrawallee Creek"
+    "Mangrove Track, Narrawallee Creek",
+    "Mangrove Track, Lake Conjola"
   ],
   "suburb": "Lake Conjola",
   "subareaId": "narrawallee-creek",
   "location": {
-    "lat": -35.286,
-    "lng": 150.464,
+    "lat": -35.288,
+    "lng": 150.462,
     "precision": "area"
   },
   "parking": {
@@ -55,14 +56,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-35.286&lng=150.464&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
-      "checked": "2026-12-29"
+      "url": "https://www.inaturalist.org/observations?lat=-35.288&lng=150.462&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
     },
-    "radiusKm": 2,
-    "allTime": 10,
-    "last90Days": 1,
-    "checked": "2026-12-29"
+    "radiusKm": 3,
+    "allTime": 64,
+    "last90Days": 5,
+    "checked": "2027-01-01"
   },
   "zones": [
     {
@@ -98,6 +99,16 @@
           "speciesId": "jacky-dragon",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -124,6 +135,31 @@
           "speciesId": "lace-monitor",
           "group": "dusk",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "narrow-fringed-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -145,6 +181,46 @@
           "speciesId": "green-tree-frog",
           "group": "frogs",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jervis-bay-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "haswells-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "tylers-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
         }
       ]
     }
@@ -165,7 +241,10 @@
   "hazards": [
     "Low parts near the creek can flood on high tides",
     "Ticks in the undergrowth",
-    "Remote: little or no phone signal, and few cars pass"
+    "Remote: little or no phone signal, and few cars pass",
+    "Boggy after rain",
+    "Leeches and ticks",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",

@@ -1,78 +1,142 @@
 {
- "spotId": "swamp-creek-road-trail-dampier",
- "options": [
-  {
-   "id": "track",
-   "label": "Cpt 3117/3 Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest, then back the same way.",
-   "waypoints": [
-    [
-     149.91825,
-     -36.10916
-    ],
-    [
-     149.91997,
-     -36.10894
-    ],
-    [
-     149.9218,
-     -36.10811
-    ],
-    [
-     149.92327,
-     -36.10782
-    ],
-    [
-     149.92506,
-     -36.10742
-    ],
-    [
-     149.92669,
-     -36.10683
-    ],
-    [
-     149.92891,
-     -36.10663
-    ],
-    [
-     149.93121,
-     -36.10604
-    ],
-    [
-     149.93273,
-     -36.10482
-    ],
-    [
-     149.93451,
-     -36.10428
-    ],
-    [
-     149.93694,
-     -36.10408
-    ],
-    [
-     149.93931,
-     -36.10337
-    ],
-    [
-     149.94082,
-     -36.10274
-    ],
-    [
-     149.94339,
-     -36.10234
-    ],
-    [
-     149.9444,
-     -36.10257
-    ]
-   ],
-   "return": "same-way",
-   "source": "nsw",
-   "allowOffBushland": "The trail runs through Dampier State Forest, public land the National Parks map leaves out."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "swamp-creek-road-trail-dampier",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 3117/3 Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.91825,
+          -36.10916
+        ],
+        [
+          149.91997,
+          -36.10894
+        ],
+        [
+          149.9218,
+          -36.10811
+        ],
+        [
+          149.92327,
+          -36.10782
+        ],
+        [
+          149.92506,
+          -36.10742
+        ],
+        [
+          149.92669,
+          -36.10683
+        ],
+        [
+          149.92891,
+          -36.10663
+        ],
+        [
+          149.93121,
+          -36.10604
+        ],
+        [
+          149.93273,
+          -36.10482
+        ],
+        [
+          149.93451,
+          -36.10428
+        ],
+        [
+          149.93694,
+          -36.10408
+        ],
+        [
+          149.93931,
+          -36.10337
+        ],
+        [
+          149.94082,
+          -36.10274
+        ],
+        [
+          149.94339,
+          -36.10234
+        ],
+        [
+          149.9444,
+          -36.10257
+        ]
+      ],
+      "return": "same-way",
+      "source": "nsw",
+      "allowOffBushland": "The trail runs through Dampier State Forest, public land the National Parks map leaves out."
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 9.4 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.91825,
+          -36.10916
+        ],
+        [
+          149.92163,
+          -36.10815
+        ],
+        [
+          149.92444,
+          -36.1077
+        ],
+        [
+          149.92787,
+          -36.10677
+        ],
+        [
+          149.93182,
+          -36.10585
+        ],
+        [
+          149.93533,
+          -36.10446
+        ],
+        [
+          149.9395,
+          -36.10326
+        ],
+        [
+          149.94339,
+          -36.10234
+        ],
+        [
+          149.94647,
+          -36.10188
+        ],
+        [
+          149.94905,
+          -36.10038
+        ],
+        [
+          149.9566,
+          -36.10054
+        ],
+        [
+          149.96022,
+          -36.10063
+        ],
+        [
+          149.96195,
+          -36.10186
+        ]
+      ],
+      "return": "same-way",
+      "source": "nsw",
+      "allowOffBushland": "The trail runs through Dampier State Forest, public land the National Parks map leaves out."
+    }
+  ],
+  "noBestHabitat": true
 }

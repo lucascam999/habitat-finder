@@ -1,37 +1,117 @@
 {
- "spotId": "eskdale-gulf-trail-winburndale",
- "options": [
-  {
-   "id": "track",
-   "label": "Eskdale Gulf Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the edge of the pine forest down into the native bush of the reserve, and back up.",
-   "waypoints": [
-    [
-     149.79315,
-     -33.404953
-    ],
-    [
-     149.79504,
-     -33.401222
-    ],
-    [
-     149.797909,
-     -33.399484
-    ],
-    [
-     149.797263,
-     -33.395701
-    ],
-    [
-     149.795705,
-     -33.393051
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "eskdale-gulf-trail-winburndale",
+  "options": [
+    {
+      "id": "track",
+      "label": "Eskdale Gulf Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the edge of the pine forest down into the native bush of the reserve, and back up.",
+      "waypoints": [
+        [
+          149.79315,
+          -33.404953
+        ],
+        [
+          149.79504,
+          -33.401222
+        ],
+        [
+          149.797909,
+          -33.399484
+        ],
+        [
+          149.797263,
+          -33.395701
+        ],
+        [
+          149.795705,
+          -33.393051
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.9 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          149.79315,
+          -33.404953
+        ],
+        [
+          149.793624,
+          -33.403677
+        ],
+        [
+          149.794675,
+          -33.401195
+        ],
+        [
+          149.79607,
+          -33.401029
+        ],
+        [
+          149.797075,
+          -33.400148
+        ],
+        [
+          149.797952,
+          -33.399229
+        ],
+        [
+          149.797472,
+          -33.397798
+        ],
+        [
+          149.797136,
+          -33.396512
+        ],
+        [
+          149.797291,
+          -33.39541
+        ],
+        [
+          149.796445,
+          -33.394101
+        ],
+        [
+          149.795868,
+          -33.393146
+        ],
+        [
+          149.794551,
+          -33.392217
+        ],
+        [
+          149.794126,
+          -33.391115
+        ],
+        [
+          149.794059,
+          -33.390525
+        ],
+        [
+          149.79518,
+          -33.391345
+        ],
+        [
+          149.796086,
+          -33.392267
+        ],
+        [
+          149.797422,
+          -33.392724
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Sunny Corner State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
 }

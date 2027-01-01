@@ -4,8 +4,8 @@
   "suburb": "Bonnells Bay",
   "subareaId": "lake-macquarie-council-bushland",
   "location": {
-    "lat": -33.117,
-    "lng": 151.522,
+    "lat": -33.113,
+    "lng": 151.521,
     "precision": "area"
   },
   "parking": {
@@ -42,13 +42,13 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-33.117&lng=151.522&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-33.113&lng=151.521&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-31"
     },
     "radiusKm": 3,
-    "allTime": 36,
-    "last90Days": 2,
+    "allTime": 38,
+    "last90Days": 1,
     "checked": "2026-12-31"
   },
   "zones": [
@@ -155,6 +155,21 @@
           "speciesId": "sheoak-skink",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -213,5 +228,8 @@
         "checked": "2026-12-31"
       }
     }
+  ],
+  "formerNames": [
+    "Pourmalong Creek Bush Track"
   ]
 }

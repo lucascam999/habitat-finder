@@ -4,8 +4,8 @@
   "suburb": "Upper Colo",
   "subareaId": "colo-wheeny-creek",
   "location": {
-    "lat": -33.435,
-    "lng": 150.731,
+    "lat": -33.4362,
+    "lng": 150.7426,
     "precision": "area"
   },
   "parking": {
@@ -53,13 +53,13 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-33.435&lng=150.731&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "url": "https://www.inaturalist.org/observations?lat=-33.437&lng=150.753&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
       "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-31"
     },
     "radiusKm": 3,
-    "allTime": 31,
-    "last90Days": 0,
+    "allTime": 15,
+    "last90Days": 2,
     "checked": "2026-12-31"
   },
   "zones": [
@@ -191,6 +191,32 @@
           "speciesId": "tree-base-litter-skink",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lesueurs-velvet-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
         }
       ]
     }
@@ -208,7 +234,8 @@
   ],
   "hazards": [
     "Little or no phone signal. Tell someone your plan and carry a second light",
-    "Side trails look alike: follow the map line"
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-31",
@@ -244,5 +271,8 @@
         "checked": "2026-12-31"
       }
     ]
-  }
+  },
+  "formerNames": [
+    "Gees Arm North from Comleroy Rd"
+  ]
 }

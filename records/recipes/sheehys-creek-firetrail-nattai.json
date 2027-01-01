@@ -1,63 +1,119 @@
 {
- "spotId": "sheehys-creek-firetrail-nattai",
- "options": [
-  {
-   "id": "track",
-   "label": "Sheehys Creek Firetrail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the end of Rockbarton Road into Nattai National Park on the Sheehys Creek Firetrail, and back.",
-   "waypoints": [
-    [
-     150.510494,
-     -34.149048
-    ],
-    [
-     150.509325,
-     -34.148415
-    ],
-    [
-     150.508277,
-     -34.147882
-    ],
-    [
-     150.507277,
-     -34.147326
-    ],
-    [
-     150.506069,
-     -34.146999
-    ],
-    [
-     150.50409,
-     -34.146898
-    ],
-    [
-     150.502784,
-     -34.146378
-    ],
-    [
-     150.50188,
-     -34.145821
-    ],
-    [
-     150.50078,
-     -34.145398
-    ],
-    [
-     150.499705,
-     -34.144977
-    ],
-    [
-     150.498453,
-     -34.143952
-    ]
-   ],
-   "return": "same-way",
-   "cutAtM": 1285,
-   "source": "osm",
-   "allowOffBushland": "The first 650 m from the end of Rockbarton Road follows the public road reserve, which has no lot on the NSW land parcel map, then Nattai National Park."
-  }
- ],
- "noBestHabitat": true
+  "spotId": "sheehys-creek-firetrail-nattai",
+  "options": [
+    {
+      "id": "track",
+      "label": "Sheehys Creek Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the end of Rockbarton Road into Nattai National Park on the Sheehys Creek Firetrail, and back.",
+      "waypoints": [
+        [
+          150.510494,
+          -34.149048
+        ],
+        [
+          150.509325,
+          -34.148415
+        ],
+        [
+          150.508277,
+          -34.147882
+        ],
+        [
+          150.507277,
+          -34.147326
+        ],
+        [
+          150.506069,
+          -34.146999
+        ],
+        [
+          150.50409,
+          -34.146898
+        ],
+        [
+          150.502784,
+          -34.146378
+        ],
+        [
+          150.50188,
+          -34.145821
+        ],
+        [
+          150.50078,
+          -34.145398
+        ],
+        [
+          150.499705,
+          -34.144977
+        ],
+        [
+          150.498453,
+          -34.143952
+        ]
+      ],
+      "return": "same-way",
+      "cutAtM": 1285,
+      "source": "osm",
+      "allowOffBushland": "The first 650 m from the end of Rockbarton Road follows the public road reserve, which has no lot on the NSW land parcel map, then Nattai National Park."
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.4 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.510494,
+          -34.149048
+        ],
+        [
+          150.509083,
+          -34.148255
+        ],
+        [
+          150.507682,
+          -34.147543
+        ],
+        [
+          150.506357,
+          -34.147109
+        ],
+        [
+          150.503312,
+          -34.14677
+        ],
+        [
+          150.50078,
+          -34.145398
+        ],
+        [
+          150.498342,
+          -34.143647
+        ],
+        [
+          150.498104,
+          -34.142445
+        ],
+        [
+          150.497884,
+          -34.141113
+        ],
+        [
+          150.497911,
+          -34.139921
+        ],
+        [
+          150.496369,
+          -34.136103
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
 }
