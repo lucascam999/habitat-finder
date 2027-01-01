@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { recordFailedRequests } from './request-errors.js';
 import { atHour, fakeForecastBody, routeFakeForecast } from './fake-forecast.js';
@@ -1014,7 +1015,7 @@ test('plan: day or night is one choice with Map and Today, and opening the app s
   await expect(late).toHaveAttribute('aria-pressed', 'true', { timeout: 20000 });
   await expect(page.locator('#late-only')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#tab-tonight [data-late-filter]')).toHaveAttribute('aria-pressed', 'true');
-  const { spots } = await (await page.request.get('/data/spots.json')).json();
+  const { spots } = JSON.parse(readFileSync('data/spots.json', 'utf8')); // the built site leaves this file out
   const open = new Set(spots.filter((s) => s.parking.nightGate.status === 'none').map((s) => s.id));
   const shutIn = (sel, key) => page.locator(sel).evaluateAll((els, k) => els.map((x) => x.dataset[k]), key).then((ids) => { expect(ids.length).toBeGreaterThan(0); return ids.filter((id) => !open.has(id)); });
   expect(await shutIn('#tab-plan .plan-daycard [data-spot-id]', 'spotId')).toEqual([]);
