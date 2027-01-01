@@ -2,13 +2,14 @@
   "id": "baldy-billy-track-guula-ngurra",
   "name": "Baldy Billy track",
   "formerNames": [
-    "Baldy Billy track, Guula Ngurra National Park"
+    "Baldy Billy track, Guula Ngurra National Park",
+    "Baldy Billy Peak Track"
   ],
   "suburb": "Canyonleigh",
   "subareaId": "guula-ngurra-tugalong",
   "location": {
-    "lat": -34.424,
-    "lng": 150.128,
+    "lat": -34.421,
+    "lng": 150.126,
     "precision": "area"
   },
   "parking": {
@@ -55,14 +56,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-34.424&lng=150.128&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
-      "checked": "2026-12-31"
+      "url": "https://www.inaturalist.org/observations?lat=-34.421&lng=150.126&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
     },
-    "radiusKm": 2,
-    "allTime": 10,
+    "radiusKm": 3,
+    "allTime": 13,
     "last90Days": 0,
-    "checked": "2026-12-31"
+    "checked": "2027-01-01"
   },
   "zones": [
     {
@@ -93,6 +94,72 @@
           "speciesId": "jacky-dragon",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Creeks and swampy ground",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-banjo-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "water-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-water-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-snake-necked-turtle",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -113,7 +180,10 @@
   "hazards": [
     "Rough track with few signs: keep to the map line",
     "NPWS rates the full track very steep, for experienced walkers",
-    "Remote: little or no phone signal, and few cars pass"
+    "Remote: little or no phone signal, and few cars pass",
+    "Steep in places",
+    "Boggy after rain",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",

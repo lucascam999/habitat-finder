@@ -2,7 +2,8 @@
   "id": "little-river-trail-mount-werong",
   "name": "Little River Trail, Werong",
   "formerNames": [
-    "Little River Trail, Mount Werong Road end"
+    "Little River Trail, Mount Werong Road end",
+    "Little River Trail"
   ],
   "suburb": "Mount Werong",
   "subareaId": "mount-werong-colong",
@@ -16,7 +17,7 @@
     "roadIn": {
       "level": "4wd-advised",
       "wet": "can-close",
-      "dirtKm": 16,
+      "dirtKm": 13,
       "source": {
         "url": "https://www.nationalparks.nsw.gov.au/things-to-do/4wd-touring-routes/4wd-oberon-colong-historic-stock-route/visitor-info",
         "title": "NPWS: 4WD Oberon Colong historic stock route visitor info",
@@ -83,6 +84,21 @@
           "speciesId": "heath-monitor",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "trunk-climbing-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -94,6 +110,11 @@
           "speciesId": "common-eastern-froglet",
           "group": "frogs",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-bellied-water-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -114,7 +135,10 @@
   "hazards": [
     "Very remote: little or no phone signal, fuel up in Oberon or Taralga",
     "No signs on this trail: keep to the map line",
-    "Kangaroos and wombats on the drive in"
+    "Kangaroos and wombats on the drive in",
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",

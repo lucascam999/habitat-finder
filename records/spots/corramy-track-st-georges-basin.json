@@ -4,8 +4,8 @@
   "suburb": "Basin View",
   "subareaId": "corramy-st-georges-basin",
   "location": {
-    "lat": -35.094,
-    "lng": 150.549,
+    "lat": -35.091,
+    "lng": 150.547,
     "precision": "area"
   },
   "parking": {
@@ -42,14 +42,14 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-35.094&lng=150.549&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
-      "checked": "2026-12-29"
+      "url": "https://www.inaturalist.org/observations?lat=-35.091&lng=150.547&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2026-12-31"
     },
-    "radiusKm": 2,
-    "allTime": 7,
+    "radiusKm": 3,
+    "allTime": 12,
     "last90Days": 1,
-    "checked": "2026-12-29"
+    "checked": "2026-12-31"
   },
   "zones": [
     {
@@ -90,6 +90,11 @@
           "speciesId": "lace-monitor",
           "group": "dusk",
           "likelihood": "likely"
+        },
+        {
+          "speciesId": "tylers-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -126,6 +131,37 @@
           "speciesId": "lesueurs-velvet-gecko",
           "group": "geckos",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Creeks and swampy ground",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "striped-marsh-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "eastern-dwarf-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jervis-bay-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "haswells-froglet",
+          "group": "frogs",
+          "likelihood": "likely"
         }
       ]
     }
@@ -146,7 +182,11 @@
   "hazards": [
     "Muddy after rain",
     "Ticks and mosquitoes",
-    "Several tracks cross here: keep to the map line"
+    "Several tracks cross here: keep to the map line",
+    "Side trails look alike: follow the map line",
+    "Boggy after rain",
+    "Leeches and ticks",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -167,5 +207,8 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "formerNames": [
+    "Harper Rd Track, Basin View"
+  ]
 }

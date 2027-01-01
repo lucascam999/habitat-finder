@@ -1,62 +1,118 @@
 {
-    "spotId": "gunrock-creek-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Gunrock Creek Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            150.4394,
-            -34.654013
-          ],
-          [
-            150.438021,
-            -34.654156
-          ],
-          [
-            150.436537,
-            -34.654001
-          ],
-          [
-            150.433708,
-            -34.654517
-          ],
-          [
-            150.432522,
-            -34.653733
-          ],
-          [
-            150.431175,
-            -34.653275
-          ],
-          [
-            150.429681,
-            -34.653504
-          ],
-          [
-            150.428389,
-            -34.654391
-          ],
-          [
-            150.427504,
-            -34.655511
-          ],
-          [
-            150.426091,
-            -34.655295
-          ],
-          [
-            150.425661,
-            -34.656343
-          ]
+  "spotId": "gunrock-creek-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Gunrock Creek Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.4394,
+          -34.654013
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Meryla State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          150.438021,
+          -34.654156
+        ],
+        [
+          150.436537,
+          -34.654001
+        ],
+        [
+          150.433708,
+          -34.654517
+        ],
+        [
+          150.432522,
+          -34.653733
+        ],
+        [
+          150.431175,
+          -34.653275
+        ],
+        [
+          150.429681,
+          -34.653504
+        ],
+        [
+          150.428389,
+          -34.654391
+        ],
+        [
+          150.427504,
+          -34.655511
+        ],
+        [
+          150.426091,
+          -34.655295
+        ],
+        [
+          150.425661,
+          -34.656343
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Meryla State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest, wet forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          150.4394,
+          -34.654013
+        ],
+        [
+          150.438021,
+          -34.654156
+        ],
+        [
+          150.436537,
+          -34.654001
+        ],
+        [
+          150.433549,
+          -34.654497
+        ],
+        [
+          150.431175,
+          -34.653275
+        ],
+        [
+          150.427359,
+          -34.655574
+        ],
+        [
+          150.426085,
+          -34.656383
+        ],
+        [
+          150.424803,
+          -34.656856
+        ],
+        [
+          150.423456,
+          -34.657223
+        ],
+        [
+          150.420319,
+          -34.658269
+        ],
+        [
+          150.41584,
+          -34.658138
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Meryla State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

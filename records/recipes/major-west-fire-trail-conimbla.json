@@ -1,33 +1,84 @@
 {
- "spotId": "major-west-fire-trail-conimbla",
- "options": [
-  {
-   "id": "track",
-   "label": "Fire trail off Major West Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the end of Major West Road past the gate along the fire trail through dry forest, then back.",
-   "waypoints": [
-    [
-     148.37319,
-     -33.83142
-    ],
-    [
-     148.3703,
-     -33.83475
-    ],
-    [
-     148.36602,
-     -33.8378
-    ],
-    [
-     148.36289,
-     -33.83876
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "major-west-fire-trail-conimbla",
+  "options": [
+    {
+      "id": "track",
+      "label": "Fire trail off Major West Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the end of Major West Road past the gate along the fire trail through dry forest, then back.",
+      "waypoints": [
+        [
+          148.37319,
+          -33.83142
+        ],
+        [
+          148.3703,
+          -33.83475
+        ],
+        [
+          148.36602,
+          -33.8378
+        ],
+        [
+          148.36289,
+          -33.83876
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.1 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.37328,
+          -33.831425
+        ],
+        [
+          148.372099,
+          -33.832436
+        ],
+        [
+          148.369492,
+          -33.835569
+        ],
+        [
+          148.368441,
+          -33.836362
+        ],
+        [
+          148.365641,
+          -33.837814
+        ],
+        [
+          148.364396,
+          -33.837948
+        ],
+        [
+          148.362894,
+          -33.838759
+        ],
+        [
+          148.361521,
+          -33.839035
+        ],
+        [
+          148.360308,
+          -33.838955
+        ],
+        [
+          148.356864,
+          -33.841388
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

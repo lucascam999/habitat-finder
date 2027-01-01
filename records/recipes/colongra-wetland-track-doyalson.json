@@ -1,53 +1,125 @@
 {
- "spotId": "colongra-wetland-track-doyalson",
- "options": [
-  {
-   "id": "track",
-   "label": "Wetland Track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Straight through scribbly gum bush to the swamp edge, back the same way.",
-   "waypoints": [
-    [
-     151.551892,
-     -33.212306
-    ],
-    [
-     151.551037,
-     -33.21124
-    ],
-    [
-     151.55043,
-     -33.209934
-    ],
-    [
-     151.55001,
-     -33.208807
-    ],
-    [
-     151.549251,
-     -33.207336
-    ],
-    [
-     151.550116,
-     -33.206116
-    ],
-    [
-     151.550998,
-     -33.204848
-    ],
-    [
-     151.551797,
-     -33.203572
-    ],
-    [
-     151.552633,
-     -33.202312
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "colongra-wetland-track-doyalson",
+  "options": [
+    {
+      "id": "track",
+      "label": "Wetland Track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Straight through scribbly gum bush to the swamp edge, back the same way.",
+      "waypoints": [
+        [
+          151.551892,
+          -33.212306
+        ],
+        [
+          151.551037,
+          -33.21124
+        ],
+        [
+          151.55043,
+          -33.209934
+        ],
+        [
+          151.55001,
+          -33.208807
+        ],
+        [
+          151.549251,
+          -33.207336
+        ],
+        [
+          151.550116,
+          -33.206116
+        ],
+        [
+          151.550998,
+          -33.204848
+        ],
+        [
+          151.551797,
+          -33.203572
+        ],
+        [
+          151.552633,
+          -33.202312
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.3 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          151.551892,
+          -33.212306
+        ],
+        [
+          151.551369,
+          -33.211367
+        ],
+        [
+          151.550057,
+          -33.208917
+        ],
+        [
+          151.54942,
+          -33.207785
+        ],
+        [
+          151.549847,
+          -33.206677
+        ],
+        [
+          151.550612,
+          -33.205478
+        ],
+        [
+          151.551328,
+          -33.204379
+        ],
+        [
+          151.552164,
+          -33.203111
+        ],
+        [
+          151.552798,
+          -33.202219
+        ],
+        [
+          151.554268,
+          -33.201927
+        ],
+        [
+          151.555416,
+          -33.202373
+        ],
+        [
+          151.556794,
+          -33.202696
+        ],
+        [
+          151.558153,
+          -33.203372
+        ],
+        [
+          151.5583,
+          -33.204156
+        ],
+        [
+          151.557648,
+          -33.205378
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    }
+  ],
+  "noBestHabitat": true
 }

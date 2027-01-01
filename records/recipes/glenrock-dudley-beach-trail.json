@@ -1,53 +1,120 @@
 {
- "spotId": "glenrock-dudley-beach-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Dudley Beach trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Down through a coastal gully towards Dudley Beach, back the same way.",
-   "waypoints": [
-    [
-     151.719122,
-     -32.982448
-    ],
-    [
-     151.720087,
-     -32.982338
-    ],
-    [
-     151.721096,
-     -32.981951
-    ],
-    [
-     151.72197,
-     -32.981587
-    ],
-    [
-     151.72294,
-     -32.981573
-    ],
-    [
-     151.724097,
-     -32.981681
-    ],
-    [
-     151.725204,
-     -32.981112
-    ],
-    [
-     151.725601,
-     -32.980261
-    ],
-    [
-     151.726314,
-     -32.980427
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "glenrock-dudley-beach-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Dudley Beach trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Down through a coastal gully towards Dudley Beach, back the same way.",
+      "waypoints": [
+        [
+          151.719122,
+          -32.982448
+        ],
+        [
+          151.720087,
+          -32.982338
+        ],
+        [
+          151.721096,
+          -32.981951
+        ],
+        [
+          151.72197,
+          -32.981587
+        ],
+        [
+          151.72294,
+          -32.981573
+        ],
+        [
+          151.724097,
+          -32.981681
+        ],
+        [
+          151.725204,
+          -32.981112
+        ],
+        [
+          151.725601,
+          -32.980261
+        ],
+        [
+          151.726314,
+          -32.980427
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 4.5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.719122,
+          -32.982448
+        ],
+        [
+          151.720512,
+          -32.982136
+        ],
+        [
+          151.72197,
+          -32.981587
+        ],
+        [
+          151.723564,
+          -32.981685
+        ],
+        [
+          151.725204,
+          -32.981112
+        ],
+        [
+          151.725911,
+          -32.980074
+        ],
+        [
+          151.726592,
+          -32.981213
+        ],
+        [
+          151.727072,
+          -32.981614
+        ],
+        [
+          151.727828,
+          -32.982393
+        ],
+        [
+          151.725506,
+          -32.983537
+        ],
+        [
+          151.724086,
+          -32.983944
+        ],
+        [
+          151.72154,
+          -32.985496
+        ],
+        [
+          151.721406,
+          -32.986519
+        ],
+        [
+          151.722366,
+          -32.98755
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

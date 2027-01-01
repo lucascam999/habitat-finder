@@ -1,44 +1,103 @@
 {
- "spotId": "maitland-bay-track-bouddi",
- "options": [
-  {
-   "id": "track",
-   "label": "Maitland Bay track",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "From the information centre down the gully to Maitland Bay, back the same way.",
-   "waypoints": [
-    [
-     151.38268,
-     -33.5201
-    ],
-    [
-     151.38971,
-     -33.52258
-    ]
-   ]
-  },
-  {
-   "id": "spur",
-   "label": "Bullimah Spur",
-   "mode": "walk",
-   "summary": "Bullimah Spur ridge heath, back the same way.",
-   "waypoints": [
-    [
-     151.38268,
-     -33.5201
-    ],
-    [
-     151.38435,
-     -33.52095
-    ],
-    [
-     151.38116,
-     -33.52857
-    ]
-   ],
-   "pick": "long"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "maitland-bay-track-bouddi",
+  "options": [
+    {
+      "id": "track",
+      "label": "Maitland Bay track",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From the information centre down the gully to Maitland Bay, back the same way.",
+      "waypoints": [
+        [
+          151.38268,
+          -33.5201
+        ],
+        [
+          151.38971,
+          -33.52258
+        ]
+      ]
+    },
+    {
+      "id": "spur",
+      "label": "Bullimah Spur",
+      "mode": "walk",
+      "summary": "Bullimah Spur ridge heath, back the same way.",
+      "waypoints": [
+        [
+          151.38268,
+          -33.5201
+        ],
+        [
+          151.38435,
+          -33.52095
+        ],
+        [
+          151.38116,
+          -33.52857
+        ]
+      ],
+      "pick": "long"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 3.6 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through heath, dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.382662,
+          -33.520005
+        ],
+        [
+          151.384062,
+          -33.520784
+        ],
+        [
+          151.385131,
+          -33.521295
+        ],
+        [
+          151.386034,
+          -33.521778
+        ],
+        [
+          151.387797,
+          -33.522185
+        ],
+        [
+          151.388901,
+          -33.522582
+        ],
+        [
+          151.389628,
+          -33.523857
+        ],
+        [
+          151.387971,
+          -33.523773
+        ],
+        [
+          151.386645,
+          -33.524166
+        ],
+        [
+          151.385601,
+          -33.525322
+        ],
+        [
+          151.384832,
+          -33.526596
+        ],
+        [
+          151.384176,
+          -33.527713
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

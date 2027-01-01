@@ -1,12 +1,12 @@
 {
   "id": "mount-hay-road-swamp-track",
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "radiusKm": 3,
-  "herpTotal": 139,
+  "herpTotal": 208,
   "species": [
     {
       "id": "blotched-blue-tongue",
-      "allTime": 9,
+      "allTime": 6,
       "last90": 0
     },
     {
@@ -31,7 +31,17 @@
     },
     {
       "id": "common-scaly-foot",
-      "allTime": 4,
+      "allTime": 5,
+      "last90": 1
+    },
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "cunninghams-skink",
+      "allTime": 3,
       "last90": 0
     },
     {
@@ -56,7 +66,7 @@
     },
     {
       "id": "highlands-copperhead",
-      "allTime": 19,
+      "allTime": 18,
       "last90": 0
     },
     {
@@ -65,18 +75,19 @@
       "last90": 0
     },
     {
-      "id": "mountain-dragon",
-      "allTime": 25,
-      "last90": 2
-    },
-    {
-      "id": "mustard-bellied-snake",
-      "allTime": 1,
+      "id": "leaf-green-tree-frog",
+      "allTime": 2,
       "last90": 0
     },
     {
-      "id": "pale-flecked-garden-skink",
-      "allTime": 1,
+      "id": "mountain-dragon",
+      "allTime": 23,
+      "last90": 3,
+      "visits": 1
+    },
+    {
+      "id": "mustard-bellied-snake",
+      "allTime": 3,
       "last90": 0
     },
     {
@@ -102,7 +113,8 @@
     {
       "id": "small-eyed-snake",
       "allTime": 2,
-      "last90": 0
+      "last90": 0,
+      "visits": 1
     },
     {
       "id": "striped-marsh-frog",
@@ -111,7 +123,7 @@
     },
     {
       "id": "tiger-snake",
-      "allTime": 2,
+      "allTime": 5,
       "last90": 0,
       "visits": 1
     },
@@ -122,12 +134,12 @@
     },
     {
       "id": "water-dragon",
-      "allTime": 14,
-      "last90": 2
+      "allTime": 78,
+      "last90": 8
     },
     {
       "id": "weasel-skink",
-      "allTime": 4,
+      "allTime": 3,
       "last90": 0
     },
     {
@@ -137,9 +149,9 @@
     },
     {
       "id": "yellow-bellied-water-skink",
-      "allTime": 25,
+      "allTime": 26,
       "last90": 3
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.6835&lng=150.344&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.68&lng=150.339&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

@@ -1,33 +1,64 @@
 {
- "spotId": "mondayong-road-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Mondayong Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     150.491392,
-     -35.16126
-    ],
-    [
-     150.495894,
-     -35.163004
-    ],
-    [
-     150.501795,
-     -35.164512
-    ],
-    [
-     150.500421,
-     -35.16681
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "mondayong-road-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Mondayong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.491392,
+          -35.16126
+        ],
+        [
+          150.495894,
+          -35.163004
+        ],
+        [
+          150.501795,
+          -35.164512
+        ],
+        [
+          150.500421,
+          -35.16681
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 3.8 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.491392,
+          -35.16126
+        ],
+        [
+          150.496838,
+          -35.16353
+        ],
+        [
+          150.501344,
+          -35.165179
+        ],
+        [
+          150.49981,
+          -35.16852
+        ],
+        [
+          150.498706,
+          -35.170933
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

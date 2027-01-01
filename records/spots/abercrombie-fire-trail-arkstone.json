@@ -2,13 +2,14 @@
   "id": "abercrombie-fire-trail-arkstone",
   "name": "Abercrombie Fire Trail",
   "formerNames": [
-    "Abercrombie Fire Trail, Arkstone side"
+    "Abercrombie Fire Trail, Arkstone side",
+    "Arkstone bush track"
   ],
   "suburb": "Arkstone",
   "subareaId": "abercrombie-arkstone",
   "location": {
-    "lat": -34.094,
-    "lng": 149.628,
+    "lat": -34.098,
+    "lng": 149.631,
     "precision": "area"
   },
   "parking": {
@@ -54,12 +55,12 @@
   },
   "sightings": {
     "source": {
-      "url": "https://www.inaturalist.org/observations?lat=-34.094&lng=149.628&radius=2&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
-      "title": "iNaturalist: research-grade herp records within 2000 m",
+      "url": "https://www.inaturalist.org/observations?lat=-34.098&lng=149.631&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
       "checked": "2026-12-31"
     },
-    "radiusKm": 2,
-    "allTime": 0,
+    "radiusKm": 3,
+    "allTime": 1,
     "last90Days": 0,
     "checked": "2026-12-31"
   },
@@ -72,6 +73,31 @@
           "speciesId": "perons-tree-frog",
           "group": "frogs",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "mountain-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -91,7 +117,9 @@
   ],
   "hazards": [
     "Very remote: little or no phone signal",
-    "Kangaroos and wombats on the drive in"
+    "Kangaroos and wombats on the drive in",
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",

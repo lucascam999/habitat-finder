@@ -2,7 +2,8 @@
   "id": "drovers-fire-trail-mount-mcdonald",
   "name": "Drovers Fire Trail",
   "formerNames": [
-    "Drovers Fire Trail, Mount McDonald"
+    "Drovers Fire Trail, Mount McDonald",
+    "Drovers Fire Trail, Wyangala"
   ],
   "suburb": "Wyangala",
   "subareaId": "mount-mcdonald-wyangala",
@@ -16,7 +17,7 @@
     "roadIn": {
       "level": "unsealed",
       "normalCar": "not-confirmed",
-      "dirtKm": 2,
+      "dirtKm": 1,
       "source": {
         "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
         "title": "NSW Government road map: road surface",
@@ -113,6 +114,11 @@
           "speciesId": "eastern-brown-snake",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-stone-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -131,7 +137,9 @@
   "hazards": [
     "The way back is uphill: save some energy",
     "Steep ground drops away near the lookout: stay on the trail",
-    "Little or no phone signal"
+    "Little or no phone signal",
+    "Side trails look alike: follow the map line",
+    "Steep in places"
   ],
   "verified": {
     "date": "2026-12-26",

@@ -1,23 +1,90 @@
 {
- "spotId": "smiths-creek-east-trail-terrey-hills",
- "options": [
-  {
-   "id": "track",
-   "label": "Smiths Creek East Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Smiths Creek East Trail from General San Martin Dr west through heath to the trail end, back the same way.",
-   "waypoints": [
-    [
-     151.23093,
-     -33.66636
-    ],
-    [
-     151.2234,
-     -33.66561
-    ]
-   ],
-   "source": "osm"
-  }
- ]
+  "spotId": "smiths-creek-east-trail-terrey-hills",
+  "options": [
+    {
+      "id": "track",
+      "label": "Smiths Creek East Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Smiths Creek East Trail from General San Martin Dr west through heath to the trail end, back the same way.",
+      "waypoints": [
+        [
+          151.23093,
+          -33.66636
+        ],
+        [
+          151.2234,
+          -33.66561
+        ]
+      ],
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 5 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through dry forest, wet forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          151.230929,
+          -33.666355
+        ],
+        [
+          151.229689,
+          -33.666807
+        ],
+        [
+          151.228425,
+          -33.666378
+        ],
+        [
+          151.227204,
+          -33.665816
+        ],
+        [
+          151.224358,
+          -33.665823
+        ],
+        [
+          151.222719,
+          -33.665588
+        ],
+        [
+          151.221592,
+          -33.665128
+        ],
+        [
+          151.220082,
+          -33.664735
+        ],
+        [
+          151.219235,
+          -33.664108
+        ],
+        [
+          151.219085,
+          -33.66378
+        ],
+        [
+          151.21674,
+          -33.660998
+        ],
+        [
+          151.215346,
+          -33.660014
+        ],
+        [
+          151.213603,
+          -33.658337
+        ],
+        [
+          151.212223,
+          -33.657686
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ]
 }

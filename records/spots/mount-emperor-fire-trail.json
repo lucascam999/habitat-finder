@@ -2,7 +2,8 @@
   "id": "mount-emperor-fire-trail",
   "name": "Mount Emperor Fire Trail",
   "formerNames": [
-    "Mount Emperor Fire Trail, Kanangra-Boyd"
+    "Mount Emperor Fire Trail, Kanangra-Boyd",
+    "Mount Emperor Firetrail"
   ],
   "suburb": "Kanangra",
   "subareaId": "kanangra-boyd-plateau",
@@ -124,6 +125,47 @@
           "speciesId": "weasel-skink",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "broad-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "likely"
+        }
+      ]
+    },
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "whites-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -143,7 +185,10 @@
   "hazards": [
     "Cold nights at about 1,200 m, even in summer",
     "No phone signal",
-    "Long dirt road in, with wallabies and wombats on it at night"
+    "Long dirt road in, with wallabies and wombats on it at night",
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",

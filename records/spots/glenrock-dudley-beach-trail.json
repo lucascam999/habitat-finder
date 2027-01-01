@@ -140,6 +140,11 @@
           "speciesId": "land-mullet",
           "group": "dusk",
           "likelihood": "occasional"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     },
@@ -241,6 +246,16 @@
           "speciesId": "robust-ctenotus",
           "group": "dusk",
           "likelihood": "possible"
+        },
+        {
+          "speciesId": "robust-bleating-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
         }
       ]
     }
@@ -259,7 +274,10 @@
     "Steady climb on the way back",
     "Bikes use the trails",
     "Ticks",
-    "Do not go onto the rock platforms at night"
+    "Do not go onto the rock platforms at night",
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
   ],
   "verified": {
     "date": "2026-12-26",
@@ -285,5 +303,19 @@
         "checked": "2026-12-26"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "On the longer walk: about 300 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2026-12-31"
+      }
+    }
+  ],
+  "formerNames": [
+    "Cross Creek Track"
+  ]
 }

@@ -1,41 +1,92 @@
 {
- "spotId": "lilyvale-bush-track",
- "options": [
-  {
-   "id": "track",
-   "label": "Trail off Lady Wakehurst Drive",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.011197,
-     -34.189048
-    ],
-    [
-     151.011865,
-     -34.188518
-    ],
-    [
-     151.012943,
-     -34.188766
-    ],
-    [
-     151.013357,
-     -34.188388
-    ],
-    [
-     151.014493,
-     -34.187141
-    ],
-    [
-     151.015458,
-     -34.187186
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "lilyvale-bush-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Lady Wakehurst Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.011197,
+          -34.189048
+        ],
+        [
+          151.011865,
+          -34.188518
+        ],
+        [
+          151.012943,
+          -34.188766
+        ],
+        [
+          151.013357,
+          -34.188388
+        ],
+        [
+          151.014493,
+          -34.187141
+        ],
+        [
+          151.015458,
+          -34.187186
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "longer",
+      "label": "Longer walk, about 2.7 km",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.011197,
+          -34.189048
+        ],
+        [
+          151.012428,
+          -34.188638
+        ],
+        [
+          151.013619,
+          -34.188198
+        ],
+        [
+          151.014493,
+          -34.187141
+        ],
+        [
+          151.015216,
+          -34.187307
+        ],
+        [
+          151.01659,
+          -34.187058
+        ],
+        [
+          151.017895,
+          -34.186435
+        ],
+        [
+          151.019103,
+          -34.186839
+        ],
+        [
+          151.01944,
+          -34.185949
+        ],
+        [
+          151.019483,
+          -34.184837
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,8 +1,8 @@
 {
   "id": "runnyford-road-track-mogo",
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "radiusKm": 3,
-  "herpTotal": 3,
+  "herpTotal": 4,
   "species": [
     {
       "id": "southern-death-adder",
@@ -15,10 +15,15 @@
       "last90": 0
     },
     {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
       "id": "water-dragon",
       "allTime": 1,
       "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.717&lng=150.122&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.715&lng=150.124&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

@@ -1,8 +1,8 @@
 {
   "id": "tolwong-rock-heath-track-morton",
-  "asOf": "2026-12-30",
-  "radiusKm": 2,
-  "herpTotal": 2,
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 4,
   "species": [
     {
       "id": "eastern-brown-snake",
@@ -13,7 +13,17 @@
       "id": "lace-monitor",
       "allTime": 1,
       "last90": 1
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
     }
   ],
-  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.003&lng=150.158&radius=2&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-35.003&lng=150.161&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
 }

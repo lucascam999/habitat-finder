@@ -115,11 +115,13 @@ test('spot detail: a spot with no route says so and still shows species and acce
 test('spot detail: real data opens Darri Track with its routes and stops @site', async ({ page }) => {
   await ready(page, '#spot=darri-track');
   // Council reserve that never closes: no gate warning.
-  await expect(page.locator('#tab-spot .gate-warn')).toHaveCount(0);
+  await expect(page.locator('#tab-spot [data-gate]')).toHaveCount(0);
   const detail = page.locator('#tab-spot');
   await expect(detail.locator('h2')).toHaveText(/Darri Track/);
-  // Herping route, short, main, long and the flatter one nearby.
-  await expect(detail.locator('.sd-chips button')).toHaveCount(5);
+  // The notes on the longer walk, which was a spot of its own, say which walk they are about.
+  await expect(detail.locator('[data-cautions]')).toContainText('On the longer walk');
+  // Herping route, short, main, long, the flatter one nearby and the two longer walks upstream.
+  await expect(detail.locator('.sd-chips button')).toHaveCount(7);
   await expect(detail.locator('[data-route="creek"]')).toHaveAttribute('aria-pressed', 'true');
   await detail.locator('[data-open-all]').click();
   // Every stop has a kind, and creek and rock stops say what to look for.
@@ -129,7 +131,7 @@ test('spot detail: real data opens Darri Track with its routes and stops @site',
   await expect(detail.locator('.sd-stops li[data-kind="rock"]').first()).toBeVisible();
   await expect(page.locator('#map .hf-pin.stop')).toHaveCount(await stops.count());
   await expect(detail.locator('.profile polyline')).toHaveCount(1);
-  await expect(page.locator('#map .hf-route')).toHaveCount(5);
+  await expect(page.locator('#map .hf-route')).toHaveCount(7);
   await detail.locator('[data-route="best-habitat"]').click();
   await expect(page.locator('#map')).toHaveAttribute('data-site-route', 'best-habitat');
   // Rock underfoot from the rock map: Darri Track runs on Hawkesbury Sandstone.
@@ -392,7 +394,7 @@ test('spot detail: a route line is fetched when its spot is opened, and drawn in
   await page.waitForTimeout(600); // the map settles on the box round the route
   const before = await view();
   go();
-  await expect(page.locator('#map .hf-route')).toHaveCount(5);
+  await expect(page.locator('#map .hf-route')).toHaveCount(7);
   await expect(detail.locator('.profile polyline')).toBeVisible(); // still open
   await expect(detail.locator('.sd-stops li').first()).toBeVisible();
   expect(await view()).toEqual(before);
@@ -411,7 +413,7 @@ test('spot detail: signal lost with the app open, saved spots still have their l
   const other = JSON.parse(readFileSync('data/routes.json')).routes.find((r) => !got.has(r.id) && r.options[0]?.mode === 'walk').id;
   await context.setOffline(true);
   await page.evaluate(() => { location.hash = '#spot=darri-track'; });
-  await expect(page.locator('#map .hf-route')).toHaveCount(5);
+  await expect(page.locator('#map .hf-route')).toHaveCount(7);
   await page.evaluate((id) => { location.hash = `#spot=${id}`; }, other);
   await expect(page.locator('#tab-spot [data-lines-failed]')).toBeVisible();
   await expect(page.locator('#map .hf-route')).toHaveCount(0);
