@@ -1,0 +1,240 @@
+{
+  "id": "river-drive-cruise-menindee-end",
+  "name": "River Drive cruise, Menindee end",
+  "suburb": "Menindee",
+  "subareaId": "kinchega",
+  "location": {
+    "lat": -32.414,
+    "lng": 142.379,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "River Drive, start of the bush",
+    "lat": -32.399549,
+    "lng": 142.373126,
+    "note": "Dirt road edge. Pull right off, clear of gates and other cars.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "No locked gate is mapped on this road, but forest and park roads can be shut without much notice. Look for a gate or sign on the way in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 2,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-01"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "road-cruise"
+  ],
+  "accessId": "kinchega-national-park",
+  "route": {
+    "kind": "public-road",
+    "name": "River Drive",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+      "title": "NSW Government road map",
+      "checked": "2027-01-01"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2027-01-01"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.414&lng=142.379&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
+    },
+    "radiusKm": 3,
+    "allTime": 18,
+    "last90Days": 1,
+    "checked": "2027-01-02"
+  },
+  "zones": [
+    {
+      "name": "Creeks and swampy ground",
+      "habitat": "wetland-creek",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "barking-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "sudells-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "inland-carpet-python",
+          "group": "snakes",
+          "likelihood": "occasional"
+        }
+      ]
+    },
+    {
+      "name": "Mallee beside the road",
+      "habitat": "mallee-woodland",
+      "targets": [
+        {
+          "speciesId": "mulga-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-tree-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "northern-spiny-tailed-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "strap-snouted-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-rumped-ctenotus",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "painted-dragon",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "saltbush-morethia",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 13.3,
+    "ascentM": 0,
+    "surface": "Dirt road"
+  },
+  "howTo": [
+    "Drive slowly and use fitted driving lamps only, no hand-held spotlight while moving.",
+    "Best on a warm, still night after a hot day or after rain.",
+    "Stop only where you can pull fully off the road."
+  ],
+  "hazards": [
+    "Very remote: take plenty of water, a spare tyre and a full tank",
+    "Dry weather only: these dirt roads close after rain, so check before you leave",
+    "Little or no phone signal",
+    "Wildlife, bikes and walkers on the road"
+  ],
+  "verified": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/kinchega-national-park-plan-of-management.pdf",
+        "title": "NPWS plan for Kinchega National Park: the park roads for visitors",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: River Drive, open to cars, no locked gate mapped on it",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.414&lng=142.379&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-01"
+      }
+    ]
+  },
+  "roadGate": {
+    "status": "none",
+    "note": "No locked gate is mapped on this road.",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: River Drive, open to cars, no locked gate mapped on it",
+      "checked": "2027-01-01"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "eastern-boundary-trail-binya",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 11,
+  "species": [
+    {
+      "id": "eastern-bearded-dragon",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "nobbi-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "shingleback",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tree-skink",
+      "allTime": 6,
+      "last90": 4
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.173&lng=146.284&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
