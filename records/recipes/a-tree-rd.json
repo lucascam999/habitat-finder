@@ -1,58 +1,142 @@
 {
-    "spotId": "a-tree-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "A Tree Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.457781,
-            -31.240834
-          ],
-          [
-            152.459162,
-            -31.242983
-          ],
-          [
-            152.458615,
-            -31.244065
-          ],
-          [
-            152.456727,
-            -31.245643
-          ],
-          [
-            152.454924,
-            -31.247716
-          ],
-          [
-            152.454688,
-            -31.248899
-          ],
-          [
-            152.454881,
-            -31.250385
-          ],
-          [
-            152.455772,
-            -31.256778
-          ],
-          [
-            152.45648,
-            -31.25764
-          ],
-          [
-            152.457574,
-            -31.258741
-          ]
+  "spotId": "a-tree-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "A Tree Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.457781,
+          -31.240834
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Mount Boss State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.459162,
+          -31.242983
+        ],
+        [
+          152.458615,
+          -31.244065
+        ],
+        [
+          152.456727,
+          -31.245643
+        ],
+        [
+          152.454924,
+          -31.247716
+        ],
+        [
+          152.454688,
+          -31.248899
+        ],
+        [
+          152.454881,
+          -31.250385
+        ],
+        [
+          152.455772,
+          -31.256778
+        ],
+        [
+          152.45648,
+          -31.25764
+        ],
+        [
+          152.457574,
+          -31.258741
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mount Boss State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Right Arm Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.45778,
+          -31.24083
+        ],
+        [
+          152.45872,
+          -31.24222
+        ],
+        [
+          152.45863,
+          -31.2438
+        ],
+        [
+          152.45773,
+          -31.24507
+        ],
+        [
+          152.45656,
+          -31.2464
+        ],
+        [
+          152.45492,
+          -31.24772
+        ],
+        [
+          152.45488,
+          -31.25039
+        ],
+        [
+          152.45436,
+          -31.25283
+        ],
+        [
+          152.4545,
+          -31.25491
+        ],
+        [
+          152.45577,
+          -31.25678
+        ],
+        [
+          152.45733,
+          -31.25808
+        ],
+        [
+          152.45757,
+          -31.25874
+        ],
+        [
+          152.45795,
+          -31.26121
+        ],
+        [
+          152.459703,
+          -31.262387
+        ],
+        [
+          152.461575,
+          -31.261185
+        ],
+        [
+          152.463077,
+          -31.26003
+        ],
+        [
+          152.465673,
+          -31.260635
+        ],
+        [
+          152.466253,
+          -31.26058
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Mount Boss State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

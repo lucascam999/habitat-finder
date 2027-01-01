@@ -1,90 +1,190 @@
 {
-    "spotId": "orange-ridge-firetrail-tinpot",
-    "options": [
-      {
-        "id": "track",
-        "label": "Orange Ridge Firetrail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.901214,
-            -36.263884
-          ],
-          [
-            149.90021,
-            -36.264757
-          ],
-          [
-            149.899511,
-            -36.266093
-          ],
-          [
-            149.899344,
-            -36.266882
-          ],
-          [
-            149.898552,
-            -36.268488
-          ],
-          [
-            149.898375,
-            -36.269397
-          ],
-          [
-            149.8975,
-            -36.270275
-          ],
-          [
-            149.895433,
-            -36.271777
-          ],
-          [
-            149.895032,
-            -36.272258
-          ],
-          [
-            149.895041,
-            -36.274247
-          ],
-          [
-            149.894986,
-            -36.274735
-          ],
-          [
-            149.89439,
-            -36.276244
-          ],
-          [
-            149.892993,
-            -36.277363
-          ],
-          [
-            149.893598,
-            -36.278301
-          ],
-          [
-            149.894595,
-            -36.278849
-          ],
-          [
-            149.894567,
-            -36.279758
-          ],
-          [
-            149.894259,
-            -36.281424
-          ],
-          [
-            149.89534,
-            -36.28198
-          ]
+  "spotId": "orange-ridge-firetrail-tinpot",
+  "options": [
+    {
+      "id": "track",
+      "label": "Orange Ridge Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.901214,
+          -36.263884
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.90021,
+          -36.264757
+        ],
+        [
+          149.899511,
+          -36.266093
+        ],
+        [
+          149.899344,
+          -36.266882
+        ],
+        [
+          149.898552,
+          -36.268488
+        ],
+        [
+          149.898375,
+          -36.269397
+        ],
+        [
+          149.8975,
+          -36.270275
+        ],
+        [
+          149.895433,
+          -36.271777
+        ],
+        [
+          149.895032,
+          -36.272258
+        ],
+        [
+          149.895041,
+          -36.274247
+        ],
+        [
+          149.894986,
+          -36.274735
+        ],
+        [
+          149.89439,
+          -36.276244
+        ],
+        [
+          149.892993,
+          -36.277363
+        ],
+        [
+          149.893598,
+          -36.278301
+        ],
+        [
+          149.894595,
+          -36.278849
+        ],
+        [
+          149.894567,
+          -36.279758
+        ],
+        [
+          149.894259,
+          -36.281424
+        ],
+        [
+          149.89534,
+          -36.28198
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Orange Ridge Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.90121,
+          -36.26388
+        ],
+        [
+          149.89954,
+          -36.26585
+        ],
+        [
+          149.89852,
+          -36.26817
+        ],
+        [
+          149.8975,
+          -36.27027
+        ],
+        [
+          149.89543,
+          -36.27178
+        ],
+        [
+          149.89504,
+          -36.27425
+        ],
+        [
+          149.89439,
+          -36.27624
+        ],
+        [
+          149.89271,
+          -36.27759
+        ],
+        [
+          149.89504,
+          -36.27914
+        ],
+        [
+          149.8941,
+          -36.28085
+        ],
+        [
+          149.89534,
+          -36.28198
+        ],
+        [
+          149.89804,
+          -36.281657
+        ],
+        [
+          149.900219,
+          -36.280778
+        ],
+        [
+          149.902622,
+          -36.279893
+        ],
+        [
+          149.904876,
+          -36.280268
+        ],
+        [
+          149.907213,
+          -36.280238
+        ],
+        [
+          149.909839,
+          -36.280373
+        ],
+        [
+          149.912363,
+          -36.280118
+        ],
+        [
+          149.914458,
+          -36.279427
+        ],
+        [
+          149.916703,
+          -36.279255
+        ],
+        [
+          149.916423,
+          -36.281304
+        ],
+        [
+          149.915818,
+          -36.282625
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Bodalla State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,70 +1,138 @@
 {
-    "spotId": "enfield-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Enfield Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.914684,
-            -31.324535
-          ],
-          [
-            151.914731,
-            -31.324811
-          ],
-          [
-            151.914468,
-            -31.329706
-          ],
-          [
-            151.915468,
-            -31.33173
-          ],
-          [
-            151.915939,
-            -31.332183
-          ],
-          [
-            151.920007,
-            -31.33475
-          ],
-          [
-            151.923316,
-            -31.334854
-          ],
-          [
-            151.923756,
-            -31.335087
-          ],
-          [
-            151.924408,
-            -31.335113
-          ],
-          [
-            151.926351,
-            -31.335645
-          ],
-          [
-            151.927778,
-            -31.336423
-          ],
-          [
-            151.929417,
-            -31.336332
-          ],
-          [
-            151.928643,
-            -31.337537
-          ]
+  "spotId": "enfield-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Enfield Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.914684,
+          -31.324535
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Enfield State Forest on the NSW land ownership map, which is public forest."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.914731,
+          -31.324811
+        ],
+        [
+          151.914468,
+          -31.329706
+        ],
+        [
+          151.915468,
+          -31.33173
+        ],
+        [
+          151.915939,
+          -31.332183
+        ],
+        [
+          151.920007,
+          -31.33475
+        ],
+        [
+          151.923316,
+          -31.334854
+        ],
+        [
+          151.923756,
+          -31.335087
+        ],
+        [
+          151.924408,
+          -31.335113
+        ],
+        [
+          151.926351,
+          -31.335645
+        ],
+        [
+          151.927778,
+          -31.336423
+        ],
+        [
+          151.929417,
+          -31.336332
+        ],
+        [
+          151.928643,
+          -31.337537
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Enfield State Forest on the NSW land ownership map, which is public forest."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.91468,
+          -31.32454
+        ],
+        [
+          151.91447,
+          -31.32971
+        ],
+        [
+          151.91547,
+          -31.33173
+        ],
+        [
+          151.92001,
+          -31.33475
+        ],
+        [
+          151.92332,
+          -31.33485
+        ],
+        [
+          151.92635,
+          -31.33564
+        ],
+        [
+          151.92851,
+          -31.33607
+        ],
+        [
+          151.92875,
+          -31.33729
+        ],
+        [
+          151.929023,
+          -31.339015
+        ],
+        [
+          151.931056,
+          -31.339664
+        ],
+        [
+          151.934229,
+          -31.33921
+        ],
+        [
+          151.93643,
+          -31.339184
+        ],
+        [
+          151.938524,
+          -31.337939
+        ],
+        [
+          151.939769,
+          -31.337421
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Enfield State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

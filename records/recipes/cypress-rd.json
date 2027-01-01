@@ -1,0 +1,42 @@
+{
+ "spotId": "cypress-rd",
+ "options": [
+  {
+   "id": "track",
+   "label": "Cypress Road",
+   "mode": "walk",
+   "pick": "main",
+   "summary": "Out along the trail through dry forest, then back the same way.",
+   "waypoints": [
+    [
+     153.276715,
+     -29.159081
+    ],
+    [
+     153.277358,
+     -29.158704
+    ],
+    [
+     153.277603,
+     -29.158696
+    ],
+    [
+     153.278628,
+     -29.159284
+    ],
+    [
+     153.279586,
+     -29.159472
+    ],
+    [
+     153.280797,
+     -29.159557
+    ]
+   ],
+   "return": "same-way",
+   "source": "osm",
+   "allowOffBushland": "The track is in Doubleduke State Forest, which the NSW planning map zones RU3 Forestry."
+  }
+ ],
+ "noBestHabitat": true
+}

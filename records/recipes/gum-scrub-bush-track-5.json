@@ -1,86 +1,162 @@
 {
-    "spotId": "gum-scrub-bush-track-5",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Cooperabung Range Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.712943,
-            -31.219207
-          ],
-          [
-            152.713973,
-            -31.218808
-          ],
-          [
-            152.715969,
-            -31.219835
-          ],
-          [
-            152.717192,
-            -31.220496
-          ],
-          [
-            152.718436,
-            -31.220844
-          ],
-          [
-            152.719037,
-            -31.220496
-          ],
-          [
-            152.718865,
-            -31.218936
-          ],
-          [
-            152.719037,
-            -31.218257
-          ],
-          [
-            152.719273,
-            -31.216881
-          ],
-          [
-            152.720582,
-            -31.215816
-          ],
-          [
-            152.721826,
-            -31.215743
-          ],
-          [
-            152.723329,
-            -31.21633
-          ],
-          [
-            152.724101,
-            -31.215688
-          ],
-          [
-            152.725367,
-            -31.214202
-          ],
-          [
-            152.726439,
-            -31.21402
-          ],
-          [
-            152.728028,
-            -31.214312
-          ],
-          [
-            152.729337,
-            -31.215193
-          ]
+  "spotId": "gum-scrub-bush-track-5",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Cooperabung Range Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.712943,
+          -31.219207
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Ballengarra State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.713973,
+          -31.218808
+        ],
+        [
+          152.715969,
+          -31.219835
+        ],
+        [
+          152.717192,
+          -31.220496
+        ],
+        [
+          152.718436,
+          -31.220844
+        ],
+        [
+          152.719037,
+          -31.220496
+        ],
+        [
+          152.718865,
+          -31.218936
+        ],
+        [
+          152.719037,
+          -31.218257
+        ],
+        [
+          152.719273,
+          -31.216881
+        ],
+        [
+          152.720582,
+          -31.215816
+        ],
+        [
+          152.721826,
+          -31.215743
+        ],
+        [
+          152.723329,
+          -31.21633
+        ],
+        [
+          152.724101,
+          -31.215688
+        ],
+        [
+          152.725367,
+          -31.214202
+        ],
+        [
+          152.726439,
+          -31.21402
+        ],
+        [
+          152.728028,
+          -31.214312
+        ],
+        [
+          152.729337,
+          -31.215193
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Ballengarra State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cut Fence Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.71294,
+          -31.21921
+        ],
+        [
+          152.71524,
+          -31.21954
+        ],
+        [
+          152.71719,
+          -31.2205
+        ],
+        [
+          152.71929,
+          -31.22097
+        ],
+        [
+          152.71886,
+          -31.21894
+        ],
+        [
+          152.71927,
+          -31.21688
+        ],
+        [
+          152.72127,
+          -31.21571
+        ],
+        [
+          152.72333,
+          -31.21633
+        ],
+        [
+          152.72438,
+          -31.21484
+        ],
+        [
+          152.72642,
+          -31.21402
+        ],
+        [
+          152.72863,
+          -31.21459
+        ],
+        [
+          152.72934,
+          -31.21519
+        ],
+        [
+          152.730297,
+          -31.21698
+        ],
+        [
+          152.729181,
+          -31.218634
+        ],
+        [
+          152.72857,
+          -31.220486
+        ],
+        [
+          152.727408,
+          -31.222247
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Ballengarra State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

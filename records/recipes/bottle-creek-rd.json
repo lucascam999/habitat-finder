@@ -1,82 +1,170 @@
 {
-    "spotId": "bottle-creek-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Bottle Creek Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.651445,
-            -30.604194
-          ],
-          [
-            152.652788,
-            -30.603437
-          ],
-          [
-            152.654525,
-            -30.603194
-          ],
-          [
-            152.655996,
-            -30.60339
-          ],
-          [
-            152.657376,
-            -30.602833
-          ],
-          [
-            152.658513,
-            -30.602024
-          ],
-          [
-            152.66125,
-            -30.600268
-          ],
-          [
-            152.662734,
-            -30.59964
-          ],
-          [
-            152.663867,
-            -30.599021
-          ],
-          [
-            152.66489,
-            -30.598126
-          ],
-          [
-            152.666289,
-            -30.597098
-          ],
-          [
-            152.666194,
-            -30.59587
-          ],
-          [
-            152.667555,
-            -30.595238
-          ],
-          [
-            152.669011,
-            -30.595399
-          ],
-          [
-            152.670058,
-            -30.594628
-          ],
-          [
-            152.671091,
-            -30.595038
-          ]
+  "spotId": "bottle-creek-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bottle Creek Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.651445,
+          -30.604194
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Buckra Bendinni State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.652788,
+          -30.603437
+        ],
+        [
+          152.654525,
+          -30.603194
+        ],
+        [
+          152.655996,
+          -30.60339
+        ],
+        [
+          152.657376,
+          -30.602833
+        ],
+        [
+          152.658513,
+          -30.602024
+        ],
+        [
+          152.66125,
+          -30.600268
+        ],
+        [
+          152.662734,
+          -30.59964
+        ],
+        [
+          152.663867,
+          -30.599021
+        ],
+        [
+          152.66489,
+          -30.598126
+        ],
+        [
+          152.666289,
+          -30.597098
+        ],
+        [
+          152.666194,
+          -30.59587
+        ],
+        [
+          152.667555,
+          -30.595238
+        ],
+        [
+          152.669011,
+          -30.595399
+        ],
+        [
+          152.670058,
+          -30.594628
+        ],
+        [
+          152.671091,
+          -30.595038
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Buckra Bendinni State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bottle Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.65144,
+          -30.60419
+        ],
+        [
+          152.65453,
+          -30.60319
+        ],
+        [
+          152.65684,
+          -30.60316
+        ],
+        [
+          152.65925,
+          -30.6015
+        ],
+        [
+          152.66194,
+          -30.60005
+        ],
+        [
+          152.6643,
+          -30.59862
+        ],
+        [
+          152.66604,
+          -30.59731
+        ],
+        [
+          152.66672,
+          -30.59563
+        ],
+        [
+          152.66901,
+          -30.5954
+        ],
+        [
+          152.67024,
+          -30.59505
+        ],
+        [
+          152.67109,
+          -30.59504
+        ],
+        [
+          152.67308,
+          -30.595142
+        ],
+        [
+          152.674522,
+          -30.596147
+        ],
+        [
+          152.676892,
+          -30.59559
+        ],
+        [
+          152.679115,
+          -30.595204
+        ],
+        [
+          152.68188,
+          -30.594871
+        ],
+        [
+          152.684031,
+          -30.594305
+        ],
+        [
+          152.686529,
+          -30.593891
+        ],
+        [
+          152.688628,
+          -30.593514
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Buckra Bendinni State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

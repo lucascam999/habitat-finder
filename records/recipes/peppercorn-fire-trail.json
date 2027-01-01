@@ -1,37 +1,140 @@
 {
-    "spotId": "peppercorn-fire-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Peppercorn Fire Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland, swampy ground and creeks and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            148.609647,
-            -35.59399
-          ],
-          [
-            148.601364,
-            -35.58988
-          ],
-          [
-            148.595693,
-            -35.587644
-          ],
-          [
-            148.589637,
-            -35.586143
-          ],
-          [
-            148.58872,
-            -35.585236
-          ]
+  "spotId": "peppercorn-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Peppercorn Fire Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, swampy ground and creeks and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.609647,
+          -35.59399
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.601364,
+          -35.58988
+        ],
+        [
+          148.595693,
+          -35.587644
+        ],
+        [
+          148.589637,
+          -35.586143
+        ],
+        [
+          148.58872,
+          -35.585236
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Peppercorn Fire Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.60965,
+          -35.59399
+        ],
+        [
+          148.60833,
+          -35.5923
+        ],
+        [
+          148.60644,
+          -35.59053
+        ],
+        [
+          148.60477,
+          -35.58923
+        ],
+        [
+          148.60223,
+          -35.58958
+        ],
+        [
+          148.60008,
+          -35.58967
+        ],
+        [
+          148.59815,
+          -35.5883
+        ],
+        [
+          148.59569,
+          -35.58764
+        ],
+        [
+          148.59277,
+          -35.58716
+        ],
+        [
+          148.59006,
+          -35.58668
+        ],
+        [
+          148.58872,
+          -35.58524
+        ],
+        [
+          148.589627,
+          -35.583405
+        ],
+        [
+          148.590471,
+          -35.581294
+        ],
+        [
+          148.591419,
+          -35.579488
+        ],
+        [
+          148.592127,
+          -35.577859
+        ],
+        [
+          148.592051,
+          -35.576017
+        ],
+        [
+          148.589916,
+          -35.576092
+        ],
+        [
+          148.587646,
+          -35.575682
+        ],
+        [
+          148.585099,
+          -35.575223
+        ],
+        [
+          148.583549,
+          -35.576326
+        ],
+        [
+          148.581089,
+          -35.576928
+        ],
+        [
+          148.579536,
+          -35.579336
+        ],
+        [
+          148.57914,
+          -35.579802
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

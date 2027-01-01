@@ -1,90 +1,174 @@
 {
-    "spotId": "new-forbes-rd-track-warraderry",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off New Forbes Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            148.205082,
-            -33.721653
-          ],
-          [
-            148.204587,
-            -33.722479
-          ],
-          [
-            148.204317,
-            -33.724166
-          ],
-          [
-            148.204217,
-            -33.724848
-          ],
-          [
-            148.203973,
-            -33.72643
-          ],
-          [
-            148.203764,
-            -33.727768
-          ],
-          [
-            148.202975,
-            -33.728794
-          ],
-          [
-            148.201549,
-            -33.727853
-          ],
-          [
-            148.200221,
-            -33.726979
-          ],
-          [
-            148.199427,
-            -33.726423
-          ],
-          [
-            148.197866,
-            -33.725228
-          ],
-          [
-            148.196455,
-            -33.724052
-          ],
-          [
-            148.195776,
-            -33.723496
-          ],
-          [
-            148.19491,
-            -33.722785
-          ],
-          [
-            148.193539,
-            -33.721627
-          ],
-          [
-            148.192381,
-            -33.720686
-          ],
-          [
-            148.191388,
-            -33.719764
-          ],
-          [
-            148.190227,
-            -33.718769
-          ]
+  "spotId": "new-forbes-rd-track-warraderry",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off New Forbes Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          148.205082,
+          -33.721653
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Warraderry State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.204587,
+          -33.722479
+        ],
+        [
+          148.204317,
+          -33.724166
+        ],
+        [
+          148.204217,
+          -33.724848
+        ],
+        [
+          148.203973,
+          -33.72643
+        ],
+        [
+          148.203764,
+          -33.727768
+        ],
+        [
+          148.202975,
+          -33.728794
+        ],
+        [
+          148.201549,
+          -33.727853
+        ],
+        [
+          148.200221,
+          -33.726979
+        ],
+        [
+          148.199427,
+          -33.726423
+        ],
+        [
+          148.197866,
+          -33.725228
+        ],
+        [
+          148.196455,
+          -33.724052
+        ],
+        [
+          148.195776,
+          -33.723496
+        ],
+        [
+          148.19491,
+          -33.722785
+        ],
+        [
+          148.193539,
+          -33.721627
+        ],
+        [
+          148.192381,
+          -33.720686
+        ],
+        [
+          148.191388,
+          -33.719764
+        ],
+        [
+          148.190227,
+          -33.718769
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Warraderry State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.20508,
+          -33.72165
+        ],
+        [
+          148.20373,
+          -33.72792
+        ],
+        [
+          148.20022,
+          -33.72698
+        ],
+        [
+          148.19826,
+          -33.72557
+        ],
+        [
+          148.19409,
+          -33.72205
+        ],
+        [
+          148.19238,
+          -33.72069
+        ],
+        [
+          148.19023,
+          -33.71877
+        ],
+        [
+          148.188569,
+          -33.71727
+        ],
+        [
+          148.187003,
+          -33.715514
+        ],
+        [
+          148.185286,
+          -33.713673
+        ],
+        [
+          148.183832,
+          -33.71212
+        ],
+        [
+          148.1824,
+          -33.710617
+        ],
+        [
+          148.181108,
+          -33.709178
+        ],
+        [
+          148.179753,
+          -33.707734
+        ],
+        [
+          148.178028,
+          -33.705978
+        ],
+        [
+          148.1764,
+          -33.704311
+        ],
+        [
+          148.174737,
+          -33.702586
+        ],
+        [
+          148.173232,
+          -33.701062
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Warraderry State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

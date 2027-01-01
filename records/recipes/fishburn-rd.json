@@ -1,62 +1,138 @@
 {
-    "spotId": "fishburn-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Fishburn Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.599624,
-            -30.500285
-          ],
-          [
-            152.599459,
-            -30.502893
-          ],
-          [
-            152.601131,
-            -30.502097
-          ],
-          [
-            152.603683,
-            -30.500783
-          ],
-          [
-            152.604291,
-            -30.503354
-          ],
-          [
-            152.607792,
-            -30.50456
-          ],
-          [
-            152.608417,
-            -30.505695
-          ],
-          [
-            152.609561,
-            -30.50663
-          ],
-          [
-            152.610714,
-            -30.507103
-          ],
-          [
-            152.612194,
-            -30.507864
-          ],
-          [
-            152.61291,
-            -30.50902
-          ]
+  "spotId": "fishburn-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Fishburn Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.599624,
+          -30.500285
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Oakes State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.599459,
+          -30.502893
+        ],
+        [
+          152.601131,
+          -30.502097
+        ],
+        [
+          152.603683,
+          -30.500783
+        ],
+        [
+          152.604291,
+          -30.503354
+        ],
+        [
+          152.607792,
+          -30.50456
+        ],
+        [
+          152.608417,
+          -30.505695
+        ],
+        [
+          152.609561,
+          -30.50663
+        ],
+        [
+          152.610714,
+          -30.507103
+        ],
+        [
+          152.612194,
+          -30.507864
+        ],
+        [
+          152.61291,
+          -30.50902
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Oakes State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Fishburn Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.59962,
+          -30.50029
+        ],
+        [
+          152.59946,
+          -30.50289
+        ],
+        [
+          152.60178,
+          -30.50149
+        ],
+        [
+          152.60407,
+          -30.50103
+        ],
+        [
+          152.60429,
+          -30.50335
+        ],
+        [
+          152.60656,
+          -30.50228
+        ],
+        [
+          152.60779,
+          -30.50456
+        ],
+        [
+          152.60909,
+          -30.50618
+        ],
+        [
+          152.61071,
+          -30.5071
+        ],
+        [
+          152.61291,
+          -30.50902
+        ],
+        [
+          152.61418,
+          -30.510869
+        ],
+        [
+          152.616515,
+          -30.512866
+        ],
+        [
+          152.61897,
+          -30.513413
+        ],
+        [
+          152.621236,
+          -30.513413
+        ],
+        [
+          152.623107,
+          -30.513058
+        ],
+        [
+          152.624489,
+          -30.514208
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Oakes State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

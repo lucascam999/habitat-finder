@@ -1,57 +1,144 @@
 {
- "spotId": "spicers-creek-fire-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Spicers Creek Firetrail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through open grassy woodland, wet forest and swampy ground and creeks, then back the same way.",
-   "waypoints": [
-    [
-     148.570771,
-     -35.645163
-    ],
-    [
-     148.569648,
-     -35.646185
-    ],
-    [
-     148.565239,
-     -35.647539
-    ],
-    [
-     148.562379,
-     -35.646433
-    ],
-    [
-     148.559125,
-     -35.645512
-    ],
-    [
-     148.557488,
-     -35.645664
-    ],
-    [
-     148.555856,
-     -35.645682
-    ],
-    [
-     148.554855,
-     -35.646599
-    ],
-    [
-     148.553829,
-     -35.647371
-    ],
-    [
-     148.55231,
-     -35.652357
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "spicers-creek-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Spicers Creek Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.570771,
+          -35.645163
+        ],
+        [
+          148.569648,
+          -35.646185
+        ],
+        [
+          148.565239,
+          -35.647539
+        ],
+        [
+          148.562379,
+          -35.646433
+        ],
+        [
+          148.559125,
+          -35.645512
+        ],
+        [
+          148.557488,
+          -35.645664
+        ],
+        [
+          148.555856,
+          -35.645682
+        ],
+        [
+          148.554855,
+          -35.646599
+        ],
+        [
+          148.553829,
+          -35.647371
+        ],
+        [
+          148.55231,
+          -35.652357
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Spicers Creek Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.57077,
+          -35.64516
+        ],
+        [
+          148.56847,
+          -35.64656
+        ],
+        [
+          148.56524,
+          -35.64754
+        ],
+        [
+          148.56032,
+          -35.64568
+        ],
+        [
+          148.55749,
+          -35.64566
+        ],
+        [
+          148.55486,
+          -35.6466
+        ],
+        [
+          148.55364,
+          -35.64848
+        ],
+        [
+          148.55217,
+          -35.65043
+        ],
+        [
+          148.55231,
+          -35.65236
+        ],
+        [
+          148.551876,
+          -35.655647
+        ],
+        [
+          148.551153,
+          -35.65795
+        ],
+        [
+          148.55069,
+          -35.66077
+        ],
+        [
+          148.54855,
+          -35.660864
+        ],
+        [
+          148.545559,
+          -35.659789
+        ],
+        [
+          148.543738,
+          -35.659252
+        ],
+        [
+          148.541564,
+          -35.658858
+        ],
+        [
+          148.538871,
+          -35.658508
+        ],
+        [
+          148.537113,
+          -35.657157
+        ],
+        [
+          148.535429,
+          -35.655641
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

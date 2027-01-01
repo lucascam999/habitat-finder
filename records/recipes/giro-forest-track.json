@@ -1,86 +1,182 @@
 {
-    "spotId": "giro-forest-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Baxters Ridge Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.899288,
-            -31.699418
-          ],
-          [
-            151.898515,
-            -31.698269
-          ],
-          [
-            151.897091,
-            -31.697483
-          ],
-          [
-            151.896363,
-            -31.696342
-          ],
-          [
-            151.895913,
-            -31.695002
-          ],
-          [
-            151.896358,
-            -31.694025
-          ],
-          [
-            151.897523,
-            -31.693079
-          ],
-          [
-            151.898891,
-            -31.693904
-          ],
-          [
-            151.899971,
-            -31.694882
-          ],
-          [
-            151.901373,
-            -31.695199
-          ],
-          [
-            151.901145,
-            -31.696456
-          ],
-          [
-            151.902373,
-            -31.697268
-          ],
-          [
-            151.903958,
-            -31.697268
-          ],
-          [
-            151.90462,
-            -31.697727
-          ],
-          [
-            151.905339,
-            -31.698794
-          ],
-          [
-            151.906363,
-            -31.699547
-          ],
-          [
-            151.907026,
-            -31.70066
-          ]
+  "spotId": "giro-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Baxters Ridge Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.899288,
+          -31.699418
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Giro State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.898515,
+          -31.698269
+        ],
+        [
+          151.897091,
+          -31.697483
+        ],
+        [
+          151.896363,
+          -31.696342
+        ],
+        [
+          151.895913,
+          -31.695002
+        ],
+        [
+          151.896358,
+          -31.694025
+        ],
+        [
+          151.897523,
+          -31.693079
+        ],
+        [
+          151.898891,
+          -31.693904
+        ],
+        [
+          151.899971,
+          -31.694882
+        ],
+        [
+          151.901373,
+          -31.695199
+        ],
+        [
+          151.901145,
+          -31.696456
+        ],
+        [
+          151.902373,
+          -31.697268
+        ],
+        [
+          151.903958,
+          -31.697268
+        ],
+        [
+          151.90462,
+          -31.697727
+        ],
+        [
+          151.905339,
+          -31.698794
+        ],
+        [
+          151.906363,
+          -31.699547
+        ],
+        [
+          151.907026,
+          -31.70066
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Giro State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.89928,
+          -31.69941
+        ],
+        [
+          151.89781,
+          -31.69785
+        ],
+        [
+          151.89636,
+          -31.69634
+        ],
+        [
+          151.8957,
+          -31.69469
+        ],
+        [
+          151.89719,
+          -31.69324
+        ],
+        [
+          151.89917,
+          -31.69413
+        ],
+        [
+          151.9012,
+          -31.69498
+        ],
+        [
+          151.9012,
+          -31.69661
+        ],
+        [
+          151.90379,
+          -31.6974
+        ],
+        [
+          151.90487,
+          -31.69818
+        ],
+        [
+          151.90628,
+          -31.69933
+        ],
+        [
+          151.90703,
+          -31.70066
+        ],
+        [
+          151.908911,
+          -31.700277
+        ],
+        [
+          151.908927,
+          -31.701928
+        ],
+        [
+          151.910999,
+          -31.702363
+        ],
+        [
+          151.912949,
+          -31.701926
+        ],
+        [
+          151.913694,
+          -31.700309
+        ],
+        [
+          151.914922,
+          -31.698614
+        ],
+        [
+          151.91644,
+          -31.697083
+        ],
+        [
+          151.918746,
+          -31.696617
+        ],
+        [
+          151.920065,
+          -31.696131
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Giro State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

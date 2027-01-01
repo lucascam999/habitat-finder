@@ -1,90 +1,178 @@
 {
-    "spotId": "northern-boundary-rd-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Northern Boundary Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            148.043513,
-            -35.42987
-          ],
-          [
-            148.0426,
-            -35.428581
-          ],
-          [
-            148.042083,
-            -35.427627
-          ],
-          [
-            148.041858,
-            -35.426251
-          ],
-          [
-            148.042212,
-            -35.425129
-          ],
-          [
-            148.043736,
-            -35.42557
-          ],
-          [
-            148.04504,
-            -35.426491
-          ],
-          [
-            148.045491,
-            -35.42557
-          ],
-          [
-            148.045189,
-            -35.424529
-          ],
-          [
-            148.044234,
-            -35.423437
-          ],
-          [
-            148.044672,
-            -35.422243
-          ],
-          [
-            148.043853,
-            -35.421329
-          ],
-          [
-            148.042797,
-            -35.420724
-          ],
-          [
-            148.042499,
-            -35.419177
-          ],
-          [
-            148.04311,
-            -35.418015
-          ],
-          [
-            148.04259,
-            -35.417036
-          ],
-          [
-            148.041949,
-            -35.415881
-          ],
-          [
-            148.040957,
-            -35.414942
-          ]
+  "spotId": "northern-boundary-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Northern Boundary Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          148.043513,
+          -35.42987
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Green Hills State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.0426,
+          -35.428581
+        ],
+        [
+          148.042083,
+          -35.427627
+        ],
+        [
+          148.041858,
+          -35.426251
+        ],
+        [
+          148.042212,
+          -35.425129
+        ],
+        [
+          148.043736,
+          -35.42557
+        ],
+        [
+          148.04504,
+          -35.426491
+        ],
+        [
+          148.045491,
+          -35.42557
+        ],
+        [
+          148.045189,
+          -35.424529
+        ],
+        [
+          148.044234,
+          -35.423437
+        ],
+        [
+          148.044672,
+          -35.422243
+        ],
+        [
+          148.043853,
+          -35.421329
+        ],
+        [
+          148.042797,
+          -35.420724
+        ],
+        [
+          148.042499,
+          -35.419177
+        ],
+        [
+          148.04311,
+          -35.418015
+        ],
+        [
+          148.04259,
+          -35.417036
+        ],
+        [
+          148.041949,
+          -35.415881
+        ],
+        [
+          148.040957,
+          -35.414942
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Green Hills State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Nacki Creek Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.04351,
+          -35.42985
+        ],
+        [
+          148.04213,
+          -35.42782
+        ],
+        [
+          148.04178,
+          -35.42589
+        ],
+        [
+          148.04348,
+          -35.42528
+        ],
+        [
+          148.04532,
+          -35.42659
+        ],
+        [
+          148.04519,
+          -35.42453
+        ],
+        [
+          148.04408,
+          -35.42299
+        ],
+        [
+          148.04419,
+          -35.42137
+        ],
+        [
+          148.04256,
+          -35.42018
+        ],
+        [
+          148.04331,
+          -35.41764
+        ],
+        [
+          148.04189,
+          -35.41582
+        ],
+        [
+          148.04096,
+          -35.41494
+        ],
+        [
+          148.038618,
+          -35.414434
+        ],
+        [
+          148.036491,
+          -35.414085
+        ],
+        [
+          148.034472,
+          -35.413367
+        ],
+        [
+          148.033443,
+          -35.412013
+        ],
+        [
+          148.031472,
+          -35.411169
+        ],
+        [
+          148.031619,
+          -35.40977
+        ],
+        [
+          148.032642,
+          -35.408896
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Green Hills State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

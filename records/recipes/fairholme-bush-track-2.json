@@ -1,86 +1,154 @@
 {
-    "spotId": "fairholme-bush-track-2",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Manna Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through mallee and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.353389,
-            -33.337931
-          ],
-          [
-            147.353214,
-            -33.339028
-          ],
-          [
-            147.35286,
-            -33.341105
-          ],
-          [
-            147.352691,
-            -33.342163
-          ],
-          [
-            147.352514,
-            -33.343216
-          ],
-          [
-            147.352278,
-            -33.344702
-          ],
-          [
-            147.351972,
-            -33.346595
-          ],
-          [
-            147.351827,
-            -33.3475
-          ],
-          [
-            147.351605,
-            -33.348768
-          ],
-          [
-            147.351358,
-            -33.350413
-          ],
-          [
-            147.351176,
-            -33.351475
-          ],
-          [
-            147.350972,
-            -33.352795
-          ],
-          [
-            147.350623,
-            -33.355044
-          ],
-          [
-            147.350497,
-            -33.355772
-          ],
-          [
-            147.350231,
-            -33.357295
-          ],
-          [
-            147.350073,
-            -33.358346
-          ],
-          [
-            147.349802,
-            -33.359982
-          ]
+  "spotId": "fairholme-bush-track-2",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Manna Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through mallee and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.353389,
+          -33.337931
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Manna State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.353214,
+          -33.339028
+        ],
+        [
+          147.35286,
+          -33.341105
+        ],
+        [
+          147.352691,
+          -33.342163
+        ],
+        [
+          147.352514,
+          -33.343216
+        ],
+        [
+          147.352278,
+          -33.344702
+        ],
+        [
+          147.351972,
+          -33.346595
+        ],
+        [
+          147.351827,
+          -33.3475
+        ],
+        [
+          147.351605,
+          -33.348768
+        ],
+        [
+          147.351358,
+          -33.350413
+        ],
+        [
+          147.351176,
+          -33.351475
+        ],
+        [
+          147.350972,
+          -33.352795
+        ],
+        [
+          147.350623,
+          -33.355044
+        ],
+        [
+          147.350497,
+          -33.355772
+        ],
+        [
+          147.350231,
+          -33.357295
+        ],
+        [
+          147.350073,
+          -33.358346
+        ],
+        [
+          147.349802,
+          -33.359982
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Manna State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.35339,
+          -33.33793
+        ],
+        [
+          147.35259,
+          -33.34263
+        ],
+        [
+          147.3498,
+          -33.35998
+        ],
+        [
+          147.349287,
+          -33.363102
+        ],
+        [
+          147.348982,
+          -33.365186
+        ],
+        [
+          147.348652,
+          -33.367188
+        ],
+        [
+          147.348356,
+          -33.369016
+        ],
+        [
+          147.348051,
+          -33.37086
+        ],
+        [
+          147.347737,
+          -33.372864
+        ],
+        [
+          147.347348,
+          -33.375313
+        ],
+        [
+          147.347053,
+          -33.377136
+        ],
+        [
+          147.346731,
+          -33.37921
+        ],
+        [
+          147.346329,
+          -33.381248
+        ],
+        [
+          147.346039,
+          -33.382901
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Manna State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

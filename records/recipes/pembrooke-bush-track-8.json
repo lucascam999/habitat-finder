@@ -1,86 +1,158 @@
 {
-    "spotId": "pembrooke-bush-track-8",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Blackbutt Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            152.784163,
-            -31.34616
-          ],
-          [
-            152.782783,
-            -31.346489
-          ],
-          [
-            152.783393,
-            -31.347023
-          ],
-          [
-            152.781817,
-            -31.347217
-          ],
-          [
-            152.780909,
-            -31.347905
-          ],
-          [
-            152.780255,
-            -31.348015
-          ],
-          [
-            152.780478,
-            -31.347892
-          ],
-          [
-            152.77917,
-            -31.348584
-          ],
-          [
-            152.777638,
-            -31.349409
-          ],
-          [
-            152.777062,
-            -31.350398
-          ],
-          [
-            152.776062,
-            -31.350868
-          ],
-          [
-            152.775768,
-            -31.351832
-          ],
-          [
-            152.775639,
-            -31.353009
-          ],
-          [
-            152.775642,
-            -31.353888
-          ],
-          [
-            152.774142,
-            -31.354414
-          ],
-          [
-            152.773422,
-            -31.355426
-          ],
-          [
-            152.773139,
-            -31.355941
-          ]
+  "spotId": "pembrooke-bush-track-8",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Blackbutt Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          152.784163,
+          -31.34616
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.782783,
+          -31.346489
+        ],
+        [
+          152.783393,
+          -31.347023
+        ],
+        [
+          152.781817,
+          -31.347217
+        ],
+        [
+          152.780909,
+          -31.347905
+        ],
+        [
+          152.780255,
+          -31.348015
+        ],
+        [
+          152.780478,
+          -31.347892
+        ],
+        [
+          152.77917,
+          -31.348584
+        ],
+        [
+          152.777638,
+          -31.349409
+        ],
+        [
+          152.777062,
+          -31.350398
+        ],
+        [
+          152.776062,
+          -31.350868
+        ],
+        [
+          152.775768,
+          -31.351832
+        ],
+        [
+          152.775639,
+          -31.353009
+        ],
+        [
+          152.775642,
+          -31.353888
+        ],
+        [
+          152.774142,
+          -31.354414
+        ],
+        [
+          152.773422,
+          -31.355426
+        ],
+        [
+          152.773139,
+          -31.355941
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.78416,
+          -31.34616
+        ],
+        [
+          152.78376,
+          -31.34668
+        ],
+        [
+          152.7819,
+          -31.34718
+        ],
+        [
+          152.78021,
+          -31.34828
+        ],
+        [
+          152.77981,
+          -31.34824
+        ],
+        [
+          152.77764,
+          -31.34941
+        ],
+        [
+          152.77656,
+          -31.35027
+        ],
+        [
+          152.77577,
+          -31.35183
+        ],
+        [
+          152.77593,
+          -31.35352
+        ],
+        [
+          152.77457,
+          -31.35394
+        ],
+        [
+          152.77342,
+          -31.35543
+        ],
+        [
+          152.77314,
+          -31.35594
+        ],
+        [
+          152.77434,
+          -31.35639
+        ],
+        [
+          152.774946,
+          -31.355853
+        ],
+        [
+          152.774814,
+          -31.354344
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Cairncross State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

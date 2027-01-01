@@ -1,65 +1,161 @@
 {
-    "spotId": "eastern-boundary-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Eastern Boundary Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            149.19371,
-            -32.01411
-          ],
-          [
-            149.19437,
-            -32.01553
-          ],
-          [
-            149.19594,
-            -32.01657
-          ],
-          [
-            149.1968,
-            -32.01833
-          ],
-          [
-            149.19818,
-            -32.01944
-          ],
-          [
-            149.19899,
-            -32.02079
-          ],
-          [
-            149.19847,
-            -32.02423
-          ],
-          [
-            149.19809,
-            -32.02612
-          ],
-          [
-            149.19667,
-            -32.02873
-          ],
-          [
-            149.19443,
-            -32.02917
-          ],
-          [
-            149.1925,
-            -32.02968
-          ],
-          [
-            149.1913,
-            -32.03005
-          ]
+  "spotId": "eastern-boundary-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Eastern Boundary Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.19371,
+          -32.01411
         ],
-        "return": "same-way",
-        "allowOffBushland": "NSW government maps show this ground as national park and reserve land, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.19437,
+          -32.01553
+        ],
+        [
+          149.19594,
+          -32.01657
+        ],
+        [
+          149.1968,
+          -32.01833
+        ],
+        [
+          149.19818,
+          -32.01944
+        ],
+        [
+          149.19899,
+          -32.02079
+        ],
+        [
+          149.19847,
+          -32.02423
+        ],
+        [
+          149.19809,
+          -32.02612
+        ],
+        [
+          149.19667,
+          -32.02873
+        ],
+        [
+          149.19443,
+          -32.02917
+        ],
+        [
+          149.1925,
+          -32.02968
+        ],
+        [
+          149.1913,
+          -32.03005
+        ]
+      ],
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as national park and reserve land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Bengadee Boundary Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.19373,
+          -32.01408
+        ],
+        [
+          149.19484,
+          -32.0158
+        ],
+        [
+          149.19685,
+          -32.01847
+        ],
+        [
+          149.19878,
+          -32.02069
+        ],
+        [
+          149.19868,
+          -32.0233
+        ],
+        [
+          149.19832,
+          -32.0251
+        ],
+        [
+          149.19754,
+          -32.02868
+        ],
+        [
+          149.19519,
+          -32.02899
+        ],
+        [
+          149.1931,
+          -32.02951
+        ],
+        [
+          149.19188,
+          -32.02986
+        ],
+        [
+          149.189796,
+          -32.030501
+        ],
+        [
+          149.187646,
+          -32.030999
+        ],
+        [
+          149.185547,
+          -32.031644
+        ],
+        [
+          149.183392,
+          -32.032131
+        ],
+        [
+          149.181207,
+          -32.032516
+        ],
+        [
+          149.18011,
+          -32.031424
+        ],
+        [
+          149.179384,
+          -32.029637
+        ],
+        [
+          149.178637,
+          -32.027854
+        ],
+        [
+          149.177682,
+          -32.025208
+        ],
+        [
+          149.176539,
+          -32.022074
+        ],
+        [
+          149.176459,
+          -32.020187
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as national park and reserve land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

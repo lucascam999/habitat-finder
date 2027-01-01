@@ -1,45 +1,80 @@
 {
-    "spotId": "goonoo-goonoo-forest",
-    "options": [
-      {
-        "id": "track",
-        "label": "Frost Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            148.901042,
-            -32.025667
-          ],
-          [
-            148.901881,
-            -32.025794
-          ],
-          [
-            148.904234,
-            -32.026063
-          ],
-          [
-            148.910826,
-            -32.026879
-          ],
-          [
-            148.917607,
-            -32.027716
-          ],
-          [
-            148.924924,
-            -32.028603
-          ],
-          [
-            148.925227,
-            -32.027166
-          ]
+  "spotId": "goonoo-goonoo-forest",
+  "options": [
+    {
+      "id": "track",
+      "label": "Frost Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          148.901042,
+          -32.025667
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.901881,
+          -32.025794
+        ],
+        [
+          148.904234,
+          -32.026063
+        ],
+        [
+          148.910826,
+          -32.026879
+        ],
+        [
+          148.917607,
+          -32.027716
+        ],
+        [
+          148.924924,
+          -32.028603
+        ],
+        [
+          148.925227,
+          -32.027166
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Frazers Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.8 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.90104,
+          -32.02567
+        ],
+        [
+          148.92492,
+          -32.0286
+        ],
+        [
+          148.92523,
+          -32.02717
+        ],
+        [
+          148.926061,
+          -32.023238
+        ],
+        [
+          148.926458,
+          -32.021385
+        ],
+        [
+          148.926842,
+          -32.019472
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

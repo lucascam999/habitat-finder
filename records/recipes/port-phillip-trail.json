@@ -1,57 +1,152 @@
 {
-    "spotId": "port-phillip-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Port Phillip Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
-        "waypoints": [
-          [
-            148.546819,
-            -35.700488
-          ],
-          [
-            148.54832,
-            -35.700589
-          ],
-          [
-            148.549845,
-            -35.700184
-          ],
-          [
-            148.551133,
-            -35.699526
-          ],
-          [
-            148.551879,
-            -35.698611
-          ],
-          [
-            148.553752,
-            -35.69813
-          ],
-          [
-            148.556521,
-            -35.697433
-          ],
-          [
-            148.564882,
-            -35.698058
-          ],
-          [
-            148.569604,
-            -35.698589
-          ],
-          [
-            148.570871,
-            -35.698675
-          ]
+  "spotId": "port-phillip-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Port Phillip Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland and swampy ground and creeks, then back the same way.",
+      "waypoints": [
+        [
+          148.546819,
+          -35.700488
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          148.54832,
+          -35.700589
+        ],
+        [
+          148.549845,
+          -35.700184
+        ],
+        [
+          148.551133,
+          -35.699526
+        ],
+        [
+          148.551879,
+          -35.698611
+        ],
+        [
+          148.553752,
+          -35.69813
+        ],
+        [
+          148.556521,
+          -35.697433
+        ],
+        [
+          148.564882,
+          -35.698058
+        ],
+        [
+          148.569604,
+          -35.698589
+        ],
+        [
+          148.570871,
+          -35.698675
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Port Phillip Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.54682,
+          -35.70049
+        ],
+        [
+          148.54941,
+          -35.70051
+        ],
+        [
+          148.55123,
+          -35.6991
+        ],
+        [
+          148.55375,
+          -35.69813
+        ],
+        [
+          148.55624,
+          -35.6974
+        ],
+        [
+          148.56102,
+          -35.69755
+        ],
+        [
+          148.56343,
+          -35.69795
+        ],
+        [
+          148.56555,
+          -35.6983
+        ],
+        [
+          148.56908,
+          -35.6986
+        ],
+        [
+          148.57087,
+          -35.69868
+        ],
+        [
+          148.572617,
+          -35.697398
+        ],
+        [
+          148.574036,
+          -35.696043
+        ],
+        [
+          148.576545,
+          -35.695219
+        ],
+        [
+          148.579561,
+          -35.695301
+        ],
+        [
+          148.581787,
+          -35.694948
+        ],
+        [
+          148.58368,
+          -35.694068
+        ],
+        [
+          148.586014,
+          -35.693671
+        ],
+        [
+          148.589149,
+          -35.692612
+        ],
+        [
+          148.591963,
+          -35.692453
+        ],
+        [
+          148.594511,
+          -35.692688
+        ],
+        [
+          148.596572,
+          -35.693424
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

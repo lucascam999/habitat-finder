@@ -1,69 +1,136 @@
 {
- "spotId": "coonibil-hut-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Coonibil Hut to Harris Hut Bridle Path",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through open grassy woodland, swampy ground and creeks and wet forest, then back the same way.",
-   "waypoints": [
-    [
-     148.58981,
-     -35.624369
-    ],
-    [
-     148.591436,
-     -35.627728
-    ],
-    [
-     148.592077,
-     -35.628865
-    ],
-    [
-     148.59343,
-     -35.629546
-    ],
-    [
-     148.598778,
-     -35.630482
-    ],
-    [
-     148.599856,
-     -35.629627
-    ],
-    [
-     148.600892,
-     -35.628629
-    ],
-    [
-     148.602233,
-     -35.628114
-    ],
-    [
-     148.603568,
-     -35.628446
-    ],
-    [
-     148.60499,
-     -35.628049
-    ],
-    [
-     148.605993,
-     -35.627011
-    ],
-    [
-     148.606948,
-     -35.626135
-    ],
-    [
-     148.607581,
-     -35.625258
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "coonibil-hut-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Coonibil Hut to Harris Hut Bridle Path",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through open grassy woodland, swampy ground and creeks and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.58981,
+          -35.624369
+        ],
+        [
+          148.591436,
+          -35.627728
+        ],
+        [
+          148.592077,
+          -35.628865
+        ],
+        [
+          148.59343,
+          -35.629546
+        ],
+        [
+          148.598778,
+          -35.630482
+        ],
+        [
+          148.599856,
+          -35.629627
+        ],
+        [
+          148.600892,
+          -35.628629
+        ],
+        [
+          148.602233,
+          -35.628114
+        ],
+        [
+          148.603568,
+          -35.628446
+        ],
+        [
+          148.60499,
+          -35.628049
+        ],
+        [
+          148.605993,
+          -35.627011
+        ],
+        [
+          148.606948,
+          -35.626135
+        ],
+        [
+          148.607581,
+          -35.625258
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Coonibil Hut to Harris Hut Bridle Path",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.6 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.58983,
+          -35.62439
+        ],
+        [
+          148.59128,
+          -35.62575
+        ],
+        [
+          148.59149,
+          -35.62791
+        ],
+        [
+          148.59506,
+          -35.63043
+        ],
+        [
+          148.59695,
+          -35.63135
+        ],
+        [
+          148.59923,
+          -35.63029
+        ],
+        [
+          148.60074,
+          -35.629
+        ],
+        [
+          148.60284,
+          -35.62827
+        ],
+        [
+          148.60499,
+          -35.62805
+        ],
+        [
+          148.60636,
+          -35.6267
+        ],
+        [
+          148.60748,
+          -35.62534
+        ],
+        [
+          148.607983,
+          -35.623615
+        ],
+        [
+          148.60978,
+          -35.623205
+        ],
+        [
+          148.610934,
+          -35.622121
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

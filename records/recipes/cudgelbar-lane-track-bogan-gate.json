@@ -1,90 +1,182 @@
 {
-    "spotId": "cudgelbar-lane-track-bogan-gate",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Cudgelbar Lane",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, mallee and open grassy woodland, then back the same way.",
-        "waypoints": [
-          [
-            147.728636,
-            -33.073666
-          ],
-          [
-            147.727044,
-            -33.07332
-          ],
-          [
-            147.725639,
-            -33.073093
-          ],
-          [
-            147.723648,
-            -33.072944
-          ],
-          [
-            147.722793,
-            -33.072848
-          ],
-          [
-            147.721114,
-            -33.07263
-          ],
-          [
-            147.719011,
-            -33.07236
-          ],
-          [
-            147.717522,
-            -33.072169
-          ],
-          [
-            147.716246,
-            -33.072
-          ],
-          [
-            147.714889,
-            -33.07171
-          ],
-          [
-            147.713204,
-            -33.071497
-          ],
-          [
-            147.711568,
-            -33.071308
-          ],
-          [
-            147.710626,
-            -33.071207
-          ],
-          [
-            147.708631,
-            -33.071
-          ],
-          [
-            147.706992,
-            -33.070726
-          ],
-          [
-            147.705662,
-            -33.07038
-          ],
-          [
-            147.704138,
-            -33.070632
-          ],
-          [
-            147.703105,
-            -33.070227
-          ]
+  "spotId": "cudgelbar-lane-track-bogan-gate",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Cudgelbar Lane",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, mallee and open grassy woodland, then back the same way.",
+      "waypoints": [
+        [
+          147.728636,
+          -33.073666
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in East Cookeys Plains State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          147.727044,
+          -33.07332
+        ],
+        [
+          147.725639,
+          -33.073093
+        ],
+        [
+          147.723648,
+          -33.072944
+        ],
+        [
+          147.722793,
+          -33.072848
+        ],
+        [
+          147.721114,
+          -33.07263
+        ],
+        [
+          147.719011,
+          -33.07236
+        ],
+        [
+          147.717522,
+          -33.072169
+        ],
+        [
+          147.716246,
+          -33.072
+        ],
+        [
+          147.714889,
+          -33.07171
+        ],
+        [
+          147.713204,
+          -33.071497
+        ],
+        [
+          147.711568,
+          -33.071308
+        ],
+        [
+          147.710626,
+          -33.071207
+        ],
+        [
+          147.708631,
+          -33.071
+        ],
+        [
+          147.706992,
+          -33.070726
+        ],
+        [
+          147.705662,
+          -33.07038
+        ],
+        [
+          147.704138,
+          -33.070632
+        ],
+        [
+          147.703105,
+          -33.070227
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in East Cookeys Plains State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          147.72864,
+          -33.07367
+        ],
+        [
+          147.72635,
+          -33.07327
+        ],
+        [
+          147.72306,
+          -33.0729
+        ],
+        [
+          147.71625,
+          -33.072
+        ],
+        [
+          147.71348,
+          -33.07155
+        ],
+        [
+          147.71097,
+          -33.07124
+        ],
+        [
+          147.70768,
+          -33.07092
+        ],
+        [
+          147.70549,
+          -33.07034
+        ],
+        [
+          147.70305,
+          -33.07061
+        ],
+        [
+          147.7031,
+          -33.07023
+        ],
+        [
+          147.703503,
+          -33.068463
+        ],
+        [
+          147.704766,
+          -33.066938
+        ],
+        [
+          147.705238,
+          -33.06517
+        ],
+        [
+          147.704959,
+          -33.063048
+        ],
+        [
+          147.70398,
+          -33.060952
+        ],
+        [
+          147.703084,
+          -33.058992
+        ],
+        [
+          147.700828,
+          -33.056969
+        ],
+        [
+          147.69857,
+          -33.055602
+        ],
+        [
+          147.696328,
+          -33.054226
+        ],
+        [
+          147.693136,
+          -33.052302
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in East Cookeys Plains State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

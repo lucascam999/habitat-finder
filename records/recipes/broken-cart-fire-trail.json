@@ -1,45 +1,136 @@
 {
- "spotId": "broken-cart-fire-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Broken Cart Firetrail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     148.623522,
-     -35.530585
-    ],
-    [
-     148.620883,
-     -35.528975
-    ],
-    [
-     148.617021,
-     -35.526503
-    ],
-    [
-     148.614403,
-     -35.52185
-    ],
-    [
-     148.614317,
-     -35.520579
-    ],
-    [
-     148.61275,
-     -35.51575
-    ],
-    [
-     148.61195,
-     -35.51427
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "broken-cart-fire-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Broken Cart Firetrail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          148.623522,
+          -35.530585
+        ],
+        [
+          148.620883,
+          -35.528975
+        ],
+        [
+          148.617021,
+          -35.526503
+        ],
+        [
+          148.614403,
+          -35.52185
+        ],
+        [
+          148.614317,
+          -35.520579
+        ],
+        [
+          148.61275,
+          -35.51575
+        ],
+        [
+          148.61195,
+          -35.51427
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Broken Cart Firetrail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          148.62352,
+          -35.53059
+        ],
+        [
+          148.62088,
+          -35.52898
+        ],
+        [
+          148.61702,
+          -35.5265
+        ],
+        [
+          148.61687,
+          -35.5247
+        ],
+        [
+          148.61526,
+          -35.52344
+        ],
+        [
+          148.6144,
+          -35.52185
+        ],
+        [
+          148.61483,
+          -35.52016
+        ],
+        [
+          148.61487,
+          -35.51833
+        ],
+        [
+          148.61335,
+          -35.51642
+        ],
+        [
+          148.61195,
+          -35.51427
+        ],
+        [
+          148.60983,
+          -35.51286
+        ],
+        [
+          148.60994,
+          -35.51103
+        ],
+        [
+          148.60912,
+          -35.50807
+        ],
+        [
+          148.60972,
+          -35.5053
+        ],
+        [
+          148.61086,
+          -35.50376
+        ],
+        [
+          148.61228,
+          -35.50217
+        ],
+        [
+          148.61217,
+          -35.50015
+        ],
+        [
+          148.61197,
+          -35.4958
+        ],
+        [
+          148.610865,
+          -35.493835
+        ],
+        [
+          148.60981,
+          -35.49279
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

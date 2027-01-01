@@ -1,54 +1,162 @@
 {
-    "spotId": "duckhole-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Duckhole Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-        "waypoints": [
-          [
-            149.764407,
-            -36.342419
-          ],
-          [
-            149.770971,
-            -36.335797
-          ],
-          [
-            149.769176,
-            -36.333528
-          ],
-          [
-            149.768189,
-            -36.332543
-          ],
-          [
-            149.768264,
-            -36.331354
-          ],
-          [
-            149.766939,
-            -36.329215
-          ],
-          [
-            149.770005,
-            -36.32872
-          ],
-          [
-            149.769109,
-            -36.327899
-          ],
-          [
-            149.768449,
-            -36.326938
-          ]
+  "spotId": "duckhole-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Duckhole Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          149.764407,
+          -36.342419
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Wandella State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          149.770971,
+          -36.335797
+        ],
+        [
+          149.769176,
+          -36.333528
+        ],
+        [
+          149.768189,
+          -36.332543
+        ],
+        [
+          149.768264,
+          -36.331354
+        ],
+        [
+          149.766939,
+          -36.329215
+        ],
+        [
+          149.770005,
+          -36.32872
+        ],
+        [
+          149.769109,
+          -36.327899
+        ],
+        [
+          149.768449,
+          -36.326938
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Wandella State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Duckhole Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          149.76441,
+          -36.34242
+        ],
+        [
+          149.76472,
+          -36.34048
+        ],
+        [
+          149.76645,
+          -36.33902
+        ],
+        [
+          149.76856,
+          -36.33813
+        ],
+        [
+          149.77093,
+          -36.33627
+        ],
+        [
+          149.76994,
+          -36.33422
+        ],
+        [
+          149.76819,
+          -36.33254
+        ],
+        [
+          149.76775,
+          -36.33089
+        ],
+        [
+          149.76683,
+          -36.32934
+        ],
+        [
+          149.76899,
+          -36.32911
+        ],
+        [
+          149.76919,
+          -36.32841
+        ],
+        [
+          149.76845,
+          -36.32694
+        ],
+        [
+          149.767253,
+          -36.325957
+        ],
+        [
+          149.767342,
+          -36.324539
+        ],
+        [
+          149.767039,
+          -36.322949
+        ],
+        [
+          149.764933,
+          -36.322761
+        ],
+        [
+          149.763388,
+          -36.321349
+        ],
+        [
+          149.761701,
+          -36.320478
+        ],
+        [
+          149.759888,
+          -36.318633
+        ],
+        [
+          149.759119,
+          -36.317212
+        ],
+        [
+          149.757521,
+          -36.316601
+        ],
+        [
+          149.756916,
+          -36.314916
+        ],
+        [
+          149.755073,
+          -36.313855
+        ],
+        [
+          149.754073,
+          -36.313791
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Wandella State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

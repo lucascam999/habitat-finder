@@ -1,78 +1,178 @@
 {
-    "spotId": "charles-yard-rd",
-    "options": [
-      {
-        "id": "track",
-        "label": "Charles Yard Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.734571,
-            -31.664625
-          ],
-          [
-            152.734582,
-            -31.665844
-          ],
-          [
-            152.735058,
-            -31.667106
-          ],
-          [
-            152.736299,
-            -31.668108
-          ],
-          [
-            152.738812,
-            -31.669519
-          ],
-          [
-            152.739363,
-            -31.671013
-          ],
-          [
-            152.739682,
-            -31.67236
-          ],
-          [
-            152.74013,
-            -31.673698
-          ],
-          [
-            152.739524,
-            -31.674813
-          ],
-          [
-            152.739897,
-            -31.676284
-          ],
-          [
-            152.739594,
-            -31.677542
-          ],
-          [
-            152.739346,
-            -31.678852
-          ],
-          [
-            152.738269,
-            -31.679977
-          ],
-          [
-            152.736316,
-            -31.677977
-          ],
-          [
-            152.735324,
-            -31.676863
-          ]
+  "spotId": "charles-yard-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Charles Yard Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.734571,
+          -31.664625
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Middle Brother State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.734582,
+          -31.665844
+        ],
+        [
+          152.735058,
+          -31.667106
+        ],
+        [
+          152.736299,
+          -31.668108
+        ],
+        [
+          152.738812,
+          -31.669519
+        ],
+        [
+          152.739363,
+          -31.671013
+        ],
+        [
+          152.739682,
+          -31.67236
+        ],
+        [
+          152.74013,
+          -31.673698
+        ],
+        [
+          152.739524,
+          -31.674813
+        ],
+        [
+          152.739897,
+          -31.676284
+        ],
+        [
+          152.739594,
+          -31.677542
+        ],
+        [
+          152.739346,
+          -31.678852
+        ],
+        [
+          152.738269,
+          -31.679977
+        ],
+        [
+          152.736316,
+          -31.677977
+        ],
+        [
+          152.735324,
+          -31.676863
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Middle Brother State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Charles Yard Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.73457,
+          -31.66463
+        ],
+        [
+          152.7352,
+          -31.66745
+        ],
+        [
+          152.73727,
+          -31.66851
+        ],
+        [
+          152.73897,
+          -31.66976
+        ],
+        [
+          152.73951,
+          -31.67195
+        ],
+        [
+          152.74008,
+          -31.67404
+        ],
+        [
+          152.7399,
+          -31.67628
+        ],
+        [
+          152.73935,
+          -31.67843
+        ],
+        [
+          152.73827,
+          -31.67998
+        ],
+        [
+          152.73684,
+          -31.67843
+        ],
+        [
+          152.73532,
+          -31.67686
+        ],
+        [
+          152.733178,
+          -31.676297
+        ],
+        [
+          152.731295,
+          -31.676338
+        ],
+        [
+          152.729836,
+          -31.67816
+        ],
+        [
+          152.727516,
+          -31.679126
+        ],
+        [
+          152.726113,
+          -31.677836
+        ],
+        [
+          152.723775,
+          -31.677307
+        ],
+        [
+          152.721317,
+          -31.677178
+        ],
+        [
+          152.718292,
+          -31.6768
+        ],
+        [
+          152.71621,
+          -31.675905
+        ],
+        [
+          152.714923,
+          -31.674649
+        ],
+        [
+          152.712839,
+          -31.67538
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Middle Brother State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

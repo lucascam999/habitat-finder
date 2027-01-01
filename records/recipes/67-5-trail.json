@@ -1,86 +1,158 @@
 {
-    "spotId": "67-5-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "67.5 trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            152.787913,
-            -31.482883
-          ],
-          [
-            152.788305,
-            -31.484142
-          ],
-          [
-            152.788755,
-            -31.485514
-          ],
-          [
-            152.787997,
-            -31.486416
-          ],
-          [
-            152.786512,
-            -31.486498
-          ],
-          [
-            152.786329,
-            -31.487418
-          ],
-          [
-            152.786146,
-            -31.489074
-          ],
-          [
-            152.785299,
-            -31.490364
-          ],
-          [
-            152.785628,
-            -31.491647
-          ],
-          [
-            152.785664,
-            -31.492889
-          ],
-          [
-            152.785021,
-            -31.494372
-          ],
-          [
-            152.783176,
-            -31.494736
-          ],
-          [
-            152.782168,
-            -31.494553
-          ],
-          [
-            152.781116,
-            -31.49362
-          ],
-          [
-            152.780043,
-            -31.492669
-          ],
-          [
-            152.779357,
-            -31.491772
-          ],
-          [
-            152.777585,
-            -31.492501
-          ]
+  "spotId": "67-5-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "67.5 trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.787913,
+          -31.482883
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Cowarra State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          152.788305,
+          -31.484142
+        ],
+        [
+          152.788755,
+          -31.485514
+        ],
+        [
+          152.787997,
+          -31.486416
+        ],
+        [
+          152.786512,
+          -31.486498
+        ],
+        [
+          152.786329,
+          -31.487418
+        ],
+        [
+          152.786146,
+          -31.489074
+        ],
+        [
+          152.785299,
+          -31.490364
+        ],
+        [
+          152.785628,
+          -31.491647
+        ],
+        [
+          152.785664,
+          -31.492889
+        ],
+        [
+          152.785021,
+          -31.494372
+        ],
+        [
+          152.783176,
+          -31.494736
+        ],
+        [
+          152.782168,
+          -31.494553
+        ],
+        [
+          152.781116,
+          -31.49362
+        ],
+        [
+          152.780043,
+          -31.492669
+        ],
+        [
+          152.779357,
+          -31.491772
+        ],
+        [
+          152.777585,
+          -31.492501
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Cowarra State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along 67.2 trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          152.78791,
+          -31.48288
+        ],
+        [
+          152.78876,
+          -31.48464
+        ],
+        [
+          152.78836,
+          -31.48633
+        ],
+        [
+          152.78626,
+          -31.48655
+        ],
+        [
+          152.78624,
+          -31.4887
+        ],
+        [
+          152.7853,
+          -31.49036
+        ],
+        [
+          152.78571,
+          -31.49236
+        ],
+        [
+          152.78507,
+          -31.49432
+        ],
+        [
+          152.78318,
+          -31.49474
+        ],
+        [
+          152.78112,
+          -31.49362
+        ],
+        [
+          152.77996,
+          -31.49197
+        ],
+        [
+          152.77775,
+          -31.49243
+        ],
+        [
+          152.778477,
+          -31.490418
+        ],
+        [
+          152.778198,
+          -31.487618
+        ],
+        [
+          152.775366,
+          -31.48588
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Cowarra State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

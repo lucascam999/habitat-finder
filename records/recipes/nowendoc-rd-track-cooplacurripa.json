@@ -1,86 +1,186 @@
 {
-    "spotId": "nowendoc-rd-track-cooplacurripa",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Nowendoc Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.792909,
-            -31.54619
-          ],
-          [
-            151.793402,
-            -31.545022
-          ],
-          [
-            151.793745,
-            -31.544079
-          ],
-          [
-            151.792722,
-            -31.542744
-          ],
-          [
-            151.794343,
-            -31.542656
-          ],
-          [
-            151.795607,
-            -31.54234
-          ],
-          [
-            151.797256,
-            -31.541872
-          ],
-          [
-            151.79819,
-            -31.541193
-          ],
-          [
-            151.798287,
-            -31.539986
-          ],
-          [
-            151.799908,
-            -31.540308
-          ],
-          [
-            151.801317,
-            -31.540402
-          ],
-          [
-            151.802478,
-            -31.539167
-          ],
-          [
-            151.803158,
-            -31.538388
-          ],
-          [
-            151.804173,
-            -31.537236
-          ],
-          [
-            151.803287,
-            -31.536495
-          ],
-          [
-            151.802397,
-            -31.534955
-          ],
-          [
-            151.801291,
-            -31.534284
-          ]
+  "spotId": "nowendoc-rd-track-cooplacurripa",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Nowendoc Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.792909,
+          -31.54619
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The track is in Nowendoc State Forest, which the NSW planning map zones RU3 Forestry."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.793402,
+          -31.545022
+        ],
+        [
+          151.793745,
+          -31.544079
+        ],
+        [
+          151.792722,
+          -31.542744
+        ],
+        [
+          151.794343,
+          -31.542656
+        ],
+        [
+          151.795607,
+          -31.54234
+        ],
+        [
+          151.797256,
+          -31.541872
+        ],
+        [
+          151.79819,
+          -31.541193
+        ],
+        [
+          151.798287,
+          -31.539986
+        ],
+        [
+          151.799908,
+          -31.540308
+        ],
+        [
+          151.801317,
+          -31.540402
+        ],
+        [
+          151.802478,
+          -31.539167
+        ],
+        [
+          151.803158,
+          -31.538388
+        ],
+        [
+          151.804173,
+          -31.537236
+        ],
+        [
+          151.803287,
+          -31.536495
+        ],
+        [
+          151.802397,
+          -31.534955
+        ],
+        [
+          151.801291,
+          -31.534284
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Nowendoc State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.79291,
+          -31.54619
+        ],
+        [
+          151.79375,
+          -31.54408
+        ],
+        [
+          151.79271,
+          -31.5425
+        ],
+        [
+          151.79522,
+          -31.54263
+        ],
+        [
+          151.79726,
+          -31.54187
+        ],
+        [
+          151.79774,
+          -31.54016
+        ],
+        [
+          151.79991,
+          -31.54031
+        ],
+        [
+          151.80248,
+          -31.53917
+        ],
+        [
+          151.80424,
+          -31.53767
+        ],
+        [
+          151.80284,
+          -31.53601
+        ],
+        [
+          151.80174,
+          -31.53448
+        ],
+        [
+          151.80129,
+          -31.53428
+        ],
+        [
+          151.799824,
+          -31.532891
+        ],
+        [
+          151.800736,
+          -31.531106
+        ],
+        [
+          151.802282,
+          -31.529285
+        ],
+        [
+          151.800264,
+          -31.52762
+        ],
+        [
+          151.798501,
+          -31.526411
+        ],
+        [
+          151.796628,
+          -31.525025
+        ],
+        [
+          151.797739,
+          -31.524485
+        ],
+        [
+          151.798979,
+          -31.523021
+        ],
+        [
+          151.801023,
+          -31.523277
+        ],
+        [
+          151.80202,
+          -31.522198
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Nowendoc State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}
