@@ -1,0 +1,33 @@
+{
+    "spotId": "kerriki-forest-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Kerriki Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.104826,
+            -31.6574
+          ],
+          [
+            152.102715,
+            -31.657821
+          ],
+          [
+            152.100729,
+            -31.657971
+          ],
+          [
+            152.098761,
+            -31.657675
+          ]
+        ],
+        "return": "same-way",
+        "allowOffBushland": "The track is in Dingo State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
