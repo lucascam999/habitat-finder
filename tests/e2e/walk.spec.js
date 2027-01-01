@@ -109,6 +109,7 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
 });
 
 test('an old walk keeps its details and gains times, a drawn route, pins and a review', async ({ page }) => {
+  test.slow(); // many steps: it takes about 30 seconds on the test machine, the usual limit
   await seedOldLog(page);
   await openLog(page);
   await page.locator('[data-review$="-darri-track"]').first().click();
@@ -235,6 +236,7 @@ test('iNaturalist sightings wait in the review, go on with a tap, and one left o
 });
 
 test('after-walk checklist: optional taps that save at once, clear, and fold into a summary', async ({ page }) => {
+  test.slow(); // many steps: it takes about 30 seconds on the test machine, the usual limit
   await page.setViewportSize({ width: 360, height: 740 });
   await seedOldLog(page);
   await openLog(page);
