@@ -1,0 +1,50 @@
+{
+  "spotId": "canberra-cres-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Canberra Crescent",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.45593,
+          -35.38217
+        ],
+        [
+          150.4537,
+          -35.38182
+        ],
+        [
+          150.45298,
+          -35.38032
+        ],
+        [
+          150.45278,
+          -35.37844
+        ],
+        [
+          150.45256,
+          -35.37675
+        ],
+        [
+          150.45145,
+          -35.37332
+        ],
+        [
+          150.45006,
+          -35.37211
+        ],
+        [
+          150.44979,
+          -35.3719
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

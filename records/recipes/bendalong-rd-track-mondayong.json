@@ -1,0 +1,30 @@
+{
+  "spotId": "bendalong-rd-track-mondayong",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Bendalong Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.45174,
+          -35.19752
+        ],
+        [
+          150.45067,
+          -35.19907
+        ],
+        [
+          150.44928,
+          -35.19972
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C1, national park and reserve land."
+    }
+  ],
+  "noBestHabitat": true
+}

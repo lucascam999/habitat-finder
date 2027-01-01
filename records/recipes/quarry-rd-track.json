@@ -1,0 +1,30 @@
+{
+  "spotId": "quarry-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Quarry Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.93204,
+          -32.86418
+        ],
+        [
+          149.93013,
+          -32.86477
+        ],
+        [
+          149.92844,
+          -32.86549
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

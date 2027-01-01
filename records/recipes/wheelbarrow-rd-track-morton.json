@@ -1,0 +1,34 @@
+{
+  "spotId": "wheelbarrow-rd-track-morton",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Wheelbarrow Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.38227,
+          -35.39235
+        ],
+        [
+          150.3841,
+          -35.39195
+        ],
+        [
+          150.38562,
+          -35.39074
+        ],
+        [
+          150.38592,
+          -35.39054
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as national park and reserve land and road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

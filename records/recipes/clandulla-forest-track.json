@@ -1,0 +1,38 @@
+{
+  "spotId": "clandulla-forest-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Quarry Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.93763,
+          -32.86957
+        ],
+        [
+          149.93925,
+          -32.86846
+        ],
+        [
+          149.93872,
+          -32.86756
+        ],
+        [
+          149.9369,
+          -32.86669
+        ],
+        [
+          149.93659,
+          -32.86651
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

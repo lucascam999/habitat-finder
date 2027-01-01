@@ -1,0 +1,54 @@
+{
+  "spotId": "the-common-walking-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "The Common walking trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          149.96711,
+          -32.80496
+        ],
+        [
+          149.96547,
+          -32.80384
+        ],
+        [
+          149.964,
+          -32.80406
+        ],
+        [
+          149.96443,
+          -32.80546
+        ],
+        [
+          149.96428,
+          -32.807
+        ],
+        [
+          149.96255,
+          -32.80723
+        ],
+        [
+          149.9611,
+          -32.80703
+        ],
+        [
+          149.96132,
+          -32.80547
+        ],
+        [
+          149.96105,
+          -32.80499
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,30 @@
+{
+  "spotId": "lakeshore-parade-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Lakeshore Parade",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.5842,
+          -35.14815
+        ],
+        [
+          150.58195,
+          -35.14771
+        ],
+        [
+          150.58106,
+          -35.14776
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

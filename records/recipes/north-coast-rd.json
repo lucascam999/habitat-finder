@@ -1,0 +1,50 @@
+{
+    "spotId": "north-coast-rd",
+    "options": [
+      {
+        "id": "track",
+        "label": "North Coast Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.199877,
+            -33.80166
+          ],
+          [
+            149.198415,
+            -33.801598
+          ],
+          [
+            149.196704,
+            -33.801699
+          ],
+          [
+            149.196174,
+            -33.800549
+          ],
+          [
+            149.194765,
+            -33.800285
+          ],
+          [
+            149.193682,
+            -33.799442
+          ],
+          [
+            149.192667,
+            -33.799786
+          ],
+          [
+            149.192725,
+            -33.801126
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Pennsylvania State Forest, which the NSW planning map zones RU3 Forestry."
+      }
+    ],
+    "noBestHabitat": true
+  }
