@@ -1,33 +1,104 @@
 {
- "spotId": "bowmans-road",
- "options": [
-  {
-   "id": "track",
-   "label": "Bowmans Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.34918,
-     -33.043376
-    ],
-    [
-     151.35107,
-     -33.04131
-    ],
-    [
-     151.333677,
-     -33.036063
-    ],
-    [
-     151.332148,
-     -33.036137
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "bowmans-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Bowmans Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.34918,
+          -33.043376
+        ],
+        [
+          151.35107,
+          -33.04131
+        ],
+        [
+          151.333677,
+          -33.036063
+        ],
+        [
+          151.332148,
+          -33.036137
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Bowmans Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.5 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.34918,
+          -33.04338
+        ],
+        [
+          151.35093,
+          -33.04218
+        ],
+        [
+          151.35005,
+          -33.03989
+        ],
+        [
+          151.34888,
+          -33.03757
+        ],
+        [
+          151.34537,
+          -33.03686
+        ],
+        [
+          151.342075,
+          -33.036435
+        ],
+        [
+          151.339201,
+          -33.036022
+        ],
+        [
+          151.336434,
+          -33.036176
+        ],
+        [
+          151.333916,
+          -33.036051
+        ],
+        [
+          151.330562,
+          -33.035032
+        ],
+        [
+          151.328996,
+          -33.03311
+        ],
+        [
+          151.326957,
+          -33.031634
+        ],
+        [
+          151.324919,
+          -33.030125
+        ],
+        [
+          151.323424,
+          -33.028263
+        ],
+        [
+          151.321168,
+          -33.025722
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

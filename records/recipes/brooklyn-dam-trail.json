@@ -1,45 +1,128 @@
 {
-    "spotId": "brooklyn-dam-trail",
-    "options": [
-      {
-        "id": "track",
-        "label": "Brooklyn Dam Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "From Brooklyn Road up the Brooklyn Dam Trail through sandstone woodland to the old dam, then back the same way.",
-        "waypoints": [
-          [
-            151.22451,
-            -33.54811
-          ],
-          [
-            151.2211,
-            -33.54911
-          ],
-          [
-            151.21762,
-            -33.55116
-          ],
-          [
-            151.21349,
-            -33.55148
-          ],
-          [
-            151.2108,
-            -33.55297
-          ],
-          [
-            151.20862,
-            -33.55516
-          ],
-          [
-            151.20674,
-            -33.55527
-          ]
+  "spotId": "brooklyn-dam-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Brooklyn Dam Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "From Brooklyn Road up the Brooklyn Dam Trail through sandstone woodland to the old dam, then back the same way.",
+      "waypoints": [
+        [
+          151.22451,
+          -33.54811
         ],
-        "return": "same-way",
-        "source": "osm"
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.2211,
+          -33.54911
+        ],
+        [
+          151.21762,
+          -33.55116
+        ],
+        [
+          151.21349,
+          -33.55148
+        ],
+        [
+          151.2108,
+          -33.55297
+        ],
+        [
+          151.20862,
+          -33.55516
+        ],
+        [
+          151.20674,
+          -33.55527
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Brooklyn Dam Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.22451,
+          -33.54811
+        ],
+        [
+          151.22325,
+          -33.54879
+        ],
+        [
+          151.2211,
+          -33.54911
+        ],
+        [
+          151.21903,
+          -33.55061
+        ],
+        [
+          151.21654,
+          -33.55109
+        ],
+        [
+          151.21445,
+          -33.55157
+        ],
+        [
+          151.211818,
+          -33.552026
+        ],
+        [
+          151.210156,
+          -33.55241
+        ],
+        [
+          151.210535,
+          -33.553815
+        ],
+        [
+          151.209463,
+          -33.555027
+        ],
+        [
+          151.208283,
+          -33.555959
+        ],
+        [
+          151.20675,
+          -33.557292
+        ],
+        [
+          151.205857,
+          -33.556748
+        ],
+        [
+          151.207135,
+          -33.555337
+        ],
+        [
+          151.2069,
+          -33.553513
+        ],
+        [
+          151.205747,
+          -33.551938
+        ],
+        [
+          151.204643,
+          -33.551267
+        ],
+        [
+          151.203603,
+          -33.552573
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
+}

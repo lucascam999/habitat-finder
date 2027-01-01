@@ -1,57 +1,132 @@
 {
- "spotId": "eastern-commission-trail",
- "options": [
-  {
-   "id": "track",
-   "label": "Eastern Commission Trail",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through heath, dry forest and wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.144363,
-     -33.386521
-    ],
-    [
-     151.142837,
-     -33.386966
-    ],
-    [
-     151.141008,
-     -33.386719
-    ],
-    [
-     151.139587,
-     -33.386536
-    ],
-    [
-     151.138052,
-     -33.385761
-    ],
-    [
-     151.137049,
-     -33.386648
-    ],
-    [
-     151.135805,
-     -33.38727
-    ],
-    [
-     151.132543,
-     -33.386867
-    ],
-    [
-     151.129517,
-     -33.390343
-    ],
-    [
-     151.121825,
-     -33.391969
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "eastern-commission-trail",
+  "options": [
+    {
+      "id": "track",
+      "label": "Eastern Commission Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through heath, dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.144363,
+          -33.386521
+        ],
+        [
+          151.142837,
+          -33.386966
+        ],
+        [
+          151.141008,
+          -33.386719
+        ],
+        [
+          151.139587,
+          -33.386536
+        ],
+        [
+          151.138052,
+          -33.385761
+        ],
+        [
+          151.137049,
+          -33.386648
+        ],
+        [
+          151.135805,
+          -33.38727
+        ],
+        [
+          151.132543,
+          -33.386867
+        ],
+        [
+          151.129517,
+          -33.390343
+        ],
+        [
+          151.121825,
+          -33.391969
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Eastern Commission Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.14436,
+          -33.38652
+        ],
+        [
+          151.14138,
+          -33.38672
+        ],
+        [
+          151.1391,
+          -33.38631
+        ],
+        [
+          151.13723,
+          -33.3864
+        ],
+        [
+          151.13558,
+          -33.38721
+        ],
+        [
+          151.133165,
+          -33.386684
+        ],
+        [
+          151.131518,
+          -33.388193
+        ],
+        [
+          151.130086,
+          -33.389806
+        ],
+        [
+          151.128064,
+          -33.391122
+        ],
+        [
+          151.125484,
+          -33.391803
+        ],
+        [
+          151.122801,
+          -33.391902
+        ],
+        [
+          151.119894,
+          -33.391602
+        ],
+        [
+          151.118537,
+          -33.392551
+        ],
+        [
+          151.115978,
+          -33.392515
+        ],
+        [
+          151.113644,
+          -33.392394
+        ],
+        [
+          151.112019,
+          -33.392524
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

@@ -1,0 +1,102 @@
+{
+  "spotId": "redbank-rd",
+  "options": [
+    {
+      "id": "track",
+      "label": "Redbank Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.482214,
+          -32.972056
+        ],
+        [
+          151.481959,
+          -32.970977
+        ],
+        [
+          151.469822,
+          -32.972899
+        ],
+        [
+          151.468374,
+          -32.97515
+        ],
+        [
+          151.46831,
+          -32.97628
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Awaba State Forest, which the NSW planning map zones RU3 Forestry."
+    },
+    {
+      "id": "further",
+      "label": "Further along Redbank Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 0.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.48221,
+          -32.97206
+        ],
+        [
+          151.48196,
+          -32.97098
+        ],
+        [
+          151.47997,
+          -32.96929
+        ],
+        [
+          151.47766,
+          -32.96946
+        ],
+        [
+          151.47532,
+          -32.97021
+        ],
+        [
+          151.473431,
+          -32.971241
+        ],
+        [
+          151.470724,
+          -32.972079
+        ],
+        [
+          151.469048,
+          -32.974157
+        ],
+        [
+          151.467872,
+          -32.975697
+        ],
+        [
+          151.469932,
+          -32.976708
+        ],
+        [
+          151.472046,
+          -32.977583
+        ],
+        [
+          151.47354,
+          -32.976599
+        ],
+        [
+          151.473595,
+          -32.975851
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The track is in Awaba State Forest, which the NSW planning map zones RU3 Forestry."
+    }
+  ],
+  "noBestHabitat": true
+}

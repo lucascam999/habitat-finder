@@ -1,66 +1,142 @@
 {
-    "spotId": "bulara-st-track-duffys-forest",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Bulara Street",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest, then back the same way.",
-        "waypoints": [
-          [
-            151.190484,
-            -33.666125
-          ],
-          [
-            151.191548,
-            -33.665356
-          ],
-          [
-            151.192964,
-            -33.664758
-          ],
-          [
-            151.193969,
-            -33.664013
-          ],
-          [
-            151.198907,
-            -33.662608
-          ],
-          [
-            151.199766,
-            -33.661522
-          ],
-          [
-            151.2001,
-            -33.660726
-          ],
-          [
-            151.201355,
-            -33.65848
-          ],
-          [
-            151.201668,
-            -33.656029
-          ],
-          [
-            151.202397,
-            -33.653445
-          ],
-          [
-            151.202689,
-            -33.65231
-          ],
-          [
-            151.203365,
-            -33.651043
-          ]
+  "spotId": "bulara-st-track-duffys-forest",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Bulara Street",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          151.190484,
+          -33.666125
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.191548,
+          -33.665356
+        ],
+        [
+          151.192964,
+          -33.664758
+        ],
+        [
+          151.193969,
+          -33.664013
+        ],
+        [
+          151.198907,
+          -33.662608
+        ],
+        [
+          151.199766,
+          -33.661522
+        ],
+        [
+          151.2001,
+          -33.660726
+        ],
+        [
+          151.201355,
+          -33.65848
+        ],
+        [
+          151.201668,
+          -33.656029
+        ],
+        [
+          151.202397,
+          -33.653445
+        ],
+        [
+          151.202689,
+          -33.65231
+        ],
+        [
+          151.203365,
+          -33.651043
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Perimeter Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.9 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.19048,
+          -33.66613
+        ],
+        [
+          151.19254,
+          -33.66502
+        ],
+        [
+          151.19409,
+          -33.66394
+        ],
+        [
+          151.19755,
+          -33.66208
+        ],
+        [
+          151.19914,
+          -33.66244
+        ],
+        [
+          151.19996,
+          -33.66142
+        ],
+        [
+          151.201646,
+          -33.660021
+        ],
+        [
+          151.201979,
+          -33.658603
+        ],
+        [
+          151.202527,
+          -33.656782
+        ],
+        [
+          151.201564,
+          -33.65564
+        ],
+        [
+          151.199613,
+          -33.655996
+        ],
+        [
+          151.198926,
+          -33.657623
+        ],
+        [
+          151.199251,
+          -33.659207
+        ],
+        [
+          151.1973,
+          -33.659558
+        ],
+        [
+          151.195006,
+          -33.659405
+        ],
+        [
+          151.193754,
+          -33.659574
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as Crown land and road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

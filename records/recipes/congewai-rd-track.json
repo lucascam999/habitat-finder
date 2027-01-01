@@ -1,0 +1,134 @@
+{
+  "spotId": "congewai-rd-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Congewai Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.3506,
+          -32.99337
+        ],
+        [
+          151.35248,
+          -32.99307
+        ],
+        [
+          151.35374,
+          -32.99187
+        ],
+        [
+          151.35595,
+          -32.99161
+        ],
+        [
+          151.35773,
+          -32.99061
+        ],
+        [
+          151.35961,
+          -32.99008
+        ],
+        [
+          151.3615,
+          -32.98928
+        ],
+        [
+          151.36333,
+          -32.98851
+        ],
+        [
+          151.36518,
+          -32.98791
+        ],
+        [
+          151.36924,
+          -32.98722
+        ],
+        [
+          151.37365,
+          -32.98758
+        ],
+        [
+          151.3744,
+          -32.98753
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along the track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.35059,
+          -32.99337
+        ],
+        [
+          151.35335,
+          -32.99211
+        ],
+        [
+          151.35595,
+          -32.99161
+        ],
+        [
+          151.35815,
+          -32.9906
+        ],
+        [
+          151.360744,
+          -32.989611
+        ],
+        [
+          151.363328,
+          -32.988505
+        ],
+        [
+          151.366253,
+          -32.987275
+        ],
+        [
+          151.369242,
+          -32.98722
+        ],
+        [
+          151.372896,
+          -32.98774
+        ],
+        [
+          151.375529,
+          -32.987612
+        ],
+        [
+          151.377999,
+          -32.986765
+        ],
+        [
+          151.377488,
+          -32.984642
+        ],
+        [
+          151.376422,
+          -32.982847
+        ],
+        [
+          151.375475,
+          -32.981799
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as Crown land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

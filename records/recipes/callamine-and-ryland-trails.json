@@ -1,66 +1,154 @@
 {
-    "spotId": "callamine-and-ryland-trails",
-    "options": [
-      {
-        "id": "track",
-        "label": "Callamine Trail and Ryland Trail",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through dry forest and heath, then back the same way.",
-        "waypoints": [
-          [
-            151.212483,
-            -33.700592
-          ],
-          [
-            151.209918,
-            -33.701727
-          ],
-          [
-            151.208501,
-            -33.702151
-          ],
-          [
-            151.207028,
-            -33.702211
-          ],
-          [
-            151.203749,
-            -33.699272
-          ],
-          [
-            151.202594,
-            -33.698764
-          ],
-          [
-            151.199572,
-            -33.697595
-          ],
-          [
-            151.198658,
-            -33.696755
-          ],
-          [
-            151.197775,
-            -33.695785
-          ],
-          [
-            151.194915,
-            -33.694702
-          ],
-          [
-            151.193236,
-            -33.694412
-          ],
-          [
-            151.191785,
-            -33.694401
-          ]
+  "spotId": "callamine-and-ryland-trails",
+  "options": [
+    {
+      "id": "track",
+      "label": "Callamine Trail and Ryland Trail",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          151.212483,
+          -33.700592
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.209918,
+          -33.701727
+        ],
+        [
+          151.208501,
+          -33.702151
+        ],
+        [
+          151.207028,
+          -33.702211
+        ],
+        [
+          151.203749,
+          -33.699272
+        ],
+        [
+          151.202594,
+          -33.698764
+        ],
+        [
+          151.199572,
+          -33.697595
+        ],
+        [
+          151.198658,
+          -33.696755
+        ],
+        [
+          151.197775,
+          -33.695785
+        ],
+        [
+          151.194915,
+          -33.694702
+        ],
+        [
+          151.193236,
+          -33.694412
+        ],
+        [
+          151.191785,
+          -33.694401
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Sandy Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.2 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.21248,
+          -33.70059
+        ],
+        [
+          151.20992,
+          -33.70173
+        ],
+        [
+          151.20734,
+          -33.70195
+        ],
+        [
+          151.20564,
+          -33.70104
+        ],
+        [
+          151.20388,
+          -33.69964
+        ],
+        [
+          151.20227,
+          -33.69862
+        ],
+        [
+          151.200193,
+          -33.697921
+        ],
+        [
+          151.198658,
+          -33.696755
+        ],
+        [
+          151.199264,
+          -33.695178
+        ],
+        [
+          151.199001,
+          -33.693294
+        ],
+        [
+          151.197852,
+          -33.691793
+        ],
+        [
+          151.19734,
+          -33.690243
+        ],
+        [
+          151.198437,
+          -33.688854
+        ],
+        [
+          151.197505,
+          -33.687845
+        ],
+        [
+          151.197765,
+          -33.686279
+        ],
+        [
+          151.199795,
+          -33.685632
+        ],
+        [
+          151.201675,
+          -33.684725
+        ],
+        [
+          151.203194,
+          -33.683287
+        ],
+        [
+          151.203872,
+          -33.682239
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+    }
+  ],
+  "noBestHabitat": true
+}

@@ -1,0 +1,30 @@
+{
+    "spotId": "the-greenway-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "The Greenway Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            151.5861,
+            -32.99112
+          ],
+          [
+            151.58604,
+            -32.99271
+          ],
+          [
+            151.58546,
+            -32.99378
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW Crown land map shows this ground as Crown land."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,50 +1,134 @@
 {
-    "spotId": "kings-road",
-    "options": [
-      {
-        "id": "track",
-        "label": "Kings Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.430912,
-            -33.076484
-          ],
-          [
-            151.429912,
-            -33.077503
-          ],
-          [
-            151.427294,
-            -33.078584
-          ],
-          [
-            151.424376,
-            -33.079861
-          ],
-          [
-            151.418628,
-            -33.08203
-          ],
-          [
-            151.415734,
-            -33.08284
-          ],
-          [
-            151.412125,
-            -33.081793
-          ],
-          [
-            151.413207,
-            -33.079408
-          ]
+  "spotId": "kings-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Kings Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.430912,
+          -33.076484
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.429912,
+          -33.077503
+        ],
+        [
+          151.427294,
+          -33.078584
+        ],
+        [
+          151.424376,
+          -33.079861
+        ],
+        [
+          151.418628,
+          -33.08203
+        ],
+        [
+          151.415734,
+          -33.08284
+        ],
+        [
+          151.412125,
+          -33.081793
+        ],
+        [
+          151.413207,
+          -33.079408
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    },
+    {
+      "id": "further",
+      "label": "Further along Cut Rock Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 2.3 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.43091,
+          -33.07648
+        ],
+        [
+          151.42927,
+          -33.07782
+        ],
+        [
+          151.42698,
+          -33.07884
+        ],
+        [
+          151.42272,
+          -33.08047
+        ],
+        [
+          151.4206,
+          -33.08088
+        ],
+        [
+          151.41863,
+          -33.08203
+        ],
+        [
+          151.4177,
+          -33.08241
+        ],
+        [
+          151.415331,
+          -33.082911
+        ],
+        [
+          151.413193,
+          -33.083112
+        ],
+        [
+          151.41008,
+          -33.082771
+        ],
+        [
+          151.407549,
+          -33.082982
+        ],
+        [
+          151.405434,
+          -33.084308
+        ],
+        [
+          151.402763,
+          -33.084856
+        ],
+        [
+          151.40111,
+          -33.083715
+        ],
+        [
+          151.400829,
+          -33.08531
+        ],
+        [
+          151.399394,
+          -33.086906
+        ],
+        [
+          151.397066,
+          -33.086142
+        ],
+        [
+          151.39485,
+          -33.086839
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "NSW government maps show this ground as road reserve, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}

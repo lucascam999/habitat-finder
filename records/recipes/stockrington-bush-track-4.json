@@ -1,0 +1,34 @@
+{
+    "spotId": "stockrington-bush-track-4",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off George Booth Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.54854,
+            -32.86447
+          ],
+          [
+            151.54805,
+            -32.86296
+          ],
+          [
+            151.54815,
+            -32.86128
+          ],
+          [
+            151.54792,
+            -32.86017
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The NSW planning map zones this ground SP2, public infrastructure land."
+      }
+    ],
+    "noBestHabitat": true
+  }

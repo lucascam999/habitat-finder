@@ -1,61 +1,116 @@
 {
- "spotId": "maculata-road-jilliby",
- "options": [
-  {
-   "id": "track",
-   "label": "Maculata Road",
-   "mode": "walk",
-   "pick": "main",
-   "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
-   "waypoints": [
-    [
-     151.367596,
-     -33.213731
-    ],
-    [
-     151.368038,
-     -33.212447
-    ],
-    [
-     151.367182,
-     -33.211176
-    ],
-    [
-     151.36085,
-     -33.211431
-    ],
-    [
-     151.359697,
-     -33.212319
-    ],
-    [
-     151.359151,
-     -33.213344
-    ],
-    [
-     151.359024,
-     -33.214724
-    ],
-    [
-     151.358932,
-     -33.216139
-    ],
-    [
-     151.358614,
-     -33.218194
-    ],
-    [
-     151.357672,
-     -33.217596
-    ],
-    [
-     151.355605,
-     -33.215002
-    ]
-   ],
-   "return": "same-way",
-   "source": "osm"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "maculata-road-jilliby",
+  "options": [
+    {
+      "id": "track",
+      "label": "Maculata Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.367596,
+          -33.213731
+        ],
+        [
+          151.368038,
+          -33.212447
+        ],
+        [
+          151.367182,
+          -33.211176
+        ],
+        [
+          151.36085,
+          -33.211431
+        ],
+        [
+          151.359697,
+          -33.212319
+        ],
+        [
+          151.359151,
+          -33.213344
+        ],
+        [
+          151.359024,
+          -33.214724
+        ],
+        [
+          151.358932,
+          -33.216139
+        ],
+        [
+          151.358614,
+          -33.218194
+        ],
+        [
+          151.357672,
+          -33.217596
+        ],
+        [
+          151.355605,
+          -33.215002
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm"
+    },
+    {
+      "id": "further",
+      "label": "Further along Maculata Road",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.0 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.3676,
+          -33.21373
+        ],
+        [
+          151.36759,
+          -33.21162
+        ],
+        [
+          151.36285,
+          -33.21103
+        ],
+        [
+          151.3597,
+          -33.21232
+        ],
+        [
+          151.35895,
+          -33.21453
+        ],
+        [
+          151.35953,
+          -33.21568
+        ],
+        [
+          151.358918,
+          -33.218235
+        ],
+        [
+          151.360078,
+          -33.219695
+        ],
+        [
+          151.362704,
+          -33.221157
+        ],
+        [
+          151.365295,
+          -33.223159
+        ],
+        [
+          151.365926,
+          -33.224662
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

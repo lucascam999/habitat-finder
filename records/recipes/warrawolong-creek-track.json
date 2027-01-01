@@ -1,66 +1,150 @@
 {
-    "spotId": "warrawolong-creek-track",
-    "options": [
-      {
-        "id": "track",
-        "label": "Trail off Murrays Forest Road",
-        "mode": "walk",
-        "pick": "main",
-        "summary": "Out along the trail through wet forest, then back the same way.",
-        "waypoints": [
-          [
-            151.260808,
-            -33.056287
-          ],
-          [
-            151.260674,
-            -33.053732
-          ],
-          [
-            151.258169,
-            -33.050724
-          ],
-          [
-            151.25642,
-            -33.048734
-          ],
-          [
-            151.256077,
-            -33.051342
-          ],
-          [
-            151.25524,
-            -33.050407
-          ],
-          [
-            151.252805,
-            -33.051459
-          ],
-          [
-            151.25156,
-            -33.050901
-          ],
-          [
-            151.250595,
-            -33.049858
-          ],
-          [
-            151.250407,
-            -33.04834
-          ],
-          [
-            151.251118,
-            -33.04763
-          ],
-          [
-            151.252695,
-            -33.047468
-          ]
+  "spotId": "warrawolong-creek-track",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Murrays Forest Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.260808,
+          -33.056287
         ],
-        "return": "same-way",
-        "source": "osm",
-        "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
-      }
-    ],
-    "noBestHabitat": true
-  }
+        [
+          151.260674,
+          -33.053732
+        ],
+        [
+          151.258169,
+          -33.050724
+        ],
+        [
+          151.25642,
+          -33.048734
+        ],
+        [
+          151.256077,
+          -33.051342
+        ],
+        [
+          151.25524,
+          -33.050407
+        ],
+        [
+          151.252805,
+          -33.051459
+        ],
+        [
+          151.25156,
+          -33.050901
+        ],
+        [
+          151.250595,
+          -33.049858
+        ],
+        [
+          151.250407,
+          -33.04834
+        ],
+        [
+          151.251118,
+          -33.04763
+        ],
+        [
+          151.252695,
+          -33.047468
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    },
+    {
+      "id": "further",
+      "label": "Further along Koala Trail",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.7 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.26081,
+          -33.05629
+        ],
+        [
+          151.26103,
+          -33.05413
+        ],
+        [
+          151.25925,
+          -33.05194
+        ],
+        [
+          151.25659,
+          -33.04865
+        ],
+        [
+          151.25655,
+          -33.05034
+        ],
+        [
+          151.25548,
+          -33.05064
+        ],
+        [
+          151.253813,
+          -33.051342
+        ],
+        [
+          151.25156,
+          -33.050901
+        ],
+        [
+          151.250293,
+          -33.049244
+        ],
+        [
+          151.248994,
+          -33.047882
+        ],
+        [
+          151.247417,
+          -33.046578
+        ],
+        [
+          151.247224,
+          -33.044995
+        ],
+        [
+          151.247631,
+          -33.042837
+        ],
+        [
+          151.246097,
+          -33.041353
+        ],
+        [
+          151.244509,
+          -33.040157
+        ],
+        [
+          151.243705,
+          -33.038097
+        ],
+        [
+          151.244091,
+          -33.036339
+        ],
+        [
+          151.243683,
+          -33.035597
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way",
+      "allowOffBushland": "The NSW planning map zones this ground RU3, State Forest land."
+    }
+  ],
+  "noBestHabitat": true
+}

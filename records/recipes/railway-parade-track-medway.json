@@ -1,0 +1,42 @@
+{
+  "spotId": "railway-parade-track-medway",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Railway Parade",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest, then back the same way.",
+      "waypoints": [
+        [
+          150.26523,
+          -34.49006
+        ],
+        [
+          150.26714,
+          -34.49077
+        ],
+        [
+          150.26889,
+          -34.49151
+        ],
+        [
+          150.26866,
+          -34.49252
+        ],
+        [
+          150.26692,
+          -34.49326
+        ],
+        [
+          150.26676,
+          -34.49355
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The NSW planning map zones this ground C2, conservation land."
+    }
+  ],
+  "noBestHabitat": true
+}

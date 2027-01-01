@@ -1,49 +1,136 @@
 {
- "spotId": "karloo-track-heathcote",
- "options": [
-  {
-   "id": "track",
-   "label": "Karloo Track",
-   "mode": "walk",
-   "pick": "main",
-   "source": "osm",
-   "summary": "From Wilson Parade along the ridge and down towards Karloo Pool on Kangaroo Creek, and back.",
-   "waypoints": [
-    [
-     151.00816,
-     -34.08874
-    ],
-    [
-     151.0127,
-     -34.0901
-    ],
-    [
-     151.014677,
-     -34.093092
-    ],
-    [
-     151.017885,
-     -34.093165
-    ],
-    [
-     151.021234,
-     -34.093397
-    ],
-    [
-     151.024548,
-     -34.093127
-    ],
-    [
-     151.027515,
-     -34.092041
-    ],
-    [
-     151.02896,
-     -34.09179
-    ]
-   ],
-   "return": "same-way"
-  }
- ],
- "noBestHabitat": true
+  "spotId": "karloo-track-heathcote",
+  "options": [
+    {
+      "id": "track",
+      "label": "Karloo Track",
+      "mode": "walk",
+      "pick": "main",
+      "source": "osm",
+      "summary": "From Wilson Parade along the ridge and down towards Karloo Pool on Kangaroo Creek, and back.",
+      "waypoints": [
+        [
+          151.00816,
+          -34.08874
+        ],
+        [
+          151.0127,
+          -34.0901
+        ],
+        [
+          151.014677,
+          -34.093092
+        ],
+        [
+          151.017885,
+          -34.093165
+        ],
+        [
+          151.021234,
+          -34.093397
+        ],
+        [
+          151.024548,
+          -34.093127
+        ],
+        [
+          151.027515,
+          -34.092041
+        ],
+        [
+          151.02896,
+          -34.09179
+        ]
+      ],
+      "return": "same-way"
+    },
+    {
+      "id": "further",
+      "label": "Further along Karloo Track",
+      "mode": "walk",
+      "pick": "long",
+      "summary": "Along the main walk, then 1.4 km more of the same bush past where it turns, and back the same way.",
+      "waypoints": [
+        [
+          151.00816,
+          -34.08873
+        ],
+        [
+          151.00981,
+          -34.0885
+        ],
+        [
+          151.01222,
+          -34.08915
+        ],
+        [
+          151.01365,
+          -34.09105
+        ],
+        [
+          151.01401,
+          -34.09279
+        ],
+        [
+          151.01604,
+          -34.09331
+        ],
+        [
+          151.018926,
+          -34.093198
+        ],
+        [
+          151.021054,
+          -34.093333
+        ],
+        [
+          151.023329,
+          -34.093525
+        ],
+        [
+          151.025518,
+          -34.092885
+        ],
+        [
+          151.027515,
+          -34.092041
+        ],
+        [
+          151.029662,
+          -34.091999
+        ],
+        [
+          151.029449,
+          -34.093639
+        ],
+        [
+          151.029028,
+          -34.095163
+        ],
+        [
+          151.029651,
+          -34.096848
+        ],
+        [
+          151.030616,
+          -34.098493
+        ],
+        [
+          151.031445,
+          -34.100131
+        ],
+        [
+          151.032015,
+          -34.101898
+        ],
+        [
+          151.032461,
+          -34.102523
+        ]
+      ],
+      "source": "osm",
+      "return": "same-way"
+    }
+  ],
+  "noBestHabitat": true
 }

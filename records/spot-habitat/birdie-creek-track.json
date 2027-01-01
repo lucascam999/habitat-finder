@@ -1,1 +1,283 @@
-{"id":"birdie-creek-track","checked":"2026-12-31","options":[{"id":"track","sig":"f3ae52ef868c","freshM":2121,"tidalM":0,"builtPct":2,"creeks":[{"name":"Birdie","fresh":true,"tidal":false,"builtPct":2,"clearedPct":1}],"headwaters":{"near":12,"nearClean":12,"wide":41,"wideClean":40},"habitatNear":{"wet-forest-gully":15,"woodland-ridge":50,"heath-rock":21,"wetland-creek":8},"sandstonePct":0,"burntPct":3,"freshNearPct":90,"freshWidePct":100,"trailWater":{"near":27,"nearAny":27,"wide":99,"wideAny":99,"nearAll":27,"wideAll":99,"gully":2},"trailLand":{"ridge":17,"valley":0,"rockFace":0,"sunny":4,"flat":65,"cellM":5},"pollution":{"sources":[],"smallHit":0},"fire":{"parkPct":100,"fires":[{"season":"2022-23","type":"planned","pct":3,"source":["npws"]},{"season":"2001-02","type":"wildfire","pct":97,"source":["npws","rfs"]},{"season":"1991-92","type":"wildfire","pct":100,"source":["npws","rfs"]},{"season":"1989-90","type":"wildfire","pct":36,"source":["npws","rfs"]},{"season":"1982-83","type":"wildfire","pct":100,"source":["npws","rfs"]},{"season":"1980-81","type":"wildfire","pct":3,"source":["npws","rfs"]}],"lastSeason":"2001-02","lastPct":97,"lastType":"wildfire","seasons10":0,"seasons20":0,"seasons30":1},"bushCover":{"m500":86,"m1000":69,"m2000":52,"natural3000":84,"joined3000":83},"bushBeside":{"m30":88,"m100":94,"condition":false}}],"ground":{"sandstonePct":76,"rockPct":0,"sandPct":23,"clayPct":1,"units":["Munmorah Conglomerate","Coastal deposits- bedrock-mantling dune facies"]},"reviewed":[{"issue":"no-records","item":"water-dragon","reason":"59 Atlas of Living Australia records since 1980 in the 20 km square around the spot (31 Dec 2026). Few people search here.","date":"2026-12-31"}]}
+{
+  "id": "birdie-creek-track",
+  "checked": "2027-01-01",
+  "options": [
+    {
+      "id": "track",
+      "sig": "f3ae52ef868c",
+      "freshM": 2121,
+      "tidalM": 0,
+      "builtPct": 2,
+      "creeks": [
+        {
+          "name": "Birdie",
+          "fresh": true,
+          "tidal": false,
+          "builtPct": 2,
+          "clearedPct": 1
+        }
+      ],
+      "headwaters": {
+        "near": 12,
+        "nearClean": 12,
+        "wide": 41,
+        "wideClean": 40
+      },
+      "habitatNear": {
+        "wet-forest-gully": 15,
+        "woodland-ridge": 50,
+        "heath-rock": 21,
+        "wetland-creek": 8
+      },
+      "sandstonePct": 0,
+      "burntPct": 3,
+      "freshNearPct": 90,
+      "freshWidePct": 100,
+      "trailWater": {
+        "near": 27,
+        "nearAny": 27,
+        "wide": 99,
+        "wideAny": 99,
+        "nearAll": 27,
+        "wideAll": 99,
+        "gully": 2
+      },
+      "trailLand": {
+        "ridge": 18,
+        "valley": 0,
+        "rockFace": 0,
+        "sunny": 5,
+        "flat": 69,
+        "cellM": 5
+      },
+      "pollution": {
+        "sources": [],
+        "smallHit": 0
+      },
+      "fire": {
+        "parkPct": 100,
+        "fires": [
+          {
+            "season": "2022-23",
+            "type": "planned",
+            "pct": 3,
+            "source": [
+              "npws"
+            ]
+          },
+          {
+            "season": "2001-02",
+            "type": "wildfire",
+            "pct": 97,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1991-92",
+            "type": "wildfire",
+            "pct": 100,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1989-90",
+            "type": "wildfire",
+            "pct": 36,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1982-83",
+            "type": "wildfire",
+            "pct": 100,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1980-81",
+            "type": "wildfire",
+            "pct": 3,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          }
+        ],
+        "lastSeason": "2001-02",
+        "lastPct": 97,
+        "lastType": "wildfire",
+        "seasons10": 0,
+        "seasons20": 0,
+        "seasons30": 1
+      },
+      "bushCover": {
+        "m500": 86,
+        "m1000": 69,
+        "m2000": 52,
+        "natural3000": 84,
+        "joined3000": 83
+      },
+      "bushBeside": {
+        "m30": 88,
+        "m100": 94,
+        "condition": false
+      }
+    },
+    {
+      "id": "further",
+      "sig": "ae00c5ecc4c1",
+      "freshM": 2466,
+      "tidalM": 0,
+      "builtPct": 2,
+      "creeks": [
+        {
+          "name": "Birdie",
+          "fresh": true,
+          "tidal": false,
+          "builtPct": 2,
+          "clearedPct": 1
+        }
+      ],
+      "headwaters": {
+        "near": 13,
+        "nearClean": 12,
+        "wide": 48,
+        "wideClean": 43
+      },
+      "habitatNear": {
+        "wet-forest-gully": 12,
+        "woodland-ridge": 39,
+        "heath-rock": 31,
+        "wetland-creek": 7,
+        "grassy-woodland": 1
+      },
+      "sandstonePct": 0,
+      "burntPct": 21,
+      "freshNearPct": 77,
+      "freshWidePct": 100,
+      "trailWater": {
+        "near": 25,
+        "nearAny": 25,
+        "wide": 93,
+        "wideAny": 93,
+        "nearAll": 25,
+        "wideAll": 93,
+        "gully": 6
+      },
+      "trailLand": {
+        "ridge": 17,
+        "valley": 2,
+        "rockFace": 0,
+        "sunny": 18,
+        "flat": 60,
+        "cellM": 5
+      },
+      "pollution": {
+        "sources": [],
+        "smallHit": 0
+      },
+      "fire": {
+        "parkPct": 100,
+        "fires": [
+          {
+            "season": "2022-23",
+            "type": "planned",
+            "pct": 21,
+            "source": [
+              "npws"
+            ]
+          },
+          {
+            "season": "2001-02",
+            "type": "wildfire",
+            "pct": 74,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1991-92",
+            "type": "wildfire",
+            "pct": 93,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1989-90",
+            "type": "wildfire",
+            "pct": 28,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1982-83",
+            "type": "wildfire",
+            "pct": 95,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          },
+          {
+            "season": "1980-81",
+            "type": "wildfire",
+            "pct": 23,
+            "source": [
+              "npws",
+              "rfs"
+            ]
+          }
+        ],
+        "lastSeason": "2022-23",
+        "lastPct": 21,
+        "lastType": "planned",
+        "seasons10": 1,
+        "seasons20": 1,
+        "seasons30": 2
+      },
+      "bushCover": {
+        "m500": 81,
+        "m1000": 69,
+        "m2000": 52,
+        "natural3000": 82,
+        "joined3000": 81
+      },
+      "bushBeside": {
+        "m30": 83,
+        "m100": 90,
+        "condition": false
+      }
+    }
+  ],
+  "ground": {
+    "sandstonePct": 64,
+    "rockPct": 0,
+    "sandPct": 35,
+    "clayPct": 1,
+    "units": [
+      "Munmorah Conglomerate",
+      "Coastal deposits- bedrock-mantling dune facies"
+    ]
+  },
+  "reviewed": [
+    {
+      "issue": "no-records",
+      "item": "water-dragon",
+      "reason": "59 Atlas of Living Australia records since 1980 in the 20 km square around the spot (31 Dec 2026). Few people search here.",
+      "date": "2026-12-31"
+    }
+  ]
+}

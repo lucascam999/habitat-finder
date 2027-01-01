@@ -1,0 +1,31 @@
+{
+  "id": "tugalong-rd-track-canyonleigh",
+  "asOf": "2027-01-01",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "diamond-python",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.39&lng=150.144&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

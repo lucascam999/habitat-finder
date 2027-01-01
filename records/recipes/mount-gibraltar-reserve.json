@@ -1,0 +1,30 @@
+{
+  "spotId": "mount-gibraltar-reserve",
+  "options": [
+    {
+      "id": "track",
+      "label": "Trail off Oxley Drive",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest and heath, then back the same way.",
+      "waypoints": [
+        [
+          150.430643,
+          -34.466739
+        ],
+        [
+          150.43036,
+          -34.46813
+        ],
+        [
+          150.43013,
+          -34.46897
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "NSW government maps show this ground as conservation land, with no private lot on the line."
+    }
+  ],
+  "noBestHabitat": true
+}
