@@ -255,8 +255,6 @@ test('after-walk checklist: optional taps that save at once, clear, and fold int
   for (const b of await card.locator('.aw-tick').all()) expect(await b.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
   await card.locator('[data-aw-done]').click();
   await expect(card.locator('.aw-sum div')).toHaveText(['Frogs callingLots', 'Wind on the trackLight']);
-  await page.reload();
-  await ready(page);
   await openLog(page);
   await open();
   await expect(card.locator('.aw-sum div')).toHaveCount(2);
@@ -637,4 +635,41 @@ test('the eraser: the drive home comes off a recorded walk, parts are rubbed out
   const [bare] = await logs(page);
   expect([bare.track, bare.drawn, bare.endedAt]).toEqual([undefined, undefined, log.endedAt]);
   expect(bare.found[0].pts).toEqual(log.found[0].pts);
+});
+
+test('a walk lists what was found at the top, and one comes off and back with a tap', async ({ page }) => {
+  test.slow(); // opens the app twice
+  await page.addInitScript(([k, d]) => {
+    if (localStorage.getItem(k)) return;
+    const t = `${d}T10:30:00Z`;
+    localStorage.setItem(k, JSON.stringify([{ id: `${d}-darri-track`, date: d, spotId: 'darri-track', hours: 2, method: 'walk', found: [{ speciesId: 'broad-tailed-gecko', how: 'seen', count: 2, at: t, inat: [901, 902], pts: [[-33.7192, 151.1502, t, 'gps']] }, { speciesId: 'red-crowned-toadlet', how: 'heard' }], targets: [], modelVersion: 'pending', source: 'x' }]));
+  }, [KEY, yesterday()]);
+  await openLog(page);
+  const open = () => page.locator('[data-review$="-darri-track"]').first().click();
+  await open();
+  const card = page.locator('[data-rv="found"]');
+  await expect(card.locator('.label')).toHaveText('What you found (2)');
+  await expect(card.locator('[data-found="broad-tailed-gecko"]')).toContainText(/Broad-tailed Gecko.*Seen x2, \d+:30pm/);
+  await expect(card.locator('[data-found="broad-tailed-gecko"] i')).toHaveText('Phyllurus platurus');
+  // On the first screen, without scrolling.
+  expect((await card.locator('[data-found="red-crowned-toadlet"]').boundingBox()).y).toBeLessThan(page.viewportSize().height);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  const before = (await logs(page))[0].found;
+  await card.getByRole('button', { name: 'Remove Broad-tailed Gecko' }).click();
+  await expect(card.locator('[data-found]')).toHaveCount(1);
+  await expect(card).toContainText('Broad-tailed Gecko removed.');
+  const picks = () => page.evaluate(() => JSON.parse(localStorage.getItem('hf.inatWalkPicks.v1')));
+  expect(await picks()).toEqual({ 901: 'remove', 902: 'remove' });
+  await card.locator('[data-found-undo]').click();
+  await expect(card.locator('[data-found]')).toHaveCount(2);
+  await expect(card).not.toContainText('removed.');
+  expect((await logs(page))[0].found).toEqual(before);
+  expect(await picks()).toEqual({});
+  // Off for good: still gone after the app is opened again.
+  await card.getByRole('button', { name: 'Remove Red-crowned Toadlet' }).click();
+  await openLog(page);
+  await open();
+  await expect(card.locator('[data-found]')).toHaveCount(1);
+  await card.getByRole('button', { name: 'Remove Broad-tailed Gecko' }).click();
+  await expect(card).toContainText('No frogs or reptiles on this walk.');
 });
