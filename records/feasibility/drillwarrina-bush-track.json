@@ -1,0 +1,45 @@
+{
+  "id": "drillwarrina-bush-track",
+  "checked": "2027-01-02",
+  "parkingToRoadM": 400,
+  "options": [
+    {
+      "id": "track",
+      "mode": "walk",
+      "sig": "523ddb517ef9",
+      "oneWayM": 2856,
+      "trackM": 2856,
+      "footpathM": 0,
+      "streetM": 0,
+      "busyM": 0,
+      "lockedRoadM": 0,
+      "unmappedM": 0,
+      "roads": {},
+      "parkingToStartM": 14,
+      "endToBusyRoadM": 1150,
+      "housesPct": 0,
+      "bushStartM": 0,
+      "noEntryM": 0,
+      "aboriginalPlace": "clear",
+      "unprovenM": 0,
+      "unprovenLots": []
+    }
+  ],
+  "gatesOnDrive": [],
+  "dirtOnDriveM": 5361,
+  "parkingUnproven": true,
+  "driveUnprovenM": 0,
+  "driveLots": [],
+  "reviewed": [
+    {
+      "issue": "parking",
+      "reason": "The last 1.5 km to the car is a dirt road inside a legal public road on the NSW Government land map (https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/6), checked at ten places along it.",
+      "date": "2027-01-02"
+    },
+    {
+      "issue": "land",
+      "reason": "The car stops inside the legal public road on the NSW Government land map (https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/6).",
+      "date": "2027-01-02"
+    }
+  ]
+}

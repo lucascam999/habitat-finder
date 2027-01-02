@@ -53,15 +53,15 @@ export function logId(date, spotId, taken = new Set()) {
   return `${base}-${n}`;
 }
 
-/** Short plain weather line from nightInputs() output. */
-export function weatherLine(w) {
+/** Short plain weather line from nightInputs() output, with no moon for a day walk. */
+export function weatherLine(w, day = false) {
   if (!w) return '';
   const parts = [];
   if (w.tempWindow !== null && w.tempWindow !== undefined) parts.push(`${Math.round(w.tempWindow)}°`);
   if (w.rhWindow !== null && w.rhWindow !== undefined) parts.push(`${Math.round(w.rhWindow)}% humidity`);
   if (w.rain24 !== null && w.rain24 !== undefined) parts.push(w.rain24 > 0 ? `${w.rain24} mm rain in 24 h` : 'dry 24 h');
   if (w.gustMax !== null && w.gustMax !== undefined) parts.push(`gusts ${Math.round(w.gustMax)} km/h`);
-  if (w.moonlight !== null && w.moonlight !== undefined) parts.push(`moonlight ${Math.round(w.moonlight * 100)}%`);
+  if (!day && w.moonlight !== null && w.moonlight !== undefined) parts.push(`moonlight ${Math.round(w.moonlight * 100)}%`);
   return parts.join(', ');
 }
 

@@ -560,6 +560,8 @@ test('a day walk shows nothing about the night, no match of 0 from gusts, and it
   await expect(page.locator('[data-rv="found"] .rv-finds')).not.toContainText('x2'); // two pins, one animal at each
   await expect(page.locator('[data-rv="notes"]')).toContainText('kept from before');
 
+  await expect(page.locator('[data-rv="weather"] > summary')).toContainText(/\d+°.*humidity, wind .*gusts 55 km\/h/);
+
   // Editing: what was found leads, day animals before night ones, and only a frog can be heard.
   await page.locator('[data-rv-edit]').click();
   await expect(page.locator('.lg-sp').first()).toContainText('Eastern Water Skink');

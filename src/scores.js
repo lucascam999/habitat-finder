@@ -292,6 +292,18 @@ export function createScorer(data, opts = {}) {
     return { likely: at(2), possible: at(1) };
   }
 
+  /**
+   * The shared forecast at a spot for a walk in the last day or so, on Sydney's
+   * clock like the web service's, or null. It is the average of three and read
+   * closer to real stations than one alone (docs/research/forecast-check.md).
+   */
+  async function recentForecast(spot, day) {
+    const s = await snapshot();
+    const om = s?.byKey[gridKey(spot.location.lat, spot.location.lng)];
+    const from = new Date(Date.parse(day) - 3 * 86400000).toISOString().slice(0, 10);
+    return om && om.hourly.time[0].slice(0, 10) <= from && om.hourly.time.at(-1).slice(0, 10) > day && om.daily.time.includes(day) ? om : null;
+  }
+
   /** What is forecast tonight across these spots, in plain lines (rough weather box). */
   function roughWeather(spots, group = 'snakes') {
     const gm = groupModels.get(group);
@@ -677,5 +689,5 @@ export function createScorer(data, opts = {}) {
 
   /** A spot's own best chance for a group table (frogs, snakes, day-lizard and so on) on its own best nights, null until fitted. */
   const bestChance = (spot, table) => scale.spotBest(region.get(spot.id), spot.id, table);
-  return { bushAt: (id) => bushAt(id), bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, wholeNight, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, suitedAt, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
+  return { recentForecast, bushAt: (id) => bushAt(id), bestChance, chanceTen, weatherBest, date, rows, unscored, profilesAt, status, whenAll, grow, resolved, setExclude, setPlace, setRating, recolour, scoreAll, values, backups, site, groupModels, profiles, calibration, nextDates, scoreWeek, weekRows, wholeNight, dayOver, partsNow, partsFor, siteFor, scorePast, scoreGiven, suitedAt, modelsAt, inputsNear, weatherAt, pastWeatherAt, eveningAt, roughWeather, stormHours };
 }
