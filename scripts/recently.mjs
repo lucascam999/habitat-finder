@@ -22,7 +22,7 @@ import { kindOf } from '../src/animals.js';
 import { closuresFor } from '../src/closures.js';
 import { NIGHTS, SCORED_KINDS, pastWeather } from '../src/recently.js';
 import { createScorer } from '../src/scores.js';
-import { SHARED_URL, gridKey, sharedMaxH, unpackFeed } from '../src/scoring/forecast.js';
+import { gridKey, sharedMaxH, unpackFeed, wholeFeed } from '../src/scoring/forecast.js';
 import { regionsOf } from '../src/scoring/habitat-prior.js';
 import { localDate } from '../src/scoring/live.js';
 import { onLocalClock } from '../src/scoring/local-clock.js';
@@ -140,7 +140,7 @@ async function main() {
   const joined = fresh && readNew(fresh);
   const daily = data.sightings;
   if (joined) data.sightings = data.sightings.map((f) => withNew(f, joined, read('data/sightings').checked, today));
-  const feed = await fetch(SHARED_URL).then((r) => (r.ok ? r.json() : null));
+  const feed = await wholeFeed();
   const forecast = unpackFeed(feed);
   if (!forecast || now - Date.parse(forecast.asOf) > sharedMaxH(forecast) * 3600000) throw new Error('No recent shared forecast: nothing saved');
   const keyOf = (s) => gridKey(s.location.lat, s.location.lng);

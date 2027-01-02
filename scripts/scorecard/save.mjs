@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { NEW_URL, readNew, withNew } from '../../src/sightings.js';
 import { createScorer } from '../../src/scores.js';
-import { SHARED_URL, gridKey, sharedMaxH, unpackFeed } from '../../src/scoring/forecast.js';
+import { gridKey, sharedMaxH, unpackFeed, wholeFeed } from '../../src/scoring/forecast.js';
 import { localDate } from '../../src/scoring/live.js';
 import { NIGHT_FROM, addDays, localStamp, packPart } from './core.mjs';
 import { arg, loadData, read, withWeather } from './shared.mjs';
@@ -27,7 +27,7 @@ const fresh = await fetch(NEW_URL).then((r) => (r.ok ? r.json() : null), () => n
 const joined = fresh && readNew(fresh);
 if (joined) data.sightings = data.sightings.map((f) => withNew(f, joined, read('data/sightings').checked, today));
 
-const forecast = unpackFeed(await fetch(SHARED_URL).then((r) => (r.ok ? r.json() : null)));
+const forecast = unpackFeed(await wholeFeed());
 if (!forecast || now - Date.parse(forecast.asOf) > sharedMaxH(forecast) * 3600000) throw new Error('No recent shared forecast: nothing saved');
 // A spot added since the last forecast waits for tomorrow.
 const spots = data.spots.filter((s) => forecast.byKey[gridKey(s.location.lat, s.location.lng)]);

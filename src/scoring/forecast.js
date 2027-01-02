@@ -12,6 +12,7 @@
 import { OPEN_METEO_HOURLY, OPEN_METEO_DAILY } from './weather.js';
 import { addStorms, stormCells, stormUrl } from './storms.js';
 import { breather } from '../breathe.js';
+import { unzipped } from '../packed.js';
 import { METNO, cellKey, metnoUrl, mergeMetno } from './metno.js';
 
 export const GRID = 0.001;
@@ -28,9 +29,10 @@ const KEY = 'hf.forecast.v2';
 /**
  * The shared forecast every phone reads first (scripts/forecast-feed.mjs, on
  * a schedule), so phones rarely ask Open-Meteo themselves: each spot in a
- * request counts against the free limit (600 a minute, 10,000 a day).
+ * request counts against the free limit (600 a minute, 10,000 a day). Zipped, because
+ * GitHub refuses a file over 100 MB, which 13,000 spots passed (2 Jan 2027).
  */
-export const SHARED_URL = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/forecast.json';
+export const SHARED_URL = 'https://raw.githubusercontent.com/lucascam999/habitat-finder/forecast/forecast.json.gz';
 /** The live app's shared forecast; null for tests and local runs, which ask Open-Meteo. */
 export const liveSharedUrl = () => (globalThis.location?.hostname?.endsWith('github.io') ? SHARED_URL : null);
 // It is the biggest file the app reads, so it starts downloading with the app, not once the spots are in.
@@ -58,13 +60,19 @@ export function joinFeeds(parts) {
   const oldest = parts.reduce((a, b) => (Date.parse(b.asOf) < Date.parse(a.asOf) ? b : a));
   return { ...oldest, byKey: Object.assign({}, ...parts.map((p) => p.byKey)) };
 }
+const bodyOf = async (res, url) => (url.endsWith('.gz') ? JSON.parse(new TextDecoder().decode(await unzipped(await res.arrayBuffer()))) : res.json());
+/** The whole shared forecast, for the jobs that read every spot, as published (unpackFeed), or null. */
+export async function wholeFeed(get = fetch) {
+  const res = await get(SHARED_URL);
+  return res.ok ? bodyOf(res, SHARED_URL) : null;
+}
 /** The shared forecast: only these areas of it, or all of it. Null when it can't be had. */
 async function readShared(url, areas, fetcher) {
   let whole = !areas;
   const one = async (u) => {
     const res = await fetcher(u);
     if (res.status === 404) whole = true; // an area new since the last run: the whole one has the rest
-    return res.ok ? unpackFeed(await res.json()) : null;
+    return res.ok ? unpackFeed(await bodyOf(res, u)) : null;
   };
   try {
     const parts = areas ? await Promise.all(areas.map((id) => one(areaUrl(url, id)))) : [];
