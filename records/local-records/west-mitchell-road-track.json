@@ -1,0 +1,24 @@
+{
+  "id": "west-mitchell-road-track",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-33.373&lng=149.875&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "thredbo-valley-track-ngarigo",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 45,
+  "species": [
+    {
+      "id": "blotched-blue-tongue",
+      "allTime": 7,
+      "last90": 1,
+      "visits": 2
+    },
+    {
+      "id": "cunninghams-skink",
+      "allTime": 11,
+      "last90": 3
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "highlands-copperhead",
+      "allTime": 22,
+      "last90": 2,
+      "visits": 6
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "southern-grass-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.424&lng=148.455&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

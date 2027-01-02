@@ -1,0 +1,46 @@
+{
+    "spotId": "mangrove-dam-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Mangrove Dam Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.162993,
+            -33.218591
+          ],
+          [
+            151.162411,
+            -33.218668
+          ],
+          [
+            151.161947,
+            -33.218078
+          ],
+          [
+            151.161333,
+            -33.21852
+          ],
+          [
+            151.160798,
+            -33.219163
+          ],
+          [
+            151.160296,
+            -33.219693
+          ],
+          [
+            151.15956,
+            -33.22005
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Mcpherson State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

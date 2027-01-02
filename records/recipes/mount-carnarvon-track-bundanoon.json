@@ -1,0 +1,30 @@
+{
+    "spotId": "mount-carnarvon-track-bundanoon",
+    "options": [
+      {
+        "id": "track",
+        "label": "Mount Carnarvon Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the track through dry forest, wet forest and heath, then back the same way.",
+        "waypoints": [
+          [
+            150.290996,
+            -34.684513
+          ],
+          [
+            150.290899,
+            -34.686104
+          ],
+          [
+            150.291023,
+            -34.687532
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Morton National Park on the NSW land ownership map."
+      }
+    ],
+    "noBestHabitat": true
+  }

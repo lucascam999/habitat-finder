@@ -1,0 +1,38 @@
+{
+    "spotId": "callaghans-trail-walk",
+    "options": [
+      {
+        "id": "track",
+        "label": "Callaghans Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.854422,
+            -32.628796
+          ],
+          [
+            151.8545,
+            -32.628259
+          ],
+          [
+            151.854736,
+            -32.627083
+          ],
+          [
+            151.854875,
+            -32.626346
+          ],
+          [
+            151.855167,
+            -32.62484
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Wallaroo State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

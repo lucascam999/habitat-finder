@@ -1,0 +1,38 @@
+{
+    "spotId": "government-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Government Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            152.170535,
+            -32.731393
+          ],
+          [
+            152.170021,
+            -32.730904
+          ],
+          [
+            152.170129,
+            -32.730023
+          ],
+          [
+            152.170337,
+            -32.728492
+          ],
+          [
+            152.170702,
+            -32.726822
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Tomaree National Park on the NSW land ownership map. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

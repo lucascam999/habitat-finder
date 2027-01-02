@@ -1,0 +1,50 @@
+{
+    "spotId": "knob-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Knob Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.124803,
+            -32.378417
+          ],
+          [
+            152.125194,
+            -32.377113
+          ],
+          [
+            152.125086,
+            -32.376029
+          ],
+          [
+            152.125912,
+            -32.374633
+          ],
+          [
+            152.126978,
+            -32.374193
+          ],
+          [
+            152.128174,
+            -32.373035
+          ],
+          [
+            152.127652,
+            -32.371345
+          ],
+          [
+            152.127326,
+            -32.370574
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Myall River State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

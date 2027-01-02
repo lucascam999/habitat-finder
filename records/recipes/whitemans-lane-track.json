@@ -1,0 +1,42 @@
+{
+    "spotId": "whitemans-lane-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Whitemans Lane",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.344365,
+            -33.183955
+          ],
+          [
+            151.343878,
+            -33.183861
+          ],
+          [
+            151.343704,
+            -33.182875
+          ],
+          [
+            151.343813,
+            -33.182037
+          ],
+          [
+            151.343941,
+            -33.180852
+          ],
+          [
+            151.343631,
+            -33.179503
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Jilliby State Conservation Area on the NSW land ownership map. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,59 @@
+{
+  "id": "wombeyan-bush-track",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 24,
+  "species": [
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "cunninghams-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "eastern-brown-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 7,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 6,
+      "last90": 0,
+      "visits": 2
+    },
+    {
+      "id": "mustard-bellied-snake",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 2,
+      "last90": 1,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.309&lng=149.971&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

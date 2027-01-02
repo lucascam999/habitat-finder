@@ -1,0 +1,50 @@
+{
+    "spotId": "jervis-bay-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Jervis Bay Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.610434,
+            -35.018976
+          ],
+          [
+            150.610821,
+            -35.019779
+          ],
+          [
+            150.61257,
+            -35.020912
+          ],
+          [
+            150.61333,
+            -35.021241
+          ],
+          [
+            150.612849,
+            -35.022819
+          ],
+          [
+            150.611682,
+            -35.023262
+          ],
+          [
+            150.610644,
+            -35.028894
+          ],
+          [
+            150.60845,
+            -35.028977
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Tomerong State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

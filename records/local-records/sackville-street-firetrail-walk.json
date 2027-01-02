@@ -1,0 +1,44 @@
+{
+  "id": "sackville-street-firetrail-walk",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 16,
+  "species": [
+    {
+      "id": "black-rock-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "copper-tailed-skink",
+      "allTime": 5,
+      "last90": 0
+    },
+    {
+      "id": "eastern-banjo-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-water-skink",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "heath-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "mountain-dragon",
+      "allTime": 6,
+      "last90": 1
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.362&lng=150.484&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
