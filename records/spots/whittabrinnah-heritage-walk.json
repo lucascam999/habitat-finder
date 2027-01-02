@@ -66,17 +66,39 @@
     {
       "name": "Saltbush and mulga",
       "habitat": "saltbush-mulga",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "water-holding-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Mallee beside the trail",
       "habitat": "mallee-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "crucifix-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-tree-dtella",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
     }
   ],
   "difficulty": {
     "level": "easy",
-    "distanceKm": 0.51,
+    "distanceKm": 0.5,
     "ascentM": 0,
     "surface": "Bush track"
   },

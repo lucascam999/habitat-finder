@@ -65,12 +65,59 @@
     {
       "name": "Open grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "smooth-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-brown-snake",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
     },
     {
       "name": "Dry forest beside the trail",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "pale-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "blotched-blue-tongue",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {

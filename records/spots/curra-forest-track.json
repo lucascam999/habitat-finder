@@ -65,12 +65,34 @@
     {
       "name": "Open grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "robust-ctenotus",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "tree-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Dry forest beside the trail",
       "habitat": "woodland-ridge",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "inland-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {

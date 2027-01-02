@@ -66,12 +66,64 @@
     {
       "name": "Creeks and swampy ground",
       "habitat": "wetland-creek",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "green-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "ruddy-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
     },
     {
       "name": "Mallee beside the trail",
       "habitat": "mallee-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "beaded-gecko",
+          "group": "geckos",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "western-tree-dtella",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "boulengers-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-robust-slider",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "inland-snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {

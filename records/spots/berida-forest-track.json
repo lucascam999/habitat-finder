@@ -56,7 +56,18 @@
     {
       "name": "Open grassy woodland",
       "habitat": "grassy-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
     },
     {
       "name": "Creeks and swampy ground",
@@ -66,7 +77,7 @@
   ],
   "difficulty": {
     "level": "easy",
-    "distanceKm": 1.0,
+    "distanceKm": 1,
     "ascentM": 0,
     "surface": "Dirt trail"
   },

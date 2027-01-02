@@ -60,12 +60,23 @@
     {
       "name": "Mallee beside the trail",
       "habitat": "mallee-woodland",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "shingleback",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "central-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
     }
   ],
   "difficulty": {
     "level": "hard",
-    "distanceKm": 7.0,
+    "distanceKm": 7,
     "ascentM": 0,
     "surface": "Dirt trail"
   },

@@ -55,12 +55,28 @@
     {
       "name": "Heath beside the trail",
       "habitat": "heath-rock",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "yellow-faced-whipsnake",
+          "group": "dusk",
+          "likelihood": "likely"
+        }
+      ]
     }
   ],
   "difficulty": {
     "level": "easy",
-    "distanceKm": 2.0,
+    "distanceKm": 2,
     "ascentM": 0,
     "surface": "Dirt trail"
   },

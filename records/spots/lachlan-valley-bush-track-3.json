@@ -56,12 +56,18 @@
     {
       "name": "Creeks and swampy ground",
       "habitat": "wetland-creek",
-      "targets": []
+      "targets": [
+        {
+          "speciesId": "spotted-marsh-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        }
+      ]
     }
   ],
   "difficulty": {
     "level": "hard",
-    "distanceKm": 10.0,
+    "distanceKm": 10,
     "ascentM": 0,
     "surface": "Dirt trail"
   },
