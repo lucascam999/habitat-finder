@@ -12,8 +12,12 @@ import { localTime } from './sydney-time.js';
 export const LOGS_KEY = 'hf.walkLogs.v1';
 export const ACTIVE_KEY = 'hf.activeWalk.v1';
 
-/** Tap cycle for a species tile: not found, heard, seen, back to not found. */
-export function nextHow(how) {
+/** Only frogs are logged by ear: no "heard" for a snake, lizard or turtle (Lucas, 2 Jan 2027). */
+export const canHear = (species) => species?.taxon === 'frog';
+
+/** Tap cycle for a species tile: not found, heard (frogs only), seen, back to not found. */
+export function nextHow(how, byEar = true) {
+  if (!how && !byEar) return 'seen';
   return { undefined: 'heard', heard: 'seen', seen: undefined }[how];
 }
 

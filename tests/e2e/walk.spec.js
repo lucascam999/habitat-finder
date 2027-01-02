@@ -535,3 +535,36 @@ test('a running walk is never hidden when the list of spots cannot load', async 
   await page.locator('[data-wk-finish]').click();
   await expect.poll(async () => (await logs(page)).length).toBe(1);
 });
+
+test('a day walk shows nothing about the night, no match of 0 from gusts, and its finds first', async ({ page }) => {
+  // Every hour over the gust limit.
+  await page.route(/api\.open-meteo\.com/, (r) => { const b = JSON.parse(fakeForecastBody(r.request().url())); for (const w of [b].flat()) w.hourly.wind_gusts_10m = w.hourly.wind_gusts_10m.map(() => 55); return r.fulfill({ contentType: 'application/json', body: JSON.stringify(b) }); });
+  const date = yesterday();
+  await page.addInitScript(([k, d]) => {
+    if (localStorage.getItem(k)) return;
+    const at = (t) => new Date(`${d}T${t}:00+11:00`).toISOString();
+    localStorage.setItem(k, JSON.stringify([{ id: `${d}-darri-track`, date: d, spotId: 'darri-track', hours: 3, method: 'walk', startedAt: at('12:59'), endedAt: at('16:09'), lessons: 'kept from before', targets: [],
+      found: [{ speciesId: 'eastern-water-skink', how: 'seen', count: 2, at: at('13:20'), pts: [[-33.7193, 151.1501, at('13:20'), 'gps'], [-33.7203, 151.1502, at('14:20'), 'gps']] }] }]));
+  }, [KEY, date]);
+  await openLog(page);
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  const fit = page.locator('[data-rv="fit"]');
+  await expect(fit.locator('details.wf-row').first()).toContainText('Eastern Water Skink');
+  await expect(fit.locator('[data-wm-species]').first()).toContainText('Eastern Water Skink');
+  expect(await fit.locator('details.wf-row .wf-fit').allTextContents()).not.toContain('0%');
+  await expect(page.locator('[data-rv="score"] .rv-g')).toHaveCount(1);
+  const review = page.locator('#tab-log');
+  await expect(review.locator('[data-rv="weather"]')).toBeVisible();
+  expect(await review.locator('.rv-card').allTextContents().then((t) => t.join(' '))).not.toMatch(/\bnight|moon|frog|after dark|safety limit|for next time/i);
+  await expect(page.locator('[data-rv="where"] .rv-finds')).not.toContainText('x2'); // two pins, one animal at each
+  await expect(page.locator('[data-rv="notes"]')).toContainText('kept from before');
+
+  // Editing: what was found leads, day animals before night ones, and only a frog can be heard.
+  await page.locator('[data-rv-edit]').click();
+  await expect(page.locator('.lg-sp').first()).toContainText('Eastern Water Skink');
+  await expect(page.locator('[data-species="broad-tailed-gecko"]')).toContainText('tap if seen');
+  await expect(page.locator('[data-species="red-crowned-toadlet"]')).toContainText('tap: heard, seen');
+  await page.locator('[data-species="broad-tailed-gecko"]').click();
+  await expect(page.locator('[data-species="broad-tailed-gecko"]')).toContainText('seen');
+  await expect(page.locator('.lg-sp').first()).toContainText('Eastern Water Skink'); // nothing moves while tapping
+});

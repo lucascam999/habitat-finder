@@ -3,7 +3,7 @@
 // walk-patterns.js work out; log.js owns the data.
 import { hundred } from './scoring/scale.js';
 import { speciesLink, speciesLinks } from './species-link.js';
-import { clockText, coveredKm, forecastMisses, gapCount, groupRows, hourText, lessons, localTime, scoreFromTargets, surprises } from './walk-core.js';
+import { clockText, coveredKm, forDay, forecastMisses, gapCount, groupRows, hourText, localTime, scoreFromTargets, surprises } from './walk-core.js';
 import { TAPS, microOf, tagText, tap } from './microhabitat.js';
 import { LAND, heightText, pinError } from './terrain.js';
 import { distText } from './walk-place.js';
@@ -39,15 +39,15 @@ function sunsetText(m) {
   const t = n < 60 ? `${n} min` : `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}`;
   return m < 0 ? `${t} before sunset` : `${t} after sunset`;
 }
-function wxLine(h) {
+function wxLine(h, day) {
   const of = (k) => h.map((x) => x[k]).filter((v) => typeof v === 'number');
   const span = (k, unit) => { const v = of(k); if (!v.length) return null; const [a, b] = [Math.round(Math.min(...v)), Math.round(Math.max(...v))]; return a === b ? `${a}${unit}` : `${a}${unit} to ${b}${unit}`; };
   const rain = Math.round(of('rain').reduce((a, b) => a + b, 0) * 10) / 10;
   const up = h.filter((x) => x.moonUp);
-  return `${[span('temp', '\u00b0'), span('rh', '%') && `${span('rh', '%')} humidity`, rain ? `${rain} mm of rain` : 'no rain', of('gust').length ? `gusts to ${Math.round(Math.max(...of('gust')))} km/h` : null, up.length ? `moon up, ${up[0].moonLit}% lit` : 'moon down'].filter(Boolean).join(', ')}.`;
+  return `${[span('temp', '\u00b0'), span('rh', '%') && `${span('rh', '%')} humidity`, rain ? `${rain} mm of rain` : 'no rain', of('gust').length ? `gusts to ${Math.round(Math.max(...of('gust')))} km/h` : null, day ? null : up.length ? `moon up, ${up[0].moonLit}% lit` : 'moon down'].filter(Boolean).join(', ')}.`;
 }
 /** One find: a line that says the main thing, the rest behind a tap. */
-function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWalks = [], onMove }) {
+function findItem(m, { day, name, readOnly, open, onOpen, onTags, onAt, log, otherWalks = [], onMove }) {
   const p = m.place;
   const w = p?.water;
   const zone = p && p.zone !== undefined ? (p.zone ? ZONE[p.zone] : 'Unmapped or cleared ground') : null;
@@ -58,7 +58,7 @@ function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWal
     ['When', [m.at ? clockText(m.at) : null, sunsetText(m.sunset)].filter(Boolean).join(', ')],
     ['Weather then', m.wx ? `${Math.round(m.wx.temp)}\u00b0, ${Math.round(m.wx.rh)}% humidity, gusts ${Math.round(m.wx.gust ?? 0)} km/h${m.wx.rain ? `, ${m.wx.rain.toFixed(1)} mm of rain` : ', dry'}` : null],
     ['Rain before', typeof log.weather?.rain24 === 'number' ? `${log.weather.rain24} mm in 24 hours, ${log.weather.rain72} mm in 3 days` : null],
-    ['Moon', m.moon ? (m.moon.up ? `Up, ${m.moon.lit}% lit${m.wx?.cloud >= 70 ? ', mostly behind cloud' : ''}` : 'Down') : null],
+    ['Moon', m.moon && !day ? (m.moon.up ? `Up, ${m.moon.lit}% lit${m.wx?.cloud >= 70 ? ', mostly behind cloud' : ''}` : 'Down') : null],
     ['Elevation', p?.land ? heightText(p.land, m.via) : null],
     ['Position', p?.land ? `${LAND[p.land.land]}${p.land.land === 'flat' ? '' : `, ${Math.round(p.land.position * 100)}% of the way up a ${p.land.relief} m rise`}` : null],
     ['Slope', p?.land ? `${p.land.slope < 4 ? 'Nearly flat' : `${p.land.slope}\u00b0`}${p.land.faces ? `, facing ${p.land.faces}` : ''}` : null],
@@ -88,7 +88,7 @@ function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWal
 
 /**
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
- *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, onNote(text), mapReady(box),
+ *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, mapReady(box),
  *   fit: fitNodes() result or null, loc {lat, lng}, openFinds Set, sightings, onPick(obsIds, 'remove'), onAdd(obsIds), onGpx() or null,
  *   photos node, remove button (Delete, or Undo edits) or null,
  *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags),
@@ -96,9 +96,11 @@ function findItem(m, { name, readOnly, open, onOpen, onTags, onAt, log, otherWal
  */
 export function reviewNodes(o) {
   const { log, spot, route, name, speciesById } = o;
-  const after = log.after?.own ?? null;
-  const usual = log.after?.standard ?? null;
-  const saved = log.before ?? (log.targetsLater ? null : scoreFromTargets(log.targets, log.hours));
+  // On a day walk nothing about the night is shown (Lucas, 2 Jan 2027).
+  const kept = (s) => (o.day ? forDay(s, log.found) : s);
+  const after = kept(log.after?.own ?? null);
+  const usual = kept(log.after?.standard ?? null);
+  const saved = kept(log.before ?? (log.targetsLater ? null : scoreFromTargets(log.targets, log.hours)));
   const score = after ?? usual ?? saved;
   const out = [];
   const km = coveredKm(log);
@@ -132,20 +134,23 @@ export function reviewNodes(o) {
 
   // ---- Score against finds ----
   const rows = groupRows(score, log.found, speciesById);
+  // What was found, then the most recorded here, then the likeliest (Lucas, 2 Jan 2027).
+  const got = new Set(log.found.map((f) => f.speciesId));
+  const seen = (id) => o.records?.get(id) ?? 0;
   if (rows.length) {
     const before = new Map(groupRows(saved, log.found, speciesById).map((r) => [r.id, r.chance]));
     const table = el('div', { class: 'rv-groups' }, ...rows.map((r) => el('div', { class: `rv-g${r.found ? ' hit' : ''}`, 'data-rv-group': r.id },
       el('div', { class: 'rv-g-top' }, el('span', {}, r.label), el('span', { class: 'meta' }, `${pct(r.chance)} chance`, score !== saved && before.has(r.id) ? `, ${pct(before.get(r.id))} at the time` : ''),
         el('b', {}, r.found ? `${r.found} found${r.seen && r.seen < r.found ? `, ${r.seen} seen` : ''}` : 'none')),
       el('div', { class: 'rv-bar' }, el('i', { style: `width:${Math.max(2, Math.round(r.chance * 100))}%` })))));
-    const { unlikely, missed } = surprises(score, log.found);
+    const { unlikely, missed } = surprises(score, log.found, { day: o.day });
     const src = [];
     const ten = log.before?.ten;
     if (typeof ten === 'number' && typeof log.after?.ten === 'number') src.push(`Site score ${hundred(ten)} ${log.before.kind === 'start' ? 'when you set out' : 'when you logged it'}, ${hundred(log.after.ten)} on the weather as it turned out.`);
     else if (typeof ten === 'number') src.push(`Site score ${hundred(ten)} ${log.before.kind === 'start' ? 'when you set out' : 'when you logged it'}.`);
-    else if (typeof log.after?.ten === 'number') src.push(`Site score ${hundred(log.after.ten)}, worked out afterwards from the weather as it turned out. No score out of 100 was saved on the night.`);
+    else if (typeof log.after?.ten === 'number') src.push(`Site score ${hundred(log.after.ten)}, worked out afterwards from the weather as it turned out. No score out of 100 was saved at the time.`);
     if (after) {
-      src.push(`Chances are worked out afterwards for the ${after.hours < 1 ? `${Math.round(after.hours * 60)} minutes` : `${Math.round(after.hours * 10) / 10} hours`} you were out after dark, using today's sighting records.`);
+      src.push(`Chances are worked out afterwards for the ${after.hours < 1 ? `${Math.round(after.hours * 60)} minutes` : `${Math.round(after.hours * 10) / 10} hours`} you were out${o.day ? '' : ' after dark'}, using today's sighting records.`);
       if (log.before) src.push(`The ones at the time were for a usual ${log.before.hours}-hour walk.`);
     }
     if (!after && usual) src.push('Chances are worked out afterwards for a usual 2-hour walk. Add your times for your own hours.');
@@ -153,13 +158,13 @@ export function reviewNodes(o) {
     out.push(card('score', 'Scores against what you found', table,
       unlikely.length ? el('p', {}, 'Long shots that came off: ', ...speciesLinks(unlikely.map((u) => ({ id: u.id, name: name(u.id), after: u.chance === null ? ' (not on this spot\u2019s list)' : ` (${pct(u.chance)})` })))) : null,
       missed.length ? el('p', {}, 'Likely but not found: ', ...speciesLinks(missed.slice(0, 5).map((m) => ({ id: m.id, name: name(m.id), after: ` (${pct(m.chance)})` })))) : null,
-      Object.keys(score.species || {}).length ? fold('Every species, with its chance', el('ul', { class: 'rv-species' }, ...Object.entries(score.species).sort((a, b) => b[1].chance - a[1].chance).map(([id, x]) => {
+      Object.keys(score.species || {}).length ? fold('Every species, with its chance', el('ul', { class: 'rv-species' }, ...Object.entries(score.species).sort(([a, x], [b, y]) => Number(got.has(b)) - Number(got.has(a)) || seen(b) - seen(a) || y.chance - x.chance).map(([id, x]) => {
         const f = log.found.find((y) => y.speciesId === id);
         return el('li', { class: f ? 'hit' : '' }, el('span', {}, speciesLink(id, name(id))), el('span', {}, f ? heardAs(f) : ''), el('span', {}, pct(x.chance)));
       }))) : null,
       fold('How this was worked out', el('p', { class: 'meta' }, src.join(' ')))));
   } else {
-    out.push(card('score', 'Scores against what you found', el('p', { class: 'meta' }, o.busy ? 'Working out the score for that night...' : spot ? 'No score yet. It needs a connection to fetch that night\u2019s weather.' : 'This walk was not at one of the app\u2019s spots, so there is no score to compare.')));
+    out.push(card('score', 'Scores against what you found', el('p', { class: 'meta' }, o.busy ? 'Working out the score...' : spot ? 'No score yet. It needs a connection to fetch the weather.' : 'This walk was not at one of the app\u2019s spots, so there is no score to compare.')));
   }
 
   // ---- Weather ----
@@ -167,17 +172,17 @@ export function reviewNodes(o) {
     const h = log.hourly;
     const n = (v, dp = 0) => (typeof v === 'number' ? v.toFixed(dp) : '-');
     const row = (label, f) => el('tr', {}, el('th', { scope: 'row' }, label), ...h.map((x) => el('td', {}, f(x))));
-    const misses = forecastMisses(log.before?.weather, log.after?.weather);
+    const misses = o.day ? [] : forecastMisses(log.before?.weather, log.after?.weather);
     const w = log.weather || {};
     out.push(card('weather', 'Weather while you were out',
-      el('p', {}, wxLine(h)),
+      el('p', {}, wxLine(h, o.day)),
       fold('Hour by hour', el('div', { class: 'rv-scroll', tabindex: '0', role: 'region', 'aria-label': 'Hourly weather' }, el('table', { class: 'rv-wx' },
         el('thead', {}, el('tr', {}, el('td', {}), ...h.map((x) => el('th', { scope: 'col' }, hourText(x.hour))))),
-        el('tbody', {}, row('Temp', (x) => `${n(x.temp)}\u00b0`), row('Humidity', (x) => `${n(x.rh)}%`), row('Rain mm', (x) => n(x.rain, 1)), row('Wind km/h', (x) => n(x.wind)), row('Gusts km/h', (x) => n(x.gust)), row('Cloud', (x) => `${n(x.cloud)}%`), row('Moon', (x) => (x.moonUp ? `${x.moonLit}% lit` : 'down')))))),
+        el('tbody', {}, row('Temp', (x) => `${n(x.temp)}\u00b0`), row('Humidity', (x) => `${n(x.rh)}%`), row('Rain mm', (x) => n(x.rain, 1)), row('Wind km/h', (x) => n(x.wind)), row('Gusts km/h', (x) => n(x.gust)), row('Cloud', (x) => `${n(x.cloud)}%`), ...(o.day ? [] : [row('Moon', (x) => (x.moonUp ? `${x.moonLit}% lit` : 'down'))]))))),
       el('p', { class: 'meta' }, [typeof w.rain24 === 'number' ? `Rain before: ${w.rain24} mm in 24 hours, ${w.rain72} mm in 3 days.` : null, misses.length ? misses.join('. ') + '.' : null].filter(Boolean).join(' ')),
       el('p', { class: 'meta' }, `From ${log.weatherFrom === 'archive' ? 'the Open-Meteo weather archive' : 'Open-Meteo'}, a weather model for this area, not a reading on the track.${log.weatherSettled === false ? ' The last hours may still shift: it is checked again when you open this tomorrow.' : ''}`)));
   } else if (o.busy || log.weather || log.weatherNote) {
-    out.push(card('weather', 'Weather', el('p', { class: 'meta' }, o.busy ? 'Getting the weather for that night...' : o.weatherText || 'Add start and finish times for the hourly weather.')));
+    out.push(card('weather', 'Weather', el('p', { class: 'meta' }, o.busy ? 'Getting the weather...' : o.weatherText || 'Add start and finish times for the hourly weather.')));
   }
 
   if (o.fit) out.push(card('fit', 'How close to ideal weather', ...o.fit));
@@ -189,7 +194,7 @@ export function reviewNodes(o) {
     const mix = Object.entries(place?.mix || {}).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 3);
     const some = (xs, label) => Object.entries(xs || {}).sort((a, b) => b[1] - a[1]).filter(([k, v]) => v >= 3 && k !== 'none').map(([k, v]) => `${label(k)} ${v}%`).join(', ');
     out.push(card('where', 'Your finds, up close',
-      finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { name, log, readOnly: !mine, otherWalks: mine ? o.otherWalks : [], onMove: (to) => o.onMoveFind(m.speciesId, to), open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: !mine || m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
+      finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { day: o.day, name, log, readOnly: !mine, otherWalks: mine ? o.otherWalks : [], onMove: (to) => o.onMoveFind(m.speciesId, to), open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: !mine || m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
       o.busy ? el('p', { class: 'meta', role: 'status' }, 'Looking up the ground, creeks, rock and plants...') : mine && finds.some((m) => !m.via) ? el('p', { class: 'meta' }, 'Drop pins for the ones not on the map with the button above, and the ground, water and plants fill in.') : null,
       mix.length ? el('div', { class: 'label rv-gap' }, 'Ground you covered') : null,
       mix.length ? el('div', { class: 'sd-mix' }, ...mix.map(([z, v]) => el('i', { style: `width:${v}%;background:${z === 'none' ? 'var(--line)' : `var(--zone-${z})`}` }))) : null,
@@ -231,17 +236,9 @@ export function reviewNodes(o) {
       el('p', { class: 'meta' }, 'Matched from your iNaturalist sightings by time, and by which walk\u2019s route or trails are nearest.')));
   }
 
-  // ---- What to take from it ----
-  const opt = route?.options?.find((x) => x.pick === 'main') || route?.options?.[0];
-  const items = lessons({ log, score: after ?? usual, spot, stops: opt?.stops || [], targets: o.targets, profiles: o.profiles, name });
-  const note = el('textarea', { class: 'lg-input', rows: '3', placeholder: 'What would you do differently? What did you notice?', 'aria-label': 'Your own notes for next time' });
-  note.value = log.lessons || '';
-  note.addEventListener('change', () => o.onNote(note.value.trim()));
-  const ul = (kind) => { const xs = items.filter((x) => x.kind === kind); return xs.length ? el('ul', { class: `rv-list ${kind}` }, ...xs.map((x) => el('li', {}, x.text))) : null; };
-  out.push(card('next', 'For next time', ul('good'), ul('try'),
-    items.length ? null : el('p', { class: 'meta' }, o.busy ? 'Working it out...' : 'Nothing stands out yet. Times and a route give it more to go on.'),
-    mine ? note : null,
-    el('p', { class: 'meta' }, 'One night is a small sample. It never proves an animal is or is not at a spot.')));
+  // What he wrote himself. Notes from the old "For next time" box are kept here.
+  const notes = [log.notes, log.lessons].filter(Boolean);
+  if (mine && notes.length) out.push(card('notes', 'Your notes', ...notes.map((t) => el('p', {}, t))));
   if (o.photos) out.push(o.photos);
   if (mine) out.push(el('div', { class: 'rv-foot' }, button('Edit walk details', { class: 'btn ghost', 'data-rv-edit': '' }, o.onEdit), o.remove));
   if (o.onGpx) out.push(button('Download GPS track (GPX)', { class: 'linkish lg-gpx' }, o.onGpx));

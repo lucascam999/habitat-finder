@@ -37,7 +37,7 @@ test('says how far off the night was in plain words', () => {
   assert.match(say({}), /ideal range/);
   assert.match(say({ tempWindow: 15 }), /\d\u00b0 too cool/);
   assert.doesNotMatch(say({ rain72: 0 }), /rain/);
-  assert.match(say({ gustMax: 90 }), /safety limit/);
+  assert.match(say({ gustMax: 90 }), /ideal range/, 'gusts are a warning of their own, never a match of 0');
 });
 
 test('species can lead by records or by how close the night is', () => {

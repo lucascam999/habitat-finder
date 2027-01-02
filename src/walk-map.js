@@ -253,7 +253,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
       const top = panel.scrollTop;
       panel.replaceChildren(
         el('div', { class: 'wk-panel-head' }, el('b', {}, view === 'finds' ? 'What did you find?' : 'Photo or note'), button('Done', { class: 'btn pri', 'data-wk-done': '' }, () => go('main'))),
-        ...(view === 'finds' ? [el('p', { class: 'meta' }, w.tracker.here() ? 'Once for heard, twice for seen. Pinned where you are standing.' : 'Once for heard, twice for seen. No GPS fix, so it will not be pinned: you can place it later.'), ...w.finds()] : w.extras()));
+        ...(view === 'finds' ? [el('p', { class: 'meta' }, w.tracker.here() ? 'For a frog, once is heard and twice is seen. Pinned where you are standing.' : 'For a frog, once is heard and twice is seen. No GPS fix, so it will not be pinned: you can place it later.'), ...w.finds()] : w.extras()));
       panel.scrollTop = top;
     }
     drawView();

@@ -278,8 +278,6 @@ export function forecastMisses(before, after) {
 
 export const GROUP_NAME = { frogs: 'Frogs', geckos: 'Geckos', snakes: 'Night snakes', dusk: 'Day reptiles' };
 const GROUP_ORDER = ['frogs', 'geckos', 'snakes', 'dusk'];
-const ZONE_WORD = { 'wet-forest-gully': 'wet forest and gully', 'woodland-ridge': 'woodland and ridge', 'heath-rock': 'heath and rock', 'wetland-creek': 'wetland and creek', 'grassy-woodland': 'grassy woodland and grassland', 'mallee-woodland': 'mallee and dry inland woodland', 'saltbush-mulga': 'saltbush and mulga', spinifex: 'spinifex country' };
-const FACTOR_WORD = { tempWindow: (v) => `${Math.round(v)}\u00b0`, meanMin10: (v) => `Nights averaging ${Math.round(v)}\u00b0 lately`, rhWindow: (v) => `${Math.round(v)}% humidity`, rain72: (v) => `${v} mm of rain in 3 days`, rain24: (v) => `${v} mm of rain in 24 hours`, rainDuring: (v) => `${v} mm/h of rain while out`, windMax: (v) => `${Math.round(v)} km/h wind`, gustMax: (v) => `${Math.round(v)} km/h gusts`, moonlight: () => 'Moonlight', cloudDay: (v) => `${Math.round(v)}% cloud through the day` };
 const anyOf = (ps) => 1 - ps.reduce((m, p) => m * (1 - p), 1);
 
 /** Small enough to keep with a log: chances per species and group, and what the weather did to each group. */
@@ -312,6 +310,15 @@ export function scoreFromTargets(targets = [], hours = 2) {
   return { hours, any: anyOf(Object.values(species).filter((s) => s.group !== 'dusk').map((s) => s.chance)), groups, species };
 }
 
+/** A score with only the animals out at the time: day reptiles on a day walk, and anything found anyway. */
+export function forDay(score, found) {
+  if (!score) return null;
+  const got = new Set(found.map((f) => f.speciesId));
+  const species = Object.fromEntries(Object.entries(score.species).filter(([id, s]) => s.group === 'dusk' || got.has(id)));
+  const kept = new Set(['dusk', ...Object.values(species).map((s) => s.group)]);
+  return { ...score, species, groups: Object.fromEntries(Object.entries(score.groups).filter(([id]) => kept.has(id))) };
+}
+
 /** Score rows: chance per group for the walk against what turned up. */
 export function groupRows(score, found, speciesById) {
   if (!score) return [];
@@ -322,12 +329,12 @@ export function groupRows(score, found, speciesById) {
 }
 
 /** Finds the score thought were long shots, and likely animals that did not show. */
-export function surprises(score, found) {
+export function surprises(score, found, { day = false } = {}) {
   if (!score) return { unlikely: [], missed: [] };
   const got = new Set(found.map((f) => f.speciesId));
   return {
     unlikely: found.filter((f) => (score.species[f.speciesId]?.chance ?? 0) < 0.15).map((f) => ({ id: f.speciesId, chance: score.species[f.speciesId]?.chance ?? null })),
-    missed: Object.entries(score.species).filter(([id, s]) => s.group !== 'dusk' && s.chance >= 0.4 && !got.has(id)).sort((a, b) => b[1].chance - a[1].chance).map(([id, s]) => ({ id, chance: s.chance }))
+    missed: Object.entries(score.species).filter(([id, s]) => (s.group === 'dusk') === day && s.chance >= 0.4 && !got.has(id)).sort((a, b) => b[1].chance - a[1].chance).map(([id, s]) => ({ id, chance: s.chance }))
   };
 }
 
@@ -346,74 +353,4 @@ export function timingFor(profile, startMin, endMin) {
   for (let m = 19 * 60; m + len <= 28 * 60; m += 30) if (sum(m, len) > sum(best, len) + 1e-9) best = m;
   const top = sum(best, len);
   return top ? { share: Math.min(1, sum(startMin, len) / top), best: [Math.round(best / 60), Math.round((best + len) / 60)] } : null;
-}
-
-const list = (xs, max = 3) => {
-  const a = xs.length > max ? [...xs.slice(0, max), `${xs.length - max} more`] : xs;
-  return a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
-};
-
-/**
- * What to take from the night: [{ kind: 'good' | 'try', text }]. Every line
- * says what it rests on, and none of them judge the spot (one walk proves
- * nothing, Lucas 23 Dec).
- * @param {object} o { log, score, spot, stops, targets, profiles, name(id) }
- */
-export function lessons({ log, score, spot = null, stops = [], targets = [], profiles = new Map(), name = (id) => id }) {
-  const good = [];
-  const next = [];
-  const found = new Set(log.found.map((f) => f.speciesId));
-  const listed = new Map((spot?.zones || []).flatMap((z) => z.targets.map((t) => [t.speciesId, t])));
-
-  // Weather, from the same curves the score uses.
-  if (score?.veto) next.push(`Safety limit tripped: ${score.veto.toLowerCase()}. The app warns against going out on a night like that.`);
-  const held = new Map();
-  for (const id of ['frogs', 'geckos', 'snakes']) {
-    const fs = score?.groups[id]?.factors ?? [];
-    for (const f of fs) {
-      if (f.x > 0.75 || !FACTOR_WORD[f.input]) continue;
-      const k = FACTOR_WORD[f.input](f.value);
-      held.set(k, [...(held.get(k) || []), [id, f.x]]);
-    }
-    if (fs.length && fs.every((f) => f.x >= 0.9)) good.push(`Weather was close to ideal for ${GROUP_NAME[id].toLowerCase()}, on the curves the score uses.`);
-  }
-  for (const [what, hits] of [...held].sort((a, b) => Math.min(...a[1].map((h) => h[1])) - Math.min(...b[1].map((h) => h[1]))).slice(0, 2)) {
-    next.push(`${what} cut the chances for ${list(hits.map(([id, x]) => `${GROUP_NAME[id].toLowerCase()} to ${Math.round(x * 100)}% of ideal`))}.`);
-  }
-
-  // Timing, for his targets that live here and did not show.
-  if (log.startedAt && log.endedAt) {
-    const a = minutesInto(log.date, log.startedAt);
-    const b = minutesInto(log.date, log.endedAt);
-    const off = targets.filter((id) => !found.has(id) && listed.has(id) && listed.get(id).group !== 'dusk')
-      .map((id) => ({ id, t: timingFor(profiles.get(id), a, b) })).filter((x) => x.t && x.t.share < 0.6);
-    for (const { id, t } of off.slice(0, 2)) next.push(`${name(id)} is recorded most from about ${hourText(t.best[0])} to ${hourText(t.best[1])} around Sydney. You were out ${clockText(log.startedAt)} to ${clockText(log.endedAt)}.`);
-  }
-
-  // Where the walk went.
-  const runs = covered(log);
-  if (runs.length && stops.length) {
-    const { reached, missed } = stopsReached(stops.filter((s) => s.kind !== 'note'), runs);
-    if (reached.length && !missed.length) good.push('You passed every stop on the route.');
-    else if (missed.length && reached.length) next.push(`${missed.length === 1 ? 'Stop' : 'Stops'} ${list(missed.map((s) => String(s.n)), 6)} not reached (${list([...new Set(missed.map((s) => s.title.split(':')[0].toLowerCase()))], 3)}).`);
-  }
-  const mix = log.where?.mix;
-  if (mix && spot) {
-    const seenZones = new Set();
-    for (const z of spot.zones) {
-      if (seenZones.has(z.habitat) || (mix[z.habitat] ?? 0) >= 5) continue;
-      seenZones.add(z.habitat);
-      const who = z.targets.filter((t) => targets.includes(t.speciesId) && !found.has(t.speciesId) && t.group !== 'dusk').map((t) => name(t.speciesId));
-      // Creeks are thin lines the vegetation map often misses, so only claim it for the wider habitats.
-      if (who.length && z.habitat !== 'wetland-creek') next.push(`Almost none of your route was mapped as ${ZONE_WORD[z.habitat]}, where ${list(who)} ${who.length === 1 ? 'is' : 'are'} listed at this spot.`);
-    }
-  }
-  const km = coveredKm(log);
-  if (km.walk && !km.drive && !km.estimate && log.startedAt && log.hours >= 0.5) {
-    const pace = km.walk / ((Date.parse(log.endedAt) - Date.parse(log.startedAt)) / 3600000);
-    if (pace > 2) next.push(`You averaged ${pace.toFixed(1)} km/h. The app's walk times assume a slow search of about 1.2 km/h (its own rule of thumb).`);
-  }
-  const { unlikely } = surprises(score, log.found);
-  if (unlikely.length) good.push(`${list(unlikely.map((u) => name(u.id)))} ${unlikely.length === 1 ? 'was a long shot' : 'were long shots'} on the night's numbers.`);
-  return [...good.map((text) => ({ kind: 'good', text })), ...next.map((text) => ({ kind: 'try', text }))];
 }

@@ -133,6 +133,23 @@ function nearest(p, lines) {
   return Math.min(FAR_M, Math.round(best));
 }
 
+// The habitat map leaves a gap along a fire trail or road, and a phone is out by
+// 5 to 20 m, so somebody on the trail read as on cleared ground (Mount Banks,
+// 2 Jan 2027: 74% of a walk through woodland). The bush at the edge is what was
+// searched: the nearest within 30 m counts. The distance is a judgement call.
+const TRACK_EDGE_M = [0, 10, 20, 30];
+/** The nearest point to `p` with habitat mapped on it, within 30 m, or null. */
+export function besideTrack([lat, lng], zoneAt) {
+  for (const m of TRACK_EDGE_M) {
+    for (let i = 0; i < (m ? 12 : 1); i++) {
+      const a = (i * Math.PI) / 6;
+      const q = [lat + (m * Math.cos(a)) / 111195, lng + (m * Math.sin(a)) / (111195 * Math.cos((lat * Math.PI) / 180))];
+      if (zoneAt(q)) return q;
+    }
+  }
+  return null;
+}
+
 /** Habitat reader over the app's vegetation tiles. */
 async function habitatReader(points, dir) {
   const index = await getJson(`${dir}/index.json`);
@@ -141,8 +158,11 @@ async function habitatReader(points, dir) {
   const keyOf = ([lat, lng]) => tilesFor({ west: lng, east: lng, north: lat, south: lat })[0];
   const keys = [...new Set(points.map(keyOf))].filter((k) => have.has(k));
   const tiles = new Map(await Promise.all(keys.map(async (k) => [k, await tile('zones', k)])));
-  const zone = (p) => tiles.get(keyOf(p))?.features.find((f) => containsPoint(f.geometry, p[1], p[0]))?.properties.z ?? null;
-  const community = async (p) => {
+  const at = (p) => tiles.get(keyOf(p))?.features.find((f) => containsPoint(f.geometry, p[1], p[0]))?.properties.z ?? null;
+  const beside = (p) => besideTrack(p, at);
+  const zone = (p) => { const q = beside(p); return q && at(q); };
+  const community = async (find) => {
+    const p = beside(find) ?? find;
     const k = keyOf(p);
     if (!tiles.has(k)) return null;
     const fc = await tile('communities', k).catch(() => null);
@@ -159,8 +179,8 @@ const share = (xs, n) => {
 };
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
-/** Raise when a lookup learns something new, so older walks are looked up again. 3: plant names could be wrong on 28 Dec 2026 (scripts/habitat/steady.mjs). */
-export const PLACE_V = 3;
+/** Raise when a lookup learns something new, so older walks are looked up again. 3: plant names could be wrong on 28 Dec 2026 (scripts/habitat/steady.mjs). 4: walks along a fire trail read as cleared ground until 2 Jan 2027. */
+export const PLACE_V = 4;
 
 /** Which positions a lookup was for, so a redrawn route is looked up again. */
 export function placeKey(log) {
