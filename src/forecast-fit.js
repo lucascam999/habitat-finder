@@ -40,7 +40,7 @@ export function forecastCard({ ids, wx, place, when, part, start, seen, hours, s
   title.textContent = 'How close to ideal weather';
   const line = document.createElement('span');
   line.className = 'meta';
-  line.append(...(top.fit > 0 ? [`Closest ${when}: `, speciesLink(top.id, name(top.id)), `, ${Math.round(top.fit * 100)}% of its ideal`] : [`Gusts are over the safety limit ${when}`]));
+  line.append(`Closest ${when}: `, speciesLink(top.id, name(top.id)), `, ${Math.round(top.fit * 100)}% of its ideal`);
   head.append(title, line);
   const note = document.createElement('p');
   note.className = 'meta';

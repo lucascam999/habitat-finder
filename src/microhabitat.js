@@ -50,7 +50,8 @@ export function sinceSunset(iso, lat, lng) {
 /**
  * Everything known about each find: [{ speciesId, how, count, tags, via, at,
  * place (from walk-place.js), sunset, moon, wx }], one per pin, or one for the
- * species when it has no pin.
+ * species when it has no pin. With several pins each is one animal, or a find
+ * of two read as two at every pin.
  */
 export function microOf(log, loc) {
   return (log.found || []).flatMap((f) => {
@@ -59,7 +60,7 @@ export function microOf(log, loc) {
       const at = place?.at || (pins.length > 1 ? null : f.at) || null;
       const hour = at ? Math.floor(minutesInto(log.date, at) / 60) : null;
       return {
-        speciesId: f.speciesId, how: f.how, ...(f.guess ? { guess: true } : {}), count: f.count ?? 1, tags: f.tags || {}, via: place?.via ?? null, at, place,
+        speciesId: f.speciesId, how: f.how, ...(f.guess ? { guess: true } : {}), count: pins.length > 1 ? 1 : f.count ?? 1, tags: f.tags || {}, via: place?.via ?? null, at, place,
         sunset: at && loc ? sinceSunset(at, loc.lat, loc.lng) : null,
         moon: at && loc ? { up: moonAltitude(new Date(at), loc.lat, loc.lng) > 0, lit: Math.round(moonIllumination(new Date(at)) * 100) } : null,
         wx: hour === null ? null : log.hourly?.find((r) => r.hour === hour) ?? null

@@ -8,7 +8,7 @@
 // and FrogID. It is their own page and nothing here is sent anywhere.
 import { KINDS } from './animals.js';
 import { frogidRows } from './frogid.js';
-import { inatLifeRows } from './inat-life.js';
+import { inatLifeRows, kindIn } from './inat-life.js';
 import { lifeList } from './intel.js';
 import { keepTrying } from './photo-credit.js';
 import { dayText, localTime, nightDate } from './sydney-time.js';
@@ -49,9 +49,12 @@ const roundKm = (km) => (km < 10 ? Math.round(km * 10) / 10 : Math.round(km));
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
 const finds = (log) => [...new Set((log.found || []).filter((f) => !f.guess).map((f) => f.speciesId))]; // an unsure call is not a find
 
-/** Every find as { date, id, name }, whichever of the three it came from. */
+/** The app's own walks and FrogID are all in Australia. A sighting brings its country from iNaturalist. */
+const HOME = 'Australia';
+
+/** Every find as { date, id, name, country }, whichever of the three it came from. */
 function allFinds({ logs, observations = [], frogid = {}, speciesByTaxon, frogOf = () => null }) {
-  const out = logs.flatMap((l) => finds(l).map((id) => ({ date: l.date, id })));
+  const out = logs.flatMap((l) => finds(l).map((id) => ({ date: l.date, id, country: HOME })));
   // A photo from after midnight belongs to the walk that was still going, not to another day.
   const late = logs.filter((l) => l.endedAt && nightDate(l.endedAt) === l.date).map((l) => [l.date, new Date(Date.parse(`${l.date}T00:00:00Z`) + 86400000).toISOString().slice(0, 10), new Set(finds(l)), localTime(l.endedAt) < '05:00']).filter((x) => x[3]);
   const extras = new Map(); // scientific name -> id, for animals not in our list
@@ -61,9 +64,9 @@ function allFinds({ logs, observations = [], frogid = {}, speciesByTaxon, frogOf
     const id = row.id || `inat-${row.taxonId}`;
     if (!row.id) extras.set(row.name, id);
     const walk = late.find(([, next, ids]) => next === row.first && ids.has(id));
-    out.push({ date: walk ? walk[0] : row.first, id, name: row.commonName });
+    out.push({ date: walk ? walk[0] : row.first, id, name: row.commonName, latin: row.name, kind: kindIn(o.taxon), country: o.country });
   }
-  for (const [key, c] of Object.entries(frogid)) for (const row of frogidRows({ [key]: c }, frogOf)) out.push({ date: row.first, id: row.id || extras.get(row.name) || `frogid-${row.name}`, name: row.name });
+  for (const [key, c] of Object.entries(frogid)) for (const row of frogidRows({ [key]: c }, frogOf)) out.push({ date: row.first, id: row.id || extras.get(row.name) || `frogid-${row.name}`, name: row.name, kind: 'frog', country: HOME });
   return out;
 }
 
@@ -91,10 +94,11 @@ export function yearSummary(year, o) {
   const byId = new Map();
   for (const f of allFinds(o)) {
     if (!inYear(f.date)) continue;
-    const cur = byId.get(f.id) ?? byId.set(f.id, { id: f.id, name: speciesById.get(f.id)?.commonName || f.name || f.id, taxon: speciesById.get(f.id)?.taxon ?? null, profile: speciesById.has(f.id), dates: new Set() }).get(f.id);
+    const cur = byId.get(f.id) ?? byId.set(f.id, { id: f.id, name: speciesById.get(f.id)?.commonName || f.name || f.id, taxon: speciesById.get(f.id)?.taxon ?? f.kind ?? null, latin: f.latin ?? null, profile: speciesById.has(f.id), dates: new Set(), countries: new Set() }).get(f.id);
+    if (typeof f.country === 'string') cur.countries.add(f.country);
     cur.dates.add(f.date);
   }
-  const species = [...byId.values()].map((s) => { const dates = [...s.dates].sort(); return { ...s, dates, isNew: before && inYear(ever.get(s.id)?.first ?? dates[0]) }; })
+  const species = [...byId.values()].map((s) => { const dates = [...s.dates].sort(); const countries = [...s.countries].sort((a, b) => Number(b === HOME) - Number(a === HOME) || a.localeCompare(b)); return { ...s, dates, countries, abroad: countries.length > 0 && !countries.includes(HOME), isNew: before && inYear(ever.get(s.id)?.first ?? dates[0]) }; })
     .sort((a, b) => Number(b.isNew) - Number(a.isNew) || b.dates.length - a.dates.length || a.name.localeCompare(b.name));
 
   const nights = new Map(); // date -> { ids, day }
@@ -118,6 +122,7 @@ export function yearSummary(year, o) {
   return {
     year, walks, species,
     fresh: species.filter((s) => s.isNew),
+    abroad: species.filter((s) => s.abroad),
     nights: dates.length,
     anyDay: dates.some(([, n]) => n.day),
     km: roundKm(sum(onFoot.map(kmOf))),
@@ -151,6 +156,25 @@ export function foundWords(dates) {
   return dates.length === 1 ? `Once, ${dayText(dates[0])}` : `${dates.length === 2 ? 'Twice' : `${dates.length} times`}, first ${dayText(dates[0])}`;
 }
 
+/**
+ * The list split by country, Australia first, when some of it is from overseas
+ * (Lucas, 2 Jan 2027). Each animal is in one part only: one seen in Australia
+ * too stays there. Null when it is all from one place.
+ * @returns {{ name: string, species: object[] }[]|null}
+ */
+export function byCountry(species) {
+  if (!species.some((s) => s.abroad)) return null;
+  const parts = new Map();
+  for (const s of species) { const k = s.abroad ? s.countries.find(Boolean) ?? 'Overseas' : HOME; parts.set(k, [...(parts.get(k) ?? []), s]); }
+  return [...parts].map(([name, list]) => ({ name, species: list })).sort((a, b) => Number(b.name === HOME) - Number(a.name === HOME) || b.species.length - a.species.length || a.name.localeCompare(b.name));
+}
+
+/** "Thailand", "Thailand and Cambodia", "Thailand, Cambodia and 2 more". */
+export function countryWords(species) {
+  const names = byCountry(species).map((p) => p.name).filter((n) => n !== HOME);
+  return names.length < 3 ? names.join(' and ') : `${names[0]}, ${names[1]} and ${names.length - 2} more`;
+}
+
 /** The animals for the front: ones with a photo of their own, then targets, then new this year, then found least. */
 export function frontFinds(species, { targets = new Set(), ownPhoto = () => false, photo = () => true } = {}) {
   const order = (s) => [ownPhoto(s.id) ? 0 : 1, targets.has(s.id) ? 0 : 1, s.isNew ? 0 : 1, s.dates.length];
@@ -167,7 +191,10 @@ export function frontFinds(species, { targets = new Set(), ownPhoto = () => fals
  */
 export function photoFor(id, year, { own = [], speciesByTaxon, library = [] }) {
   const idOf = (t) => speciesByTaxon.get(t.id) ?? t.up.map((a) => speciesByTaxon.get(a)).filter(Boolean).at(-1);
-  const mine = own.filter((o) => o.photo && o.on && yearOf(o.on) === year && idOf(o.taxon) === id).sort((a, b) => a.on.localeCompare(b.on)).at(-1);
+  // One from overseas is not in our list, so it goes by iNaturalist's number.
+  const other = /^inat-(\d+)$/.exec(id)?.[1];
+  const same = (t) => (other ? [t.id, ...t.up].includes(Number(other)) : idOf(t) === id);
+  const mine = own.filter((o) => o.photo && o.on && yearOf(o.on) === year && same(o.taxon)).sort((a, b) => a.on.localeCompare(b.on)).at(-1);
   if (mine) return { ...mine.photo, mine: true };
   const first = ['head', 'side', 'whole', 'front', 'above'];
   const rank = (p) => (first.indexOf(p.view) + 1) || 99;
@@ -230,11 +257,14 @@ export function openYear(o, start = null) {
   }
   const opens = (page, cls, ...kids) => { const b = el('button', { type: 'button', class: cls, 'data-yr': page }, ...kids); b.addEventListener('click', () => show(page)); return b; };
 
+  // A tag on nearly every row says nothing: "new to you" has its own list.
+  const mostNew = () => s.fresh.length * 2 > s.species.length;
   function speciesRow(x) {
     const p = photo(x.id);
     const pic = el('span', { class: 'yr-thumb', 'aria-hidden': 'true' }, p ? keepTrying(el('img', { src: srcOf(p, 'small'), alt: '', loading: 'lazy', decoding: 'async' })) : x.name[0]);
-    const words = el('span', { class: 'yr-words' }, el('b', {}, x.name), sciName(x.id, { block: true }), el('span', { class: 'meta' }, foundWords(x.dates)));
-    return el('li', {}, el(x.profile ? 'button' : 'div', { class: 'yr-row', ...(x.profile ? { type: 'button', 'data-open-species': x.id } : {}) }, pic, words, x.isNew ? el('span', { class: 'yr-new' }, 'New') : null, x.profile ? go() : null));
+    const words = el('span', { class: 'yr-words' }, el('b', {}, x.name), x.profile ? sciName(x.id, { block: true }) : x.latin && x.latin !== x.name ? el('i', { class: 'sp-sci own-line', lang: 'la' }, x.latin) : null,
+      el('span', { class: 'meta' }, foundWords(x.dates), x.abroad || x.countries.length < 2 ? null : `, also in ${x.countries.filter((c) => c !== HOME).map((c) => c || 'another country').join(' and ')}`));
+    return el('li', {}, el(x.profile ? 'button' : 'div', { class: 'yr-row', ...(x.profile ? { type: 'button', 'data-open-species': x.id } : {}) }, pic, words, x.isNew && !mostNew() ? el('span', { class: 'yr-new' }, 'New') : null, x.profile ? go() : null));
   }
   function walkRow(l) {
     const n = finds(l).length;
@@ -246,12 +276,16 @@ export function openYear(o, start = null) {
     return el('li', {}, b);
   }
   const list = (rows) => el('ul', { class: 'yr-list' }, ...rows);
+  /** Rows under a heading for each country, when some are from overseas. */
+  const places = (all) => byCountry(all)?.flatMap((p) => [el('h3', {}, `${p.name}, ${p.species.length} species`),
+    p.name !== HOME && p.species.some((x) => !x.profile) ? el('p', { class: 'meta' }, 'The app only covers Australia, so the ones with no arrow have no page to open.') : null,
+    list(p.species.map(speciesRow))].filter(Boolean)) ?? [list(all.map(speciesRow))];
   const part = (words, rows) => (rows.length ? [el('h3', {}, words), list(rows)] : []);
 
   function byKind(all) {
     const kinds = KINDS.map((k) => [k.taxon, k.label, all.filter((x) => x.taxon === k.taxon).length]).filter(([, , n]) => n);
     const rows = el('div', {});
-    const fill = () => rows.replaceChildren(list(all.filter((x) => shown.kind === 'all' || x.taxon === shown.kind).map(speciesRow)));
+    const fill = () => rows.replaceChildren(...places(all.filter((x) => shown.kind === 'all' || x.taxon === shown.kind)));
     fill();
     if (kinds.length < 2) return [rows];
     const bar = el('div', { class: 'seg yr-seg', role: 'group', 'aria-label': 'Kind of animal' }, ...[['all', 'All', all.length], ...kinds].map(([id, label, n]) => {
@@ -273,6 +307,7 @@ export function openYear(o, start = null) {
       return [`${MONTHS[m]} ${s.year}`, [...part([many(nights, s.anyDay ? 'day' : 'night'), ' out', km ? `, ${km} km` : ''].join(''), s.walks.filter((l) => l.date.startsWith(at)).map(walkRow)), ...part(`${inMonth.length} species`, inMonth.map(speciesRow))]];
     }
     if (name === 'fresh') return [`${s.fresh.length} new to you`, [el('p', { class: 'meta' }, `Found for the first time in ${s.year}, going by your walks, iNaturalist and FrogID.`), ...byKind(s.fresh)]];
+    if (name === 'abroad') return [`${s.abroad.length} species overseas`, byKind(s.abroad)];
     if (name === 'nights') return [`${s.nights} ${outWord(s, s.nights)}`, [list(s.walks.map(walkRow))]];
     if (name === 'km') {
       const far = s.walks.filter(kmOf).sort((a, b) => kmOf(b) - kmOf(a));
@@ -341,6 +376,7 @@ export function openYear(o, start = null) {
     const wide = (name, label, words) => opens(name, 'yr-tile wide', el('span', {}, el('span', { class: 'meta' }, label), el('b', {}, words)), go());
     return [pick, ...strip(),
       el('div', { class: 'yr-tiles' }, ...yearTiles(s).map(([name, n, words], i, all) => opens(name, `yr-tile${i === all.length - 1 && i % 2 === 0 ? ' last' : ''}`, el('span', {}, el('b', {}, String(n)), el('span', { class: 'meta' }, words)), go())),
+        s.abroad.length ? wide('abroad', 'Seen overseas', `${countryWords(s.abroad)}, ${s.abroad.length}\u00a0species`) : null,
         s.best ? wide('best', s.best.day ? 'Best day' : 'Best night', `${dayText(s.best.date)}, ${s.best.ids.size} species`) : null,
         s.park ? wide('park', 'Most visited', `${s.park.name}, ${s.park.walks.length}\u00a0times`) : null),
       months()];

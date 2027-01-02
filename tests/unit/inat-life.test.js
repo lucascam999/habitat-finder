@@ -76,3 +76,19 @@ test('changing the username drops the old list and fetches the new user', async 
   assert.equal(out.user, 'Mate_1');
   assert.ok(cachedInatLife(store));
 });
+
+test('each sighting keeps its country and not its list of places, and a name known is not asked for again', async () => {
+  const store = memStore({ 'hf.inatUser.v1': 'someone' });
+  const asked = [];
+  const ob = (id, place_ids) => ({ id, observed_on: '2026-10-01', place_ids, taxon: { id, rank: 'species', name: `T ${id}`, ancestor_ids: [] } });
+  const fetcher = async (u) => {
+    asked.push(u);
+    return { ok: true, json: async () => ({ results: u.includes('/places/') ? [{ id: 6967, name: 'Thailand', admin_level: 0 }] : [ob(1, [6744, 9]), ob(2, [6967, 12]), ob(3, [777]), ob(4, [])] }) };
+  };
+  const out = await refreshInatLife({ store, fetcher });
+  assert.deepEqual(out.observations.map((o) => o.country), ['Australia', 'Thailand', '', undefined]);
+  assert.ok(out.observations.every((o) => !('places' in o)));
+  assert.match(asked[1], /places\/6967,12,777\?/);
+  await refreshInatLife({ store, fetcher, force: true });
+  assert.match(asked[3], /places\/777\?/);
+});

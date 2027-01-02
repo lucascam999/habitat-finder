@@ -187,7 +187,7 @@ test('live walk records a GPS track and a photo, both kept on the saved walk', a
   const download = page.waitForEvent('download');
   await card.locator('[data-review]').click();
   await expect(page.locator('#tab-log .lg-photos img')).toHaveCount(1);
-  await page.getByRole('button', { name: /GPX/ }).click();
+  await page.getByRole('button', { name: 'Download GPS track' }).click();
   expect((await download).suggestedFilename()).toMatch(/\.gpx$/);
 });
 
@@ -315,4 +315,21 @@ test('starting a walk far from any trail, or with location off: nothing filled i
   await page.reload();
   await expect(page.locator('body')).toHaveAttribute('data-ready', 'true');
   await expect(hint(page)).toContainText(/Location is off|Could not get your location/);
+});
+
+test('your year in herping: animals from overseas are under their country', async ({ page }) => {
+  await page.addInitScript(() => {
+    const ob = (id, name, up, country) => ({ observed_on: '2026-10-22', country, taxon: { id, rank: 'species', name, preferred_common_name: `Test ${name}`, ancestor_ids: up } });
+    localStorage.setItem('hf.inatUser.v1', 'lucascameron');
+    localStorage.setItem('hf.inatLife.v1', JSON.stringify({ v: 2, user: 'lucascameron', fetchedAt: Date.now(), observations: [ob(900001, 'Froggus overseas', [20978, 20979], 'Thailand'), ob(900002, 'Serpens overseas', [26172, 85553], 'Thailand'), ob(900003, 'Lacerta overseas', [26172], 'Cambodia')] }));
+    localStorage.setItem('hf.inatFinds.v1', JSON.stringify({ user: 'lucascameron', obs: [] }));
+  });
+  await openLog(page);
+  await page.locator('[data-year]').click();
+  const box = page.locator('#year');
+  await expect(box.locator('[data-yr="abroad"]')).toContainText('Thailand and Cambodia, 3');
+  await box.locator('[data-yr="species"]').click();
+  await expect(box.locator('h3')).toHaveText([/^Australia, \d+ species$/, 'Thailand, 2 species', 'Cambodia, 1 species']);
+  await box.getByRole('button', { name: /^Snakes/ }).click();
+  await expect(box.locator('.yr-list li', { hasText: 'Serpens overseas' })).toBeVisible();
 });

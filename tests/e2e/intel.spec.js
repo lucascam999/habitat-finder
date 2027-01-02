@@ -1078,7 +1078,7 @@ test('the life list on Me sorts by family and genus and can be searched, with an
     localStorage.setItem('hf.inatUser.v1', 'made-up');
     const obs = (id, name, common, up) => ({ observed_on: '2026-10-01', taxon: { id, rank: 'species', name, preferred_common_name: common, ancestor_ids: [...up, id] } });
     localStorage.setItem('hf.inatFinds.v1', JSON.stringify({ user: 'made-up', obs: [] }));
-    localStorage.setItem('hf.inatLife.v1', JSON.stringify({ fetchedAt: Date.now(), user: 'made-up', observations: [
+    localStorage.setItem('hf.inatLife.v1', JSON.stringify({ v: 2, fetchedAt: Date.now(), user: 'made-up', observations: [
       obs(9000001, 'Gekko gecko', 'Tokay Gecko', [26036, 33177]), obs(9000002, 'Phrynoidis asper', 'River Toad', [20978, 21359]), obs(9000003, 'Cyrtodactylus peguensis', 'Pegu Bent-toed Gecko', [26036, 33177]), obs(9000004, 'Fejervarya cancrivora', 'Mangrove Frog', [20978, 64723])
     ] }));
     localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: 'made-up', date: '2026-12-01', spotId: null, place: { name: 'Made up' }, hours: 1, method: 'walk', found: [{ speciesId: 'broad-tailed-gecko', how: 'seen' }] }]));
