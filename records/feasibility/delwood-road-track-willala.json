@@ -1,1 +1,55 @@
-{"id":"delwood-road-track-willala","checked":"2027-01-02","parkingToRoadM":0,"options":[{"id":"track","mode":"walk","sig":"935187c9ff40","oneWayM":1270,"trackM":1270,"footpathM":0,"streetM":0,"busyM":0,"lockedRoadM":0,"unmappedM":0,"roads":{},"parkingToStartM":0,"endToBusyRoadM":100,"onNamedTrackPct":2,"housesPct":0,"bushStartM":0,"noEntryM":0,"aboriginalPlace":"clear","unprovenM":0,"unprovenLots":[]}],"gatesOnDrive":[],"dirtOnDriveM":15996,"parkingUnproven":false,"driveUnprovenM":3532,"driveLots":["2//DP1189250","44//DP755528","51//DP755528","10//DP755528","11//DP755528","30//DP755528","6//DP755528","31//DP755528"],"reviewed":[{"issue":"land-drive","reason":"National Parks plan for Willala (https://www.environment.nsw.gov.au/sites/default/files/willala-aboriginal-area-plan-of-management-100384.pdf) says the way in is from the west by Delwood Road, or from the north by forest roads through Pilliga East State Forest. Neither crosses these lots.","date":"2027-01-02"},{"issue":"land","reason":"3532 m of the mapped track crosses lots (2//DP1189250, 44//DP755528, 51//DP755528, 10//DP755528, 11//DP755528, 30//DP755528, 6//DP755528, 31//DP755528) no open map gives an owner for. The page says the owner is not shown.","date":"2027-01-02"},{"issue":"wrong-track","reason":"The walk follows a mapped track the whole way. OpenStreetMap has no name for it, and leaves the rest unnamed, so the name shown is the one for the place or the street it starts from.","date":"2027-01-02"}]}
+{
+  "id": "delwood-road-track-willala",
+  "checked": "2027-01-02",
+  "parkingToRoadM": 0,
+  "options": [
+    {
+      "id": "track",
+      "mode": "walk",
+      "sig": "935187c9ff40",
+      "oneWayM": 1270,
+      "trackM": 1270,
+      "footpathM": 0,
+      "streetM": 0,
+      "busyM": 0,
+      "lockedRoadM": 0,
+      "unmappedM": 0,
+      "roads": {},
+      "parkingToStartM": 0,
+      "endToBusyRoadM": 100,
+      "onNamedTrackPct": 2,
+      "housesPct": 0,
+      "bushStartM": 0,
+      "noEntryM": 0,
+      "aboriginalPlace": "clear",
+      "unprovenM": 0,
+      "unprovenLots": []
+    }
+  ],
+  "gatesOnDrive": [],
+  "dirtOnDriveM": 15996,
+  "parkingUnproven": false,
+  "driveUnprovenM": 3532,
+  "driveLots": [
+    "2//DP1189250",
+    "44//DP755528",
+    "51//DP755528",
+    "10//DP755528",
+    "11//DP755528",
+    "30//DP755528",
+    "6//DP755528",
+    "31//DP755528"
+  ],
+  "reviewed": [
+    {
+      "issue": "land",
+      "reason": "National Parks plan for Willala (https://www.environment.nsw.gov.au/sites/default/files/willala-aboriginal-area-plan-of-management-100384.pdf) says the way in is from the west by Delwood Road, or from the north by forest roads through Pilliga East State Forest. Neither crosses these lots. 3532 m of the mapped track crosses lots (2//DP1189250, 44//DP755528, 51//DP755528, 10//DP755528, 11//DP755528, 30//DP755528, 6//DP755528, 31//DP755528) no open map gives an owner for. The page says the owner is not shown.",
+      "date": "2027-01-02"
+    },
+    {
+      "issue": "wrong-track",
+      "reason": "The walk follows a mapped track the whole way. OpenStreetMap has no name for it, and leaves the rest unnamed, so the name shown is the one for the place or the street it starts from.",
+      "date": "2027-01-02"
+    }
+  ]
+}

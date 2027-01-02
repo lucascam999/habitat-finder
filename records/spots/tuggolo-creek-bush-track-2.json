@@ -14,7 +14,17 @@
     "lng": 151.46691,
     "note": "Dirt road edge at the trail. Pull right off the road and leave the trail and any gate clear.",
     "nightGate": {
-      "status": "none"
+      "status": "unknown",
+      "why": "The map has no joined up road out from here, so a gate on the way could not be ruled out. Read any sign on the drive in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,
