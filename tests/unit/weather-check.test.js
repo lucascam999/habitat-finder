@@ -34,13 +34,14 @@ print(json.dumps([b['temp'], b['wind']]))`);
   assert.deepEqual(mix, [[22, 20.5], [15, 15]]);
 });
 
-test('every station has a place in Australia, a height and a state', () => {
+test('every station has a place in Australia, a height, a state and a kind', () => {
   const list = JSON.parse(readFileSync(`${DIR}/stations.json`, 'utf8'));
   assert.ok(list.length > 500);
   assert.equal(new Set(list.map((s) => s[0])).size, list.length);
-  for (const [id, lat, lng, height, state] of list) {
+  for (const [id, lat, lng, height, state, kind] of list) {
     assert.ok(/^9[45]\d{3}$/.test(id) && lat > -44.5 && lat < -9 && lng > 112 && lng < 155 && height > -20 && height < 2230, id);
     assert.ok(['NSW', 'ACT', 'QLD', 'VIC', 'SA', 'WA', 'NT', 'TAS'].includes(state), id);
+    assert.ok(['Coast', 'Inland', 'Dry country', 'Mountains', 'Tropics'].includes(kind), id);
   }
 });
 
@@ -56,4 +57,29 @@ t['app temp'] = ${good ? "r.normal(0, 1.5, n)" : "np.mean([t[m + ' temp'] for m 
 print(json.dumps(bool(better_mix(t, 'temp')['sure'])))`);
   assert.equal(sure(true), true);
   assert.equal(sure(false), false);
+});
+
+test('a mix that only suits one kind of place, and a steady lean in one, are both found', { skip: !numpy && 'needs numpy' }, () => {
+  const got = py(`import numpy as np, tempfile, pathlib
+import report
+from common import MODELS, stations, write_rows
+r = np.random.default_rng(5); d = pathlib.Path(tempfile.mkdtemp())
+some = [s for k in ('Coast', 'Inland', 'Dry country', 'Tropics', 'Mountains') for s in [s for s in stations() if s[5] == k][:12]]
+who = ['app', *MODELS]
+head = ['station', 'part', 'lead', 'real gusty', 'real light', *(f'{w} {q}' for w in who for q in ('temp', 'humid', 'wind', 'gust'))]
+for day in range(1, 41):
+    rows = []
+    for s in some:
+        e = {m: r.normal(0, 1.5) for m in MODELS}
+        if s[5] == 'Tropics': e['GFS'] = r.normal(0, 0.2)
+        if s[5] == 'Mountains': e = {m: x * 0.5 - 1.5 for m, x in e.items()}
+        e['app'] = np.mean([e[m] for m in MODELS])
+        rows.append([s[0], 'evening', '1', '', '1', *(x for w in who for x in (f'{e[w]:.2f}', '', '', '10'))])
+    write_rows(d / 'scores' / f"2027-{1 if day < 32 else 2:02d}-{day if day < 32 else day - 31:02d}.csv.gz", [head, *rows])
+import contextlib, io
+with contextlib.redirect_stdout(io.StringIO()): report.write(d, d / 'issue.md')
+print(json.dumps((d / 'issue.md').read_text()))`);
+  assert.match(got, /Tropics: temperature, evening, 1 day ahead: GFS misses/);
+  assert.match(got, /Mountains: temperature, evening, 1 day ahead: the app keeps reading 1\.\d+ C too low/);
+  assert.doesNotMatch(got, /(Coast|Inland|Dry country):/);
 });

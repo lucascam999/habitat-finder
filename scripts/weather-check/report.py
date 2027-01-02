@@ -8,6 +8,10 @@ only when something needs a look: another mix does better, or a source has stopp
 A better mix is only called when it is found on the first half of the days and still at
 least 3% closer on the second half, by more than chance. With hundreds of mixes to pick
 from, the best of them on the same days would always look good.
+
+Each kind of place (kinds.py) and each state is judged on its own as well, so a mix that
+is best for the country but not for one part of it shows up. That is many more looks, so
+there it must be better by far more than chance (STRICT).
 """
 import csv
 import gzip
@@ -24,6 +28,8 @@ from common import GUSTY, LIGHT, MODELS, stations
 WINDOW = 90  # days looked at
 MIN_DAYS = 28
 MIN_GAIN = 0.03
+MIN_STATIONS = 8  # fewer say more about the stations than about the kind of place
+STRICT = 0.1  # percent: about 150 looks a day, against 2.5 for the whole country
 DAY_COOL = 0.5  # the app warms afternoons by this (../forecast/open_data.py), so the other mixes get it too
 SEASONS = {12: 'Summer', 1: 'Summer', 2: 'Summer', 3: 'Autumn', 4: 'Autumn', 5: 'Autumn', 6: 'Winter', 7: 'Winter', 8: 'Winter', 9: 'Spring', 10: 'Spring', 11: 'Spring'}
 UNITS = {'temp': ('Temperature', 'C', 2), 'humid': ('Humidity', 'points', 1), 'wind': ('Steady wind', 'km/h', 1)}
@@ -55,30 +61,55 @@ def miss(table, who, what):
     return (float(np.abs(d).mean()), float(d.mean()), len(d)) if len(d) else (math.nan, math.nan, 0)
 
 
-def better_mix(table, what, warm=0.0):
-    """The best other mix on the first half of the days, and how it does on the second. None with too few days."""
+def closer(table, late, was, now, low):
+    """How much closer `now` is than `was` on the late days, and whether that is surely more than chance. Days are drawn whole."""
+    gain = (np.abs(was) - np.abs(now))[late]
+    before = float(np.abs(was[late]).mean())
+    each = [gain[table['day'][late] == d] for d in np.unique(table['day'][late])]
+    sums, counts = np.array([g.sum() for g in each]), np.array([len(g) for g in each])
+    draw = np.random.default_rng(1).integers(0, len(each), (1000 if low > 1 else 10000, len(each)))
+    least = float(np.percentile(sums[draw].sum(1) / counts[draw].sum(1), low))
+    share = float(gain.mean()) / before
+    return {'was': before, 'now': before - float(gain.mean()), 'share': share, 'sure': least > 0 and share >= MIN_GAIN}
+
+
+def halves(table):
     days = np.unique(table['day'])
+    return None if len(days) < MIN_DAYS else np.isin(table['day'], days[:len(days) // 2])
+
+
+def lean(table, what, low=2.5):
+    """Would taking off what the app leaned by on the first half of the days help on the second?"""
+    early, app = halves(table), table[f'app {what}']
+    ok = np.isfinite(app)
+    if early is None or not (ok & early).any() or not (ok & ~early).any():
+        return None
+    by = float(app[ok & early].mean())
+    return {'by': by, **closer(table, ok & ~early, app, app - by, low)}
+
+
+def better_mix(table, what, warm=0.0, low=2.5):
+    """The best other mix on the first half of the days, and how it does on the second. None with too few days."""
+    early = halves(table)
     names = [m for m in MODELS if np.isfinite(table[f'{m} {what}']).mean() > 0.8]
-    if len(days) < MIN_DAYS or not names:
+    if early is None or not names:
         return None
     x = np.array([table[f'{m} {what}'] for m in names]) + warm
     app = table[f'app {what}']
     ok = np.isfinite(x).all(0) & np.isfinite(app)
-    early = np.isin(table['day'], days[:len(days) // 2])
-    of = lambda ix, keep: float(np.abs(x[list(ix)][:, keep].mean(0)).mean())
-    mixes = [c for n in range(1, len(names) + 1) for c in itertools.combinations(range(len(names)), n)]
-    best = min(mixes, key=lambda c: of(c, ok & early))
-    late = ok & ~early
-    if not late.any():
+    if not (ok & early).any() or not (ok & ~early).any():
         return None
-    gain = np.abs(app[late]) - np.abs(x[list(best)][:, late].mean(0))
-    was = float(np.abs(app[late]).mean())
-    each = [gain[table['day'][late] == d] for d in np.unique(table['day'][late])]
-    sums, counts = np.array([g.sum() for g in each]), np.array([len(g) for g in each])
-    draw = np.random.default_rng(1).integers(0, len(each), (1000, len(each)))
-    low = float(np.percentile(sums[draw].sum(1) / counts[draw].sum(1), 2.5))
-    share = float(gain.mean()) / was
-    return {'mix': [names[i] for i in best], 'was': was, 'now': was - float(gain.mean()), 'share': share, 'sure': low > 0 and share >= MIN_GAIN}
+    first = x[:, ok & early]
+    mixes = [c for n in range(1, len(names) + 1) for c in itertools.combinations(range(len(names)), n)]
+    best = list(min(mixes, key=lambda c: float(np.abs(first[list(c)].mean(0)).mean())))
+    return {'mix': [names[i] for i in best], **closer(table, ok & ~early, app, x[best].mean(0), low)}
+
+
+def places(table, place):
+    """(name, which rows) for each kind of place and each state, where there are enough stations. Canberra counts with NSW."""
+    kind = np.array([place[s][5] if s in place else '' for s in table['station']])
+    state = np.array([place[s][4].replace('ACT', 'NSW') if s in place else '' for s in table['station']])
+    return [(name, of == name) for of in (kind, state) for name in sorted(set(of)) if name and len(set(table['station'][of == name])) >= MIN_STATIONS]
 
 
 def same_day(late, evening, km=40, height=300, weight=0.3):
@@ -125,6 +156,28 @@ def write(folder, issue=None):
                 flags.append(f'A better mix of forecasts: {line}.')
     if out[-1] == '':
         out.append(f'Not enough days yet: it needs {MIN_DAYS}.')
+    out += ['', '## And in each kind of place?', '']
+    looks = 0
+    for (part, lead), t in sorted(recent.items()):
+        if part == 'late':
+            continue
+        for name_of, keep in places(t, place):
+            here = part_of(t, keep)
+            for what, (name, unit, digits) in UNITS.items():
+                label = f"{name_of}: {name.lower()}, {part}, {lead} day{'s' if lead > 1 else ''} ahead"
+                got = better_mix(here, what, DAY_COOL if what == 'temp' and part == 'afternoon' else 0, STRICT)
+                off = lean(here, what, STRICT)
+                looks += got is not None
+                if got and got['sure']:
+                    line = f"{label}: {' + '.join(got['mix'])} misses by {got['now']:.{digits}f} {unit}, the app by {got['was']:.{digits}f} ({got['share'] * 100:+.0f}%)"
+                    out.append(f'- **Better.** {line}')
+                    flags.append(f'A better mix of forecasts in one kind of place. {line}.')
+                if off and off['sure']:
+                    line = f"{label}: the app keeps reading {abs(off['by']):.{digits}f} {unit} too {'high' if off['by'] > 0 else 'low'}. Taking that off: {off['was']:.{digits}f} to {off['now']:.{digits}f} ({off['share'] * 100:+.0f}%)"
+                    out.append(f'- **Leans.** {line}')
+                    flags.append(f'The app leans one way in one kind of place. {line}.')
+    if out[-1] == '':
+        out.append(f'Looked at {looks} ways: nothing beats the mix the app uses anywhere.' if looks else f'Not enough days yet: it needs {MIN_DAYS}.')
     out.append('')
 
     for (part, lead), t in sorted(recent.items()):
@@ -138,20 +191,22 @@ def write(folder, issue=None):
                 out.append(f"| {'**App**' if who == 'app' else who} | " + ' | '.join(f'{m:.{d}f} ({b:+.{d}f})' if n else '' for (m, b, n), d in cells) + f' | {cells[0][0][2]} |')
         out.append('')
 
-    t = recent.get(('evening', 1))
-    if t:
-        height = np.array([place[s][3] if s in place else 0 for s in t['station']])
-        state = np.array([place[s][4] if s in place else '' for s in t['station']])
-        rows = [('Under 300 m', height < 300), ('300 to 600 m', (height >= 300) & (height < 600)), ('600 to 900 m', (height >= 600) & (height < 900)), ('900 m and up', height >= 900)]
-        rows += [(s, state == s) for s in sorted(set(state)) if s]
-        out += ['## The app in each kind of place, evening, 1 day ahead', '', '| | ' + ' | '.join(f'{n} ({u})' for n, u, _ in UNITS.values()) + ' | Readings |', '|---' * (len(UNITS) + 2) + '|']
-        for name, keep in rows:
+    for part in ('evening', 'afternoon'):
+        t = recent.get((part, 1))
+        if not t:
+            continue
+        high = np.array([place[s][3] >= 900 if s in place else False for s in t['station']])
+        out += [f'## The app in each kind of place, {part}, 1 day ahead', '', '| | ' + ' | '.join(f'{n} ({u})' for n, u, _ in UNITS.values()) + ' | Readings |', '|---' * (len(UNITS) + 2) + '|']
+        for name, keep in [*places(t, place), ('900 m and up', high)]:
             cells = [(miss(part_of(t, keep), 'app', q), d) for q, (_, _, d) in UNITS.items()]
             if cells[0][0][2]:
                 out.append(f'| {name} | ' + ' | '.join(f'{m:.{d}f} ({b:+.{d}f})' if n else '' for (m, b, n), d in cells) + f' | {cells[0][0][2]} |')
+        out.append('')
+    t = recent.get(('evening', 1))
+    if t:
         whole = tables[('evening', 1)]
         season = np.array([SEASONS[int(d[5:7])] for d in whole['day']])
-        out += ['', '## Each season so far, evening temperature, 1 day ahead', '', '| | App | ' + ' | '.join(MODELS) + ' | Days |', '|---' * (len(MODELS) + 3) + '|']
+        out += ['## Each season so far, evening temperature, 1 day ahead', '', '| | App | ' + ' | '.join(MODELS) + ' | Days |', '|---' * (len(MODELS) + 3) + '|']
         for s in ('Summer', 'Autumn', 'Winter', 'Spring'):
             if (season == s).any():
                 q = part_of(whole, season == s)
