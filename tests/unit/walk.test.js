@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CUT, addTrackFix, coveredKm, cutTrack, findPoints, forecastMisses, gapCount, hourlyRows, forDay, localIso, localTime, metresToPath, nearestOnTrack, nightDate,
-  pastWeatherUrl, pinFinds, positionAt, rubOut, rubTrack, stopsReached, surprises, timingFor, trackPieces, trackRuns, trimmedTimes, walkTimes, walkWindows, withoutDrive
+  pastWeatherUrl, pinFinds, positionAt, rubOut, rubTrack, stopsReached, surprises, weatherSpan, timingFor, trackPieces, trackRuns, trimmedTimes, walkTimes, walkWindows, withoutDrive
 } from '../../src/walk-core.js';
 import { readFileSync } from 'node:fs';
 import { besideTrack } from '../../src/walk-place.js';
@@ -390,4 +390,11 @@ test('Update from iNaturalist: counts, calls, later uploads and renamed sighting
   assert.deepEqual(addFromInat(found, later.toAdd).slice(1).map((f) => [f.speciesId, f.count, f.pts?.length, f.inat]), [['gecko', 2, 2, [2, 8]], ['frog', undefined, 1, [4]], ['snake', 2, 1, [5, 3]]]);
   // The only sighting behind a find renamed: the find goes with it.
   assert.deepEqual(addFromInat([{ speciesId: 'gecko', how: 'seen', count: 1, inat: [2], tags: { a: 1 } }], [{ id: 2, speciesId: 'snake', at: at(12), pt: null }]).map((f) => [f.speciesId, f.count, f.tags]), [['snake', 1, { a: 1 }]]);
+});
+
+test('the weather of a walk runs from lowest to highest, with no moon by day', () => {
+  const rows = [{ temp: 18.3, rh: 56, rain: 0, wind: 7.7, gust: 27, moonUp: true, moonLit: 30 }, { temp: 22.1, rh: 44, rain: 0.2, wind: 15.1, gust: 43.2, moonUp: true, moonLit: 30 }];
+  assert.equal(weatherSpan(rows, true), '18\u00b0 to 22\u00b0, 44% to 56% humidity, wind 8 to 15 km/h, gusts 27 to 43 km/h, 0.2 mm of rain');
+  assert.match(weatherSpan(rows), /moon up, 30% lit$/);
+  assert.equal(weatherSpan([{ temp: 20, rain: 0 }], true), '20\u00b0, no rain');
 });

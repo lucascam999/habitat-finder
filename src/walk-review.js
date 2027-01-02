@@ -3,7 +3,7 @@
 // walk-patterns.js work out; log.js owns the data.
 import { hundred } from './scoring/scale.js';
 import { sciName, speciesLink, speciesLinks } from './species-link.js';
-import { clockText, coveredKm, forDay, forecastMisses, gapCount, groupRows, hourText, localTime, scoreFromTargets, surprises } from './walk-core.js';
+import { clockText, coveredKm, forDay, forecastMisses, gapCount, groupRows, hourText, localTime, scoreFromTargets, surprises, weatherSpan } from './walk-core.js';
 import { TAPS, microOf, tagText, tap } from './microhabitat.js';
 import { LAND, heightText, pinError } from './terrain.js';
 import { distText } from './walk-place.js';
@@ -39,13 +39,6 @@ function sunsetText(m) {
   const n = Math.abs(m);
   const t = n < 60 ? `${n} min` : `${Math.floor(n / 60)} h${n % 60 ? ` ${n % 60} min` : ''}`;
   return m < 0 ? `${t} before sunset` : `${t} after sunset`;
-}
-function wxLine(h, day) {
-  const of = (k) => h.map((x) => x[k]).filter((v) => typeof v === 'number');
-  const span = (k, unit) => { const v = of(k); if (!v.length) return null; const [a, b] = [Math.round(Math.min(...v)), Math.round(Math.max(...v))]; return a === b ? `${a}${unit}` : `${a}${unit} to ${b}${unit}`; };
-  const rain = Math.round(of('rain').reduce((a, b) => a + b, 0) * 10) / 10;
-  const up = h.filter((x) => x.moonUp);
-  return `${[span('temp', '\u00b0'), rain ? `${rain} mm of rain` : 'no rain', of('gust').length ? `gusts to ${Math.round(Math.max(...of('gust')))} km/h` : null, day ? null : up.length ? `moon up, ${up[0].moonLit}% lit` : 'moon down'].filter(Boolean).join(', ')}.`;
 }
 /** Where one find was: the main lines, the rest behind a tap. `keep(key, details)` holds it open through a redraw. */
 function findPlace(m, { day, log, key, keep }) {
@@ -214,12 +207,12 @@ export function reviewNodes(o) {
     const row = (label, f) => el('tr', {}, el('th', { scope: 'row' }, label), ...h.map((x) => el('td', {}, f(x))));
     const misses = o.day ? [] : forecastMisses(log.before?.weather, log.after?.weather);
     const w = log.weather || {};
-    shut('weather', 'Weather', wxLine(h, o.day),
+    shut('weather', 'Weather', weatherSpan(h, o.day),
       el('div', { class: 'rv-scroll', tabindex: '0', role: 'region', 'aria-label': 'Hourly weather' }, el('table', { class: 'rv-wx' },
         el('thead', {}, el('tr', {}, el('td', {}), ...h.map((x) => el('th', { scope: 'col' }, hourText(x.hour))))),
         el('tbody', {}, row('Temp', (x) => `${n(x.temp)}\u00b0`), row('Humidity', (x) => `${n(x.rh)}%`), row('Rain mm', (x) => n(x.rain, 1)), row('Wind km/h', (x) => n(x.wind)), row('Gusts km/h', (x) => n(x.gust)), row('Cloud', (x) => `${n(x.cloud)}%`), ...(o.day ? [] : [row('Moon', (x) => (x.moonUp ? `${x.moonLit}% lit` : 'down'))])))),
       el('p', { class: 'meta' }, [typeof w.rain24 === 'number' ? `Rain before: ${w.rain24} mm in 24 hours, ${w.rain72} mm in 3 days.` : null, misses.length ? misses.join('. ') + '.' : null].filter(Boolean).join(' ')),
-      el('p', { class: 'meta' }, `From ${log.weatherFrom === 'archive' ? 'the Open-Meteo weather archive' : 'Open-Meteo'}, a weather model for this area, not a reading on the track.${log.weatherSettled === false ? ' The last hours may still shift: it is checked again when you open this tomorrow.' : ''}`),
+      el('p', { class: 'meta' }, `From ${log.weatherFrom === 'shared' ? 'the average of three weather forecasts the app uses everywhere' : log.weatherFrom === 'archive' ? 'the Open-Meteo weather archive' : 'Open-Meteo'}, worked out for the height of this place. It is not a reading on the track, where a ridge can be windier and a gully cooler.${log.weatherSettled === false ? ' The last hours may still shift: it is checked again when you open this tomorrow.' : ''}`),
       o.fit ? el('div', { 'data-rv': 'fit' }, el('div', { class: 'label rv-gap' }, 'How close to ideal weather'), ...o.fit) : null);
   } else if (o.busy || log.weather || log.weatherNote) {
     shut('weather', 'Weather', o.busy ? 'Getting the weather...' : o.weatherText || 'Needs your start and finish times', el('p', { class: 'meta' }, o.busy ? 'Getting the weather...' : log.startedAt ? 'The hourly weather needs a connection.' : 'Add start and finish times for the hourly weather.'),

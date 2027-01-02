@@ -13,7 +13,7 @@ import {
   spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
 import {
-  addDays, clockText, coveredKm, findPoints, hourlyRows, localIso, localTime, nightDate, pastWeatherUrl, pinFinds, slimScore, sunsetMinutes,
+  addDays, clockText, coveredKm, findPoints, hourlyRows, localIso, localTime, nightDate, pastWeatherUrl, pinFinds, slimScore, sunsetMinutes, weatherSpan,
   timingFor, walkTimes, walkWindows, windowInputs
 } from './walk-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
@@ -388,8 +388,9 @@ export function renderLog(root, data, ctx = {}) {
     if (loc && (need.weather || need.score)) {
       try {
         const url = pastWeatherUrl(forecastUrl(loc.lat, loc.lng), log.date, localDate());
-        const res = await fetch(url);
-        const om = res.ok ? await res.json() : null;
+        const shared = spot ? await scorer?.recentForecast?.(spot, log.date).catch(() => null) : null;
+        const res = shared ? null : await fetch(url);
+        const om = shared || (res.ok ? await res.json() : null);
         if (om?.hourly?.time && om.daily?.time) {
           const timed = log.startedAt && log.endedAt;
           const windows = timed ? walkWindows(log.date, log.startedAt, log.endedAt, sunsetMinutes(om, log.date)) : null;
@@ -397,7 +398,7 @@ export function renderLog(root, data, ctx = {}) {
           patch.weather = (windows && windowInputs(om, log.date, windows.night || windows.dusk, loc)) || nightInputs(om, log.date, frogs, loc);
           patch.nightWx = walkInputs(om, log, loc, { night: frogs, dusk: LOGGED_WINDOW });
           patch.weatherAt = nowTime();
-          patch.weatherFrom = url.includes('archive-api') ? 'archive' : 'forecast';
+          patch.weatherFrom = shared ? 'shared' : url.includes('archive-api') ? 'archive' : 'forecast';
           patch.weatherSettled = Date.now() > settledBy(log);
           if (timed) patch.hourly = hourlyRows(om, log.date, log.startedAt, log.endedAt, loc);
           if (spot && scorer) {
@@ -937,7 +938,7 @@ export function renderLog(root, data, ctx = {}) {
       ...reviewNodes({
         fit: fitFor(log, spot),
         log, spot, route, name: speciesName, speciesById: species, profiles, targets: targets(), busy,
-        title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather),
+        title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather, byDay(log, spot?.location || log.place)),
         onBack: leaveReview,
         onEdit: () => { editing = getLog(log.id); view = 'past'; flashMsg = null; draw({ top: true }); },
         onTimes: (start, end) => {
@@ -1183,7 +1184,8 @@ export function renderLog(root, data, ctx = {}) {
   function walkCard(log, s) {
     const chips = el('div', { class: 'lg-chips' });
     for (const f of log.found) chips.append(el('span', { class: `lg-chip ${f.how}` }, speciesLink(species.has(f.speciesId) ? f.speciesId : null, speciesName(f.speciesId)), el('small', {}, ` ${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}`)));
-    const weather = log.weatherNote || weatherLine(log.weather);
+    const day = byDay(log, spots.get(log.spotId)?.location || log.place);
+    const weather = log.weatherNote || (log.hourly?.length ? weatherSpan(log.hourly, day) : weatherLine(log.weather, day));
     // Compact card (Lucas, 21 Dec): a count on the card, species behind a tap.
     const seen = log.found.filter((f) => f.how === 'seen').length;
     const pending = new Set(s.herps.map((x) => x.speciesId)).size + s.waiting.length;
