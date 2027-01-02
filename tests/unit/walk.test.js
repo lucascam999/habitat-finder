@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addTrackFix, coveredKm, findPoints, forecastMisses, gapCount, hourlyRows, lessons, localIso, localTime, metresToPath, nightDate,
-  pastWeatherUrl, positionAt, stopsReached, surprises, timingFor, trackRuns, walkTimes, walkWindows
+  CUT, addTrackFix, coveredKm, cutTrack, findPoints, forecastMisses, gapCount, hourlyRows, forDay, localIso, localTime, metresToPath, nearestOnTrack, nightDate,
+  pastWeatherUrl, pinFinds, positionAt, rubOut, rubTrack, stopsReached, surprises, weatherSpan, timingFor, trackPieces, trackRuns, trimmedTimes, walkTimes, walkWindows, withoutDrive
 } from '../../src/walk-core.js';
 import { readFileSync } from 'node:fs';
+import { besideTrack } from '../../src/walk-place.js';
+import { joinThree, threeUrl } from '../../src/walk-conditions.js';
 import { sinceSunset, tagText, tap, microExport, microOf } from '../../src/microhabitat.js';
 import { heightText, terrain } from '../../src/terrain.js';
 import { creeksOf, distText, fireAt, lookupBox, samplePath } from '../../src/walk-place.js';
@@ -77,6 +79,75 @@ test('GPS speed splits walking from driving, ignoring a short burst', () => {
   assert.deepEqual(km, { walk: 0, drive: 1, estimate: true });
 });
 
+/** 20 points on foot, then 20 by car with a wait at a red light, all due south. */
+function walkThenDrive() {
+  const t = [];
+  let [lat, s] = [-33.7, 0];
+  for (let i = 0; i < 20; i++) { lat -= 0.0002; s += 30; t.push([lat, 151.1, at(s)]); }
+  for (let i = 0; i < 20; i++) { lat -= 0.002; s += 15; t.push([lat, 151.1, at(s)]); if (i === 9) { lat -= 0.0002; s += 90; t.push([lat, 151.1, at(s)]); } }
+  return t;
+}
+
+test('the eraser takes the part of a line it goes over, and leaves the rest as it was', () => {
+  const path = [[-33.7, 151.1], [-33.71, 151.1]]; // one straight 1.1 km
+  assert.equal(rubOut(path, [[-33.705, 151.2], [-33.706, 151.2]], 50), null);
+  const left = rubOut(path, [[-33.705, 151.099], [-33.705, 151.101]], 50);
+  assert.equal(left.length, 2);
+  assert.deepEqual([left[0][0], left[1].at(-1)], path);
+  const gone = 1112 - coveredKm({ drawn: left.map((p) => ({ mode: 'walk', path: p })) }).walk * 1000;
+  assert.ok(gone > 50 && gone < 200, `${gone} m gone`);
+  assert.deepEqual(rubOut(path, path, 50), []);
+  assert.equal(rubOut(path, [[-33.7, 151.1]], 50).length, 1); // an end only
+});
+
+test('a rubbed out track keeps its times, and the cut is no GPS dropout', () => {
+  const t = walkThenDrive();
+  assert.equal(rubTrack(t, [[-33.9, 151.1]], 50), t);
+  const left = rubTrack(t, [t[10]], 30);
+  assert.equal(trackPieces(left).length, 2);
+  assert.equal(left.filter((p) => p[3] === CUT).length, 1);
+  assert.equal(gapCount(left), 0);
+  assert.ok(left.every((p, i) => !i || Date.parse(p[2]) > Date.parse(left[i - 1][2])));
+  assert.deepEqual(rubTrack(t, t, 50), []);
+  // A real dropout further along stays one; the point after it may be rough.
+  const gappy = t.map((p, i) => (i === 15 ? [...p, 1, 80] : p));
+  assert.equal(gapCount(rubTrack(gappy, [t[5]], 30)), 1);
+  assert.deepEqual(rubTrack(gappy, t.slice(0, 15), 30)[0].length > 3 ? rubTrack(gappy, t.slice(0, 15), 30)[0][3] : 0, 0);
+});
+
+test('the driving comes off in one go, red lights too, and a tap cuts the track there', () => {
+  const t = walkThenDrive();
+  const foot = withoutDrive(t);
+  assert.deepEqual(trackRuns(foot).map((r) => r.mode), ['walk']);
+  assert.ok(Math.abs(foot.length - 20) <= 1, `${foot.length} points`);
+  assert.deepEqual(withoutDrive(foot), foot);
+  const there = [...foot, ...t.slice(20).map((p) => p), ...foot.map((p, i) => [p[0] - 0.05, p[1], at(3000 + i * 30), ...(i ? [] : [1])])];
+  const both = withoutDrive(there);
+  assert.equal(trackPieces(both).length, 2);
+  assert.equal(gapCount(both), 0);
+
+  const near = nearestOnTrack(t, [(t[4][0] + t[5][0]) / 2, 151.1001]);
+  assert.equal(near.i, 4);
+  assert.ok(near.m < 12);
+  const [a, b] = [cutTrack(t, near, 'before'), cutTrack(t, near, 'after')];
+  assert.deepEqual([a.length, b.length], [6, t.length - 4]);
+  assert.equal(a.at(-1)[2], b[0][2]);
+  assert.equal(b[0].length, 3);
+});
+
+test('a track cut at an end offers the new times, and finds along it keep their place', () => {
+  const t = walkThenDrive();
+  const log = { startedAt: at(0), endedAt: t.at(-1)[2], track: t, found: [{ speciesId: 'x', how: 'seen', at: t[30][2] }, { speciesId: 'y', how: 'seen', pts: [[1, 2]] }] };
+  const foot = withoutDrive(t);
+  assert.deepEqual(trimmedTimes(log, foot), { startedAt: at(0), endedAt: foot.at(-1)[2], hours: 0.25 });
+  assert.equal(trimmedTimes(log, rubTrack(t, [t[10]], 30)), null); // only the middle
+  assert.equal(trimmedTimes({ ...log, endedAt: t[15][2] }, foot), null); // he had set it right already
+  assert.equal(trimmedTimes(log, []), null);
+  const found = pinFinds(log);
+  assert.deepEqual(found[0].pts, [[t[30][0], 151.1, t[30][2], 'gps']]);
+  assert.equal(found[1], log.found[1]);
+});
+
 test('finds sit where they were tapped, else where the track was at the time', () => {
   const track = [[-33.7, 151.1, at(0)], [-33.701, 151.1, at(100)], [-33.72, 151.1, at(900), 1]];
   assert.deepEqual(positionAt(track, at(50)).map((x) => Number(x.toFixed(6))), [-33.7005, 151.1]);
@@ -120,24 +191,34 @@ test('older nights come from the weather archive', () => {
   assert.match(pastWeatherUrl(url, '2026-06-01', '2026-12-24'), /archive-api\.open-meteo\.com\/v1\/archive.*start_date=2026-05-22&end_date=2026-06-02/);
 });
 
-test('review lines: weather, timing, missed stops, long shots, forecast misses', () => {
+test('likely but not found, timing with too few records, and forecast misses', () => {
   const hour = Array(24).fill(0.05);
-  hour[23] = 1; hour[0] = 1;
-  const { startedAt, endedAt } = walkTimes('2026-12-20', '20:00', '22:00', later);
-  const score = { groups: { snakes: { chance: 0.05, factors: [{ input: 'tempWindow', value: 14, x: 0.3 }] } }, species: { 'made-up-snake': { group: 'snakes', chance: 0.05 }, 'made-up-frog': { group: 'frogs', chance: 0.8 } } };
-  const lines = lessons({
-    log: { date: '2026-12-20', startedAt, endedAt, hours: 2, found: [{ speciesId: 'odd-gecko', how: 'seen' }], drawn: [{ mode: 'walk', path: [[-33.7, 151.1], [-33.705, 151.1]] }] },
-    score, spot: { zones: [{ habitat: 'heath-rock', targets: [{ speciesId: 'made-up-snake', group: 'snakes' }] }] },
-    stops: [{ n: 1, at: [-33.7, 151.1], title: 'Creekside stretch' }, { n: 2, at: [-33.8, 151.1], title: 'Rock walls' }],
-    targets: ['made-up-snake'], profiles: new Map([['made-up-snake', { hour, records: { timed: 80 } }]]), name: (x) => x
-  }).map((l) => l.text).join('\n');
-  assert.match(lines, /14\u00b0 cut the chances for night snakes to 30% of ideal/);
-  assert.match(lines, /made-up-snake is recorded most from about 11pm to 1am/);
-  assert.match(lines, /Stop 2 not reached \(rock walls\)/);
-  assert.match(lines, /odd-gecko was a long shot/);
+  const score = { groups: {}, species: { 'made-up-snake': { group: 'snakes', chance: 0.05 }, 'made-up-frog': { group: 'frogs', chance: 0.8 }, 'made-up-skink': { group: 'dusk', chance: 0.7 } } };
+  assert.deepEqual(surprises(score, [], { day: true }).missed.map((m) => m.id), ['made-up-skink']);
   assert.deepEqual(surprises(score, []).missed.map((m) => m.id), ['made-up-frog']);
   assert.equal(timingFor({ hour, records: { timed: 5 } }, 0, 60), null); // too few records to say
   assert.deepEqual(forecastMisses({ tempWindow: 21, gustMax: 20 }, { tempWindow: 18, gustMax: 22 }), ['Cooler than forecast: 18\u00b0, not 21\u00b0']);
+});
+
+test('a day walk shows day reptiles only, and anything found anyway', () => {
+  const score = { any: 0.9, groups: { frogs: { chance: 0.9 }, dusk: { chance: 0.6 }, snakes: { chance: 0.1 } }, species: { f: { group: 'frogs', chance: 0.9 }, d: { group: 'dusk', chance: 0.6 }, s: { group: 'snakes', chance: 0.1 } } };
+  assert.deepEqual(Object.keys(forDay(score, []).species), ['d']);
+  assert.deepEqual(Object.keys(forDay(score, []).groups), ['dusk']);
+  assert.deepEqual(Object.keys(forDay(score, [{ speciesId: 's', how: 'seen' }]).groups), ['dusk', 'snakes']);
+  assert.equal(forDay(null, []), null);
+});
+
+test('on a fire trail the bush at its edge counts, and a wide clearing stays cleared', () => {
+  const gap = (half) => ([, lng]) => (Math.abs(lng) * 111195 > half ? 'woodland-ridge' : null);
+  assert.ok(besideTrack([0, 0], gap(6)));
+  assert.deepEqual(besideTrack([0, 0.001], gap(6)), [0, 0.001]);
+  assert.equal(besideTrack([0, 0], gap(60)), null);
+});
+
+test('each pin is one animal, and a find with one pin keeps its count', () => {
+  const at = (speciesId) => ({ speciesId, via: 'gps', at: null });
+  const micro = microOf({ date: '2026-12-20', found: [{ speciesId: 'a', how: 'seen', count: 2 }, { speciesId: 'b', how: 'seen', count: 3 }], where: { finds: [at('a'), at('a'), at('b')] } }, null);
+  assert.deepEqual(micro.map((m) => m.count), [1, 1, 3]);
 });
 
 test('height contours give elevation, slope, aspect and place on the slope', () => {
@@ -310,4 +391,27 @@ test('Update from iNaturalist: counts, calls, later uploads and renamed sighting
   assert.deepEqual(addFromInat(found, later.toAdd).slice(1).map((f) => [f.speciesId, f.count, f.pts?.length, f.inat]), [['gecko', 2, 2, [2, 8]], ['frog', undefined, 1, [4]], ['snake', 2, 1, [5, 3]]]);
   // The only sighting behind a find renamed: the find goes with it.
   assert.deepEqual(addFromInat([{ speciesId: 'gecko', how: 'seen', count: 1, inat: [2], tags: { a: 1 } }], [{ id: 2, speciesId: 'snake', at: at(12), pt: null }]).map((f) => [f.speciesId, f.count, f.tags]), [['snake', 1, { a: 1 }]]);
+});
+
+test('the weather of a walk runs from lowest to highest, with no moon by day', () => {
+  const rows = [{ temp: 18.3, rh: 56, rain: 0, wind: 7.7, gust: 27, moonUp: true, moonLit: 30 }, { temp: 22.1, rh: 44, rain: 0.2, wind: 15.1, gust: 43.2, moonUp: true, moonLit: 30 }];
+  assert.equal(weatherSpan(rows, true), '18\u00b0 to 22\u00b0, 44% to 56% humidity, wind 8 to 15 km/h, gusts 27 to 43 km/h, 0.2 mm of rain');
+  assert.match(weatherSpan(rows), /moon up, 30% lit$/);
+  assert.equal(weatherSpan([{ temp: 20, rain: 0 }], true), '20\u00b0, no rain');
+});
+
+test('a walk further back is read from three forecasts, joined the way the shared one is', () => {
+  const url = new URL(threeUrl(pastWeatherUrl('https://api.open-meteo.com/v1/forecast?latitude=-33.5', '2026-12-20', '2027-01-02'), '2026-12-20'));
+  assert.deepEqual([url.searchParams.get('start_date'), url.searchParams.get('end_date'), url.searchParams.get('past_days')], ['2026-12-10', '2026-12-21', null]);
+  assert.equal(threeUrl('https://archive-api.open-meteo.com/v1/archive?latitude=1', '2026-01-01'), null);
+  const each = (key, e, i, u) => ({ [`${key}_ecmwf_ifs`]: e, [`${key}_icon_seamless`]: i, [`${key}_ukmo_seamless`]: u });
+  const om = { utc_offset_seconds: 39600,
+    hourly: { time: ['2026-12-20T13:00', '2026-12-20T22:00'], ...each('temperature_2m', [20, 14], [21, 15], [22, 16]), ...each('relative_humidity_2m', [50, 80], [53, 80], [56, 80]), ...each('precipitation', [0, 0], [0.3, 0], [0, 0]),
+      ...each('wind_speed_10m', [10, 4], [1, 1], [14, null]), ...each('wind_gusts_10m', [20, 10], [30, 10], [40, 10]), ...each('cloud_cover', [40, 0], [90, 0], [90, 0]), ...each('weather_code', [1, 1], [2, 2], [3, 3]) },
+    daily: { time: ['2026-12-20'], ...each('temperature_2m_min', [12], [13], [14]), ...each('precipitation_sum', [0], [3], [0]), ...each('sunset', ['2026-12-20T20:05'], ['x'], ['x']) } };
+  const got = joinThree(om, 150.4);
+  assert.deepEqual(got.hourly.temperature_2m, [21.5, 15]); // half a degree warmer by day only
+  assert.deepEqual([got.hourly.wind_speed_10m, got.hourly.wind_gusts_10m, got.hourly.cloud_cover], [[12, 4], [34.5, 11.5], [40, 0]]);
+  assert.deepEqual([got.hourly.precipitation[0], got.daily.sunset[0], got.daily.precipitation_sum[0]], [0.1, '2026-12-20T20:05', 1]);
+  assert.equal(joinThree({ hourly: { time: [], temperature_2m: [] } }, 150), null);
 });

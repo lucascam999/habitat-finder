@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { firstYear, foundWords, frontFinds, parkName, photoFor, yearSummary, yearTiles, yearsWith } from '../../src/year.js';
+import { byCountry, countryWords, firstYear, foundWords, frontFinds, parkName, photoFor, yearSummary, yearTiles, yearsWith } from '../../src/year.js';
 
 const speciesById = new Map([['a', { commonName: 'Test Frog', taxon: 'frog' }], ['b', { commonName: 'Test Gecko', taxon: 'lizard' }], ['c', { commonName: 'Rare Test Toadlet', taxon: 'frog', threatened: true }]]);
 const speciesByTaxon = new Map([[1, 'a'], [2, 'b'], [3, 'c']]);
@@ -89,6 +89,18 @@ test('a photo is your own from that year, or one that may be cropped', () => {
   assert.deepEqual(photoFor('a', 2026, { own, speciesByTaxon, library }), { photoId: 9, ext: 'jpg', closed: true, mine: true });
   assert.equal(photoFor('b', 2026, { own, speciesByTaxon, library }).photoId, 3);
   assert.equal(photoFor('b', 2026, { own, speciesByTaxon, library: library.slice(0, 1) }), null);
+});
+
+test('animals from overseas are told apart, with their country, kind and own photo', () => {
+  const abroad = (on, id, country, up = []) => ({ observed_on: on, country, taxon: { id, rank: 'species', name: `T ${id}`, ancestor_ids: up } });
+  const s = run([walk('2026-03-01', ['a'])], { observations: [abroad('2026-10-01', 1, 'Thailand'), abroad('2026-10-01', 2, 'Thailand'), abroad('2026-10-02', 50, 'Thailand', [20979]), abroad('2026-05-01', 51, 'Cambodia', [26172, 85553]), ob('2026-06-01', 3)] });
+  assert.deepEqual(s.abroad.map((x) => x.id).sort(), ['b', 'inat-50', 'inat-51']); // 'a' was in Australia too, and the place of 'c' is not known
+  assert.deepEqual(byCountry(s.species).map((p) => [p.name, p.species.length]), [['Australia', 2], ['Thailand', 2], ['Cambodia', 1]]);
+  assert.equal(countryWords(s.abroad), 'Thailand and Cambodia');
+  assert.deepEqual(['inat-50', 'inat-51'].map((id) => s.species.find((x) => x.id === id).taxon), ['frog', 'snake']);
+  assert.equal(byCountry(run([walk('2026-03-01', ['a'])]).species), null);
+  const own = [{ on: '2026-10-02', photo: { photoId: 5, ext: 'jpg' }, taxon: { id: 50, up: [] } }];
+  assert.equal(photoFor('inat-50', 2026, { own, speciesByTaxon }).photoId, 5);
 });
 
 test('words and years', () => {

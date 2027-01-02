@@ -76,7 +76,7 @@ export function shortfall(row) {
     gapText(temp, 'too cool', 'too warm', '\u00b0'),
     gapText(rain, `short on ${rain.axis.input === 'rain24' ? '24-hour' : '3-day'} rain`, `too much ${rain.axis.input === 'rain24' ? '24-hour' : '3-day'} rain`, ' mm'),
     gapText(humid, 'too dry in the air', 'too humid', '%'),
-    wind.v === 0 ? 'gusts over the safety limit' : gapText(wind, '', 'too windy', ' km/h'),
+    gapText(wind, '', 'too windy', ' km/h'),
     gapText(more(CLOUD.input), '', 'too cloudy', '%'),
     gapText(more(DAY_MAX.input), 'short on heat through the day', 'too hot through the day', '\u00b0'),
     more('rainDuring').v < 0.9 ? 'rain falling' : null
@@ -111,7 +111,7 @@ export function sortRows(rows, sort, common = new Map()) {
 }
 
 /** The bubbles over the chart, in place of a drop-down (Lucas, 27 Dec 2026). They change only the chart. */
-export const VIEWS = [['close', 'Closest'], ['targets', 'Targets'], ['common', 'Common'], ['frogs', 'Frogs'], ['lizards', 'Lizards'], ['snakes', 'Snakes'], ['unseen', 'Unseen']];
+export const VIEWS = [['walk', 'This walk'], ['close', 'Closest'], ['targets', 'Targets'], ['common', 'Common'], ['frogs', 'Frogs'], ['lizards', 'Lizards'], ['snakes', 'Snakes'], ['unseen', 'Unseen']];
 /**
  * The species one bubble shows, in order. The page's own outing comes first; a
  * kind that is not out then (frogs by day) is shown on the outing it is out for.
@@ -126,6 +126,8 @@ export function viewRows(rows, view, { part = null, common = new Map(), kind = (
     unseen: (r) => Boolean(seen?.size) && !seen.has(r.id)
   }[view] ?? (() => true);
   const all = rows.filter(test);
+  // A past walk: what turned up, then what is recorded most at the site.
+  if (view === 'walk') { const list = sortRows(all, 'common', common); return [...list.filter((r) => r.how), ...list.filter((r) => !r.how)]; }
   const here = part ? all.filter((r) => (r.group === 'dusk') === (part === 'day')) : all;
   return sortRows(here.length ? here : all, view === 'common' ? 'common' : 'ideal', common);
 }
@@ -140,7 +142,7 @@ const PAST = { had: 'You had', lines: 'the weather you had', x: 'Temperature whi
  */
 export function matrixNodes(rows, name, { words = PAST, start = 'close', part = null, common = new Map(), kind, seen = null, state = {}, mark: markOf = () => null } = {}) {
   const listOf = (view) => (view === 'one' ? rows.filter((r) => r.id === state.focus) : viewRows(rows, view, { part, common, kind, seen }));
-  const views = VIEWS.filter(([k]) => (k !== 'common' || common.size) && listOf(k).length);
+  const views = VIEWS.filter(([k]) => (k !== 'walk' || start === 'walk') && (k !== 'common' || (common.size && start !== 'walk')) && listOf(k).length);
   // A new filter on the page starts the chart again on it.
   if (state.start !== start) Object.assign(state, { start, view: start, extra: 0 });
   if (!listOf(state.view).length) state.view = 'close';

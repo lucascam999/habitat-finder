@@ -98,7 +98,7 @@ test('live walk: map with my dot, trail and stops; a find is pinned where I stan
   await expect(page.locator('[data-rv="score"]')).toContainText('when you set out');
   // A walk just finished asks what it was like.
   await expect(page.locator('[data-rv="conditions"] .aw-tile').first()).toBeVisible();
-  await expect(page.locator('[data-rv="where"]')).toContainText('from mapped water');
+  await expect(page.locator('[data-rv="found"]')).toContainText('from mapped water');
   await expect(page.locator('.dock')).toBeVisible();
   const [log] = await logs(page);
   expect(log.found[0].pts[0]).toEqual([-33.71918, 151.1502, expect.any(String), 'gps']);
@@ -159,8 +159,9 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   await page.locator('[data-wk-save]').click();
   await expect(page.locator('#map')).toHaveAttribute('data-basemap', 'dark'); // the main map keeps its own
 
-  await expect(page.locator('[data-rv="where"] .rv-finds li')).toHaveCount(3);
-  await expect(page.locator('[data-rv="where"]')).toContainText('placed by hand');
+  // Two geckos, each with its own place, and the toadlet.
+  await expect(page.locator('[data-found="broad-tailed-gecko"] .rv-finds li')).toHaveCount(2);
+  await expect(page.locator('[data-found="red-crowned-toadlet"]')).toContainText('Placed by hand');
   await expect(page.locator('[data-rv="map"] path.hf-walk.drawn')).toHaveCount(1);
   const [log] = await logs(page);
   expect(log).toMatchObject({ notes: 'old note', hours: 2.5, drawn: [{ mode: 'walk' }, { mode: 'drive' }] });
@@ -168,17 +169,18 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
 
   // Up close: a drop-down per find, with a time and quick taps that stick.
   const gecko = page.locator('[data-find="red-crowned-toadlet"]');
-  await gecko.locator('summary').click();
+  await gecko.locator('> summary').click();
   await expect(gecko).toContainText('Elevation');
   await expect(gecko).toContainText('facing east');
+  await gecko.getByText('What it was on and doing').click();
   await gecko.locator('[data-tap="substrate:leaf-litter"]').click();
   await gecko.locator('[data-tap="behaviour:calling"]').click();
   await expect(gecko).toHaveAttribute('open', '');
   await gecko.locator('input[type="time"]').fill('22:15');
   await expect(gecko).toContainText('after sunset');
-  await expect(gecko.locator('summary')).toContainText('Leaf litter, Calling');
+  await expect(gecko.locator('> summary')).toContainText('Leaf litter, Calling');
   expect((await logs(page))[0].found.find((f) => f.speciesId === 'red-crowned-toadlet')).toMatchObject({ tags: { substrate: ['leaf-litter'], behaviour: 'calling' } });
-  await page.locator('[data-rv="weather"] summary').click();
+  await page.locator('[data-rv="weather"] > summary').click();
   await expect(page.locator('[data-rv="weather"] table')).toBeVisible();
 
   // Each listed species' ideal weather against the night, with its chart on tap.
@@ -193,6 +195,7 @@ test('an old walk keeps its details and gains times, a drawn route, pins and a r
   await expect(fit.locator('.wm-say')).toContainText('You had');
   await fit.locator('[data-wm-all]').click();
   expect(await fit.locator('[data-bubble]').count()).toBeGreaterThan(few);
+  await fit.locator('[data-fit-all] > summary').click();
   await expect(fit.locator('details.wf-row').first()).toContainText(/seen|heard|target/);
   await fit.locator('details.wf-row summary').first().click();
   await expect(fit.locator('.cc-key').first()).toContainText('This walk:');
@@ -255,8 +258,6 @@ test('after-walk checklist: optional taps that save at once, clear, and fold int
   for (const b of await card.locator('.aw-tick').all()) expect(await b.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
   await card.locator('[data-aw-done]').click();
   await expect(card.locator('.aw-sum div')).toHaveText(['Frogs callingLots', 'Wind on the trackLight']);
-  await page.reload();
-  await ready(page);
   await openLog(page);
   await open();
   await expect(card.locator('.aw-sum div')).toHaveCount(2);
@@ -390,7 +391,7 @@ test('two walks in one night: a sighting that fits both waits on both until he p
   await expect(card.locator('[data-rv-pending]')).toHaveCount(0);
   await expect(card.locator('.rv-others > li')).toHaveCount(2);
   // A find logged on the wrong walk can go too.
-  await page.locator('[data-find="broad-tailed-gecko"] summary').click();
+  await page.locator('[data-find="broad-tailed-gecko"] > summary').click();
   await page.locator('[data-move-find$="murrua-fire-trail-ku-ring-gai"]').click();
   await expect(page.locator('[data-find="broad-tailed-gecko"]')).toHaveCount(0);
   await back();
@@ -511,7 +512,7 @@ test('Pending observations: Add all puts each walk\u2019s animals on it, with un
   await expect(card.locator('.rv-others > li')).toHaveCount(2);
   expect((await logs(page)).flatMap((l) => l.found.map((f) => f.speciesId))).toEqual(['broad-tailed-gecko']);
   const file = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download GPS track (GPX)' }).click();
+  await page.getByRole('button', { name: 'Download GPS track' }).click();
   expect((await file).suggestedFilename()).toBe(`${date}-darri-track.gpx`);
   await page.getByRole('button', { name: 'Back to the log' }).click();
   await expect(box).toHaveCount(0);
@@ -534,4 +535,181 @@ test('a running walk is never hidden when the list of spots cannot load', async 
   await page.locator('[data-wk-finish]').click();
   await page.locator('[data-wk-finish]').click();
   await expect.poll(async () => (await logs(page)).length).toBe(1);
+});
+
+test('a day walk shows nothing about the night, no match of 0 from gusts, and its finds first', async ({ page }) => {
+  // Every hour over the gust limit.
+  await page.route(/api\.open-meteo\.com/, (r) => { const b = JSON.parse(fakeForecastBody(r.request().url())); for (const w of [b].flat()) w.hourly.wind_gusts_10m = w.hourly.wind_gusts_10m.map(() => 55); return r.fulfill({ contentType: 'application/json', body: JSON.stringify(b) }); });
+  const date = yesterday();
+  await page.addInitScript(([k, d]) => {
+    if (localStorage.getItem(k)) return;
+    const at = (t) => new Date(`${d}T${t}:00+11:00`).toISOString();
+    localStorage.setItem(k, JSON.stringify([{ id: `${d}-darri-track`, date: d, spotId: 'darri-track', hours: 3, method: 'walk', startedAt: at('12:59'), endedAt: at('16:09'), lessons: 'kept from before', targets: [],
+      found: [{ speciesId: 'eastern-water-skink', how: 'seen', count: 2, at: at('13:20'), pts: [[-33.7193, 151.1501, at('13:20'), 'gps'], [-33.7203, 151.1502, at('14:20'), 'gps']] }] }]));
+  }, [KEY, date]);
+  await openLog(page);
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  const fit = page.locator('[data-rv="fit"]');
+  await expect(fit.locator('details.wf-row').first()).toContainText('Eastern Water Skink');
+  await expect(fit.locator('[data-wm-species]').first()).toContainText('Eastern Water Skink');
+  expect(await fit.locator('details.wf-row .wf-fit').allTextContents()).not.toContain('0%');
+  await expect(page.locator('[data-rv="score"] .rv-g')).toHaveCount(1);
+  const review = page.locator('#tab-log');
+  await expect(review.locator('[data-rv="weather"]')).toBeVisible();
+  expect(await review.locator('.rv-card').allTextContents().then((t) => t.join(' '))).not.toMatch(/\bnight|moon|frog|after dark|safety limit|for next time/i);
+  await expect(page.locator('[data-rv="found"] .rv-finds')).not.toContainText('x2'); // two pins, one animal at each
+  await expect(page.locator('[data-rv="notes"]')).toContainText('kept from before');
+
+  await expect(page.locator('[data-rv="weather"] > summary')).toContainText(/\d+°.*humidity, wind .*gusts 55 km\/h/);
+
+  // Editing: what was found leads, day animals before night ones, and only a frog can be heard.
+  await page.locator('[data-rv-edit]').click();
+  await expect(page.locator('.lg-sp').first()).toContainText('Eastern Water Skink');
+  await expect(page.locator('[data-species="broad-tailed-gecko"]')).toContainText('tap if seen');
+  await expect(page.locator('[data-species="red-crowned-toadlet"]')).toContainText('tap: heard, seen');
+  await page.locator('[data-species="broad-tailed-gecko"]').click();
+  await expect(page.locator('[data-species="broad-tailed-gecko"]')).toContainText('seen');
+  await expect(page.locator('.lg-sp').first()).toContainText('Eastern Water Skink'); // nothing moves while tapping
+});
+
+test('the eraser: the drive home comes off a recorded walk, parts are rubbed out or cut, and the start is drawn in', async ({ page }) => {
+  test.slow();
+  const date = yesterday();
+  await page.addInitScript(([k, d]) => {
+    if (localStorage.getItem(k)) return;
+    const from = Date.parse(`${d}T10:00:00Z`); // 9pm in summer
+    const track = [];
+    let [lat, s] = [-33.7193, 0];
+    for (let i = 0; i < 40; i++) { lat += 0.0001; s += 30; track.push([lat, 151.1501, new Date(from + s * 1000).toISOString()]); }
+    for (let i = 0; i < 60; i++) { lat += 0.002; s += 15; track.push([lat, 151.1501, new Date(from + s * 1000).toISOString()]); }
+    localStorage.setItem(k, JSON.stringify([{ id: `${d}-darri-track`, date: d, spotId: 'darri-track', hours: 0.5, method: 'walk', startedAt: new Date(from).toISOString(), endedAt: track.at(-1)[2], track, found: [{ speciesId: 'broad-tailed-gecko', how: 'seen', at: track[20][2] }], targets: [], modelVersion: 'pending', source: 'x' }]));
+  }, [KEY, date]);
+  await openLog(page);
+  const clock = (min) => new Intl.DateTimeFormat('en-US', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }).format(Date.parse(`${date}T10:00:00Z`) + min * 60000).replace(/\s/g, '').toLowerCase();
+  const open = async () => { await page.locator('[data-rv-draw]').click(); await page.locator('[data-tool="erase"]').click(); };
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  await open();
+  const note = page.locator('.wk-panel');
+  const walked = page.locator('#map path.hf-walk:not(.drawn)');
+  const drove = page.locator('#map path.hf-drive:not(.drawn)');
+  await expect(drove).toHaveCount(1);
+  // Everything, then back again.
+  await page.locator('[data-wk-all]').click();
+  await expect(drove).toHaveCount(0);
+  await expect(note).toContainText('No route yet');
+  await page.locator('[data-wk-undo]').click();
+  await expect(drove).toHaveCount(1);
+  await expect(note).not.toContainText('brought back');
+  // The drive, in one tap. The finish time goes with it.
+  await page.locator('[data-wk-undrive]').click();
+  await expect(drove).toHaveCount(0);
+  await expect(walked).toHaveCount(1);
+  await expect(page.locator('.wk-times')).toContainText(`Also change the finish to ${clock(20)}`);
+  await expect(page.locator('[data-wk-times]')).toBeChecked();
+  await expect(note).toContainText('brought back');
+
+  // Up close: a finger rubs out the middle. Two fingers move the map and take nothing.
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.7173, 151.1501], 17, { animate: false }); });
+  const xy = (lat, lng = 151.1501) => page.evaluate(([a, b]) => { const r = document.querySelector('#map').getBoundingClientRect(); const p = window.__hfMap.map.latLngToContainerPoint([a, b]); return { x: p.x + r.x, y: p.y + r.y }; }, [lat, lng]);
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: touchPoints.map((p, id) => ({ ...p, id })) });
+  const mid = await xy(-33.7173);
+  await touch('touchStart', { x: mid.x - 60, y: mid.y });
+  await touch('touchMove', { x: mid.x, y: mid.y });
+  await expect(walked).toHaveCount(2);
+  await touch('touchStart', { x: mid.x, y: mid.y }, { x: mid.x + 80, y: mid.y + 80 });
+  await expect(walked).toHaveCount(1);
+  await touch('touchEnd');
+  await touch('touchStart', { x: mid.x - 60, y: mid.y });
+  for (let k = 1; k <= 6; k++) await touch('touchMove', { x: mid.x - 60 + k * 20, y: mid.y });
+  await touch('touchEnd');
+  await expect(walked).toHaveCount(2);
+  await expect(page.locator('#map path.hf-gap')).toHaveCount(0);
+  await page.locator('[data-wk-undo]').click();
+  await expect(walked).toHaveCount(1);
+
+  // A tap on the line cuts it there.
+  const cut = await xy(-33.7183);
+  await page.touchscreen.tap(cut.x + 8, cut.y);
+  await expect(page.locator('#map path.hf-cut')).toHaveCount(1);
+  await expect(page.locator('[data-wk-cut="before"]')).toHaveText(`Remove before ${clock(5)}`);
+  await page.locator('[data-wk-cut="before"]').click();
+  await expect(page.locator('.wk-times')).toContainText(`the start to ${clock(5)} and the finish to ${clock(20)}`);
+  // Draw that part again by hand, and rub a bit of the drawing out too.
+  await page.locator('[data-wk-snap]').click();
+  await page.locator('[data-tool="walk"]').click();
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.7186, 151.1501], 17, { animate: false }); });
+  const [a, b] = [await xy(-33.7184, 151.1492), await xy(-33.7178)];
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move(b.x, b.y, { steps: 8 });
+  await page.mouse.up();
+  const drawn = page.locator('#map path.hf-walk.drawn');
+  await expect(drawn).toHaveCount(1);
+  await page.locator('[data-tool="erase"]').click();
+  await page.mouse.move((a.x + b.x) / 2 - 40, (a.y + b.y) / 2 - 40);
+  await page.mouse.down();
+  await page.mouse.move((a.x + b.x) / 2 + 40, (a.y + b.y) / 2 + 40, { steps: 8 });
+  await page.mouse.up();
+  await expect(drawn).toHaveCount(2);
+  await page.locator('[data-wk-undo]').click();
+  await expect(drawn).toHaveCount(1);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  await page.locator('[data-wk-save]').click();
+
+  await expect(page.locator('.rv-head')).toContainText(`${clock(5)} to ${clock(20)}`);
+  await expect(page.locator('.rv-head')).not.toContainText('driven');
+  await expect(page.locator('[data-rv="map"]')).not.toContainText('GPS dropped out');
+  const [log] = await logs(page);
+  expect(log.track.length).toBeLessThan(40);
+  expect(log.hours).toBe(0.25);
+  expect(log.drawn).toHaveLength(1);
+  expect(log.found[0].pts).toEqual([[expect.any(Number), 151.1501, expect.any(String), 'gps']]);
+  // The lot: no GPS left, the times stay and the find keeps its place.
+  await open();
+  await page.locator('[data-wk-all]').click();
+  await page.locator('[data-wk-save]').click();
+  await expect(page.locator('[data-rv="map"]')).toContainText('Where did you go?');
+  const [bare] = await logs(page);
+  expect([bare.track, bare.drawn, bare.endedAt]).toEqual([undefined, undefined, log.endedAt]);
+  expect(bare.found[0].pts).toEqual(log.found[0].pts);
+});
+
+test('a walk lists what was found at the top, and one comes off and back with a tap', async ({ page }) => {
+  test.slow(); // opens the app twice
+  await page.addInitScript(([k, d]) => {
+    if (localStorage.getItem(k)) return;
+    const t = `${d}T10:30:00Z`;
+    localStorage.setItem(k, JSON.stringify([{ id: `${d}-darri-track`, date: d, spotId: 'darri-track', hours: 2, method: 'walk', found: [{ speciesId: 'broad-tailed-gecko', how: 'seen', count: 2, at: t, inat: [901, 902], pts: [[-33.7192, 151.1502, t, 'gps']] }, { speciesId: 'red-crowned-toadlet', how: 'heard' }], targets: [], modelVersion: 'pending', source: 'x' }]));
+  }, [KEY, yesterday()]);
+  await openLog(page);
+  const open = () => page.locator('[data-review$="-darri-track"]').first().click();
+  await open();
+  const card = page.locator('[data-rv="found"]');
+  await expect(card.locator('> .label')).toHaveText('What you found (2)');
+  await expect(card.locator('[data-found="broad-tailed-gecko"]')).toContainText(/Broad-tailed Gecko.*Seen x2, \d+:30pm/);
+  await expect(card.locator('[data-found="broad-tailed-gecko"] i')).toHaveText('Phyllurus platurus');
+  // On the first screen, without scrolling.
+  expect((await card.locator('[data-found="red-crowned-toadlet"]').boundingBox()).y).toBeLessThan(page.viewportSize().height);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  const before = (await logs(page))[0].found;
+  for (const id of ['broad-tailed-gecko', 'red-crowned-toadlet']) await card.locator(`[data-find="${id}"] > summary`).click();
+  await card.getByRole('button', { name: 'Remove Broad-tailed Gecko' }).click();
+  await expect(card.locator('[data-found]')).toHaveCount(1);
+  await expect(card).toContainText('Broad-tailed Gecko removed.');
+  const picks = () => page.evaluate(() => JSON.parse(localStorage.getItem('hf.inatWalkPicks.v1')));
+  expect(await picks()).toEqual({ 901: 'remove', 902: 'remove' });
+  await card.locator('[data-found-undo]').click();
+  await expect(card.locator('[data-found]')).toHaveCount(2);
+  await expect(card).not.toContainText('removed.');
+  expect((await logs(page))[0].found).toEqual(before);
+  expect(await picks()).toEqual({});
+  // Off for good: still gone after the app is opened again.
+  await card.getByRole('button', { name: 'Remove Red-crowned Toadlet' }).click();
+  await openLog(page);
+  await open();
+  await expect(card.locator('[data-found]')).toHaveCount(1);
+  await card.locator('[data-find="broad-tailed-gecko"] > summary').click();
+  await card.getByRole('button', { name: 'Remove Broad-tailed Gecko' }).click();
+  await expect(card).toContainText('No frogs or reptiles on this walk.');
 });

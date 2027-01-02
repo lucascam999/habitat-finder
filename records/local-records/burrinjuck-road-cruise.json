@@ -1,0 +1,32 @@
+{
+  "id": "burrinjuck-road-cruise",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "common-eastern-froglet",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 3,
+      "last90": 0,
+      "visits": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-34.962&lng=148.633&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -249,8 +249,9 @@ def measure(option, net, tree, rock, fires):
         if c['name']:
             was = named.get(c['name'], {})
             named[c['name']] = {'name': c['name'], 'fresh': was.get('fresh', False) or not c['tidal'], 'tidal': was.get('tidal', False) or c['tidal'], 'builtPct': round(c['built']), 'clearedPct': round(c['farm'])}
+    # Only the fires the walk goes through: joining every fire in the state took a minute a walk.
     # Snapped to 10 cm: Queensland's fire shapes share edges that miss by a hair, which stops a plain union.
-    burnt = shapely.union_all([g.buffer(0) for y, g in fires if y // 100 >= date.today().year - FIRE_YEARS], grid_size=0.1)
+    burnt = shapely.union_all([g.buffer(0) for y, g in fires if y // 100 >= date.today().year - FIRE_YEARS and g.intersects(line)], grid_size=0.1)
     return {'id': option['id'], 'sig': signature(option),
             'freshM': round(sum(c['g'].intersection(line.buffer(NEAR)).length for c in fresh)),
             'tidalM': round(sum(c['g'].intersection(line.buffer(NEAR)).length for c in near if c['tidal'])),

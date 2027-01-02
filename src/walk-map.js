@@ -6,7 +6,10 @@ import * as L from '../vendor/leaflet/leaflet.esm.js';
 import { simplify } from './recce-core.js';
 import { ROUTE_COLOURS, PICK_LABEL, defaultOption } from './spot-detail.js';
 import { createTrails, snapPath } from './trail-snap.js';
-import { covered, coveredKm, findPoints, gapCount, pathMetres, stopsReached, trackPieces } from './walk-core.js';
+import {
+  CUT, clockText, covered, coveredKm, cutTrack, findPoints, gapCount, metresToPath, nearestOnTrack, pathMetres, pinFinds,
+  rubOut, rubTrack, stopsReached, trackPieces, trimmedTimes, withoutDrive
+} from './walk-core.js';
 import { metresBetween, readStore, writeStore } from './log-core.js';
 import { BASEMAPS } from './map.js';
 import { backupOn } from './backup.js';
@@ -25,6 +28,7 @@ const ZONE_FADE = 0.16;
 const TRAIL_CREDIT = 'trails &copy; OpenStreetMap contributors';
 const MAP_KEY = 'hf.walkMap.v1';
 const MAPS = ['dark', 'satellite'];
+const RUB = 18; // dots either side of the finger that the eraser takes
 const PIN = { frogs: 'F', snakes: 'S', geckos: 'G', dusk: 'D' };
 
 /** A tap that needs a second tap to go through, so a pocket cannot end a walk. */
@@ -65,6 +69,7 @@ export function drawWalk(layer, log, { renderer, speciesById, finds = true, runs
   // Where GPS dropped out: a thin dotted line, not counted as ground covered.
   const pieces = trackPieces(log.track);
   for (let i = 1; i < pieces.length; i++) {
+    if (pieces[i][0][3] === CUT) continue; // removed by hand
     L.polyline(pos([pieces[i - 1].at(-1), pieces[i][0]]), { renderer, color: LINE.walk, weight: 2, opacity: 0.8, dashArray: '2 7', interactive: false, className: 'hf-gap' }).addTo(layer);
   }
   if (finds) {
@@ -253,7 +258,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
       const top = panel.scrollTop;
       panel.replaceChildren(
         el('div', { class: 'wk-panel-head' }, el('b', {}, view === 'finds' ? 'What did you find?' : 'Photo or note'), button('Done', { class: 'btn pri', 'data-wk-done': '' }, () => go('main'))),
-        ...(view === 'finds' ? [el('p', { class: 'meta' }, w.tracker.here() ? 'Once for heard, twice for seen. Pinned where you are standing.' : 'Once for heard, twice for seen. No GPS fix, so it will not be pinned: you can place it later.'), ...w.finds()] : w.extras()));
+        ...(view === 'finds' ? [el('p', { class: 'meta' }, w.tracker.here() ? 'For a frog, once is heard and twice is seen. Pinned where you are standing.' : 'For a frog, once is heard and twice is seen. No GPS fix, so it will not be pinned: you can place it later.'), ...w.finds()] : w.extras()));
       panel.scrollTop = top;
     }
     drawView();
@@ -264,7 +269,7 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
   // ---- Route and pin drawer ----
 
   /**
-   * @param {object} d { log, spot, title, onSave(drawn, pins), onCancel() }  pins: Map speciesId -> [[lat, lng, null, 'placed']]
+   * @param {object} d { log, spot, title, onSave(drawn, pins, track, times), onCancel() }  track: only when some of it was removed; times: the new { startedAt, endedAt, hours } if they change with it;  pins: Map speciesId -> [[lat, lng, null, 'placed']]
    */
   function openDraw(d) {
     const f = open('draw', { spot: d.spot, place: d.log.place, title: d.title, label: 'Draw where you went' });
@@ -273,11 +278,13 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     const box = map.getContainer();
     const drawn = (d.log.drawn || []).map((r) => ({ ...r }));
     const pins = new Map(d.log.found.map((x) => [x.speciesId, (x.pts || []).filter((p) => p[3] === 'placed')]));
-    const fixed = { ...d.log, drawn: [], found: d.log.found.map((x) => ({ ...x, pts: (x.pts || []).filter((p) => p[3] !== 'placed') })) };
+    const fixed = { ...d.log, drawn: [], found: pinFinds(d.log).map((x) => ({ ...x, pts: (x.pts || []).filter((p) => p[3] !== 'placed') })) };
     const steps = []; // undo functions, newest last
     let tool = drawn.length || d.log.track?.length > 1 ? 'move' : 'walk';
     let species = d.log.found[0]?.speciesId ?? null;
     let stroke = null;
+    let picked = null; // where a tap with the eraser would cut: { at, cut: from nearestOnTrack() } or { at, run }
+    let newTimes = true; // the start or finish moves with the end of the track, unless he says no
     // Snapping (Lucas, 24 Dec 2026): a snapped run keeps his own line as `rough`,
     // so it can always be put back. A route saved before this waits for a tap.
     let snap = !drawn.length || drawn.some((r) => r.rough);
@@ -322,7 +329,42 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
       });
       if (snap) snapRuns([...drawn]);
     }
-    const did = (undo) => { steps.push(undo); paint(); };
+    const did = (undo) => { picked = null; steps.push(undo); paint(); };
+
+    // ---- Eraser ----
+    const now = () => ({ track: fixed.track, drawn: [...drawn] });
+    const back = (was) => { fixed.track = was.track; drawn.splice(0, drawn.length, ...was.drawn); };
+    /** Changes the track, the drawn runs or both, as one step to undo. */
+    function change(track, runs) {
+      const was = now();
+      back({ track, drawn: runs });
+      did(() => back(was));
+    }
+    function rub(path, radiusM) {
+      const runs = drawn.flatMap((r) => {
+        const left = rubOut(r.path, path, radiusM);
+        // What is left of a snapped run is its own rough line: the one he drew would bring the rest back.
+        return left ? left.map((p) => ({ mode: r.mode, path: p, ...(r.rough ? { rough: p } : {}) })) : [r];
+      });
+      back({ track: fixed.track?.length ? rubTrack(fixed.track, path, radiusM) : fixed.track, drawn: runs });
+    }
+    function pick(p, reachM) {
+      const cut = nearestOnTrack(fixed.track, p);
+      const run = drawn.map((r) => ({ r, m: metresToPath(p, r.path) })).sort((a, b) => a.m - b.m)[0];
+      picked = cut && cut.m <= reachM && !(run?.m < cut.m) ? { at: cut.at, cut } : run && run.m <= reachM ? { at: p, run: run.r } : null;
+      paint();
+    }
+    const eraseRows = (km) => {
+      if (picked?.cut) {
+        const { cut } = picked;
+        const at = clockText(cut.at[2]);
+        return [el('div', { class: 'wk-row' },
+          button(`Remove before ${at}`, { class: 'btn', 'data-wk-cut': 'before' }, () => change(cutTrack(fixed.track, cut, 'after'), [...drawn])),
+          button(`Remove after ${at}`, { class: 'btn', 'data-wk-cut': 'after' }, () => change(cutTrack(fixed.track, cut, 'before'), [...drawn])))];
+      }
+      if (picked) return [button('Remove this line', { class: 'btn', 'data-wk-cut': 'line' }, () => change(fixed.track, drawn.filter((r) => r !== picked.run)))];
+      return km.drive ? [button(`Remove the driving (${km.drive} km)`, { class: 'btn', 'data-wk-undrive': '' }, () => change(withoutDrive(fixed.track), drawn.filter((r) => r.mode !== 'drive')))] : [];
+    };
 
     function paintMap() {
       layer.clearLayers();
@@ -331,7 +373,9 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
         L.polyline(trails, { renderer, color: 'var(--trail-hint)', weight: 1.8, opacity: 1, interactive: false, className: 'hf-trails' }).addTo(layer);
       }
       drawWalk(layer, { ...fixed, drawn }, { renderer, speciesById });
-      if (stroke?.path.length > 1) line(layer, renderer, stroke.path, tool, { drawn: true });
+      if (picked) L.circleMarker(picked.at, { renderer, radius: 9, color: 'var(--text)', weight: 3, fillColor: 'var(--panel)', fillOpacity: 1, interactive: false, className: 'hf-cut' }).addTo(layer);
+      if (stroke?.was) L.circleMarker(stroke.path.at(-1), { renderer, radius: RUB, color: 'var(--text)', weight: 2, fillColor: 'var(--panel)', fillOpacity: 0.5, interactive: false }).addTo(layer);
+      else if (stroke?.path.length > 1) line(layer, renderer, stroke.path, tool, { drawn: true });
       for (const [id, list] of pins) {
         const sp = speciesById.get(id);
         list.forEach((p, i) => {
@@ -345,25 +389,36 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     // One finger draws, two fingers still move and zoom the map.
     const at = (e) => { const r = box.getBoundingClientRect(); const ll = map.containerPointToLatLng([e.clientX - r.left, e.clientY - r.top]); return [ll.lat, ll.lng]; };
     const fingers = new Set();
+    /** Metres on the ground under this many dots of the screen. */
+    const metresOf = (dots) => (dots * metresBetween(at({ clientX: 0, clientY: 200 }), at({ clientX: 100, clientY: 200 }))) / 100;
+    const brush = () => tool === 'walk' || tool === 'drive' || tool === 'erase';
     const down = (e) => {
       fingers.add(e.pointerId);
-      if (tool !== 'walk' && tool !== 'drive') return;
-      if (fingers.size > 1) { stroke = null; paintMap(); return; }
+      if (!brush()) return;
+      if (fingers.size > 1) { if (stroke?.was) back(stroke.was); stroke = null; paintMap(); return; }
       if (e.button || e.target.closest?.('.leaflet-control')) return;
-      stroke = { id: e.pointerId, path: [at(e)], x: e.clientX, y: e.clientY };
+      stroke = { id: e.pointerId, path: [at(e)], x: e.clientX, y: e.clientY, ...(tool === 'erase' ? { was: now() } : {}) };
     };
     const move = (e) => {
       if (stroke?.id !== e.pointerId || Math.hypot(e.clientX - stroke.x, e.clientY - stroke.y) < 5) return;
       stroke.path.push(at(e)); stroke.x = e.clientX; stroke.y = e.clientY;
+      if (stroke.was) { picked = null; rub(stroke.path.slice(-2), metresOf(RUB)); }
       paintMap();
     };
     const up = (e) => {
       fingers.delete(e.pointerId);
       if (stroke?.id !== e.pointerId) return;
-      const { path } = stroke;
+      const { path, was } = stroke;
       // Zoomed out, the same wobble of a finger covers more ground.
-      const fingerM = Math.min(90, Math.max(45, 24 * metresBetween(at({ clientX: 0, clientY: 200 }), at({ clientX: 100, clientY: 200 })) / 100));
+      const fingerM = Math.min(90, Math.max(45, metresOf(24)));
       stroke = null;
+      if (was) {
+        if (e.type === 'pointercancel') { back(was); paint(); return; }
+        if (path.length < 2) { pick(path[0], metresOf(28)); return; }
+        const same = fixed.track === was.track && drawn.length === was.drawn.length && drawn.every((r, i) => r === was.drawn[i]);
+        if (same) paint(); else did(() => back(was));
+        return;
+      }
       if (e.type === 'pointercancel' || path.length < 2 || pathMetres(path) < 5) { paintMap(); return; }
       const run = { mode: tool, path: simplify(path, 200).map(([a, b]) => [Math.round(a * 1e5) / 1e5, Math.round(b * 1e5) / 1e5]) };
       drawn.push(run);
@@ -397,25 +452,26 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
     });
 
     const HELP = {
-      move: 'Slide and zoom the map. Pick a brush to draw.',
+      move: 'Slide and zoom the map. Walked and Drove draw, Erase removes.',
       walk: 'Draw with one finger where you walked. Two fingers move the map.',
       drive: 'Draw with one finger where you drove. Two fingers move the map.',
+      erase: 'Rub out a part with one finger, or tap the line to cut it there. Two fingers move the map.',
       pins: 'Pick an animal, then tap the map where it was. Tap a pin to remove it, or drag it.'
     };
     function paint() {
-      if (tool === 'walk' || tool === 'drive') map.dragging.disable(); else map.dragging.enable();
+      if (brush()) map.dragging.disable(); else map.dragging.enable();
       box.dataset.tool = tool;
       const cancel = steps.length ? twice(button('Close', { class: 'linkish', 'data-wk-close': '' }, () => {}), 'Discard?', () => { close(); d.onCancel?.(); })
         : button('Close', { class: 'linkish', 'data-wk-close': '' }, () => { close(); d.onCancel?.(); });
       f.head.replaceChildren(el('div', { class: 'wk-title' }, el('b', {}, 'Where you went'), el('small', {}, f.title)), cancel);
       const tools = el('div', { class: 'wk-tools', role: 'group', 'aria-label': 'Tool' },
-        ...[['move', 'Move map'], ['walk', 'Walked'], ['drive', 'Drove'], ['pins', 'Animals']].map(([k, label]) => button(label, { 'data-tool': k, 'aria-pressed': String(k === tool) }, () => { tool = k; paint(); })));
+        ...[['move', 'Move'], ['walk', 'Walked'], ['drive', 'Drove'], ['erase', 'Erase'], ['pins', 'Animals']].map(([k, label]) => button(label, { 'data-tool': k, 'aria-pressed': String(k === tool) }, () => { tool = k; picked = null; paint(); })));
       const km = coveredKm({ track: fixed.track, drawn });
       const o = f.option;
       const mode = o?.mode === 'cruise' ? 'drive' : 'walk';
       const rows = [
         el('div', { class: 'wk-side' }, button('Snap to trails', { class: 'chip', 'data-wk-snap': '', 'aria-pressed': String(snap) }, toggleSnap)),
-        tools, el('p', { class: 'meta', role: 'status' }, (tool !== 'pins' && snapNote) || HELP[tool])];
+        tools, el('p', { class: 'meta', role: 'status' }, tool === 'erase' ? HELP.erase : (tool !== 'pins' && snapNote) || HELP[tool])];
       if (tool === 'pins') {
         const scroll = panel.querySelector('.wk-species')?.scrollLeft ?? 0;
         const chips = el('div', { class: 'wk-species', role: 'group', 'aria-label': 'Animal to place' }, ...d.log.found.map((x) => {
@@ -424,23 +480,36 @@ export function createWalkMap({ getMap, routeFor, loadLines = async () => true, 
         }));
         rows.push(d.log.found.length ? chips : el('p', { class: 'meta' }, 'No animals on this walk yet. Add them with Edit, then come back to place them.'));
         requestAnimationFrame(() => { chips.scrollLeft = scroll; });
-      } else if (o?.path) {
+      } else if (tool === 'erase') rows.push(...eraseRows(km));
+      else if (o?.path) {
         rows.push(button(`Fill in the mapped route: ${PICK_LABEL[o.pick]}, ${o.label}`, { class: 'btn', 'data-wk-fill': '' }, () => {
           const run = { mode, path: o.path.map((p) => [p[0], p[1]]) };
           drawn.push(run);
           did(() => drawn.splice(drawn.indexOf(run), 1));
         }));
       }
-      const undo = button('Undo', { class: 'btn', 'data-wk-undo': '' }, () => { steps.pop()?.(); paint(); });
+      const undo = button('Undo', { class: 'btn', 'data-wk-undo': '' }, () => { picked = null; steps.pop()?.(); paint(); });
       undo.disabled = !steps.length;
       const wipe = button('Clear drawing', { class: 'btn', 'data-wk-clear': '' }, () => { const was = drawn.splice(0); did(() => { drawn.push(...was); }); });
       wipe.disabled = !drawn.length;
-      rows.push(el('div', { class: 'wk-row' }, undo, wipe, button('Save', { class: 'btn pri', 'data-wk-save': '' }, () => {
-        const out = [drawn, pins];
+      const all = button('Remove all', { class: 'btn', 'data-wk-all': '' }, () => change(undefined, []));
+      all.disabled = !drawn.length && !fixed.track?.length;
+      const cut = fixed.track !== d.log.track;
+      const times = cut ? trimmedTimes(d.log, fixed.track) : null;
+      if (times) {
+        const tick = el('input', { type: 'checkbox', 'data-wk-times': '', checked: newTimes });
+        tick.addEventListener('change', () => { newTimes = tick.checked; });
+        const [from, to] = [times.startedAt !== d.log.startedAt, times.endedAt !== d.log.endedAt];
+        rows.push(el('label', { class: 'wk-times' }, tick, `Also change the ${[from ? `start to ${clockText(times.startedAt)}` : null, to ? `finish to ${clockText(times.endedAt)}` : null].filter(Boolean).join(' and the ')}`));
+      }
+      rows.push(el('div', { class: 'wk-row' }, undo, tool === 'erase' ? all : wipe, button('Save', { class: 'btn pri', 'data-wk-save': '' }, () => {
+        const out = [drawn, pins, ...(cut ? [fixed.track || [], newTimes ? times : null] : [])];
         close();
         d.onSave(...out);
       })));
-      rows.push(el('p', { class: 'meta' }, `${[km.walk ? `${km.walk} km walked` : null, km.drive ? `${km.drive} km driven` : null].filter(Boolean).join(', ') || 'Nothing drawn yet'}. Dashed lines and pins are your estimate${drawn.some((r) => r.rough) ? ', snapped to the trails' : ''}. ${backupOn() ? 'They are saved here and in your private backup.' : 'They stay on this phone.'}`));
+      const length = [km.walk ? `${km.walk} km walked` : null, km.drive ? `${km.drive} km driven` : null].filter(Boolean).join(', ') || 'No route yet';
+      rows.push(el('p', { class: 'meta' }, cut ? `${length}. Once you save, GPS you removed can\u2019t be brought back.`
+        : `${length}. Dashed lines and pins are your estimate${drawn.some((r) => r.rough) ? ', snapped to the trails' : ''}. ${backupOn() ? 'They are saved here and in your private backup.' : 'They stay on this phone.'}`));
       panel.replaceChildren(...rows);
       paintMap();
     }

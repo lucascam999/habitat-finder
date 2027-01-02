@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hoursBetween, logId, logsToCsv, nextHow, readStore, spotTargets, toSchemaRecord, weatherLine, writeStore } from '../../src/log-core.js';
+import { canHear, hoursBetween, logId, logsToCsv, nextHow, readStore, spotTargets, toSchemaRecord, weatherLine, writeStore } from '../../src/log-core.js';
 import { validate } from '../../src/validate.js';
 import { loadSchemas } from './helpers.js';
 
@@ -8,6 +8,9 @@ test('tap cycle: not found, heard, seen, back to not found', () => {
   assert.equal(nextHow(undefined), 'heard');
   assert.equal(nextHow('heard'), 'seen');
   assert.equal(nextHow('seen'), undefined);
+  // Snakes, lizards and turtles are never heard. One logged as heard before this can still be changed.
+  assert.deepEqual([nextHow(undefined, false), nextHow('seen', false), nextHow('heard', false)], ['seen', undefined, 'seen']);
+  assert.deepEqual(['frog', 'snake', 'lizard', 'turtle'].map((taxon) => canHear({ taxon })), [true, false, false, false]);
 });
 
 test('spot targets are unique, best likelihood wins, frogs first', () => {
@@ -31,6 +34,7 @@ test('log ids are unique per date and spot', () => {
 
 test('weather line is plain and skips missing values', () => {
   assert.equal(weatherLine({ tempWindow: 21.6, rhWindow: 88, rain24: 0, gustMax: 18.2, moonlight: 0.41 }), '22°, 88% humidity, dry 24 h, gusts 18 km/h, moonlight 41%');
+  assert.equal(weatherLine({ tempWindow: 20, moonlight: 0.08 }, true), '20°'); // a day walk has no moon
   assert.equal(weatherLine({ tempWindow: null, rain24: 3.2 }), '3.2 mm rain in 24 h');
   assert.equal(weatherLine(null), '');
 });

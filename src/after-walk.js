@@ -9,7 +9,7 @@
  * schemas/walk-logs.schema.json, so keep them stable.
  */
 export const ASKS = [
-  { key: 'frogs', label: 'Frogs calling', options: { none: 'None', few: 'A few', overlapping: 'Lots', chorus: 'Non-stop' } },
+  { key: 'frogs', label: 'Frogs calling', nightOnly: true, options: { none: 'None', few: 'A few', overlapping: 'Lots', chorus: 'Non-stop' } },
   { key: 'wind', label: 'Wind on the track', drive: 'Wind outside the car', options: { still: 'Still', light: 'Light', moderate: 'Breezy', strong: 'Strong' } },
   { key: 'ground', label: 'Ground', drive: 'Road surface', options: { dry: 'Dry', damp: 'Damp', wet: 'Wet' } },
   { key: 'water', label: 'Creeks and pools', walkOnly: true, options: { dry: 'Dry', pools: 'Pools', flowing: 'Flowing', high: 'High' } },
@@ -80,7 +80,7 @@ export function conditionsCard({ conditions, method, day, open, onOpen, onChange
         el('div', { class: 'aw-tiles' }, ...asksFor({ method, day }).map(question), button('Done', { class: 'btn pri aw-done', 'data-aw-done': '' }, () => show(false))));
     } else {
       card.replaceChildren(el('div', { class: 'aw-head' }, title, button(rows.length ? 'Change' : 'Add', { class: 'chip', 'data-aw-open': '', 'aria-label': `${rows.length ? 'Change' : 'Add'} what it was like out there` }, () => show(true))),
-        rows.length ? el('dl', { class: 'aw-sum' }, ...rows.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))) : el('p', { class: 'meta' }, 'Frogs calling, wind, wet or dry ground and a few more. Optional.'));
+        rows.length ? el('dl', { class: 'aw-sum' }, ...rows.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))) : el('p', { class: 'meta' }, `${day ? 'Wind' : 'Frogs calling, wind'}, wet or dry ground and a few more. Optional.`));
     }
   }
   draw();

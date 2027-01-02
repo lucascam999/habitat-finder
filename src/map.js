@@ -159,8 +159,10 @@ export function mountMap(el, options = {}) {
   let ownStore; // undefined until its list is read, null when there is none
   let layersOn = readLayers();
   let look = null;
-  const covered = () => !['map', 'spot', undefined].includes(document.body.dataset.view);
-  new MutationObserver(() => own?.shown()).observe(document.body, { attributeFilter: ['data-view'] });
+  // The live walk, the route drawer and the spot checker show this map over whatever tab they were opened from.
+  // Counted as covered, it was never drawn there: a black box, or the layers left behind (Lucas, 2 Jan 2027).
+  const covered = () => { const on = document.body.dataset; return !on.walk && !on.recce && !['map', 'spot', undefined].includes(on.view); };
+  new MutationObserver(() => own?.shown()).observe(document.body, { attributeFilter: ['data-view', 'data-walk', 'data-recce'] });
   const ownStyle = () => (look ??= { inks: inksFor((name) => cssVar(name, '#888')), on: layersOn });
   function setTiles(b) {
     base?.remove();

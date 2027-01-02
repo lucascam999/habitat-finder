@@ -6,7 +6,7 @@
 // Each walk is looked up once by its spot's position (never the track or a
 // find) and the answer is kept on the phone.
 import { readStore, writeStore } from './log-core.js';
-import { localIso, pastWeatherUrl, sunsetMinutes, walkWindows, windowInputs } from './walk-core.js';
+import { addDays, localIso, pastWeatherUrl, sunsetMinutes, walkWindows, windowInputs } from './walk-core.js';
 import { forecastUrl, nightInputs } from './scoring/weather.js';
 
 export const WALK_WX_KEY = 'hf.walkWeather.v1';
@@ -14,6 +14,46 @@ const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax'
 /** Kept before every condition could go on the chart: looked up once more. */
 const short = (got) => [got.night, got.dusk].some((w) => w && !('moonlight' in w));
 const slim = (w) => (w ? Object.fromEntries(KEEP.map((k) => [k, w[k] ?? null])) : null);
+const THREE = ['ecmwf_ifs', 'icon_seamless', 'ukmo_seamless']; // as the storm check asks for them (scoring/storms.js)
+
+/** The three forecasts for a walk up to 80 days back, from pastWeatherUrl()'s address; null for an older one. */
+export function threeUrl(url, date) {
+  const u = new URL(url);
+  if (u.hostname.startsWith('archive')) return null;
+  u.searchParams.delete('past_days');
+  u.searchParams.delete('forecast_days');
+  u.searchParams.set('start_date', addDays(date, -10));
+  u.searchParams.set('end_date', addDays(date, 1));
+  u.searchParams.set('models', THREE.join(','));
+  return u.href;
+}
+
+/**
+ * Three forecasts in one answer made into one, the way the shared forecast is
+ * (blend() in scripts/forecast/open_data.py; the reasons are in
+ * docs/research/forecast-check.md): the average, half a degree warmer by day,
+ * wind without ICON, gusts times 1.15, cloud from ECMWF. Null with fewer than two.
+ */
+export function joinThree(om, lng) {
+  const has = THREE.filter((m) => om?.hourly?.[`temperature_2m_${m}`]?.some((v) => typeof v === 'number'));
+  if (has.length < 2 || !has.includes(THREE[0])) return null;
+  const mean = (xs) => { const v = xs.filter((x) => typeof x === 'number'); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const of = (set, key, models = has) => om[set].time.map((_, i) => mean(models.map((m) => om[set][`${key}_${m}`]?.[i])));
+  const round = (xs, dp = 1) => xs.map((x) => (x === null ? null : Math.round(x * 10 ** dp) / 10 ** dp));
+  const sun = (t) => (((Number(t.slice(11, 13)) - (om.utc_offset_seconds ?? 0) / 3600 + lng / 15) % 24) + 24) % 24;
+  const warm = of('hourly', 'temperature_2m').map((x, i) => { const h = sun(om.hourly.time[i]); return x === null ? null : x + (h >= 7 && h <= 16 ? 0.5 : 0); });
+  const main = [THREE[0]];
+  return {
+    ...om,
+    hourly: {
+      time: om.hourly.time, temperature_2m: round(warm), relative_humidity_2m: round(of('hourly', 'relative_humidity_2m'), 0), precipitation: round(of('hourly', 'precipitation')),
+      wind_speed_10m: round(of('hourly', 'wind_speed_10m', has.filter((m) => m !== 'icon_seamless'))), wind_gusts_10m: round(of('hourly', 'wind_gusts_10m').map((x) => (x === null ? null : x * 1.15))),
+      cloud_cover: of('hourly', 'cloud_cover', main), weather_code: om.hourly[`weather_code_${THREE[0]}`]
+    },
+    daily: { time: om.daily.time, temperature_2m_min: of('daily', 'temperature_2m_min', main), precipitation_sum: of('daily', 'precipitation_sum'), sunset: om.daily[`sunset_${THREE[0]}`] ?? om.daily.sunset }
+  };
+}
+
 const isTimed = (log) => Boolean(log.startedAt && log.endedAt);
 
 /** Changes when the walk's date, place or times are edited, so it is looked up again. */
