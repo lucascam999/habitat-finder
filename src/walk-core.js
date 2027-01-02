@@ -72,6 +72,9 @@ export function addTrackFix(track, fix, when, lastFix = null, minMetres = 10) {
   return true;
 }
 
+/** The gap mark where part of a track was removed by hand in the route editor. */
+export const CUT = 2;
+
 /** Split a track where GPS dropped out. */
 export function trackPieces(track = []) {
   const out = [];
@@ -81,7 +84,8 @@ export function trackPieces(track = []) {
   }
   return out;
 }
-export const gapCount = (track = []) => track.filter((p, i) => i && p[3]).length;
+/** How often GPS dropped out. Where he rubbed some out (CUT) is no drop-out. */
+export const gapCount = (track = []) => track.filter((p, i) => i && p[3] && p[3] !== CUT).length;
 
 export function pathMetres(path = []) {
   let m = 0;
@@ -121,6 +125,122 @@ export function trackRuns(track = []) {
   }
   return out;
 }
+
+// ---- Removing part of a route (Lucas, 2 Jan 2027: the drive home was on it) ----
+
+/** A point part way from a to b. A GPS point keeps its time. */
+function partWay(a, b, f) {
+  const p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f].map((x) => Math.round(x * 1e6) / 1e6);
+  if (a[2] && b[2]) p.push(new Date(Date.parse(a[2]) + (Date.parse(b[2]) - Date.parse(a[2])) * f).toISOString());
+  return p;
+}
+function marked(p, mark) {
+  const q = p.slice();
+  if (mark) q[3] = mark; else if (q.length > 4) q[3] = 0; else q.length = Math.min(q.length, 3);
+  return q;
+}
+
+/** What is left of a line after a finger went along `rub`: a list of pieces, or null when it was not touched. */
+export function rubOut(path, rub, radiusM) {
+  const clear = (p) => metresToPath(p, rub) > radiusM;
+  let touched = !clear(path[0]);
+  let piece = touched ? null : [path[0]];
+  const out = piece ? [piece] : [];
+  for (let i = 1; i < path.length; i++) {
+    const [a, b] = [path[i - 1], path[i]];
+    const m = metresBetween(a, b);
+    if (piece && metresToPath(partWay(a, b, 0.5), rub) > m / 2 + radiusM) { piece.push(b); continue; }
+    const n = Math.max(1, Math.ceil(m / (radiusM / 3)));
+    let last = a;
+    for (let k = 1; k <= n; k++) {
+      const p = k === n ? b : partWay(a, b, k / n);
+      if (clear(p)) {
+        if (!piece) out.push(piece = [p]); else if (k === n) piece.push(p);
+      } else {
+        touched = true;
+        if (piece && piece.at(-1) !== last) piece.push(last);
+        piece = null;
+      }
+      last = p;
+    }
+  }
+  return touched ? out.filter((x) => x.length > 1) : null;
+}
+
+/** The same for a GPS track, which stays one list with a mark at each cut. Returns the track itself when not touched. */
+export function rubTrack(track, rub, radiusM) {
+  const out = [];
+  let [cut, touched] = [false, false];
+  for (const piece of trackPieces(track)) {
+    const left = rubOut(piece, rub, radiusM);
+    if (!left) { out.push(marked(piece[0], cut ? CUT : piece[0][3]), ...piece.slice(1)); cut = false; continue; }
+    touched = true;
+    cut ||= left[0]?.[0] !== piece[0];
+    for (const part of left) { out.push(marked(part[0], cut ? CUT : part[0][3]), ...part.slice(1)); cut = true; }
+    if (left.length) cut = left.at(-1).at(-1) !== piece.at(-1);
+  }
+  if (!touched) return track;
+  return out.length > 1 ? [marked(out[0], 0), ...out.slice(1)] : [];
+}
+
+// Judgement call: this little on foot in the middle of a drive is a red light, not a walk.
+const STOPPED_M = 100;
+
+/** A track without the parts at driving speed. */
+export function withoutDrive(track) {
+  const runs = trackRuns(track);
+  const drove = (r) => r?.mode === 'drive';
+  const out = [];
+  let kept = true;
+  runs.forEach((r, i) => {
+    const [a, b] = [runs[i - 1], runs[i + 1]];
+    const light = (drove(a) || drove(b)) && (!a || drove(a)) && (!b || drove(b)) && pathMetres(r.path) < STOPPED_M;
+    if (drove(r) || light) { kept = false; return; }
+    out.push(marked(r.path[0], out.length ? (kept ? r.path[0][3] : CUT) : 0), ...r.path.slice(1));
+    kept = true;
+  });
+  return out;
+}
+
+/** The place on a track nearest to a tap: { m: metres off, i: the point before it, f: how far on to the next, at: the point }, or null. */
+export function nearestOnTrack(track = [], p) {
+  const kx = Math.cos((p[0] * Math.PI) / 180);
+  let best = null;
+  for (let i = 0; i + 1 < track.length; i++) {
+    const [a, b] = [track[i], track[i + 1]];
+    if (b[3]) continue;
+    const [ax, ay, dx, dy] = [(a[1] - p[1]) * kx, a[0] - p[0], (b[1] - a[1]) * kx, b[0] - a[0]];
+    const f = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    const at = partWay(a, b, f);
+    const m = metresBetween(at, p);
+    if (!best || m < best.m) best = { m, i, f, at };
+  }
+  return best;
+}
+
+/** Keeps only what came before, or after, a place from nearestOnTrack(). */
+export function cutTrack(track, { i, f, at }, keep) {
+  const out = keep === 'before' ? [...track.slice(0, i + 1), ...(f > 0 ? [at] : [])] : [...(f < 1 ? [at] : []), ...track.slice(i + 1)];
+  return out.length > 1 ? [marked(out[0], 0), ...out.slice(1)] : [];
+}
+
+/** Times for a walk whose track now starts later or stops sooner than it did, or null when they still hold. */
+export function trimmedTimes(log, track) {
+  if (!log.startedAt || !log.endedAt || !(track?.length > 1)) return null;
+  const was = log.track;
+  const t = Date.parse;
+  const sooner = (a, b) => t(a) < t(b) - 60000;
+  const startedAt = sooner(was[0][2], track[0][2]) && sooner(log.startedAt, track[0][2]) ? track[0][2] : log.startedAt;
+  const endedAt = sooner(track.at(-1)[2], was.at(-1)[2]) && sooner(track.at(-1)[2], log.endedAt) ? track.at(-1)[2] : log.endedAt;
+  if ((startedAt === log.startedAt && endedAt === log.endedAt) || t(endedAt) <= t(startedAt)) return null;
+  return { startedAt, endedAt, hours: Math.max(0.25, Math.round((t(endedAt) - t(startedAt)) / 900000) / 4) };
+}
+
+/** Finds placed only by where the track was at the time, given that place for good, so they stay when the track is cut. */
+export const pinFinds = (log) => (log.found || []).map((f) => {
+  const p = !f.pts?.length && f.at && log.track?.length ? positionAt(log.track, f.at) : null;
+  return p ? { ...f, pts: [[p[0], p[1], f.at, 'gps']] } : f;
+});
 
 /** Everywhere the walk covered: GPS runs first, then anything drawn by hand. */
 export function covered(log) {
