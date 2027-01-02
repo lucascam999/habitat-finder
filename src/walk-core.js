@@ -358,6 +358,23 @@ export function hourlyRows(om, date, startedAt, endedAt, place) {
   return rows;
 }
 
+/** The weather from start to finish in one line, lowest to highest of hourlyRows() (Lucas, 2 Jan 2027). No moon for a day walk. */
+export function weatherSpan(rows, day = false) {
+  const of = (k) => rows.map((x) => x[k]).filter((v) => typeof v === 'number');
+  const span = (k, unit) => {
+    const v = of(k).map(Math.round);
+    if (!v.length) return null;
+    const [a, b] = [Math.min(...v), Math.max(...v)];
+    return a === b ? `${a}${unit}` : `${a}${unit === ' km/h' ? '' : unit} to ${b}${unit}`;
+  };
+  const named = (name, k, unit) => { const t = span(k, unit); return t && `${name}${t}`; };
+  const rain = Math.round(of('rain').reduce((a, b) => a + b, 0) * 10) / 10;
+  const up = rows.find((x) => x.moonUp);
+  const rh = span('rh', '%');
+  return [span('temp', '\u00b0'), rh && `${rh} humidity`, named('wind ', 'wind', ' km/h'), named('gusts ', 'gust', ' km/h'), of('rain').length ? (rain ? `${rain} mm of rain` : 'no rain') : null,
+    day ? null : up ? `moon up, ${up.moonLit}% lit` : 'moon down'].filter(Boolean).join(', ');
+}
+
 /**
  * Search windows for the walk's own hours: after sunset for the night groups,
  * daylight up to half an hour past sunset for the day group (`dusk`). Null

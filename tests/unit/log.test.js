@@ -34,6 +34,7 @@ test('log ids are unique per date and spot', () => {
 
 test('weather line is plain and skips missing values', () => {
   assert.equal(weatherLine({ tempWindow: 21.6, rhWindow: 88, rain24: 0, gustMax: 18.2, moonlight: 0.41 }), '22°, 88% humidity, dry 24 h, gusts 18 km/h, moonlight 41%');
+  assert.equal(weatherLine({ tempWindow: 20, moonlight: 0.08 }, true), '20°'); // a day walk has no moon
   assert.equal(weatherLine({ tempWindow: null, rain24: 3.2 }), '3.2 mm rain in 24 h');
   assert.equal(weatherLine(null), '');
 });
