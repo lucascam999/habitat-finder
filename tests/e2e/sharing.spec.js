@@ -46,8 +46,9 @@ test('two phones: link once, then tap the name, then leave and be removed', asyn
   await alex.getByRole('tab', { name: 'Me' }).click();
   await signUp(alex, 'alex@test.example');
   const review = async (day) => {
-    await alex.locator('[data-me-pane="walks"]').click();
+    // An open review has the screen to itself: back first.
     if (await alex.getByRole('button', { name: 'Back to the log' }).isVisible()) await alex.getByRole('button', { name: 'Back to the log' }).click();
+    await alex.locator('[data-me-pane="walks"]').click();
     await alex.locator(`[data-review="${day}-darri-track"]`).click();
   };
   const people = alex.locator('[data-rv="people"]');

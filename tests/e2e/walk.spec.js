@@ -391,7 +391,7 @@ test('two walks in one night: a sighting that fits both waits on both until he p
   await expect(card.locator('[data-rv-pending]')).toHaveCount(0);
   await expect(card.locator('.rv-others > li')).toHaveCount(2);
   // A find logged on the wrong walk can go too.
-  await page.locator('[data-find="broad-tailed-gecko"] summary').click();
+  await page.locator('[data-find="broad-tailed-gecko"] > summary').click();
   await page.locator('[data-move-find$="murrua-fire-trail-ku-ring-gai"]').click();
   await expect(page.locator('[data-find="broad-tailed-gecko"]')).toHaveCount(0);
   await back();
