@@ -616,7 +616,46 @@
       "identification": {
         "features": "Glossy, with sharp black and white rings all the way round the body; short blunt tail (Cogger 2019, via Wikipedia). When threatened it throws the body into raised loops (Bustard 1969, via Wikipedia).",
         "size": "Usually 50 to 60 cm total length (Cogger 2019, via Wikipedia). Females much larger than males: mean adult snout-vent length 54.4 cm in females and 39.2 cm in males (Shine 1980, 276 museum specimens; NSW males averaged 42.1 cm). Hatchlings about 17 cm snout-vent.",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "About 60 cm on average, up to 1 m",
+            "source": {
+              "url": "https://arod.com.au/arod/reptilia/Squamata/Elapidae/Vermicella/annulata/",
+              "title": "Australian Reptile Online Database: Bandy-bandy",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow much bigger: 54 cm on average against 39 cm for males, not counting the tail.",
+            "source": {
+              "url": "https://doi.org/10.2307/1563878",
+              "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+              "checked": "2026-12-30"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings are about 17 cm long, not counting the tail.",
+            "source": {
+              "url": "https://doi.org/10.2307/1563878",
+              "title": "Shine 1980, Reproduction, feeding and growth in the Australian burrowing snake Vermicella annulata, Journal of Herpetology 14: 71-77",
+              "checked": "2026-12-30"
+            }
+          },
+          {
+            "text": "They throw their bodies into loops from birth, like the adults.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav24nausta",
+              "title": "Champion 1994, Incubation of bandy bandy eggs, Herpetofauna 24(2): 45",
+              "checked": "2026-12-29"
+            }
+          }
+        ]
       },
       "diet": "Blind snakes only in the one big diet study: Ramphotyphlops (now Anilios) blind snakes were the only prey found in 276 museum specimens and the only prey captives accepted; only about 1% contained food, so it feeds rarely, on prey that can be longer than itself (Shine 1980). Only four meals were found, all in the warmer months (November to March); one captive in north Queensland is reported to have eaten a skink, so other prey cannot be ruled out (Shine 1980). Follows Blackish Blind Snake scent trails but ignores skink and Golden-crowned Snake trails (Greenlees et al. 2005).",
       "conservation": "Not listed in NSW or nationally, but listed in Victoria and South Australia. Venomous: look, don't handle.",
@@ -1278,7 +1317,28 @@
             "howToTell": "Water skinks are larger, olive-brown with scattered black spots and a pale stripe from the eye (Australian Museum), and stay close to water."
           }
         ],
-        "size": "Breeding females 7.0 to 8.4 cm snout to vent (Greer 1992)"
+        "size": "Breeding females 7.0 to 8.4 cm snout to vent (Greer 1992)",
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Breeding females are 7 to 8.4 cm",
+            "source": {
+              "url": "https://journals.australian.museum/media/Uploads/Journals/17756/26_complete.pdf",
+              "title": "Greer 1992, Revision of the species previously associated with Eulamprus tenuis, Records of the Australian Museum 44: 7-19",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are about 7.4 cm long, tail included.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav6noaust",
+              "title": "Rankin 1973, The barred-sided skink in the Sydney region, Herpetofauna 6(1)",
+              "checked": "2026-12-29"
+            }
+          }
+        ]
       },
       "conservation": "Not listed.",
       "sources": [
@@ -2173,7 +2233,28 @@
       "call": "A single drawn-out 'eeeeeeeeeeee' (NSW Government).",
       "identification": {
         "features": "Grey, brown or sandy with darker patches or stripes, often a dark triangle between the eyes and barred legs; belly cream with small light brown spots (FrogID) or grey with darker flecks (NSW Government).",
-        "size": "Up to 2.5 cm (FrogID); 20 to 30 mm (NSW Government)."
+        "size": "Up to 2.5 cm (FrogID); 20 to 30 mm (NSW Government).",
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 1.8 to 2.2 cm, females 2.1 to 2.3 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females are close in size.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Not listed.",
       "sources": [
@@ -2449,10 +2530,26 @@
       "identification": {
         "features": "Large, chunky, very dark with paler broken dashes, orange-toned belly and whitish throat (Museums Victoria).",
         "size": "Up to 14 cm snout to vent",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "young": [
           {
-            "name": "Cunningham's Skink",
-            "howToTell": "Cunningham's has a strongly spiny, keeled tail."
+            "text": "Newborns are about 5 cm long.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav5noaustb",
+              "title": "Wells 1972, On the occurrence of Egernia saxatilis intermedia in the Blue Mountains, Herpetofauna 5(2)",
+              "checked": "2026-12-29"
+            }
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Up to about 14 cm",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/14985",
+              "title": "Museums Victoria: Black Rock Skink",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -2833,6 +2930,38 @@
           {
             "name": "Earthworm",
             "howToTell": "A blind snake has scales, a forked tongue and eye spots."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to 75 cm, though in Victoria rarely over 40 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "read": "abstract",
+            "source": {
+              "url": "https://doi.org/10.2307/1565050",
+              "title": "Shine & Webb 1990, Natural history of Australian typhlopid snakes (Journal of Herpetology 1990)",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Young ones are pink.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -3406,10 +3535,36 @@
       "identification": {
         "features": "Large, smooth-scaled, dark brown with blotches and a blue tongue (Museums Victoria).",
         "size": "About 55 cm total (Australian Museum); Museums Victoria gives up to 37 cm snout to base of tail",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Eastern Blue-tongue",
-            "howToTell": "Eastern has bands across the back, not blotches (Australian Museum)."
+            "of": "total",
+            "text": "About 55 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/blotched-blue-tongue-lizard/",
+              "title": "Australian Museum: Blotched Blue-tongue",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males have bigger heads and stockier bodies, but females grow slightly longer.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/blotched-blue-tongue-lizard/",
+              "title": "Australian Museum: Blotched Blue-tongue",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Probably adult at about three years, when about 40 cm long, tail included.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/blotched-blue-tongue-lizard/",
+              "title": "Australian Museum: Blotched Blue-tongue",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -5627,7 +5782,38 @@
       "identification": {
         "features": "Black with yellow spots forming narrow irregular cross-bands; flattened head distinct from the body (BioNet).",
         "size": "Adults average about 55 to 59 cm snout-vent (Morton National Park: males 54.5 cm, females 58.8 cm, largest female 76 cm; Webb & Shine 1998). BioNet gives an average length of about 60 cm and a maximum of around 150 cm.",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "50 to 90 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/broad-headed-snake/",
+              "title": "Australian Museum: Broad-headed Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow a little bigger: 59 cm on average against 55 cm for males, not counting the tail.",
+            "source": {
+              "url": "https://www.kingsnake.com/aho/pdf/menu3/webb1998.pdf",
+              "title": "Webb & Shine 1998, Ecological characteristics of a threatened snake species, Hoplocephalus bungaroides, Animal Conservation 1: 185-193",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are about 22 cm long, not counting the tail.",
+            "source": {
+              "url": "https://www.kingsnake.com/aho/pdf/menu3/webb1998.pdf",
+              "title": "Webb & Shine 1998, Ecological characteristics of a threatened snake species, Hoplocephalus bungaroides, Animal Conservation 1: 185-193",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "diet": "Mostly lizards: of 56 prey items from 50 snakes, 31 were velvet geckos and 19 skinks (including Eastern Water Skinks), plus small mammals (house mice, an antechinus) eaten only by larger snakes; no frogs were recorded. Juveniles ate mainly velvet geckos (70%), adults more skinks and mammals (Webb & Shine 1998). BioNet adds occasional frogs.",
       "conservation": "Endangered (NSW and Commonwealth). Area level only. No rock flipping, no handling.",
@@ -6550,6 +6736,27 @@
             "name": "Stony-creek frogs",
             "howToTell": "Broad-palmed has a pointier snout and a more elongated body (FrogID)."
           }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 2.9 to 3.9 cm, females 3.6 to 4.2 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females are close in size.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
         ]
       },
       "conservation": "Not listed; IUCN Least Concern.",
@@ -6992,7 +7199,38 @@
         "features": "Rough, mottled brown or grey skin like sandstone; leaf-shaped tail, often regrown (Australian Museum).",
         "size": "Up to 15 cm",
         "lookAlikes": [],
-        "names": "Same species as the Southern Leaf-tailed Gecko."
+        "names": "Same species as the Southern Leaf-tailed Gecko.",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 15 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/southern-leaf-tailed-gecko/",
+              "title": "Australian Museum: Southern Leaf-tailed Gecko",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females are longer and heavier than males.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav28nausta",
+              "title": "A. Stow 1998, Diurnal retreat sites for leaf-tailed geckos, Phyllurus platurus, Herpetofauna 28(2): 25-30",
+              "checked": "2026-12-29"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "By June, young ones are 5 to 6 cm long. They reach about 7 cm by the end of their first year.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav6noausta",
+              "title": "Green 1974, Observations on the southern leaf-tailed gecko, Herpetofauna 6(2)",
+              "checked": "2026-12-29"
+            }
+          }
+        ]
       },
       "diet": "Large nocturnal insects and arachnids (doughty-shine-1995-leaftail).",
       "conservation": "Not listed. Look, don't grab: it drops its tail.",
@@ -8271,7 +8509,18 @@
       },
       "identification": {
         "features": "Slender, big-headed and large-eyed; colour varies (Wikipedia, native range).",
-        "size": "Usually 1 to 2 m"
+        "size": "Usually 1 to 2 m",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 2 m",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Birds, lizards, bats and small mammals; smaller snakes take frogs and lizards (Fritts & Leasman-Tanner 2001, via Wikipedia).",
       "conservation": "Not listed. Rear-fanged and defensive: do not handle.",
@@ -8812,6 +9061,36 @@
           {
             "name": "Snakes",
             "howToTell": "Pointed snout, ear holes, long tail and fleshy tongue."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Over 30 cm in the biggest",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "tail",
+            "text": "Up to about 48 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow longer than males.",
+            "source": {
+              "url": "https://arod.com.au/arod/reptilia/Squamata/Pygopodidae/Lialis/burtonis/",
+              "title": "Australian Reptile Online Database: Burton's Snake-lizard",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -10126,7 +10405,28 @@
       "identification": {
         "features": "Tiny; back colour very variable (brown, grey, cream, reddish); dark triangular patches on the upper lip; grey belly speckled black and white; nearly round pupil, gold iris; no toe discs or webbing (FrogID).",
         "size": "Up to 3 cm",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 1.8 to 2.5 cm, females 1.9 to 2.9 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least Concern.",
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -10567,6 +10867,44 @@
           {
             "name": "Snakes",
             "howToTell": "Legless lizards have a long tail, a broad fleshy tongue, ear holes and tiny hind-limb flaps."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Up to about 23 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "tail",
+            "text": "Up to about 40 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings are about 16 cm long, tail included.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav141aust",
+              "title": "Fitzgerald 1983, Some observations on the reproductive biology of the common scaly-foot Pygopus lepidopodus, Herpetofauna 14(2): 78-79",
+              "checked": "2026-12-29"
+            }
+          },
+          {
+            "text": "In the Gibraltar Range, hatchlings were grey and most adults were russet.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav22pausta",
+              "title": "Mitchell 1992, A survey of the reptiles of the Cobbler Creek Recreation Park, Salisbury East, South Australia, Herpetofauna 22(2): 36-37",
+              "checked": "2026-12-29"
+            }
           }
         ]
       },
@@ -11089,7 +11427,29 @@
       "identification": {
         "features": "Slender, large eyes with golden irises; dark back; belly yellow to green or blue; blue flecks on the flanks (Eipper & Eipper 2025, via Wikipedia).",
         "lookAlikes": [],
-        "size": "Up to about 1.6 m, exceptionally 2 m"
+        "size": "Up to about 1.6 m, exceptionally 2 m",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "About 1.2 m on average, up to 2 m",
+            "source": {
+              "url": "https://arod.com.au/arod/reptilia/Squamata/Colubridae/Dendrelaphis/punctulatus/",
+              "title": "Australian Reptile Online Database: Common Tree Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females were bigger than males in every measurement in a north Queensland study.",
+            "read": "abstract",
+            "source": {
+              "url": "https://doi.org/10.1071/zo10059",
+              "title": "Fearn & Trembath 2011, Natural history of the common tree snake in the wet-dry tropics of north Queensland, Australian Journal of Zoology",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "diet": "Frogs, lizards and locusts in a north Queensland field study (Fearn & Trembath 2011, abstract); frogs, water skinks and small reptiles (Wikipedia).",
       "conservation": "Not listed. Non-venomous.",
@@ -11485,6 +11845,16 @@
           {
             "name": "Robust Ctenotus",
             "howToTell": "Larger and stockier with a different stripe pattern."
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings are about 3.3 cm long without the tail.",
+            "source": {
+              "url": "https://opus.lib.uts.edu.au/bitstream/10453/145595/2/134329770.pdf",
+              "title": "Pike, Roznik, Webb & Shine 2020, Life history of the Coppertail Skink in southeastern Australia (Herpetological Conservation and Biology 15: 409-415)",
+              "checked": "2026-12-26"
+            }
           }
         ]
       },
@@ -12025,10 +12395,16 @@
       "identification": {
         "features": "Long tail with keeled, spiny scales from the neck to the tip; short legs; dark brown, reddish or jet black, often with scattered paler scales (Australian Museum).",
         "size": "About 25 cm snout to vent",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Black Rock Skink",
-            "howToTell": "Black Rock Skink is very dark with paler broken dashes and an orange belly, and lacks the strongly spiny tail (Museums Victoria)."
+            "of": "body",
+            "text": "About 25 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/cunninghams-skink/",
+              "title": "Australian Museum: Cunningham's Skink",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -13016,10 +13392,16 @@
       "identification": {
         "features": "Small grey-brown or bronze skink, sometimes a back stripe and a dark brown side stripe from neck to tail, grey throat striations (Museums Victoria).",
         "size": "Up to 6 cm snout to vent (Museums Victoria text; its maximum size field says 10 cm, probably total length)",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Pale-flecked Garden Sunskink",
-            "howToTell": "Pale-flecked has more distinct dark stripes and a speckled look (Museums Victoria)."
+            "of": "body",
+            "text": "Up to 6 cm",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/12406",
+              "title": "Museums Victoria: Dark-flecked Garden Sunskink",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -13655,7 +14037,46 @@
       },
       "identification": {
         "features": "Dark olive to black with a yellow or cream spot on most scales (Wikipedia, uncited). Juveniles lack the Broad-headed Snake's narrow yellow cross-bands (BioNet).",
-        "size": "2 to 3 m (Australian Museum)"
+        "size": "2 to 3 m (Australian Museum)",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "2 to 3 m",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/diamond-python/",
+              "title": "Australian Museum: Diamond Python",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males on average.",
+            "source": {
+              "url": "https://www.kingsnake.com/aho/pdf/menu3/slip1988c.pdf",
+              "title": "Slip & Shine 1988, Reproductive biology and mating system of diamond pythons, Herpetologica 44: 396-404",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings are about 41 cm long, not counting the tail.",
+            "source": {
+              "url": "https://www.kingsnake.com/aho/pdf/menu3/slip1988c.pdf",
+              "title": "Slip & Shine 1988, Reproductive biology and mating system of diamond pythons, Herpetologica 44: 396-404",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "text": "Both sexes are grown up at about 1.5 m, not counting the tail.",
+            "source": {
+              "url": "https://www.kingsnake.com/aho/pdf/menu3/slip1988c.pdf",
+              "title": "Slip & Shine 1988, Reproductive biology and mating system of diamond pythons, Herpetologica 44: 396-404",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "diet": "Almost entirely mammals in adults: of 57 prey records from 108 snakes, 86% were mammals (rats 40%, possums 19%), 9% birds and 5% reptiles, the reptiles all eaten by juveniles; hatchlings took copper-tailed skinks. It ambushes prey beside mammal runways and kills by constriction (Slip & Shine 1988).",
       "conservation": "Not listed in NSW or nationally, but listed in Victoria. Non-venomous but bites; do not handle.",
@@ -14392,6 +14813,35 @@
           {
             "name": "Smooth Toadlet",
             "howToTell": "Dusky has brown under the thighs (FrogID)."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 2 to 2.8 cm, females 2.3 to 2.9 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females are close in size.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males have a dark grey throat.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/uperoleia-fusca",
+              "title": "FrogID: Dusky Toadlet",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -15476,7 +15926,28 @@
       "identification": {
         "features": "Large, brown or grey-brown with orange or yellow side mottling, a pale stripe from eye to shoulder, horizontal pupil, no toe discs (FrogID).",
         "size": "Up to 7.5 cm (FrogID); FATS gives up to 10 cm. The Coastal Banjo Frog, which most Sydney banjo frogs now belong to, reaches 6.3 cm (FrogID).",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 5.2 to 7 cm, females 5.2 to 7.3 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females are close in size.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least Concern. Taxonomy changing: see Coastal Banjo Frog.",
       "sources": [
@@ -15811,12 +16282,51 @@
         "text": "Scan logs, stumps and posts along open woodland tracks on warm spring days."
       },
       "identification": {
-        "features": "Spines on the sides scattered, not in rows; spiny beard under the throat; shows a pink mouth when threatened (Museums Victoria).",
+        "features": "Spines on the sides scattered, not in rows; spiny beard under the throat (Museums Victoria). The inside of the mouth is bright yellow (Reptiles of Victoria).",
         "size": "Up to 25 cm snout to vent",
         "lookAlikes": [
           {
             "name": "Central Bearded Dragon",
             "howToTell": "Central has spines in orderly rows along the sides (Museums Victoria); usually a released pet in Sydney."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Up to 25 cm in Victoria, bigger in NSW and Queensland",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Breeding males often have a jet black beard and a black tail tip.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Young ones have brighter markings that fade with age.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Hatchlings are about 4 cm long without the tail.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -16315,10 +16825,43 @@
       "identification": {
         "features": "Silvery-grey with broad dark brown or black bands across the back and tail; coastal animals often have a black stripe from eye to ear (Australian Museum).",
         "size": "Up to about 60 cm total",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Blotched Blue-tongue",
-            "howToTell": "Dark brown to black with pink, cream or yellow blotches, not bands (Australian Museum)."
+            "of": "total",
+            "text": "Up to almost 60 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/",
+              "title": "Australian Museum: Eastern Blue-tongue",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "About 36 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/",
+              "title": "Australian Museum: Eastern Blue-tongue",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are 13 to 14 cm long, tail included.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/",
+              "title": "Australian Museum: Eastern Blue-tongue",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "They are probably adult at about three years, when about 40 cm long.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/eastern-blue-tongue-lizard/",
+              "title": "Australian Museum: Eastern Blue-tongue",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -16961,7 +17504,44 @@
       "identification": {
         "features": "Any shade of brown from near black to tan; cream to orange belly with blotches; small head barely wider than the neck (Australian Museum).",
         "size": "Average about 1.5 m total length; largest reliably measured 2.01 m (Australian Museum).",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "About 1.5 m on average, up to just over 2 m",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/eastern-brown-snake/",
+              "title": "Australian Museum: Eastern Brown Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Young ones have a black head and a black band across the neck. Both fade as they grow.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Some also have dark bands all the way down the body, which rarely last into adulthood.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Hatchlings are about 26 cm long.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Frogs, reptiles and reptile eggs, birds and mammals, especially introduced rats and mice; smaller snakes eat more lizards, larger ones more warm-blooded prey (Australian Museum). In farmland, radio-tracked snakes moved toward areas with more house mice (Whitaker & Shine 2003).",
       "conservation": "Not listed. Causes more snakebite deaths in Australia than any other species (Australian Museum).",
@@ -17706,7 +18286,36 @@
       "identification": {
         "features": "Small green or bronze frog; white stripe from under the eye to the arm; orange groin; gold iris (FrogID).",
         "size": "Up to 2.5 cm (FrogID); FATS gives up to 3.2 cm.",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 2.2 to 2.6 cm, females 2.5 to 3.2 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males have a yellow throat.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-fallax",
+              "title": "FrogID: Eastern Dwarf Tree Frog",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least Concern.",
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -18745,6 +19354,17 @@
             "name": "Short-necked turtles",
             "howToTell": "Their neck is much shorter than the shell."
           }
+        ],
+        "lengths": [
+          {
+            "of": "shell",
+            "text": "Up to about 26 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/eastern-snake-necked-turtle/",
+              "title": "Australian Museum: Eastern Snake-necked Turtle",
+              "checked": "2027-01-02"
+            }
+          }
         ]
       },
       "diet": "Carnivore: aquatic invertebrates, tadpoles and small fish (Australian Museum), plus carrion and insects that fall on the water (Kennett et al. 2009).",
@@ -19521,7 +20141,28 @@
       "identification": {
         "features": "Grey or brown above with a zigzag or straight line down the back, paler below; short thick tail (Museums Victoria).",
         "size": "Up to 5 cm snout to vent",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Up to about 6.3 cm, usually smaller",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings may lack the zigzag and be plain grey-brown with small dots.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Mainly insects and other invertebrates (Museums Victoria).",
       "conservation": "Not listed.",
@@ -19857,7 +20498,36 @@
       "identification": {
         "features": "Brown or reddish-brown back, black stripe from snout toward the arm, thighs and groin yellow, pale blue or white with black spots; breeding males may be bright yellow (FrogID).",
         "size": "Up to 7 cm",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 3.5 to 4.8 cm, females 3.9 to 6.9 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Breeding males can turn bright yellow all over, or just on the sides and legs.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-wilcoxii",
+              "title": "FrogID: Eastern Stony Creek Frog",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Not listed; IUCN Least Concern.",
       "sources": [
@@ -20532,7 +21202,29 @@
       },
       "identification": {
         "features": "Olive-brown with small black spots; narrow golden stripe from the eye down the side; creamy flanks with black spots (Australian Museum).",
-        "size": "Most are about 28 cm long; size range 10 cm snout to vent (Australian Museum)"
+        "size": "Most are about 28 cm long; size range 10 cm snout to vent (Australian Museum)",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "About 28 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/eastern-water-skink/",
+              "title": "Australian Museum: Eastern Water Skink",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Both are the same length, but males have wider heads and longer legs.",
+            "read": "abstract",
+            "source": {
+              "url": "https://doi.org/10.1655/04-66",
+              "title": "Schwarzkopf 2005, Sexual dimorphism in body shape without sexual dimorphism in body size in water skinks, Herpetologica 61",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "diet": "Aquatic insects, snails, tadpoles, small fish, small lizards and native fruit (Australian Museum).",
       "conservation": "Not listed.",
@@ -21913,7 +22605,35 @@
       "identification": {
         "features": "Large, dark brown, grey or black with bright yellow side spots; vertical pupil; silver-grey iris; breeding males have black finger spines (FrogID).",
         "size": "Up to about 10 cm (FrogID, BioNet). The Sydney subspecies reaches 9 cm (males) and 7.7 cm (females) snout to vent (NSW determination 2026, citing Mahony et al. 2021).",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "sexes": [
+          {
+            "text": "In the breeding season, males have large black spines on their fingers.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/heleioporus-australiacus",
+              "title": "FrogID: Giant Burrowing Frog",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males grow slightly bigger than females, which is unusual for a frog.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486313822",
+              "title": "Clemann and Swan, Frogs of Victoria, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Young frogs are 2 to 2.4 cm long when they leave the water.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav26naust",
+              "title": "G. Daly 1996, Observations on the Eastern Owl Frog Heleioporus australiacus in southern New South Wales, Herpetofauna 26(1): 33-42",
+              "checked": "2026-12-29"
+            }
+          }
+        ]
       },
       "conservation": "Endangered in NSW (the Sydney subspecies, listed October 2026), nationally (EPBC) and on the IUCN Red List. Area-level only. Do not dig or disturb burrows.",
       "sources": [
@@ -23112,7 +23832,38 @@
       "identification": {
         "features": "Brown to grey above, pink below, with a yellowish crown-shaped marking on the head; vertical pupils (Australian Museum).",
         "size": "50 to 75 cm (Australian Museum). Females grow much larger than males: in NSW they average 49 cm snout to vent against 39 cm for males, and the longest measured was 71.5 cm snout to vent (Shine 1980). Hatchlings about 16 cm (Australian Museum).",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "50 to 75 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
+              "title": "Australian Museum: Golden-crowned Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow much bigger: 49 cm on average in NSW against 39 cm for males, not counting the tail.",
+            "source": {
+              "url": "https://doi.org/10.2307/1444462",
+              "title": "Shine 1980, Comparative ecology of three Australian snake species of the genus Cacophis, Copeia 1980: 831-838",
+              "checked": "2026-12-30"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings are about 16 cm long.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/golden-crowned-snake/",
+              "title": "Australian Museum: Golden-crowned Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Mostly small skinks: in 550 dissected Cacophis (three species), over 70% of prey items were skinks of two genera, Lampropholis and Leiolopisma, with agamid and legless lizards, lizard eggs, blind snakes and small ground frogs also taken; it feeds in all months (Shine 1980). In this species 77% of the prey items were skinks, including Lampropholis, Leiolopisma, Sphenomorphus and young Blue-tongues, plus lizard eggs and a few Tusked Frogs (Shine 1980). Hunts sleeping lizards by scent, taking them from their night retreats (Australian Museum).",
       "conservation": "Not listed. Mildly venomous; rarely bites.",
@@ -24106,6 +24857,45 @@
           {
             "name": "Growling Grass Frog",
             "howToTell": "Rougher back skin (FrogID)."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 5.7 to 6.9 cm, females 6.5 to 10.8 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "At one NSW site, females were mostly plain green on the back and most males had brown patches.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav25naust",
+              "title": "Daly 1995, Observations on the green and golden bell-frog, Herpetofauna 25(1): 2-9",
+              "checked": "2026-12-29"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Young frogs leave the water at 2.4 to 2.9 cm long.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav25naust",
+              "title": "Daly 1995, Observations on the green and golden bell-frog, Herpetofauna 25(1): 2-9",
+              "checked": "2026-12-29"
+            }
           }
         ]
       },
@@ -25312,6 +26102,37 @@
             "name": "Dainty Tree Frog",
             "howToTell": "Dainty is much smaller (up to 4.5 cm) with a pale stripe from the nostril past the eye (FrogID)."
           }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 6.6 to 7.7 cm, females 6 to 11 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Small white spots on the back are more common on young ones.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-caerulea",
+              "title": "FrogID: Australian Green Tree Frog",
+              "checked": "2027-01-02"
+            }
+          }
         ]
       },
       "conservation": "Not listed.",
@@ -25707,7 +26528,17 @@
             "howToTell": "Weasel has russet stripes from the hind legs meeting at the tail tip (Museums Victoria)."
           }
         ],
-        "size": "Up to 5.9 cm snout to vent (Sadlier et al. 1993)"
+        "size": "Up to 5.9 cm snout to vent (Sadlier et al. 1993)",
+        "sexes": [
+          {
+            "text": "Adult males have a lemon-yellow belly.",
+            "source": {
+              "url": "https://archive.org/download/biostor-260252/biostor-260252.pdf",
+              "title": "Sadlier, Colgan & Shea 1993, Memoirs of the Queensland Museum 34: 139-158",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "diet": "Not given in the sources read.",
       "conservation": "Not listed.",
@@ -26405,6 +27236,44 @@
             "name": "Lace Monitor",
             "howToTell": "Rosenberg's has narrow, regular paired bands along the whole tail and finely barred lips; Lace Monitor has very wide bands near the tail tip and broad snout bands (BioNet). Rosenberg's usually runs along the ground when chased, but can climb (BioNet; Eco Logical Australia 2016)."
           }
+        ],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 1.1 m",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "About 40 cm in Victoria",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Often much brighter than adults, sometimes with orange on the sides of the face.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "One close to hatching was 9 cm long without the tail.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav21paust",
+              "title": "Ehmann, Swan, Swan and Smith 1991, Nesting, egg incubation and hatching by the Heath Monitor Varanus rosenbergi in a termite mound, Herpetofauna 21(1): 17-24",
+              "checked": "2026-12-29"
+            }
+          }
         ]
       },
       "diet": "Carrion, birds, eggs, reptiles and small mammals (BioNet).",
@@ -26911,6 +27780,37 @@
             "name": "Red-bellied Black Snake",
             "howToTell": "Red-bellied is glossy black with a red or pink belly."
           }
+        ],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 1.15 m",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/copperhead/",
+              "title": "Australian Museum: Copperhead",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males grow clearly bigger than females.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/copperhead/",
+              "title": "Australian Museum: Copperhead",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "The thin neck band and dark line down the back show more in young ones.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/copperhead/",
+              "title": "Australian Museum: Copperhead",
+              "checked": "2027-01-02"
+            }
+          }
         ]
       },
       "diet": "Mostly skinks and frogs. Of 216 prey items from three copperhead species, lizards made up 147 (97% of them skinks) and frogs 58; invertebrates, mammals and other snakes were rare (Shine 1987). The Australian Museum also lists insects.",
@@ -27354,6 +28254,17 @@
             "name": "Asian House Gecko",
             "howToTell": "Very similar; check a photo."
           }
+        ],
+        "sexes": [
+          {
+            "text": "There are no males. All 218 animals checked were female, and they breed without mating.",
+            "read": "abstract",
+            "source": {
+              "url": "https://doi.org/10.2307/1441789",
+              "title": "Kluge & Eckardt 1969, Hemidactylus garnotii, a triploid all-female species of gekkonid lizard, Copeia",
+              "checked": "2026-12-26"
+            }
+          }
         ]
       },
       "conservation": "All individuals are female and reproduce without males (Kluge & Eckardt 1969, via Wikipedia).",
@@ -27469,10 +28380,70 @@
       "identification": {
         "features": "Grey to dark brown with darker triangular patches forming a zigzag; orange-yellow mouth lining; small crest on the neck (Museums Victoria).",
         "size": "Up to 12 cm snout to vent",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Mountain Dragon",
-            "howToTell": "Mountain Dragon has a pink mouth lining and is smaller (to about 9 cm snout to vent); Jacky has an orange-yellow mouth lining and reaches about 12 cm (Museums Victoria)."
+            "of": "total",
+            "text": "Up to about 30 cm",
+            "source": {
+              "url": "https://ccmaknowledgebase.vic.gov.au/resources/Dragons_from_the_greater_Geelong_area_MAY2009.pdf",
+              "title": "Dragons from the greater Geelong area (May 2009)",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "Up to 12 cm",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/8368",
+              "title": "Museums Victoria: Jacky Lizard",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "tail",
+            "text": "About twice as long as the body (1.8 to 2.5 times)",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females have much the same pattern.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males bob their heads, wave a front leg and flick their tails to warn off rivals, mostly in the breeding season.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav5noaust",
+              "title": "Groom 1973, Notes on the keeping and distribution of the jacky lizard, Herpetofauna 5(4)",
+              "checked": "2026-12-29"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings are about 2.5 cm long without the tail.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav5noaust",
+              "title": "Groom 1973, Notes on the keeping and distribution of the jacky lizard, Herpetofauna 5(4)",
+              "checked": "2026-12-29"
+            }
+          },
+          {
+            "text": "Young ones can pass for a Mountain Dragon. Look for the rows of spines beside the tail base, which a Jacky lacks.",
+            "source": {
+              "url": "https://naturemapr.org/sightings/4661509",
+              "title": "NatureMapr: young Jacky Dragon first recorded as a Mountain Dragon",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -28305,7 +29276,47 @@
       },
       "identification": {
         "features": "Dark grey to bluish-black with cream spots; yellow and black bands on the snout (Wilson & Knowles 1988, via Wikipedia). Rosenberg's Goanna has narrow regular paired tail bands; Lace Monitor has wide bands near the tail tip (BioNet).",
-        "size": "Up to 2 m"
+        "size": "Up to 2 m",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 1.9 m",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "Up to 77 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males grow much bigger than females.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Often much brighter than adults: bright yellow in the pale bands, sometimes with a bluish wash on the face and sides.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Mostly carrion, plus insects, reptiles, mammals, birds and eggs (Guarino 2001, via Wikipedia).",
       "conservation": "Not listed in NSW or nationally, but listed in Victoria and South Australia.",
@@ -29811,7 +30822,36 @@
       "identification": {
         "features": "Grey-brown or reddish-brown; black stripe from eye down the side; black groin and thighs with pale blue patches; males yellow when active at night (FrogID).",
         "size": "Up to 6 cm",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 2.7 to 4 cm, females 4.9 to 6.1 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males can turn yellow at night.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-lesueuri",
+              "title": "FrogID: Lesueur's Stony-creek Frog",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least Concern.",
       "sources": [
@@ -31930,7 +32970,28 @@
       "identification": {
         "features": "Uniform brown, olive or black above, dark grey to black belly, two pale stripes on each side of the face (Snake Catchers).",
         "size": "About 50 cm, occasionally near 70 cm (Snake Catchers). New England adults averaged 43 cm snout-vent (Shine 1979).",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 70 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are about 13 cm long.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav25nausta",
+              "title": "White, Keogh & Shine 1995, Reproductive output in two species of small elapid snakes, Herpetofauna 25(2): 20-22",
+              "checked": "2026-12-29"
+            }
+          }
+        ]
       },
       "diet": "Small frogs and lizards (Snake Catchers).",
       "conservation": "Not listed.",
@@ -32748,10 +33809,62 @@
       "identification": {
         "features": "Grey to dark brown with darker triangular patches in a zigzag; pink mouth lining; small neck crest; enlarged spiny scales beside the tail (Museums Victoria).",
         "size": "Up to 9 cm snout to vent",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Jacky Dragon",
-            "howToTell": "Jacky is bigger, with an orange-yellow mouth lining (Museums Victoria)."
+            "of": "total",
+            "text": "Up to about 20 cm",
+            "source": {
+              "url": "https://ccmaknowledgebase.vic.gov.au/resources/Dragons_from_the_greater_Geelong_area_MAY2009.pdf",
+              "title": "Dragons from the greater Geelong area (May 2009)",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "Up to 9 cm",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/8376",
+              "title": "Museums Victoria: Mountain Dragon",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "tail",
+            "text": "A bit longer than the body (1.2 to 1.7 times)",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males, which is unusual for a dragon.",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/8376",
+              "title": "Museums Victoria: Mountain Dragon",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "The biggest measured in Tasmania were 8.4 cm (female) and 6.6 cm (male) without the tail.",
+            "source": {
+              "url": "https://doi.org/10.26749/rstpp.139.23",
+              "title": "Stuart-Smith, Swain & Wapstra 2005, Papers and Proceedings of the Royal Society of Tasmania 139: 23-28",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings come out in March and April in Tasmania. Young from earlier years are rarely seen.",
+            "source": {
+              "url": "https://doi.org/10.26749/rstpp.139.23",
+              "title": "Stuart-Smith, Swain & Wapstra 2005, Papers and Proceedings of the Royal Society of Tasmania 139: 23-28",
+              "checked": "2026-12-26"
+            }
           }
         ]
       },
@@ -34947,10 +36060,16 @@
       "identification": {
         "features": "Grey-brown or olive-brown with dark brown stripes along the back and sides, speckled, silvery belly (Museums Victoria).",
         "size": "Up to 6 cm snout to vent",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Dark-flecked Garden Sunskink",
-            "howToTell": "Dark-flecked is plainer, often with one dark side stripe (Museums Victoria)."
+            "of": "body",
+            "text": "Up to 6 cm",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/12372",
+              "title": "Museums Victoria: Pale-flecked Garden Sunskink",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -36052,7 +37171,36 @@
         "features": "Grey or light brown with tiny emerald-green spots; thin black line from eye to arm; cross-shaped pupil and silver iris; bright yellow thighs with black patches; large toe discs (FrogID).",
         "size": "Up to 7 cm (FrogID); FATS gives up to 9 cm.",
         "lookAlikes": [],
-        "names": "Formerly Litoria peronii."
+        "names": "Formerly Litoria peronii.",
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 4.4 to 5.3 cm, females 4.6 to 7 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males have a yellow throat.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-peronii",
+              "title": "FrogID: Peron's Tree Frog",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least Concern.",
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -36654,6 +37802,32 @@
           {
             "name": "Eastern Blue-tongue",
             "howToTell": "Blue tongue, and a tail shorter than its body and very thickset; the Pink-tongue has a longer, narrower tail (Queensland Museum)."
+          }
+        ],
+        "young": [
+          {
+            "text": "Young ones have bold black and cream bands, which can fade to spots or vanish with age.",
+            "source": {
+              "url": "https://www.anapsid.org/pdf/btptskinks.pdf",
+              "title": "Covacevich 2000, Blue and Pink-tongued Skinks, Queensland Museum leaflet 0025 (copy hosted by anapsid.org)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "text": "Their tongue is blue. It turns pink as they grow up.",
+            "source": {
+              "url": "https://tooheyforesteec.eq.edu.au/support-and-resources/teacher-resources/pink-tongue-skink",
+              "title": "Queensland Department of Education, Toohey Forest EEC: Pink-tongue Skink",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "text": "Newborns are 7 to 8 cm long.",
+            "source": {
+              "url": "https://archive.org/details/herpetofauna11austa",
+              "title": "Field 1980, The Pink-tongued Skink in captivity, Herpetofauna 11(2)",
+              "checked": "2026-12-29"
+            }
           }
         ]
       },
@@ -38111,7 +39285,38 @@
       "identification": {
         "features": "Uniform glossy black back, often pale brown snout; belly edges bright crimson fading to pink or orange (Australian Museum).",
         "size": "1.5 to 2 m",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Usually 1.2 to 1.5 m, now and then over 2 m",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males grow bigger than females.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are about 28 cm long.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/red-bellied-black-snake/",
+              "title": "Australian Museum: Red-bellied Black Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Fish, tadpoles, frogs, lizards, snakes and small mammals (Australian Museum).",
       "conservation": "Not listed. Dangerously venomous: keep your distance.",
@@ -38997,7 +40202,17 @@
       "identification": {
         "features": "Dark grey or brown back with bright red or orange patches on the head and lower back; black and white marbled belly; no toe discs (FrogID). FrogID says nothing else in its range looks like it.",
         "size": "Usually under 3 cm (BioNet). Adult females 2.3 to 2.8 cm, males 1.9 to 2.5 cm snout to vent (Stauber 1999, cited in Thumm 2004).",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "sexes": [
+          {
+            "text": "Females grow bigger: 2.3 to 2.8 cm, against 1.9 to 2.5 cm for males.",
+            "source": {
+              "url": "https://openresearch.newcastle.edu.au/articles/thesis/The_role_of_bet-hedging_in_the_life-history_strategy_of_the_red-crowned_toadlet_Pseudophryne_australis_Gray_1835_Anura_Myobatrachidae_/29670758",
+              "title": "Thumm 2004, PhD thesis, University of Newcastle: The role of bet-hedging in the life-history strategy of the red-crowned toadlet",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "conservation": "Vulnerable in NSW; IUCN Near Threatened (FrogID). Area-level locations only. Do not disturb leaf litter or rocks.",
       "diet": "Small ground invertebrates: ants and termites, plus cockroaches, mites, pseudoscorpions and springtails up to 5 mm long (Webb 1983 and Rose 1974, cited in Thumm 2004 and Stauber 2006).",
@@ -39939,7 +41154,29 @@
       "identification": {
         "features": "Shiny black head and neck, red-brown body with dark-edged scales giving a netted look, orange or red patch on the nape (Cronin 2001; Swan 1990, via Wikipedia).",
         "size": "Up to about 40 cm",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 40 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "read": "abstract",
+            "source": {
+              "url": "https://doi.org/10.2307/1563384",
+              "title": "Shine 1981, Ecology of Australian elapid snakes of the genera Furina and Glyphodon (Journal of Herpetology 1981)",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "diet": "Small skinks: all 70 prey items in 472 dissected Furina and Glyphodon were skinks, and Furina took small day-active skinks, especially Lampropholis (Shine 1981).",
       "conservation": "Not listed in NSW or nationally, but listed in Victoria. Venomous: look, don't handle.",
@@ -41595,6 +42832,44 @@
             "name": "Lace Monitor",
             "howToTell": "Lace Monitor is dark with pale bands and climbs trees."
           }
+        ],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 1.5 m",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "Up to about 70 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Often much brighter than adults.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Hatchlings are about 26 cm long, and 15 cm of that is tail.",
+            "source": {
+              "url": "https://archive.org/details/herpetofauna11aust",
+              "title": "Barnett 1979, Incubation of Sand Goanna eggs, Herpetofauna 11(1): 20-21",
+              "checked": "2026-12-29"
+            }
+          }
         ]
       },
       "diet": "Insects, other lizards, mice and snakes (Museums Victoria).",
@@ -42083,6 +43358,27 @@
             "name": "Eastern Short-necked Turtle",
             "howToTell": "Has a smooth shell edge and a pale stripe along the neck."
           }
+        ],
+        "lengths": [
+          {
+            "of": "shell",
+            "text": "Females up to 29 cm, males up to 22 cm",
+            "source": {
+              "url": "https://iucn-tftsg.org/cbftt/myuchelys-latisternum-073/",
+              "title": "IUCN Tortoise and Freshwater Turtle Specialist Group: Myuchelys latisternum",
+              "checked": "2026-12-28"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow much bigger than males.",
+            "source": {
+              "url": "https://iucn-tftsg.org/cbftt/myuchelys-latisternum-073/",
+              "title": "IUCN Tortoise and Freshwater Turtle Specialist Group: Myuchelys latisternum",
+              "checked": "2026-12-28"
+            }
+          }
         ]
       },
       "diet": "Mostly water insects and other small animals, plus some fruit (IUCN turtle group).",
@@ -42263,7 +43559,25 @@
             "howToTell": "Restricted to north-east NSW; males have a brownish vocal sac (Australian Museum)."
           }
         ],
-        "names": "Split from Litoria dentata in 2021. Records from Taree south are now this species."
+        "names": "Split from Litoria dentata in 2021. Records from Taree south are now this species.",
+        "sexes": [
+          {
+            "text": "Males have a bright yellow vocal sac.",
+            "source": {
+              "url": "https://australian.museum/learn/news/blog/bleating-or-screaming/",
+              "title": "Australian Museum: Bleating or screaming?",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "In the breeding season, males can turn lemon yellow all over.",
+            "source": {
+              "url": "https://australian.museum/learn/news/blog/bleating-or-screaming/",
+              "title": "Australian Museum: Bleating or screaming?",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least concern worldwide, but listed in Victoria.",
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -42484,7 +43798,38 @@
             "howToTell": "Has four tiny legs."
           }
         ],
-        "size": "Mature females 10.1 to 17.4 cm snout to vent, males 7.4 to 12.8 cm (Shea 1995)"
+        "size": "Mature females 10.1 to 17.4 cm snout to vent, males 7.4 to 12.8 cm (Shea 1995)",
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Grown females 10 to 17 cm, males 7 to 13 cm",
+            "source": {
+              "url": "https://journals.australian.museum/media/Uploads/Journals/17054/1_complete.pdf",
+              "title": "Records of the Australian Museum: revision of the she-oak skinks",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow much bigger than males.",
+            "source": {
+              "url": "https://journals.australian.museum/media/Uploads/Journals/17054/1_complete.pdf",
+              "title": "Records of the Australian Museum: revision of the she-oak skinks",
+              "checked": "2026-12-26"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Young ones have black bands on the nape and neck and orange around the ears, so they look like baby brown snakes.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav5noaust",
+              "title": "Rankin 1973, Lizard mimicking a snake: juvenile Tiliqua casuarinae, Herpetofauna 5(4)",
+              "checked": "2026-12-29"
+            }
+          }
+        ]
       },
       "conservation": "Not listed in NSW or nationally, but listed in Victoria.",
       "sources": [
@@ -42770,7 +44115,47 @@
       ],
       "identification": {
         "features": "Large, rough, pine-cone scales, a big triangular head and a short, blunt tail, usually dark brown with or without yellow spots (Australian Museum).",
-        "size": "Up to 41 cm"
+        "size": "Up to 41 cm",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to 41 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/shingleback-lizard/",
+              "title": "Australian Museum: Shingleback",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "Up to 34 cm",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/shingleback-lizard/",
+              "title": "Australian Museum: Shingleback",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males have bigger heads and stockier bodies, but females grow slightly longer.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/shingleback-lizard/",
+              "title": "Australian Museum: Shingleback",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are huge for the size of the mother: up to 22 cm long, tail included.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/shingleback-lizard/",
+              "title": "Australian Museum: Shingleback",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Plants, snails and beetles; more plant food than other blue-tongues (Australian Museum).",
       "movement": {
@@ -43244,7 +44629,28 @@
       "identification": {
         "features": "Steely blue-black back and sides; cream to pink belly often flecked black; smooth glossy scales; small dark eyes; head barely wider than neck (Australian Museum).",
         "size": "Average about 50 cm, can exceed 1 m; males grow larger than females (Australian Museum; Shine 1984).",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "About 50 cm on average, but can pass 1 m",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/small-eyed-snake/",
+              "title": "Australian Museum: Small-eyed Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males grow bigger, and have longer heads for their size.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/small-eyed-snake/",
+              "title": "Australian Museum: Small-eyed Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Mainly skinks (89% of prey in 600 museum Cryptophis; Shine 1984), plus lizard eggs, dragons, legless lizards, blind snakes and small snakes; frogs are not eaten (Australian Museum; Shine 1984). Forages at night for diurnal skinks in their sleeping places (Shine 1984).",
       "conservation": "Not listed. Venomous, with one recorded death: never handle.",
@@ -43944,7 +45350,36 @@
       "identification": {
         "features": "Small, brown with darker patches, pale triangle on the head, bright red groin and backs of thighs, large parotoid glands (FrogID).",
         "size": "Up to 3 cm",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 2 to 2.8 cm, females 2.2 to 3.2 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males have a black throat.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/uperoleia-laevigata",
+              "title": "FrogID: Smooth Toadlet",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least Concern.",
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -45092,7 +46527,46 @@
       "identification": {
         "features": "Triangular head, short stout body, thin tail with a yellowish grub-like tip (Australian Museum); irregular bands and barred lips (Queensland Government).",
         "size": "Mainland adults average about 50 cm snout-vent; females grow about 20% longer than males (Shine et al. 2014, over 750 museum specimens). Grows up to 1 m (Queensland Government). South-eastern adders are the widest-bodied death adders.",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "40 cm to 1 m",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/common-death-adder/",
+              "title": "Australian Museum: Common Death Adder",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow about 20% longer than males.",
+            "source": {
+              "url": "https://doi.org/10.1371/journal.pone.0094216",
+              "title": "Shine, Spencer & Keogh 2014, Morphology, reproduction and diet in Australian and Papuan death adders, PLOS ONE 9: e94216 (full text)",
+              "checked": "2026-12-26"
+            }
+          },
+          {
+            "text": "Males have clearly longer tails.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav31naust",
+              "title": "S. Fearn 2001, Aspects of the morphology and ecology of the death adder Acanthophis antarcticus from Magnetic Island, north Queensland: does prey size determine degree of sexual dimorphism?, Herpetofauna 31(1): 18-23",
+              "checked": "2026-12-29"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are about 13 cm long.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav4noaust",
+              "title": "Hay 1972, Notes on growth and breeding of Acanthophis antarcticus, Herpetofauna 4(4)",
+              "checked": "2026-12-29"
+            }
+          }
+        ]
       },
       "diet": "Mainly lizards (mostly skinks), mammals and some birds in south-eastern museum specimens: Table 1 of Shine et al. 2014 lists 12 lizards, 11 mammals (including house mice and an antechinus) and 3 birds for south-eastern A. antarcticus, and mammals were commonly taken in the south-east but rarely by other death adders. Frogs were common prey only in tropical death adders. Larger adders took more warm-blooded prey. Lures prey with its tail (Australian Museum).",
       "conservation": "No NSW threatened listing found in the sources read; listed Critically Endangered in Victoria and Vulnerable in Queensland. Highly dangerous: before antivenom about half to 60% of the people it made ill died (Australian Venom Research Unit, Australian Museum). Area-level locations only.",
@@ -48992,7 +50466,36 @@
       "identification": {
         "features": "Brown with darker lengthwise stripes, sometimes a pale mid-back stripe; pale stripe under the eye; white belly (FrogID).",
         "size": "Up to 7.5 cm",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 4.8 to 6.9 cm, females 4.6 to 7.3 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females are close in size.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males have much thicker front legs, and a pale yellow throat mottled with brown.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/limnodynastes-peronii",
+              "title": "FrogID: Striped Marsh Frog",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Least concern worldwide, but listed in Tasmania.",
       "diet": "No diet study of this species was read. Frogs are carnivores and mostly eat insects (Australian Museum).",
@@ -49992,7 +51495,28 @@
       "identification": {
         "features": "Purple to brown with small white spots; black, flat, carrot-shaped original tail with white cross-stripes (Museums Victoria). A regrown tail has little pattern; arches its back and barks when threatened (Griffiths 1987, via Wikipedia).",
         "size": "Up to 10 cm snout to vent (Museums Victoria); 12 to 14 cm in total length in the Sydney region (Griffiths 1987, via Wikipedia)",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Usually about 8 cm, sometimes up to 10 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females are only slightly bigger: 8 cm on average against 7.6 cm for males, without the tail.",
+            "source": {
+              "url": "https://zenodo.org/records/13519154",
+              "title": "How, Dell & Wellington 1990, Reproductive and dietary biology of Nephrurus and Underwoodisaurus (Gekkonidae) in Western Australia, Records of the Western Australian Museum 14: 449-459 (full text, Zenodo copy)",
+              "checked": "2026-12-26"
+            }
+          }
+        ]
       },
       "diet": "Insects and other invertebrates (Museums Victoria).",
       "conservation": "Not listed.",
@@ -51415,6 +52939,37 @@
           {
             "name": "Eastern Brown Snake (banded form) and copperheads",
             "howToTell": "Listed as look-alikes by the Australian Museum."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "About 1.2 m on average, up to 2.1 m on the mainland",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/tiger-snake/",
+              "title": "Australian Museum: Tiger Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males generally grow bigger than females.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/tiger-snake/",
+              "title": "Australian Museum: Tiger Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns in Tasmania are 21 to 27 cm long.",
+            "source": {
+              "url": "https://archive.org/details/herpetofaunav23naust",
+              "title": "Taylor, Dudley and Gale 1993, Reptiles and amphibians in sclerophyll forest surrounding Old Chum Dam in north-eastern Tasmania, Herpetofauna 23(1): 26-31",
+              "checked": "2026-12-29"
+            }
           }
         ]
       },
@@ -54415,7 +55970,36 @@
         "features": "Grey or brown with tiny emerald spots; cross-shaped pupil; bright yellow armpits and groin with black patches (FrogID).",
         "size": "Up to 5 cm",
         "lookAlikes": [],
-        "names": "Formerly Litoria tyleri."
+        "names": "Formerly Litoria tyleri.",
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 4.3 to 4.8 cm, females 4.6 to 5 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females are close in size.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males have a brown or yellow throat.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-tyleri",
+              "title": "FrogID: Tyler's Tree Frog",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "conservation": "Not listed.",
       "sources": [
@@ -54750,6 +56334,27 @@
           {
             "name": "Brown Tree Frog (Litoria ewingii)",
             "howToTell": "Lacks black spots in the groin (FrogID)."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 2.7 to 3.6 cm, females 3.2 to 3.6 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males and females are close in size.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -55904,7 +57509,71 @@
       },
       "identification": {
         "features": "Spiny crest from neck to tail; deep angular head; grey with black stripes; mature males have a red chest (Australian Museum).",
-        "size": "80 to 90 cm"
+        "size": "80 to 90 cm",
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to about 90 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "of": "body",
+            "text": "Up to 31 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males reach about 90 cm with the tail, females about 70 cm.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males usually have bigger heads and brighter markings.",
+            "source": {
+              "url": "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/reptiles/eastern-water-dragon-fact-sheet",
+              "title": "Field of Mars Environmental Education Centre: Eastern Water Dragon",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Grown males have a bright red chest and upper belly.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/water-dragon/",
+              "title": "Australian Museum: Water Dragon",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Hatchlings are 4.5 to 5 cm long without the tail.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486309993",
+              "title": "Robertson and Coventry, Reptiles of Victoria: A Guide to Identification and Ecology, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "The spiny crest and long tail grow stronger with age.",
+            "source": {
+              "url": "https://fieldofmar-e.schools.nsw.gov.au/fact-sheets/reptiles/eastern-water-dragon-fact-sheet",
+              "title": "Field of Mars Environmental Education Centre: Eastern Water Dragon",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Insects when young; adults omnivorous, including fruit (Australian Museum).",
       "conservation": "Protected; not threatened.",
@@ -56489,6 +58158,17 @@
           {
             "name": "Gully Shadeskink",
             "howToTell": "Gully Shadeskink has a mosaic of pale and dark scales on the back, a bold dark streak from the nostril through the eye, and adult males have a lemon-yellow belly (Sadlier et al. 1993); Weasel Shadeskink has russet stripes from the hind legs meeting on the tail (Museums Victoria)."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Up to about 5.5 cm",
+            "source": {
+              "url": "https://archive.org/download/biostor-205381/biostor-205381.pdf",
+              "title": "Sadlier 1998, Saproscincus oriarus, Memoirs of the Queensland Museum 42: 579-583",
+              "checked": "2026-12-26"
+            }
           }
         ]
       },
@@ -57485,7 +59165,18 @@
       "identification": {
         "features": "Light grey to rusty grey-brown above with dark mottling on the sides overlaid by cream, black-edged eye-spots, and a cream streak on the upper lip; patterned animals have dark stripes and spots along the back with pale dashes between; some have a plain back (Parkin et al. 2026).",
         "size": "Up to 11.2 cm snout to vent; adults average about 9 cm (Parkin et al. 2026)",
-        "lookAlikes": []
+        "lookAlikes": [],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Up to 11 cm",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/10627",
+              "title": "Museums Victoria: White's Skink",
+              "checked": "2027-01-02"
+            }
+          }
+        ]
       },
       "diet": "Insects, other invertebrates and small amounts of plant material (Parkin et al. 2026, citing Chapple 2003).",
       "conservation": "Not listed; assessed as Least Concern. Sydney animals are the Northern White's Skink, Liopholis compressicauda, split from White's Skink in 2026 (Parkin et al. 2026).",
@@ -58093,6 +59784,37 @@
             "name": "Elegant Sea Snake",
             "howToTell": "Elegant is long, slender and banded, not two-toned."
           }
+        ],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "Up to 1.13 m",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/yellow-bellied-sea-snake/",
+              "title": "Australian Museum: Yellow-bellied Sea Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females were longer than males in a large sample from Panama.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/yellow-bellied-sea-snake/",
+              "title": "Australian Museum: Yellow-bellied Sea Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "young": [
+          {
+            "text": "Newborns are about 25 cm long.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/yellow-bellied-sea-snake/",
+              "title": "Australian Museum: Yellow-bellied Sea Snake",
+              "checked": "2027-01-02"
+            }
+          }
         ]
       },
       "diet": "Only fish, ambushed near the surface (Australian Museum).",
@@ -58264,10 +59986,16 @@
       "identification": {
         "features": "Bronze to dark golden brown with many black flecks; sides black with white flecks; belly white to yellow, with bright yellow belly and thighs in some adults (Museums Victoria).",
         "size": "Up to 10 cm snout to vent",
-        "lookAlikes": [
+        "lookAlikes": [],
+        "lengths": [
           {
-            "name": "Eastern Water Skink",
-            "howToTell": "Check belly colour and pattern on a photo."
+            "of": "body",
+            "text": "Up to 10 cm",
+            "source": {
+              "url": "https://collections.museumsvictoria.com.au/species/15227",
+              "title": "Museums Victoria: Yellow-bellied Water Skink",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -58621,6 +60349,27 @@
           {
             "name": "Eastern Brown Snake",
             "howToTell": "The whipsnake has the dark comma under the eye and is smaller and more slender (Australian Museum)."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "total",
+            "text": "About 80 cm on average, up to 1 m",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/yellow-faced-whip-snake/",
+              "title": "Australian Museum: Yellow-faced Whip Snake",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Males grow bigger than females.",
+            "source": {
+              "url": "https://australian.museum/learn/animals/reptiles/yellow-faced-whip-snake/",
+              "title": "Australian Museum: Yellow-faced Whip Snake",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },
@@ -68493,6 +70242,35 @@
           {
             "name": "Slender Bleating Tree Frog",
             "howToTell": "Almost the same frog. They replace each other north and south, so the place is the best guide."
+          }
+        ],
+        "lengths": [
+          {
+            "of": "body",
+            "text": "Males 3.2 to 4 cm, females 3.9 to 4.4 cm",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          }
+        ],
+        "sexes": [
+          {
+            "text": "Females grow bigger than males.",
+            "source": {
+              "url": "https://doi.org/10.1071/9781486311330",
+              "title": "Swan, Frogs and Reptiles of the Murray-Darling Basin, CSIRO Publishing",
+              "checked": "2027-01-02"
+            }
+          },
+          {
+            "text": "Males have a blackish brown vocal sac, dirty yellow or brown when blown up.",
+            "source": {
+              "url": "https://www.frogid.net.au/frogs/litoria-dentata",
+              "title": "FrogID: Robust Bleating Tree Frog",
+              "checked": "2027-01-02"
+            }
           }
         ]
       },

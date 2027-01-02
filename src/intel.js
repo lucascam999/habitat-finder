@@ -956,6 +956,16 @@ export function renderIntel(root, data, ctx = {}) {
     ];
   }
 
+  /** How long it gets, a line for each measurement: total, body without the tail, tail, or shell. */
+  function lengthList(lengths, sp) {
+    if (!lengths?.length) return null;
+    const name = { total: 'Total length', body: sp.taxon === 'frog' ? 'Body length' : 'Body, without the tail', tail: 'Tail', shell: 'Shell length' };
+    return el('dl', { class: 'in-lengths' }, ...lengths.map((l) => el('div', {}, el('dt', {}, name[l.of]), el('dd', {}, l.text))));
+  }
+
+  /** How males differ from females, or young from adults. Nothing shows when no source says. */
+  const differences = (list) => (list?.length ? el('ul', { class: 'in-look' }, ...list.map((d) => el('li', {}, d.text))) : null);
+
   function section(title, ...body) {
     const content = body.filter(Boolean);
     if (!content.length) return null;
@@ -1060,7 +1070,9 @@ export function renderIntel(root, data, ctx = {}) {
     const noPhotos = sp.noOpenPhotos ? el('p', { class: 'meta' }, 'No photo yet: nobody has shared one with a licence that lets us show it.') : null;
     const facts = el('div', { class: 'in-facts' });
     const fact = (value, label) => value && facts.append(el('div', {}, el('b', {}, value), el('span', {}, label)));
-    fact(shortSize(p.identification?.size), /^[^(;.]*snout/.test(p.identification?.size || '') ? 'body length' : 'size');
+    const long = shortSize(p.identification?.lengths?.find((l) => l.of === 'total')?.text);
+    if (long) fact(long, 'total length');
+    else fact(shortSize(p.identification?.size), /^[^(;.]*snout/.test(p.identification?.size || '') ? (sp.taxon === 'frog' ? 'body length' : 'body, without the tail') : 'size');
     if (activeWhen(sp)) fact(...ACTIVITY[activeWhen(sp)]);
     fact(p.triggers?.rain ? 'Rain' : null, p.triggers?.rain);
     fact(TAXON[sp.taxon], 'kind of animal');
@@ -1125,7 +1137,10 @@ export function renderIntel(root, data, ctx = {}) {
         section('Spots that suit it', spotList, spotRest),
         ...fromWalks(sp, p)]],
       ['identify', 'Identify', [
-        section('Identification', para(p.identification?.features), shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`), p.identification?.names && el('p', { class: 'meta' }, p.identification.names)),
+        section('Identification', para(p.identification?.features), lengthList(p.identification?.lengths, sp)
+          || (shortSize(p.identification?.size) && el('p', { class: 'meta' }, `Size: ${p.identification.size}`)), p.identification?.names && el('p', { class: 'meta' }, p.identification.names)),
+        section('Males and females', differences(p.identification?.sexes)),
+        section('Young and adults', differences(p.identification?.young)),
         pairs || look ? section('Easily confused with', ...(pairs || []), look && pairs ? el('div', { class: 'label in-sub' }, 'Also') : null, look) : null,
         section('Call', para(p.call))]],
       ['season', 'Season', [

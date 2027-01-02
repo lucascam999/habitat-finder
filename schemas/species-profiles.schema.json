@@ -6,6 +6,21 @@
     "key": "profiles"
   },
   "$defs": {
+    "differences": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["text", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string", "pattern": "^.{8,160}$" },
+          "read": { "enum": ["full", "abstract"] },
+          "source": { "$ref": "#/$defs/source" }
+        }
+      }
+    },
     "record": {
       "type": "object",
       "required": [
@@ -313,6 +328,30 @@
             "size": {
               "type": "string",
               "minLength": 1
+            },
+            "lengths": {
+              "description": "How long it gets, one measurement a line, each with its own source. total includes the tail; body is the snout to the vent (a frog's whole length); leave out what no source gives.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["of", "text", "source"],
+                "additionalProperties": false,
+                "properties": {
+                  "of": { "enum": ["total", "body", "tail", "shell"] },
+                  "text": { "type": "string", "pattern": "^.{3,90}$" },
+                  "read": { "enum": ["full", "abstract"] },
+                  "source": { "$ref": "#/$defs/source" }
+                }
+              }
+            },
+            "sexes": {
+              "description": "How males and females differ, in short plain sentences. Only what a source says.",
+              "$ref": "#/$defs/differences"
+            },
+            "young": {
+              "description": "How young ones differ from adults, in short plain sentences. Only what a source says.",
+              "$ref": "#/$defs/differences"
             },
             "names": {
               "description": "Other or older names, and names it was split from, in one or two short sentences.",
