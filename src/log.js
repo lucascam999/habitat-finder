@@ -13,7 +13,7 @@ import {
   spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
 import {
-  addDays, clockText, coveredKm, findPoints, hourlyRows, localIso, localTime, nightDate, pastWeatherUrl, slimScore, sunsetMinutes,
+  addDays, clockText, coveredKm, findPoints, hourlyRows, localIso, localTime, nightDate, pastWeatherUrl, pinFinds, slimScore, sunsetMinutes,
   timingFor, walkTimes, walkWindows, windowInputs
 } from './walk-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
@@ -888,6 +888,8 @@ export function renderLog(root, data, ctx = {}) {
   }
   // Both ends before sunset. sinceSunset() is null or below 0 while the sun is up.
   const byDay = (log, loc) => Boolean(loc && log.startedAt && log.endedAt && [log.startedAt, log.endedAt].every((t) => (sinceSunset(t, loc.lat, loc.lng) ?? -1) < 0));
+  // Worked out for the hours he was out: done again when those change.
+  const NEW_TIMES = { weather: undefined, nightWx: undefined, weatherAt: undefined, hourly: undefined, after: undefined };
   const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;
   function reviewView(log) {
@@ -906,7 +908,7 @@ export function renderLog(root, data, ctx = {}) {
           const t = walkTimes(log.date, start, end);
           if (t.error) return t.error;
           if (!t.startedAt) return 'Add a start and a finish time.';
-          patchWalk(log.id, { ...t, weather: undefined, nightWx: undefined, weatherAt: undefined, hourly: undefined, after: undefined });
+          patchWalk(log.id, { ...t, ...NEW_TIMES });
           flashMsg = null;
           draw();
           refreshReview(log.id);
@@ -918,12 +920,12 @@ export function renderLog(root, data, ctx = {}) {
           m.openDraw({
             log, spot, title: whereName(log),
             onCancel: () => draw(),
-            onSave: (drawn, pins) => {
-              const found = log.found.map(({ pts, ...f }) => {
+            onSave: (drawn, pins, track, times) => {
+              const found = (track ? pinFinds(log) : log.found).map(({ pts, ...f }) => {
                 const all = [...(pts || []).filter((p) => p[3] !== 'placed'), ...(pins.get(f.speciesId) || [])];
                 return { ...f, ...(all.length ? { pts: all } : {}) };
               });
-              if (patchWalk(log.id, { drawn: drawn.length ? drawn : undefined, found })) flash(backedUp() ? 'Route and pins saved.' : 'Route and pins saved on this phone.');
+              if (patchWalk(log.id, { drawn: drawn.length ? drawn : undefined, found, ...(track ? { track: track.length > 1 ? track : undefined } : {}), ...(times ? { ...times, ...NEW_TIMES } : {}) })) flash(backedUp() ? 'Route and pins saved.' : 'Route and pins saved on this phone.');
               draw({ top: true });
               refreshReview(log.id);
             }

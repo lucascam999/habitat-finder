@@ -535,3 +535,106 @@ test('a running walk is never hidden when the list of spots cannot load', async 
   await page.locator('[data-wk-finish]').click();
   await expect.poll(async () => (await logs(page)).length).toBe(1);
 });
+
+test('the eraser: the drive home comes off a recorded walk, parts are rubbed out or cut, and the start is drawn in', async ({ page }) => {
+  test.slow();
+  const date = yesterday();
+  await page.addInitScript(([k, d]) => {
+    if (localStorage.getItem(k)) return;
+    const from = Date.parse(`${d}T10:00:00Z`); // 9pm in summer
+    const track = [];
+    let [lat, s] = [-33.7193, 0];
+    for (let i = 0; i < 40; i++) { lat += 0.0001; s += 30; track.push([lat, 151.1501, new Date(from + s * 1000).toISOString()]); }
+    for (let i = 0; i < 60; i++) { lat += 0.002; s += 15; track.push([lat, 151.1501, new Date(from + s * 1000).toISOString()]); }
+    localStorage.setItem(k, JSON.stringify([{ id: `${d}-darri-track`, date: d, spotId: 'darri-track', hours: 0.5, method: 'walk', startedAt: new Date(from).toISOString(), endedAt: track.at(-1)[2], track, found: [{ speciesId: 'broad-tailed-gecko', how: 'seen', at: track[20][2] }], targets: [], modelVersion: 'pending', source: 'x' }]));
+  }, [KEY, date]);
+  await openLog(page);
+  const clock = (min) => new Intl.DateTimeFormat('en-US', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }).format(Date.parse(`${date}T10:00:00Z`) + min * 60000).replace(/\s/g, '').toLowerCase();
+  const open = async () => { await page.locator('[data-rv-draw]').click(); await page.locator('[data-tool="erase"]').click(); };
+  await page.locator('[data-review$="-darri-track"]').first().click();
+  await open();
+  const note = page.locator('.wk-panel');
+  const walked = page.locator('#map path.hf-walk:not(.drawn)');
+  const drove = page.locator('#map path.hf-drive:not(.drawn)');
+  await expect(drove).toHaveCount(1);
+  // Everything, then back again.
+  await page.locator('[data-wk-all]').click();
+  await expect(drove).toHaveCount(0);
+  await expect(note).toContainText('No route yet');
+  await page.locator('[data-wk-undo]').click();
+  await expect(drove).toHaveCount(1);
+  await expect(note).not.toContainText('brought back');
+  // The drive, in one tap. The finish time goes with it.
+  await page.locator('[data-wk-undrive]').click();
+  await expect(drove).toHaveCount(0);
+  await expect(walked).toHaveCount(1);
+  await expect(page.locator('.wk-times')).toContainText(`Also change the finish to ${clock(20)}`);
+  await expect(page.locator('[data-wk-times]')).toBeChecked();
+  await expect(note).toContainText('brought back');
+
+  // Up close: a finger rubs out the middle. Two fingers move the map and take nothing.
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.7173, 151.1501], 17, { animate: false }); });
+  const xy = (lat, lng = 151.1501) => page.evaluate(([a, b]) => { const r = document.querySelector('#map').getBoundingClientRect(); const p = window.__hfMap.map.latLngToContainerPoint([a, b]); return { x: p.x + r.x, y: p.y + r.y }; }, [lat, lng]);
+  const cdp = await page.context().newCDPSession(page);
+  const touch = (type, ...touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: touchPoints.map((p, id) => ({ ...p, id })) });
+  const mid = await xy(-33.7173);
+  await touch('touchStart', { x: mid.x - 60, y: mid.y });
+  await touch('touchMove', { x: mid.x, y: mid.y });
+  await expect(walked).toHaveCount(2);
+  await touch('touchStart', { x: mid.x, y: mid.y }, { x: mid.x + 80, y: mid.y + 80 });
+  await expect(walked).toHaveCount(1);
+  await touch('touchEnd');
+  await touch('touchStart', { x: mid.x - 60, y: mid.y });
+  for (let k = 1; k <= 6; k++) await touch('touchMove', { x: mid.x - 60 + k * 20, y: mid.y });
+  await touch('touchEnd');
+  await expect(walked).toHaveCount(2);
+  await expect(page.locator('#map path.hf-gap')).toHaveCount(0);
+  await page.locator('[data-wk-undo]').click();
+  await expect(walked).toHaveCount(1);
+
+  // A tap on the line cuts it there.
+  const cut = await xy(-33.7183);
+  await page.touchscreen.tap(cut.x + 8, cut.y);
+  await expect(page.locator('#map path.hf-cut')).toHaveCount(1);
+  await expect(page.locator('[data-wk-cut="before"]')).toHaveText(`Remove before ${clock(5)}`);
+  await page.locator('[data-wk-cut="before"]').click();
+  await expect(page.locator('.wk-times')).toContainText(`the start to ${clock(5)} and the finish to ${clock(20)}`);
+  // Draw that part again by hand, and rub a bit of the drawing out too.
+  await page.locator('[data-wk-snap]').click();
+  await page.locator('[data-tool="walk"]').click();
+  await page.evaluate(() => { window.__hfMap.map.setView([-33.7186, 151.1501], 17, { animate: false }); });
+  const [a, b] = [await xy(-33.7184, 151.1492), await xy(-33.7178)];
+  await page.mouse.move(a.x, a.y);
+  await page.mouse.down();
+  await page.mouse.move(b.x, b.y, { steps: 8 });
+  await page.mouse.up();
+  const drawn = page.locator('#map path.hf-walk.drawn');
+  await expect(drawn).toHaveCount(1);
+  await page.locator('[data-tool="erase"]').click();
+  await page.mouse.move((a.x + b.x) / 2 - 40, (a.y + b.y) / 2 - 40);
+  await page.mouse.down();
+  await page.mouse.move((a.x + b.x) / 2 + 40, (a.y + b.y) / 2 + 40, { steps: 8 });
+  await page.mouse.up();
+  await expect(drawn).toHaveCount(2);
+  await page.locator('[data-wk-undo]').click();
+  await expect(drawn).toHaveCount(1);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  await page.locator('[data-wk-save]').click();
+
+  await expect(page.locator('.rv-head')).toContainText(`${clock(5)} to ${clock(20)}`);
+  await expect(page.locator('.rv-head')).not.toContainText('driven');
+  await expect(page.locator('[data-rv="map"]')).not.toContainText('GPS dropped out');
+  const [log] = await logs(page);
+  expect(log.track.length).toBeLessThan(40);
+  expect(log.hours).toBe(0.25);
+  expect(log.drawn).toHaveLength(1);
+  expect(log.found[0].pts).toEqual([[expect.any(Number), 151.1501, expect.any(String), 'gps']]);
+  // The lot: no GPS left, the times stay and the find keeps its place.
+  await open();
+  await page.locator('[data-wk-all]').click();
+  await page.locator('[data-wk-save]').click();
+  await expect(page.locator('[data-rv="map"]')).toContainText('Where did you go?');
+  const [bare] = await logs(page);
+  expect([bare.track, bare.drawn, bare.endedAt]).toEqual([undefined, undefined, log.endedAt]);
+  expect(bare.found[0].pts).toEqual(log.found[0].pts);
+});

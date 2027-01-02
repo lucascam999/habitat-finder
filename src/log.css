@@ -196,11 +196,13 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .wk-row .btn { flex: 1; padding: 8px 4px; }
 .wk-panel-head { position: sticky; top: -14px; z-index: 1; margin: -14px 0 0; padding: 12px 0 8px; background: var(--bg); display: flex; align-items: center; justify-content: space-between; }
 .wk-panel-head .btn { flex: none; padding: 8px 20px; }
-.wk-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.wk-tools button { font: inherit; font-size: 0.84rem; min-height: 46px; border-radius: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-bottom-width: 4px; }
+.wk-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wk-tools button { font: inherit; font-size: 0.84rem; padding: 0 2px; min-height: 46px; border-radius: 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-bottom-width: 4px; }
 .wk-tools [data-tool="walk"] { border-bottom-color: var(--walk-line); }
 .wk-tools [data-tool="drive"] { border-bottom-color: var(--drive-line); }
 .wk-tools button[aria-pressed="true"] { background: var(--accent-soft); color: var(--on-accent-soft); font-weight: 700; }
+.wk-times { display: flex; align-items: center; gap: 10px; min-height: 40px; margin: 0 2px; font-size: 0.88rem; }
+.wk-times input { width: 20px; height: 20px; accent-color: var(--accent); }
 .wk-species { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
 .wk-species .chip { flex: none; min-height: 42px; font: inherit; font-size: 0.84rem; }
 .wk-species .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--on-accent-soft); }
