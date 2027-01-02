@@ -406,6 +406,7 @@ test('switching apps and back refreshes nothing, an hour away does', async ({ pa
 });
 
 test('back after 5 minutes, a new version is picked up on the same screen', async ({ page }) => {
+  test.setTimeout(60000); // loads the app twice, like the test above
   let live = 'aaa';
   let asked = 0;
   await page.route(/\/version\.json/, (r) => { asked++; return r.fulfill({ json: { v: live } }); });
