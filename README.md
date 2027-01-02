@@ -1,0 +1,2 @@
+Scores Herp Finder gave before each night and day (s), ones worked out afterwards where none was kept (b), and the weather they had (w). chances/ holds the chance of each animal as saved before each date (thousandths), split from the scorecard branch. Written by .github/workflows/recently.yml on main.
+Weather data by Open-Meteo (https://open-meteo.com/, CC BY 4.0), averaged by us from forecasts by ECMWF (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0) and the UK Met Office (CC BY-SA 4.0). Shared under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
