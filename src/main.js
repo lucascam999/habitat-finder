@@ -6,7 +6,7 @@ import { withWalkStops } from './cruise-stops.js';
 import { goFor, siteGo, GO_LEVELS } from './scoring/go.js';
 import { siteRank } from './scoring/site.js';
 import { goForTen, hundred } from './scoring/scale.js';
-import { loadAll, dataDir, fetchJson, fetchSmall } from './load.js';
+import { loadAll, dataDir, fetchJson, fetchLine, fetchLineBlob, fetchSmall } from './load.js';
 import { NEW_URL, checkedWords, readNew, withNew } from './sightings.js';
 import { createRouteLines, routeFile } from './route-lines.js';
 import { PARK_SPECIES, loadParkSpecies } from './found-here.js';
@@ -2790,7 +2790,7 @@ async function start() {
   const spotById = new Map(data.spots.map((s) => [s.id, s]));
   const finish = (r) => withWalkStops(r, spotById.get(r.id), data.spots);
   for (const r of data.routes || []) spotRoutes.set(r.id, finish(r));
-  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchSmall, finish,
+  routeLines = createRouteLines({ routes: spotRoutes, schema: routesSchema, get: fetchLine, finish,
     lightOf: (id) => spotById.get(id)?.light ?? null });
   areas?.onJoin(areaJoined);
   window.addEventListener('online', () => {
@@ -2912,7 +2912,7 @@ async function start() {
     mountSplit(document.getElementById('sheet'), document.querySelector('.dock'), (share) => mapCtl.setSplit(share));
     // Offline mode B (Lucas, 20 Dec): keep today's spots saved on the phone.
     offlineApi = mountOffline({ getSpots: offlineSpots, routesById: spotRoutes, habitatDir: 'data/habitat',
-      files: (spots) => (dataDir() === 'data' ? [PARK_SPECIES, ...spots.filter((s) => spotRoutes.has(s.id)).map((s) => packedName(routeFile(s.id)))] : []),
+      files: (spots) => (dataDir() === 'data' ? [PARK_SPECIES, ...spots.filter((s) => spotRoutes.has(s.id)).map((s) => [packedName(routeFile(s.id)), (signal) => fetchLineBlob(s.id, signal)])] : []),
       near: () => ({ first: wantedAreas(), from: currentFilter.origin || START }) });
     window.__hfOffline = Object.assign(offlineApi, { near: () => ({ first: wantedAreas(), from: currentFilter.origin || START }) });
     offlineApi.spotsChanged();

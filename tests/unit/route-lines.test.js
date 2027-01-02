@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { checkDataset } from '../../src/data.js';
 import { offlinePlan } from '../../src/offline.js';
-import { createRouteLines, hasLines, lightSchema, optionBounds } from '../../src/route-lines.js';
+import { createRouteLines, hasLines, learnLines, lightSchema, lineBlob, optionBounds, routeFile } from '../../src/route-lines.js';
 import { groundText } from '../../src/scoring/why.js';
 import { gateWalkInKm } from '../../src/scoring/site.js';
 import { defaultOption, orderedOptions, outsideParking, routeStats } from '../../src/spot-detail.js';
@@ -63,7 +63,7 @@ function setup({ net = {} } = {}) {
   const state = { net };
   const lines = createRouteLines({
     routes, schema,
-    get: async (url) => { asked.push(url); const id = url.match(/([^/]+)\.json$/)[1]; if (!state.net[id]) throw new Error('no signal'); return state.net[id]; }
+    get: async (id) => { asked.push(id); if (!state.net[id]) throw new Error('no signal'); return state.net[id]; }
   });
   return { routes, asked, lines, state };
 }
@@ -74,7 +74,7 @@ test('a line is fetched once, when asked for, and only for that spot', async () 
   assert.equal(lines.bounds('one').length, 1);
   assert.deepEqual(await Promise.all([lines.load('one'), lines.load('one')]), [true, true]);
   assert.equal(await lines.load('one'), true);
-  assert.deepEqual(asked, ['records/routes/one.json']);
+  assert.deepEqual(asked, ['one']);
   assert.equal(routes.get('one').options[0].path.length, 2);
   assert.ok(!lines.has('two'));
   assert.equal(await lines.load('not-a-spot'), true, 'nothing to fetch');
@@ -84,7 +84,7 @@ test('several spots are fetched once each, and one that fails is asked for once 
   const { lines, asked } = setup({ net: { one: walk('one') } });
   await lines.loadAll(['one', 'two', 'one']);
   assert.ok(lines.has('one') && !lines.has('two'));
-  assert.deepEqual(asked.sort(), ['records/routes/one.json', 'records/routes/two.json', 'records/routes/two.json']);
+  assert.deepEqual(asked.sort(), ['one', 'two', 'two']);
 });
 
 test('no signal and no copy says so, and works on the next try', async () => {
@@ -121,4 +121,29 @@ test('a downloaded state with an older copy of a walk: the line comes from the w
     signal = false;
     assert.equal(await make().load('one'), n === 1);
   }
+});
+
+test('a line is read out of its area\'s part, asks where it went after a new version, and last of all from a file of its own', async (t) => {
+  const net = { a: 'xxONEyy', b: 'zONE2' };
+  const asked = [];
+  const was = globalThis.fetch;
+  t.after(() => { globalThis.fetch = was; });
+  globalThis.fetch = async (url, { headers }) => {
+    const hash = String(url).match(/packs\/(.+)\.bin/)[1];
+    asked.push(hash);
+    if (!net[hash]) return new Response('', { status: 404 });
+    const [from, to] = headers.Range.match(/\d+/g).map(Number);
+    return new Response(net[hash].slice(from, to + 1), { status: 206 });
+  };
+  const files = [];
+  const read = async (o = {}) => (await lineBlob('part-walk', { file: async (url) => { files.push(url); return new Blob(['own']); }, area: async () => ({ id: 'x', lines: { hash: 'b', at: { 'part-walk': [1, 4] } } }), ...o })).text();
+  assert.equal(await read(), 'own', 'an area that does not say where its lines are');
+  learnLines({ id: 'x', lines: { hash: 'a', at: { 'part-walk': [2, 3] } } });
+  assert.equal(await read(), 'ONE');
+  delete net.a; // a new version of the site went live
+  assert.equal(await read(), 'ONE2');
+  assert.deepEqual(asked, ['a', 'a', 'b']);
+  delete net.b;
+  assert.equal(await read({ area: async () => { throw new Error('no signal'); } }), 'own');
+  assert.deepEqual(files, [routeFile('part-walk'), routeFile('part-walk')]);
 });

@@ -1,7 +1,7 @@
 // Browser side: fetch schemas and data files, then check them.
 import { DATASETS, buildSchema, checkAll } from './data.js';
-import { lightSchema } from './route-lines.js';
-import { readPacked } from './packed.js';
+import { lightSchema, lineBlob, readLine } from './route-lines.js';
+import { packedName, readPacked } from './packed.js';
 import { AREA_SETS, INDEX, areaFile, createAreas, lastAreas, startLists } from './areas.js';
 
 export async function fetchJson(url, signal) {
@@ -12,6 +12,16 @@ export async function fetchJson(url, signal) {
 
 /** One of the many small files (src/packed.js): an area, or a spot's route lines. `live` goes past a downloaded state's copy (sw-pack.js). */
 export const fetchSmall = (url, signal, live = false) => readPacked(url, { cache: live ? 'no-store' : 'no-cache', signal });
+
+const fileBlob = async (url, signal, live = false) => {
+  const res = await fetch(packedName(url), { cache: live ? 'no-store' : 'no-cache', signal });
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.blob();
+};
+const site = { file: fileBlob, area: (id, signal) => fetchSmall(areaFile(id), signal, true) };
+/** A spot's route with its lines (src/route-lines.js): read, and as bytes to keep. */
+export const fetchLine = (id, signal, live) => readLine(id, { ...site, signal, live });
+export const fetchLineBlob = (id, signal) => lineBlob(id, { ...site, signal, live: true });
 
 /**
  * Data folder. Tests point this at fixtures with ?data=tests/fixtures/<name>.

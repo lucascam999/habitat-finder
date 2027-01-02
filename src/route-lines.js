@@ -1,15 +1,64 @@
 // Route lines on demand. The app starts with a light copy of every route
 // (data/routes-light.json: names, lengths, habitat, a box round each line). The
 // line itself, its height profile, stops and sources come from the spot's own
-// file, records/routes/<id>.json, when the spot is opened. With no signal the
-// service worker answers from what the phone keeps (src/packs.js, src/offline.js).
+// file, records/routes/<id>.json, when the spot is opened. On the live site that
+// file is read out of the part of a download that holds its area's lines: the
+// area's list says where it is (`lines`, scripts/packs/build.mjs). With no signal
+// the service worker answers from what the phone keeps (src/packs.js, src/offline.js).
 
+import { fetchSlice } from './own-map-store.js';
+import { fromSavedCopy } from './offline.js';
+import { packedName, unzipped } from './packed.js';
+import { PACK_CACHE, PART, heldFile } from './packs.js';
 import { validate } from './validate.js';
 
 export const routeFile = (id) => `records/routes/${id}.json`;
 const WAIT_MS = 4000; // weak signal: ask once more after this, when the worker looks on the phone first
 const LIVE_WAIT_MS = 8000;
 const AT_ONCE = 4;
+
+const SAVED_WAIT_MS = 2500; // on a weak signal, a line this phone has saved is used after this
+const places = new Map(); // spot id -> { area, hash, start, length }
+/** Note where an area's lines are. An area read from an older download may not say: its lines are then files of their own. */
+export function learnLines(area) {
+  for (const [id, [start, length]] of Object.entries(area.lines?.at ?? {})) places.set(id, { area: area.id, hash: area.lines.hash, start, length });
+}
+
+async function fromPart(at, signal) {
+  const mine = typeof caches !== 'undefined' && await caches.has(PACK_CACHE) ? await (await caches.open(PACK_CACHE)).match(PART + at.hash) : null;
+  return mine ? (await mine.blob()).slice(at.start, at.start + at.length) : fetchSlice(at, signal);
+}
+
+/**
+ * One spot's route file, as it is kept (zipped or not).
+ * @param {string} id
+ * @param {object} o
+ * @param {(url: string, signal?: AbortSignal, live?: boolean) => Promise<Blob>} o.file  A file of the site.
+ * @param {(area: string, signal?: AbortSignal) => Promise<object>} o.area  An area's list, from the website.
+ * @param {boolean} [o.live]  From the website, not a downloaded state's older copy.
+ */
+export async function lineBlob(id, { file, area, signal, live = false }) {
+  const older = live || !places.has(id) ? null : await heldFile(routeFile(id)).catch(() => null);
+  if (older) return older;
+  const saved = live || !places.has(id) ? null : await fromSavedCopy(new URL(`../${packedName(routeFile(id))}`, import.meta.url).href).catch(() => null);
+  let why = null;
+  for (let again = 0; places.has(id) && again < 2; again++) {
+    const at = places.get(id);
+    try { return await fromPart(at, saved ? AbortSignal.timeout(SAVED_WAIT_MS) : signal); } catch (err) {
+      if (saved && err.status !== 404) return saved;
+      signal?.throwIfAborted();
+      why = err;
+      if (again || err.status !== 404) break;
+      // A newer version of the site took that part away: ask where the line is now.
+      learnLines(await area(at.area, signal).catch(() => ({})));
+      if (places.get(id).hash === at.hash) break;
+    }
+  }
+  // With no signal the service worker answers this from what the phone has saved.
+  return file(routeFile(id), signal, live).catch((err) => { throw why ?? err; });
+}
+/** The same, read. */
+export const readLine = async (id, o) => JSON.parse(new TextDecoder().decode(await unzipped(await (await lineBlob(id, o)).arrayBuffer())));
 
 /** Whether a route has its lines, not only the light part. */
 export const hasLines = (route) => Boolean(route?.sources);
@@ -41,7 +90,7 @@ export function optionBounds(o) {
  * @param {object} o
  * @param {Map<string, object>} o.routes  Routes by spot id. A light one is swapped for the whole one when it arrives.
  * @param {object} o.schema     The full routes schema.
- * @param {(url: string, signal?: AbortSignal, live?: boolean) => Promise<object>} o.get  `live`: from the website, not the phone's copy.
+ * @param {(id: string, signal?: AbortSignal, live?: boolean) => Promise<object>} o.get  `live`: from the website, not the phone's copy.
  * @param {(route: object) => object} [o.finish]    Last touch before a route is used (walk stops on cruises).
  * @param {(id: string) => object|null} [o.lightOf]  The short copy of a spot whose area is not here (spot-index.js), or null.
  */
@@ -61,7 +110,7 @@ export function createRouteLines({ routes, schema, get, finish = (r) => r, light
     return routes.has(record.id) && marks(record) !== marks(routes.get(record.id));
   }
   /** { record: usable or null, came: whether anything answered }. */
-  const ask = async (id, signal, live) => { try { return { record: good(await get(routeFile(id), signal, live), id), came: true }; } catch { return { record: null, came: false }; } };
+  const ask = async (id, signal, live) => { try { return { record: good(await get(id, signal, live), id), came: true }; } catch { return { record: null, came: false }; } };
 
   async function fetchOne(id) {
     let got = await ask(id, AbortSignal.timeout(WAIT_MS));
