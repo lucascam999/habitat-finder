@@ -1,0 +1,154 @@
+{
+  "id": "miss-kellys-track-brimbin",
+  "name": "Miss Kellys Track, Brimbin",
+  "suburb": "Brimbin",
+  "subareaId": "brimbin-dawson-river",
+  "location": {
+    "lat": -31.835,
+    "lng": 152.46,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Old Port Macquarie Road",
+    "lat": -31.838732,
+    "lng": 152.459631,
+    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail clear.",
+    "nightGate": {
+      "status": "unknown",
+      "why": "NPWS says the park is always open and lists no closing time, but the map shows a gate on the road in and nothing says whether it locks."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "brimbin-nr",
+  "route": {
+    "kind": "walking-track",
+    "name": "Miss Kellys Track",
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ms-kellys-walking-track",
+      "title": "NSW National Parks: Ms Kellys walking track",
+      "checked": "2027-01-01"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brimbin-nature-reserve/visitor-info",
+      "title": "NPWS: Brimbin Nature Reserve visitor info (always open, may close for weather or fire danger)",
+      "checked": "2027-01-01"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.835&lng=152.46&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-01"
+    },
+    "radiusKm": 3,
+    "allTime": 9,
+    "last90Days": 0,
+    "checked": "2027-01-01"
+  },
+  "zones": [
+    {
+      "name": "Wet forest beside the trail",
+      "habitat": "wet-forest-gully",
+      "targets": [
+        {
+          "speciesId": "red-backed-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-stony-creek-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "marsh-snake",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dwarf-crowned-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "red-bellied-black-snake",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.7,
+    "ascentM": 23,
+    "surface": "Bush track"
+  },
+  "howTo": [
+    "Listen and look for frogs at creek crossings, gullies and wet ground beside the trail.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Leeches and ticks",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-01",
+    "sources": [
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/ms-kellys-walking-track",
+        "title": "NSW National Parks: Ms Kellys walking track",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/brimbin-nature-reserve/visitor-info",
+        "title": "NPWS: Brimbin Nature Reserve visitor info (always open, may close for weather or fire danger)",
+        "checked": "2027-01-01"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.835&lng=152.46&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-01"
+      }
+    ]
+  }
+}

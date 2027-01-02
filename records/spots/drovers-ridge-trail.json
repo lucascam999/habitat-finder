@@ -1,0 +1,125 @@
+{
+  "id": "drovers-ridge-trail",
+  "name": "Drovers Ridge Trail",
+  "suburb": "Tolwong",
+  "subareaId": "tolwong-touga",
+  "location": {
+    "lat": -34.863,
+    "lng": 150.135,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tolwong Road",
+    "lat": -34.862169,
+    "lng": 150.129971,
+    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail clear.",
+    "nightGate": {
+      "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 32,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail",
+    "listening"
+  ],
+  "accessId": "morton-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Drovers Ridge Trail",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2027-01-02"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-national-park/visitor-info",
+      "title": "NPWS: Morton National Park visitor info (always open)",
+      "checked": "2027-01-02"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-34.863&lng=150.135&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-02"
+    },
+    "radiusKm": 3,
+    "allTime": 1,
+    "last90Days": 1,
+    "checked": "2027-01-02"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 2.1,
+    "ascentM": 4,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Listen and look for frogs at creek crossings, gullies and wet ground beside the trail.",
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Side trails look alike: follow the map line",
+    "Leeches and ticks",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/morton-national-park/visitor-info",
+        "title": "NPWS: Morton National Park visitor info (always open)",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-34.863&lng=150.135&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-02"
+      }
+    ]
+  }
+}

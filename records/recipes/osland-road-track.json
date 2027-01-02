@@ -1,0 +1,46 @@
+{
+    "spotId": "osland-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Osland Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.47493,
+            -32.988425
+          ],
+          [
+            151.474779,
+            -32.987843
+          ],
+          [
+            151.473959,
+            -32.987424
+          ],
+          [
+            151.473905,
+            -32.986768
+          ],
+          [
+            151.473631,
+            -32.985984
+          ],
+          [
+            151.473121,
+            -32.985692
+          ],
+          [
+            151.472465,
+            -32.985328
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Awaba State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

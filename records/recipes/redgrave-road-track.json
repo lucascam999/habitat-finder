@@ -1,0 +1,46 @@
+{
+    "spotId": "redgrave-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Redgrave Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            151.099845,
+            -33.729638
+          ],
+          [
+            151.099432,
+            -33.730246
+          ],
+          [
+            151.098953,
+            -33.730615
+          ],
+          [
+            151.09804,
+            -33.730779
+          ],
+          [
+            151.098527,
+            -33.731062
+          ],
+          [
+            151.098638,
+            -33.731213
+          ],
+          [
+            151.09923,
+            -33.730817
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "Part of it is on a public road reserve on the NSW land parcel map. Short parts are on ground the land parcel map gives no owner for."
+      }
+    ],
+    "noBestHabitat": true
+  }

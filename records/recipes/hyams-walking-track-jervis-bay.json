@@ -1,0 +1,30 @@
+{
+    "spotId": "hyams-walking-track-jervis-bay",
+    "options": [
+      {
+        "id": "track",
+        "label": "Hyams Walking Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the track through dry forest and heath, then back the same way.",
+        "waypoints": [
+          [
+            150.689898,
+            -35.100166
+          ],
+          [
+            150.688713,
+            -35.098507
+          ],
+          [
+            150.688274,
+            -35.09849
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Jervis Bay National Park on the NSW land ownership map. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

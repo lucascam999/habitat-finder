@@ -1,0 +1,54 @@
+{
+    "spotId": "gap-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Gap Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.506121,
+            -32.987847
+          ],
+          [
+            151.506028,
+            -32.986542
+          ],
+          [
+            151.505789,
+            -32.985635
+          ],
+          [
+            151.504183,
+            -32.984747
+          ],
+          [
+            151.502889,
+            -32.983726
+          ],
+          [
+            151.501948,
+            -32.982621
+          ],
+          [
+            151.50026,
+            -32.982552
+          ],
+          [
+            151.499042,
+            -32.982248
+          ],
+          [
+            151.497715,
+            -32.981057
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Awaba State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

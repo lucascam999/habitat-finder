@@ -1,0 +1,54 @@
+{
+    "spotId": "parkland-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Parkland Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.043177,
+            -33.773864
+          ],
+          [
+            151.042956,
+            -33.775058
+          ],
+          [
+            151.041325,
+            -33.775551
+          ],
+          [
+            151.040618,
+            -33.776302
+          ],
+          [
+            151.039739,
+            -33.777602
+          ],
+          [
+            151.038048,
+            -33.777857
+          ],
+          [
+            151.036838,
+            -33.778627
+          ],
+          [
+            151.035226,
+            -33.778711
+          ],
+          [
+            151.033701,
+            -33.778822
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "Part of it is on a public road reserve on the NSW land parcel map. Short parts are on ground the land parcel map gives no owner for."
+      }
+    ],
+    "noBestHabitat": true
+  }

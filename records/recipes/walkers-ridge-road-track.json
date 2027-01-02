@@ -1,0 +1,42 @@
+{
+    "spotId": "walkers-ridge-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Walkers Ridge Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.231606,
+            -33.111397
+          ],
+          [
+            151.230734,
+            -33.110471
+          ],
+          [
+            151.22908,
+            -33.110117
+          ],
+          [
+            151.227458,
+            -33.109802
+          ],
+          [
+            151.225597,
+            -33.109949
+          ],
+          [
+            151.224213,
+            -33.109858
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Olney State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,34 @@
+{
+    "spotId": "pambula-river-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Pambula River Track",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the track through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            149.912564,
+            -36.948306
+          ],
+          [
+            149.910664,
+            -36.948789
+          ],
+          [
+            149.908533,
+            -36.949413
+          ],
+          [
+            149.906905,
+            -36.950232
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Beowa National Park on the NSW land ownership map. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }
