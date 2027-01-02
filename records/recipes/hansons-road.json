@@ -1,0 +1,38 @@
+{
+  "spotId": "hansons-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Hansons Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.539083,
+          -31.255987
+        ],
+        [
+          152.537367,
+          -31.256171
+        ],
+        [
+          152.535929,
+          -31.256281
+        ],
+        [
+          152.534877,
+          -31.257051
+        ],
+        [
+          152.533976,
+          -31.258115
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mount Boss State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

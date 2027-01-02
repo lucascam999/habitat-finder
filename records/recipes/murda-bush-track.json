@@ -1,0 +1,54 @@
+{
+    "spotId": "murda-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Forest Lane",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            147.194211,
+            -33.034936
+          ],
+          [
+            147.188127,
+            -33.034225
+          ],
+          [
+            147.188627,
+            -33.031445
+          ],
+          [
+            147.189041,
+            -33.029201
+          ],
+          [
+            147.189101,
+            -33.028883
+          ],
+          [
+            147.189488,
+            -33.026833
+          ],
+          [
+            147.190073,
+            -33.023553
+          ],
+          [
+            147.190458,
+            -33.020921
+          ],
+          [
+            147.190915,
+            -33.018251
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Murda State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

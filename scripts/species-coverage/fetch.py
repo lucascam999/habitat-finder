@@ -39,6 +39,8 @@ BOXES = [
     (-316, -310, 1418, 1428),  # Mutawintji
     (-340, -334, 1426, 1436),  # Mungo
     (-310, -302, 1454, 1462),  # Gundabooka
+    (-296, -290, 1494, 1500),  # Midkin, by Moree
+    (-292, -288, 1408, 1410),  # Cameron Corner, just over the line
     (-350, -344, 1420, 1426),  # Victoria: Hattah-Kulkyne
     (-354, -348, 1414, 1420),  # Victoria: Murray-Sunset, Pink Lakes
     (-360, -352, 1418, 1424),  # Victoria: Wyperfeld

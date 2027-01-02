@@ -1,0 +1,38 @@
+{
+  "spotId": "zulu-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Zulu Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.740441,
+          -30.669288
+        ],
+        [
+          152.741667,
+          -30.670227
+        ],
+        [
+          152.743165,
+          -30.67059
+        ],
+        [
+          152.744649,
+          -30.67125
+        ],
+        [
+          152.745906,
+          -30.670757
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mistake State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

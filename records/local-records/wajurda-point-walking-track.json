@@ -1,0 +1,82 @@
+{
+  "id": "wajurda-point-walking-track",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 86,
+  "species": [
+    {
+      "id": "eastern-blue-tongue",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "jacky-dragon",
+      "allTime": 18,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 44,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "pale-flecked-garden-skink",
+      "allTime": 4,
+      "last90": 0
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "screaming-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "tiger-snake",
+      "allTime": 3,
+      "last90": 1,
+      "visits": 1
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "white-lipped-snake",
+      "allTime": 2,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-sea-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 4,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-36.694&lng=149.99&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "clarence-peak-trail",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 8,
+  "species": [
+    {
+      "id": "coastal-carpet-python",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 3,
+      "last90": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "land-mullet",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-rocket-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "water-dragon",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-29.585&lng=153.277&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

@@ -1,0 +1,34 @@
+{
+  "spotId": "cpt-21-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 21 Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.623788,
+          -29.957892
+        ],
+        [
+          152.62245,
+          -29.95725
+        ],
+        [
+          152.621162,
+          -29.956821
+        ],
+        [
+          152.620342,
+          -29.95538
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Boundary Creek State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

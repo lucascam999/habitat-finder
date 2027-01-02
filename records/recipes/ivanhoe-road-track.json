@@ -1,0 +1,26 @@
+{
+    "spotId": "ivanhoe-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Ivanhoe Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            142.881847,
+            -33.311213
+          ],
+          [
+            142.879617,
+            -33.32542
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Mungo National Park on the NSW land ownership map. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

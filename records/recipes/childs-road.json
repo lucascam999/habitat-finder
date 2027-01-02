@@ -1,0 +1,34 @@
+{
+  "spotId": "childs-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Childs Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.696352,
+          -30.044266
+        ],
+        [
+          152.696799,
+          -30.04317
+        ],
+        [
+          152.697234,
+          -30.041974
+        ],
+        [
+          152.697047,
+          -30.040788
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Clouds Creek State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

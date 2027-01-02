@@ -1,0 +1,34 @@
+{
+  "spotId": "cpt-254-1-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 254/1 Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.917357,
+          -30.498658
+        ],
+        [
+          152.916825,
+          -30.497561
+        ],
+        [
+          152.917052,
+          -30.496256
+        ],
+        [
+          152.917794,
+          -30.494966
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Tarkeeth State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+    }
+  ],
+  "noBestHabitat": true
+}

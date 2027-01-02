@@ -1,0 +1,54 @@
+{
+    "spotId": "inlet-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Inlet Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.907365,
+            -30.940624
+          ],
+          [
+            150.908856,
+            -30.940938
+          ],
+          [
+            150.910371,
+            -30.940611
+          ],
+          [
+            150.911381,
+            -30.939731
+          ],
+          [
+            150.911951,
+            -30.938494
+          ],
+          [
+            150.91262,
+            -30.93739
+          ],
+          [
+            150.913938,
+            -30.936893
+          ],
+          [
+            150.91532,
+            -30.9364
+          ],
+          [
+            150.916641,
+            -30.93557
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Attunga State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

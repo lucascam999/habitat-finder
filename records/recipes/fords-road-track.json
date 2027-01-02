@@ -1,0 +1,46 @@
+{
+    "spotId": "fords-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Fords Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            146.558756,
+            -32.332095
+          ],
+          [
+            146.558795,
+            -32.332886
+          ],
+          [
+            146.558229,
+            -32.33391
+          ],
+          [
+            146.557856,
+            -32.334626
+          ],
+          [
+            146.557365,
+            -32.335402
+          ],
+          [
+            146.556904,
+            -32.336405
+          ],
+          [
+            146.556558,
+            -32.33726
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Nangerybone State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

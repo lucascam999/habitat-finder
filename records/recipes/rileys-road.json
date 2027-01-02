@@ -1,0 +1,42 @@
+{
+  "spotId": "rileys-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Rileys Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.852341,
+          -30.535035
+        ],
+        [
+          152.853841,
+          -30.53465
+        ],
+        [
+          152.854799,
+          -30.533728
+        ],
+        [
+          152.855399,
+          -30.532925
+        ],
+        [
+          152.854852,
+          -30.531479
+        ],
+        [
+          152.855067,
+          -30.530301
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Gladstone State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}
