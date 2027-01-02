@@ -438,6 +438,9 @@ export function problems(spot, check, { species, records, spots, profileZones, k
   const dirty = noCleanHeadwater(check);
   const here = new Set(spot.zones.map((z) => z.habitat));
   const seen = new Set();
+  // Worked out once per spot, latitude first: every spot is compared with every other.
+  let near;
+  const nearby = () => (near ??= spots.filter((s) => Math.abs(s.location.lat - spot.location.lat) * 110 <= limits.recordKm && s.id !== spot.id && km(s.location, spot.location) <= limits.recordKm));
   // Creeks and rock walls are often too small for the vegetation map, so a
   // mapped creek within 300 m or sandstone under the route also counts.
   // Grassy woodland split off woodland-ridge on 26 Dec 2026 (SVTM Grassy
@@ -460,7 +463,7 @@ export function problems(spot, check, { species, records, spots, profileZones, k
       const has = (s) => (records.get(s.id)?.species ?? []).some((r) => r.id === id && r.allTime > 0);
       const fits = profileZones.get(id) ?? [];
       if (!has(spot) && fits.length && !fits.some((h) => here.has(h) || present(h))) add('wrong-habitat', id, `${id} uses ${fits.join(', ')}, and none of it is here`);
-      if (!species.get(id)?.threatened && !has(spot) && !spots.some((s) => s.id !== spot.id && has(s) && km(s.location, spot.location) <= limits.recordKm)) add('no-records', id, `${id} has no record here or at any spot within ${limits.recordKm} km`);
+      if (!species.get(id)?.threatened && !has(spot) && !nearby().some(has)) add('no-records', id, `${id} has no record here or at any spot within ${limits.recordKm} km`);
     }
   }
   return out;

@@ -1,0 +1,34 @@
+{
+  "id": "boonalla-cave-track",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 5,
+  "species": [
+    {
+      "id": "eastern-spiny-tailed-gecko",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "leaden-delma",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "sand-monitor",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "thick-tailed-gecko",
+      "allTime": 1,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.757&lng=150.33&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}
