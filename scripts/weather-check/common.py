@@ -17,7 +17,8 @@ MODELS = {
 }
 QUANTITIES = ['temp', 'humid', 'wind', 'gust']
 # Parts of a day by the sun, so the same everywhere: evening is about 8 to 11pm daylight saving time.
-PARTS = {'evening': range(19, 23), 'afternoon': range(12, 16), 'late': range(17, 19)}
+# Afternoon takes in 4pm by the sun: half the stations report only every 6 hours, and in the east that is their one afternoon reading.
+PARTS = {'evening': range(19, 23), 'afternoon': range(12, 17), 'late': range(17, 19)}
 LEADS = [1, 3]  # days ahead
 KEEP_DAYS = 400
 GUSTY = 40  # the app's safety limit, km/h

@@ -57,7 +57,7 @@ Lucas: "we cant keep dealing with bad weather sources when that is one of the bi
 
 ## Real readings in the bush
 
-The Bureau shares readings from about 560 Australian stations with the world's weather services, and the German one passes them on [from its open data server](https://opendata.dwd.de/weather/weather_reports/synoptic/international/) for a day: temperature, dew point, steady wind, hourly or every 3 hours. 43 are above 600 m and 21 above 900 m, Mount Boyce (1,080 m, by Blackheath) and Thredbo among them. **No gusts.** Free gusts come from airports only.
+The Bureau shares readings from about 560 Australian stations with the world's weather services, and the German one passes them on [from its open data server](https://opendata.dwd.de/weather/weather_reports/synoptic/international/) for a day: temperature, dew point, steady wind, hourly at about half of them and every 6 hours at the rest. 43 are above 600 m and 21 above 900 m, Mount Boyce (1,080 m, by Blackheath) and Thredbo among them. **No gusts.** Free gusts come from airports only.
 
 Looked at and not used: the [NSW air quality network](https://data.airquality.nsw.gov.au/api/Data/get_SiteDetails) works without a key but has no gusts, and its Katoomba site gave nothing for 2 Jan 2027. Meteostat's Mount Boyce "hourly" values are a forecast (`dwd_mosmix` in its source column), not readings. Ogimet asks automatic visitors to stay away. The Bureau's website does too.
 

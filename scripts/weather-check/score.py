@@ -191,7 +191,7 @@ def main(work, folder):
                     for part, wanted in PARTS.items():
                         at = [i for i in range(hours) if round(sun[i]) % 24 in wanted]
                         real = [readings.get((station, i), [math.nan] * 4) for i in at]
-                        # Only hours that were read count, for the forecasts as well: many bush stations report every 3 hours.
+                        # Only hours that were read count, for the forecasts as well: many bush stations report every 6 hours.
                         at = [i for i, r in zip(at, real) if math.isfinite(r[0])]
                         if not at:
                             continue
