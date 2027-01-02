@@ -237,7 +237,7 @@ export function renderLog(root, data, ctx = {}) {
       grid.append(cell);
       if (stamp && f && shown === id) {
         grid.append(el('div', { class: 'lg-micro', 'data-micro': id }, el('div', { class: 'meta' }, 'Optional: tap any that fit. Look, don\u2019t move anything.'),
-          tapChips(f.tags, (tags) => { if (Object.keys(tags).length) f.tags = tags; else delete f.tags; onChange(); })));
+          tapChips(f.tags, (tags) => { if (Object.keys(tags).length) f.tags = tags; else delete f.tags; onChange(); }, canHear(species.get(id)))));
       }
     }
     return grid;
