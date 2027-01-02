@@ -1,0 +1,199 @@
+{
+  "id": "sherpa-trail-woodburn-forest",
+  "name": "Sherpa Trail, Woodburn Forest",
+  "suburb": "Burrill Lake",
+  "subareaId": "woodburn-state-forest",
+  "location": {
+    "lat": -35.396,
+    "lng": 150.429,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Princes Highway",
+    "lat": -35.39556,
+    "lng": 150.431138,
+    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "woodburn-state-forest",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Sherpa Trail, Woodburn Forest",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2027-01-02"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+      "title": "NSW Government map: State Forest boundaries",
+      "checked": "2027-01-02"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.396&lng=150.429&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-02"
+    },
+    "radiusKm": 3,
+    "allTime": 50,
+    "last90Days": 1,
+    "checked": "2027-01-02"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": [
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "screaming-tree-frog",
+          "group": "frogs",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "verreauxs-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "brown-toadlet",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "diamond-python",
+          "group": "snakes",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "small-eyed-snake",
+          "group": "snakes",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "marbled-gecko",
+          "group": "geckos",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "eastern-blue-tongue",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "jacky-dragon",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "weasel-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "common-scaly-foot",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "dark-flecked-garden-skink",
+          "group": "dusk",
+          "likelihood": "likely"
+        },
+        {
+          "speciesId": "copper-tailed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "lace-monitor",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "bar-sided-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "mustard-bellied-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "white-lipped-snake",
+          "group": "dusk",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "occasional"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 0.6,
+    "ascentM": 2,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Parts can close for logging or burning: check the state forest closures the same day",
+    "Hunters with permits may use some state forests",
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+        "title": "NSW Government map: State Forest boundaries",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.396&lng=150.429&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-02"
+      }
+    ]
+  }
+}

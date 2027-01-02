@@ -1,0 +1,34 @@
+{
+  "spotId": "cpt-3051-4-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Cpt 3051/4 Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through dry forest and wet forest, then back the same way.",
+      "waypoints": [
+        [
+          150.010648,
+          -36.274978
+        ],
+        [
+          150.012554,
+          -36.275263
+        ],
+        [
+          150.013487,
+          -36.274969
+        ],
+        [
+          150.015217,
+          -36.275037
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Bodalla State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}

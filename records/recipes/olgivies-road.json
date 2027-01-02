@@ -1,0 +1,38 @@
+{
+  "spotId": "olgivies-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Olgivies Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.183008,
+          -29.595362
+        ],
+        [
+          152.182783,
+          -29.594319
+        ],
+        [
+          152.182939,
+          -29.592593
+        ],
+        [
+          152.182902,
+          -29.591068
+        ],
+        [
+          152.182821,
+          -29.590056
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Glen Elgin State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+    }
+  ],
+  "noBestHabitat": true
+}

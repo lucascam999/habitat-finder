@@ -48,6 +48,8 @@ const BLANK = new Set(['tailby-forest-track', 'victoria-park-boardwalk', 'walk-o
   'wilson-drive-track', 'wirrimbirra-road',
   // Rainforest by Centre Ridge Road and open shrubland in Tarawi the state map leaves out.
   'centre-ridge-rd-track', 'tarawi-rd-track',
+  // Forest at Sassafras, Dondingalong, Maroota, Attunga and the edge of Matong State Forest, seen on the aerial photo.
+  'ettrema-tops-trail', 'hassells-road', 'roberts-road-trail-track', 'inlet-road-track', 'matong-bush-track-5',
   // Cattle leases and other private land either side: never coloured.
   'iron-knob-road-cruise', 'point-lowly-road-cruise', 'william-creek-road-cruise']);
 

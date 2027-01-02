@@ -1,0 +1,38 @@
+{
+  "spotId": "paulgers-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Paulgers Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          152.839368,
+          -30.541311
+        ],
+        [
+          152.837899,
+          -30.541852
+        ],
+        [
+          152.836693,
+          -30.541902
+        ],
+        [
+          152.835419,
+          -30.542523
+        ],
+        [
+          152.834569,
+          -30.541495
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Gladstone State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+    }
+  ],
+  "noBestHabitat": true
+}

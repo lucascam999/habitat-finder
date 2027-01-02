@@ -1,0 +1,42 @@
+{
+    "spotId": "roberts-road-trail-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Roberts Road Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            151.004362,
+            -33.463117
+          ],
+          [
+            151.005196,
+            -33.464121
+          ],
+          [
+            151.005459,
+            -33.464584
+          ],
+          [
+            151.005039,
+            -33.465658
+          ],
+          [
+            151.005756,
+            -33.467059
+          ],
+          [
+            151.006299,
+            -33.467941
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

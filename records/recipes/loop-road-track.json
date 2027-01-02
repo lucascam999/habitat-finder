@@ -1,0 +1,46 @@
+{
+    "spotId": "loop-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Loop Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            153.050749,
+            -30.152946
+          ],
+          [
+            153.051675,
+            -30.153417
+          ],
+          [
+            153.052422,
+            -30.153821
+          ],
+          [
+            153.053223,
+            -30.154235
+          ],
+          [
+            153.053989,
+            -30.154545
+          ],
+          [
+            153.054939,
+            -30.154492
+          ],
+          [
+            153.055884,
+            -30.154719
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Lower Bucca State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

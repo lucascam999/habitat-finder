@@ -1,0 +1,29 @@
+{
+  "id": "kooyong-state-conservation-area",
+  "name": "Kooyong State Conservation Area",
+  "landManager": "NSW National Parks and Wildlife Service",
+  "npwsPark": "Kooyong State Conservation Area",
+  "closure": "none",
+  "hours": {
+    "daylightSaving": null,
+    "standard": null
+  },
+  "nightWalkInLegal": true,
+  "roadCruiseLegal": true,
+  "parking": {
+    "rule": "Pull right off the road and keep trails and gates clear."
+  },
+  "notes": "National Parks gives no opening hours for Kooyong State Conservation Area. Check the park alerts the same day.",
+  "sources": [
+    {
+      "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/kooyong-state-conservation-area",
+      "title": "NPWS: Kooyong State Conservation Area",
+      "checked": "2027-01-02"
+    },
+    {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2027-01-02"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "spotId": "monkeycot-road",
+  "options": [
+    {
+      "id": "track",
+      "label": "Monkeycot Road",
+      "mode": "walk",
+      "pick": "main",
+      "summary": "Out along the trail through wet forest, then back the same way.",
+      "waypoints": [
+        [
+          151.598042,
+          -31.683056
+        ],
+        [
+          151.596964,
+          -31.682094
+        ],
+        [
+          151.595818,
+          -31.681403
+        ],
+        [
+          151.594997,
+          -31.681845
+        ]
+      ],
+      "return": "same-way",
+      "source": "osm",
+      "allowOffBushland": "The track is in Mernot State Forest on the NSW land ownership map, which is public forest."
+    }
+  ],
+  "noBestHabitat": true
+}
