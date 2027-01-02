@@ -76,9 +76,10 @@ export function lifeGroups(p, record) {
   }).filter((g) => g.points.length);
 }
 
-/** Every source behind the page, each once: `first` (the page's own list), then those behind How it lives. */
+/** Every source behind the page, each once: `first` (the page's own list), then those behind How it lives and the Identify tab. */
 export function lifeSources(p, first = []) {
-  const cited = [...(p.ecology?.facts || []), ...(p.movement?.figures || [])].filter((f) => f.source);
+  const { lengths = [], sexes = [], young = [] } = p.identification || {};
+  const cited = [...(p.ecology?.facts || []), ...(p.movement?.figures || []), ...lengths, ...sexes, ...young].filter((f) => f.source);
   const list = [...first, ...cited.map((f) => f.source), ...(p.fire?.sources || [])];
   // How much of each we read is our own record (`read` on each fact), shown as a short note, not part of the title.
   const reads = new Map();

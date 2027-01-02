@@ -30,6 +30,18 @@ async function openIntel(page, hash = '') {
 
 const pane = (page, name) => page.locator('.in-tabs').getByRole('button', { name, exact: true }).click();
 
+test('Identify gives total length, males and females, young, and names the lookalike both ways', async ({ page }) => {
+  await openIntel(page, '#species=mountain-dragon');
+  await expect(page.locator('.in-facts')).toContainText('total length');
+  await expect(page.locator('.lk-row')).toContainText('Jacky Dragon');
+  await pane(page, 'Identify');
+  const tab = page.locator('[data-pane="identify"]');
+  await expect(tab.locator('.in-lengths')).toContainText('Total length');
+  await expect(tab.getByRole('heading', { name: 'Males and females' })).toBeVisible();
+  await expect(tab.getByRole('heading', { name: 'Young and adults' })).toBeVisible();
+  await expect(tab.locator('[data-lookalike="jacky-dragon"]')).toContainText('tail base');
+});
+
 test('lists every species with search and group filters', async ({ page }) => {
   await openIntel(page);
   const rows = page.locator('#tab-intel [data-species-id]');
