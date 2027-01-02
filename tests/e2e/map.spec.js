@@ -440,6 +440,7 @@ test('back after 5 minutes, a new version is picked up on the same screen', asyn
 });
 
 test('pulling down refreshes, a short, sideways or scrolled pull does not', async ({ page }) => {
+  test.setTimeout(60000); // loads the app twice, like the test above
   await openMap(page);
   await page.evaluate(() => { window.stillHere = true; });
   const here = () => page.evaluate(() => window.stillHere === true).catch(() => false);
