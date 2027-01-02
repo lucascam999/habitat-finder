@@ -173,10 +173,10 @@ export function register() {
  * Save the app and tonight's spots. Fresh copy each time: the old saved set is
  * dropped only after the new one is complete, so a failed or cancelled save
  * leaves the earlier copy working. Rejects with an AbortError if o.signal aborts.
- * `files` are app files the page may not have loaded, but the copy is no good without.
+ * `files` are app files the page may not have loaded, but the copy is no good without: a name, or a name and how to get it.
  * `map` is our background map around the spots, in pieces: each has the name it is kept under and how to get it.
  * `have` says which files a downloaded state already holds, so they are not kept twice.
- * @param {{ spots: object[], routesById: Map, zoneKeys: string[], zoneIndex?: object, habitatDir: string, files?: string[], map?: { key: string, get: (signal) => Promise<Blob> }[], have?: (url: string) => boolean, signal?: AbortSignal, onProgress?: (done, total) => void }} o
+ * @param {{ spots: object[], routesById: Map, zoneKeys: string[], zoneIndex?: object, habitatDir: string, files?: (string | [string, (signal) => Promise<Blob>])[], map?: { key: string, get: (signal) => Promise<Blob> }[], have?: (url: string) => boolean, signal?: AbortSignal, onProgress?: (done, total) => void }} o
  */
 export async function saveOffline(o) {
   const zones = offlinePlan(o.spots, o.routesById, o.zoneKeys, o.zoneZoom);
@@ -190,7 +190,8 @@ export async function saveOffline(o) {
     // parts of downloads: `map` has what it needs of them.
     if (u.origin === location.origin && !/\/sw\.js$|\/records\/routes\/|\/packs\//.test(u.pathname)) app.add(u.href);
   }
-  const needed = (o.files || []).map((f) => new URL(f, here).href);
+  const files = new Map((o.files || []).map((f) => [f].flat()).map(([f, get]) => [new URL(f, here).href, get]));
+  const needed = [...files.keys()];
   for (const u of needed) app.add(u);
   // Kept under the name a tile has as a file of its own, wherever its bytes come from.
   const tiles = new Map(zones.map((k) => [new URL(`${o.habitatDir}/zones/${k}.${o.zoneIndex?.gz ? 'json.gz' : 'json'}`, here).href, k]));
@@ -217,7 +218,7 @@ export async function saveOffline(o) {
         // A piece of the map is named by its contents: one already saved is never fetched again.
         const kept = get && await old?.match(url);
         if (kept) { await cache.put(url, kept); done++; o.onProgress?.(done, urls.length); continue; }
-        const res = get ? new Response(await get(signal)) : tiles.has(url) ? new Response(await detailBlob(o.habitatDir, 'zones', tiles.get(url), o.zoneIndex, signal)) : await fetch(url, { cache: 'no-cache', signal });
+        const res = get || files.get(url) ? new Response(await (get || files.get(url))(signal)) : tiles.has(url) ? new Response(await detailBlob(o.habitatDir, 'zones', tiles.get(url), o.zoneIndex, signal)) : await fetch(url, { cache: 'no-cache', signal });
         if (res.ok) await cache.put(url, res);
         else missed(url);
       } catch {

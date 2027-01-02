@@ -1,6 +1,7 @@
 import { dayText } from '../../src/sydney-time.js';
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { recordFailedRequests } from './request-errors.js';
 import { fakeForecastBody } from './fake-forecast.js';
 
@@ -378,7 +379,14 @@ test('Today Saved filter lists saved spots with a green star; targets carry the 
 test('spot detail: a route line is fetched when its spot is opened, and drawn in place @site', async ({ page }) => {
   const asked = [];
   let hold = null;
+  const line = async (route) => { asked.push('darri-track'); await hold; await route.continue(); };
   await page.route(/records\/routes\//, async (route) => { asked.push(route.request().url().match(/([^/]+)\.json/)[1]); await hold; await route.continue(); });
+  // The built site reads a line out of its area's part, and never the file of its own.
+  if (process.env.SITE_DIR) {
+    const { lines } = JSON.parse(gunzipSync(readFileSync(`${process.env.SITE_DIR}/data/areas/sydney.json.gz`)));
+    const [start, length] = lines.at['darri-track'];
+    await page.route(new RegExp(`packs/${lines.hash}\\.bin`), (route) => (route.request().headers().range === `bytes=${start}-${start + length - 1}` ? line(route) : route.continue()));
+  }
   await ready(page);
   expect(asked).toEqual([]);
   let go;
@@ -399,6 +407,7 @@ test('spot detail: a route line is fetched when its spot is opened, and drawn in
   await expect(detail.locator('.sd-stops li').first()).toBeVisible();
   expect(await view()).toEqual(before);
   expect(asked.filter((id) => id === 'darri-track')).toHaveLength(1);
+  if (process.env.SITE_DIR) expect(await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => /records\/routes\//.test(e.name)).length)).toBe(0);
 });
 
 test('spot detail: signal lost with the app open, saved spots still have their lines and others say why not', async ({ page, context }, testInfo) => {

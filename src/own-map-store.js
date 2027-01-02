@@ -20,7 +20,7 @@ async function unzip(buf) {
 /** A slice from the live site: only its own bytes of the part, when the server can do that. */
 export async function fetchSlice(at, signal) {
   const res = await siteFetch(`${SITE}packs/${at.hash}.bin`, { headers: { Range: `bytes=${at.start}-${at.start + at.length - 1}` }, signal });
-  if (!res.ok) throw new Error(`map part ${at.hash}: HTTP ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`part ${at.hash}: HTTP ${res.status}`), { status: res.status });
   let blob = await res.blob();
   // A server that zips on the way counts the bytes of the zipped file, which is no use: take the whole part.
   if (res.status === 206 && (res.headers.get('content-encoding') || blob.size !== at.length)) blob = await (await fetch(`${SITE}packs/${at.hash}.bin`, { signal })).blob();

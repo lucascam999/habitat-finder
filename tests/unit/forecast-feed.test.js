@@ -1,7 +1,8 @@
 // The shared forecast feed and the request limits. Places and weather are made up.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getSnapshot, unpackFeed, gridKey, CHUNK, sharedMaxH, packKept, unpackKept, prefetchShared, fetchEarly } from '../../src/scoring/forecast.js';
+import { gzipSync } from 'node:zlib';
+import { wholeFeed, getSnapshot, unpackFeed, gridKey, CHUNK, sharedMaxH, packKept, unpackKept, prefetchShared, fetchEarly } from '../../src/scoring/forecast.js';
 import { fakeForecastBody } from '../e2e/fake-forecast.js';
 import { nightInputs } from '../../src/scoring/weather.js';
 import { packFeed, joinFeed, trimPast, everyHours, callsPerPlace, DAILY_BUDGET } from '../../scripts/forecast-feed.mjs';
@@ -144,4 +145,13 @@ test('the live feed starts downloading with the app and is used once', async () 
     assert.equal((await (await fetchEarly('https://feed/a.json')).json()).n, 1);
     assert.equal((await (await fetchEarly('https://feed/a.json')).json()).n, 3);
   } finally { globalThis.fetch = real; }
+});
+
+test('the whole shared forecast is zipped, because GitHub refuses a file over 100 MB', async () => {
+  const feed = { asOf: '2027-01-02T00:00:00Z', places: {} };
+  const asked = [];
+  const got = await wholeFeed(async (url) => { asked.push(url); return new Response(gzipSync(JSON.stringify(feed))); });
+  assert.deepEqual(got, feed);
+  assert.match(asked[0], /forecast\.json\.gz$/);
+  assert.equal(await wholeFeed(async () => new Response('', { status: 404 })), null);
 });

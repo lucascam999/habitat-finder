@@ -20,7 +20,7 @@ import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { AREA_SETS, INDEX, areaFile } from '../../src/areas.js';
 import { DATASETS } from '../../src/data.js';
 import { PARK_SPECIES } from '../../src/found-here.js';
@@ -147,12 +147,18 @@ export async function build({ site, version, photos, map, states, out = join(sit
     }
     return { path, body, how: 'gz' };
   }
+  /** Put a changed file back the way it was found. */
+  const save = (path, body) => (existsSync(at(path)) ? writeFile(at(path), body) : writeFile(at(`${path}.gz`), gzipSync(body, { level: 9 })));
   async function part(id, files) {
     const good = files.filter(Boolean);
     if (!good.length) return null;
     const { hash, bytes } = makePart(good);
     await writeFile(join(out, `${hash}.bin`), bytes);
-    return { id, hash, size: bytes.length, front: 4 + bytes.readUInt32LE(0), files: good.map((f) => f.path) };
+    const front = 4 + bytes.readUInt32LE(0);
+    const where = {}; // path -> [start, bytes]
+    let start = front;
+    for (const [path, , length] of JSON.parse(bytes.subarray(4, front).toString())) { where[path] = [start, length]; start += length; }
+    return { id, hash, size: bytes.length, front, where, files: good.map((f) => f.path) };
   }
   const slim = ({ hash, size }) => ({ hash, size });
   const loadAll = (paths, geo) => Promise.all(paths.map((p) => load(p, geo)));
@@ -213,7 +219,15 @@ export async function build({ site, version, photos, map, states, out = join(sit
   for (const [id, own] of [...inArea].sort(([a], [b]) => (a < b ? -1 : 1))) {
     const middle = (k) => Number((own.reduce((n, s) => n + s.location[k], 0) / own.length).toFixed(2));
     const lines = own.filter((s) => routes.has(s.id)).map((s) => `records/routes/${s.id}.json`).sort();
-    const made = [await part(`area-${id}`, [await load(areaFile(id))]), await part(`lines-${id}`, await loadAll(lines))];
+    const held = await part(`lines-${id}`, await loadAll(lines));
+    // The area's list says where each line is in that part, so a spot's is read with one request (src/route-lines.js).
+    const area = await load(areaFile(id));
+    if (area && held) {
+      const at = Object.fromEntries(Object.entries(held.where).map(([path, place]) => [path.slice('records/routes/'.length, -'.json'.length), place]));
+      area.body = Buffer.from(JSON.stringify({ ...JSON.parse(area.body), lines: { hash: held.hash, at } }));
+      await save(areaFile(id), area.body);
+    }
+    const made = [await part(`area-${id}`, [area]), held];
     areas.push({ id, at: [middle('lat'), middle('lng')], parts: made.filter(Boolean).map(slim) });
   }
   // The red species heatmaps are a quarter of the size of all that, and the app opens

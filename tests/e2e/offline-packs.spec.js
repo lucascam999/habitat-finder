@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, readdirSync, readFileSync, existsSync, rmSync, symlinkSync } from 'node:fs';
+import { cpSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, existsSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test, expect } from '@playwright/test';
@@ -24,7 +24,8 @@ test.beforeAll(async () => {
   // The repo's own files with the made-up background map in place of its empty list.
   const site = join(top, 'site');
   mkdirSync(join(site, 'data'), { recursive: true });
-  for (const f of ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor', 'records', ...readdirSync('data').filter((x) => x !== 'map').map((x) => `data/${x}`)]) symlinkSync(resolve(f), join(site, f));
+  for (const f of ['index.html', 'manifest.webmanifest', 'icons', 'src', 'schemas', 'vendor', 'records', ...readdirSync('data').filter((x) => x !== 'map' && x !== 'areas').map((x) => `data/${x}`)]) symlinkSync(resolve(f), join(site, f));
+  cpSync('data/areas', join(site, 'data/areas'), { recursive: true }); // the build adds to these, so never the repo's own
   // The test server sends files with no version, so the pack has none either.
   list = await build({ site, version: '', out: dir, map: join(top, 'map') });
 });

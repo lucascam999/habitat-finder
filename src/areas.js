@@ -7,6 +7,7 @@
 // A spot is one object from start to finish: when its area arrives, the rest of it
 // is added to the short copy, so nothing that already holds it has to look again.
 import { SCHEMA_VERSION, checkCrossRules, checkDataset, kmBetween } from './data.js';
+import { learnLines } from './route-lines.js';
 import { regionFor } from './scoring/regions.js';
 import { FORMAT, unpackSpots } from './spot-index.js';
 
@@ -84,6 +85,7 @@ export function createAreas({ data, schemas, get, early = new Map(), onIssues = 
     // A record that broke a rule is left out, as it always was, never shown half there.
     for (let i = data.spots.length - 1; i >= 0; i--) if (data.spots[i].light?.area === area.id) { spotById.delete(data.spots[i].id); data.spots.splice(i, 1); }
     here.add(area.id);
+    learnLines(area);
     if (issues.length) onIssues(issues);
     const spots = got.spots.map((s) => spotById.get(s.id));
     for (const fn of joiners) fn({ ...got, id: area.id, spots });
