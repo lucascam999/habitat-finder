@@ -1,1 +1,45 @@
-{"id":"buddigower-bush-track","checked":"2027-01-02","parkingToRoadM":4,"options":[{"id":"track","mode":"walk","sig":"15f0af46cc75","oneWayM":4128,"trackM":2309,"footpathM":0,"streetM":30,"busyM":0,"lockedRoadM":0,"unmappedM":1789,"roads":{"Lemons Lane":30},"parkingToStartM":0,"endToBusyRoadM":100,"housesPct":0,"bushStartM":0,"noEntryM":0,"aboriginalPlace":"clear","unprovenM":0,"unprovenLots":[]}],"gatesOnDrive":[],"dirtOnDriveM":10958,"parkingUnproven":false,"driveUnprovenM":0,"driveLots":[],"reviewed":[{"issue":"unmapped","reason":"The line comes from the NSW Government road map or its map of legal public roads, because OpenStreetMap does not have all of it. On the NSW air photos the track shows clearly at the three places looked at, 20%, 50% and 85% of the way along.","date":"2027-01-02"}]}
+{
+  "id": "buddigower-bush-track",
+  "checked": "2027-01-02",
+  "parkingToRoadM": 400,
+  "options": [
+    {
+      "id": "track",
+      "mode": "walk",
+      "sig": "2b76b77992c5",
+      "oneWayM": 2373,
+      "trackM": 2314,
+      "footpathM": 0,
+      "streetM": 0,
+      "busyM": 0,
+      "lockedRoadM": 0,
+      "unmappedM": 60,
+      "roads": {},
+      "parkingToStartM": 0,
+      "endToBusyRoadM": 100,
+      "housesPct": 0,
+      "bushStartM": 0,
+      "noEntryM": 0,
+      "aboriginalPlace": "clear",
+      "unprovenM": 0,
+      "unprovenLots": []
+    }
+  ],
+  "gatesOnDrive": null,
+  "dirtOnDriveM": null,
+  "parkingUnproven": false,
+  "driveUnprovenM": null,
+  "driveLots": [],
+  "reviewed": [
+    {
+      "issue": "unmapped",
+      "reason": "The line comes from the NSW Government road map or its map of legal public roads, because OpenStreetMap does not have all of it. On the NSW air photos the track shows clearly at the three places looked at, 20%, 50% and 85% of the way along.",
+      "date": "2027-01-02"
+    },
+    {
+      "issue": "parking",
+      "reason": "The last 1.7 km to the car is a dirt road inside a legal public road on the NSW Government land map (https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/6), checked at ten places along it.",
+      "date": "2027-01-02"
+    }
+  ]
+}
