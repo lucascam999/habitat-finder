@@ -1,6 +1,7 @@
 {
   "id": "malara-forest-track",
   "name": "Malara Forest Track",
+  "suburb": "Rocky River",
   "subareaId": "malara-state-forest",
   "location": {
     "lat": -29.138,
@@ -8,12 +9,22 @@
     "precision": "area"
   },
   "parking": {
-    "name": "Start of the track, Malara",
-    "lat": -29.12825,
-    "lng": 152.3095,
-    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail and any gate clear.",
+    "name": "Before the locked gate, Timbarra Road",
+    "lat": -29.123475,
+    "lng": 152.299949,
+    "note": "Pull right off the dirt road before the locked gate and leave it clear. Walk past the gate along the road for 1.3 km to the track.",
     "nightGate": {
       "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 25,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,
@@ -65,8 +76,8 @@
   ],
   "difficulty": {
     "level": "hard",
-    "distanceKm": 4.9,
-    "ascentM": 170,
+    "distanceKm": 7.5,
+    "ascentM": 193,
     "surface": "Dirt trail"
   },
   "howTo": [

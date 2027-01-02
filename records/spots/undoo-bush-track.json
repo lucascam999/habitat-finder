@@ -1,6 +1,7 @@
 {
   "id": "undoo-bush-track",
   "name": "Undoo Bush Track",
+  "suburb": "Numeralla",
   "subareaId": "undoo-nr",
   "location": {
     "lat": -36.176,
@@ -101,5 +102,25 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "stock-reserve",
+      "where": "About 130 m of this walk, each way, is on a travelling stock reserve.",
+      "source": {
+        "url": "https://www.nsw.gov.au/regional-and-primary-industries/travelling-stock-reserves/using",
+        "title": "NSW Government: using travelling stock reserves",
+        "checked": "2027-01-02"
+      }
+    },
+    {
+      "kind": "open",
+      "where": "National Parks runs this reserve, but no page or plan we found says whether visitors may walk in. Turn back at any sign or locked gate that says no entry.",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/undoo-nature-reserve",
+        "title": "National Parks: Undoo Nature Reserve",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

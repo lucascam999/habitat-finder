@@ -1,6 +1,7 @@
 {
   "id": "clear-ridge-forest-track",
   "name": "Clear Ridge Forest Track",
+  "suburb": "Wyalong",
   "subareaId": "clear-ridge-state-forest",
   "location": {
     "lat": -33.767,
@@ -103,5 +104,16 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 220 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

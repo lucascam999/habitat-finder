@@ -1,6 +1,7 @@
 {
   "id": "langidoon-bush-track",
   "name": "Langidoon Bush Track",
+  "suburb": "Little Topar",
   "subareaId": "langidoon-metford-sca",
   "location": {
     "lat": -31.794,
@@ -106,5 +107,25 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "traffic",
+      "where": "About 1.2 km of this walk follows a dirt road that cars use. Step well off it when you hear one.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2027-01-02"
+      }
+    },
+    {
+      "kind": "open",
+      "where": "National Parks runs this reserve, but no page or plan we found says whether visitors may walk in. Turn back at any sign or locked gate that says no entry.",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/langidoon-metford-state-conservation-area",
+        "title": "National Parks: Langidoon-Metford State Conservation Area",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "bobbiwaa-bush-track-2",
   "name": "Bobbiwaa Bush Track 2",
+  "suburb": "Narrabri",
   "subareaId": "bobbiwaa-cca-zone-3-sca",
   "location": {
     "lat": -30.137,
@@ -14,6 +15,16 @@
     "note": "Dirt road edge at the trail. Pull right off the road and leave the trail and any gate clear.",
     "nightGate": {
       "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 5,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,
@@ -106,5 +117,16 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "stock-reserve",
+      "where": "About 140 m of this walk, each way, is on a travelling stock reserve.",
+      "source": {
+        "url": "https://www.nsw.gov.au/regional-and-primary-industries/travelling-stock-reserves/using",
+        "title": "NSW Government: using travelling stock reserves",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

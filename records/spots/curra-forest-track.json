@@ -1,6 +1,7 @@
 {
   "id": "curra-forest-track",
   "name": "Curra Forest Track",
+  "suburb": "Peak Hill",
   "subareaId": "curra-state-forest",
   "location": {
     "lat": -32.718,
@@ -14,6 +15,16 @@
     "note": "Pull well off the highway or main road, clear of traffic, and leave the trail clear.",
     "nightGate": {
       "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 8,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,

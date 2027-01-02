@@ -1,6 +1,7 @@
 {
   "id": "kurrajong-road-cruise-willala",
   "name": "Kurrajong Road cruise, Willala",
+  "suburb": "The Pilliga",
   "subareaId": "willala-cca-zone-2-aboriginal-area",
   "location": {
     "lat": -30.755,
@@ -11,10 +12,20 @@
     "name": "Kurrajong Road, start of the bush",
     "lat": -30.765522,
     "lng": 149.777779,
-    "note": "Dirt road edge. Pull right off, clear of gates and other cars.",
+    "note": "Dirt road edge. Pull right off, clear of gates and other cars. Come in from the west by Delwood Road, or from the north by the forest roads.",
     "nightGate": {
       "status": "unknown",
-      "why": "No locked gate is mapped on this road, but forest and park roads can be shut without much notice. Look for a gate or sign on the way in."
+      "why": "No locked gate is mapped on the way in, but forest and park roads can be shut without much notice. Look for a gate or sign on the way in."
+    },
+    "roadIn": {
+      "level": "4wd-only",
+      "normalCar": "not-confirmed",
+      "dirtKm": 16,
+      "source": {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/willala-aboriginal-area-plan-of-management-100384.pdf",
+        "title": "National Parks plan of management for Willala Aboriginal Area",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,
@@ -122,5 +133,16 @@
       "title": "OpenStreetMap: Kurrajong Road, open to cars, no locked gate mapped on it",
       "checked": "2027-01-02"
     }
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 3532 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

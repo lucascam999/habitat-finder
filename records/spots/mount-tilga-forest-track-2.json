@@ -1,6 +1,7 @@
 {
   "id": "mount-tilga-forest-track-2",
   "name": "Mount Tilga Forest Track 2",
+  "suburb": "Condobolin",
   "subareaId": "mount-tilga-state-forest",
   "location": {
     "lat": -32.963,
@@ -98,5 +99,16 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 100 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

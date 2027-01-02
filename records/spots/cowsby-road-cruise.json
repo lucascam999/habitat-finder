@@ -1,6 +1,7 @@
 {
   "id": "cowsby-road-cruise",
   "name": "Cowsby Road cruise",
+  "suburb": "Niangala",
   "subareaId": "tuggolo-state-forest",
   "location": {
     "lat": -31.492,
@@ -15,6 +16,16 @@
     "nightGate": {
       "status": "unknown",
       "why": "No locked gate is mapped on this road, but forest and park roads can be shut without much notice. Look for a gate or sign on the way in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 12,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,

@@ -1,6 +1,7 @@
 {
   "id": "ironmungy-trail",
   "name": "Ironmungy Trail",
+  "suburb": "Maffra",
   "subareaId": "ironmungy-nr",
   "location": {
     "lat": -36.562,
@@ -14,6 +15,16 @@
     "note": "Dirt road edge at the trail. Pull right off the road and leave the trail and any gate clear.",
     "nightGate": {
       "status": "none"
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,
@@ -101,5 +112,16 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "open",
+      "where": "National Parks runs this reserve, but no page or plan we found says whether visitors may walk in. Turn back at any sign or locked gate that says no entry.",
+      "source": {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/ironmungy-nature-reserve",
+        "title": "National Parks: Ironmungy Nature Reserve",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

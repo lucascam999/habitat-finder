@@ -1,6 +1,7 @@
 {
   "id": "mount-hallam-road-cruise",
   "name": "Mount Hallam Road cruise",
+  "suburb": "Atholwood",
   "subareaId": "severn-state-forest",
   "location": {
     "lat": -29.127,
@@ -15,6 +16,16 @@
     "nightGate": {
       "status": "unknown",
       "why": "No locked gate is mapped on this road, but forest and park roads can be shut without much notice. Look for a gate or sign on the way in."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 4,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
     }
   },
   "walkInKm": 0,

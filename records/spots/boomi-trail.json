@@ -1,6 +1,7 @@
 {
   "id": "boomi-trail",
   "name": "Boomi Trail",
+  "suburb": "Boomi",
   "subareaId": "boomi-nr",
   "location": {
     "lat": -28.726,
@@ -106,5 +107,25 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "stock-reserve",
+      "where": "About 360 m of this walk, each way, is on a travelling stock reserve.",
+      "source": {
+        "url": "https://www.nsw.gov.au/regional-and-primary-industries/travelling-stock-reserves/using",
+        "title": "NSW Government: using travelling stock reserves",
+        "checked": "2027-01-02"
+      }
+    },
+    {
+      "kind": "land",
+      "where": "About 180 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }

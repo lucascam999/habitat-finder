@@ -1,6 +1,7 @@
 {
   "id": "boomi-west-trail",
   "name": "Boomi West Trail",
+  "suburb": "Boomi",
   "subareaId": "boomi-west-nr",
   "location": {
     "lat": -28.726,
@@ -106,5 +107,16 @@
         "checked": "2027-01-02"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "land",
+      "where": "About 180 m of the track crosses land whose owner no open map shows. Turn back at any sign that says no entry.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Land_Parcel_Property_Theme/MapServer/8",
+        "title": "NSW Government map of property lots",
+        "checked": "2027-01-02"
+      }
+    }
+  ]
 }
