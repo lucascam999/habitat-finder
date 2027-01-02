@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  CUT, addTrackFix, coveredKm, cutTrack, findPoints, forecastMisses, gapCount, hourlyRows, lessons, localIso, localTime, metresToPath, nearestOnTrack, nightDate,
+  CUT, addTrackFix, coveredKm, cutTrack, findPoints, forecastMisses, gapCount, hourlyRows, forDay, localIso, localTime, metresToPath, nearestOnTrack, nightDate,
   pastWeatherUrl, pinFinds, positionAt, rubOut, rubTrack, stopsReached, surprises, timingFor, trackPieces, trackRuns, trimmedTimes, walkTimes, walkWindows, withoutDrive
 } from '../../src/walk-core.js';
 import { readFileSync } from 'node:fs';
+import { besideTrack } from '../../src/walk-place.js';
 import { sinceSunset, tagText, tap, microExport, microOf } from '../../src/microhabitat.js';
 import { heightText, terrain } from '../../src/terrain.js';
 import { creeksOf, distText, fireAt, lookupBox, samplePath } from '../../src/walk-place.js';
@@ -189,24 +190,34 @@ test('older nights come from the weather archive', () => {
   assert.match(pastWeatherUrl(url, '2026-06-01', '2026-12-24'), /archive-api\.open-meteo\.com\/v1\/archive.*start_date=2026-05-22&end_date=2026-06-02/);
 });
 
-test('review lines: weather, timing, missed stops, long shots, forecast misses', () => {
+test('likely but not found, timing with too few records, and forecast misses', () => {
   const hour = Array(24).fill(0.05);
-  hour[23] = 1; hour[0] = 1;
-  const { startedAt, endedAt } = walkTimes('2026-12-20', '20:00', '22:00', later);
-  const score = { groups: { snakes: { chance: 0.05, factors: [{ input: 'tempWindow', value: 14, x: 0.3 }] } }, species: { 'made-up-snake': { group: 'snakes', chance: 0.05 }, 'made-up-frog': { group: 'frogs', chance: 0.8 } } };
-  const lines = lessons({
-    log: { date: '2026-12-20', startedAt, endedAt, hours: 2, found: [{ speciesId: 'odd-gecko', how: 'seen' }], drawn: [{ mode: 'walk', path: [[-33.7, 151.1], [-33.705, 151.1]] }] },
-    score, spot: { zones: [{ habitat: 'heath-rock', targets: [{ speciesId: 'made-up-snake', group: 'snakes' }] }] },
-    stops: [{ n: 1, at: [-33.7, 151.1], title: 'Creekside stretch' }, { n: 2, at: [-33.8, 151.1], title: 'Rock walls' }],
-    targets: ['made-up-snake'], profiles: new Map([['made-up-snake', { hour, records: { timed: 80 } }]]), name: (x) => x
-  }).map((l) => l.text).join('\n');
-  assert.match(lines, /14\u00b0 cut the chances for night snakes to 30% of ideal/);
-  assert.match(lines, /made-up-snake is recorded most from about 11pm to 1am/);
-  assert.match(lines, /Stop 2 not reached \(rock walls\)/);
-  assert.match(lines, /odd-gecko was a long shot/);
+  const score = { groups: {}, species: { 'made-up-snake': { group: 'snakes', chance: 0.05 }, 'made-up-frog': { group: 'frogs', chance: 0.8 }, 'made-up-skink': { group: 'dusk', chance: 0.7 } } };
+  assert.deepEqual(surprises(score, [], { day: true }).missed.map((m) => m.id), ['made-up-skink']);
   assert.deepEqual(surprises(score, []).missed.map((m) => m.id), ['made-up-frog']);
   assert.equal(timingFor({ hour, records: { timed: 5 } }, 0, 60), null); // too few records to say
   assert.deepEqual(forecastMisses({ tempWindow: 21, gustMax: 20 }, { tempWindow: 18, gustMax: 22 }), ['Cooler than forecast: 18\u00b0, not 21\u00b0']);
+});
+
+test('a day walk shows day reptiles only, and anything found anyway', () => {
+  const score = { any: 0.9, groups: { frogs: { chance: 0.9 }, dusk: { chance: 0.6 }, snakes: { chance: 0.1 } }, species: { f: { group: 'frogs', chance: 0.9 }, d: { group: 'dusk', chance: 0.6 }, s: { group: 'snakes', chance: 0.1 } } };
+  assert.deepEqual(Object.keys(forDay(score, []).species), ['d']);
+  assert.deepEqual(Object.keys(forDay(score, []).groups), ['dusk']);
+  assert.deepEqual(Object.keys(forDay(score, [{ speciesId: 's', how: 'seen' }]).groups), ['dusk', 'snakes']);
+  assert.equal(forDay(null, []), null);
+});
+
+test('on a fire trail the bush at its edge counts, and a wide clearing stays cleared', () => {
+  const gap = (half) => ([, lng]) => (Math.abs(lng) * 111195 > half ? 'woodland-ridge' : null);
+  assert.ok(besideTrack([0, 0], gap(6)));
+  assert.deepEqual(besideTrack([0, 0.001], gap(6)), [0, 0.001]);
+  assert.equal(besideTrack([0, 0], gap(60)), null);
+});
+
+test('each pin is one animal, and a find with one pin keeps its count', () => {
+  const at = (speciesId) => ({ speciesId, via: 'gps', at: null });
+  const micro = microOf({ date: '2026-12-20', found: [{ speciesId: 'a', how: 'seen', count: 2 }, { speciesId: 'b', how: 'seen', count: 3 }], where: { finds: [at('a'), at('a'), at('b')] } }, null);
+  assert.deepEqual(micro.map((m) => m.count), [1, 1, 3]);
 });
 
 test('height contours give elevation, slope, aspect and place on the slope', () => {

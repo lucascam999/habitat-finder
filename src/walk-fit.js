@@ -3,7 +3,7 @@
 // chart, so the three always agree.
 import { CLOUD, DAY_MAX, HUMIDITY, RAIN_NOW, TEMP, TEMP_DAY, WIND, rainAxis, shade, speciesConditions, strip, stripAxes } from './scoring/conditions.js';
 import { matrixNodes } from './walk-matrix.js';
-import { speciesLink, speciesLinks } from './species-link.js';
+import { speciesLink } from './species-link.js';
 
 const GOOD = 0.9; // within a tenth of the best counts as ideal: judgement call
 const SAMPLES = 61;
@@ -13,32 +13,33 @@ function part(cond, axis, wx) {
   const now = Number.isFinite(wx[axis.input]) ? wx[axis.input] : null;
   const pts = strip(cond, axis, SAMPLES);
   const ideal = pts.filter(([, v]) => v >= GOOD).map(([x]) => x);
-  const x = now === null ? null : Math.max(axis.min, Math.min(axis.max, now));
+  // The Intel strip drops to 0 past the wind limit: a match stays at the last real value.
+  const max = axis === WIND && cond.gustVeto !== null ? Math.min(axis.max, cond.gustVeto - 1) : axis.max;
+  const x = now === null ? null : Math.max(axis.min, Math.min(max, now));
   // Between two samples: a straight line, like the curves themselves.
   const k = x === null ? 0 : Math.min(SAMPLES - 2, Math.floor(((x - axis.min) / (axis.max - axis.min)) * (SAMPLES - 1)));
   const t = x === null ? 0 : (x - pts[k][0]) / (pts[k + 1][0] - pts[k][0]);
-  const gusty = axis === WIND && cond.gustVeto !== null && wx.gustMax > cond.gustVeto;
   return {
     axis, now, any: !cond.factor(axis.input), from: ideal[0], to: ideal[ideal.length - 1],
-    v: x === null ? null : gusty ? 0 : pts[k][1] + (pts[k + 1][1] - pts[k][1]) * t
+    v: x === null ? null : pts[k][1] + (pts[k + 1][1] - pts[k][1]) * t
   };
 }
 
 /**
  * @param {string[]} ids  Species listed at the spot, and anything found.
- * @param {object} o { groupOf(id), groupModels, wx: { night, dusk }, found: Map id -> how, targets: Set }
- * @returns {{ rows: object[], out: string[] }}  rows his targets and finds
- *   first, then closest to ideal first; out = species he was not out for.
+ * Gusts over the safety limit never make a match 0 (Lucas, 29 Dec 2026): it is the weather's real effect.
+ * @param {object} o { groupOf(id), groupModels, wx: { night, dusk }, found: Map id -> how, targets: Set, common: Map id -> records at the site }
+ * @returns {{ rows: object[] }}  his finds first, then the most recorded at the site (Lucas, 2 Jan 2027),
+ *   then closest to ideal. A species he was not out for (a frog by day) is left out.
  */
-export function nightFit(ids, { groupOf, groupModels, wx, found = new Map(), targets = new Set() }) {
+export function nightFit(ids, { groupOf, groupModels, wx, found = new Map(), targets = new Set(), common = new Map() }) {
   const rows = [];
-  const out = [];
   for (const id of new Set(ids)) {
     const group = groupOf(id);
     const model = groupModels.get(group);
     if (!model) continue;
     const w = wx?.[group === 'dusk' ? 'dusk' : 'night'];
-    if (!w) { out.push(id); continue; }
+    if (!w) continue;
     const cond = speciesConditions(model, id);
     const temp = group === 'dusk' ? TEMP_DAY : TEMP;
     const parts = [temp, rainAxis(cond), HUMIDITY, WIND].map((a) => part(cond, a, w));
@@ -50,9 +51,10 @@ export function nightFit(ids, { groupOf, groupModels, wx, found = new Map(), tar
     all.push(...extra.map((p) => p.v));
     rows.push({ id, group, cond, wx: w, parts, extra, fit: all.reduce((m, v) => m * v, 1), curves: !cond.guild ? 'group curve' : cond.guild.species.length > 1 ? 'shared curve' : null, how: found.get(id) ?? null, target: targets.has(id) });
   }
-  const first = (r) => (r.how || r.target ? 0 : 1);
-  rows.sort((a, b) => first(a) - first(b) || b.fit - a.fit || a.id.localeCompare(b.id));
-  return { rows, out };
+  const first = (r) => (r.how ? 0 : 1);
+  const seen = (r) => common.get(r.id) ?? 0;
+  rows.sort((a, b) => first(a) - first(b) || seen(b) - seen(a) || b.fit - a.fit || a.id.localeCompare(b.id));
+  return { rows };
 }
 
 const UNIT = { C: '\u00b0', mm: '', '%': '%', 'km/h': '' };
@@ -77,10 +79,10 @@ const val = (x, u) => (Number.isFinite(x) ? `${Math.round(x)}${u}` : '-');
 
 /**
  * The grid: what each species wants, coloured by how near the night came.
- * @param {{ rows: object[], out: string[] }} fit
+ * @param {{ rows: object[] }} fit
  * @param {object} o { name(id), chart(id, wx) -> Node[], common, kind and mark as in matrixNodes() }
  */
-export function fitNodes({ rows, out }, { name, chart, common, kind, mark }) {
+export function fitNodes({ rows }, { name, chart, common, kind, mark }) {
   const line = (r) => {
     const cell = (p) => el('span', { class: 'wf-cell' }, idealText(p), p.axis.input === 'rain24' ? el('small', {}, '24 h') : null,
       el('i', { style: `background:${p.any || p.v === null ? 'var(--line)' : shade(p.v)}` }));
@@ -96,16 +98,16 @@ export function fitNodes({ rows, out }, { name, chart, common, kind, mark }) {
   const yours = (label, w) => el('div', { class: 'wf-row wf-now' }, el('span', { class: 'wf-name' }, el('b', {}, label)),
     ...[val(w.tempWindow, '\u00b0'), val(w.rain72, ''), val(w.rhWindow, '%'), val(w.windMax, '')].map((t) => el('span', { class: 'wf-cell' }, t)), el('span', {}));
   const head = el('div', { class: 'wf-row wf-head' }, el('span', {}, 'Ideal for'), ...['Temp', 'Rain mm', 'Humid', 'Wind'].map((t) => el('span', { class: 'wf-cell' }, t)), el('span', { class: 'wf-fit' }, 'Match'));
-  // His targets and finds always show; the rest fill up to a handful.
-  const shown = Math.max(SHOWN, rows.filter((r) => r.how || r.target).length);
+  // His finds always show; the rest fill up to a handful.
+  const shown = Math.max(SHOWN, rows.filter((r) => r.how).length);
   const rest = rows.slice(shown);
   return [
-    matrixNodes(rows, name, { common, kind, mark }),
-    el('div', { class: 'label rv-gap' }, 'Condition by condition'),
+    matrixNodes(rows, name, { start: 'walk', common, kind, mark }),
+    el('details', { class: 'rv-fold', 'data-fit-all': '' }, el('summary', {}, 'Condition by condition'), ...[
     el('div', { class: 'wf' }, head, night ? yours(dusk ? 'You had, after dark' : 'You had', night.wx) : null, dusk ? yours(night ? 'You had, before dark' : 'You had', dusk.wx) : null, ...rows.slice(0, shown).map(line)),
-    rest.length ? el('details', { class: 'rv-fold' }, el('summary', {}, `${rest.length} more species, closest first`), el('div', { class: 'wf' }, ...rest.map(line))) : null,
-    el('p', { class: 'meta' }, 'Green under a number means the night was near ideal for it, red means far off. Rain is over 3 days unless it says 24 h. Tap a species for its chart.'),
-    el('p', { class: 'meta' }, `Match is weather only: season, habitat and the moon are left out, so a high match can still be a slim chance. "Shared" and "group" curves are used where there is not enough evidence for that species alone. The curves are estimates.${rows.some((r) => r.parts[3].v === 0) ? ' Gusts went over the safety limit, so matches read 0%.' : ''}`),
-    out.length ? el('p', { class: 'meta' }, 'You were not out in the right hours for ', ...speciesLinks(out.map((id) => ({ id, name: name(id) }))), '.') : null
+    rest.length ? el('details', { class: 'rv-fold' }, el('summary', {}, `${rest.length} more species, most recorded here first`), el('div', { class: 'wf' }, ...rest.map(line))) : null,
+    el('p', { class: 'meta' }, 'Green under a number means the weather was near ideal for it, red means far off. Rain is over 3 days unless it says 24 h. Tap a species for its chart.'),
+    el('p', { class: 'meta' }, `Match is weather only: season and habitat are left out, so a high match can still be a slim chance. "Shared" and "group" curves are used where there is not enough evidence for that species alone. The curves are estimates.`)
+    ].filter(Boolean))
   ].filter(Boolean);
 }

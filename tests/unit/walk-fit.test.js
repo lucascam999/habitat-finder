@@ -14,7 +14,8 @@ test('ideal weather scores near the top, and each condition pulls it down on its
   assert.ok(fit() > 0.8, `${fit()}`);
   assert.ok(fit({ tempWindow: 11 }) < fit());
   assert.ok(fit({ rain72: 0 }) < fit());
-  assert.equal(fit({ gustMax: 90 }), 0);
+  assert.equal(fit({ gustMax: 90 }), fit(), 'gusts over the safety limit never make a match 0');
+  assert.ok(fit({ windMax: 60, gustMax: 90 }) > 0);
 });
 
 test('agrees with the Intel chart on temperature and rain', () => {
@@ -23,12 +24,10 @@ test('agrees with the Intel chart on temperature and rain', () => {
   assert.ok(Math.abs(r.parts[0].v * r.parts[1].v - matrix(cond).at({ tempWindow: 17, rain72: 7, rain24: 7 })) < 0.03);
 });
 
-test('targets and finds first, then closest; dusk species only when he was out at dusk', () => {
+test('finds first, then the most recorded at the site; an animal he was not out for is left out', () => {
   const ids = ['eastern-stone-gecko', 'broad-tailed-gecko', 'bandy-bandy', 'red-crowned-toadlet', 'water-dragon'];
-  const { rows, out } = run(ids, { night: night({ tempWindow: 14 }), dusk: null }, { found: new Map([['red-crowned-toadlet', 'heard']]), targets: new Set(['bandy-bandy']) });
-  assert.deepEqual(rows.slice(0, 2).map((r) => r.id).sort(), ['bandy-bandy', 'red-crowned-toadlet']);
-  assert.ok(rows[2].fit >= rows[3].fit);
-  assert.deepEqual(out, ['water-dragon']);
+  const { rows } = run(ids, { night: night({ tempWindow: 14 }), dusk: null }, { found: new Map([['red-crowned-toadlet', 'heard']]), targets: new Set(['bandy-bandy']), common: new Map([['broad-tailed-gecko', 9], ['bandy-bandy', 1]]) });
+  assert.deepEqual(rows.map((r) => r.id), ['red-crowned-toadlet', 'broad-tailed-gecko', 'bandy-bandy', 'eastern-stone-gecko']);
 });
 
 test('ideal ranges read plainly', () => {

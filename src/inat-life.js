@@ -9,6 +9,9 @@
 
 export const OWNER_INAT_USER = 'lucascameron'; // Lucas's iNaturalist username (given 19 Dec 2026)
 const KEY = 'hf.inatLife.v1';
+/** Raise when a sighting keeps something new, so a list saved before is read again. 2: its country. */
+const LIFE_V = 2;
+const AUSTRALIA = 6744; // iNaturalist's id for the country
 const FINDS_KEY = 'hf.inatFinds.v1';
 const USER_KEY = 'hf.inatUser.v1';
 const MAX_AGE_MS = 6 * 60 * 60 * 1000;
@@ -124,6 +127,9 @@ const FAMILIES = new Map(("20980 Dendrobatidae Poison dart frogs|21218 Centrolen
 const COMMON = new Map([...FAMILIES.values()].map((f) => [f.name, f.common]));
 /** What people call a family, or '' when iNaturalist has no common name for it. */
 export const familyCommon = (name) => COMMON.get(name) || '';
+/** Frog, snake, lizard or turtle from the groups an animal is in, for one that is not in our list. */
+const KIND_OF_GROUP = [[20979, 'frog'], [85553, 'snake'], [39532, 'turtle'], [26172, 'lizard']];
+export const kindIn = (t) => KIND_OF_GROUP.find(([id]) => t.id === id || (t.ancestor_ids || []).includes(id))?.[1] ?? null;
 const familyIn = (t) => [t.id, ...(t.ancestor_ids || [])].map((id) => FAMILIES.get(id)?.name).find(Boolean);
 
 /**
@@ -190,6 +196,30 @@ export function cachedFindObs(store = globalThis.localStorage) {
 const hasFinds = (store) => { try { return Boolean(store?.getItem(FINDS_KEY)); } catch { return true; } };
 
 /**
+ * Swaps each sighting's list of places for its `country`: a name, or '' for
+ * somewhere overseas we could not name. Only the ids of places go to
+ * iNaturalist, never who is asking. Names already known are not asked again.
+ * @returns {Promise<Object<string, string>>} place id -> country
+ */
+async function nameCountries(list, known = {}, fetcher) {
+  const names = { ...known, [AUSTRALIA]: 'Australia' };
+  const find = (ids) => names[(ids || []).find((id) => names[id])] ?? null;
+  const ask = [...new Set(list.filter((o) => o.places?.length && !find(o.places)).flatMap((o) => o.places))];
+  try {
+    for (let i = 0; i < ask.length; i += 200) {
+      const res = await fetcher(`https://api.inaturalist.org/v2/places/${ask.slice(i, i + 200).join(',')}?admin_level=0&fields=(name:!t,admin_level:!t)`);
+      if (!res.ok) break;
+      for (const p of (await res.json())?.results || []) if (p.admin_level === 0) names[p.id] = p.name;
+    }
+  } catch { /* no signal: said as overseas, and named next time */ }
+  for (const o of list) {
+    if (o.places?.length) o.country = find(o.places) ?? '';
+    delete o.places;
+  }
+  return names;
+}
+
+/**
  * Fetch the user's herp observations (up to 1000) unless the cache is fresh.
  * Resolves to the cache object { fetchedAt, observations } or null offline.
  */
@@ -197,7 +227,7 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
   const user = getInatUser(store);
   if (!user) return null;
   const cached = cachedInatLife(store);
-  if (!force && cached && hasFinds(store) && Date.now() - cached.fetchedAt < MAX_AGE_MS) return cached;
+  if (!force && cached && cached.v === LIFE_V && hasFinds(store) && Date.now() - cached.fetchedAt < MAX_AGE_MS) return cached;
   const keep = [];
   const finds = [];
   try {
@@ -210,7 +240,7 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
         const t = o.taxon;
         const f = slimFind(o);
         if (f) finds.push(f);
-        if (t) keep.push({ observed_on: o.observed_on, ...(o.sounds?.length && !o.photos?.length ? { sound: true, agreed: o.quality_grade === 'research' } : {}), taxon: { id: t.id, rank: t.rank, name: t.name, preferred_common_name: t.preferred_common_name, ancestor_ids: t.ancestor_ids, min_species_taxon_id: t.min_species_taxon_id } });
+        if (t) keep.push({ observed_on: o.observed_on, places: o.place_ids, ...(o.sounds?.length && !o.photos?.length ? { sound: true, agreed: o.quality_grade === 'research' } : {}), taxon: { id: t.id, rank: t.rank, name: t.name, preferred_common_name: t.preferred_common_name, ancestor_ids: t.ancestor_ids, min_species_taxon_id: t.min_species_taxon_id } });
       }
       if (results.length < 200) break;
     }
@@ -218,7 +248,8 @@ export async function refreshInatLife({ fetcher = fetch, store = globalThis.loca
     return cached;
   }
   if (getInatUser(store) !== user) return null; // username changed while loading
-  const out = { fetchedAt: Date.now(), user, observations: keep };
+  const countries = await nameCountries(keep, cached?.countries, fetcher);
+  const out = { v: LIFE_V, fetchedAt: Date.now(), user, countries, observations: keep };
   try { store?.setItem(KEY, JSON.stringify(out)); } catch { /* storage full: use in memory */ }
   try { store?.setItem(FINDS_KEY, JSON.stringify({ user, obs: finds })); } catch { /* full: no weather for finds */ }
   return out;

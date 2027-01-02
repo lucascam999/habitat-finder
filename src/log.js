@@ -9,7 +9,7 @@
 import { speciesLink } from './species-link.js';
 import { taxonMap } from './scoring/local.js';
 import {
-  ACTIVE_KEY, LOGS_KEY, heardAs, hoursBetween, logId, logsToCsv, nextHow, readStore,
+  ACTIVE_KEY, LOGS_KEY, canHear, heardAs, hoursBetween, logId, logsToCsv, nextHow, readStore,
   spotTargets, toGpx, toSchemaRecord, trackKm, weatherLine, writeStore
 } from './log-core.js';
 import {
@@ -18,6 +18,7 @@ import {
 } from './walk-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { biggestShifts } from './walk-species.js';
+import { photoUrl } from './species-photos.js';
 import { microExport, microOf, sinceSunset } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { walkRecorder } from './native.js';
@@ -26,7 +27,6 @@ import { canCheckFrogid, FROGID_ERRORS, frogidLine, getFrogidUser, lastFrogidChe
 import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
 import { conditionsChart } from './intel.js';
-import { recordCounts } from './forecast-fit.js';
 import { targetMark } from './marks.js';
 import { walkInputs } from './walk-conditions.js';
 import { fitNodes, nightFit } from './walk-fit.js';
@@ -194,10 +194,23 @@ export function renderLog(root, data, ctx = {}) {
 
   // The animal last tapped gets the quick microhabitat taps under it.
   let shown = null;
-  // Species tiles: tap cycles not found, heard, seen. Seen tiles get a count.
-  function findsGrid(spotId, finds, onChange, { stamp = false } = {}) {
-    const ids = spotTargets(spots.get(spotId)).map((t) => t.speciesId);
-    for (const id of Object.keys(finds)) if (!ids.includes(id)) ids.push(id);
+  /** Reptile and frog records near a spot, the most recorded first when lists are sorted by it. */
+  function recordsAt(spotId) {
+    const here = (data['local-records'] || []).find((r) => r.id === spotId);
+    // Its area has not loaded yet: how often each is recorded over every spot.
+    return here ? new Map(here.species.map((x) => [x.id, x.allTime])) : new Map(Object.entries(data.everySpot?.recordCounts ?? {}));
+  }
+  // The tiles keep their places while they are tapped: found first as the list was opened.
+  let tiles = { key: null, ids: [] };
+  // Species tiles: tap cycles not found, heard (frogs only), seen. Seen tiles get a count.
+  function findsGrid(spotId, finds, onChange, { stamp = false, part = null, key = spotId } = {}) {
+    if (tiles.key !== key) {
+      // What was found, then what is out at this time of day, then the most recorded here (Lucas, 2 Jan 2027).
+      const records = recordsAt(spotId);
+      const away = (id) => Number(part !== null && (species.get(id)?.group === 'dusk') !== (part === 'day'));
+      tiles = { key, ids: spotTargets(spots.get(spotId)).map((t) => t.speciesId).sort((a, b) => Number(Boolean(finds[b])) - Number(Boolean(finds[a])) || away(a) - away(b) || (records.get(b) ?? 0) - (records.get(a) ?? 0)) };
+    }
+    const ids = [...Object.keys(finds).filter((id) => !tiles.ids.includes(id)), ...tiles.ids];
     const grid = el('div', { class: 'lg-grid', role: 'group', 'aria-label': 'Species found' });
     for (const id of ids) {
       const f = finds[id];
@@ -206,9 +219,9 @@ export function renderLog(root, data, ctx = {}) {
         'aria-label': `${speciesName(id)}: ${f ? heardAs(f) : 'not found'}. Tap to change.`
       },
       el('span', { class: 'lg-sp-name' }, speciesName(id)),
-      el('span', { class: 'lg-sp-state' }, f ? `${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}${f.at ? ` ${clock(f.at)}` : ''}` : 'tap: heard, seen'));
+      el('span', { class: 'lg-sp-state' }, f ? `${heardAs(f)}${f.count > 1 ? ` x${f.count}` : ''}${f.at ? ` ${clock(f.at)}` : ''}` : canHear(species.get(id)) ? 'tap: heard, seen' : 'tap if seen'));
       tile.addEventListener('click', () => {
-        const how = nextHow(f?.how);
+        const how = nextHow(f?.how, canHear(species.get(id)));
         const pts = f?.pts || (stamp ? herePoint() : null);
         shown = how ? id : null;
         if (how) finds[id] = { ...(f?.tags ? { tags: f.tags } : {}), how, count: how === 'seen' ? 1 : undefined, ...(stamp || f?.at ? { at: f?.at || nowTime() } : {}), ...(pts ? { pts } : {}) };
@@ -224,7 +237,7 @@ export function renderLog(root, data, ctx = {}) {
       grid.append(cell);
       if (stamp && f && shown === id) {
         grid.append(el('div', { class: 'lg-micro', 'data-micro': id }, el('div', { class: 'meta' }, 'Optional: tap any that fit. Look, don\u2019t move anything.'),
-          tapChips(f.tags, (tags) => { if (Object.keys(tags).length) f.tags = tags; else delete f.tags; onChange(); })));
+          tapChips(f.tags, (tags) => { if (Object.keys(tags).length) f.tags = tags; else delete f.tags; onChange(); }, canHear(species.get(id)))));
       }
     }
     return grid;
@@ -506,7 +519,7 @@ export function renderLog(root, data, ctx = {}) {
     note.addEventListener('input', () => { walk.note = note.value; keep(); });
     return {
       keep,
-      finds: () => [findsGrid(walk.spotId, walk.finds, changed, { stamp: true }), addSpeciesField(walk.finds, changed, { stamp: true })],
+      finds: () => [findsGrid(walk.spotId, walk.finds, changed, { stamp: true, part: partNow(walk), key: `${walk.startedAt} ${partNow(walk)}` }), addSpeciesField(walk.finds, changed, { stamp: true })],
       extras: () => [
         el('div', { class: 'card tile' }, el('div', { class: 'label' }, 'Quick note'), note),
         el('div', { class: 'card tile' },
@@ -601,7 +614,7 @@ export function renderLog(root, data, ctx = {}) {
       tracker.available ? el('div', { class: 'card tile lg-gps' },
         el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'GPS track'), el('span', { class: 'meta', id: 'lg-gps-state' }, gpsText())), gpsBtn),
         walk.gps ? el('p', { class: 'meta' }, tracker.background || 'Keep this page open. Phones pause GPS when the screen locks.') : null) : null,
-      el('p', { class: 'meta lg-help' }, 'Tap a species when you find it: once for heard, twice for seen. Anything not tapped counts as a blank when you finish.'),
+      el('p', { class: 'meta lg-help' }, 'Tap a species when you find it. For a frog, once is heard and twice is seen. Anything not tapped counts as a blank when you finish.'),
       ...parts.finds(),
       ...parts.extras(),
       finish,
@@ -872,9 +885,9 @@ export function renderLog(root, data, ctx = {}) {
     if (!log.nightWx) return null;
     const listed = Object.keys((log.after?.own ?? log.after?.standard)?.species || {});
     const ids = [...listed, ...(spot?.zones || []).flatMap((z) => z.targets.map((t) => t.speciesId)), ...log.found.map((f) => f.speciesId)];
-    const fit = nightFit(ids, { groupOf: (id) => species.get(id)?.group, groupModels, wx: log.nightWx, found: new Map(log.found.map((f) => [f.speciesId, f.how])), targets: new Set(targets()) });
+    const fit = nightFit(ids, { groupOf: (id) => species.get(id)?.group, groupModels, wx: log.nightWx, found: new Map(log.found.map((f) => [f.speciesId, f.how])), targets: new Set(targets()), common: recordsAt(log.spotId) });
     if (!fit.rows.length) return null;
-    return fitNodes(fit, { name: speciesName, common: data.everySpot ? new Map(Object.entries(data.everySpot.recordCounts)) : recordCounts(data['local-records']), kind: (id) => species.get(id)?.taxon, mark: (id) => targetMark(id, targets()), chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
+    return fitNodes(fit, { name: speciesName, common: recordsAt(log.spotId), kind: (id) => species.get(id)?.taxon, mark: (id) => targetMark(id, targets()), chart: (id, wx) => conditionsChart(groupModels.get(species.get(id).group), species.get(id), wx, null, { title: 'This walk', place: '', past: true }) });
   }
   let peopleBox = null; // keeps a half-typed name through a redraw
   function peopleNode({ id, joined }) {
@@ -886,12 +899,36 @@ export function renderLog(root, data, ctx = {}) {
     }
     return peopleBox.node;
   }
+  /** The sun is up, or not, where a walk in progress is. */
+  const partNow = (walk) => { const loc = spots.get(walk.spotId)?.location || walk.place; return !loc ? null : (sinceSunset(nowTime(), loc.lat, loc.lng) ?? -1) < 0 ? 'day' : 'night'; };
   // Both ends before sunset. sinceSunset() is null or below 0 while the sun is up.
   const byDay = (log, loc) => Boolean(loc && log.startedAt && log.endedAt && [log.startedAt, log.endedAt].every((t) => (sinceSunset(t, loc.lat, loc.lng) ?? -1) < 0));
   // Worked out for the hours he was out: done again when those change.
   const NEW_TIMES = { weather: undefined, nightWx: undefined, weatherAt: undefined, hourly: undefined, after: undefined };
   const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;
+  let removed = null; // the find just taken off a walk, until the next one or another walk: { walk, name, undo }
+  function removeFind(walkId, speciesId) {
+    const { found } = getLog(walkId);
+    const i = found.findIndex((f) => f.speciesId === speciesId);
+    if (i < 0) return;
+    const f = found[i];
+    const shown = () => { flashMsg = null; draw(); refreshReview(walkId); };
+    if (!patchWalk(walkId, { found: found.filter((x) => x !== f) })) { draw({ top: true }); return; }
+    // Its iNaturalist sightings stay off the next time he updates. Nothing changes on iNaturalist.
+    const was = readPicks(storage);
+    if (f.inat) setPick(f.inat, 'remove', storage);
+    removed = { walk: walkId, name: speciesName(speciesId), undo: () => {
+      const now = getLog(walkId)?.found;
+      removed = null;
+      if (now && !now.some((x) => x.speciesId === speciesId)) {
+        if (!patchWalk(walkId, { found: [...now.slice(0, i), f, ...now.slice(i)] })) { draw({ top: true }); return; }
+        for (const id of f.inat || []) setPick(id, was[id], storage);
+      }
+      shown();
+    } };
+    shown();
+  }
   function reviewView(log) {
     const spot = spots.get(log.spotId) || null;
     const route = spot ? ctx.lines?.whole(spot.id) ?? null : null;
@@ -903,7 +940,6 @@ export function renderLog(root, data, ctx = {}) {
         title: whereName(log), when: longDate(log.date), weatherText: log.weatherNote || weatherLine(log.weather),
         onBack: leaveReview,
         onEdit: () => { editing = getLog(log.id); view = 'past'; flashMsg = null; draw({ top: true }); },
-        onNote: (text) => { patchWalk(log.id, { lessons: text || undefined }); },
         onTimes: (start, end) => {
           const t = walkTimes(log.date, start, end);
           if (t.error) return t.error;
@@ -932,12 +968,16 @@ export function renderLog(root, data, ctx = {}) {
           });
         },
         joined: log.joined || null,
+        removed: removed?.walk === log.id ? removed : null,
+        // His own photo of it from this walk, then the app's.
+        photoOf: (id) => { const ids = new Set(log.found.find((f) => f.speciesId === id)?.inat || []); const own = ids.size ? cachedWalkObs(storage)?.obs.find((x) => ids.has(x.id) && x.photo) : null; const p = own ? null : (data['species-photos'] || []).find((r) => r.id === id)?.photos[0]; return own?.photo ?? (p ? photoUrl(p, 'small') : null); },
+        onRemoveFind: (id) => removeFind(log.id, id),
         photos: photoStrip(log.id),
         remove: removeButton(log),
         day: byDay(log, spot?.location || log.place),
         asking: { open: asking, onOpen: (yes) => { asking = yes; }, onChange: (conditions) => patchWalk(log.id, { conditions }) },
         people: ctx.sharing ? peopleNode(log) : null,
-        loc: spot?.location || log.place || null, openFinds,
+        loc: spot?.location || log.place || null, openFinds, records: recordsAt(log.spotId),
         onAt: (id, time) => {
           const day = Number(time.slice(0, 2)) < 5 ? addDays(log.date, 1) : log.date;
           patchWalk(log.id, { found: log.found.map((f) => (f.speciesId === id ? { ...f, at: time ? localIso(day, time) : undefined } : f)) });
@@ -1059,7 +1099,10 @@ export function renderLog(root, data, ctx = {}) {
     const pendingNote = el('span', { class: 'meta' }, 'None');
     const pastPhotos = photoButton((files) => { pending = pending.concat(files); pendingNote.textContent = `${pending.length} photo${pending.length === 1 ? '' : 's'} ready`; });
     const gridBox = el('div');
-    const redraw = () => gridBox.replaceChildren(spots.has(spotSel.value) ? findsGrid(spotSel.value, state.finds, redraw) : findsGrid(null, state.finds, redraw), addSpeciesField(state.finds, redraw));
+    // A list of its own each time the page is opened, so what is found by then comes first.
+    const opened = Date.now();
+    const part = existing?.startedAt ? (byDay(existing, spots.get(existing.spotId)?.location || existing.place) ? 'day' : 'night') : null;
+    const redraw = () => gridBox.replaceChildren(findsGrid(spots.has(spotSel.value) ? spotSel.value : null, state.finds, redraw, { part, key: `${opened} ${spotSel.value}` }), addSpeciesField(state.finds, redraw));
     let was = spotSel.value;
     spotSel.onChange(() => { if (spotSel.value === was) return; if (!existing && was) state.finds = {}; was = spotSel.value; showPlace(); redraw(); });
     showPlace();
@@ -1104,12 +1147,12 @@ export function renderLog(root, data, ctx = {}) {
     const field = (label, input) => el('label', { class: 'lg-field' }, el('span', { class: 'label' }, label), input);
     return [
       el('h2', {}, existing ? 'Edit walk' : 'Add a past walk'),
-      existing ? el('p', { class: 'meta lg-help' }, 'Tap a species to switch between heard, seen and not found.') : null,
+      existing ? el('p', { class: 'meta lg-help' }, 'Tap a species to add it or take it off. Frogs can be heard or seen.') : null,
       el('div', { class: 'card tile' }, el('div', { class: 'lg-field' }, el('span', { class: 'label' }, 'Where'), spotSel.node), placeBox, el('div', { class: 'lg-row2' }, field('Date', date), field('Method', method)),
         el('div', { class: 'lg-row3' }, field('Start', start), field('Finish', end), field('Hours', hours)),
         el('p', { class: 'meta' }, 'Times are optional, but they give you the exact weather and a better review. Past midnight is fine: keep the date you set out.')),
       el('div', { class: 'label lg-sec' }, 'What did you find?'),
-      existing ? null : el('p', { class: 'meta lg-help' }, 'Tap once for heard, twice for seen. Untapped targets are saved as blanks.'),
+      existing ? null : el('p', { class: 'meta lg-help' }, 'Tap a species you found. For a frog, once is heard and twice is seen. Untapped targets are saved as blanks.'),
       gridBox,
       el('div', { class: 'card tile' }, field('Other animals', other), field('Notes', notes),
         el('div', { class: 'lg-gps-row' }, el('div', {}, el('div', { class: 'label' }, 'Photos'), pendingNote), pastPhotos)),
@@ -1294,7 +1337,7 @@ export function renderLog(root, data, ctx = {}) {
     let parts;
     // Even if the list of spots did not load (no signal): a running walk must never look gone,
     // or starting another would write over it.
-    yearCard.hidden = Boolean(walk) || !yearsWith(yearFrom()).length;
+    yearCard.hidden = Boolean(walk) || view === 'review' || !yearsWith(yearFrom()).length;
     if (walk) parts = liveView(walk);
     else {
       stopTimer();
