@@ -1,0 +1,65 @@
+name: Weather check
+
+# Every day: are the forecasts the app averages still the best there are?
+# Collects real readings from about 560 Australian weather stations, lays the
+# app's forecast and eight others over them, and writes what it found to the
+# `weather-check` branch (scripts/weather-check/, no AI and no secrets). No
+# commit to main, no deploy, nothing shown in the app, and nothing in the app
+# is changed by it. When another mix does better, or a forecast has stopped
+# coming, it opens one issue, which GitHub emails to the owner.
+
+on:
+  schedule:
+    # Once Australia's evening is over. The second look does nothing when the first one worked.
+    - cron: '47 15,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: weather-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PUB: ${{ github.workspace }}/../weather-check
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install --quiet numpy omfiles fsspec s3fs
+      - name: What was found so far
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Only a branch that isn't there yet starts empty: a failed read must stop here.
+          found="$(git ls-remote --heads "$url" weather-check)"
+          if [ -n "$found" ]; then
+            git clone -q --depth 1 --branch weather-check "$url" "$PUB"
+          else
+            git init -q -b weather-check "$PUB" && git -C "$PUB" remote add origin "$url"
+          fi
+          git -C "$PUB" config user.name "habitat-finder-weather"
+          git -C "$PUB" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Collect the day's real readings
+        run: python3 scripts/weather-check/readings.py "$RUNNER_TEMP/readings"
+      - name: Lay the forecasts over them
+        run: python3 scripts/weather-check/score.py "$RUNNER_TEMP/readings" "$PUB"
+      - name: Write the report
+        run: |
+          python3 scripts/weather-check/report.py "$PUB" --issue "$RUNNER_TEMP/issue.md"
+          [ ! -f "$PUB/README.md" ] || cat "$PUB/README.md" >> "$GITHUB_STEP_SUMMARY"
+          cd "$PUB" && git add -A
+          git diff --cached --quiet || { git commit -qm "Weather check $(date -u +%Y-%m-%d)" && git push -q origin weather-check; }
+      - name: Say so once if something needs a look
+        run: |
+          [ -f "$RUNNER_TEMP/issue.md" ] || exit 0
+          title='Weather check: something to look at'
+          open="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq length)"
+          [ "$open" != 0 ] || gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/issue.md"

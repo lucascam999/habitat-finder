@@ -2,7 +2,7 @@ name: Shared forecast
 
 # One forecast for every phone and the great-night alert
 # (scripts/forecast-feed.mjs). Checks twice an hour, because GitHub skips some:
-# when a new run of any of the three forecasts it averages is out, every
+# when a new run of any of the three main forecasts it averages is out, every
 # spot's weather is read from Open-Meteo's public data files, which have no daily
 # limit (scripts/forecast/open_data.py). The storm check still asks its web
 # service, a call for each 10 km square, as often as its free limit allows (10,000

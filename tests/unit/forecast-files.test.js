@@ -54,6 +54,22 @@ test('several forecasts are averaged, with gusts brought back up and cool days w
   assert.equal(noon.hourly.temperature_2m[0], 21.5);
 });
 
+test('the forecasts made by AI join the temperature at night only', () => {
+  const ai = (hour, given = '[[26.0] * n]') => py(`${RAW}show(blend([series(main, 100, 100), series(other, 100, 100)], [${hour}] * n, math.inf, ${given}))`);
+  const a = ai('21.0');
+  assert.equal(a.hourly.temperature_2m[0], 22.7); // 20, 22 and 26
+  assert.equal(a.hourly.relative_humidity_2m[0], 63);
+  assert.equal(a.daily.temperature_2m_min[0], 21.7); // still 1 under the hourly readings
+  assert.equal(ai('3.0').hourly.temperature_2m[0], 22.7);
+  assert.equal(ai('12.0').hourly.temperature_2m[0], 21.5);
+  assert.equal(ai('21.0', '[[math.nan] * n]').hourly.temperature_2m[0], 21); // stopped coming: the rest decide
+});
+
+test('a forecast in steps of several hours is drawn straight between them', () => {
+  assert.deepEqual(py('print(json.dumps(hourly([10.0, 13.0, 19.0], 3, 2, 5)))'), [12, 13, 15, 17, 19]);
+  assert.equal(py('print(json.dumps(math.isnan(hourly([10.0], 3, 1, 1)[0])))'), true);
+});
+
 test('hours another forecast does not reach, and gusts ECMWF gives for 3 hours at once', () => {
   const a = py(`${RAW}other = {k: xs[:24] + [math.nan] * 24 for k, xs in other.items()}\nshow(blend([series(main, 100, 100), series(other, 100, 100)], night, 9))`);
   assert.equal(a.hourly.temperature_2m[30], 20);
