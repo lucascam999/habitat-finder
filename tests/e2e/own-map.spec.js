@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test, expect } from '@playwright/test';
 import { routeFakeForecast } from './fake-forecast.js';
 import { madeUpMap } from './made-up-map.js';
+import { pickWhere } from './pick-where.js';
 
 // Our own background map, with made-up tiles: the repo holds an empty list.
 let dir;
@@ -507,5 +508,58 @@ test('own map: no sheet far larger than the screen, a new square never lays the 
   await page.getByRole('tab', { name: 'Map' }).click();
   await expect.poll(() => page.evaluate(() => window.__drawn)).toBeGreaterThan(0);
   expect(await page.evaluate(() => { const [c, v] = ['.leaflet-own-ground-pane canvas', '#map'].map((q) => document.querySelector(q).getBoundingClientRect()); return c.x <= v.x && c.y <= v.y && c.right >= v.right && c.bottom >= v.bottom; })).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('own map: drawn and kept in place on the live walk and the route drawer, which open over the Me tab', async ({ page, context }) => {
+  test.slow();
+  // Both were taken for another screen over the map, so it stayed a black box or was left behind (Lucas, 2 Jan 2027).
+  await page.route(/src\/backup-config\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: "export const BACKUP = { projectId: '', apiKey: '' };" }));
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -33.72, longitude: 151.15, accuracy: 6 });
+  await page.addInitScript(() => {
+    const date = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    if (!localStorage.getItem('hf.walkLogs.v1')) localStorage.setItem('hf.walkLogs.v1', JSON.stringify([{ id: `${date}-test-gully-walk`, date, spotId: 'test-gully-walk', hours: 2, method: 'walk', drawn: [{ mode: 'walk', path: [[-33.72, 151.15], [-33.722, 151.152]] }], found: [], targets: [], modelVersion: 'pending', source: 'x' }]));
+  });
+  const { box, errors } = await openMap(page);
+  /** The ground fills the whole screen, painted, and sits where the map is. */
+  const right = async () => {
+    await expect(box).toHaveAttribute('data-own-map-whole', 'true');
+    await expect.poll(() => page.evaluate(() => {
+      const c = document.querySelector('.leaflet-own-ground-pane canvas');
+      const [a, v] = [c, document.querySelector('#map')].map((e) => e.getBoundingClientRect());
+      const over = a.x <= v.x + 1 && a.y <= v.y + 1 && a.right >= v.right - 1 && a.bottom >= v.bottom - 1;
+      const [r, g, b] = c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data;
+      return { over, size: Math.abs(a.width - c.clientWidth) < 1, black: !(r || g || b) };
+    })).toEqual({ over: true, size: true, black: false });
+  };
+  const about = async () => {
+    await right();
+    const at = await box.boundingBox();
+    for (const [dx, dy] of [[-150, 90], [170, -120], [-120, -130]]) {
+      await page.mouse.move(at.width / 2, 300);
+      await page.mouse.down();
+      await page.mouse.move(at.width / 2 + dx, 300 + dy, { steps: 6 });
+      await page.mouse.up();
+    }
+    await right();
+    for (const by of [-2, 3]) { await page.evaluate((n) => { const { map } = window.__hfMap; map.setZoom(map.getZoom() + n); }, by); await right(); }
+  };
+  await page.getByRole('tab', { name: 'Me' }).click();
+  await page.locator('[data-me-pane="walks"]').click();
+  await page.locator('[data-review$="-test-gully-walk"]').first().click();
+  await page.locator('[data-rv-draw]').click();
+  await expect(page.locator('.wk-panel')).toBeVisible();
+  await about();
+  await page.locator('[data-wk-close]').click();
+  await page.locator('.sd-back').first().click();
+  await pickWhere(page, 'test-gully-walk');
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await expect(page.locator('[data-wk-find]')).toBeVisible();
+  await about();
+  // Opened afresh straight into the walk, as after a locked phone: the map was never on the screen before.
+  await page.reload();
+  await expect(page.locator('[data-wk-find]')).toBeVisible();
+  await about();
   expect(errors).toEqual([]);
 });
