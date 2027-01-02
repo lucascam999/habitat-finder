@@ -1,0 +1,42 @@
+{
+    "spotId": "tank-trail",
+    "options": [
+      {
+        "id": "track",
+        "label": "Tank Trail",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through heath and swampy ground and creeks, then back the same way.",
+        "waypoints": [
+          [
+            152.789801,
+            -31.721558
+          ],
+          [
+            152.789995,
+            -31.721771
+          ],
+          [
+            152.790646,
+            -31.721771
+          ],
+          [
+            152.79112,
+            -31.722024
+          ],
+          [
+            152.792422,
+            -31.721386
+          ],
+          [
+            152.793109,
+            -31.721308
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Crowdy Bay National Park on the NSW land ownership map."
+      }
+    ],
+    "noBestHabitat": true
+  }

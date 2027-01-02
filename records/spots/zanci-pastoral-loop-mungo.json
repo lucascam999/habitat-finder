@@ -19,7 +19,7 @@
     "roadIn": {
       "level": "unsealed",
       "normalCar": "not-confirmed",
-      "dirtKm": 92,
+      "dirtKm": 93,
       "source": {
         "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
         "title": "NSW Government road map: road surface",
@@ -150,8 +150,8 @@
     }
   ],
   "difficulty": {
-    "level": "moderate",
-    "distanceKm": 5.3,
+    "level": "easy",
+    "distanceKm": 2.8,
     "ascentM": 0,
     "surface": "Bush track"
   },
@@ -191,5 +191,16 @@
         "checked": "2027-01-01"
       }
     ]
-  }
+  },
+  "cautions": [
+    {
+      "kind": "traffic",
+      "where": "About 130 m is along Lake Mungo Scenic Drive, the park's tourist road. Walk well off the edge, facing the cars, with a light on.",
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map",
+        "checked": "2027-01-01"
+      }
+    }
+  ]
 }

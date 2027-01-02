@@ -1,0 +1,34 @@
+{
+    "spotId": "slant-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Slant Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through mallee, then back the same way.",
+        "waypoints": [
+          [
+            146.536773,
+            -33.629142
+          ],
+          [
+            146.54031,
+            -33.635222
+          ],
+          [
+            146.544591,
+            -33.635695
+          ],
+          [
+            146.545052,
+            -33.635896
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Gubbata Nature Reserve on the NSW land ownership map."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -1,0 +1,46 @@
+{
+    "spotId": "long-point-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Long Point Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.185449,
+            -33.079792
+          ],
+          [
+            149.185035,
+            -33.079286
+          ],
+          [
+            149.184705,
+            -33.078927
+          ],
+          [
+            149.184214,
+            -33.078247
+          ],
+          [
+            149.183748,
+            -33.077711
+          ],
+          [
+            149.183435,
+            -33.077088
+          ],
+          [
+            149.183257,
+            -33.076524
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Mullions Range State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

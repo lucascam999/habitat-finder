@@ -1,0 +1,46 @@
+{
+    "spotId": "westport-rd-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Westport Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.681089,
+            -30.590618
+          ],
+          [
+            149.681872,
+            -30.591321
+          ],
+          [
+            149.683148,
+            -30.592723
+          ],
+          [
+            149.684139,
+            -30.593821
+          ],
+          [
+            149.68712,
+            -30.597141
+          ],
+          [
+            149.689789,
+            -30.60006
+          ],
+          [
+            149.690843,
+            -30.601197
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bibblewindi State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

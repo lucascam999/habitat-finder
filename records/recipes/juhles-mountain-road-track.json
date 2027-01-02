@@ -1,0 +1,38 @@
+{
+    "spotId": "juhles-mountain-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Juhles Mountain Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.608033,
+            -31.728798
+          ],
+          [
+            152.608852,
+            -31.728368
+          ],
+          [
+            152.609413,
+            -31.728054
+          ],
+          [
+            152.608704,
+            -31.727925
+          ],
+          [
+            152.606179,
+            -31.727502
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Lansdowne State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

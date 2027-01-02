@@ -1,0 +1,46 @@
+{
+    "spotId": "murrah-river-forest-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Murrah River Forest Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.029395,
+            -36.501074
+          ],
+          [
+            150.029613,
+            -36.499648
+          ],
+          [
+            150.029251,
+            -36.498437
+          ],
+          [
+            150.029197,
+            -36.496967
+          ],
+          [
+            150.030345,
+            -36.495965
+          ],
+          [
+            150.031923,
+            -36.496634
+          ],
+          [
+            150.033375,
+            -36.495981
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "Part of it is other land managed by National Parks on the NSW land ownership map."
+      }
+    ],
+    "noBestHabitat": true
+  }

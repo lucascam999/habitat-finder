@@ -1,0 +1,42 @@
+{
+    "spotId": "reserve-road",
+    "options": [
+      {
+        "id": "track",
+        "label": "Reserve Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through open grassy woodland, then back the same way.",
+        "waypoints": [
+          [
+            149.152689,
+            -37.161381
+          ],
+          [
+            149.152534,
+            -37.161982
+          ],
+          [
+            149.152125,
+            -37.162464
+          ],
+          [
+            149.15118,
+            -37.16354
+          ],
+          [
+            149.150864,
+            -37.163948
+          ],
+          [
+            149.150419,
+            -37.164537
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bondi State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

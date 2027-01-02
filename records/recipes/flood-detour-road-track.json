@@ -1,0 +1,46 @@
+{
+    "spotId": "flood-detour-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Flood Detour Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and open grassy woodland, then back the same way.",
+        "waypoints": [
+          [
+            151.787129,
+            -31.790864
+          ],
+          [
+            151.785899,
+            -31.790339
+          ],
+          [
+            151.785589,
+            -31.788987
+          ],
+          [
+            151.784208,
+            -31.788958
+          ],
+          [
+            151.782777,
+            -31.788656
+          ],
+          [
+            151.781229,
+            -31.788086
+          ],
+          [
+            151.779718,
+            -31.788355
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Woko National Park on the NSW land ownership map."
+      }
+    ],
+    "noBestHabitat": true
+  }

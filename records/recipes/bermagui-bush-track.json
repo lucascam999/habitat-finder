@@ -1,0 +1,46 @@
+{
+    "spotId": "bermagui-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Scenic Forest Drive",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.054837,
+            -36.395627
+          ],
+          [
+            150.05472,
+            -36.395203
+          ],
+          [
+            150.053997,
+            -36.394875
+          ],
+          [
+            150.053529,
+            -36.394484
+          ],
+          [
+            150.053156,
+            -36.394033
+          ],
+          [
+            150.052823,
+            -36.393409
+          ],
+          [
+            150.052675,
+            -36.392881
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bermagui State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

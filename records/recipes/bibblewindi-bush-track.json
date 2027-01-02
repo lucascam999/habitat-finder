@@ -1,0 +1,30 @@
+{
+    "spotId": "bibblewindi-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Little Tighe's Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            149.646039,
+            -30.661799
+          ],
+          [
+            149.644433,
+            -30.663193
+          ],
+          [
+            149.640069,
+            -30.667723
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bibblewindi State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

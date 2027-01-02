@@ -1,0 +1,42 @@
+{
+    "spotId": "kianga-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Kianga Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            150.109501,
+            -36.189172
+          ],
+          [
+            150.109412,
+            -36.189912
+          ],
+          [
+            150.109291,
+            -36.190878
+          ],
+          [
+            150.109237,
+            -36.191544
+          ],
+          [
+            150.109224,
+            -36.191869
+          ],
+          [
+            150.108921,
+            -36.192685
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bodalla State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

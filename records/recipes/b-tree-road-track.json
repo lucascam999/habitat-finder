@@ -1,0 +1,46 @@
+{
+    "spotId": "b-tree-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off B Tree Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.253924,
+            -32.235931
+          ],
+          [
+            152.25454,
+            -32.236292
+          ],
+          [
+            152.255365,
+            -32.236702
+          ],
+          [
+            152.256031,
+            -32.237004
+          ],
+          [
+            152.256899,
+            -32.237289
+          ],
+          [
+            152.257577,
+            -32.237392
+          ],
+          [
+            152.258455,
+            -32.237585
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Wang Wauk State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }
