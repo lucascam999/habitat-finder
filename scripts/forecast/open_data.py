@@ -9,7 +9,9 @@ the UK Met Office (10 km). Together they came closer to Australian weather
 stations than ECMWF alone: docs/research/forecast-check.md, which also holds
 where each number in blend() comes from. Each is read as the web service reads
 it: same grid square, same height correction, same rounding. ECMWF must be
-there; without one of the others the average is of the rest.
+there; without one of the others the average is of the rest. At night two
+forecasts made by AI, from Germany (AICON) and Europe (AIFS), join the average
+for the temperature: that brought evenings about 6% closer (2 Jan 2027).
 
   python3 -I scripts/forecast/open_data.py <places.json> <out.json> [--unless <run>] [--past <days>]
 
@@ -44,6 +46,12 @@ VARIABLES = {
     ICON: ['temperature_2m', 'relative_humidity_2m', 'precipitation', 'wind_gusts_10m'],
     UK: ['temperature_2m', 'relative_humidity_2m', 'precipitation', 'wind_speed_10m', 'wind_gusts_10m'],
 }
+# Forecasts made by AI, in steps of 3 and 6 hours. Closer at night on every lead and in both halves of the
+# test, further out by day, so they only join for the temperature at night (docs/research/forecast-check.md).
+AICON, AIFS = 'dwd_aicon_global_native', 'ecmwf_aifs025_single'
+NIGHT_MODELS = [AICON, AIFS]
+AIFS_GRID = (-90, 0.25, -180, 0.25)
+NIGHT_SUN_HOURS = (17.5, 5.5)  # from, to, by the sun
 # The average runs cool by day in every season tested. Nights change with the season, so they are left alone.
 DAY_COOL = 0.5
 DAY_SUN_HOURS = (7, 16)  # by the sun, so the same everywhere
@@ -137,13 +145,25 @@ def series(raw, ground, elevation):
     return out
 
 
-def blend(parts, sun_hours, main_gusts=math.inf):
+def hourly(values, step, skip, hours):
+    """A forecast in steps of several hours, drawn straight from one step to the next. skip: hours before the first wanted."""
+    out = []
+    for i in range(skip, skip + hours):
+        at, past = divmod(i, step)
+        a = values[at] if at < len(values) else math.nan
+        b = values[at + 1] if at + 1 < len(values) else math.nan
+        out.append(a if past == 0 else a + (b - a) * past / step)
+    return out
+
+
+def blend(parts, sun_hours, main_gusts=math.inf, night=()):
     """
     The forecasts of one spot made into one. parts: series(), the main one first.
     sun_hours: the hour by the sun, 0 to 24, of each hour. ICON's wind is left out
     (it reads well under the stations), so VARIABLES does not fetch it.
     main_gusts: hours the main forecast's gusts are for one hour each. After
     those they are the strongest in 3 or 6 hours, far too gusty, so the others decide.
+    night: hourly temperatures of the forecasts that only join at night.
     """
     main = parts[0]
     pick = lambda name: [mean(hour) for hour in zip(*(p[name] for p in parts if name in p))]
@@ -155,8 +175,11 @@ def blend(parts, sun_hours, main_gusts=math.inf):
             return main['gust'][i]
         return GUST_SCALE * mean(others if i > main_gusts else [main['gust'][i], *others])
 
+    dark = lambda h: h >= NIGHT_SUN_HOURS[0] or h < NIGHT_SUN_HOURS[1]
+    temps = [mean([p['temp'][i] for p in parts] + ([n[i] for n in night] if dark(h) else [])) for i, h in enumerate(sun_hours)]
+
     return {
-        'temp': [t + warmer(h) for t, h in zip(pick('temp'), sun_hours)],
+        'temp': [t + warmer(h) for t, h in zip(temps, sun_hours)],
         'humid': pick('humid'), 'rain': pick('rain'), 'wind': pick('wind'),
         'gust': [gust(i) for i in range(len(main['gust']))],
         # Hourly readings miss the very lowest: how far below them the main forecast's own lowest goes.
@@ -241,7 +264,7 @@ def main(places_file, out_file, unless=None, past_days=PAST_DAYS):
     started = time.time()
     now = datetime.now(timezone.utc)
     infos = {MAIN: meta(MAIN)}
-    for model in MODELS[1:]:
+    for model in MODELS[1:] + NIGHT_MODELS:
         try:
             info = meta(model)
         except Exception as err:
@@ -276,13 +299,17 @@ def main(places_file, out_file, unless=None, past_days=PAST_DAYS):
 
     def squares(model):
         """Every spot's grid point in a model, and how high the ground is there."""
-        ground = whole(f'{BUCKET}/{model}/static/HSURF.om')
+        # AICON is on ICON's own grid, and only ICON's folder has its map.
+        home = ICON if model == AICON else model
+        ground = whole(f'{BUCKET}/{home}/static/HSURF.om')
         if model == MAIN:
             around = squares_around
         elif model == UK:
             around = lambda lat, lng: on_grid(UK_GRID, 2560, lat, lng)
+        elif model == AIFS:
+            around = lambda lat, lng: on_grid(AIFS_GRID, 1440, lat, lng)
         else:
-            points = whole(f'{BUCKET}/{model}/static/coordinates.om')
+            points = whole(f'{BUCKET}/{home}/static/coordinates.om')
             here = np.flatnonzero((points['lat'] > -48) & (points['lat'] < -8) & (points['lon'] > 95) & (points['lon'] < 170))
             lats, lngs = points['lat'][here], points['lon'][here]
             around = lambda lat, lng: [(int(here[i]), km) for i, km in nearest(lats, lngs, lat, lng)]
@@ -332,21 +359,53 @@ def main(places_file, out_file, unless=None, past_days=PAST_DAYS):
             out[i] = {v: xs[1:] if v == LOWEST else xs[:-1] for v, xs in raw.items()}
         return out, len(jobs)
 
+    def read_night(model, square, pool):
+        """The hourly temperature of a forecast that comes in steps of several hours."""
+        step, size = infos[model]['temporal_resolution_seconds'] // 3600, infos[model]['chunk_time_length']
+        a, z = start // step, (start + hours) // step + 2
+        files = {}
+        for c in range(a // size, (z - 1) // size + 1):
+            try:
+                files[c] = reader(f'{BUCKET}/{model}/temperature_2m/chunk_{c}.om')
+            except FileNotFoundError:
+                files[c] = None
+
+        def fetch(i):
+            got = []
+            for c, r in files.items():
+                t0, t1 = max(a, c * size) - c * size, min(z, (c + 1) * size) - c * size
+                if r is None:
+                    got += [math.nan] * (t1 - t0)
+                    continue
+                y, x = divmod(i, r.shape[1])
+                for attempt in range(4):
+                    try:
+                        got += np.asarray(r[y:y + 1, x:x + 1, t0:t1]).ravel().astype(float).tolist()
+                        break
+                    except Exception:
+                        if attempt == 3:
+                            raise
+                        time.sleep(2 ** attempt)
+            return i, hourly(got, step, start - a * step, hours)
+
+        jobs = set(square.values())
+        return dict(pool.map(fetch, jobs)), len(jobs) * len(files)
+
     reads = 0
-    models = {}
+    models, nights = {}, {}
     with ThreadPoolExecutor(64) as pool:
         unknown = [k for k, e in places.items() if e is None]
         places.update(zip(unknown, pool.map(dem, unknown)))
         for model in infos:
             try:
                 square, ground = squares(model)
-                raw, n = read(model, square, pool)
+                raw, n = (read_night if model in NIGHT_MODELS else read)(model, square, pool)
             except Exception as err:
                 if model == MAIN:
                     raise
                 print(f'::warning::{model} could not be read ({err}): averaging without it')
                 continue
-            models[model] = (square, ground, raw)
+            (nights if model in NIGHT_MODELS else models)[model] = (square, ground, raw)
             reads += n
     if started_at(meta(MAIN)) != started_at(infos[MAIN]):
         raise SystemExit('a new model run arrived while reading: try again next time')
@@ -360,9 +419,11 @@ def main(places_file, out_file, unless=None, past_days=PAST_DAYS):
             raise SystemExit(f'{k}: hours missing in {", ".join(gaps)}')
         sun = [(start + i + float(k.split(',')[1]) / 15) % 24 for i in range(hours)]
         parts = [series(raw[square[k]], ground[k], e) for square, ground, raw in models.values()]
-        out[k] = answer(blend(parts, sun, main_gusts), raw[square[k]]['cloud_cover'], e, labels, offset)
+        lift = lambda height: (height - e) * LAPSE if height > SEA else 0
+        night = [[t + lift(ground[k]) for t in raw[square[k]]] for square, ground, raw in nights.values()]
+        out[k] = answer(blend(parts, sun, main_gusts, night), raw[square[k]]['cloud_cover'], e, labels, offset)
     json.dump({'run': run, 'models': len(models), 'places': out}, open(out_file, 'w'), separators=(',', ':'))
-    print(f'{len(out)} spots from {len(models)} forecasts ({run}), {reads} reads, {time.time() - started:.0f} s')
+    print(f'{len(out)} spots from {len(models)} forecasts and {len(nights)} at night ({run}), {reads} reads, {time.time() - started:.0f} s')
 
 
 if __name__ == '__main__':
