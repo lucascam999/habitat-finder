@@ -15,8 +15,9 @@ const KEEP = ['tempWindow', 'rain72', 'rain24', 'rhWindow', 'windMax', 'gustMax'
 const short = (got) => [got.night, got.dusk].some((w) => w && !('moonlight' in w));
 const slim = (w) => (w ? Object.fromEntries(KEEP.map((k) => [k, w[k] ?? null])) : null);
 const THREE = ['ecmwf_ifs', 'icon_seamless', 'ukmo_seamless']; // as the storm check asks for them (scoring/storms.js)
+const NIGHT = ['dwd_aicon_global_native', 'ecmwf_aifs025_single']; // two AI forecasts, for the temperature at night only
 
-/** The three forecasts for a walk up to 80 days back, from pastWeatherUrl()'s address; null for an older one. */
+/** The three forecasts, and the two for the night, for a walk up to 80 days back, from pastWeatherUrl()'s address; null for an older one. */
 export function threeUrl(url, date) {
   const u = new URL(url);
   if (u.hostname.startsWith('archive')) return null;
@@ -24,7 +25,7 @@ export function threeUrl(url, date) {
   u.searchParams.delete('forecast_days');
   u.searchParams.set('start_date', addDays(date, -10));
   u.searchParams.set('end_date', addDays(date, 1));
-  u.searchParams.set('models', THREE.join(','));
+  u.searchParams.set('models', [...THREE, ...NIGHT].join(','));
   return u.href;
 }
 
@@ -32,7 +33,8 @@ export function threeUrl(url, date) {
  * Three forecasts in one answer made into one, the way the shared forecast is
  * (blend() in scripts/forecast/open_data.py; the reasons are in
  * docs/research/forecast-check.md): the average, half a degree warmer by day,
- * wind without ICON, gusts times 1.15, cloud from ECMWF. Null with fewer than two.
+ * wind without ICON, gusts times 1.15, cloud from ECMWF, and the two AI forecasts
+ * in the temperature average at night, when they are there. Null with fewer than two.
  */
 export function joinThree(om, lng) {
   const has = THREE.filter((m) => om?.hourly?.[`temperature_2m_${m}`]?.some((v) => typeof v === 'number'));
@@ -41,7 +43,9 @@ export function joinThree(om, lng) {
   const of = (set, key, models = has) => om[set].time.map((_, i) => mean(models.map((m) => om[set][`${key}_${m}`]?.[i])));
   const round = (xs, dp = 1) => xs.map((x) => (x === null ? null : Math.round(x * 10 ** dp) / 10 ** dp));
   const sun = (t) => (((Number(t.slice(11, 13)) - (om.utc_offset_seconds ?? 0) / 3600 + lng / 15) % 24) + 24) % 24;
-  const warm = of('hourly', 'temperature_2m').map((x, i) => { const h = sun(om.hourly.time[i]); return x === null ? null : x + (h >= 7 && h <= 16 ? 0.5 : 0); });
+  const byDay = of('hourly', 'temperature_2m');
+  const byNight = of('hourly', 'temperature_2m', [...has, ...NIGHT]);
+  const warm = om.hourly.time.map((t, i) => { const h = sun(t); return byDay[i] === null ? null : h >= 17.5 || h < 5.5 ? byNight[i] : byDay[i] + (h >= 7 && h <= 16 ? 0.5 : 0); });
   const main = [THREE[0]];
   return {
     ...om,

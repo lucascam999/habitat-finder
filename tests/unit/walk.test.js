@@ -413,5 +413,11 @@ test('a walk further back is read from three forecasts, joined the way the share
   assert.deepEqual(got.hourly.temperature_2m, [21.5, 15]); // half a degree warmer by day only
   assert.deepEqual([got.hourly.wind_speed_10m, got.hourly.wind_gusts_10m, got.hourly.cloud_cover], [[12, 4], [34.5, 11.5], [40, 0]]);
   assert.deepEqual([got.hourly.precipitation[0], got.daily.sunset[0], got.daily.precipitation_sum[0]], [0.1, '2026-12-20T20:05', 1]);
+  // The two AI forecasts count for the temperature at night only; one alone still helps.
+  const ai = (extra) => joinThree({ ...om, hourly: { ...om.hourly, ...extra } }, 150.4).hourly;
+  const aicon = { temperature_2m_dwd_aicon_global_native: [30, 17], relative_humidity_2m_dwd_aicon_global_native: [10, 10] };
+  assert.deepEqual(ai({ ...aicon, temperature_2m_ecmwf_aifs025_single: [30, 18] }).temperature_2m, [21.5, 16]);
+  assert.deepEqual([ai(aicon).temperature_2m, ai(aicon).relative_humidity_2m], [[21.5, 15.5], [53, 80]]);
+  assert.match(url.searchParams.get('models'), /^ecmwf_ifs,icon_seamless,ukmo_seamless,dwd_aicon_global_native,ecmwf_aifs025_single$/);
   assert.equal(joinThree({ hourly: { time: [], temperature_2m: [] } }, 150), null);
 });
