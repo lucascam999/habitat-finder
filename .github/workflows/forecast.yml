@@ -30,6 +30,10 @@ concurrency:
   group: forecast-feed
   cancel-in-progress: false
 
+# Thousands of spots at once need more than the 4 GB Node takes by itself (the machine has 16).
+env:
+  NODE_OPTIONS: --max-old-space-size=10000
+
 jobs:
   feed:
     runs-on: ubuntu-latest
