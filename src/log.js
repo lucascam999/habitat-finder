@@ -28,7 +28,7 @@ import { PLACE_V, lookupPlace, placeKey } from './walk-place.js';
 import { miniMap } from './walk-map.js';
 import { conditionsChart } from './intel.js';
 import { targetMark } from './marks.js';
-import { walkInputs } from './walk-conditions.js';
+import { joinThree, threeUrl, walkInputs } from './walk-conditions.js';
 import { fitNodes, nightFit } from './walk-fit.js';
 import { patternNodes, reviewNodes, tapChips } from './walk-review.js';
 import { findPatterns, handover, walkRow } from './walk-patterns.js';
@@ -360,10 +360,12 @@ export function renderLog(root, data, ctx = {}) {
 
   // The weather for the last hours is still a forecast until the next day.
   const settledBy = (log) => Date.parse(log.endedAt || `${log.date}T13:00:00Z`) + 12 * 3600000;
+  // Weather from one forecast alone (walks before 3 Jan 2027, or a request that failed) is read again from three.
+  const oneForecast = (log) => Boolean(log.weatherAt) && !['shared', 'three', 'archive'].includes(log.weatherFrom) && Date.parse(localDate()) - Date.parse(log.date) <= 80 * 86400000;
   function staleParts(log) {
     const timed = Boolean(log.startedAt && log.endedAt);
     const weather = !log.weatherAt && !(log.weatherNote && !timed)
-      ? true : Boolean(log.weatherAt) && (!log.nightWx || (log.weatherSettled === false && Date.now() > settledBy(log)));
+      ? true : Boolean(log.weatherAt) && (!log.nightWx || oneForecast(log) || (log.weatherSettled === false && Date.now() > settledBy(log)));
     return {
       weather,
       score: spots.has(log.spotId) && Boolean(getScorer()) && (!log.after || weather),
@@ -389,8 +391,11 @@ export function renderLog(root, data, ctx = {}) {
       try {
         const url = pastWeatherUrl(forecastUrl(loc.lat, loc.lng), log.date, localDate());
         const shared = spot ? await scorer?.recentForecast?.(spot, log.date).catch(() => null) : null;
-        const res = shared ? null : await fetch(url);
-        const om = shared || (res.ok ? await res.json() : null);
+        const ask = async (u) => { const res = await fetch(u); return res.ok ? res.json() : null; };
+        const three = shared ? null : threeUrl(url, log.date);
+        const joined = three ? joinThree(await ask(three).catch(() => null), loc.lng) : null;
+        // One forecast alone never replaces a walk's weather that is already there and settled.
+        const om = shared || joined || (oneForecast(log) && log.weatherSettled !== false && log.nightWx && (log.after || !spot) ? null : await ask(url));
         if (om?.hourly?.time && om.daily?.time) {
           const timed = log.startedAt && log.endedAt;
           const windows = timed ? walkWindows(log.date, log.startedAt, log.endedAt, sunsetMinutes(om, log.date)) : null;
@@ -398,7 +403,7 @@ export function renderLog(root, data, ctx = {}) {
           patch.weather = (windows && windowInputs(om, log.date, windows.night || windows.dusk, loc)) || nightInputs(om, log.date, frogs, loc);
           patch.nightWx = walkInputs(om, log, loc, { night: frogs, dusk: LOGGED_WINDOW });
           patch.weatherAt = nowTime();
-          patch.weatherFrom = shared ? 'shared' : url.includes('archive-api') ? 'archive' : 'forecast';
+          patch.weatherFrom = shared ? 'shared' : joined ? 'three' : url.includes('archive-api') ? 'archive' : 'forecast';
           patch.weatherSettled = Date.now() > settledBy(log);
           if (timed) patch.hourly = hourlyRows(om, log.date, log.startedAt, log.endedAt, loc);
           if (spot && scorer) {
@@ -1216,7 +1221,7 @@ export function renderLog(root, data, ctx = {}) {
     if (globalThis.navigator?.onLine === false) return;
     loadSightings();
     for (const l of localLogs()) {
-      if (!l.weather && !l.weatherNote && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
+      if (((!l.weather && !l.weatherNote) || oneForecast(l)) && !retried.has(l.id)) { retried.add(l.id); enrich(l.id); }
     }
   }
 

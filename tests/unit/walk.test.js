@@ -6,6 +6,7 @@ import {
 } from '../../src/walk-core.js';
 import { readFileSync } from 'node:fs';
 import { besideTrack } from '../../src/walk-place.js';
+import { joinThree, threeUrl } from '../../src/walk-conditions.js';
 import { sinceSunset, tagText, tap, microExport, microOf } from '../../src/microhabitat.js';
 import { heightText, terrain } from '../../src/terrain.js';
 import { creeksOf, distText, fireAt, lookupBox, samplePath } from '../../src/walk-place.js';
@@ -397,4 +398,20 @@ test('the weather of a walk runs from lowest to highest, with no moon by day', (
   assert.equal(weatherSpan(rows, true), '18\u00b0 to 22\u00b0, 44% to 56% humidity, wind 8 to 15 km/h, gusts 27 to 43 km/h, 0.2 mm of rain');
   assert.match(weatherSpan(rows), /moon up, 30% lit$/);
   assert.equal(weatherSpan([{ temp: 20, rain: 0 }], true), '20\u00b0, no rain');
+});
+
+test('a walk further back is read from three forecasts, joined the way the shared one is', () => {
+  const url = new URL(threeUrl(pastWeatherUrl('https://api.open-meteo.com/v1/forecast?latitude=-33.5', '2026-12-20', '2027-01-02'), '2026-12-20'));
+  assert.deepEqual([url.searchParams.get('start_date'), url.searchParams.get('end_date'), url.searchParams.get('past_days')], ['2026-12-10', '2026-12-21', null]);
+  assert.equal(threeUrl('https://archive-api.open-meteo.com/v1/archive?latitude=1', '2026-01-01'), null);
+  const each = (key, e, i, u) => ({ [`${key}_ecmwf_ifs`]: e, [`${key}_icon_seamless`]: i, [`${key}_ukmo_seamless`]: u });
+  const om = { utc_offset_seconds: 39600,
+    hourly: { time: ['2026-12-20T13:00', '2026-12-20T22:00'], ...each('temperature_2m', [20, 14], [21, 15], [22, 16]), ...each('relative_humidity_2m', [50, 80], [53, 80], [56, 80]), ...each('precipitation', [0, 0], [0.3, 0], [0, 0]),
+      ...each('wind_speed_10m', [10, 4], [1, 1], [14, null]), ...each('wind_gusts_10m', [20, 10], [30, 10], [40, 10]), ...each('cloud_cover', [40, 0], [90, 0], [90, 0]), ...each('weather_code', [1, 1], [2, 2], [3, 3]) },
+    daily: { time: ['2026-12-20'], ...each('temperature_2m_min', [12], [13], [14]), ...each('precipitation_sum', [0], [3], [0]), ...each('sunset', ['2026-12-20T20:05'], ['x'], ['x']) } };
+  const got = joinThree(om, 150.4);
+  assert.deepEqual(got.hourly.temperature_2m, [21.5, 15]); // half a degree warmer by day only
+  assert.deepEqual([got.hourly.wind_speed_10m, got.hourly.wind_gusts_10m, got.hourly.cloud_cover], [[12, 4], [34.5, 11.5], [40, 0]]);
+  assert.deepEqual([got.hourly.precipitation[0], got.daily.sunset[0], got.daily.precipitation_sum[0]], [0.1, '2026-12-20T20:05', 1]);
+  assert.equal(joinThree({ hourly: { time: [], temperature_2m: [] } }, 150), null);
 });
