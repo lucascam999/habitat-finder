@@ -18,6 +18,7 @@ import {
 } from './walk-core.js';
 import { LEARN_KEY, learnFromWalks, mergeLogs } from './scoring/learn.js';
 import { biggestShifts } from './walk-species.js';
+import { photoUrl } from './species-photos.js';
 import { microExport, microOf, sinceSunset } from './microhabitat.js';
 import { createTracker } from './gps.js';
 import { walkRecorder } from './native.js';
@@ -968,6 +969,8 @@ export function renderLog(root, data, ctx = {}) {
         },
         joined: log.joined || null,
         removed: removed?.walk === log.id ? removed : null,
+        // His own photo of it from this walk, then the app's.
+        photoOf: (id) => { const ids = new Set(log.found.find((f) => f.speciesId === id)?.inat || []); const own = ids.size ? cachedWalkObs(storage)?.obs.find((x) => ids.has(x.id) && x.photo) : null; const p = own ? null : (data['species-photos'] || []).find((r) => r.id === id)?.photos[0]; return own?.photo ?? (p ? photoUrl(p, 'small') : null); },
         onRemoveFind: (id) => removeFind(log.id, id),
         photos: photoStrip(log.id),
         remove: removeButton(log),
@@ -1334,7 +1337,7 @@ export function renderLog(root, data, ctx = {}) {
     let parts;
     // Even if the list of spots did not load (no signal): a running walk must never look gone,
     // or starting another would write over it.
-    yearCard.hidden = Boolean(walk) || !yearsWith(yearFrom()).length;
+    yearCard.hidden = Boolean(walk) || view === 'review' || !yearsWith(yearFrom()).length;
     if (walk) parts = liveView(walk);
     else {
       stopTimer();

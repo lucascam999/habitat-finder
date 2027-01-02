@@ -224,7 +224,24 @@ body[data-walk] .sheet, body[data-walk] .dock, body[data-walk] .topbar, body[dat
 .rv-card { margin-bottom: 10px; }
 .rv-card p { margin: 8px 0 0; font-size: 0.88rem; line-height: 1.45; }
 .rv-card p.meta { font-size: 0.78rem; }
-.rv-map { height: 230px; border-radius: 12px; overflow: hidden; margin: 8px 0; background: var(--map-bg); position: relative; z-index: 0; }
+.rv-map { height: 150px; border-radius: 16px; overflow: hidden; margin: 0 0 10px; background: var(--map-bg); position: relative; z-index: 0; }
+.rv-card .rv-map { margin: 8px 0; }
+/* The review is a short page: finds and rows that open in place (layout A, 2 Jan 2027). */
+.rv-hits { list-style: none; margin: 2px 0 0; padding: 0; }
+.rv-hits > li + li, .rv-row + .rv-row { border-top: 1px solid var(--line); }
+.rv-hit > summary, .rv-row > summary { list-style: none; cursor: pointer; position: relative; padding: 9px 26px 9px 0; min-height: 44px; }
+.rv-hit > summary { display: flex; align-items: center; gap: 11px; }
+.rv-hit > summary::-webkit-details-marker, .rv-row > summary::-webkit-details-marker { display: none; }
+.rv-hit > summary::after, .rv-row > summary::after { content: "\203a"; position: absolute; right: 6px; top: calc(50% - 0.65rem); font-size: 1.3rem; line-height: 1; color: var(--accent); }
+.rv-hit[open] > summary::after, .rv-row[open] > summary::after { transform: rotate(90deg); }
+.rv-rows { padding-top: 2px; padding-bottom: 2px; }
+.rv-row > summary b, .rv-row > summary .meta { display: block; }
+.rv-hit-in, .rv-row-in { padding-bottom: 14px; }
+.rv-row-in > .rv-g:first-child, .rv-row-in > .rv-scroll:first-child { margin-top: 0; }
+/* A review has the screen to itself: its back button leads to the log. */
+#tab-me:has(> #tab-log:not([hidden]) .rv-head) > :is(.me-head, .me-seg) { display: none; }
+.rv-edit { display: flex; gap: 10px; margin-bottom: 6px; }
+#tab-log .rv-edit .btn { flex: 1; margin: 0; }
 .rv-times { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; margin-top: 8px; }
 .rv-times label { min-width: 0; }
 #tab-log .rv-times .btn { margin: 0; min-height: 44px; padding: 8px 16px; }

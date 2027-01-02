@@ -103,10 +103,11 @@ export function fitNodes({ rows }, { name, chart, common, kind, mark }) {
   const rest = rows.slice(shown);
   return [
     matrixNodes(rows, name, { start: 'walk', common, kind, mark }),
-    el('div', { class: 'label rv-gap' }, 'Condition by condition'),
+    el('details', { class: 'rv-fold', 'data-fit-all': '' }, el('summary', {}, 'Condition by condition'), ...[
     el('div', { class: 'wf' }, head, night ? yours(dusk ? 'You had, after dark' : 'You had', night.wx) : null, dusk ? yours(night ? 'You had, before dark' : 'You had', dusk.wx) : null, ...rows.slice(0, shown).map(line)),
     rest.length ? el('details', { class: 'rv-fold' }, el('summary', {}, `${rest.length} more species, most recorded here first`), el('div', { class: 'wf' }, ...rest.map(line))) : null,
     el('p', { class: 'meta' }, 'Green under a number means the weather was near ideal for it, red means far off. Rain is over 3 days unless it says 24 h. Tap a species for its chart.'),
     el('p', { class: 'meta' }, `Match is weather only: season and habitat are left out, so a high match can still be a slim chance. "Shared" and "group" curves are used where there is not enough evidence for that species alone. The curves are estimates.`)
+    ].filter(Boolean))
   ].filter(Boolean);
 }
