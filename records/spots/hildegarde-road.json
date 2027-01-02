@@ -1,0 +1,154 @@
+{
+  "id": "hildegarde-road",
+  "name": "Hildegarde Road",
+  "suburb": "Coolah",
+  "subareaId": "coolah-tops",
+  "location": {
+    "lat": -31.752,
+    "lng": 150.028,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Hildegarde Road",
+    "lat": -31.750896,
+    "lng": 150.022991,
+    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail clear.",
+    "nightGate": {
+      "status": "none",
+      "why": "The gate mapped on the drive in is marked open to cars."
+    },
+    "roadIn": {
+      "level": "unsealed",
+      "normalCar": "not-confirmed",
+      "dirtKm": 17,
+      "source": {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Transport_Theme/MapServer/5",
+        "title": "NSW Government road map: road surface",
+        "checked": "2027-01-02"
+      }
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "coolah-tops-np",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Hildegarde Road",
+    "source": {
+      "url": "https://www.openstreetmap.org/copyright",
+      "title": "OpenStreetMap: track, road, gate and parking mapped",
+      "checked": "2027-01-02"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pinnacle-lookout",
+      "title": "NPWS: Pinnacle lookout, reached by Pinnacle Road, Coolah Tops always open",
+      "checked": "2027-01-02"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-31.752&lng=150.028&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-02"
+    },
+    "radiusKm": 3,
+    "allTime": 8,
+    "last90Days": 2,
+    "checked": "2027-01-02"
+  },
+  "zones": [
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": [
+        {
+          "speciesId": "common-eastern-froglet",
+          "group": "frogs",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "perons-tree-frog",
+          "group": "frogs",
+          "likelihood": "occasional"
+        },
+        {
+          "speciesId": "cunninghams-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "eastern-bearded-dragon",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "snake-eyed-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "three-toed-earless-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        },
+        {
+          "speciesId": "tussock-skink",
+          "group": "dusk",
+          "likelihood": "possible"
+        }
+      ]
+    }
+  ],
+  "difficulty": {
+    "level": "easy",
+    "distanceKm": 1.8,
+    "ascentM": 7,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Cars and trail bikes may use the trail: step aside with your light on",
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/pinnacle-lookout",
+        "title": "NPWS: Pinnacle lookout, reached by Pinnacle Road, Coolah Tops always open",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-31.752&lng=150.028&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-02"
+      }
+    ]
+  }
+}

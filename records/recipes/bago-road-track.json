@@ -1,0 +1,46 @@
+{
+    "spotId": "bago-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Bago Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            152.727815,
+            -31.542993
+          ],
+          [
+            152.727744,
+            -31.541552
+          ],
+          [
+            152.727543,
+            -31.54103
+          ],
+          [
+            152.727304,
+            -31.539629
+          ],
+          [
+            152.727983,
+            -31.538868
+          ],
+          [
+            152.729597,
+            -31.53794
+          ],
+          [
+            152.73077,
+            -31.537348
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Broken Bago State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

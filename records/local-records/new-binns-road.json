@@ -1,0 +1,44 @@
+{
+  "id": "new-binns-road",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 12,
+  "species": [
+    {
+      "id": "common-scaly-foot",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-snake-necked-turtle",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "green-and-golden-bell-frog",
+      "allTime": 3,
+      "last90": 0
+    },
+    {
+      "id": "lace-monitor",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "perons-tree-frog",
+      "allTime": 1,
+      "last90": 1
+    },
+    {
+      "id": "red-bellied-black-snake",
+      "allTime": 2,
+      "last90": 1
+    },
+    {
+      "id": "yellow-bellied-water-skink",
+      "allTime": 2,
+      "last90": 1
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-37.432&lng=149.79&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

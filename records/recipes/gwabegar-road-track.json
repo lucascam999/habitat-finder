@@ -1,0 +1,26 @@
+{
+    "spotId": "gwabegar-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Gwabegar Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through dry forest, then back the same way.",
+        "waypoints": [
+          [
+            148.988386,
+            -30.606261
+          ],
+          [
+            148.991608,
+            -30.604728
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Quegobla State Forest on the NSW land ownership map, which is public forest. Part of it is on a public road reserve on the NSW land parcel map."
+      }
+    ],
+    "noBestHabitat": true
+  }

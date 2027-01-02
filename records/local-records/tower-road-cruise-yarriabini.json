@@ -1,0 +1,40 @@
+{
+  "id": "tower-road-cruise-yarriabini",
+  "asOf": "2027-01-02",
+  "radiusKm": 3,
+  "herpTotal": 6,
+  "species": [
+    {
+      "id": "burtons-legless-lizard",
+      "allTime": 1,
+      "last90": 0,
+      "visits": 1
+    },
+    {
+      "id": "common-tree-snake",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "eastern-dwarf-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "green-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "robust-bleating-tree-frog",
+      "allTime": 1,
+      "last90": 0
+    },
+    {
+      "id": "striped-marsh-frog",
+      "allTime": 1,
+      "last90": 0
+    }
+  ],
+  "source": "https://api.inaturalist.org/v1/observations/species_counts?lat=-30.805&lng=152.926&radius=3&taxon_id=20978,26036&quality_grade=research&verifiable=true&per_page=500"
+}

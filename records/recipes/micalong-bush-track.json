@@ -1,0 +1,50 @@
+{
+    "spotId": "micalong-bush-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Forest road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest, then back the same way.",
+        "waypoints": [
+          [
+            148.531509,
+            -35.340909
+          ],
+          [
+            148.531195,
+            -35.34189
+          ],
+          [
+            148.530977,
+            -35.343009
+          ],
+          [
+            148.529811,
+            -35.344533
+          ],
+          [
+            148.528796,
+            -35.345271
+          ],
+          [
+            148.527382,
+            -35.345158
+          ],
+          [
+            148.528548,
+            -35.346237
+          ],
+          [
+            148.527942,
+            -35.347164
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Micalong State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -27,7 +27,10 @@ test('every spot names its state, by where the car is parked', () => {
   const bad = [];
   for (const s of readJson('data/spots.json').spots) {
     const at = stateAt(s.parking.lat, s.parking.lng);
-    if (at && at !== (s.state ?? 'NSW')) bad.push(`${s.id}: parked in ${at}, says ${s.state ?? 'NSW (no state)'}`);
+    // The borders here are simplified, so a car within 30 m of the line may be on either side.
+    const says = s.state ?? 'NSW';
+    const onLine = [[0.00027, 0], [-0.00027, 0], [0, 0.00033], [0, -0.00033]].some(([y, x]) => stateAt(s.parking.lat + y, s.parking.lng + x) === says);
+    if (at && at !== says && !onLine) bad.push(`${s.id}: parked in ${at}, says ${s.state ?? 'NSW (no state)'}`);
   }
   assert.deepEqual(bad, []);
 });

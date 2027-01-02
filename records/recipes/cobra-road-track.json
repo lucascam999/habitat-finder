@@ -1,0 +1,46 @@
+{
+    "spotId": "cobra-road-track",
+    "options": [
+      {
+        "id": "track",
+        "label": "Trail off Cobra Road",
+        "mode": "walk",
+        "pick": "main",
+        "summary": "Out along the trail through wet forest and dry forest, then back the same way.",
+        "waypoints": [
+          [
+            150.033887,
+            -36.192569
+          ],
+          [
+            150.033989,
+            -36.193207
+          ],
+          [
+            150.035013,
+            -36.193596
+          ],
+          [
+            150.035215,
+            -36.194349
+          ],
+          [
+            150.034696,
+            -36.195196
+          ],
+          [
+            150.034079,
+            -36.195803
+          ],
+          [
+            150.034658,
+            -36.196524
+          ]
+        ],
+        "return": "same-way",
+        "source": "osm",
+        "allowOffBushland": "The track is in Bodalla State Forest on the NSW land ownership map, which is public forest."
+      }
+    ],
+    "noBestHabitat": true
+  }

@@ -20,6 +20,8 @@ function fakePlace(key) {
   let h = 0;
   for (const c of key) h = (h * 31 + c.charCodeAt(0)) % 9973;
   const r = (i) => ((Math.sin(h + i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  // One decimal, as a real forecast comes. With every digit, 13,000 spots no longer fit in one text (Node's limit is 512 MB).
+  const near = (xs) => xs.map((x) => Math.round(x * 10) / 10);
   const time = [];
   const days = [];
   const t0 = Date.parse(`${DATE}T00:00:00Z`) - 10 * 86400000;
@@ -31,12 +33,12 @@ function fakePlace(key) {
   const n = time.length;
   const hourly = {
     time,
-    temperature_2m: time.map((_, i) => 14 + 10 * r(i)),
-    relative_humidity_2m: time.map((_, i) => 55 + 40 * r(i + 1)),
-    precipitation: time.map((_, i) => (r(i + 2) > 0.85 ? 3 * r(i + 3) : 0)),
-    wind_speed_10m: time.map((_, i) => 20 * r(i + 4)),
-    wind_gusts_10m: time.map((_, i) => 38 * r(i + 5)),
-    cloud_cover: time.map((_, i) => 100 * r(i + 6)),
+    temperature_2m: near(time.map((_, i) => 14 + 10 * r(i))),
+    relative_humidity_2m: near(time.map((_, i) => 55 + 40 * r(i + 1))),
+    precipitation: near(time.map((_, i) => (r(i + 2) > 0.85 ? 3 * r(i + 3) : 0))),
+    wind_speed_10m: near(time.map((_, i) => 20 * r(i + 4))),
+    wind_gusts_10m: near(time.map((_, i) => 38 * r(i + 5))),
+    cloud_cover: near(time.map((_, i) => 100 * r(i + 6))),
     weather_code: time.map(() => 1)
   };
   assert.equal(hourly.temperature_2m.length, n);
