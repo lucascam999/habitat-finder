@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addTrackFix, coveredKm, findPoints, forecastMisses, gapCount, hourlyRows, forDay, localIso, localTime, metresToPath, nightDate,
-  pastWeatherUrl, positionAt, stopsReached, surprises, timingFor, trackRuns, walkTimes, walkWindows
+  CUT, addTrackFix, coveredKm, cutTrack, findPoints, forecastMisses, gapCount, hourlyRows, forDay, localIso, localTime, metresToPath, nearestOnTrack, nightDate,
+  pastWeatherUrl, pinFinds, positionAt, rubOut, rubTrack, stopsReached, surprises, timingFor, trackPieces, trackRuns, trimmedTimes, walkTimes, walkWindows, withoutDrive
 } from '../../src/walk-core.js';
 import { readFileSync } from 'node:fs';
 import { besideTrack } from '../../src/walk-place.js';
@@ -76,6 +76,75 @@ test('GPS speed splits walking from driving, ignoring a short burst', () => {
   assert.deepEqual(trackRuns(burst).map((r) => r.mode), ['walk']);
   const km = coveredKm({ drawn: [{ mode: 'drive', path: [[-33.7, 151.1], [-33.709, 151.1]] }] });
   assert.deepEqual(km, { walk: 0, drive: 1, estimate: true });
+});
+
+/** 20 points on foot, then 20 by car with a wait at a red light, all due south. */
+function walkThenDrive() {
+  const t = [];
+  let [lat, s] = [-33.7, 0];
+  for (let i = 0; i < 20; i++) { lat -= 0.0002; s += 30; t.push([lat, 151.1, at(s)]); }
+  for (let i = 0; i < 20; i++) { lat -= 0.002; s += 15; t.push([lat, 151.1, at(s)]); if (i === 9) { lat -= 0.0002; s += 90; t.push([lat, 151.1, at(s)]); } }
+  return t;
+}
+
+test('the eraser takes the part of a line it goes over, and leaves the rest as it was', () => {
+  const path = [[-33.7, 151.1], [-33.71, 151.1]]; // one straight 1.1 km
+  assert.equal(rubOut(path, [[-33.705, 151.2], [-33.706, 151.2]], 50), null);
+  const left = rubOut(path, [[-33.705, 151.099], [-33.705, 151.101]], 50);
+  assert.equal(left.length, 2);
+  assert.deepEqual([left[0][0], left[1].at(-1)], path);
+  const gone = 1112 - coveredKm({ drawn: left.map((p) => ({ mode: 'walk', path: p })) }).walk * 1000;
+  assert.ok(gone > 50 && gone < 200, `${gone} m gone`);
+  assert.deepEqual(rubOut(path, path, 50), []);
+  assert.equal(rubOut(path, [[-33.7, 151.1]], 50).length, 1); // an end only
+});
+
+test('a rubbed out track keeps its times, and the cut is no GPS dropout', () => {
+  const t = walkThenDrive();
+  assert.equal(rubTrack(t, [[-33.9, 151.1]], 50), t);
+  const left = rubTrack(t, [t[10]], 30);
+  assert.equal(trackPieces(left).length, 2);
+  assert.equal(left.filter((p) => p[3] === CUT).length, 1);
+  assert.equal(gapCount(left), 0);
+  assert.ok(left.every((p, i) => !i || Date.parse(p[2]) > Date.parse(left[i - 1][2])));
+  assert.deepEqual(rubTrack(t, t, 50), []);
+  // A real dropout further along stays one; the point after it may be rough.
+  const gappy = t.map((p, i) => (i === 15 ? [...p, 1, 80] : p));
+  assert.equal(gapCount(rubTrack(gappy, [t[5]], 30)), 1);
+  assert.deepEqual(rubTrack(gappy, t.slice(0, 15), 30)[0].length > 3 ? rubTrack(gappy, t.slice(0, 15), 30)[0][3] : 0, 0);
+});
+
+test('the driving comes off in one go, red lights too, and a tap cuts the track there', () => {
+  const t = walkThenDrive();
+  const foot = withoutDrive(t);
+  assert.deepEqual(trackRuns(foot).map((r) => r.mode), ['walk']);
+  assert.ok(Math.abs(foot.length - 20) <= 1, `${foot.length} points`);
+  assert.deepEqual(withoutDrive(foot), foot);
+  const there = [...foot, ...t.slice(20).map((p) => p), ...foot.map((p, i) => [p[0] - 0.05, p[1], at(3000 + i * 30), ...(i ? [] : [1])])];
+  const both = withoutDrive(there);
+  assert.equal(trackPieces(both).length, 2);
+  assert.equal(gapCount(both), 0);
+
+  const near = nearestOnTrack(t, [(t[4][0] + t[5][0]) / 2, 151.1001]);
+  assert.equal(near.i, 4);
+  assert.ok(near.m < 12);
+  const [a, b] = [cutTrack(t, near, 'before'), cutTrack(t, near, 'after')];
+  assert.deepEqual([a.length, b.length], [6, t.length - 4]);
+  assert.equal(a.at(-1)[2], b[0][2]);
+  assert.equal(b[0].length, 3);
+});
+
+test('a track cut at an end offers the new times, and finds along it keep their place', () => {
+  const t = walkThenDrive();
+  const log = { startedAt: at(0), endedAt: t.at(-1)[2], track: t, found: [{ speciesId: 'x', how: 'seen', at: t[30][2] }, { speciesId: 'y', how: 'seen', pts: [[1, 2]] }] };
+  const foot = withoutDrive(t);
+  assert.deepEqual(trimmedTimes(log, foot), { startedAt: at(0), endedAt: foot.at(-1)[2], hours: 0.25 });
+  assert.equal(trimmedTimes(log, rubTrack(t, [t[10]], 30)), null); // only the middle
+  assert.equal(trimmedTimes({ ...log, endedAt: t[15][2] }, foot), null); // he had set it right already
+  assert.equal(trimmedTimes(log, []), null);
+  const found = pinFinds(log);
+  assert.deepEqual(found[0].pts, [[t[30][0], 151.1, t[30][2], 'gps']]);
+  assert.equal(found[1], log.found[1]);
 });
 
 test('finds sit where they were tapped, else where the track was at the time', () => {
