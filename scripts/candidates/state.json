@@ -1,5 +1,5 @@
 {
- "scannedKm": 40,
+ "scannedKm": 50,
  "runs": [
   {
    "date": "2026-12-20",
@@ -279,6 +279,67 @@
     "Gulguer National Park": 1
    },
    "bushGaps": []
+  },
+  {
+   "date": "2027-01-02",
+   "ringKm": [
+    40,
+    50
+   ],
+   "tracks": 253,
+   "outOfRing": 72,
+   "rejected": 1,
+   "excluded": 0,
+   "covered": 147,
+   "lowHabitat": 17,
+   "privateLand": 9,
+   "noTrailhead": 6,
+   "kept": 1,
+   "keptClosesAtNight": 0,
+   "keptHoursUnknown": 0,
+   "roads": {
+    "roads": 54,
+    "outOfRing": 9,
+    "excluded": 1,
+    "covered": 32,
+    "lowHabitat": 12,
+    "closedPark": 0,
+    "kept": 0
+   },
+   "picked": 1,
+   "parksNeedingAccessRecords": {},
+   "bushGaps": [
+    {
+     "lat": -33.525,
+     "lng": 151.144,
+     "bushPct": 56,
+     "nearestKm": 5.1
+    },
+    {
+     "lat": -33.489,
+     "lng": 151.231,
+     "bushPct": 84,
+     "nearestKm": 3.9
+    },
+    {
+     "lat": -33.489,
+     "lng": 151.144,
+     "bushPct": 60,
+     "nearestKm": 3.6
+    },
+    {
+     "lat": -33.525,
+     "lng": 151.101,
+     "bushPct": 96,
+     "nearestKm": 3.1
+    },
+    {
+     "lat": -33.489,
+     "lng": 151.058,
+     "bushPct": 72,
+     "nearestKm": 3.1
+    }
+   ]
   }
  ]
 }

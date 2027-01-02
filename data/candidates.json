@@ -4024,6 +4024,55 @@
    },
    "checked": "2026-12-26",
    "method": "walk"
+  },
+  {
+   "id": "auto-10r-trail-10b-trail",
+   "name": "10r Trail from 10b Trail",
+   "tier": "unverified",
+   "location": {
+    "lat": -34.225,
+    "lng": 150.887,
+    "precision": "area"
+   },
+   "distanceKm": 49.5,
+   "tenure": {
+    "kind": "npws-open-at-night",
+    "park": "Dharawal National Park",
+    "accessId": "dharawal-np",
+    "source": {
+     "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/EDP/Estate/MapServer/0",
+     "title": "NPWS Estate layer: Dharawal National Park",
+     "checked": "2027-01-02"
+    }
+   },
+   "sightings": {
+    "radiusKm": 1,
+    "allTime": 12,
+    "last90Days": 0,
+    "source": {
+     "url": "https://www.inaturalist.org/observations?lat=-34.225&lng=150.887&radius=1&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+     "title": "iNaturalist: research-grade herp records within 1 km",
+     "checked": "2027-01-02"
+    }
+   },
+   "score": 1,
+   "habitatMix": {
+    "unmapped": 100
+   },
+   "checks": [
+    "Trail in the NSW road network (fire trail), 8.7 km",
+    "In Dharawal National Park, open at night per its access record",
+    "Starts within 120 m of a public road (10b Trail)",
+    "Habitat along the track: unmapped 100%",
+    "Not checked by a person: access, parking, hours and hazards still to verify"
+   ],
+   "origin": {
+    "url": "https://github.com/lucascam999/habitat-finder/blob/main/scripts/candidates/find-candidates.mjs",
+    "title": "Candidate finder (no AI): NSW tracks, NPWS estate, habitat zones, iNaturalist",
+    "checked": "2027-01-02"
+   },
+   "checked": "2027-01-02",
+   "method": "walk"
   }
  ]
 }
