@@ -76,6 +76,29 @@ Germany's AICON and Europe's AIFS, tested with the three in the app on every run
 - Adding America's GFS or Canada's GEM to the three made evenings worse.
 - A check on readings that took no part in the test, the 562 stations on 1 and 2 Jan 2027: evenings 1.06 to 1.03 C over all of them, 1.38 to 1.24 C at those above 900 m. One day only.
 
+## Everywhere, not just on average
+
+Lucas: "i want it to be as best as possible everywhere". The same evening test split by kind of place and by state (`places.py`; kinds are in `scripts/weather-check/kinds.py`). Average miss, C:
+
+| | Stations | ECMWF alone | The three | With the two AI forecasts |
+|---|---|---|---|---|
+| Coast (within 25 km, mild climate) | 34 | 0.95 | 0.86 | 0.77 |
+| Inland (mild climate) | 15 | 1.02 | 0.82 | 0.75 |
+| Dry country | 39 | 1.70 | 1.48 | 1.43 |
+| Tropics | 19 | 1.43 | 1.31 | 1.23 |
+| Mountains (600 m and up) | 3 | 1.23 | 1.12 | 0.99 |
+| NSW | 20 | 1.27 | 1.06 | 1.02 |
+| Victoria | 8 | 0.94 | 0.89 | 0.86 |
+| Queensland | 40 | 1.31 | 1.09 | 0.99 |
+| South Australia | 6 | 0.74 | 0.75 | 0.72 |
+| Western Australia | 22 | 1.37 | 1.32 | 1.25 |
+| Northern Territory | 10 | 2.03 | 1.78 | 1.73 |
+| Tasmania | 4 | 1.17 | 0.97 | 0.79 |
+
+- The new mix was the closest of the three in every one. Choosing another mix for a place from the first half of the days gave nothing sure on the second half anywhere, so there is one mix for the country for now.
+- The Territory is the weakest: 0.9 C too warm over the whole test. Taking off what it leaned by early on made the later half worse (1.64 to 1.91 C), because the lean changed with the season. Not corrected.
+- Only temperature in the evening, spring and early summer, and few stations in the mountains, South Australia and Tasmania. The daily check has 562 stations and looks at each kind of place for wind, humidity and afternoons too.
+
 ## The mountains, one day of readings (1 to 2 Jan 2027)
 
 - **Too cold at night up high:** 1.5 C at stations above 900 m, 1.3 C with the two AI forecasts in.
@@ -104,10 +127,10 @@ Can what stations nearby were out by correct the evening before someone leaves? 
 
 ## The daily check
 
-`weather-check.yml` lays the app's forecast and eight others over the readings every day, 1 and 3 days ahead, and writes the `weather-check` branch: by height, state and season. It opens an issue when another mix is at least 3% closer on days it was not chosen on, by more than chance, after 28 days, or when a forecast stops coming. The readings are thrown away once compared. It never changes the app.
+`weather-check.yml` lays the app's forecast and eight others over the readings every day, 1 and 3 days ahead, and writes the `weather-check` branch: by kind of place, state and season. It opens an issue when another mix is at least 3% closer on days it was not chosen on, by more than chance, after 28 days, or when a forecast stops coming. Each kind of place and each state is judged on its own too, for another mix and for a steady lean one way, with a much stricter test of chance because that is about 150 looks a day. The readings are thrown away once compared. It never changes the app.
 
 ## What costs money
 
 The Bureau's own feed to registered users ([charges, 2025/26](https://www.bom.gov.au/other/charges.shtml)): $1,271 once, $1,220 a year, and $341 a year for observations every 10 minutes across Australia: $2,832 the first year, $1,561 after. Its [licence](https://www.bom.gov.au/sites/default/files/2026-10/bureau-of-meteorology-data-licence-agreement-october-2026.pdf) allows use and adapting inside a product with credit, never passing the data on in its original form, so it could not sit in this public repository. Not bought.
 
-Scripts: `ghcnh.py` (readings), `fetch-temperature.py`, `night.py`, `same-day.py` in `docs/research/forecast-check/`.
+Scripts: `ghcnh.py` (readings), `fetch-temperature.py`, `night.py`, `places.py`, `same-day.py` in `docs/research/forecast-check/`.

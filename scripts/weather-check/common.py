@@ -25,7 +25,7 @@ LIGHT = 22  # with a steady wind this light, gusts that strong are very unlikely
 
 
 def stations():
-    """Id, lat, lng, height in metres, state."""
+    """Id, lat, lng, height in metres, state, kind of place (kinds.py)."""
     return json.loads((HERE / 'stations.json').read_text())
 
 
