@@ -1058,6 +1058,7 @@ test('plan: day or night is one choice with Map and Today, and opening the app s
 });
 
 test('Today and Plan show nothing past the search distance @site', async ({ page }) => {
+  test.setTimeout(90000); // 27 s here with the 606 walks of 2 Jan 2027, and past 30 on a busy GitHub machine
   await openMap(page);
   await expect(page.locator('#map')).toHaveAttribute('data-ranking', 'tonight', { timeout: 15000 });
   const far = (tab) => page.locator(`#tab-${tab} .place-km, #tab-${tab} .spot-list .meta, #tab-${tab} .spot-list .name`).evaluateAll((ns) => ns.flatMap((n) => [...n.textContent.matchAll(/([\d.]+) km(?! walk)/g)].map((m) => Number(m[1]))));
@@ -1083,8 +1084,8 @@ test('Today and Plan show nothing past the search distance @site', async ({ page
 });
 
 test('same conditions, same answer: reloads give identical spots, order, scores and colours @site', async ({ page }) => {
-  // Five full loads of the app take 24 to 29 s on GitHub with 433 spots. This checks answers, not speed.
-  test.setTimeout(60000);
+  // Five full loads of the app: 53 s with the 606 walks of 2 Jan 2027, and past 60 on a busy GitHub machine. This checks answers, not speed.
+  test.setTimeout(150000);
   // Slow and out of order: every forecast answer is held back a random time.
   await page.route(/api\.open-meteo\.com\/v1\/forecast/, async (route) => {
     await new Promise((r) => setTimeout(r, Math.floor(Math.random() * 400)));
