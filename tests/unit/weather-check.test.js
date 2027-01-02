@@ -83,3 +83,9 @@ print(json.dumps((d / 'issue.md').read_text()))`);
   assert.match(got, /Mountains: temperature, evening, 1 day ahead: the app keeps reading 1\.\d+ C too low/);
   assert.doesNotMatch(got, /(Coast|Inland|Dry country):/);
 });
+
+test('stations that report every 6 hours still get an afternoon and an evening, in every state', () => {
+  const none = py(`from common import PARTS, stations
+print(json.dumps([[s[0], p] for s in stations() for p in ('afternoon', 'evening') if not any(round(h + s[2] / 15) % 24 in PARTS[p] for h in (0, 6, 12))]))`);
+  assert.deepEqual(none, []);
+});
