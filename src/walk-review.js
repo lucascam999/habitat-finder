@@ -2,7 +2,7 @@
 // mockups/walk-tracking, 24 Dec 2026). Draws what walk-core.js and
 // walk-patterns.js work out; log.js owns the data.
 import { hundred } from './scoring/scale.js';
-import { speciesLink, speciesLinks } from './species-link.js';
+import { sciName, speciesLink, speciesLinks } from './species-link.js';
 import { clockText, coveredKm, forDay, forecastMisses, gapCount, groupRows, hourText, localTime, scoreFromTargets, surprises } from './walk-core.js';
 import { TAPS, microOf, tagText, tap } from './microhabitat.js';
 import { LAND, heightText, pinError } from './terrain.js';
@@ -86,11 +86,30 @@ function findItem(m, { day, name, readOnly, open, onOpen, onTags, onAt, log, oth
   return el('li', {}, box);
 }
 
+/** What was found, in a plain list at the top (Lucas, 2 Jan 2027: he could not see it anywhere), each with a way to take it off. */
+function foundCard({ log, name, sightings: s, onRemoveFind, removed }, mine) {
+  const rows = log.found.map((f) => {
+    const at = [f.at, ...(f.pts || []).map((p) => p[2])].filter(Boolean).sort()[0];
+    return el('li', { 'data-found': f.speciesId },
+      el('div', { class: 'rv-other' }, speciesLink(f.speciesId, name(f.speciesId)), sciName(f.speciesId, { block: true }),
+        el('div', { class: 'meta' }, `${cap(heardAs(f))}${f.count > 1 ? ` x${f.count}` : ''}${at ? `, ${clockText(at)}` : ''}`)),
+      mine ? button('Remove', { class: 'chip', 'aria-label': `Remove ${name(f.speciesId)}` }, () => onRemoveFind(f.speciesId)) : null);
+  });
+  const waiting = s ? new Set(s.herps.map((x) => x.speciesId)).size + s.waiting.length : 0;
+  const also = [log.otherFinds, ...(s?.others || []).map((x) => x.name)].filter(Boolean).join(', ');
+  return card('found', rows.length ? `What ${mine ? 'you' : 'they'} found (${rows.length})` : `What ${mine ? 'you' : 'they'} found`,
+    rows.length ? el('ul', { class: 'rv-herps' }, ...rows) : el('p', { class: 'meta' }, 'No frogs or reptiles on this walk.'),
+    removed ? el('div', { class: 'rv-toprow', role: 'status' }, el('span', { class: 'meta' }, `${removed.name} removed.`), button('Undo', { class: 'linkish', 'data-found-undo': '' }, removed.undo)) : null,
+    also ? el('p', { class: 'meta' }, `Also: ${also}`) : null,
+    waiting ? el('p', { class: 'meta' }, `${waiting} more from iNaturalist to add or leave off, under Other animals seen.`) : null);
+}
+
 /**
  * @param {object} o { log, spot, route, name(id), speciesById, profiles, targets, busy, title, when,
  *   onBack(), onDraw(), onEdit(), onTimes(start, end) -> error|null, mapReady(box),
  *   fit: fitNodes() result or null, loc {lat, lng}, openFinds Set, sightings, onPick(obsIds, 'remove'), onAdd(obsIds), onGpx() or null,
  *   photos node, remove button (Delete, or Undo edits) or null,
+ *   onRemoveFind(speciesId), removed: { name, undo() } for the one just taken off, or null,
  *   otherWalks [{ id, name }] that night, walkName(id), onWalkOf(obsIds, walkId | 'none'), onMoveFind(speciesId, walkId), onTags(speciesId, tags),
  *   day: true for a walk all in daylight, asking { open, onOpen(bool), onChange(conditions) -> false when not saved } }
  */
@@ -111,6 +130,7 @@ export function reviewNodes(o) {
 
   // Someone else's walk that he joined is read only.
   const mine = !o.joined;
+  out.push(foundCard(o, mine));
   if (mine) out.push(conditionsCard({ conditions: log.conditions, method: log.method, day: o.day, ...o.asking }));
   // Fill the gaps first: times and a route make everything below better.
   if (mine && (!log.startedAt || !log.endedAt)) {
@@ -193,7 +213,7 @@ export function reviewNodes(o) {
   if (place || finds.length) {
     const mix = Object.entries(place?.mix || {}).sort((a, b) => b[1] - a[1]).filter(([, v]) => v >= 3);
     const some = (xs, label) => Object.entries(xs || {}).sort((a, b) => b[1] - a[1]).filter(([k, v]) => v >= 3 && k !== 'none').map(([k, v]) => `${label(k)} ${v}%`).join(', ');
-    out.push(card('where', 'Your finds, up close',
+    out.push(card('where', 'Where each find was',
       finds.length ? el('ul', { class: 'rv-finds' }, ...finds.map((m, i) => findItem(m, { day: o.day, name, log, readOnly: !mine, otherWalks: mine ? o.otherWalks : [], onMove: (to) => o.onMoveFind(m.speciesId, to), open: o.openFinds.has(`${m.speciesId}:${i}`), onOpen: (yes) => { if (yes) o.openFinds.add(`${m.speciesId}:${i}`); else o.openFinds.delete(`${m.speciesId}:${i}`); }, onTags: (t) => o.onTags(m.speciesId, t), onAt: !mine || m.via === 'gps' || finds.filter((x) => x.speciesId === m.speciesId).length > 1 ? null : (t) => o.onAt(m.speciesId, t) }))) : el('p', { class: 'meta' }, 'No finds to place on this walk.'),
       o.busy ? el('p', { class: 'meta', role: 'status' }, 'Looking up the ground, creeks, rock and plants...') : mine && finds.some((m) => !m.via) ? el('p', { class: 'meta' }, 'Drop pins for the ones not on the map with the button above, and the ground, water and plants fill in.') : null,
       mix.length ? el('div', { class: 'label rv-gap' }, 'Ground you covered') : null,

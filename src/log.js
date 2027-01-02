@@ -906,6 +906,28 @@ export function renderLog(root, data, ctx = {}) {
   const NEW_TIMES = { weather: undefined, nightWx: undefined, weatherAt: undefined, hourly: undefined, after: undefined };
   const openFinds = new Set(); // drop-downs left open in the review
   let reviewMap = null;
+  let removed = null; // the find just taken off a walk, until the next one or another walk: { walk, name, undo }
+  function removeFind(walkId, speciesId) {
+    const { found } = getLog(walkId);
+    const i = found.findIndex((f) => f.speciesId === speciesId);
+    if (i < 0) return;
+    const f = found[i];
+    const shown = () => { flashMsg = null; draw(); refreshReview(walkId); };
+    if (!patchWalk(walkId, { found: found.filter((x) => x !== f) })) { draw({ top: true }); return; }
+    // Its iNaturalist sightings stay off the next time he updates. Nothing changes on iNaturalist.
+    const was = readPicks(storage);
+    if (f.inat) setPick(f.inat, 'remove', storage);
+    removed = { walk: walkId, name: speciesName(speciesId), undo: () => {
+      const now = getLog(walkId)?.found;
+      removed = null;
+      if (now && !now.some((x) => x.speciesId === speciesId)) {
+        if (!patchWalk(walkId, { found: [...now.slice(0, i), f, ...now.slice(i)] })) { draw({ top: true }); return; }
+        for (const id of f.inat || []) setPick(id, was[id], storage);
+      }
+      shown();
+    } };
+    shown();
+  }
   function reviewView(log) {
     const spot = spots.get(log.spotId) || null;
     const route = spot ? ctx.lines?.whole(spot.id) ?? null : null;
@@ -945,6 +967,8 @@ export function renderLog(root, data, ctx = {}) {
           });
         },
         joined: log.joined || null,
+        removed: removed?.walk === log.id ? removed : null,
+        onRemoveFind: (id) => removeFind(log.id, id),
         photos: photoStrip(log.id),
         remove: removeButton(log),
         day: byDay(log, spot?.location || log.place),
