@@ -1,0 +1,110 @@
+{
+  "id": "hume-hovell-trail",
+  "name": "Hume & Hovell Trail",
+  "subareaId": "woomargama-sca",
+  "location": {
+    "lat": -35.914,
+    "lng": 147.301,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Tunnel Road at the trail",
+    "lat": -35.905429,
+    "lng": 147.318144,
+    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail and any gate clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "woomargama-sca",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Hume & Hovell Trail",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/woomargama-mullengandra-reserves-plan-of-management-090760.pdf",
+      "title": "National Parks plan: bushwalking, on or off the Hume and Hovell Track, is permitted",
+      "checked": "2027-01-02"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2027-01-02"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.914&lng=147.301&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-02"
+    },
+    "radiusKm": 3,
+    "allTime": 21,
+    "last90Days": 1,
+    "checked": "2027-01-02"
+  },
+  "zones": [
+    {
+      "name": "Dry forest beside the trail",
+      "habitat": "woodland-ridge",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "hard",
+    "distanceKm": 10.1,
+    "ascentM": 411,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/woomargama-mullengandra-reserves-plan-of-management-090760.pdf",
+        "title": "National Parks plan: bushwalking, on or off the Hume and Hovell Track, is permitted",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/woomargama-state-conservation-area",
+        "title": "NPWS: Woomargama State Conservation Area visitor info",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.914&lng=147.301&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-02"
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "tottenham-forest-track-2",
+  "name": "Tottenham Forest Track 2",
+  "subareaId": "tottenham-state-forest",
+  "location": {
+    "lat": -32.259,
+    "lng": 147.403,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "The Bogan Way at the trail",
+    "lat": -32.258521,
+    "lng": 147.390045,
+    "note": "Pull well off the highway or main road, clear of traffic, and leave the trail clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "tottenham-state-forest",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Trail off The Bogan Way",
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+      "title": "NSW Government map: State Forest boundaries",
+      "checked": "2027-01-02"
+    }
+  },
+  "tenure": {
+    "landManager": "Forestry Corporation of NSW",
+    "publicLand": true,
+    "source": {
+      "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+      "title": "NSW Government map: State Forest boundaries",
+      "checked": "2027-01-02"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-32.259&lng=147.403&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-02"
+    },
+    "radiusKm": 3,
+    "allTime": 1,
+    "last90Days": 0,
+    "checked": "2027-01-02"
+  },
+  "zones": [
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": []
+    },
+    {
+      "name": "Mallee beside the trail",
+      "habitat": "mallee-woodland",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 4.8,
+    "ascentM": 12,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Parts can close for logging or burning: check the state forest closures the same day",
+    "Hunters with permits may use some state forests",
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "url": "https://portal.spatial.nsw.gov.au/server/rest/services/NSW_Administrative_Boundaries_Theme/FeatureServer/3",
+        "title": "NSW Government map: State Forest boundaries",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-32.259&lng=147.403&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-02"
+      }
+    ]
+  }
+}

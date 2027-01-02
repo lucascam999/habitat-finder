@@ -1,0 +1,110 @@
+{
+  "id": "stony-creek-bush-track",
+  "name": "Stony Creek Bush Track",
+  "subareaId": "stony-creek-nr",
+  "location": {
+    "lat": -35.36,
+    "lng": 149.31,
+    "precision": "area"
+  },
+  "parking": {
+    "name": "Start of the track, Stony Creek",
+    "lat": -35.36166,
+    "lng": 149.30811,
+    "note": "Dirt road edge at the trail. Pull right off the road and leave the trail and any gate clear.",
+    "nightGate": {
+      "status": "none"
+    }
+  },
+  "walkInKm": 0,
+  "methods": [
+    "trail"
+  ],
+  "accessId": "stony-creek-nr",
+  "route": {
+    "kind": "fire-trail",
+    "name": "Track in Stony Creek",
+    "source": {
+      "url": "https://www.environment.nsw.gov.au/sites/default/files/stony-creek-nature-reserve-plan-of-management-060653.pdf",
+      "title": "National Parks plan: local visits welcome, no cars",
+      "checked": "2027-01-02"
+    }
+  },
+  "tenure": {
+    "landManager": "NSW National Parks and Wildlife Service",
+    "publicLand": true,
+    "source": {
+      "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+      "title": "NSW Government: land managed by National Parks",
+      "checked": "2027-01-02"
+    }
+  },
+  "sightings": {
+    "source": {
+      "url": "https://www.inaturalist.org/observations?lat=-35.36&lng=149.31&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+      "title": "iNaturalist: research-grade herp records within 3000 m",
+      "checked": "2027-01-02"
+    },
+    "radiusKm": 3,
+    "allTime": 13,
+    "last90Days": 2,
+    "checked": "2027-01-02"
+  },
+  "zones": [
+    {
+      "name": "Open grassy woodland",
+      "habitat": "grassy-woodland",
+      "targets": []
+    }
+  ],
+  "difficulty": {
+    "level": "moderate",
+    "distanceKm": 1.1,
+    "ascentM": 20,
+    "surface": "Dirt trail"
+  },
+  "howTo": [
+    "Look for eye shine from geckos on trunks and rock faces.",
+    "Walk slowly and check logs, bark and leaf litter at the trail edge.",
+    "Few people search here at night, so low record counts mean few observers, not few animals."
+  ],
+  "hazards": [
+    "Side trails look alike: follow the map line",
+    "Little or no phone signal"
+  ],
+  "verified": {
+    "date": "2027-01-02",
+    "sources": [
+      {
+        "url": "https://www.environment.nsw.gov.au/sites/default/files/stony-creek-nature-reserve-plan-of-management-060653.pdf",
+        "title": "National Parks plan: local visits welcome, no cars",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://www.nationalparks.nsw.gov.au/visit-a-park/parks/stony-creek-nature-reserve",
+        "title": "NPWS: Stony Creek Nature Reserve visitor info",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://mapprod3.environment.nsw.gov.au/arcgis/rest/services/Tenure/NPWS_AllManagedLand/MapServer/0",
+        "title": "NSW Government: land managed by National Parks",
+        "checked": "2027-01-02"
+      },
+      {
+        "url": "https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer",
+        "title": "NSW Spatial Services aerial imagery: parking and track seen from above",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.openstreetmap.org/copyright",
+        "title": "OpenStreetMap: track, road, gate and parking mapped",
+        "checked": "2026-12-26"
+      },
+      {
+        "url": "https://www.inaturalist.org/observations?lat=-35.36&lng=149.31&radius=3&iconic_taxa=Reptilia,Amphibia&quality_grade=research",
+        "title": "iNaturalist: research-grade herp records within 3000 m",
+        "checked": "2027-01-02"
+      }
+    ]
+  }
+}
